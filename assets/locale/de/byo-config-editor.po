@@ -1924,6 +1924,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "Der Ordner mit Bildern für den Bildschirmschoner „Bilder“. Wenn leer, dein Ordner für Bilder."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Was du an Bildschirmschonern geändert hast, etwa „pipes.speed=1.5“."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "Das Display nach so vielen Minuten Inaktivität ausschalten. Mit 0 bleibt es an."
 

@@ -4516,6 +4516,10 @@ msgstr "毎回変わります。"
 msgid "Start Now"
 msgstr "今すぐ開始"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "オプション…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6275,6 +6279,10 @@ msgstr "スクリーンセーバーのメッセージ"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "スクリーンセーバーのフォルダー"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "スクリーンセーバーのオプション"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

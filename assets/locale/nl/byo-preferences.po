@@ -4528,6 +4528,10 @@ msgstr "Elke keer een andere."
 msgid "Start Now"
 msgstr "Start nu"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Opties…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6288,6 +6292,10 @@ msgstr "Bericht van schermbeveiliging"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Map van schermbeveiliging"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Opties van schermbeveiliging"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

@@ -1924,6 +1924,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "Le dossier contenant les images de l’économiseur d’écran « Images ». Si vide, votre dossier d’images."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Ce que vous avez modifié dans les économiseurs d’écran, par exemple « pipes.speed=1.5 »."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "Éteindre le moniteur après ce nombre de minutes d’inactivité. Avec 0, il reste allumé."
 

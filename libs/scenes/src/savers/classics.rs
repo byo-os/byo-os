@@ -6,13 +6,31 @@ use std::f32::consts::{PI, TAU};
 use tiny_skia::{PathBuilder, PixmapPaint, Transform};
 
 use super::light::Light;
+use super::look::{self, Look};
+use super::options::{
+    AMOUNT, COLOR, GREEN_COLOR, MATERIAL, SIZE, SPEED, Tint, choice, count, much, switch,
+};
 use super::{About, Ask, Group, Now, Saver};
 use crate::draw::{
     Color, Ink, Sheet, add, curve, hex, hsv, mix, polygon, put, rounded, scale, smooth,
 };
-use crate::logo;
-use crate::noise::{Chance, soft};
+use crate::noise::{Chance, rough, soft};
+use crate::solid::{Mesh, Place, View};
 use crate::text::{self, Font};
+
+const OBJECTS: [(&str, &str); 3] = [
+    ("both", tr_later!("Letters and logos")),
+    ("letters", tr_later!("Letters")),
+    ("logos", tr_later!("Logos")),
+];
+/// Each with the color in the middle and that at the edges
+const TABLES: [(&str, &str); 5] = [
+    ("green", tr_later!("Green")),
+    ("blue", tr_later!("Blue")),
+    ("red", tr_later!("Red")),
+    ("violet", tr_later!("Violet")),
+    ("black", tr_later!("Black")),
+];
 
 pub const ALL: &[About] = &[
     About {
@@ -22,6 +40,11 @@ pub const ALL: &[About] = &[
         note: tr_later!("Through space, with more and more speed."),
         themes: &["redmond-vintage", "redmond-classic", "redmond-blue"],
         lines: 1080,
+        settings: &[
+            SPEED,
+            much("amount", tr_later!("Stars")),
+            switch("warp", tr_later!("Bursts of speed"), true),
+        ],
         make: |ask| Box::new(Starfield::new(ask)),
     },
     About {
@@ -36,7 +59,14 @@ pub const ALL: &[About] = &[
             "redmond-glass",
         ],
         lines: 1080,
-        make: |ask| Box::new(Tangle::new(ask, 4, false)),
+        settings: &[
+            SPEED,
+            COLOR,
+            count("shapes", tr_later!("Shapes"), (1.0, 8.0), 2.0),
+            count("corners", tr_later!("Corners"), (3.0, 12.0), 4.0),
+            much("trail", tr_later!("Length of trails")),
+        ],
+        make: |ask| Box::new(Tangle::new(ask, false)),
     },
     About {
         id: "curves",
@@ -45,7 +75,14 @@ pub const ALL: &[About] = &[
         note: tr_later!("The same with bends instead of corners."),
         themes: &["redmond-classic", "redmond-vintage"],
         lines: 1080,
-        make: |ask| Box::new(Tangle::new(ask, 6, true)),
+        settings: &[
+            SPEED,
+            COLOR,
+            count("shapes", tr_later!("Shapes"), (1.0, 8.0), 3.0),
+            count("corners", tr_later!("Corners"), (3.0, 12.0), 6.0),
+            much("trail", tr_later!("Length of trails")),
+        ],
+        make: |ask| Box::new(Tangle::new(ask, true)),
     },
     About {
         id: "flying-logos",
@@ -53,7 +90,13 @@ pub const ALL: &[About] = &[
         group: Group::Classic,
         note: tr_later!("Our letters come out of the dark and fly past."),
         themes: &["redmond-vintage", "redmond-classic"],
-        lines: 1080,
+        lines: 720,
+        settings: &[
+            SPEED,
+            AMOUNT,
+            choice("what", tr_later!("Objects"), &OBJECTS),
+            MATERIAL,
+        ],
         make: |ask| Box::new(Flying::new(ask)),
     },
     About {
@@ -63,6 +106,7 @@ pub const ALL: &[About] = &[
         note: tr_later!("Bubbles float in front of your wallpaper."),
         themes: &["redmond-glass"],
         lines: 900,
+        settings: &[SPEED, SIZE, AMOUNT],
         make: |ask| Box::new(Bubbles::new(ask)),
     },
     About {
@@ -73,6 +117,11 @@ pub const ALL: &[About] = &[
         note: tr_later!("Streams of light that turn around each other."),
         themes: &["cupertino-classic", "cupertino-pinstripe"],
         lines: 800,
+        settings: &[
+            SPEED,
+            COLOR,
+            count("streams", tr_later!("Streams"), (1.0, 12.0), 6.0),
+        ],
         make: |ask| Box::new(Flurry::new(ask)),
     },
     About {
@@ -82,6 +131,7 @@ pub const ALL: &[About] = &[
         note: tr_later!("Green characters fall. You know the movie."),
         themes: &["menlo-classic", "redwood-classic"],
         lines: 900,
+        settings: &[SPEED, SIZE, GREEN_COLOR],
         make: |ask| Box::new(Rain::new(ask)),
     },
     About {
@@ -92,6 +142,7 @@ pub const ALL: &[About] = &[
         note: tr_later!("Cells that are born and die, after three simple rules."),
         themes: &["cupertino-vintage", "redwood-classic"],
         lines: 1080,
+        settings: &[SPEED, SIZE, COLOR],
         make: |ask| Box::new(Life::new(ask)),
     },
     About {
@@ -101,6 +152,7 @@ pub const ALL: &[About] = &[
         note: tr_later!("Chaos with a shape, made of millions of points."),
         themes: &["redwood-classic", "workstation-classic"],
         lines: 800,
+        settings: &[SPEED, COLOR],
         make: |ask| Box::new(Attractor::new(ask)),
     },
     About {
@@ -110,6 +162,7 @@ pub const ALL: &[About] = &[
         note: tr_later!("Above a lake, without the noise."),
         themes: &["cupertino-vintage", "redwood-classic"],
         lines: 720,
+        settings: &[SPEED, COLOR, much("amount", tr_later!("Rockets"))],
         make: |ask| Box::new(Fireworks::new(ask)),
     },
     About {
@@ -120,6 +173,13 @@ pub const ALL: &[About] = &[
         note: tr_later!("The best part of a card game, without having to play it."),
         themes: &["redmond-vintage", "redmond-classic", "cupertino-vintage"],
         lines: 900,
+        settings: &[
+            SPEED,
+            SIZE,
+            // Translators: The one that people play cards on, and its color
+            choice("table", tr_later!("furniture", "Table"), &TABLES),
+            switch("trail", tr_later!("Leave trails"), true),
+        ],
         make: |ask| Box::new(Cards::new(ask)),
     },
 ];
@@ -130,12 +190,14 @@ struct Starfield {
     stars: Vec<([f32; 3], Color)>,
     light: Light,
     chance: Chance,
+    has_warp: bool,
 }
 
 impl Starfield {
     fn new(ask: &Ask) -> Self {
         let mut chance = Chance::new(ask.seed);
-        let stars = (0..1100)
+        let count = (1700.0 * ask.number("amount")) as usize;
+        let stars = (0..count)
             .map(|_| {
                 let at = [
                     chance.range(-1.0, 1.0),
@@ -151,6 +213,7 @@ impl Starfield {
             stars,
             light: Light::new(ask.size),
             chance,
+            has_warp: ask.is("warp"),
         }
     }
 }
@@ -160,7 +223,10 @@ impl Saver for Starfield {
         let (w, h) = sheet.size();
         let step = now.step.min(0.25);
         // From time to time it gets really fast.
-        let warp = smooth(0.80, 1.0, (now.time * 0.16 - 1.2).sin());
+        let warp = match self.has_warp {
+            true => smooth(0.80, 1.0, (now.time * 0.16 - 1.2).sin()),
+            false => 0.0,
+        };
         let speed = 0.13 + warp * 0.65;
         self.light.fade(0.0);
         let size = h.max(w * 0.6) * 0.55;
@@ -181,16 +247,33 @@ impl Saver for Starfield {
             let on = |z: f32| (w / 2.0 + x / z * size, h / 2.0 + y / z * size);
             let (a, b) = (on(before), on(at[2]));
             let near = 1.0 - at[2];
-            let much = near * near * 2.6 + 0.12;
-            self.light.line(a, b, scale(*color, much * 0.9));
+            // They come out of the dark, so that none appears all at once.
+            let much = (near * near * 5.0 + 0.35) * smooth(0.0, 0.12, near);
+            self.light.line(a, b, scale(*color, much * 0.8));
             self.light.spot(
                 b.0,
                 b.1,
-                h * (0.0016 + 0.0042 * near * near),
+                h * (0.0019 + 0.0075 * near.powi(3)),
                 scale(*color, much * 2.2),
             );
         }
-        self.light.onto(sheet);
+        // Dust that is far behind all of them, and doesn't get closer
+        let light = &self.light;
+        sheet.shade(|x, y| {
+            let (u, v) = ((x - w / 2.0) / h, (y - h / 2.0) / h);
+            let (u, v) = (u * cos + v * sin, v * cos - u * sin);
+            let dust = smooth(0.48, 0.95, rough(u * 1.6 + 7.0, v * 1.6 + 3.0, 4, 21));
+            let other = smooth(0.50, 0.95, rough(u * 1.3 + 2.0, v * 1.3 + 9.0, 4, 22));
+            let back = add(
+                scale(hex(0x2c3f8c), dust * 0.55),
+                hex(0x6a2c6e),
+                other * 0.35,
+            );
+            let star =
+                crate::noise::at((u * 480.0 + 2000.0) as i32, (v * 480.0 + 2000.0) as i32, 9);
+            let back = add(back, [1.0; 3], smooth(0.9975, 1.0, star) * 0.35);
+            add(back, Light::seen(light.at(x, y)), 1.0)
+        });
     }
 }
 
@@ -206,12 +289,18 @@ struct Tangle {
     shapes: Vec<Shape>,
     is_round: bool,
     left: f32,
+    tint: Tint,
+    /// How many of each are seen
+    trail: usize,
 }
 
 impl Tangle {
-    fn new(ask: &Ask, corners: usize, is_round: bool) -> Self {
+    fn new(ask: &Ask, is_round: bool) -> Self {
         let mut chance = Chance::new(ask.seed);
-        let shapes = (0..if is_round { 3 } else { 2 })
+        let of = |id| ask.number(id) as usize;
+        let usual = if is_round { 26.0 } else { 15.0 };
+        let corners = of("corners");
+        let shapes = (0..of("shapes"))
             .map(|i| Shape {
                 points: (0..corners)
                     .map(|_| {
@@ -229,6 +318,8 @@ impl Tangle {
             shapes,
             is_round,
             left: 0.5,
+            tint: ask.tint(),
+            trail: (usual * ask.number("trail")).max(3.0) as usize,
         }
     }
 }
@@ -238,7 +329,6 @@ impl Saver for Tangle {
         let (w, h) = sheet.size();
         self.left += now.step.min(0.5);
         sheet.clear([0.0; 3]);
-        let count = if self.is_round { 26 } else { 15 };
         const STEP: f32 = 0.042;
         while self.left > STEP {
             self.left -= STEP;
@@ -254,7 +344,7 @@ impl Saver for Tangle {
                 }
                 let now = shape.points.iter().map(|p| (p[0], p[1])).collect();
                 shape.before.push_back(now);
-                if shape.before.len() > count {
+                if shape.before.len() > self.trail {
                     shape.before.pop_front();
                 }
             }
@@ -279,7 +369,8 @@ impl Saver for Tangle {
                     polygon(&points)
                 };
                 let t = (i as f32 - part + 1.0) / long as f32;
-                let color = hsv(shape.hue + now.time * 0.025 + t * 0.10, 0.75, 1.0);
+                let hue = shape.hue + now.time * 0.025 + t * 0.10;
+                let color = self.tint.hsv(hue, 0.75, 1.0);
                 let ink = Ink::plain(color, smooth(0.0, 1.0, t) * 0.95);
                 if let Some(path) = path {
                     sheet.stroke(&path, &ink, h * 0.0022);
@@ -291,62 +382,114 @@ impl Saver for Tangle {
 
 // Logos
 
+struct Thing {
+    at: [f32; 3],
+    /// A letter, or 3 for all of them
+    what: usize,
+    /// How it turns
+    turn: [f32; 3],
+    shift: f32,
+}
+
 struct Flying {
-    all: Vec<([f32; 3], usize, f32)>,
+    view: View,
+    all: Vec<Thing>,
+    letters: Vec<Mesh>,
+    /// The same with fewer corners, for those far away
+    simple: Vec<Mesh>,
+    look: Look,
     chance: Chance,
+}
+
+/// How far away they come from
+const FAR: f32 = 26.0;
+
+fn a_place(chance: &mut Chance, far: f32) -> [f32; 3] {
+    // Not right where one looks from
+    let angle = chance.range(0.0, TAU);
+    let side = chance.range(1.1, 7.5);
+    [angle.cos() * side * 1.5, angle.sin() * side, -far]
 }
 
 impl Flying {
     fn new(ask: &Ask) -> Self {
         let mut chance = Chance::new(ask.seed);
-        let all = (0..48)
-            .map(|i| {
-                let at = [
-                    chance.range(-1.0, 1.0),
-                    chance.range(-1.0, 1.0),
-                    chance.range(0.06, 1.0),
-                ];
-                (at, i % 4, chance.range(-0.25, 0.25))
+        let what = ask.choice("what");
+        let count = (34.0 * ask.number("amount")).ceil() as usize;
+        let all = (0..count)
+            .map(|i| Thing {
+                at: a_place(&mut chance, FAR * (i as f32 + 0.5) / count as f32),
+                what: match &*what {
+                    "letters" => i % 3,
+                    "logos" => 3,
+                    _ => i % 4,
+                },
+                turn: [0.0; 3].map(|_: f32| chance.range(-0.7, 0.7)),
+                shift: chance.range(0.0, 9.0),
             })
             .collect();
-        Self { all, chance }
+        let mut view = View::new(&ask.sheet(), 2);
+        view.long = 1.5;
+        view.look([0.0; 3], [0.0, 0.0, -1.0]);
+        Self {
+            view,
+            all,
+            letters: look::letters(3),
+            simple: look::letters(1),
+            look: Look::of(ask),
+            chance,
+        }
     }
 }
 
 impl Saver for Flying {
     fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
-        let (w, h) = sheet.size();
-        sheet.clear([0.0; 3]);
         for one in &mut self.all {
-            one.0[2] -= now.step.min(0.25) * 0.14;
-            if one.0[2] < 0.045 {
-                one.0 = [
-                    self.chance.range(-1.0, 1.0),
-                    self.chance.range(-1.0, 1.0),
-                    1.0,
-                ];
+            one.at[2] += now.step.min(0.25) * 2.6;
+            if one.at[2] > 0.5 {
+                one.at = a_place(&mut self.chance, FAR);
             }
         }
-        self.all.sort_by(|a, b| b.0[2].total_cmp(&a.0[2]));
-        let letters = logo::letters();
-        for ([x, y, z], what, turn) in &self.all {
-            let size = h * 0.030 / z;
-            let to = (w / 2.0 + x / z * w * 0.35, h / 2.0 + y / z * h * 0.35);
-            let seen = smooth(1.0, 0.8, *z);
-            let turn = turn * (now.time * 0.5 + x * 9.0).sin();
+        // What is behind others needs no colors then.
+        self.all.sort_by(|a, b| b.at[2].total_cmp(&a.at[2]));
+        self.view.clear(|x, y| {
+            let far = (x - 0.5).hypot(y - 0.5);
+            mix(hex(0x12142c), hex(0x020207), smooth(0.0, 0.6, far))
+        });
+        let middles = look::middles();
+        for Thing {
+            at,
+            what,
+            turn,
+            shift,
+        } in &self.all
+        {
+            let t = now.time + shift * 7.0;
+            let place = Place::at(*at)
+                .turn(1, (t * 0.5).sin() * 0.6 + turn[1] * t * 0.5)
+                .turn(0, (t * 0.37).sin() * 0.35)
+                .turn(2, turn[2] * 0.5);
+            // They come out of the dark.
+            let seen = smooth(FAR, FAR * 0.55, -at[2]);
+            let letters = match -at[2] < FAR * 0.3 {
+                true => &self.letters,
+                false => &self.simple,
+            };
             for (i, letter) in letters.iter().enumerate() {
                 if *what < 3 && i != *what {
                     continue;
                 }
-                // The whole logo is a bit smaller.
-                let (size, middle) = match what {
-                    3 => (size * 0.8, logo::WIDTH / 2.0),
-                    _ => (size, letter.bounds().left() + letter.bounds().width() / 2.0),
+                let place = match what {
+                    3 => place.all(1.15),
+                    _ => place.then(Place::at([-middles[i], 0.0, 0.0])),
                 };
-                let to = put(to.0, to.1, turn, size).pre_translate(-middle, -0.5);
-                sheet.place(letter, &Ink::plain(logo::COLORS[i], seen), to);
+                let look = &self.look;
+                self.view.draw(&letter.clone().placed(&place), |hit| {
+                    mix(hex(0x0b0d20), look.color(hit, i), seen)
+                });
             }
         }
+        self.view.onto(sheet);
     }
 }
 
@@ -368,9 +511,11 @@ impl Bubbles {
     fn new(ask: &Ask) -> Self {
         let mut chance = Chance::new(ask.seed);
         let (w, h) = (ask.wide(), ask.high());
-        let all = (0..11)
+        let count = (11.0 * ask.number("amount")).ceil() as usize;
+        let large = h.min(w) * ask.number("size");
+        let all = (0..count)
             .map(|_| {
-                let r = h.min(w) * chance.range(0.06, 0.155);
+                let r = large * chance.range(0.06, 0.155);
                 let angle = chance.range(0.0, TAU);
                 let speed = h * chance.range(0.05, 0.11);
                 Bubble {
@@ -487,6 +632,8 @@ struct Flurry {
     chance: Chance,
     shift: f32,
     left: f32,
+    streams: usize,
+    tint: Tint,
 }
 
 impl Flurry {
@@ -498,11 +645,11 @@ impl Flurry {
             shift: chance.range(0.0, 1000.0),
             chance,
             left: 0.0,
+            streams: ask.number("streams") as usize,
+            tint: ask.tint(),
         }
     }
 }
-
-const STREAMS: usize = 6;
 
 impl Saver for Flurry {
     fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
@@ -514,11 +661,11 @@ impl Saver for Flurry {
         while self.left > 0.0 {
             self.left -= STEP;
             self.light.fade(0.945);
-            for stream in 0..STREAMS {
-                let phase = stream as f32 / STREAMS as f32 * TAU;
+            for stream in 0..self.streams {
+                let phase = stream as f32 / self.streams as f32 * TAU;
                 let angle = phase + t * 0.9 + (t * 0.37 + phase).sin() * 1.5;
                 let far = 0.05 + 0.03 * (t * 1.3 + phase * 2.0).sin();
-                for _ in 0..11 {
+                for _ in 0..66 / self.streams.max(3) {
                     let c = &mut self.chance;
                     let out = angle + c.range(-0.14, 0.14);
                     let speed = c.range(0.35, 0.62);
@@ -547,7 +694,10 @@ impl Saver for Flurry {
                 (*x, *y) = (*x + *dx * STEP, *y + *dy * STEP);
                 *age += STEP;
                 let hue = t * 0.022 + *stream as f32 * 0.055 + *age * 0.07;
-                let color = scale(hsv(hue, 0.72, 1.0), 0.20 * (1.0 - *age / 2.3).max(0.0));
+                let color = scale(
+                    self.tint.hsv(hue, 0.72, 1.0),
+                    0.20 * (1.0 - *age / 2.3).max(0.0),
+                );
                 let to = |x: f32, y: f32| (w / 2.0 + x * h, h / 2.0 + y * h);
                 self.light.line(to(from.0, from.1), to(*x, *y), color);
             }
@@ -556,7 +706,7 @@ impl Saver for Flurry {
                 w / 2.0 + star.0 * h,
                 h / 2.0 + star.1 * h,
                 h * 0.07,
-                scale(hsv(t * 0.022, 0.5, 1.0), 0.07),
+                scale(self.tint.hsv(t * 0.022, 0.5, 1.0), 0.07),
             );
         }
         self.light.onto(sheet);
@@ -575,6 +725,10 @@ struct Drop {
 struct Rain {
     /// How much of each pixel a character covers
     glyphs: Vec<Vec<f32>>,
+    /// The same, but soft, for the light around them
+    glows: Vec<Vec<f32>>,
+    tint: Tint,
+    is_rainbow: bool,
     wide: usize,
     high: usize,
     drops: Vec<Vec<Drop>>,
@@ -584,9 +738,10 @@ struct Rain {
 impl Rain {
     fn new(ask: &Ask) -> Self {
         let mut chance = Chance::new(ask.seed);
-        let high = ((ask.size.1.min(ask.size.0 * 2) as f32 / 42.0) as usize).max(6);
+        let high = (ask.size.1.min(ask.size.0 * 2) as f32 / 38.0 * ask.number("size")) as usize;
+        let high = high.max(6);
         let wide = (high as f32 * 0.72).round() as usize;
-        let glyphs = "0123456789ABCDEFGHJKLMNPRSTUVXYZ:+*=<>$#%&?;/{}[]~"
+        let glyphs: Vec<Vec<f32>> = "0123456789ABCDEFGHJKLMNPRSTUVXYZ:+*=<>$#%&?;/{}[]~"
             .chars()
             .map(|c| {
                 let mut sheet = Sheet::new(wide as u32, high as u32);
@@ -610,6 +765,7 @@ impl Rain {
                     .collect()
             })
             .collect();
+        let glows = glyphs.iter().map(|g| glow(g, wide, high)).collect();
         let columns = ask.size.0 as usize / wide + 1;
         let lines = ask.high() / high as f32;
         let drops = (0..columns)
@@ -621,12 +777,37 @@ impl Rain {
             .collect();
         Self {
             glyphs,
+            glows,
+            tint: ask.tint(),
+            is_rainbow: ask.choice("color") == "changing",
             wide,
             high,
             drops,
             chance,
         }
     }
+}
+
+/// Light around a character. It ends where the next one begins, so it is none there.
+fn glow(glyph: &[f32], wide: usize, high: usize) -> Vec<f32> {
+    let r = (high as f32 * 0.16).max(1.0);
+    let reach = (r * 2.0) as isize;
+    let of = |x: usize, y: usize| {
+        let (mut sum, mut all) = (0.0, 0.0);
+        for dy in -reach..=reach {
+            for dx in -reach..=reach {
+                let share = (-((dx * dx + dy * dy) as f32) / (r * r)).exp();
+                all += share;
+                let (x, y) = (x as isize + dx, y as isize + dy);
+                let is_in = (0..wide as isize).contains(&x) && (0..high as isize).contains(&y);
+                if is_in {
+                    sum += glyph[y as usize * wide + x as usize] * share;
+                }
+            }
+        }
+        sum / all
+    };
+    (0..wide * high).map(|i| of(i % wide, i / wide)).collect()
 }
 
 fn drop_from(chance: &mut Chance, lines: f32, is_first: bool) -> Drop {
@@ -653,7 +834,9 @@ impl Saver for Rain {
                 }
             }
         }
-        let (glyphs, drops, wide, high) = (&self.glyphs, &self.drops, self.wide, self.high);
+        let (glyphs, glows) = (&self.glyphs, &self.glows);
+        let (drops, wide, high) = (&self.drops, self.wide, self.high);
+        let (tint, is_rainbow) = (self.tint, self.is_rainbow);
         let time = now.time;
         sheet.shade(|x, y| {
             let (x, y) = (x as usize, y as usize);
@@ -676,19 +859,23 @@ impl Saver for Rain {
                 }
             }
             if much == 0.0 {
-                return hex(0x000300);
+                return [0.0; 3];
             }
-            let ink = glyphs[which.min(glyphs.len() - 1)][(y % high) * wide + x % wide];
+            let which = which.min(glyphs.len() - 1);
+            let i = (y % high) * wide + x % wide;
+            let (ink, glow) = (glyphs[which][i], glows[which][i]);
+            let hue = match is_rainbow {
+                true => column as f32 * 0.013 + time * 0.02,
+                false => 0.0,
+            };
+            let bright = tint.hsv(hue, 0.84, 1.0);
+            let much = much.powf(1.3);
             let color = mix(
-                mix(hex(0x003b10), hex(0x22e05a), much * much),
-                hex(0xdcffe4),
+                scale(bright, 0.10 + 0.90 * much),
+                mix(bright, [1.0; 3], 0.85),
                 head,
             );
-            add(
-                mix(hex(0x000300), color, ink),
-                hex(0x0b5a20),
-                (much * 0.10 + head * 0.16) * 0.8,
-            )
+            add(scale(color, ink), bright, glow * (much * 0.55 + head * 1.1))
         });
     }
 }
@@ -708,11 +895,13 @@ struct Life {
     counts: VecDeque<usize>,
     round: u32,
     chance: Chance,
+    tint: Tint,
 }
 
 impl Life {
     fn new(ask: &Ask) -> Self {
-        let high = 64.min(ask.size.1 as usize / 3).max(4);
+        let high = (64.0 / ask.number("size")) as usize;
+        let high = high.min(ask.size.1 as usize / 3).max(4);
         let size = ask.high() / high as f32;
         let wide = ((ask.wide() / size).ceil() as usize).max(4);
         let mut life = Self {
@@ -725,6 +914,7 @@ impl Life {
             counts: VecDeque::new(),
             round: 0,
             chance: Chance::new(ask.seed),
+            tint: ask.tint(),
         };
         life.seed();
         life
@@ -794,6 +984,7 @@ impl Saver for Life {
         }
         let (size, wide, high) = (self.size, self.wide, self.high);
         let (cells, seen, hue) = (&self.cells, &self.seen, self.round as f32 * 0.21 + 0.42);
+        let tint = self.tint;
         sheet.shade(|x, y| {
             let (cx, cy) = (
                 ((x / size) as usize).min(wide - 1),
@@ -810,11 +1001,11 @@ impl Saver for Life {
             let back = hex(0x0a0b14);
             let dark = mix(back, hex(0x151726), inside);
             let age = (f32::from(cells[i]) / 40.0).min(1.0);
-            let young = hsv(hue, 0.55, 1.0);
-            let old = hsv(hue + 0.28, 0.80, 0.80);
+            let young = tint.hsv(hue, 0.55, 1.0);
+            let old = tint.hsv(hue + 0.28, 0.80, 0.80);
             let color = match cells[i] > 0 {
                 true => mix(young, old, age.sqrt()),
-                false => hsv(hue + 0.34, 0.85, 0.55),
+                false => tint.hsv(hue + 0.34, 0.85, 0.55),
             };
             mix(dark, color, inside * seen[i])
         });
@@ -831,6 +1022,7 @@ struct Attractor {
     part: f32,
     hue: f32,
     chance: Chance,
+    tint: Tint,
 }
 
 /// Those that look good
@@ -893,6 +1085,7 @@ impl Attractor {
             part: 0.0,
             hue: chance.one(),
             chance,
+            tint: ask.tint(),
         }
     }
 }
@@ -918,7 +1111,7 @@ impl Saver for Attractor {
         let (mut x, mut y) = (self.chance.range(-0.5, 0.5), self.chance.range(-0.5, 0.5));
         let base = self.hue + now.time * 0.006;
         let inks = [0, 1, 2, 3, 4, 5, 6, 7].map(|i| {
-            let color = hsv(base + i as f32 * 0.055, 0.62, 1.0);
+            let color = self.tint.hsv(base + i as f32 * 0.055, 0.62, 1.0);
             scale(color, much * (step * 60.0).min(4.0))
         });
         for i in 0..count {
@@ -962,7 +1155,10 @@ struct Fireworks {
     sparks: Vec<Spark>,
     wait: f32,
     chance: Chance,
-    flash: (Color, f32),
+    /// Where it was bright a moment ago
+    flash: ((f32, f32), Color, f32),
+    often: f32,
+    tint: Tint,
 }
 
 impl Fireworks {
@@ -973,70 +1169,84 @@ impl Fireworks {
             sparks: Vec::new(),
             wait: 0.0,
             chance: Chance::new(ask.seed),
-            flash: ([0.0; 3], 0.0),
+            flash: ((0.0, 0.0), [0.0; 3], 0.0),
+            often: ask.number("amount"),
+            tint: ask.tint(),
         }
     }
 
     fn burst(&mut self, at: (f32, f32)) {
+        let tint = self.tint;
         let c = &mut self.chance;
         let hue = c.one();
-        let (one, two) = (hsv(hue, 0.75, 1.0), hsv(hue + c.range(0.1, 0.5), 0.75, 1.0));
-        let kind = [0, 2, 2, 3, 3, 4, 5, 5, 1][c.below(9)];
-        let count = if kind == 3 { 90 } else { 190 };
-        let size = c.range(0.26, 0.46);
-        let tilt = c.range(0.25, 0.8);
+        let one = tint.hsv(hue, 0.80, 1.0);
+        let two = tint.hsv(hue + c.range(0.15, 0.5), 0.75, 1.0);
+        let gold = match tint {
+            Tint::All => hex(0xffb950),
+            _ => one,
+        };
+        // A ball, one in another, a willow, one that crackles, a ring around a ball, a palm, a heart
+        let kind = [0, 0, 1, 1, 2, 2, 3, 4, 4, 5, 6][c.below(11)];
+        let count = match kind {
+            5 => 190,
+            6 => 130,
+            _ => 300,
+        };
+        let size = c.range(0.36, 0.62);
+        let (tilt, turn) = (c.range(0.2, 0.5), c.range(-0.6, 0.6));
+        let (sin, cos) = turn.sin_cos();
+        let arms: [f32; 9] = [0.0; 9].map(|_: f32| c.range(-0.12, 0.12));
         for i in 0..count {
-            let angle = i as f32 / count as f32 * TAU;
-            let speed = match kind {
-                // A ring, a heart, a ball, a willow
-                0 => size,
-                1 => 0.0,
-                _ => size * c.one().powf(0.4),
-            };
-            let (x, y) = (angle.cos() * speed, angle.sin() * speed);
-            let way = match kind {
-                0 => (x, y * tilt),
-                1 => {
+            // Spread evenly over a ball, which is why there are more at its edge
+            let up = 1.0 - 2.0 * (i as f32 + 0.5) / count as f32;
+            let angle = i as f32 * 2.399_963;
+            let flat = (1.0 - up * up).sqrt();
+            let uneven = c.range(0.94, 1.03);
+            let mut way = (angle.cos() * flat * uneven, up * uneven);
+            let (mut color, mut life) = (one, c.range(1.9, 2.7));
+            match kind {
+                1 if i % 3 == 0 => {
+                    way = (way.0 * 0.48, way.1 * 0.48);
+                    color = two;
+                }
+                2 => (color, life) = (gold, c.range(2.8, 4.0)),
+                4 if i % 3 == 0 => {
+                    // The ring
+                    let angle = i as f32 / count as f32 * TAU;
+                    let (x, y) = (angle.cos() * 1.25, angle.sin() * 1.25 * tilt);
+                    way = (x * cos - y * sin, x * sin + y * cos);
+                    color = two;
+                }
+                4 => way = (way.0 * 0.6, way.1 * 0.6),
+                5 => {
+                    // A few thick arms
+                    let arm = i % 9;
+                    let angle = arm as f32 / 9.0 * TAU + arms[arm] + c.range(-0.05, 0.05);
+                    let far = c.range(0.55, 1.1);
+                    way = (angle.cos() * far, angle.sin() * far);
+                    (color, life) = (gold, c.range(2.0, 3.0));
+                }
+                6 => {
+                    let angle = i as f32 / count as f32 * TAU;
                     let (s, k) = angle.sin_cos();
                     let y = 13.0 * k
                         - 5.0 * (2.0 * angle).cos()
                         - 2.0 * (3.0 * angle).cos()
                         - (4.0 * angle).cos();
-                    (16.0 * s.powi(3) * size / 17.0, -y * size / 17.0)
+                    way = (16.0 * s.powi(3) / 17.0, -y / 17.0);
                 }
-                _ => (x, y),
-            };
-            // Two balls, one in the other
-            let way = if kind == 5 && i % 3 == 0 {
-                (way.0 * 0.45, way.1 * 0.45)
-            } else {
-                way
-            };
-            let is_second = if kind == 2 {
-                speed < size * 0.55
-            } else {
-                i % 2 == 0
-            };
+                _ => {}
+            }
             self.sparks.push(Spark {
                 at,
-                way,
-                color: match kind {
-                    3 => hex(0xffc35a),
-                    5 if i % 3 == 0 => two,
-                    5 => one,
-                    _ if is_second => two,
-                    _ => one,
-                },
+                way: (way.0 * size, way.1 * size),
+                color,
                 age: 0.0,
-                life: if kind == 3 {
-                    c.range(2.0, 3.2)
-                } else {
-                    c.range(1.1, 2.0)
-                },
-                twinkles: kind == 4,
+                life,
+                twinkles: kind == 3,
             });
         }
-        self.flash = (one, 1.0);
+        self.flash = (at, mix(one, [1.0; 3], 0.3), 1.0);
     }
 }
 
@@ -1049,11 +1259,11 @@ impl Saver for Fireworks {
         while more > 0.0 {
             let step = more.min(1.0 / 60.0);
             more -= 1.0 / 60.0;
-            self.light.fade((-step * 3.4).exp());
+            self.light.fade((-step * 2.1).exp());
             self.wait -= step;
             if self.wait < 0.0 {
                 let c = &mut self.chance;
-                self.wait = if c.is(0.35) { 0.10 } else { c.range(0.35, 1.1) };
+                self.wait = if c.is(0.35) { 0.10 } else { c.range(0.5, 1.5) } / self.often;
                 self.rockets.push(Rocket {
                     at: (c.range(0.15, 0.85) * wide, shore),
                     way: (c.range(-0.07, 0.07), -c.range(0.70, 0.95)),
@@ -1080,13 +1290,14 @@ impl Saver for Fireworks {
             bursts.into_iter().for_each(|at| self.burst(at));
             for spark in &mut self.sparks {
                 spark.age += step;
-                let slow = (-step * 1.7).exp();
-                spark.way = (spark.way.0 * slow, spark.way.1 * slow + step * 0.10);
+                let slow = (-step * 1.35).exp();
+                spark.way = (spark.way.0 * slow, spark.way.1 * slow + step * 0.12);
                 let from = spark.at;
                 spark.at = (from.0 + spark.way.0 * step, from.1 + spark.way.1 * step);
-                let mut much = (1.0 - spark.age / spark.life).max(0.0) * 1.3;
+                let old = (spark.age / spark.life).min(1.0);
+                let mut much = (1.0 - old * old) * 0.85;
                 if spark.twinkles && spark.age > spark.life * 0.4 {
-                    much *= if self.chance.is(0.3) { 2.6 } else { 0.1 };
+                    much *= if self.chance.is(0.25) { 4.0 } else { 0.1 };
                 }
                 let color = mix([1.0; 3], spark.color, smooth(0.0, 0.25, spark.age));
                 self.light.line(
@@ -1094,12 +1305,17 @@ impl Saver for Fireworks {
                     (spark.at.0 * h, spark.at.1 * h),
                     scale(color, much),
                 );
+                // Each is a small ball of light, and not only a line.
+                let r = h * 0.0030 * (1.0 - old * 0.5);
+                let (x, y) = (spark.at.0 * h, spark.at.1 * h);
+                self.light.spot(x, y, r, scale(color, much * 0.55));
             }
             self.sparks.retain(|s| s.age < s.life);
-            self.flash.1 *= (-step * 4.0).exp();
+            self.flash.2 *= (-step * 3.0).exp();
         }
         let light = &self.light;
-        let flash = scale(self.flash.0, self.flash.1 * 0.055);
+        let (at, color, much) = self.flash;
+        let flash = scale(color, much * 0.05);
         let time = now.time;
         sheet.shade(|x, y| {
             let v = y / h;
@@ -1110,6 +1326,9 @@ impl Saver for Fireworks {
             if v < land {
                 let star = crate::noise::at((x / h * 520.0) as i32, (v * 520.0) as i32, 3);
                 let sky = add(sky, [1.0; 3], smooth(0.9982, 1.0, star) * 0.5 * (1.0 - v));
+                // The smoke and the air around it
+                let near = (-((u - at.0).powi(2) + (v - at.1).powi(2)) * 22.0).exp();
+                let sky = add(sky, color, near * much * 0.30);
                 return add(add(sky, flash, 1.0), Light::seen(light.at(x, y)), 1.0);
             }
             if v < shore {
@@ -1151,6 +1370,9 @@ struct Cards {
     chance: Chance,
     is_new: bool,
     left: f32,
+    table: (Color, Color),
+    /// What is below all cards, if they leave nothing behind
+    clean: Option<tiny_skia::Pixmap>,
 }
 
 /// In the middle, and 1 high
@@ -1266,9 +1488,29 @@ fn face(which: usize, wide: f32) -> tiny_skia::Pixmap {
 
 impl Cards {
     fn new(ask: &Ask) -> Self {
-        let wide = (ask.high() * 0.155).min(ask.wide() * 0.2).max(4.0);
+        let size = ask.number("size");
+        let wide = (ask.high() * 0.165 * size).min(ask.wide() * 0.2).max(4.0);
+        // Those of the game, or our simple ones
+        let high = (wide * 384.0 / 284.0).round();
+        let of = |i: usize| {
+            let suit = ["hearts", "diamonds", "spades", "clubs"][i / 13];
+            let rank = [
+                "a", "2", "3", "4", "5", "6", "7", "8", "9", "10", "j", "q", "k",
+            ][i % 13];
+            let own = ask.piece(&format!("card:{suit}-{rank}"), high);
+            own.unwrap_or_else(|| face(i, wide))
+        };
+        let table = match &*ask.choice("table") {
+            "blue" => (0x1f66b8, 0x0b2c5e),
+            "red" => (0xa8243a, 0x4f0c1c),
+            "violet" => (0x6a3fb0, 0x2c1656),
+            "black" => (0x34363d, 0x0d0e12),
+            _ => (0x0c8a4a, 0x045a2e),
+        };
         Self {
-            faces: (0..52).map(|i| face(i, wide)).collect(),
+            table: (hex(table.0), hex(table.1)),
+            clean: (!ask.is("trail")).then(|| ask.sheet().map),
+            faces: (0..52).map(of).collect(),
             flying: Vec::new(),
             order: Vec::new(),
             wait: 0.0,
@@ -1297,10 +1539,11 @@ impl Saver for Cards {
         let (w, h) = sheet.size();
         if self.is_new || (self.order.is_empty() && self.flying.is_empty()) {
             self.is_new = false;
+            let table = self.table;
             sheet.shade(|x, y| {
                 let far = (x / w - 0.5).hypot(y / h - 0.5);
                 let felt = crate::noise::at(x as i32, y as i32, 2) * 0.03;
-                scale(mix(hex(0x0c8a4a), hex(0x045a2e), far * 1.2), 1.0 - felt)
+                scale(mix(table.0, table.1, far * 1.2), 1.0 - felt)
             });
             // Kings are on top, so they go first.
             self.order = (0..13)
@@ -1310,6 +1553,12 @@ impl Saver for Cards {
                 self.put(sheet, which, self.pile(which / 13, w));
             }
             self.wait = 1.2;
+            if let Some(clean) = &mut self.clean {
+                clean.data_mut().copy_from_slice(sheet.map.data());
+            }
+        }
+        if let Some(clean) = &self.clean {
+            sheet.map.data_mut().copy_from_slice(clean.data());
         }
         self.left = (self.left + now.step).min(0.2);
         const STEP: f32 = 1.0 / 60.0;
@@ -1326,6 +1575,20 @@ impl Saver for Cards {
                 let at = self.pile(which / 13, w);
                 if which % 13 > 0 {
                     self.put(sheet, which - 1, at);
+                }
+                if let Some(mut clean) = self.clean.take() {
+                    let below = self.faces[which - usize::from(which % 13 > 0)].as_ref();
+                    let to = Transform::from_translate(at.0.round(), at.1.round());
+                    let paint = PixmapPaint::default();
+                    if which % 13 > 0 {
+                        clean.draw_pixmap(0, 0, below, &paint, to, None);
+                    } else if let Some(hole) = rounded(0.0, 0.0, wide, high, wide * 0.07) {
+                        // An empty place
+                        let ink = Ink::plain(mix(self.table.1, [0.0; 3], 0.35), 1.0);
+                        let whole = tiny_skia::FillRule::Winding;
+                        clean.fill_path(&hole, &ink.0, whole, to, None);
+                    }
+                    self.clean = Some(clean);
                 }
                 let c = &mut self.chance;
                 let side = if c.is(0.8) { -1.0 } else { 1.0 };
@@ -1345,10 +1608,17 @@ impl Saver for Cards {
                 }
             }
             flying.retain(|c| c.at.0 > -wide && c.at.0 < w);
-            for card in &flying {
-                self.put(sheet, card.which, card.at);
+            if self.clean.is_none() {
+                for card in &flying {
+                    self.put(sheet, card.which, card.at);
+                }
             }
             self.flying = flying;
+        }
+        if self.clean.is_some() {
+            for card in &self.flying {
+                self.put(sheet, card.which, card.at);
+            }
         }
     }
 }

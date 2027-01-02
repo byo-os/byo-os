@@ -1920,6 +1920,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "Folder berisi gambar untuk screen saver “Gambar”. Jika kosong, folder gambar Anda."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Yang Anda ubah pada screen saver, seperti “pipes.speed=1.5”."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "Matikan layar setelah tidak aktif selama jumlah menit ini. Dengan 0, layar tetap menyala."
 

@@ -1,7 +1,5 @@
 //! The pictures of what one plays with: those of Nudge where they are installed, and our own drawings for
 //! all others.
-//!
-//! The same file is in `apps/solitaire` and `apps/minefield`.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};

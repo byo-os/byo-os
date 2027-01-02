@@ -1928,6 +1928,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "Папка с изображениями для заставки «Изображения». Если пусто, ваша папка изображений."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Что вы изменили в заставках, например «pipes.speed=1.5»."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "Выключать монитор после стольких минут бездействия. При значении 0 он остается включенным."
 
