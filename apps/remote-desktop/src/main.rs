@@ -67,6 +67,8 @@ pub struct Draft {
     pub address: String,
     pub port: String,
     pub problem: String,
+    /// Addresses that it could be, and what else these are called
+    pub known: Vec<(String, String)>,
 }
 
 pub struct App {
@@ -292,12 +294,26 @@ impl App {
             address: computer.address.clone(),
             port: computer.port.map_or(String::new(), |p| p.to_string()),
             problem: String::new(),
+            known: self.known_addresses(),
             computer,
         };
         self.page(|page| draw::sheet(&draft, page));
         self.draft = Some(draft);
         self.draw();
         self.page(|page| page.focus("in-address", ""));
+    }
+
+    /// Those of computers in our list and in that of Remote Apps, which also has those of `~/.ssh/config`
+    fn known_addresses(&self) -> Vec<(String, String)> {
+        let own = self.computers.all.iter();
+        let own = own.map(|c| (c.address.clone(), c.name.clone()));
+        let mut known: Vec<(String, String)> = Vec::new();
+        for (address, name) in own.chain(self.devices.addresses()) {
+            if computers::is_address(&address) && !known.iter().any(|k| k.0 == address) {
+                known.push((address, name));
+            }
+        }
+        known
     }
 
     fn end_draft(&mut self) {
@@ -621,7 +637,7 @@ impl App {
         };
         match (id, kind) {
             ("in-name", "input") => value.clone_into(&mut draft.name),
-            ("in-address", "input") => value.clone_into(&mut draft.address),
+            ("in-address", "input" | "change") => value.clone_into(&mut draft.address),
             ("in-port", "input") => value.clone_into(&mut draft.port),
             ("in-kind", "change") => {
                 draft.computer.kind = Kind::from_name(value);
