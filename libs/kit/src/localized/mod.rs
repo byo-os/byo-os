@@ -595,7 +595,7 @@ mod tests {
         std::fs::create_dir(&next).unwrap();
         let more = "msgid \"Cancel\"\nmsgstr \"キャンセル\"\n\nmsgid \"Save\"\nmsgstr \"保存\"\n";
         std::fs::write(next.join("common.po"), more).unwrap();
-        let mut said = |wanted: &[&str]| {
+        let said = |wanted: &[&str]| {
             let wanted: Vec<String> = wanted.iter().map(|l| (*l).to_owned()).collect();
             HERE.set(Some(Arc::new(Language::choose(&wanted, &folder))));
             [tr!("Cancel"), tr!("Save")]

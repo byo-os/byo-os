@@ -91,6 +91,11 @@ msgstr "App accent colours"
 msgid "Colorful toolbar icons"
 msgstr "Colourful toolbar icons"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "Differentiate without colour"
+
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/undo.rs
 msgid "Dialogs"
@@ -146,6 +151,11 @@ msgstr "open close minimize minimise effects zoom fade glass outlines title bar 
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "colour blind blindness shapes status lights accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "size of the background fill fit center tile stretch"
 msgstr "size of the background fill fit center centre tile stretch"
 
@@ -192,6 +202,10 @@ msgstr "hdr brighter than white xdr edr wide gamut colors colours videos"
 msgid "Their size and color can’t be changed"
 msgstr "Their size and colour can’t be changed"
 
+#: apps/preferences/src/privacy.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "It can have text rewritten, translated and summarised by the provider you’ve chosen in Settings."
+
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Press the space bar twice to insert a full stop"
@@ -207,6 +221,10 @@ msgstr "Toolbar Icon Colours"
 #: apps/preferences/src/undo.rs
 msgid "App Accent Colors"
 msgstr "App Accent Colours"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "Differentiate Without Colour"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Color"

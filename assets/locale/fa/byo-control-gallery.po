@@ -117,6 +117,119 @@ msgstr "پیشرفت"
 msgid "Nobody knows how long"
 msgstr "مدت نامعلوم"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "نشانگر فعالیت"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "پیچ‌ها"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "بلندی صدا"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "تعادل"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "چراغ‌ها، پیوندها و راهنما"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "چراغ‌های وضعیت"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "کند"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "ناموفق"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "پیوندها"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "بازدیدشده"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "اصطلاح"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "دکمهٔ راهنما"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "عدد"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "واحد پول"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "حسابداری"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "درصد"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "با قالب"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "شمارهٔ کارت"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "نشانی IP"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "نشانی MAC"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "شماره‌سریال"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "با گزینه‌ها"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "جعبهٔ ترکیبی"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "فیلد نشانه‌ها"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "معمولی"
@@ -263,6 +376,32 @@ msgid "Show…"
 msgstr "نمایش…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "نقشه"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "برنامهٔ کار"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "ثابت"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "بی‌صدا"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "ساختمان‌های سه‌بعدی"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "مکان"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "ناهار"
 
@@ -282,6 +421,10 @@ msgstr "دکمه‌ها"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "فهرست‌ها"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "نقشه"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

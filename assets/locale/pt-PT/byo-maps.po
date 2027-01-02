@@ -22,63 +22,6 @@ msgstr "A obter direções…"
 msgid "Nothing was sent"
 msgstr "Nada foi enviado"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}, um servidor gerido pela OpenStreetMap Foundation"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}, um servidor gerido pela FOSSGIS, uma associação alemã do OpenStreetMap. Regista os pedidos"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "Pesquisar online?"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "Obter direções online?"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "“{text}” é enviado para {server}. Nada é enviado até concordar."
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "“{text}” e, aproximadamente, a parte do mapa que está a ver são enviados para {server}. Nada é enviado até concordar."
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "Esta localização exata é enviada para {server}. Nada é enviado até concordar."
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "O ponto de partida e o destino exatos são enviados para {server}. Nada é enviado até concordar."
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "A localização exata de {count} local é enviada para {server}. Nada é enviado até concordar."
-msgstr[1] "As localizações exatas dos {count} locais são enviadas para {server}. Nada é enviado até concordar."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "Se concordar, as pesquisas posteriores também são enviadas para este servidor, bem como a localização exata no caso de “O que há aqui?”. Cada pedido inclui os seus idiomas, a parte do mapa em graus inteiros, o nome desta app e o endereço IP do computador. Nada é enviado enquanto escreve."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "Se concordar, os locais das direções posteriores também são enviados para este servidor. Cada pedido inclui o modo de deslocação, o nome desta app e o endereço IP do computador. Os nomes dos locais não são enviados."
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "Pesquisar"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "Obter direções"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "Adicionar aos favoritos"
@@ -133,6 +76,10 @@ msgstr "Edifícios"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "Etiquetas"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Obter direções"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -296,10 +243,6 @@ msgid "End Navigation"
 msgstr "Terminar navegação"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "Bússola"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "O que há aqui?"
 
@@ -335,66 +278,6 @@ msgstr "O servidor enviou uma resposta inválida"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "Não é possível guardar os seus locais"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} pés"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} m"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} mi"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} km"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} min"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} h"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} h {minutes} min"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "Não é possível contactar o servidor de mapas"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "O servidor de mapas está ocupado"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "O servidor de mapas recusou o acesso a esta app"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "A sua localização não está disponível para esta app neste sistema"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "Não é possível determinar a sua localização"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "Esta app não tem permissão para utilizar a sua localização"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "Para encontrar a sua localização é necessário o GeoClue, que não está instalado ou não funciona"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "O mapa padrão não está disponível, pelo que é mostrado o mapa clássico"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -497,171 +380,6 @@ msgstr "Direções online"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "Envia localizações exatas para um servidor"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "Aeroporto"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "Aeródromo"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "Estação"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "Terminal rodoviário"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "Ferry"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "Hospital"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "Museu"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "Castelo"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "Monumento"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "Atração"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "Miradouro"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "Estádio"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "Teatro"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "Montanha"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "Paragem de autocarro"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "Paragem de elétrico"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "Biblioteca"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "Edifício público"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "Local de culto"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "Escola"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "Polícia"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "Quartel de bombeiros"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "Farmácia"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "Médico"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "Cinema"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "Galeria de arte"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "Hotel"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "Restaurante"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "Café"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "Bar"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "Mercearia"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "Loja"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "Correios"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "Banco"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "Posto de combustível"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "Estacionamento"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "Desporto"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "Natação"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "Parque infantil"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -936,29 +654,228 @@ msgstr "Nenhum percurso encontrado"
 msgid "The route is too long for the server"
 msgstr "O percurso é demasiado longo para o servidor"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "O endereço do servidor não é encriptado"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}, um servidor gerido pela OpenStreetMap Foundation"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "Não é possível contactar o servidor"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}, um servidor gerido pela FOSSGIS, uma associação alemã do OpenStreetMap. Regista os pedidos"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "O servidor já não está neste endereço"
+#~ msgid "Search online?"
+#~ msgstr "Pesquisar online?"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "O servidor recusou o acesso a esta app"
+#~ msgid "Get directions online?"
+#~ msgstr "Obter direções online?"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "O servidor está ocupado. Tente novamente mais tarde."
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "“{text}” é enviado para {server}. Nada é enviado até concordar."
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "O servidor comunicou um erro ({status})"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "“{text}” e, aproximadamente, a parte do mapa que está a ver são enviados para {server}. Nada é enviado até concordar."
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Esta localização exata é enviada para {server}. Nada é enviado até concordar."
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "O ponto de partida e o destino exatos são enviados para {server}. Nada é enviado até concordar."
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "A localização exata de {count} local é enviada para {server}. Nada é enviado até concordar."
+#~ msgstr[1] "As localizações exatas dos {count} locais são enviadas para {server}. Nada é enviado até concordar."
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "Se concordar, as pesquisas posteriores também são enviadas para este servidor, bem como a localização exata no caso de “O que há aqui?”. Cada pedido inclui os seus idiomas, a parte do mapa em graus inteiros, o nome desta app e o endereço IP do computador. Nada é enviado enquanto escreve."
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "Se concordar, os locais das direções posteriores também são enviados para este servidor. Cada pedido inclui o modo de deslocação, o nome desta app e o endereço IP do computador. Os nomes dos locais não são enviados."
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "Pesquisar"
+
+#~ msgid "Compass"
+#~ msgstr "Bússola"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} pés"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} m"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} mi"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} km"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} min"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} h"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} h {minutes} min"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "Não é possível contactar o servidor de mapas"
+
+#~ msgid "The map server is busy"
+#~ msgstr "O servidor de mapas está ocupado"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "O servidor de mapas recusou o acesso a esta app"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "A sua localização não está disponível para esta app neste sistema"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "Não é possível determinar a sua localização"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "Esta app não tem permissão para utilizar a sua localização"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "Para encontrar a sua localização é necessário o GeoClue, que não está instalado ou não funciona"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "O mapa padrão não está disponível, pelo que é mostrado o mapa clássico"
+
+#~ msgid "Airport"
+#~ msgstr "Aeroporto"
+
+#~ msgid "Airfield"
+#~ msgstr "Aeródromo"
+
+#~ msgid "Station"
+#~ msgstr "Estação"
+
+#~ msgid "Bus station"
+#~ msgstr "Terminal rodoviário"
+
+#~ msgid "Ferry"
+#~ msgstr "Ferry"
+
+#~ msgid "Hospital"
+#~ msgstr "Hospital"
+
+#~ msgid "Museum"
+#~ msgstr "Museu"
+
+#~ msgid "Castle"
+#~ msgstr "Castelo"
+
+#~ msgid "Monument"
+#~ msgstr "Monumento"
+
+#~ msgid "Attraction"
+#~ msgstr "Atração"
+
+#~ msgid "Viewpoint"
+#~ msgstr "Miradouro"
+
+#~ msgid "Stadium"
+#~ msgstr "Estádio"
+
+#~ msgid "Theater"
+#~ msgstr "Teatro"
+
+#~ msgid "Mountain"
+#~ msgstr "Montanha"
+
+#~ msgid "Bus stop"
+#~ msgstr "Paragem de autocarro"
+
+#~ msgid "Tram stop"
+#~ msgstr "Paragem de elétrico"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "Biblioteca"
+
+#~ msgid "Government building"
+#~ msgstr "Edifício público"
+
+#~ msgid "Place of worship"
+#~ msgstr "Local de culto"
+
+#~ msgid "School"
+#~ msgstr "Escola"
+
+#~ msgid "Police"
+#~ msgstr "Polícia"
+
+#~ msgid "Fire station"
+#~ msgstr "Quartel de bombeiros"
+
+#~ msgid "Pharmacy"
+#~ msgstr "Farmácia"
+
+#~ msgid "Doctor"
+#~ msgstr "Médico"
+
+#~ msgid "Movie theater"
+#~ msgstr "Cinema"
+
+#~ msgid "Art gallery"
+#~ msgstr "Galeria de arte"
+
+#~ msgid "Hotel"
+#~ msgstr "Hotel"
+
+#~ msgid "Restaurant"
+#~ msgstr "Restaurante"
+
+#~ msgid "Café"
+#~ msgstr "Café"
+
+#~ msgid "Bar"
+#~ msgstr "Bar"
+
+#~ msgid "Groceries"
+#~ msgstr "Mercearia"
+
+#~ msgid "Shop"
+#~ msgstr "Loja"
+
+#~ msgid "Post office"
+#~ msgstr "Correios"
+
+#~ msgid "Bank"
+#~ msgstr "Banco"
+
+#~ msgid "Gas station"
+#~ msgstr "Posto de combustível"
+
+#~ msgid "Parking"
+#~ msgstr "Estacionamento"
+
+#~ msgid "Sports"
+#~ msgstr "Desporto"
+
+#~ msgid "Swimming"
+#~ msgstr "Natação"
+
+#~ msgid "Playground"
+#~ msgstr "Parque infantil"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "O endereço do servidor não é encriptado"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "Não é possível contactar o servidor"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "O servidor já não está neste endereço"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "O servidor recusou o acesso a esta app"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "O servidor está ocupado. Tente novamente mais tarde."
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "O servidor comunicou um erro ({status})"
 
 #~ msgid "Standard"
 #~ msgstr "Padrão"

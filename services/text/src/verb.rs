@@ -29,7 +29,7 @@ pub enum Side {
 }
 
 /// Letters that are read from the right, such as Hebrew, Arabic, Syriac and N’Ko
-fn is_from_right(c: char) -> bool {
+pub fn is_from_right(c: char) -> bool {
     matches!(c as u32,
         0x0590..=0x08ff | 0xfb1d..=0xfdff | 0xfe70..=0xfeff | 0x1_0800..=0x1_0fff | 0x1_e800..=0x1_efff
         | 0x200f | 0x202b | 0x202e | 0x2067)

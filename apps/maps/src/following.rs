@@ -6,8 +6,8 @@ use byo_kit::tr;
 use super::{ASTRAY, Asked, CLOSE, Maps, VAGUE, from_here};
 use crate::follow::Position;
 use crate::geo::{Camera, Place, Wanted};
-use crate::web::Spot;
-use crate::{geo, locate, web};
+use crate::search::Spot;
+use crate::{geo, locate, search, web};
 
 impl Maps {
     pub(super) fn follow(&mut self) -> bool {
@@ -48,8 +48,8 @@ impl Maps {
             return;
         };
         self.selected = Some(i);
-        let zoom = self.mover.camera.zoom.max(CLOSE);
-        self.mover.look_at(Camera::at(place, zoom));
+        let zoom = self.map.mover.camera.zoom.max(CLOSE);
+        self.map.mover.look_at(Camera::at(place, zoom));
         self.draw();
     }
 
@@ -73,14 +73,14 @@ impl Maps {
         match found {
             Ok(found) => {
                 // If someone looks at something else, the map stays there.
-                let can_see = |place: Place| self.mover.shows(place.point());
+                let can_see = |place: Place| self.map.mover.shows(place.point());
                 let goes_along =
                     found.accuracy <= VAGUE && self.here.is_none_or(|h| can_see(h.place));
                 self.here = Some(found);
                 self.arrived(found);
                 if goes_along {
-                    let zoom = self.mover.camera.zoom.max(CLOSE);
-                    self.mover.look_at(Camera::at(found.place, zoom));
+                    let zoom = self.map.mover.camera.zoom.max(CLOSE);
+                    self.map.mover.look_at(Camera::at(found.place, zoom));
                 }
             }
             Err(why) => {
@@ -166,7 +166,7 @@ impl Maps {
         while self.back() {}
     }
 
-    pub(super) fn answer(&mut self, answer: web::Answer) {
+    pub(super) fn answer(&mut self, answer: search::Answer) {
         let Some((_, asked)) = self.asked.take_if(|(id, _)| *id == answer.id) else {
             return;
         };
@@ -174,12 +174,12 @@ impl Maps {
         let result = answer.result.and_then(|data| {
             match asked {
                 Asked::Search(end) => {
-                    let spots = web::read_places(&data).ok_or(broken)?;
+                    let spots = search::read_places(&data).ok_or(broken)?;
                     self.asks_end = end;
                     self.found(spots);
                 }
                 Asked::What(place) => {
-                    let spot = web::read_reverse(&data).unwrap_or_else(|| Spot::at(place));
+                    let spot = search::read_reverse(&data).unwrap_or_else(|| Spot::at(place));
                     // What was found can be a whole street, but someone wants to know about this.
                     let spot = Spot {
                         place,
@@ -212,8 +212,8 @@ impl Maps {
             Ok(found) => {
                 self.note.clear();
                 self.here = Some(found);
-                let zoom = self.mover.camera.zoom.max(CLOSE - 1.0);
-                self.mover.look_at(Camera::at(found.place, zoom));
+                let zoom = self.map.mover.camera.zoom.max(CLOSE - 1.0);
+                self.map.mover.look_at(Camera::at(found.place, zoom));
                 if self.is_routing && self.ends[0].is_none() {
                     self.set_end(0, from_here(found.place));
                 }
@@ -250,7 +250,7 @@ impl Maps {
     }
 
     pub(super) fn store(&mut self) {
-        let camera = self.mover.seen();
+        let camera = self.map.mover.seen();
         self.saved.last = Some((camera.place(), camera.zoom));
         let Some(path) = &self.path else {
             return;
@@ -290,7 +290,7 @@ impl Maps {
             val("parent", "w"),
             val("title", &*spot.name),
             val("text", text),
-            val("url", spot.place.web_link(self.mover.camera.zoom)),
+            val("url", spot.place.web_link(self.map.mover.camera.zoom)),
         ];
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
         self.page(|page| page.put("share", "share", &props));
@@ -300,8 +300,7 @@ impl Maps {
         let Some(opener) = self.opener.clone() else {
             return false;
         };
-        self.requests += 1;
-        let (seq, url) = (self.requests, [val("url", url)]);
+        let (seq, url) = (self.map.number(), [val("url", url)]);
         self.out.batch(|em| em.request("open", seq, &opener, &url));
         true
     }
@@ -313,7 +312,9 @@ impl Maps {
         match geo::read_link(text) {
             Some(Wanted::At(place, zoom)) => {
                 self.chosen = Some(Spot::at(place));
-                self.mover.look_at(Camera::at(place, zoom.unwrap_or(CLOSE)));
+                self.map
+                    .mover
+                    .look_at(Camera::at(place, zoom.unwrap_or(CLOSE)));
                 self.draw();
             }
             Some(Wanted::Search(text)) => self.search_for(&text),

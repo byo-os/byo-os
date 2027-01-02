@@ -1,35 +1,13 @@
 //! Maps of OpenStreetMap. See MAPS.md for what is sent to whom.
 
 mod asking;
-mod cache;
-mod canvas;
-mod consent;
 mod draw;
 mod follow;
 mod following;
-mod geo;
-mod gpu;
-mod handover;
-mod labels;
-mod line;
-mod loader;
-mod locate;
-mod mesh;
-mod motion;
-mod mvt;
-mod paint;
-mod painters;
 mod panel;
 mod places;
-mod saved;
 mod scene;
 mod settings;
-mod shapes;
-mod skyline;
-mod solid;
-mod stage;
-mod style;
-mod tiles;
 mod web;
 
 use std::cell::Cell;
@@ -50,67 +28,44 @@ use byo_kit::settings::{Heard, Settings};
 use byo_kit::{tr, tr_later, tr_now};
 
 use byo_kit::consent as question;
-use canvas::Canvas;
-use consent::{Consent, Service};
+use byo_map::chrome::COMPASS;
+use byo_map::consent::{Consent, Service};
+use byo_map::gpu::Devices;
+use byo_map::hands::{self, Did, Hands};
+use byo_map::ids::Ids;
+use byo_map::loader::{Loader, News};
+use byo_map::map::{Change, Map, Requests};
+use byo_map::painters::{Painted, Painters};
+use byo_map::saved::Saved;
+use byo_map::search::{self, Question, Spot};
+use byo_map::skyline::Skyline;
+use byo_map::sources::{COPYRIGHT, DOMAIN, Sources};
+use byo_map::stage::{Renderer, Stage};
+use byo_map::style::Theme;
+use byo_map::{cache, consent, geo, locate, painters, saved, skyline, sources, stage};
 use draw::{Look, Pin, Row};
 use follow::{Position, Way};
 use geo::{Camera, Place};
-use handover::Formats;
-use labels::Labels;
-use loader::{Loader, News};
-use motion::{Mover, Spin};
-use painters::{Painted, Painters};
 use panel::{Level, Pull};
-use saved::Saved;
-use skyline::Skyline;
-use stage::{Renderer, Stage};
-use style::Theme;
-use web::{Mode, Question, Route, Spot};
+use web::{Mode, Route};
 
 const APP: &str = "org.byo.Maps";
-const DOMAIN: &str = "maps";
-const COPYRIGHT: &str = "https://www.openstreetmap.org/copyright";
 const FIX: &str = "https://www.openstreetmap.org/fixthemap";
 
-/// Who is asked for what, unless someone has set something else
-const SETTINGS: [(&str, &str); 7] = [
-    ("vector-tiles", "https://tiles.openfreemap.org/planet"),
-    (
-        "vector-tiles-credit",
-        // Not translated, as this is how they want to be named
-        "OpenFreeMap © OpenMapTiles © OpenStreetMap contributors",
-    ),
-    ("tiles", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
-    ("tiles-credit", "© OpenStreetMap contributors"),
-    ("tiles-max-zoom", "19"),
-    ("search", "https://nominatim.openstreetmap.org"),
-    (
-        "routes",
-        "https://routing.openstreetmap.de/routed-{mode}/route/v1/driving",
-    ),
-];
+/// Who is asked for directions, unless someone has set something else. Everything else is in [`sources::SETTINGS`].
+const ROUTES: (&str, &str) = (
+    "routes",
+    "https://routing.openstreetmap.de/routed-{mode}/route/v1/driving",
+);
 
 /// The settings without which nobody knows where to get the map
 const SOURCES: [&str; 3] = ["style", "vector-tiles", "tiles"];
-/// What we draw ourselves can be looked at closer than pictures.
-const CLOSEST: f64 = 20.0;
-const INSTEAD: &str = tr_later!("The standard map isn’t available, so the classic map is shown");
 /// How close to look at a place that has no size
 const CLOSE: f64 = 16.0;
-/// How far the pointer may move for a click, in pixels
-const STILL: f64 = 4.0;
 /// How far from a pin counts
 const NEAR: f64 = 16.0;
 /// How many favorites the map shows at once
 const PINS: usize = 60;
-const STEP: f64 = 80.0;
-/// How far keys and menus turn and tilt the map, in degrees
-const TURN: f64 = 15.0;
-const TILT: f64 = 10.0;
-/// How far the button for it does
-const LEAN: f64 = 50.0;
-/// The color of a route until we know the one that people have chosen
-const ACCENT: [u8; 3] = [0x3b, 0x82, 0xf6];
 const HERE: &str = tr_later!("Current Location");
 /// How many places a route can have
 const STOPS: usize = 8;
@@ -163,7 +118,7 @@ enum Input {
     Painted(Painted),
     Skyline(io::Result<skyline::Picture>),
     Stage(stage::News),
-    Answer(web::Answer),
+    Answer(search::Answer),
     Located(Result<locate::Found, String>),
     /// The same while someone follows directions
     Moved(Result<locate::Found, String>),
@@ -173,39 +128,16 @@ enum Input {
 struct Maps {
     out: SharedOut,
     path: Option<PathBuf>,
-    loader: Loader,
-    painters: Painters,
     web: Sender<Question>,
     /// Finds out where the computer is, if someone asks.
     locate: Box<dyn Fn(locate::Wanted)>,
     language: String,
     began: Instant,
 
-    mover: Mover,
-    canvas: Canvas,
-    skyline: Skyline,
-    /// The same with a GPU, instead of both
-    stage: Stage,
-    accent: [u8; 3],
-    labels: Labels,
-    /// The number of the tiles that are wanted now, and that of the pictures made from them
-    generation: u64,
-    drawing: u64,
-    /// How many pixels of the screen one is
-    scale: f64,
-    /// The usual map can't be reached, so the classic one is shown.
-    falls_back: bool,
-    /// Whether it was asked when the next frame is
-    waits: bool,
-    requests: u64,
-    /// Where the pointer was pressed, if it hasn't moved since
-    pressed: Option<(f64, f64)>,
-    /// Where that was last. Buttons in front of the map don't count.
-    last_press: Option<(f64, f64)>,
-    /// Someone holds the compass.
-    spin: Option<Spin>,
-    /// The menu comes when the button is released, unless the map was turned with it.
-    opens_popup: bool,
+    map: Map,
+    hands: Hands,
+    /// The color that people have chosen for everything
+    accent: Option<[u8; 3]>,
     /// What the menu is about
     point: Option<Place>,
 
@@ -240,8 +172,6 @@ struct Maps {
     asked: Option<(u64, Asked)>,
     /// How that goes
     note: String,
-    /// What is wrong with the map
-    trouble: String,
     here: Option<locate::Found>,
     is_locating: bool,
     copied: Option<String>,
@@ -252,19 +182,9 @@ struct Maps {
     /// The settings that nothing was heard about yet. Before that, nobody knows whom to ask, and
     /// whether that is allowed.
     waits_for: Vec<&'static str>,
-    /// Where the pictures of the classic map are, who has made them, and how close they go
-    server: String,
-    credit: String,
-    classic_most: f64,
-    /// The same for the data of the map that we draw
-    shapes_server: String,
-    shapes_credit: String,
-    search_server: String,
+    sources: Sources,
     route_server: String,
-    /// `auto`, `always` or `never`
-    dark: String,
     is_dark: bool,
-    wheel_zooms: bool,
     is_imperial: bool,
 
     width: f64,
@@ -306,16 +226,10 @@ impl Maps {
         locate: impl Fn(locate::Wanted) + 'static,
     ) -> Self {
         let saved = path.as_deref().map(Saved::load).unwrap_or_default();
-        let default = |key: &str| {
-            let found = SETTINGS.iter().find(|(k, _)| *k == key);
-            found
-                .map(|(_, value)| (*value).to_owned())
-                .unwrap_or_default()
-        };
         byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["appearance", "opener", "theme"])?;
-            for (key, value) in SETTINGS {
+            for (key, value) in defaults() {
                 let props = [
                     val("domain", DOMAIN),
                     val("key", key),
@@ -334,34 +248,28 @@ impl Maps {
         );
         settings.start(&out);
         let services = [Service::Search, Service::Routes].map(Service::key);
-        let waits_for = SETTINGS.iter().map(|(key, _)| *key).chain(services);
+        let waits_for = defaults().map(|(key, _)| key).chain(services);
         let waits_for = waits_for.chain(["style"]);
         let waits_for = waits_for.collect();
+        let map = Map::new(
+            out.clone(),
+            "map",
+            &Ids::default(),
+            loader,
+            painters,
+            Requests::default(),
+            saved::start(&saved),
+        );
         let mut maps = Self {
             out,
             path,
-            loader,
-            painters,
             web,
             locate: Box::new(locate),
-            language: web::language(),
+            language: search::language(),
             began: Instant::now(),
-            mover: Mover::new(saved::start(&saved)),
-            canvas: Canvas::default(),
-            skyline: Skyline::default(),
-            stage: Stage::default(),
-            accent: ACCENT,
-            labels: Labels::default(),
-            generation: 0,
-            drawing: 0,
-            scale: 1.0,
-            falls_back: false,
-            waits: false,
-            requests: 0,
-            pressed: None,
-            last_press: None,
-            spin: None,
-            opens_popup: false,
+            map,
+            hands: Hands::default(),
+            accent: None,
             point: None,
             saved,
             shelf: Shelf::Favorites,
@@ -385,23 +293,15 @@ impl Maps {
             typed: None,
             asked: None,
             note: String::new(),
-            trouble: String::new(),
             here: None,
             is_locating: false,
             copied: None,
             opener: None,
             is_over: false,
             waits_for,
-            server: default("tiles"),
-            credit: default("tiles-credit"),
-            classic_most: 19.0,
-            shapes_server: default("vector-tiles"),
-            shapes_credit: default("vector-tiles-credit"),
-            search_server: default("search"),
-            route_server: default("routes"),
-            dark: settings.get("dark-map").to_owned(),
+            sources: Sources::default(),
+            route_server: ROUTES.1.to_owned(),
             is_dark: true,
-            wheel_zooms: false,
             is_imperial: false,
             width: 0.0,
             is_side_hidden: false,
@@ -428,7 +328,7 @@ impl Maps {
         };
         maps.offer(Service::Search);
         maps.offer(Service::Routes);
-        maps.page(draw::window);
+        maps.page(|page| draw::window(&maps.map, page));
         maps.draw();
         maps
     }
@@ -516,7 +416,7 @@ impl Maps {
     fn cover(&self) -> [f64; 4] {
         let bottom = match !self.is_side_hidden && self.is_narrow() {
             // After the window got narrow, it takes a moment until this is known.
-            true => self.resting_height().min(self.mover.size.1 * 0.75),
+            true => self.resting_height().min(self.map.mover.size.1 * 0.75),
             false => 0.0,
         };
         [self.bar_height, 0.0, bottom, 0.0]
@@ -541,31 +441,15 @@ impl Maps {
     }
 
     fn is_map_dark(&self) -> bool {
-        match self.dark.as_str() {
+        match self.settings.get("dark-map") {
             "always" => true,
             "never" => false,
             _ => self.is_dark,
         }
     }
 
-    /// Whether the map is made of pictures from a server, and not drawn here
-    fn is_classic(&self) -> bool {
-        self.falls_back || self.settings.get("style") == "classic"
-    }
-
     fn theme(&self) -> Theme {
-        Theme {
-            is_dark: self.is_map_dark(),
-            is_quiet: self.settings.get("style") == "quiet",
-        }
-    }
-
-    /// Who has made the map
-    fn credit(&self) -> &str {
-        match self.is_classic() {
-            true => &self.credit,
-            false => &self.shapes_credit,
-        }
+        Theme::new(self.is_map_dark(), self.settings.get("style") == "quiet")
     }
 
     /// Whether the settings have said where to get tiles. Until then, nobody is asked, as it could be the
@@ -580,21 +464,15 @@ impl Maps {
             self.end_ids.push(id);
         }
         self.end_ids.truncate(self.ends.len());
-        self.mover.cover(self.cover());
+        self.map.mover.cover(self.cover());
         let mut page = Page::new(());
         draw::all(self, &mut page);
         page.send(&self.out);
         self.draw_map();
     }
 
-    /// The camera for what is on the screen, and how large the window is there. With a GPU, it is a bit behind.
-    fn view(&self) -> (Camera, (f64, f64)) {
-        let now = (self.mover.camera, self.mover.size);
-        self.stage.shown().unwrap_or(now)
-    }
-
     fn pins_now(&self) -> Vec<Pin> {
-        let (camera, size) = self.view();
+        let (camera, size) = self.map.view();
         let mut pins = Vec::new();
         let mut add = |id: String, place: Place, look: Look| {
             let at = camera.to_screen_near(place.point(), size);
@@ -644,15 +522,13 @@ impl Maps {
         pins
     }
 
-    // With a GPU
-
     // -- What people do ---------------------------------------------------------
 
     fn act(&mut self, name: &str, seat: &str) -> bool {
-        let middle = self.mover.middle();
+        let middle = self.map.mover.middle();
         let place = match &self.chosen {
             Some(spot) => spot.place,
-            None => self.mover.seen().place(),
+            None => self.map.mover.seen().place(),
         };
         match name {
             "find" => {
@@ -675,26 +551,26 @@ impl Maps {
                 self.draw();
             }
             "in" | "out" => {
-                self.mover.zoom_step(name == "in", middle);
+                self.map.mover.zoom_step(name == "in", middle);
                 self.draw_map();
             }
             "world" => {
-                self.turn_to_north();
-                let camera = self.mover.seen();
-                self.mover.look_at(Camera {
+                hands::to_north(&mut self.map.mover);
+                let camera = self.map.mover.seen();
+                self.map.mover.look_at(Camera {
                     y: 0.5,
                     zoom: 0.0,
                     ..camera
                 });
                 self.draw_map();
             }
-            "tilt-more" => return self.turn((0.0, TILT)),
-            "tilt-less" => return self.turn((0.0, -TILT)),
+            "tilt-more" => return self.turn((0.0, hands::TILT)),
+            "tilt-less" => return self.turn((0.0, -hands::TILT)),
             "tilt" => return self.lean(),
-            "turn-left" => return self.turn((-TURN, 0.0)),
-            "turn-right" => return self.turn((TURN, 0.0)),
+            "turn-left" => return self.turn((-hands::TURN, 0.0)),
+            "turn-right" => return self.turn((hands::TURN, 0.0)),
             "north" => {
-                self.turn_to_north();
+                hands::to_north(&mut self.map.mover);
                 self.draw_map();
             }
             "favorite" => return self.favorite(),
@@ -705,7 +581,7 @@ impl Maps {
             }
             "copy" => self.copy(place.label(), seat),
             "share" => return self.share(seat),
-            "copy-link" => self.copy(place.link(self.mover.camera.zoom), seat),
+            "copy-link" => self.copy(place.link(self.map.mover.camera.zoom), seat),
             "directions" | "to" if !self.is_routing => {
                 self.begin_route();
                 self.find_route();
@@ -765,29 +641,17 @@ impl Maps {
 
     /// How far to the right, and how far to the horizon. Returns whether that is possible.
     fn turn(&mut self, by: (f64, f64)) -> bool {
-        if self.mover.can_turn {
-            self.mover.turn_by(by.0, by.1);
-            self.draw_map();
-        }
-        self.mover.can_turn
+        let did = self.hands.turn(&mut self.map.mover, by);
+        self.did(did, &[]).0
     }
 
     /// To the side, or back to looking down. Returns whether that is possible.
     fn lean(&mut self) -> bool {
-        if self.mover.can_turn {
-            let goal = self.mover.goal();
-            let pitch = if goal.pitch > 0.0 { 0.0 } else { LEAN };
-            self.mover.turn_to(goal.bearing, pitch);
+        let can_turn = hands::lean(&mut self.map.mover);
+        if can_turn {
             self.draw_map();
         }
-        self.mover.can_turn
-    }
-
-    /// As maps usually are
-    fn turn_to_north(&mut self) {
-        if !self.mover.goal().is_flat() {
-            self.mover.turn_to(0.0, 0.0);
-        }
+        can_turn
     }
 
     /// Change a setting, as someone has chosen something in a menu.
@@ -804,69 +668,17 @@ impl Maps {
         item.is_some_and(|name| self.act(name, seat))
     }
 
-    /// Keys without others, which only count if the map has the focus
-    fn map_key(&mut self, props: &[Prop]) -> bool {
-        if ["mod-ctrl", "mod-meta", "mod-alt"]
-            .iter()
-            .any(|m| has(props, m))
-        {
+    /// Keys for the steps of a route, which only count if the map has the focus
+    fn step_key(&mut self, props: &[Prop]) -> bool {
+        let others = ["mod-ctrl", "mod-meta", "mod-alt", "mod-shift"];
+        if !self.is_following || others.iter().any(|m| has(props, m)) {
             return false;
         }
-        let middle = self.mover.middle();
-        let key = get(props, "key").unwrap_or_default();
-        if has(props, "mod-shift") && self.mover.can_turn {
-            match key {
-                "ArrowLeft" => return self.turn((-TURN, 0.0)),
-                "ArrowRight" => return self.turn((TURN, 0.0)),
-                "ArrowUp" => return self.turn((0.0, TILT)),
-                "ArrowDown" => return self.turn((0.0, -TILT)),
-                _ => {}
-            }
+        match get(props, "key").unwrap_or_default() {
+            "ArrowRight" | "ArrowDown" | "PageDown" | " " => self.turn_page(true),
+            "ArrowLeft" | "ArrowUp" | "PageUp" => self.turn_page(false),
+            _ => false,
         }
-        if self.is_following {
-            match key {
-                "ArrowRight" | "ArrowDown" | "PageDown" | " " => return self.turn_page(true),
-                "ArrowLeft" | "ArrowUp" | "PageUp" => return self.turn_page(false),
-                _ => {}
-            }
-        }
-        let by = match key {
-            "ArrowLeft" => (STEP, 0.0),
-            "ArrowRight" => (-STEP, 0.0),
-            "ArrowUp" => (0.0, STEP),
-            "ArrowDown" => (0.0, -STEP),
-            key @ ("+" | "=" | "-") => {
-                self.mover.zoom_step(key != "-", middle);
-                self.draw_map();
-                return true;
-            }
-            _ => return false,
-        };
-        self.mover.move_by(by);
-        self.draw_map();
-        true
-    }
-
-    fn pinch(&mut self, props: &[Prop], at: (f64, f64)) {
-        let is_wheel = get(props, "source") == Some("wheel");
-        self.pressed = None;
-        match get(props, "phase").unwrap_or_default() {
-            "double-tap" => self.mover.zoom_step(true, at),
-            "move" if is_wheel => {
-                // It goes in steps, so the map has to get there by itself.
-                let by = number(props, "delta").unwrap_or(1.0).max(0.01).log2();
-                self.mover.zoom_by(by, at);
-            }
-            _ if is_wheel => {}
-            "start" => self.mover.pinch(at),
-            "move" => {
-                let scale = number(props, "scale").unwrap_or(1.0);
-                let turned = number(props, "rotation").unwrap_or(0.0);
-                self.mover.pinch_to(scale, turned, at);
-            }
-            _ => self.mover.end_pinch(at),
-        }
-        self.draw_map();
     }
 
     /// Whether that is between the buttons of the toolbar, where the window is dragged and not the map. In the full
@@ -875,132 +687,39 @@ impl Maps {
         at.1 < self.bar_height && !self.is_fullscreen
     }
 
-    /// The pointer on the compass, which turns with it, and the map does, too. A click makes both as they usually are.
-    /// Returns the same as for the map.
-    fn hold_compass(&mut self, kind: &str, props: &[Prop], at: (f64, f64)) -> (bool, bool) {
-        let middle = draw::COMPASS / 2.0;
-        let from_middle = (at.0 - middle, at.1 - middle);
-        match kind {
-            "pointerdown" => {
-                if !self.mover.can_turn || get(props, "button").unwrap_or("0") != "0" {
-                    return (false, false);
-                }
-                self.mover.grab_to_turn(at);
-                self.spin = Some(Spin::new(from_middle));
-                return (true, true);
-            }
-            "pointermove" => {
-                let Some(spin) = &mut self.spin else {
-                    return (false, false);
-                };
-                if let Some(turned) = spin.turn(from_middle) {
-                    self.mover.spin(turned);
-                    self.draw_map();
-                }
-            }
-            "pointerup" => {
-                let Some(spin) = self.spin.take() else {
-                    return (false, false);
-                };
-                if spin.is_click {
-                    self.mover.stop();
-                    self.turn_to_north();
-                } else {
-                    self.mover.end_spin();
-                }
-                self.draw_map();
-            }
-            "pointercancel" => {
-                self.spin = None;
-                self.mover.stop();
-            }
-            _ => {}
+    /// Something on the map. Returns the same as for other events.
+    fn map_event(&mut self, kind: &str, props: &[Prop]) -> (bool, bool) {
+        let at = hands::point(props);
+        // The window gets it then.
+        if matches!(kind, "pointerdown" | "dblclick") && self.is_in_bar(at) {
+            return (false, false);
         }
-        (true, false)
+        if kind == "keydown" && self.step_key(props) {
+            return (true, false);
+        }
+        let now = self.now();
+        let did = self.hands.event(&mut self.map.mover, kind, props, now);
+        self.did(did, props)
     }
 
-    /// The pointer on the map. Returns whether it was handled, and whether it is needed until it is
-    /// released.
-    fn point_at(&mut self, kind: &str, props: &[Prop], at: (f64, f64)) -> (bool, bool) {
-        let now = self.now();
-        match kind {
-            // The window gets it then.
-            "pointerdown" if self.is_in_bar(at) => return (false, false),
-            "pointerdown" => match get(props, "button").unwrap_or("0") {
-                button @ ("0" | "2")
-                    if self.mover.can_turn && (button == "2" || has(props, "mod-ctrl")) =>
-                {
-                    self.pressed = Some(at);
-                    self.last_press = Some(at);
-                    self.opens_popup = button == "2";
-                    self.mover.grab_to_turn(at);
-                    return (true, true);
-                }
-                "0" => {
-                    self.pressed = Some(at);
-                    self.last_press = Some(at);
-                    self.mover.grab(at, now);
-                    return (true, true);
-                }
-                "2" => self.open_popup(props, at),
-                _ => return (false, false),
-            },
-            "pointermove" => {
-                if !self.mover.is_held() {
-                    return (false, false);
-                }
-                if let Some(from) = self.pressed
-                    && (at.0 - from.0).hypot(at.1 - from.1) < STILL
-                {
-                    return (true, false);
-                }
-                self.pressed = None;
-                // One of them holds it.
-                self.mover.drag(at, now);
-                self.mover.turn_with(at);
-                self.draw_map();
-            }
-            "pointerup" => {
-                if !self.mover.is_held() {
-                    return (false, false);
-                }
-                let opens_popup = std::mem::take(&mut self.opens_popup);
-                match self.pressed.take() {
-                    Some(at) => {
-                        self.mover.stop();
-                        match opens_popup {
-                            true => self.open_popup(props, at),
-                            false => self.click(at),
-                        }
-                    }
-                    None => {
-                        self.mover.release(now);
-                        self.draw_map();
-                    }
-                }
-            }
-            "pointercancel" => {
-                self.pressed = None;
-                self.opens_popup = false;
-                self.mover.stop();
-            }
-            // Such as that it has got the pointer
-            _ => {}
+    fn did(&mut self, did: Did, props: &[Prop]) -> (bool, bool) {
+        match did {
+            Did::Nothing => return (false, false),
+            Did::Handled => {}
+            Did::Held => return (true, true),
+            Did::Moved => self.draw_map(),
+            Did::Clicked(at) => self.click(at),
+            Did::Menu(at) => self.open_popup(props, at),
         }
         (true, false)
     }
 
     /// What can be done with this point
     fn open_popup(&mut self, props: &[Prop], at: (f64, f64)) {
-        let (camera, size) = self.view();
+        let (camera, size) = self.map.view();
         self.point = Some(camera.to_world(at, size).place());
         let can_add = self.can_add_stop();
         self.page(|page| draw::popup(props, can_add, page));
-    }
-
-    fn was_pressed_at(&self, at: (f64, f64)) -> bool {
-        let far = |last: (f64, f64)| (last.0 - at.0).hypot(last.1 - at.1);
-        self.last_press.is_some_and(|last| far(last) < 2.0 * STILL)
     }
 
     /// The pin there, if any
@@ -1029,8 +748,8 @@ impl Maps {
 
     /// Such as a station or a museum
     fn click_point(&mut self, at: (f64, f64)) {
-        let (camera, size) = self.view();
-        let hit = self.labels.hit(at, &camera, size);
+        let (camera, size) = self.map.view();
+        let hit = self.map.labels.hit(at, &camera, size);
         let Some(hit) = hit.filter(|_| !self.is_routing || self.asks_end.is_some()) else {
             return;
         };
@@ -1049,19 +768,11 @@ impl Maps {
         self.go_to_step(i);
     }
 
-    fn frame(&mut self, time: Option<f64>) {
-        self.waits = false;
-        // They are in microseconds.
-        self.mover.frame(time.map(|t| t / 1e6));
-        self.draw_map();
-    }
-
     /// Returns whether it was handled, and whether the pointer is needed until it is released.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> (bool, bool) {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         let at = |name| number(props, name).unwrap_or(0.0);
-        let point = (at("x"), at("y"));
         let entered = kind == "change" && has(props, "entered");
         if id.starts_with(question::SHEET) {
             return (self.consent_event(kind, id, props), false);
@@ -1121,34 +832,11 @@ impl Maps {
                 self.draw();
             }
             ("map", "resize") => {
-                self.mover.resize((at("width"), at("height")));
-                let scale = number(props, "scale").unwrap_or(self.scale);
-                if scale != self.scale && (0.25..=8.0).contains(&scale) {
-                    self.scale = scale;
-                    self.use_server();
-                }
+                let size = (at("width"), at("height"));
+                self.map.resize(size, number(props, "scale"));
                 self.draw_map();
             }
-            ("map", "keydown") => return (self.map_key(props), false),
-            ("map", "pinch") => self.pinch(props, point),
-            ("map", "scroll") => {
-                let by = (at("delta-x"), at("delta-y"));
-                match self.wheel_zooms {
-                    // One step is 20.
-                    true => self.mover.zoom_by(by.1 / 40.0, point),
-                    false => self.mover.move_by(by),
-                }
-                self.draw_map();
-            }
-            // The buttons in front of the map can be pressed twice, too.
-            ("map", "dblclick") if self.is_in_bar(point) || !self.was_pressed_at(point) => {
-                return (false, false);
-            }
-            ("map", "dblclick") => {
-                self.mover.zoom_step(!has(props, "mod-shift"), point);
-                self.draw_map();
-            }
-            ("map", _) => return self.point_at(kind, props, point),
+            ("map", _) => return self.map_event(kind, props),
             ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
             ("find", "input" | "change") => {
                 // It is still there after looking at a route.
@@ -1187,7 +875,11 @@ impl Maps {
                 }
             }
             ("list", "open") => {}
-            ("do-compass", _) => return self.hold_compass(kind, props, point),
+            ("do-compass", _) => {
+                let mover = &mut self.map.mover;
+                let did = self.hands.hold_compass(mover, kind, props, COMPASS);
+                return self.did(did, props);
+            }
             ("places", "reorder") => {
                 let order = get(props, "order").unwrap_or_default();
                 return (self.reorder_ends(order), false);
@@ -1234,30 +926,26 @@ impl Maps {
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
                 return !self.is_over;
             }
-            Command::Response { kind, props, .. } if kind.as_str() == "frame" => {
-                self.frame(number(&props, "time"));
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "frame" => {
+                if self.map.learn_frame(seq, number(&props, "time")) {
+                    self.draw_map();
+                }
             }
-            Command::Response { kind, props, .. } if kind.as_str() == "buffer-formats" => {
-                self.stage.begin(Formats::read(&props));
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "buffer-formats" => {
+                self.map.learn_formats(seq, &props);
             }
             Command::Message {
                 kind,
                 target,
                 props,
                 ..
-            } if kind.as_str() == "release" && target == stage::BUFFER => {
-                if let Err(error) = self.stage.release(&props) {
-                    self.stop_stage(&error);
-                } else if has(&props, "error") {
-                    self.draw_map();
-                }
-            }
-            Command::Message { kind, props, .. } if kind.as_str() == "release" => {
-                self.skyline.release(&props);
-                // The flat ones may be needed again.
-                if has(&props, "error") {
-                    self.draw_map();
-                }
+            } if kind.as_str() == "release" => {
+                let change = self.map.release(&target, &props);
+                self.changed(change.unwrap_or(Change::Nothing));
             }
             Command::Request {
                 kind, seq, props, ..
@@ -1284,16 +972,16 @@ impl Maps {
             Command::Upsert { kind, props, .. } if kind == "theme" => {
                 let accent = get(&props, "accent").filter(|_| has(&props, "current"));
                 if let Some(accent) = accent.and_then(read_color) {
-                    self.accent = accent;
-                    self.draw_map();
+                    self.accent = Some(accent);
+                    self.use_options();
                 }
             }
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.is_dark = get(&props, "color-scheme") != Some("light");
                 device::expect(device::says_phone(&props));
                 self.set_phone(device::is_phone("w"));
-                self.mover.has_motion = !has(&props, "reduced-motion");
-                self.use_server();
+                self.map.mover.has_motion = !has(&props, "reduced-motion");
+                self.use_options();
                 self.draw();
             }
             Command::Patch { kind, props, .. } if kind == "appearance" => {
@@ -1303,7 +991,7 @@ impl Maps {
                         "color-scheme" => {
                             self.is_dark = get(&props, "color-scheme") != Some("light");
                         }
-                        "reduced-motion" => self.mover.has_motion = is_removed,
+                        "reduced-motion" => self.map.mover.has_motion = is_removed,
                         "device" => {
                             device::expect(device::says_phone(&props));
                             self.set_phone(device::is_phone("w"));
@@ -1311,13 +999,18 @@ impl Maps {
                         _ => {}
                     }
                 }
-                self.use_server();
+                self.use_options();
                 self.draw();
             }
             _ => {}
         }
         true
     }
+}
+
+/// The settings that aren't on a card, with what they are if nobody has said anything
+fn defaults() -> impl Iterator<Item = (&'static str, &'static str)> {
+    sources::SETTINGS.into_iter().chain([ROUTES])
 }
 
 /// `#rrggbb`
@@ -1385,19 +1078,26 @@ fn main() {
         drop(tell.send(Input::Painted(painted)));
     });
     let tell = sender.clone();
-    let skyline = Skyline::new(move |picture| drop(tell.send(Input::Skyline(picture))));
-    let tell = sender.clone();
-    let renderer = std::env::var("BYO_MAPS_RENDERER").unwrap_or_default();
-    let stage = Stage::new(Renderer::by_name(&renderer), move |news| {
-        drop(tell.send(Input::Stage(news)));
+    let skyline = Skyline::new(Ids::default(), move |picture| {
+        drop(tell.send(Input::Skyline(picture)))
     });
     let tell = sender.clone();
-    let web = web::start(move |answer| drop(tell.send(Input::Answer(answer))));
+    let renderer = std::env::var("BYO_MAPS_RENDERER").unwrap_or_default();
+    let stage = Stage::new(
+        Ids::default(),
+        Renderer::by_name(&renderer),
+        &Devices::default(),
+        move |news| {
+            drop(tell.send(Input::Stage(news)));
+        },
+    );
+    let tell = sender.clone();
+    let web = search::start(move |answer| drop(tell.send(Input::Answer(answer))));
     let locate = locator(sender.clone());
     let out = SharedOut::new(io::stdout());
     let mut maps = Maps::new(out, Some(saved::path()), loader, painters, web, locate);
-    maps.skyline = skyline;
-    maps.use_stage(stage);
+    maps.map.skyline = skyline;
+    maps.map.use_stage(stage);
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         drop(sender.send(Input::End));
@@ -1424,7 +1124,7 @@ fn main() {
         match input {
             Input::Commands(commands) => {
                 if byo_kit::formats::is_new(&commands) {
-                    maps.language = web::language();
+                    maps.language = search::language();
                     maps.page(|page| page.patch("app-window", "w", &[val("title", tr!("Maps"))]));
                     maps.draw();
                 }
@@ -1433,8 +1133,14 @@ fn main() {
                 }
             }
             Input::News(news) => maps.learn(news),
-            Input::Painted(painted) => maps.learn_painted(painted),
-            Input::Skyline(picture) => maps.learn_skyline(picture),
+            Input::Painted(painted) => {
+                let change = maps.map.learn_painted(painted);
+                maps.changed(change);
+            }
+            Input::Skyline(picture) => {
+                let change = maps.map.learn_skyline(picture);
+                maps.changed(change);
+            }
             Input::Stage(news) => maps.learn_stage(news),
             Input::Answer(answer) => maps.answer(answer),
             Input::Located(found) => maps.located(found),

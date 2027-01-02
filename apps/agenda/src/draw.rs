@@ -581,7 +581,24 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 page.put("segmented", "in-scope", &props);
             }
             field(page, "title", &event.title, tr!("Title"), &wide);
-            field(page, "place", &event.place, tr!("Location"), &wide);
+            let class = "w-full flex-row items-center gap-1.5 shrink-0";
+            page.view("row-place", class, |page| {
+                field(
+                    page,
+                    "place",
+                    &event.place,
+                    tr!("Location"),
+                    &[val("class", "flex-1 min-w-0")],
+                );
+                if !is_locked {
+                    let props = [
+                        val("icon", "sf:mappin.and.ellipse fd:mark-location"),
+                        val("aria-label", tr!("Choose on Map")),
+                        val("tooltip", tr!("Choose on Map")),
+                    ];
+                    page.put("button", "do-place", &props);
+                }
+            });
             row(page, "whole", tr!("All day"), &|page| {
                 let mut props = vec![
                     val("checked", event.is_all_day.to_string()),

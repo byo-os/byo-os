@@ -6,6 +6,10 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "選択肢を表示"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "候補が見つかりません"
@@ -13,6 +17,10 @@ msgstr "候補が見つかりません"
 #: services/text/src/menu.rs
 msgid "Learn Spelling"
 msgstr "スペルを学習"
+
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "その他"
 
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs

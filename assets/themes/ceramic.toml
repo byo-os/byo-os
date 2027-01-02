@@ -252,6 +252,10 @@ font-well = "rounded-control border border-control-line border-t-[#f6f0ea] borde
 font-well-hover = "border-control-hover-line bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#ffffff_0%,control-hover_50%,#e6e0d8_100%)] edge-none"
 font-well-active = "border-control-hover-line bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#d4cdc5_0%,#dcd5cd_40%,#e6dfd7_100%)] edge-none"
 font-well-disabled = "opacity-60"
+location-well = "rounded-control border border-control-line border-t-[#f6f0ea] border-b-[#85817b] bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#fffffa_0%,control_45%,#e0d9d1_100%)] edge-none shadow-[0px_1px_0px_#0000001e] inside-fg-normal"
+location-well-hover = "border-control-hover-line bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#ffffff_0%,control-hover_50%,#e6e0d8_100%)] edge-none"
+location-well-active = "border-control-hover-line bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#d4cdc5_0%,#dcd5cd_40%,#e6dfd7_100%)] edge-none"
+location-well-disabled = "opacity-60"
 control-label = "text-fg"
 control-label-disabled = "text-fg-faint"
 control-disabled = "opacity-60"
@@ -304,6 +308,31 @@ progress-track = "h-[16px] p-[1px] rounded-control border border-[#8c8c84] bg-li
 progress-fill = "rounded-[2px] bg-linear-to-b from-white via-accent-light to-accent-light"
 progress-fill-error = "bg-linear-to-b from-[#f7a8a0] to-[#d7392a]"
 progress-fill-paused = "bg-linear-to-b from-[#e8e8e4] to-[#a8a8a0]"
+
+# Links
+link = "text-accent underline"
+link-visited = "text-[#700070] dark:text-[#d090d0]"
+link-hover = "text-accent-hover"
+link-pressed = "text-accent-pressed"
+link-disabled = "text-fg-faint no-underline"
+link-term = "text-fg underline"
+link-term-hover = "text-accent"
+
+# Dials, lights, spinners and the button for help
+help-button = "rounded-full rounded-always border border-control-line border-t-[#f6f0ea] border-b-[#85817b] bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#fffffa_0%,control_45%,#e0d9d1_100%)] edge-none shadow-[0px_1px_0px_#0000001e] inside-fg-normal"
+help-button-hover = "border-control-hover-line bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#ffffff_0%,control-hover_50%,#e6e0d8_100%)] edge-none"
+help-button-pressed = "border-control-hover-line bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#d4cdc5_0%,#dcd5cd_40%,#e6dfd7_100%)] edge-none"
+help-button-disabled = "bg-none bg-control border-[#c4c2b8] edge-none"
+help-button-label = "font-bold text-fg"
+help-button-label-disabled = "text-fg-faint"
+dial-knob = "rounded-full rounded-always border border-control-line bg-linear-to-b from-white to-control-pressed"
+dial-value = "text-fg"
+status-light = "rounded-full rounded-always border border-black/50"
+status-light-good = "bg-[#28c028]"
+status-light-warning = "bg-[#f0c000]"
+status-light-bad = "bg-[#e02020]"
+status-light-info = "bg-[#3878e0]"
+status-light-off = "bg-edge-dark"
 
 # One of several
 segmented = "rounded-control border border-control-line border-t-[#f6f0ea] border-b-[#85817b] bg-[linear-gradient(to_right,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_left,#00000026_0px,#0000000f_2px,#00000000_4px),linear-gradient(to_bottom,#fffffa_0%,control_45%,#e0d9d1_100%)] inside-fg-normal"

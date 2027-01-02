@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "La bàn"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, máy chủ do OpenStreetMap Foundation vận hành"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, máy chủ do FOSSGIS, một hiệp hội OpenStreetMap của Đức, vận hành. Máy chủ này ghi nhật ký các yêu cầu"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "Tìm kiếm trực tuyến?"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "Tìm đường đi trực tuyến?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” và khu vực gần đúng trên bản đồ mà bạn đang xem được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Vị trí chính xác này được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Điểm xuất phát và điểm đến chính xác được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "Vị trí chính xác của {count} địa điểm được gửi đến {server}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Nếu bạn đồng ý, các tìm kiếm sau này cũng được gửi đến máy chủ này, cùng với vị trí chính xác khi dùng “Ở đây có gì?”. Mỗi yêu cầu bao gồm các ngôn ngữ của bạn, khu vực bản đồ làm tròn theo độ, tên ứng dụng này và địa chỉ IP của máy tính. Không có gì được gửi trong khi bạn nhập."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Nếu bạn đồng ý, các địa điểm trong những lần chỉ đường sau này cũng được gửi đến máy chủ này. Mỗi yêu cầu bao gồm cách bạn di chuyển, tên ứng dụng này và địa chỉ IP của máy tính. Tên của các địa điểm không được gửi."
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "Chỉ đường"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} dặm"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} giờ"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Không thể liên lạc với máy chủ bản đồ"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "Máy chủ bản đồ đang bận"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Máy chủ bản đồ đã từ chối quyền truy cập của ứng dụng này"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "Vị trí của bạn không khả dụng với ứng dụng này trên hệ thống này"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Không thể xác định vị trí của bạn"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Ứng dụng này không được phép sử dụng vị trí của bạn"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Để tìm vị trí của bạn, cần có GeoClue. Chương trình này chưa được cài đặt hoặc không hoạt động"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Bản đồ tiêu chuẩn không khả dụng nên bản đồ cổ điển được hiển thị"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "Địa chỉ máy chủ không được mã hóa"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "Không thể liên lạc với máy chủ"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "Máy chủ không còn ở địa chỉ này"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "Máy chủ đã từ chối quyền truy cập của ứng dụng này"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "Máy chủ đang bận. Hãy thử lại sau."
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "Máy chủ báo lỗi ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "Sân bay"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "Sân bay nhỏ"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "Nhà ga"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "Bến xe buýt"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "Phà"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "Bệnh viện"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "Bảo tàng"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "Lâu đài"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "Đài tưởng niệm"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "Điểm tham quan"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "Điểm ngắm cảnh"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "Sân vận động"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "Nhà hát"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "Núi"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "Trạm xe buýt"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "Trạm xe điện"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Thư viện"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "Tòa nhà chính phủ"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "Nơi thờ tự"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "Trường học"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "Công an"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "Trạm cứu hỏa"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "Nhà thuốc"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "Bác sĩ"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "Rạp chiếu phim"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "Phòng trưng bày nghệ thuật"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "Khách sạn"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "Nhà hàng"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "Quán cà phê"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "Quán bar"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "Thực phẩm"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "Cửa hàng"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "Bưu điện"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "Ngân hàng"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "Trạm xăng"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "Bãi đỗ xe"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "Thể thao"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "Bơi lội"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "Sân chơi"

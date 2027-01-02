@@ -1,0 +1,2172 @@
+# The formats that fields can have, see MASKS.md for what a mask is. Where all of this is from is in sources.toml.
+
+[[format]]
+id = "br.cpf"
+name = "CPF"
+country = "BR"
+kind = "person-id"
+masks = ["000.000.000-00"]
+check = "br-cpf"
+
+[[format]]
+id = "br.cnpj"
+name = "CNPJ"
+country = "BR"
+kind = "company-id"
+masks = ["[0-9A-Z]{2}.[0-9A-Z]{3}.[0-9A-Z]{3}/[0-9A-Z]{4}-00"]
+check = "br-cnpj"
+
+[[format]]
+id = "br.postal-code"
+name = "CEP"
+country = "BR"
+kind = "postal-code"
+masks = ["00000-000"]
+
+[[format]]
+id = "pt.nif"
+name = "NIF"
+country = "PT"
+kind = "tax-id"
+masks = ["[1-9]00000000", "[1-9]00 000 000"]
+check = "pt-nif"
+
+[[format]]
+id = "pt.vat"
+name = "Número de IVA"
+country = "PT"
+kind = "vat"
+masks = ["PT[1-9]00000000"]
+check = "pt-nif"
+
+[[format]]
+id = "pt.postal-code"
+name = "Código postal"
+country = "PT"
+kind = "postal-code"
+masks = ["0000-000"]
+
+[[format]]
+id = "us.ssn"
+name = "Social Security Number"
+country = "US"
+kind = "person-id"
+masks = ["[0-8]00-00-0000"]
+secret = true
+
+[[format]]
+id = "us.itin"
+name = "ITIN"
+country = "US"
+kind = "tax-id"
+masks = ["900-[5-9]0-0000"]
+secret = true
+
+[[format]]
+id = "us.ein"
+name = "EIN"
+country = "US"
+kind = "company-id"
+masks = ["00-0000000"]
+
+[[format]]
+id = "us.postal-code"
+name = "ZIP Code"
+country = "US"
+kind = "postal-code"
+masks = ["00000", "00000-0000"]
+
+[[format]]
+id = "gb.nino"
+name = "National Insurance number"
+country = "GB"
+kind = "person-id"
+masks = ["[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] 00 00 00 [A-D]"]
+
+[[format]]
+id = "gb.utr"
+name = "Unique Taxpayer Reference (UTR)"
+country = "GB"
+kind = "tax-id"
+masks = ["00000 00000", "0000000000"]
+check = "gb-utr"
+
+[[format]]
+id = "gb.company-number"
+name = "Company registration number"
+country = "GB"
+kind = "company-id"
+masks = ["00000000", "[A-Z]{2}000000"]
+
+[[format]]
+id = "gb.vat"
+name = "VAT number"
+country = "GB"
+kind = "vat"
+masks = ["GB 000 0000 00", "000 0000 00", "GB 000 0000 00 000", "GB GD000", "GB \\H\\A000", "XI 000 0000 00"]
+check = "gb-vat"
+
+[[format]]
+id = "gb.postcode"
+name = "Postcode"
+country = "GB"
+kind = "postal-code"
+masks = ["AA00 0AA", "AA0 0AA", "A00 0AA", "A0 0AA", "A0A 0AA", "AA0A 0AA", "GIR 0\\AA"]
+
+[[format]]
+id = "ca.sin"
+name = "Social Insurance Number (SIN)"
+country = "CA"
+kind = "person-id"
+masks = ["000 000 000", "000-000-000"]
+check = "ca-sin"
+secret = true
+
+[[format]]
+id = "ca.bn"
+name = "Business Number (BN)"
+country = "CA"
+kind = "company-id"
+masks = ["000000000", "000000000 R[A-Z]0000"]
+check = "ca-bn"
+
+[[format]]
+id = "ca.postal-code"
+name = "Postal code"
+country = "CA"
+kind = "postal-code"
+masks = ["[ABCEGHJ-NPRSTVXY]0[ABCEGHJ-NPRSTV-Z] 0[ABCEGHJ-NPRSTV-Z]0"]
+
+[[format]]
+id = "au.tfn"
+name = "Tax file number (TFN)"
+country = "AU"
+kind = "tax-id"
+masks = ["000 000 000"]
+older = ["00 000 000"]
+check = "au-tfn"
+secret = true
+
+[[format]]
+id = "au.abn"
+name = "ABN"
+country = "AU"
+kind = "company-id"
+masks = ["00 000 000 000"]
+check = "au-abn"
+
+[[format]]
+id = "au.acn"
+name = "ACN"
+country = "AU"
+kind = "company-id"
+masks = ["000 000 000"]
+check = "au-acn"
+
+[[format]]
+id = "au.postal-code"
+name = "Postcode"
+country = "AU"
+kind = "postal-code"
+masks = ["0000"]
+
+[[format]]
+id = "in.aadhaar"
+name = "Aadhaar"
+country = "IN"
+kind = "person-id"
+masks = ["[2-9]000 0000 0000"]
+check = "in-aadhaar"
+secret = true
+
+[[format]]
+id = "in.pan"
+name = "PAN"
+country = "IN"
+kind = "tax-id"
+masks = ["AAA[ABCFGHJLPT]A0000A"]
+
+[[format]]
+id = "in.gstin"
+name = "GSTIN"
+country = "IN"
+kind = "vat"
+masks = ["00AAAAA0000A[1-9A-Z]Z*", "00AAAA[0-9A-Z]0000A[0-9A-Z]{3}", "0000AAA00000[0-9A-Z]{3}"]
+check = "in-gstin"
+
+[[format]]
+id = "in.postal-code"
+name = "PIN Code"
+country = "IN"
+kind = "postal-code"
+masks = ["[1-9]00000", "[1-9]00 000"]
+
+[[format]]
+id = "de.steuer-id"
+name = "Steuer-ID (IdNr.)"
+country = "DE"
+kind = "person-id"
+masks = ["00 000 000 000", "[1-9]0{10}"]
+check = "de-idnr"
+
+[[format]]
+id = "de.w-idnr"
+name = "Wirtschafts-Identifikationsnummer (W-IdNr.)"
+country = "DE"
+kind = "company-id"
+masks = ["DE000000000-00000", "DE000000000"]
+
+[[format]]
+id = "de.vat"
+name = "USt-IdNr."
+country = "DE"
+kind = "vat"
+masks = ["DE000000000", "DE 000 000 000"]
+check = "de-ustid"
+
+[[format]]
+id = "de.postal-code"
+name = "Postleitzahl"
+country = "DE"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "at.svnr"
+name = "Sozialversicherungsnummer (SVNR)"
+country = "AT"
+kind = "person-id"
+masks = ["[1-9]000 000000", "[1-9]000 00 00 00"]
+check = "at-svnr"
+
+[[format]]
+id = "at.steuernummer"
+name = "Steuernummer"
+country = "AT"
+kind = "tax-id"
+masks = ["00-000/0000"]
+check = "at-steuernummer"
+
+[[format]]
+id = "at.vat"
+name = "UID-Nummer"
+country = "AT"
+kind = "vat"
+masks = ["\\ATU00000000"]
+check = "at-uid"
+
+[[format]]
+id = "at.postal-code"
+name = "Postleitzahl"
+country = "AT"
+kind = "postal-code"
+masks = ["[1-9]000"]
+
+[[format]]
+id = "ch.ahv"
+name = "AHV-Nummer"
+country = "CH"
+kind = "person-id"
+masks = ["756.0000.0000.00"]
+check = "ch-ahv"
+
+[[format]]
+id = "ch.uid"
+name = "UID"
+country = "CH"
+kind = "company-id"
+masks = ["C\\HE-000.000.000"]
+check = "ch-uid"
+
+[[format]]
+id = "ch.vat"
+name = "MWST-Nummer"
+country = "CH"
+kind = "vat"
+masks = ["C\\HE-000.000.000 MWST", "C\\HE-000.000.000 TV\\A", "C\\HE-000.000.000 IV\\A"]
+check = "ch-uid"
+
+[[format]]
+id = "ch.postal-code"
+name = "Postleitzahl"
+country = "CH"
+kind = "postal-code"
+masks = ["[1-9]000"]
+
+[[format]]
+id = "fr.nir"
+name = "Numéro de sécurité sociale (NIR)"
+country = "FR"
+kind = "person-id"
+masks = ["[1-478] 00 00 00 000 000 00", "[1-478] 00 00 2[AB] 000 000 00"]
+check = "fr-nir"
+
+[[format]]
+id = "fr.spi"
+name = "Numéro fiscal (SPI)"
+country = "FR"
+kind = "tax-id"
+masks = ["[0-3]0 00 000 000 000", "[0-3]0{12}"]
+check = "fr-spi"
+
+[[format]]
+id = "fr.siren"
+name = "SIREN"
+country = "FR"
+kind = "company-id"
+masks = ["000 000 000"]
+check = "fr-siren"
+
+[[format]]
+id = "fr.siret"
+name = "SIRET"
+country = "FR"
+kind = "company-id"
+masks = ["000 000 000 00000"]
+check = "fr-siret"
+
+[[format]]
+id = "fr.vat"
+name = "Numéro de TVA intracommunautaire"
+country = "FR"
+kind = "vat"
+masks = ["FR 00 000 000 000", "FR[0-9A-HJ-NP-Z]{2}000000000"]
+check = "fr-tva"
+
+[[format]]
+id = "fr.postal-code"
+name = "Code postal"
+country = "FR"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "be.nrn"
+name = "Numéro de registre national / Rijksregisternummer"
+country = "BE"
+kind = "person-id"
+masks = ["00.00.00-000.00"]
+check = "be-nrn"
+secret = true
+
+[[format]]
+id = "be.kbo"
+name = "Numéro d'entreprise / Ondernemingsnummer"
+country = "BE"
+kind = "company-id"
+masks = ["[01]000.000.000"]
+check = "be-kbo"
+
+[[format]]
+id = "be.vat"
+name = "Numéro de TVA / Btw-nummer"
+country = "BE"
+kind = "vat"
+masks = ["BE [01]000.000.000", "BE[01]000000000"]
+check = "be-kbo"
+
+[[format]]
+id = "be.postal-code"
+name = "Code postal / Postcode"
+country = "BE"
+kind = "postal-code"
+masks = ["[1-9]000"]
+
+[[format]]
+id = "nl.bsn"
+name = "Burgerservicenummer (BSN)"
+country = "NL"
+kind = "person-id"
+masks = ["000000000", "0000.00.000"]
+check = "nl-bsn"
+secret = true
+
+[[format]]
+id = "nl.vat"
+name = "Btw-identificatienummer (btw-id)"
+country = "NL"
+kind = "vat"
+masks = ["NL000000000B00", "NL 000000000 B00"]
+check = "nl-btw"
+
+[[format]]
+id = "nl.postal-code"
+name = "Postcode"
+country = "NL"
+kind = "postal-code"
+masks = ["[1-9]000 AA"]
+
+[[format]]
+id = "es.nif"
+name = "NIF / NIE"
+country = "ES"
+kind = "person-id"
+masks = ["00000000[A-HJ-NP-TV-Z]", "[XYZ]0000000[A-HJ-NP-TV-Z]", "[KLM]0000000[A-HJ-NP-TV-Z]"]
+check = "es-nif"
+
+[[format]]
+id = "es.cif"
+name = "NIF (CIF)"
+country = "ES"
+kind = "company-id"
+masks = ["[ABCDEFGHJUV]0000000[0-9A-J]", "[NPQRSW]0000000[A-J]"]
+check = "es-nif"
+
+[[format]]
+id = "es.vat"
+name = "NIF-IVA"
+country = "ES"
+kind = "vat"
+masks = ["ES[ABCDEFGHJUV]0000000[0-9A-J]", "ES[NPQRSW]0000000[A-J]", "ES00000000[A-HJ-NP-TV-Z]", "ES[KLMXYZ]0000000[A-HJ-NP-TV-Z]"]
+check = "es-nif"
+
+[[format]]
+id = "es.postal-code"
+name = "Código postal"
+country = "ES"
+kind = "postal-code"
+masks = ["[0-5]0000"]
+
+[[format]]
+id = "it.cf"
+name = "Codice fiscale"
+country = "IT"
+kind = "person-id"
+masks = ["A{6}[0-9LMNP-V]{2}[A-EHLMPR-T][0-9LMNP-V]{2}A[0-9LMNP-V]{3}A", "00000000000"]
+check = "it-cf"
+
+[[format]]
+id = "it.piva"
+name = "Partita IVA"
+country = "IT"
+kind = "company-id"
+masks = ["00000000000"]
+check = "it-piva"
+
+[[format]]
+id = "it.vat"
+name = "Numero di identificazione IVA"
+country = "IT"
+kind = "vat"
+masks = ["IT00000000000"]
+check = "it-piva"
+
+[[format]]
+id = "it.postal-code"
+name = "CAP"
+country = "IT"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "mx.curp"
+name = "CURP"
+country = "MX"
+kind = "person-id"
+masks = ["A{4}000000[HMX]A{5}[0-9A-Z]0"]
+check = "mx-curp"
+
+[[format]]
+id = "mx.rfc"
+name = "RFC"
+country = "MX"
+kind = "tax-id"
+masks = ["[A-ZÑ&]{4}000000[0-9A-Z]{2}[0-9A]", "[A-ZÑ&]{3}000000[0-9A-Z]{2}[0-9A]"]
+
+[[format]]
+id = "mx.postal-code"
+name = "Código postal"
+country = "MX"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "ar.cuit"
+name = "CUIT / CUIL"
+country = "AR"
+kind = "tax-id"
+masks = ["00-00000000-0"]
+check = "ar-cuit"
+
+[[format]]
+id = "ar.dni"
+name = "DNI"
+country = "AR"
+kind = "person-id"
+masks = ["00.000.000", "0.000.000"]
+
+[[format]]
+id = "ar.postal-code"
+name = "Código postal (CPA)"
+country = "AR"
+kind = "postal-code"
+masks = ["A0000AAA", "0000"]
+
+[[format]]
+id = "co.nit"
+name = "NIT"
+country = "CO"
+kind = "tax-id"
+masks = ["000.000.000-0", "0.000.000.000-0", "00.000.000-0"]
+check = "co-nit"
+
+[[format]]
+id = "co.cedula"
+name = "Cédula de ciudadanía (NUIP)"
+country = "CO"
+kind = "person-id"
+masks = ["1.000.000.000", "00.000.000", "0.000.000", "0{6,10}"]
+
+[[format]]
+id = "co.postal-code"
+name = "Código postal"
+country = "CO"
+kind = "postal-code"
+masks = ["000000"]
+
+[[format]]
+id = "cl.rut"
+name = "RUT / RUN"
+country = "CL"
+kind = "person-id"
+masks = ["0{1,2}.000.000-[0-9K]"]
+check = "cl-rut"
+
+[[format]]
+id = "cl.postal-code"
+name = "Código postal"
+country = "CL"
+kind = "postal-code"
+masks = ["0000000", "000-0000"]
+
+[[format]]
+id = "pl.pesel"
+name = "PESEL"
+country = "PL"
+kind = "person-id"
+masks = ["00000000000"]
+check = "pl-pesel"
+
+[[format]]
+id = "pl.nip"
+name = "NIP"
+country = "PL"
+kind = "tax-id"
+masks = ["000-000-00-00", "0000000000"]
+check = "pl-nip"
+
+[[format]]
+id = "pl.vat"
+name = "Numer VAT UE"
+country = "PL"
+kind = "vat"
+masks = ["PL0000000000"]
+check = "pl-nip"
+
+[[format]]
+id = "pl.postal-code"
+name = "Kod pocztowy"
+country = "PL"
+kind = "postal-code"
+masks = ["00-000"]
+
+[[format]]
+id = "se.personnummer"
+name = "Personnummer"
+country = "SE"
+kind = "person-id"
+masks = ["000000-0000", "00000000-0000", "000000+0000"]
+check = "se-personnummer"
+
+[[format]]
+id = "se.orgnr"
+name = "Organisationsnummer"
+country = "SE"
+kind = "company-id"
+masks = ["000000-0000"]
+check = "se-personnummer"
+
+[[format]]
+id = "se.vat"
+name = "Momsregistreringsnummer"
+country = "SE"
+kind = "vat"
+masks = ["SE000000000001"]
+check = "se-vat"
+
+[[format]]
+id = "se.postal-code"
+name = "Postnummer"
+country = "SE"
+kind = "postal-code"
+masks = ["000 00"]
+
+[[format]]
+id = "ru.inn"
+name = "ИНН"
+country = "RU"
+kind = "tax-id"
+masks = ["000000000000", "0000000000"]
+check = "ru-inn"
+
+[[format]]
+id = "ru.snils"
+name = "СНИЛС"
+country = "RU"
+kind = "person-id"
+masks = ["000-000-000 00", "000-000-000-00"]
+check = "ru-snils"
+
+[[format]]
+id = "ru.postal-code"
+name = "Почтовый индекс"
+country = "RU"
+kind = "postal-code"
+masks = ["000000"]
+
+[[format]]
+id = "ua.rnokpp"
+name = "РНОКПП (ІПН)"
+country = "UA"
+kind = "tax-id"
+masks = ["0000000000"]
+check = "ua-rnokpp"
+soft = true
+
+[[format]]
+id = "ua.edrpou"
+name = "Код ЄДРПОУ"
+country = "UA"
+kind = "company-id"
+masks = ["00000000"]
+check = "ua-edrpou"
+soft = true
+
+[[format]]
+id = "ua.postal-code"
+name = "Поштовий індекс"
+country = "UA"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "tr.tckn"
+name = "T.C. Kimlik No"
+country = "TR"
+kind = "person-id"
+masks = ["[1-9]0000000000"]
+check = "tr-tckn"
+
+[[format]]
+id = "tr.vkn"
+name = "Vergi Kimlik Numarası (VKN)"
+country = "TR"
+kind = "tax-id"
+masks = ["0000000000"]
+check = "tr-vkn"
+
+[[format]]
+id = "tr.postal-code"
+name = "Posta kodu"
+country = "TR"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "il.id"
+name = "מספר זהות (Mispar Zehut)"
+country = "IL"
+kind = "person-id"
+masks = ["000000000"]
+check = "il-id"
+
+[[format]]
+id = "il.company"
+name = "מספר חברה (ח.פ.)"
+country = "IL"
+kind = "company-id"
+masks = ["500000000", "50-000000-0"]
+check = "il-id"
+
+[[format]]
+id = "il.postal-code"
+name = "מיקוד"
+country = "IL"
+kind = "postal-code"
+masks = ["0000000"]
+older = ["00000"]
+
+[[format]]
+id = "sa.id"
+name = "رقم الهوية الوطنية / الإقامة"
+country = "SA"
+kind = "person-id"
+masks = ["[12]000000000"]
+check = "sa-id"
+soft = true
+
+[[format]]
+id = "sa.unified-number"
+name = "الرقم الوطني الموحد"
+country = "SA"
+kind = "company-id"
+masks = ["7000000000"]
+
+[[format]]
+id = "sa.vat"
+name = "الرقم الضريبي"
+country = "SA"
+kind = "vat"
+masks = ["300000000000003"]
+
+[[format]]
+id = "sa.postal-code"
+name = "الرمز البريدي"
+country = "SA"
+kind = "postal-code"
+masks = ["00000", "00000-0000"]
+
+[[format]]
+id = "eg.national-id"
+name = "الرقم القومي"
+country = "EG"
+kind = "person-id"
+masks = ["[23]0000000000000"]
+
+[[format]]
+id = "eg.tax-number"
+name = "رقم التسجيل الضريبي"
+country = "EG"
+kind = "tax-id"
+masks = ["000-000-000", "000000000"]
+
+[[format]]
+id = "eg.postal-code"
+name = "الرقم البريدي"
+country = "EG"
+kind = "postal-code"
+masks = ["0000000"]
+older = ["00000"]
+
+[[format]]
+id = "ae.emirates-id"
+name = "رقم الهوية / Emirates ID"
+country = "AE"
+kind = "person-id"
+masks = ["784-0000-0000000-0"]
+
+[[format]]
+id = "ae.trn"
+name = "Tax Registration Number (TRN)"
+country = "AE"
+kind = "vat"
+masks = ["100-0000-0000-0000", "100000000000000"]
+
+[[format]]
+id = "ir.national-id"
+name = "کد ملی"
+country = "IR"
+kind = "person-id"
+masks = ["0000000000", "000-000000-0"]
+check = "ir-national"
+
+[[format]]
+id = "ir.legal-id"
+name = "شناسه ملی"
+country = "IR"
+kind = "company-id"
+masks = ["00000000000"]
+check = "ir-legal"
+soft = true
+
+[[format]]
+id = "ir.postal-code"
+name = "کد پستی"
+country = "IR"
+kind = "postal-code"
+masks = ["00000-00000", "0000000000"]
+
+[[format]]
+id = "id.nik"
+name = "NIK"
+country = "ID"
+kind = "person-id"
+masks = ["0000000000000000"]
+secret = true
+
+[[format]]
+id = "id.npwp"
+name = "NPWP"
+country = "ID"
+kind = "tax-id"
+masks = ["0000000000000000"]
+older = ["00.000.000.0-000.000"]
+
+[[format]]
+id = "id.postal-code"
+name = "Kode pos"
+country = "ID"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "jp.my-number"
+name = "マイナンバー (個人番号)"
+country = "JP"
+kind = "person-id"
+masks = ["0000 0000 0000"]
+check = "jp-mynumber"
+secret = true
+
+[[format]]
+id = "jp.corporate-number"
+name = "法人番号"
+country = "JP"
+kind = "company-id"
+masks = ["[1-9]000000000000", "[1-9]-0000-0000-0000"]
+check = "jp-corporate"
+
+[[format]]
+id = "jp.postal-code"
+name = "郵便番号"
+country = "JP"
+kind = "postal-code"
+masks = ["000-0000"]
+
+[[format]]
+id = "jp.digital-address"
+name = "デジタルアドレス"
+country = "JP"
+kind = "postal-code"
+masks = ["[0-9A-Z]{3}-[0-9A-Z]{4}"]
+
+[[format]]
+id = "kr.rrn"
+name = "주민등록번호"
+country = "KR"
+kind = "person-id"
+masks = ["000000-0000000"]
+secret = true
+
+[[format]]
+id = "kr.brn"
+name = "사업자등록번호"
+country = "KR"
+kind = "company-id"
+masks = ["000-00-00000"]
+check = "kr-brn"
+soft = true
+
+[[format]]
+id = "kr.corporate-number"
+name = "법인등록번호"
+country = "KR"
+kind = "company-id"
+masks = ["000000-0000000"]
+
+[[format]]
+id = "kr.postal-code"
+name = "우편번호"
+country = "KR"
+kind = "postal-code"
+masks = ["00000"]
+older = ["000-000"]
+
+[[format]]
+id = "cn.resident-id"
+name = "公民身份号码"
+country = "CN"
+kind = "person-id"
+masks = ["[1-9]00000[12]000[01]0[0-3]0000[0-9X]"]
+check = "cn-id"
+secret = true
+
+[[format]]
+id = "cn.uscc"
+name = "统一社会信用代码"
+country = "CN"
+kind = "company-id"
+masks = ["[1-9A-HJ-NPQRTUWXY]{2}0{6}[0-9A-HJ-NPQRTUWXY]{10}"]
+check = "cn-uscc"
+
+[[format]]
+id = "cn.postal-code"
+name = "邮政编码"
+country = "CN"
+kind = "postal-code"
+masks = ["000000"]
+
+[[format]]
+id = "tw.national-id"
+name = "國民身分證統一編號"
+country = "TW"
+kind = "person-id"
+masks = ["A[1289]00000000"]
+older = ["A[A-D]00000000"]
+check = "tw-id"
+
+[[format]]
+id = "tw.ubn"
+name = "統一編號"
+country = "TW"
+kind = "company-id"
+masks = ["00000000"]
+check = "tw-ubn"
+
+[[format]]
+id = "tw.postal-code"
+name = "郵遞區號"
+country = "TW"
+kind = "postal-code"
+masks = ["000000", "000"]
+older = ["00000"]
+
+[[format]]
+id = "hk.hkid"
+name = "HKID"
+country = "HK"
+kind = "person-id"
+masks = ["A000000([0-9A])", "AA000000([0-9A])"]
+check = "hk-hkid"
+
+[[format]]
+id = "hk.brn"
+name = "Business Registration Number (BRN)"
+country = "HK"
+kind = "company-id"
+masks = ["00000000", "00000000-000-00-00-0"]
+
+[[format]]
+id = "th.national-id"
+name = "เลขประจำตัวประชาชน"
+country = "TH"
+kind = "person-id"
+masks = ["0-0000-00000-00-0"]
+check = "th-id"
+
+[[format]]
+id = "th.tax-id"
+name = "เลขประจำตัวผู้เสียภาษี"
+country = "TH"
+kind = "tax-id"
+masks = ["0000000000000"]
+check = "th-id"
+
+[[format]]
+id = "th.postal-code"
+name = "รหัสไปรษณีย์"
+country = "TH"
+kind = "postal-code"
+masks = ["[1-9]0000"]
+
+[[format]]
+id = "vn.personal-id"
+name = "Số định danh cá nhân (CCCD)"
+country = "VN"
+kind = "person-id"
+masks = ["000000000000"]
+older = ["000000000"]
+
+[[format]]
+id = "vn.mst"
+name = "Mã số thuế (MST)"
+country = "VN"
+kind = "tax-id"
+masks = ["0000000000", "0000000000-000"]
+check = "vn-mst"
+
+[[format]]
+id = "vn.postal-code"
+name = "Mã bưu chính"
+country = "VN"
+kind = "postal-code"
+masks = ["00000"]
+
+[[format]]
+id = "mn.register-number"
+name = "Регистрийн дугаар"
+country = "MN"
+kind = "person-id"
+masks = ["[А-ЯЁӨҮ]{2}00000000"]
+
+[[format]]
+id = "mn.civil-number"
+name = "Иргэний бүртгэлийн дугаар"
+country = "MN"
+kind = "person-id"
+masks = ["000000000000"]
+
+[[format]]
+id = "mn.company-number"
+name = "Байгууллагын регистрийн дугаар"
+country = "MN"
+kind = "company-id"
+masks = ["0000000"]
+
+[[format]]
+id = "mn.postal-code"
+name = "Шуудангийн код"
+country = "MN"
+kind = "postal-code"
+masks = ["00000", "00000-0000"]
+
+[[format]]
+id = "br.plate"
+name = "Placa"
+country = "BR"
+kind = "plate"
+masks = ["AAA0A00"]
+older = ["AAA-0000"]
+soft = true
+
+[[format]]
+id = "pt.plate"
+name = "Matrícula"
+country = "PT"
+kind = "plate"
+masks = ["AA 00 AA"]
+older = ["00-AA-00", "00-00-AA", "AA-00-00"]
+soft = true
+
+[[format]]
+id = "us.plate"
+name = "License plate"
+country = "US"
+kind = "plate"
+masks = ["[A-Z0-9 \\-]{1,8}"]
+soft = true
+
+[[format]]
+id = "ca.plate"
+name = "Licence plate"
+country = "CA"
+kind = "plate"
+masks = ["[A-Z0-9 \\-]{1,8}"]
+soft = true
+
+[[format]]
+id = "au.plate"
+name = "Number plate"
+country = "AU"
+kind = "plate"
+masks = ["[A-Z0-9 \\-]{1,9}"]
+soft = true
+
+[[format]]
+id = "gb.plate"
+name = "Registration number"
+country = "GB"
+kind = "plate"
+masks = ["[A-HJ-PR-Y]{2}00 [A-HJ-PR-Z]{3}"]
+older = ["[A-HJ-NPR-Y][1-9]0{0,2} [A-HJ-PR-Z]{3}", "[A-HJ-PR-Z]{3} [1-9]0{0,2}[A-HJ-NPR-Y]", "[A-Z]{1,3} [1-9]0{0,3}"]
+soft = true
+
+[[format]]
+id = "in.plate"
+name = "Registration number"
+country = "IN"
+kind = "plate"
+masks = ["AA 00 [A-HJ-NP-Z]{1,3} 0000", "00 B\\H 0000 [A-HJ-NP-Z]{1,2}", "AA 0 [A-HJ-NP-Z]{1,3} 0000"]
+older = ["AA 00 0000", "AA V\\A [A-HJ-NP-Z]{2} 0000"]
+soft = true
+
+[[format]]
+id = "de.plate"
+name = "Kennzeichen"
+country = "DE"
+kind = "plate"
+masks = ["[A-ZÄÖÜ]{1,3}-A{1,2} [1-9]0{0,3}", "[A-ZÄÖÜ]{1,3}-A{1,2} [1-9]0{0,3}E", "[A-ZÄÖÜ]{1,3}-A{1,2} [1-9]0{0,3}\\H"]
+check = "de-plate"
+soft = true
+
+[[format]]
+id = "at.plate"
+name = "Kennzeichen"
+country = "AT"
+kind = "plate"
+masks = ["A{1,2} [1-9]0{0,4} [A-PR-Z]{1,3}", "A{1,2} [A-PR-Z]{1,5} [1-9]0{0,4}"]
+older = ["A 0{1,3}.000"]
+soft = true
+
+[[format]]
+id = "ch.plate"
+name = "Kontrollschild"
+country = "CH"
+kind = "plate"
+masks = ["A{2} [1-9]0{0,5}"]
+soft = true
+
+[[format]]
+id = "fr.plate"
+name = "Immatriculation"
+country = "FR"
+kind = "plate"
+masks = ["[A-HJ-NP-TV-Z]{2}-000-[A-HJ-NP-TV-Z]{2}"]
+older = ["[1-9]0{0,3} [A-HJ-NP-TV-Z]{1,3} 0{2,3}", "[1-9]0{0,3} [A-HJ-NP-TV-Z]{1,3} 2[AB]"]
+soft = true
+
+[[format]]
+id = "be.plate"
+name = "Nummerplaat / Plaque"
+country = "BE"
+kind = "plate"
+masks = ["[1-9]-AAA-000"]
+older = ["AAA-000", "000-AAA"]
+soft = true
+
+[[format]]
+id = "nl.plate"
+name = "Kenteken"
+country = "NL"
+kind = "plate"
+masks = ["[BDFGHJKLNPRSTVXZ]{3}-00-[BDFGHJKLNPRSTVXZ]", "[BDFGHJKLNPRSTVXZ]-000-[BDFGHJKLNPRSTVXZ]{2}", "[BDFGHJKLNPRSTVXZ]{2}-000-[BDFGHJKLNPRSTVXZ]", "0-[BDFGHJKLNPRSTVXZ]{3}-00", "00-[BDFGHJKLNPRSTVXZ]{3}-0", "[BDFGHJKLNPRSTVXZ]-00-[BDFGHJKLNPRSTVXZ]{3}", "0-[BDFGHJKLNPRSTVXZ]{2}-000", "000-[BDFGHJKLNPRSTVXZ]{2}-0"]
+older = ["AA-00-00", "00-00-AA", "00-AA-00", "AA-00-AA", "AA-AA-00", "00-AA-AA"]
+soft = true
+
+[[format]]
+id = "es.plate"
+name = "Matrícula"
+country = "ES"
+kind = "plate"
+masks = ["0000 [BCDFGHJKLMNPRSTVWXYZ]{3}"]
+older = ["A{1,2}-0000-A{1,2}", "A{1,2}-0{1,6}"]
+soft = true
+
+[[format]]
+id = "it.plate"
+name = "Targa"
+country = "IT"
+kind = "plate"
+masks = ["[A-HJ-NPR-TV-Z]{2} 000 [A-HJ-NPR-TV-Z]{2}"]
+older = ["AA [0-9A-Z]{1,6}"]
+soft = true
+
+[[format]]
+id = "mx.plate"
+name = "Placa"
+country = "MX"
+kind = "plate"
+masks = ["AAA-000-A", "A00-AAA"]
+older = ["AAA-00-00", "000-AAA"]
+soft = true
+
+[[format]]
+id = "ar.plate"
+name = "Patente / Dominio"
+country = "AR"
+kind = "plate"
+masks = ["AA 000 AA"]
+older = ["AAA 000"]
+soft = true
+
+[[format]]
+id = "co.plate"
+name = "Placa"
+country = "CO"
+kind = "plate"
+masks = ["AAA 000"]
+older = ["AAA-000"]
+soft = true
+
+[[format]]
+id = "cl.plate"
+name = "Patente"
+country = "CL"
+kind = "plate"
+masks = ["[BCDFGHJKLPRSTVWXYZ]{4}-00"]
+older = ["AA-0000"]
+soft = true
+
+[[format]]
+id = "pl.plate"
+name = "Numer rejestracyjny"
+country = "PL"
+kind = "plate"
+masks = ["AA 00000", "AA 0000[ACE-HJ-NPR-Y]", "AA 000[ACE-HJ-NPR-Y]{2}", "AA [1-9][ACE-HJ-NPR-Y]000", "AA [1-9][ACE-HJ-NPR-Y]{2}00", "AAA [ACE-HJ-NPR-Y]000", "AAA 00[ACE-HJ-NPR-Y]{2}", "AAA [1-9][ACE-HJ-NPR-Y]00", "AAA 00[ACE-HJ-NPR-Y][1-9]", "AAA [1-9][ACE-HJ-NPR-Y]{2}[1-9]", "AAA [ACE-HJ-NPR-Y]{2}00", "AAA 00000", "AAA 0000[ACE-HJ-NPR-Y]", "AAA 000[ACE-HJ-NPR-Y]{2}"]
+older = ["AAA 0000", "AAA 000A"]
+soft = true
+
+[[format]]
+id = "se.plate"
+name = "Registreringsnummer"
+country = "SE"
+kind = "plate"
+masks = ["[A-HJ-PR-UW-Z]{3} 00[A-HJ-NPR-UW-Z0-9]"]
+soft = true
+
+[[format]]
+id = "ru.plate"
+name = "Госномер"
+country = "RU"
+kind = "plate"
+masks = ["[АВЕКМНОРСТУХ]000[АВЕКМНОРСТУХ]{2} 0{2,3}"]
+soft = true
+
+[[format]]
+id = "ua.plate"
+name = "Номерний знак"
+country = "UA"
+kind = "plate"
+masks = ["[АВЕІКМНОРСТХ]{2} 0000 [АВЕІКМНОРСТХ]{2}"]
+older = ["000-00 [А-ЯІЇЄ]{2}"]
+soft = true
+
+[[format]]
+id = "tr.plate"
+name = "Plaka"
+country = "TR"
+kind = "plate"
+masks = ["00 [A-PR-VYZ]{3} 0{2,3}", "00 [A-PR-VYZ]{2} 0{3,4}", "00 [A-PR-VYZ] 0{4,5}"]
+soft = true
+
+[[format]]
+id = "il.plate"
+name = "מספר רכב"
+country = "IL"
+kind = "plate"
+masks = ["000-00-000"]
+older = ["00-000-00"]
+soft = true
+
+[[format]]
+id = "sa.plate"
+name = "رقم اللوحة"
+country = "SA"
+kind = "plate"
+masks = ["[ابحدرسصطعقكلمنهوى] [ابحدرسصطعقكلمنهوى] [ابحدرسصطعقكلمنهوى] [1-9]0{0,3}", "[1-9]0{0,3} [ABDEGHJKLNRSTUVXZ]{3}"]
+soft = true
+
+[[format]]
+id = "eg.plate"
+name = "رقم اللوحة"
+country = "EG"
+kind = "plate"
+masks = ["[أبجدرسصطعفقلمنهوى] [أبجدرسصطعفقلمنهوى] [أبجدرسصطعفقلمنهوى] [1-9]{3,4}", "[أبجدرسصطعفقلمنهوى] [أبجدرسصطعفقلمنهوى] [1-9]{3,4}"]
+soft = true
+
+[[format]]
+id = "ae.plate"
+name = "رقم اللوحة"
+country = "AE"
+kind = "plate"
+masks = ["A{1,2} [1-9]0{0,4}", "[1-9][0-9] [1-9]0{0,4}", "[1-9] [1-9]0{0,4}"]
+soft = true
+
+[[format]]
+id = "ir.plate"
+name = "شماره پلاک"
+country = "IR"
+kind = "plate"
+masks = ["00 [ابپتثجدزژسشصطعفقکگلمنوهیDS] 000 - 00", "00 [ابپتثجدزژسشصطعفقکگلمنوهیDS] 000 ایران 00"]
+soft = true
+
+[[format]]
+id = "id.plate"
+name = "Nomor polisi"
+country = "ID"
+kind = "plate"
+masks = ["A{1,2} [1-9]0{0,3} A{1,3}"]
+soft = true
+
+[[format]]
+id = "jp.plate"
+name = "ナンバープレート"
+country = "JP"
+kind = "plate"
+masks = ["[一-龠々ヶぁ-ん]{1,4} 0[0-9ACFHKLMPXY]{1,2} [さすせそたちつてとなにぬねのはひふほまみむめもやゆよらりるろれわあいうえかきくけこをA-Z] [1-9]0-00", "[一-龠々ヶぁ-ん]{1,4} 0[0-9ACFHKLMPXY]{1,2} [さすせそたちつてとなにぬねのはひふほまみむめもやゆよらりるろれわあいうえかきくけこをA-Z] ・[1-9]00", "[一-龠々ヶぁ-ん]{1,4} 0[0-9ACFHKLMPXY]{1,2} [さすせそたちつてとなにぬねのはひふほまみむめもやゆよらりるろれわあいうえかきくけこをA-Z] ・・[1-9]0", "[一-龠々ヶぁ-ん]{1,4} 0[0-9ACFHKLMPXY]{1,2} [さすせそたちつてとなにぬねのはひふほまみむめもやゆよらりるろれわあいうえかきくけこをA-Z] ・・・[1-9]"]
+soft = true
+
+[[format]]
+id = "kr.plate"
+name = "차량번호"
+country = "KR"
+kind = "plate"
+masks = ["000[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주하허호] 0000", "[가-힣]{2} 00[바사아자배] 0000"]
+older = ["00[가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주하허호] 0000"]
+soft = true
+
+[[format]]
+id = "cn.plate"
+name = "车牌号"
+country = "CN"
+kind = "plate"
+masks = ["[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][A-HJ-NP-Z]·[A-HJ-NP-Z0-9]{5}", "[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][A-HJ-NP-Z]·[DABCEFGHJK][A-HJ-NP-Z0-9]0000", "[京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼][A-HJ-NP-Z]·00000[DABCEFGHJK]"]
+soft = true
+
+[[format]]
+id = "tw.plate"
+name = "車牌號碼"
+country = "TW"
+kind = "plate"
+masks = ["AAA-[0-35-9]{4}"]
+older = ["AA-0000", "0000-AA"]
+soft = true
+
+[[format]]
+id = "hk.plate"
+name = "Registration mark / 車牌"
+country = "HK"
+kind = "plate"
+masks = ["[A-HJ-NPR-Z]{2} [1-9]0{0,3}", "[A-HJ-NPR-Z0-9 ]{1,8}"]
+soft = true
+
+[[format]]
+id = "th.plate"
+name = "ทะเบียนรถ"
+country = "TH"
+kind = "plate"
+masks = ["[1-9][ก-ฮ]{2} [1-9]0{0,3}", "[ก-ฮ]{2} [1-9]0{0,3}"]
+soft = true
+
+[[format]]
+id = "vn.plate"
+name = "Biển số xe"
+country = "VN"
+kind = "plate"
+masks = ["00[ABCDĐEFGHKLMNPRSTUVXYZ]-000.00", "00[ABCDĐEFGHKLMNPRSTUVXYZ]{2}-000.00"]
+older = ["00[ABCDĐEFGHKLMNPRSTUVXYZ]-0000"]
+soft = true
+
+[[format]]
+id = "mn.plate"
+name = "Улсын дугаар"
+country = "MN"
+kind = "plate"
+masks = ["0000 [А-ЯӨҮ]{3}"]
+soft = true
+
+[[format]]
+id = "ie.plate"
+name = "Registration number"
+country = "IE"
+kind = "plate"
+masks = ["00[12]-A{1,2}-0{1,6}"]
+older = ["00-A{1,2}-0{1,6}"]
+soft = true
+
+[[format]]
+id = "br.phone"
+name = "Telefone"
+country = "BR"
+kind = "phone"
+masks = ["(00) 90000-0000", "(00) 0000-0000"]
+soft = true
+calling-code = "55"
+
+[[format]]
+id = "pt.phone"
+name = "Telefone"
+country = "PT"
+kind = "phone"
+masks = ["900 000 000", "00 000 0000", "000 000 000"]
+soft = true
+calling-code = "351"
+
+[[format]]
+id = "us.phone"
+name = "Phone number"
+country = "US"
+kind = "phone"
+masks = ["(000) 000-0000"]
+soft = true
+calling-code = "1"
+
+[[format]]
+id = "ca.phone"
+name = "Phone number"
+country = "CA"
+kind = "phone"
+masks = ["(000) 000-0000"]
+soft = true
+calling-code = "1"
+
+[[format]]
+id = "gb.phone"
+name = "Phone number"
+country = "GB"
+kind = "phone"
+masks = ["\\07000 000000", "\\020 0000 0000", "\\0100 000 0000", "\\00000 000000", "\\0300 000 0000"]
+soft = true
+calling-code = "44"
+
+[[format]]
+id = "au.phone"
+name = "Phone number"
+country = "AU"
+kind = "phone"
+masks = ["\\0400 000 000", "(\\00) 0000 0000"]
+soft = true
+calling-code = "61"
+
+[[format]]
+id = "in.phone"
+name = "Phone number"
+country = "IN"
+kind = "phone"
+masks = ["00000 00000", "\\000000 00000", "\\000 0000 0000", "\\0000 000 0000", "\\00000 000 000"]
+soft = true
+calling-code = "91"
+
+[[format]]
+id = "de.phone"
+name = "Telefonnummer"
+country = "DE"
+kind = "phone"
+masks = ["\\01[5-7]0 0{7,8}", "\\01[5-7]00 0{7}", "\\01[5-7]000 0{6}", "\\0[2-9]0 0{3,13}", "\\0[2-9]00 0{3,12}", "\\0[2-9]000 0{2,11}", "\\0[2-9]0000 0{2,10}"]
+soft = true
+calling-code = "49"
+
+[[format]]
+id = "at.phone"
+name = "Telefonnummer"
+country = "AT"
+kind = "phone"
+masks = ["\\0600 0{4,10}", "\\01 0{3,12}", "\\0000 0{3,10}", "\\00000 0{3,9}"]
+soft = true
+calling-code = "43"
+
+[[format]]
+id = "ch.phone"
+name = "Telefonnummer"
+country = "CH"
+kind = "phone"
+masks = ["\\000 000 00 00"]
+soft = true
+calling-code = "41"
+
+[[format]]
+id = "fr.phone"
+name = "Téléphone"
+country = "FR"
+kind = "phone"
+masks = ["\\0[1-9] 00 00 00 00"]
+soft = true
+calling-code = "33"
+
+[[format]]
+id = "be.phone"
+name = "Telefoonnummer / Téléphone"
+country = "BE"
+kind = "phone"
+masks = ["\\0400 00 00 00", "\\000 00 00 00", "\\00 000 00 00"]
+soft = true
+calling-code = "32"
+
+[[format]]
+id = "nl.phone"
+name = "Telefoonnummer"
+country = "NL"
+kind = "phone"
+masks = ["\\06 00000000", "\\000 000 0000", "\\0000 000 000"]
+soft = true
+calling-code = "31"
+
+[[format]]
+id = "es.phone"
+name = "Teléfono"
+country = "ES"
+kind = "phone"
+masks = ["000 00 00 00", "000 000 000"]
+soft = true
+calling-code = "34"
+
+[[format]]
+id = "it.phone"
+name = "Telefono"
+country = "IT"
+kind = "phone"
+masks = ["[34]00 000 0{3,4}", "\\0[26] 0{4} 0{1,5}", "\\0[26] 0{3,6}", "\\000 0{3,8}", "\\0[26] 000 0{4}", "\\000 000 0{3,4}", "\\000 0000 0{3,4}", "\\0000 0{2,7}", "\\0000 000 0000"]
+soft = true
+calling-code = "39"
+
+[[format]]
+id = "mx.phone"
+name = "Teléfono"
+country = "MX"
+kind = "phone"
+masks = ["00 0000 0000", "000 000 0000"]
+soft = true
+calling-code = "52"
+
+[[format]]
+id = "ar.phone"
+name = "Teléfono"
+country = "AR"
+kind = "phone"
+masks = ["\\011 15-0000-0000", "\\0000 15-000-0000", "\\00000 15-00-0000", "\\011 0000-0000", "\\0000 000-0000", "\\00000 00-0000"]
+soft = true
+calling-code = "54"
+
+[[format]]
+id = "co.phone"
+name = "Teléfono"
+country = "CO"
+kind = "phone"
+masks = ["300 0000000", "(600) 0000000"]
+soft = true
+calling-code = "57"
+
+[[format]]
+id = "cl.phone"
+name = "Teléfono"
+country = "CL"
+kind = "phone"
+masks = ["9 0000 0000", "(2) 0000 0000", "(00) 000 0000"]
+soft = true
+calling-code = "56"
+
+[[format]]
+id = "pl.phone"
+name = "Telefon"
+country = "PL"
+kind = "phone"
+masks = ["000 000 000", "00 000 00 00"]
+soft = true
+calling-code = "48"
+
+[[format]]
+id = "se.phone"
+name = "Telefonnummer"
+country = "SE"
+kind = "phone"
+masks = ["\\070-000 00 00", "\\07[0-9]-000 00 00", "\\08-000 000 00", "\\08-000 00 00", "\\08-00 00 00", "\\000-000 00 00", "\\000-00 00 00", "\\000-000 00", "\\0000-00 00 00", "\\0000-000 00"]
+soft = true
+calling-code = "46"
+
+[[format]]
+id = "ru.phone"
+name = "Телефон"
+country = "RU"
+kind = "phone"
+masks = ["8 (000) 000-00-00"]
+soft = true
+calling-code = "7"
+
+[[format]]
+id = "ua.phone"
+name = "Телефон"
+country = "UA"
+kind = "phone"
+masks = ["\\000 000 0000", "\\00000 00000", "\\0000 000 000"]
+soft = true
+calling-code = "380"
+
+[[format]]
+id = "tr.phone"
+name = "Telefon"
+country = "TR"
+kind = "phone"
+masks = ["\\0500 000 00 00", "(\\0000) 000 00 00"]
+soft = true
+calling-code = "90"
+
+[[format]]
+id = "il.phone"
+name = "טלפון"
+country = "IL"
+kind = "phone"
+masks = ["\\05[0-9]-000-0000", "\\00-000-0000", "\\07[0-9]-000-0000"]
+soft = true
+calling-code = "972"
+
+[[format]]
+id = "sa.phone"
+name = "رقم الهاتف"
+country = "SA"
+kind = "phone"
+masks = ["\\050 000 0000", "\\010 000 0000"]
+soft = true
+calling-code = "966"
+
+[[format]]
+id = "eg.phone"
+name = "رقم الهاتف"
+country = "EG"
+kind = "phone"
+masks = ["\\010 00000000", "\\0[23] 0{7,8}", "\\000 0000000"]
+soft = true
+calling-code = "20"
+
+[[format]]
+id = "ae.phone"
+name = "رقم الهاتف"
+country = "AE"
+kind = "phone"
+masks = ["\\050 000 0000", "\\00 000 0000"]
+soft = true
+calling-code = "971"
+
+[[format]]
+id = "ir.phone"
+name = "شماره تلفن"
+country = "IR"
+kind = "phone"
+masks = ["\\0900 000 0000", "\\000 0000 0000", "\\000 0{4,5}"]
+soft = true
+calling-code = "98"
+
+[[format]]
+id = "id.phone"
+name = "Nomor telepon"
+country = "ID"
+kind = "phone"
+masks = ["\\0800-0000-0000", "\\0800-0000-000", "\\0800-0000-00000", "\\0800-000-000", "(\\000) 0{5,8}", "(\\0000) 0{5,8}"]
+soft = true
+calling-code = "62"
+
+[[format]]
+id = "jp.phone"
+name = "電話番号"
+country = "JP"
+kind = "phone"
+masks = ["\\0[6-9]\\0-0000-0000", "\\00-0000-0000", "\\000-000-0000", "\\0000-00-0000"]
+soft = true
+calling-code = "81"
+
+[[format]]
+id = "kr.phone"
+name = "전화번호"
+country = "KR"
+kind = "phone"
+masks = ["\\01\\0-0000-0000", "\\02-0{3,4}-0000", "\\000-0{3,4}-0000"]
+soft = true
+calling-code = "82"
+
+[[format]]
+id = "cn.phone"
+name = "电话号码"
+country = "CN"
+kind = "phone"
+masks = ["100 0000 0000", "\\000 0000 0000", "\\0000 0{3,4} 0000"]
+soft = true
+calling-code = "86"
+
+[[format]]
+id = "tw.phone"
+name = "電話號碼"
+country = "TW"
+kind = "phone"
+masks = ["\\0900 000 000", "\\00 0000 0000", "\\00 000 0000", "\\000 000 000", "\\000 000 0000"]
+soft = true
+calling-code = "886"
+
+[[format]]
+id = "hk.phone"
+name = "Phone number / 電話"
+country = "HK"
+kind = "phone"
+masks = ["0000 0000"]
+soft = true
+calling-code = "852"
+
+[[format]]
+id = "th.phone"
+name = "เบอร์โทรศัพท์"
+country = "TH"
+kind = "phone"
+masks = ["\\0[1689]0 000 0000", "\\02 000 0000", "\\000 000 000"]
+soft = true
+calling-code = "66"
+
+[[format]]
+id = "vn.phone"
+name = "Số điện thoại"
+country = "VN"
+kind = "phone"
+masks = ["\\0000 000 000", "\\02[48] 0000 0000", "\\0200 0000 000"]
+soft = true
+calling-code = "84"
+
+[[format]]
+id = "mn.phone"
+name = "Утасны дугаар"
+country = "MN"
+kind = "phone"
+masks = ["0000 0000"]
+soft = true
+calling-code = "976"
+
+[[format]]
+id = "ie.phone"
+name = "Phone number"
+country = "IE"
+kind = "phone"
+masks = ["\\08[0-9] 000 0000", "(\\01) 000 0000", "(\\000) 000 0000", "(\\000) 00000", "(\\000) 000 000"]
+soft = true
+calling-code = "353"
+
+[[format]]
+id = "ipv4"
+name = "IPv4 address"
+kind = "network"
+masks = ["0{1,3}.0{1,3}.0{1,3}.0{1,3}"]
+check = "ipv4"
+
+[[format]]
+id = "ipv4-cidr"
+name = "IPv4 network"
+kind = "network"
+masks = ["0{1,3}.0{1,3}.0{1,3}.0{1,3}/0{1,2}"]
+check = "ipv4-cidr"
+
+[[format]]
+id = "ipv6"
+name = "IPv6 address"
+kind = "network"
+masks = ["[0-9A-Fa-f:.]{2,45}"]
+check = "ipv6"
+
+[[format]]
+id = "ipv6-canonical"
+name = "IPv6 address"
+kind = "network"
+masks = ["[0-9a-f:.]{2,45}"]
+check = "ipv6-canonical"
+
+[[format]]
+id = "ipv6-zone"
+name = "IPv6 address with zone"
+kind = "network"
+masks = ["[0-9A-Fa-f:.]{2,45}%[^\\s%/]{1,32}"]
+check = "ipv6-zone"
+
+[[format]]
+id = "ipv6-cidr"
+name = "IPv6 network"
+kind = "network"
+masks = ["[0-9A-Fa-f:.]{2,45}/0{1,3}"]
+check = "ipv6-cidr"
+
+[[format]]
+id = "mac"
+name = "MAC address"
+kind = "network"
+masks = ["HH:HH:HH:HH:HH:HH", "HH-HH-HH-HH-HH-HH", "HHHH.HHHH.HHHH"]
+
+[[format]]
+id = "eui64"
+name = "EUI-64"
+kind = "network"
+masks = ["HH-HH-HH-HH-HH-HH-HH-HH", "HH:HH:HH:HH:HH:HH:HH:HH", "HHHH.HHHH.HHHH.HHHH"]
+
+[[format]]
+id = "port"
+name = "Port"
+kind = "network"
+masks = ["0{1,5}"]
+check = "port"
+
+[[format]]
+id = "hostname"
+name = "Host name"
+kind = "network"
+masks = ["[^\\s/:@\\[\\]%?#]{1,253}"]
+check = "hostname"
+
+[[format]]
+id = "email"
+name = "Email address"
+kind = "network"
+masks = ["[^\\s@]{1,64}@[^\\s@]{1,253}", "\"[^\"]{1,62}\"@[^\\s@]{1,253}"]
+check = "email"
+
+[[format]]
+id = "url"
+name = "URL"
+kind = "computing"
+masks = ["[^\\s]{3,2048}"]
+check = "url"
+
+[[format]]
+id = "uuid"
+name = "UUID"
+kind = "computing"
+masks = ["HHHHHHHH-HHHH-HHHH-HHHH-HHHHHHHHHHHH"]
+
+[[format]]
+id = "semver"
+name = "Version"
+kind = "computing"
+masks = ["0{1,9}.0{1,9}.0{1,9}", "0{1,9}.0{1,9}.0{1,9}[+\\-][0-9A-Za-z.+\\-]{1,100}"]
+check = "semver"
+
+[[format]]
+id = "hex-color"
+name = "Hex color"
+kind = "computing"
+masks = ["#H{6}", "#H{3}", "#H{8}", "#H{4}"]
+
+[[format]]
+id = "asn"
+name = "AS number"
+kind = "network"
+masks = ["\\AS0{1,10}", "0{1,10}", "0{1,5}.0{1,5}"]
+check = "asn"
+
+[[format]]
+id = "imei"
+name = "IMEI"
+kind = "computing"
+masks = ["0{15}", "00-000000-000000-0"]
+check = "luhn"
+
+[[format]]
+id = "iccid"
+name = "ICCID"
+kind = "computing"
+masks = ["8900 0000 0000 0000 000", "8900 0000 0000 0000 0000", "890{17,18}"]
+check = "luhn"
+soft = true
+
+[[format]]
+id = "card"
+name = "Card number"
+kind = "card"
+masks = ["0000 0000 0000 0000", "0000 000000 00000", "0000 000000 0000", "0000 0000 0000 0000 000", "0{12,19}"]
+check = "luhn"
+
+[[format]]
+id = "card.visa"
+name = "Visa"
+kind = "card"
+masks = ["4000 0000 0000 0000", "4000 0000 0000 0000 000", "4000 000 000 000"]
+check = "luhn"
+prefixes = ["4"]
+
+[[format]]
+id = "card.mastercard"
+name = "Mastercard"
+kind = "card"
+masks = ["5[1-5]00 0000 0000 0000", "2[2-7]00 0000 0000 0000"]
+check = "luhn"
+prefixes = ["51-55", "2221-2720"]
+
+[[format]]
+id = "card.amex"
+name = "American Express"
+kind = "card"
+masks = ["3[47]00 000000 00000"]
+check = "luhn"
+prefixes = ["34", "37"]
+
+[[format]]
+id = "card.discover"
+name = "Discover"
+kind = "card"
+masks = ["6000 0000 0000 0000", "6000 0000 0000 0000 000"]
+check = "luhn"
+prefixes = ["6011", "644-649", "65", "622126-622925"]
+
+[[format]]
+id = "card.jcb"
+name = "JCB"
+kind = "card"
+masks = ["3500 0000 0000 0000", "3500 0000 0000 0000 000"]
+check = "luhn"
+prefixes = ["3528-3589"]
+
+[[format]]
+id = "card.unionpay"
+name = "UnionPay"
+kind = "card"
+masks = ["6200 0000 0000 0000", "6200 0000 0000 0000 000", "8100 0000 0000 0000"]
+check = "luhn"
+prefixes = ["62", "810-817"]
+
+[[format]]
+id = "card.diners"
+name = "Diners Club"
+kind = "card"
+masks = ["3[0689]00 000000 0000", "3[0689]00 0000 0000 0000", "3[0689]00 0000 0000 0000 000"]
+check = "luhn"
+prefixes = ["30", "36", "38", "39"]
+
+[[format]]
+id = "card.maestro"
+name = "Maestro"
+kind = "card"
+masks = ["[56]000 0000 0{4}", "[56]000 0000 0000 0000", "[56]000 0000 0000 0000 000"]
+check = "luhn"
+prefixes = ["5018", "5020", "5038", "5893", "6304", "6759", "6761", "6762", "6763"]
+
+[[format]]
+id = "card.elo"
+name = "Elo"
+kind = "card"
+masks = ["0000 0000 0000 0000"]
+check = "luhn"
+prefixes = ["401178-401179", "438935", "457631-457632", "431274", "451416", "457393", "504175", "506699-506778", "509000-509999", "627780", "636297", "636368", "650031-650033", "650035-650051", "650057-650081", "650405-650439", "650485-650538", "650541-650598", "650700-650718", "650720-650727", "650901-650978", "651652-651704", "655000-655019", "655021-655058"]
+
+[[format]]
+id = "card.hipercard"
+name = "Hipercard"
+kind = "card"
+masks = ["6000 0000 0000 0000"]
+check = "luhn"
+prefixes = ["606282"]
+
+[[format]]
+id = "card.mir"
+name = "Мир"
+kind = "card"
+masks = ["2200 0000 0000 0000", "2200 0000 0000 0000 000"]
+check = "luhn"
+prefixes = ["2200-2204"]
+
+[[format]]
+id = "card.rupay"
+name = "RuPay"
+kind = "card"
+masks = ["[3-8]000 0000 0000 0000"]
+check = "luhn"
+prefixes = ["60", "65", "81", "82", "508", "353", "356"]
+
+[[format]]
+id = "card.troy"
+name = "Troy"
+kind = "card"
+masks = ["9792 0000 0000 0000", "6500 0000 0000 0000"]
+check = "luhn"
+prefixes = ["9792", "65"]
+
+[[format]]
+id = "card.expiry"
+name = "Expiry date"
+kind = "card"
+masks = ["00/00", "00/0000"]
+check = "card-expiry"
+
+[[format]]
+id = "card.cvc"
+name = "Security code"
+kind = "card"
+masks = ["000", "0000"]
+secret = true
+
+[[format]]
+id = "iban"
+name = "IBAN"
+kind = "bank"
+masks = ["AA00 **** **** **** **** **** ****", "AA00 **** **** **** **** ****", "AA00 **** **** **** **** **", "AA00 **** **** **** ****", "AA00 **** **** **** **** **** ***", "AA00 **** **** **** **** ***", "AA00 **** **** **** **", "AA00 **** **** **** **** **** **** *", "AA00 **** **** **** **** *", "AA00 **** **** **** **** **** **** **", "AA00 **** **** **** **** **** *", "AA00 **** **** **** **** **** **", "AA00 **** **** **** ***", "AA00 **** **** **** **** **** **** ***", "AA00 **** **** ****", "AA00 **** **** **** **** **** **** ****", "AA00 **** **** ***", "AA00 **** **** **** **** **** **** **** *"]
+check = "iban"
+
+[[format]]
+id = "bic"
+name = "BIC / SWIFT code"
+kind = "bank"
+masks = ["*{4}AA**", "*{4}AA*****"]
+check = "bic"
+
+[[format]]
+id = "sepa-creditor"
+name = "Creditor identifier"
+kind = "bank"
+masks = ["AA00***[0-9A-Z+?/\\-:().,']{1,28}"]
+check = "sepa-creditor"
+
+[[format]]
+id = "br.boleto"
+name = "Linha digitável"
+country = "BR"
+kind = "bank"
+masks = ["00000.00000 00000.000000 00000.000000 0 00000000000000"]
+check = "boleto"
+
+[[format]]
+id = "br.collection-slip"
+name = "Linha digitável (arrecadação)"
+country = "BR"
+kind = "bank"
+masks = ["80000000000-0 00000000000-0 00000000000-0 00000000000-0"]
+check = "boleto-collection"
+
+[[format]]
+id = "br.pix-key"
+name = "Chave aleatória"
+country = "BR"
+kind = "bank"
+masks = ["[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"]
+
+[[format]]
+id = "isbn-13"
+name = "ISBN"
+kind = "code"
+masks = ["97[89]-0{1,5}-0{1,7}-0{1,6}-0", "97[89]0{10}"]
+check = "isbn-13"
+
+[[format]]
+id = "isbn-10"
+name = "ISBN-10"
+kind = "code"
+older = ["0{1,5}-0{1,7}-0{1,6}-[0-9X]", "0{9}[0-9X]"]
+check = "isbn-10"
+
+[[format]]
+id = "issn"
+name = "ISSN"
+kind = "code"
+masks = ["0000-000[0-9X]"]
+check = "issn"
+
+[[format]]
+id = "ean-13"
+name = "EAN-13"
+kind = "code"
+masks = ["0{13}", "0 000000 000000"]
+check = "gs1"
+
+[[format]]
+id = "ean-8"
+name = "EAN-8"
+kind = "code"
+masks = ["0000 0000", "0{8}"]
+check = "gs1"
+
+[[format]]
+id = "upc-a"
+name = "UPC-A"
+kind = "code"
+masks = ["0 00000 00000 0", "0{12}"]
+check = "gs1"
+
+[[format]]
+id = "gtin-14"
+name = "GTIN-14"
+kind = "code"
+masks = ["0 00 00000 00000 0", "0{14}"]
+check = "gs1"
+
+[[format]]
+id = "vin"
+name = "VIN"
+kind = "code"
+masks = ["[A-HJ-NPR-Z0-9]{17}"]
+check = "vin"
+soft = true
+
+[[format]]
+id = "lei"
+name = "LEI"
+kind = "code"
+masks = ["*{18}00", "**** **** **** **** **00"]
+check = "lei"
+
+[[format]]
+id = "date"
+name = "Date"
+kind = "code"
+masks = ["0000-00-00", "00000000"]
+check = "date"
+
+[[format]]
+id = "time"
+name = "Time"
+kind = "code"
+masks = ["00:00", "00:00:00", "00:00:00.0{1,9}", "00:00:00[+\\-]00:00", "00:00:00Z"]
+check = "time"
+
+[[format]]
+id = "date-time"
+name = "Date and time"
+kind = "code"
+masks = ["0000-00-00T00:00", "0000-00-00T00:00:00", "0000-00-00T00:00:00Z", "0000-00-00T00:00:00[+\\-]00:00", "0000-00-00T00:00:00.0{1,9}Z", "0000-00-00T00:00:00.0{1,9}[+\\-]00:00"]
+check = "date-time"
+
+[[format]]
+id = "coordinates"
+name = "Coordinates"
+kind = "code"
+masks = ["[+\\-0-9.]{1,12}, [+\\-0-9.]{1,13}", "0{1,2}°00′00″[NS] 0{1,3}°00′00″[EW]", "0{1,2}°00′00.0{1,4}″[NS] 0{1,3}°00′00.0{1,4}″[EW]"]
+check = "coordinates"
+
+# What follows the country and two check digits of an IBAN, as in the registry: a number of characters, and n for digits, a for letters, c for both
+[iban]
+AD = "4!n4!n12!c"
+AE = "3!n16!n"
+AL = "8!n16!c"
+AT = "5!n11!n"
+AZ = "4!a20!c"
+BA = "3!n3!n8!n2!n"
+BE = "3!n7!n2!n"
+BG = "4!a4!n2!n8!c"
+BH = "4!a14!c"
+BI = "5!n5!n11!n2!n"
+BR = "8!c5!n10!n1!c1!c"
+BY = "4!c4!n16!c"
+CH = "5!n12!c"
+CR = "4!n14!n"
+CY = "3!n5!n16!c"
+CZ = "4!n16!n"
+DE = "8!n10!n"
+DJ = "5!n5!n11!n2!n"
+DK = "4!n9!n1!n"
+DO = "4!c20!n"
+EE = "2!n14!n"
+EG = "4!n4!n17!n"
+ES = "4!n4!n1!n1!n10!n"
+FI = "3!n11!n"
+FK = "2!a12!n"
+FO = "4!n9!n1!n"
+FR = "5!n5!n11!c2!n"
+GB = "4!a6!n8!n"
+GE = "2!a16!n"
+GI = "4!a15!c"
+GL = "4!n9!n1!n"
+GR = "3!n4!n16!c"
+GT = "4!c20!c"
+HN = "4!a20!n"
+HR = "7!n10!n"
+HU = "3!n4!n1!n15!n1!n"
+IE = "4!a6!n8!n"
+IL = "3!n3!n13!n"
+IQ = "4!a3!n12!n"
+IS = "4!n2!n6!n10!n"
+IT = "1!a5!n5!n12!c"
+JO = "4!a4!n18!c"
+KW = "4!a22!c"
+KZ = "3!n13!c"
+LB = "4!n20!c"
+LC = "4!a24!c"
+LI = "5!n12!c"
+LT = "5!n11!n"
+LU = "3!n13!c"
+LV = "4!a13!c"
+LY = "3!n3!n15!n"
+MC = "5!n5!n11!c2!n"
+MD = "2!c18!c"
+ME = "3!n13!n2!n"
+MK = "3!n10!c2!n"
+MN = "4!n12!n"
+MR = "5!n5!n11!n2!n"
+MT = "4!a5!n18!c"
+MU = "4!a2!n2!n12!n3!n3!a"
+NI = "4!a20!n"
+NL = "4!a10!n"
+NO = "4!n6!n1!n"
+OM = "3!n16!c"
+PK = "4!a16!c"
+PL = "8!n16!n"
+PS = "4!a21!c"
+PT = "4!n4!n11!n2!n"
+QA = "4!a21!c"
+RO = "4!a16!c"
+RS = "3!n13!n2!n"
+RU = "9!n5!n15!c"
+SA = "2!n18!c"
+SC = "4!a2!n2!n16!n3!a"
+SD = "2!n12!n"
+SE = "3!n16!n1!n"
+SI = "5!n8!n2!n"
+SK = "4!n6!n10!n"
+SM = "1!a5!n5!n12!c"
+SO = "4!n3!n12!n"
+ST = "4!n4!n11!n2!n"
+SV = "4!a20!n"
+TL = "3!n14!n2!n"
+TN = "2!n3!n13!n2!n"
+TR = "5!n1!n16!c"
+UA = "6!n19!c"
+VA = "3!n15!n"
+VG = "4!a16!n"
+XK = "4!n10!n2!n"
+YE = "4!a4!n18!c"

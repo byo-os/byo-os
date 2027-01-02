@@ -191,6 +191,10 @@ pub struct ViewFields {
     pub draggable: bool,
     // What fingers do on it: `none` if it handles all of that, `scroll` if it scrolls by itself
     pub touch_action: Option<String>,
+    // At the top level: it stays at the caret before that character of a text, see “At a caret” in TEXT.md
+    pub at_text: Option<String>,
+    pub at_index: Option<u32>,
+    pub at_upstream: bool,
     // Whoever watches it isn't idle
     pub keep_awake: bool,
     pub autofocus: Option<String>,

@@ -508,6 +508,10 @@ msgid "Reduce animations to a minimum."
 msgstr "애니메이션을 최소한으로 줄입니다."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "상태 표시등처럼 색상으로만 표시되는 것을 모양으로도 표시합니다."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "모든 항목을 데스크톱 또는 휴대전화처럼 표시합니다. ‘auto’이면 화면 크기에 따라 결정됩니다."
 
@@ -766,6 +770,10 @@ msgstr "도구 막대에 있는 뒤로 및 앞으로 버튼의 스타일로, 다
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "스테퍼 버튼의 위치입니다. 비어 있으면 테마에 따라 결정됩니다."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "다이얼 주위의 눈금: 호 또는 선. 비어 있으면 테마를 따릅니다."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

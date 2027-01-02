@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "لم يُعيّن خادم لهذا في الإعدادات"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "لم يُرسل أي شيء"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "أرسل الخادم استجابة غير صالحة"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "الموقع الحالي"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "البحث عن مكان أو عنوان"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "الأماكن"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "انقر على الخريطة لوضع دبوس"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "إيجاد العنوان"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "نصف القطر"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "الموقع"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "اختر موقعًا"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "اختيار"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "خريطة"

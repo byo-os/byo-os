@@ -7,6 +7,7 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
+byo-masks.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 unicode-segmentation = "1.12"

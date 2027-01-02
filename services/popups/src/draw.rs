@@ -8,6 +8,9 @@ use crate::phone;
 use crate::place::EDGE;
 use crate::{Level, Object, Popup, Popups, has_more, is, is_separator, text};
 
+/// How high a list is at most that comes up while someone types, in pixels
+const HIGHEST: f64 = 280.0;
+
 /// What a finger can do on an item of a menu on a phone, and between them
 pub const FINGER_EVENTS: &str =
     "click, pointerdown, pointermove, pointerup, pointerenter, pointerleave";
@@ -148,6 +151,12 @@ fn draw_level(
     });
     let most = match is_stacked {
         true => popups.most_of(open),
+        false if open.is_passive => {
+            // Next to what someone types into, and not over it
+            let free = popups.free(screen);
+            let most = level.anchor.map_or(free.h, |a| phone::most(a, free));
+            most.min(HIGHEST)
+        }
         false => screen.h - 2.0 * EDGE,
     }
     .max(60.0);
@@ -176,7 +185,8 @@ fn draw_level(
             LEVEL_EVENTS,
         ),
     };
-    let role = if is_list { "listbox" } else { "menu" };
+    let is_options = is_list || open.is_passive;
+    let role = if is_options { "listbox" } else { "menu" };
     let mut props = vec![
         val("class", class),
         val("events", events),
@@ -188,7 +198,7 @@ fn draw_level(
         // Without any, all text starts as far from the edge as in other menus.
         let has_marks = !is_list && (popups.has_marks() || items.iter().any(|i| is(i, "checked")));
         let has_icons = items.iter().any(|i| !text(i, "icon").is_empty());
-        if open.stays {
+        if open.stays && !open.is_passive {
             draw_title(popups, popup, number, index, level, page);
         }
         if is_stacked && index > open.base() {
@@ -209,6 +219,7 @@ fn draw_level(
                     current => current == Some(i),
                 },
                 is_list,
+                is_option: is_options,
                 has_marks,
                 has_icons,
                 is_plain,
@@ -278,6 +289,8 @@ struct Look {
     has_marks: bool,
     has_icons: bool,
     is_list: bool,
+    /// It is one of a list, for those who don't see it.
+    is_option: bool,
     /// Whether the theme has no glass
     is_plain: bool,
     /// Long labels are cut off, and there are no keys.
@@ -291,6 +304,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         has_marks,
         has_icons,
         is_list,
+        is_option,
         is_plain,
         is_phone,
         keys,
@@ -334,7 +348,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
     let is_checked = is(item, "checked");
     let checked = if is_checked { "true" } else { "false" };
     // For those who don't see it
-    let meaning: &[(&str, &str)] = match (is_list, text(item, "type")) {
+    let meaning: &[(&str, &str)] = match (is_option, text(item, "type")) {
         (true, _) => &[("role", "option"), ("aria-selected", checked)],
         (_, "radio") => &[("role", "menuitemradio"), ("aria-checked", checked)],
         _ if has_marks && is_checked => &[("role", "menuitemcheckbox"), ("aria-checked", checked)],

@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "سروری برای این کار در تنظیمات مشخص نشده است"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "چیزی فرستاده نشد"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "سرور پاسخ نامعتبری فرستاد"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "مکان کنونی"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "جستجوی مکان یا نشانی"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "مکان‌ها"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "برای گذاشتن سنجاق، روی نقشه کلیک کنید"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "یافتن نشانی"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "شعاع"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "مکان"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "مکانی را انتخاب کنید"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "انتخاب"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "نقشه"

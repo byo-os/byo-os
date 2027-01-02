@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "قطب‌نما"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}، سروری که بنیاد OpenStreetMap آن را اداره می‌کند"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}، سروری که FOSSGIS، انجمن آلمانی OpenStreetMap، آن را اداره می‌کند. این سرور درخواست‌ها را ثبت می‌کند"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "جستجوی آنلاین انجام شود؟"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "مسیریابی آنلاین انجام شود؟"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "«{text}» به این سرور فرستاده می‌شود: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "«{text}» و محدودهٔ تقریبی بخشی از نقشه که می‌بینید به این سرور فرستاده می‌شوند: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "همین مکان دقیق به این سرور فرستاده می‌شود: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "مبدأ و مقصد دقیق به این سرور فرستاده می‌شوند: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "مکان دقیق {count} جا به این سرور فرستاده می‌شود: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+msgstr[1] "مکان‌های دقیق هر {count} جا به این سرور فرستاده می‌شوند: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "اگر موافقت کنید، جستجوهای بعدی و نیز مکان دقیق برای «اینجا چیست؟» به این سرور فرستاده می‌شوند. هر درخواست زبان‌های شما، بخش نقشه به درجهٔ کامل، نام این برنامه و نشانی IP رایانهٔ شما را در بر دارد. هنگام تایپ چیزی فرستاده نمی‌شود."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "اگر موافقت کنید، مکان‌های مسیریابی‌های بعدی هم به این سرور فرستاده می‌شوند. هر درخواست نحوهٔ سفر، نام این برنامه و نشانی IP رایانهٔ شما را در بر دارد. نام مکان‌ها فرستاده نمی‌شود."
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "جستجو"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "مسیریابی"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} فوت"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} متر"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} مایل"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} کیلومتر"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} دقیقه"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ساعت"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ساعت و {minutes} دقیقه"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "سرور نقشه در دسترس نیست"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "سرور نقشه مشغول است"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "سرور نقشه به این برنامه اجازهٔ دسترسی نداد"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "در این سامانه، مکان شما برای این برنامه در دسترس نیست"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "نمی‌توان مکان شما را تعیین کرد"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "این برنامه اجازهٔ استفاده از مکان شما را ندارد"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "یافتن مکان شما به GeoClue نیاز دارد که نصب نیست یا کار نمی‌کند"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "نقشهٔ استاندارد در دسترس نیست، بنابراین نقشهٔ کلاسیک نمایش داده می‌شود"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "نشانی سرور رمزنگاری‌شده نیست"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "سرور در دسترس نیست"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "سرور دیگر در این نشانی نیست"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "سرور به این برنامه اجازهٔ دسترسی نداد"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "سرور مشغول است. بعداً دوباره تلاش کنید."
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "سرور خطایی گزارش کرد ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "فرودگاه"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "فرودگاه کوچک"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "ایستگاه"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "پایانهٔ اتوبوس"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "کشتی مسافربری"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "بیمارستان"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "موزه"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "قلعه"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "بنای یادبود"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "جاذبه"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "چشم‌انداز"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "ورزشگاه"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "تئاتر"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "کوه"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "ایستگاه اتوبوس"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "ایستگاه تراموا"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "کتابخانه"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "ساختمان دولتی"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "عبادتگاه"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "مدرسه"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "پلیس"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "آتش‌نشانی"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "داروخانه"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "پزشک"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "سینما"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "نگارخانهٔ هنری"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "هتل"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "رستوران"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "کافه"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "بار"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "خواربارفروشی"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "فروشگاه"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "ادارهٔ پست"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "بانک"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "پمپ بنزین"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "پارکینگ"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "ورزش"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "شنا"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "زمین بازی"

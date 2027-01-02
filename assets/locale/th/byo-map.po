@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "เข็มทิศ"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host} ซึ่งเป็นเซิร์ฟเวอร์ที่ OpenStreetMap Foundation ดูแล"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host} ซึ่งเป็นเซิร์ฟเวอร์ที่ FOSSGIS สมาคม OpenStreetMap ของเยอรมนีดูแล เซิร์ฟเวอร์นี้บันทึกคำขอไว้"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "ค้นหาออนไลน์หรือไม่"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "ขอเส้นทางออนไลน์หรือไม่"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม “{text}” จะถูกส่งไปยัง {server}"
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม “{text}” และส่วนของแผนที่ที่คุณกำลังดูโดยประมาณจะถูกส่งไปยัง {server}"
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม ตำแหน่งที่แน่นอนนี้จะถูกส่งไปยัง {server}"
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม จุดเริ่มต้นและปลายทางที่แน่นอนจะถูกส่งไปยัง {server}"
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม ตำแหน่งที่แน่นอนของสถานที่ทั้ง {count} แห่งจะถูกส่งไปยัง {server}"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "หากคุณยินยอม การค้นหาครั้งต่อๆ ไปจะถูกส่งไปยังเซิร์ฟเวอร์นี้ด้วย รวมถึงตำแหน่งที่แน่นอนสำหรับ “ที่นี่มีอะไร” คำขอแต่ละครั้งมีภาษาของคุณ ส่วนของแผนที่เป็นองศาเต็ม ชื่อของแอปนี้ และที่อยู่ IP ของคอมพิวเตอร์ ระบบจะไม่ส่งข้อมูลใดๆ ขณะที่คุณพิมพ์"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "หากคุณยินยอม สถานที่ของเส้นทางครั้งต่อๆ ไปจะถูกส่งไปยังเซิร์ฟเวอร์นี้ด้วย คำขอแต่ละครั้งมีวิธีเดินทาง ชื่อของแอปนี้ และที่อยู่ IP ของคอมพิวเตอร์ ระบบจะไม่ส่งชื่อของสถานที่"
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "ค้นหา"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "ขอเส้นทาง"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ฟุต"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} ม."
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} ไมล์"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} กม."
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ชม."
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "ติดต่อเซิร์ฟเวอร์แผนที่ไม่ได้"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "เซิร์ฟเวอร์แผนที่ไม่ว่าง"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "เซิร์ฟเวอร์แผนที่ปฏิเสธการเข้าถึงของแอปนี้"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "แอปนี้ใช้ตำแหน่งที่ตั้งของคุณบนระบบนี้ไม่ได้"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "ระบุตำแหน่งที่ตั้งของคุณไม่ได้"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "แอปนี้ไม่ได้รับอนุญาตให้ใช้ตำแหน่งที่ตั้งของคุณ"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "การหาตำแหน่งที่ตั้งของคุณต้องใช้ GeoClue ซึ่งไม่ได้ติดตั้งหรือไม่ทำงาน"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "แผนที่มาตรฐานใช้งานไม่ได้ จึงแสดงแผนที่คลาสสิกแทน"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "ที่อยู่เซิร์ฟเวอร์ไม่ได้เข้ารหัส"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "ติดต่อเซิร์ฟเวอร์ไม่ได้"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "เซิร์ฟเวอร์ไม่ได้อยู่ที่ที่อยู่นี้แล้ว"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "เซิร์ฟเวอร์ปฏิเสธการเข้าถึงของแอปนี้"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "เซิร์ฟเวอร์ไม่ว่าง ลองอีกครั้งภายหลัง"
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "เซิร์ฟเวอร์แจ้งข้อผิดพลาด ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "สนามบิน"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "ลานบิน"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "สถานี"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "สถานีขนส่ง"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "เรือข้ามฟาก"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "โรงพยาบาล"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "พิพิธภัณฑ์"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "ปราสาท"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "อนุสาวรีย์"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "สถานที่ท่องเที่ยว"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "จุดชมวิว"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "สนามกีฬา"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "โรงละคร"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "ภูเขา"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "ป้ายรถเมล์"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "ป้ายรถราง"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "ห้องสมุด"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "อาคารราชการ"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "ศาสนสถาน"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "โรงเรียน"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "ตำรวจ"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "สถานีดับเพลิง"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "ร้านขายยา"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "คลินิกแพทย์"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "โรงภาพยนตร์"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "หอศิลป์"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "โรงแรม"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "ร้านอาหาร"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "คาเฟ่"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "บาร์"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "ร้านขายของชำ"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "ร้านค้า"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "ที่ทำการไปรษณีย์"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "ธนาคาร"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "ปั๊มน้ำมัน"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "ที่จอดรถ"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "กีฬา"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "สระว่ายน้ำ"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "สนามเด็กเล่น"

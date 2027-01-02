@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "Pusula"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host} (OpenStreetMap Vakfı’nın işlettiği sunucu)"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host} (Alman OpenStreetMap derneği FOSSGIS’in işlettiği sunucu, istekleri günlüğe kaydeder)"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "Çevrimiçi arama yapılsın mı?"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "Yol tarifi çevrimiçi alınsın mı?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” ve haritanın yaklaşık olarak hangi bölümüne baktığınız şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Bu tam konum şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Tam başlangıç ve varış noktası şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "{count} yerin tam konumu şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+msgstr[1] "{count} yerin tam konumları şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Kabul ederseniz sonraki aramalarınız ve “Burada Ne Var?” için tam konum da bu sunucuya gönderilir. Her istek; dillerinizi, haritanın tam derece cinsinden bölümünü, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Siz yazarken hiçbir şey gönderilmez."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Kabul ederseniz sonraki yol tariflerinin yerleri de bu sunucuya gönderilir. Her istek; nasıl yolculuk ettiğinizi, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Yerlerin adları gönderilmez."
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Ara"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "Yol Tarifi Al"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mil"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} sa"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Harita sunucusuna ulaşılamıyor"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "Harita sunucusu meşgul"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Harita sunucusu bu uygulamanın erişimini reddetti"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "Konumunuz bu sistemde bu uygulama tarafından kullanılamıyor"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Konumunuz belirlenemiyor"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Bu uygulamanın konumunuzu kullanma izni yok"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Konumunuzu bulmak için GeoClue gerekiyor ama yüklü değil veya çalışmıyor"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Standart harita kullanılamadığı için klasik harita gösteriliyor"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "Sunucu adresi şifreli değil"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "Sunucuya ulaşılamıyor"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "Sunucu artık bu adreste değil"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "Sunucu bu uygulamanın erişimini reddetti"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "Sunucu meşgul. Daha sonra yeniden deneyin."
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "Sunucu bir hata bildirdi ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "Havalimanı"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "Hava meydanı"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "İstasyon"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "Otogar"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "Feribot"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "Hastane"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "Müze"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "Kale"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "Anıt"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "Gezilecek yer"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "Seyir noktası"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "Stadyum"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "Tiyatro"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "Dağ"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "Otobüs durağı"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "Tramvay durağı"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Kütüphane"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "Resmî kurum"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "İbadethane"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "Okul"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "Polis"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "İtfaiye"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "Eczane"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "Doktor"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "Sinema"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "Sanat galerisi"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "Otel"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "Restoran"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "Kafe"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "Market"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "Mağaza"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "Postane"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "Banka"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "Benzin istasyonu"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "Otopark"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "Spor"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "Yüzme"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "Oyun alanı"

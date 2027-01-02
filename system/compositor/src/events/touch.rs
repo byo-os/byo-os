@@ -3,7 +3,7 @@
 //!
 //! An app doesn't hear of a finger on something that scrolls before it is clear that it doesn't do that. The
 //! first system finds that out, before the pointers become events, and the second one tells the objects.
-//! On the screen of a phone, the mouse is a finger, too, so that one can try things out on a computer.
+//! In a window that stands for a phone, the mouse is a finger, too, so that one can try things out on a computer.
 
 use bevy::ecs::system::SystemParam;
 use bevy::input::mouse::{MouseScrollUnit, MouseWheel};
@@ -300,7 +300,7 @@ fn follow_fingers(
     fingers: Res<Fingers>,
     captures: Res<FrameCaptures>,
     physics: Res<ScrollPhysics>,
-    screens: Res<Screens>,
+    (screens, windows): (Res<Screens>, Query<&Window>),
     around: Surroundings,
     time: Res<Time>,
     mut wheels: MessageReader<MouseWheel>,
@@ -319,11 +319,10 @@ fn follow_fingers(
         match input.action {
             PointerAction::Press(PointerButton::Primary) => {
                 let at = input.location.position;
-                // The pointers of others are never fingers.
-                let phone = screens
-                    .at(at)
-                    .filter(|s| s.is_phone() && !pointer.is_custom());
-                let is_finger = is_finger || phone.is_some();
+                // The pointers of others are never fingers, nor is a mouse that is connected to a real phone.
+                let phone = screens.at(at).filter(|s| s.is_phone());
+                let is_finger = is_finger
+                    || pointer == PointerId::Mouse && screens.is_simulated_at(at, &windows);
                 if !is_finger || fingers.has(&pointer) || captures.has(&pointer) {
                     continue;
                 }

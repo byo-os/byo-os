@@ -56,10 +56,13 @@ in
       cfg.package
       # The layouts that there are, for the settings and the installer
       pkgs.xkeyboard_config
+      # The logo that os-release names
+      branding
     ]
     ++ components;
     environment.pathsToLink = [
       "/share/byo-os"
+      "/share/pixmaps"
       "/share/symbols"
       "/share/X11"
     ];

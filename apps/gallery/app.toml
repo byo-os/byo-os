@@ -9,5 +9,5 @@ icon = "preferences-desktop-theme"
 # For those who make themes and platforms
 hidden = true
 
-services = ["fonts", "pickers"]
+services = ["fonts", "pickers", "places"]
 needs = []
