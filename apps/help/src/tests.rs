@@ -1,3 +1,4 @@
+use std::path::Path;
 use std::sync::mpsc::Receiver;
 
 use byo::parser::parse;
@@ -572,4 +573,48 @@ fn whatever_man_writes() {
         man::read(&text[..end]);
     }
     assert!(man::read("").is_empty());
+}
+
+/// Buttons for help in our apps lead to something that is there.
+#[test]
+fn addresses_in_programs() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let topics = pages::all();
+    let mut folders = vec![root.join("apps"), root.join("services")];
+    let mut count = 0;
+    while let Some(folder) = folders.pop() {
+        for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+            let path = entry.path();
+            let name = entry.file_name();
+            if path.is_dir() && name != "node_modules" && name != "target" {
+                folders.push(path);
+                continue;
+            }
+            let is_test =
+                name.to_string_lossy().contains("tests") || path.ends_with("gallery/src/draw.rs");
+            if path.extension().is_none_or(|e| e != "rs") || is_test {
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).unwrap_or_default();
+            for part in text.split("\"help:").skip(1) {
+                let address = part.split('"').next().unwrap_or_default();
+                // Others are put together while the program runs, or are only examples.
+                if address.is_empty()
+                    || address.contains(['{', ' ', '<'])
+                    || path.starts_with(root.join("apps/help"))
+                {
+                    continue;
+                }
+                let (name, heading) = address.split_once('#').unwrap_or((address, ""));
+                let topic = topics.iter().find(|t| t.name == name);
+                let topic = topic.unwrap_or_else(|| panic!("{address} in {}", path.display()));
+                let mut headings = topic.pieces.iter().filter_map(|p| p.heading());
+                let is_there =
+                    heading.is_empty() || headings.any(|(_, t)| content::anchor(t) == heading);
+                assert!(is_there, "{address} in {}", path.display());
+                count += 1;
+            }
+        }
+    }
+    assert!(count >= 10, "only {count}");
 }
