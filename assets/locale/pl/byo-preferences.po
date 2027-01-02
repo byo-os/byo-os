@@ -4400,6 +4400,10 @@ msgstr "Za każdym razem inny."
 msgid "Start Now"
 msgstr "Rozpocznij teraz"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Opcje…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6157,6 +6161,10 @@ msgstr "Wiadomość wygaszacza ekranu"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Folder wygaszacza ekranu"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Opcje wygaszacza ekranu"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

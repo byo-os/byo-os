@@ -14,7 +14,37 @@ msgstr "Folieballonger"
 msgid "Our letters at a party. Somebody let go of the strings."
 msgstr "Våra bokstäver på fest. Någon släppte snörena."
 
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "Vind"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "Snören"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "Rundat"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "Handstil"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "Skrivmaskin"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "Pixlar"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "Svart"
 
@@ -30,6 +60,10 @@ msgstr "Klocka"
 msgid "The time and the day, which wander around slowly."
 msgstr "Tiden och dagen, som sakta vandrar omkring."
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "Visa datum"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -44,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "Bilderna i en mapp, eller våra bakgrundsbilder."
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "Sekunder per bild"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "Långsam zoom"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "In i hörnet"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Vår logotyp går från kant till kant. Kommer den att träffa hörnet?"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "Solnedgång"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "Midnatt"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "Mynta"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "Glöd"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "Grått"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -86,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "Fiskar som aldrig behöver matas."
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "Fiskar"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "Andra havsdjur"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "Bubblor"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "Lavalampa"
 
@@ -101,6 +181,14 @@ msgstr "Natt i staden"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Ljus tänds och släcks bakom fönstren, och ibland faller en stjärna."
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "Ljus i fönster"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "Stjärnfall"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -112,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "En väg som aldrig tar slut, i en sommar som aldrig fanns."
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "Färger"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "Regn på rutan"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "Droppar rinner ned framför bakgrundsbilden."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "Stil"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "Din bakgrundsbild"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "Stadens ljus"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "Regn"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "Dropparnas storlek"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "Dimma"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -128,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "Tusentals små krabater som letar efter varandra och bygger vägar."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "Bokstäver och logotyper"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "Bokstäver"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "Logotyper"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "Grön"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "Blå"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "Röd"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "Lila"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "Stjärnfält"
 
@@ -136,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "Genom rymden, fortare och fortare."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "Stjärnor"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "Plötsliga fartökningar"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "Trassliga linjer"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "Former av några få linjer som lämnar ekon efter sig."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "Former"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "Hörn"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "Spårens längd"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -160,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "Våra bokstäver kommer ut ur mörkret och flyger förbi."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "Föremål"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "Såpbubblor"
 
@@ -175,6 +350,10 @@ msgstr "Ljusvirvel"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "Strömmar av ljus som snurrar kring varandra."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "Strömmar"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -209,6 +388,10 @@ msgstr "Fyrverkeri"
 msgid "Above a lake, without the noise."
 msgstr "Över en sjö, utan oväsendet."
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "Raketer"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -217,6 +400,42 @@ msgstr "Du vann"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "Det bästa med ett kortspel, utan att behöva spela det."
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "Bord"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "Lämna spår"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "Blandade"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "Kulor"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "Böjar"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "Tegel"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "Häck"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "Ljuslinjer"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -228,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "Rör som växer tills det inte finns plats kvar."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "Rör samtidigt"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "Skarvar"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "Tegellabyrint"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "Någon letar efter utgången. Rör inte de grå stenarna."
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "Väggar"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "Vänd upp och ned"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -268,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "Band av färgat siden som flyger genom mörkret."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "Bredd"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "Målade vingar"
 
@@ -284,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "Det är dagens viktigaste mål, och det är på väg härifrån."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "Brödrostar"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "Rostning"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "Räkna får"
 
@@ -292,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "Datorn försöker somna."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "Visa antal"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "Kraschmuseet"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "Hur datorer genom tiderna har bett om ursäkt. Inget är trasigt, på riktigt."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "Sekunder per skärm"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -316,12 +573,65 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "Böjer ljuset och slukar en kontorsstol då och då."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "Kontorsstol"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "Smältande skärm"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "Bakgrundsbilden får det för varmt."
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "Hastighet"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "Mängd"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "Material"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "Emalj"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "Krom"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "Guld"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "Växlande"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "Orange"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "Gul"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "Naturlig"
 
 #. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
 #: libs/scenes/src/savers/verbs.rs

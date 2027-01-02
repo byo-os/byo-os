@@ -8,7 +8,7 @@ use byo_kit::formats;
 use byo_kit::out::SharedOut;
 use byo_kit::wallpaper::{self, Fit};
 use byo_scenes::draw::Sheet;
-use byo_scenes::savers::{About, Ask, Now};
+use byo_scenes::savers::{About, Ask, Now, Values};
 
 use crate::memory::Memories;
 use crate::slides;
@@ -37,6 +37,8 @@ pub struct Wish {
     pub lines: u32,
     pub seed: u64,
     pub text: String,
+    /// What someone has changed about it, such as `speed=1.5`
+    pub options: String,
     /// What is behind the windows, and how it fits
     pub wall: Option<(std::path::PathBuf, Fit)>,
     pub is_light: bool,
@@ -105,6 +107,8 @@ fn begin(wish: &Wish, lines: u32) -> (Ask, Sheet) {
     let size = wish.about.size_for(wish.size, lines);
     let mut ask = Ask::new(size, wish.seed);
     ask.text.clone_from(&wish.text);
+    ask.values = Values::parse(&wish.options);
+    ask.pieces = Some(byo_kit::scenes::pieces());
     let wall = wish.wall.as_ref();
     let wall = wall.and_then(|(path, fit)| wallpaper::of(path, size, *fit, [0; 3], wish.is_light));
     let wall = wall.unwrap_or_else(|| wallpaper::own(size, wish.is_light));
@@ -291,6 +295,7 @@ mod tests {
             lines: 120,
             seed: 1,
             text: String::new(),
+            options: String::new(),
             wall: None,
             is_light: false,
             folder: "/nowhere".into(),

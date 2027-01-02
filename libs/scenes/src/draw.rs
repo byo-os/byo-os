@@ -71,7 +71,9 @@ pub fn rows<T: Send>(all: &mut [T], width: usize, f: impl Fn(usize, &mut [T]) + 
         return;
     }
     let count = all.len() / width;
-    let parts = threads().min(count.div_ceil(16)).max(1);
+    // Starting a thread takes longer than a small picture.
+    let most = count.div_ceil(16).min(all.len().div_ceil(8000));
+    let parts = threads().min(most).max(1);
     if parts == 1 {
         return all
             .chunks_exact_mut(width)

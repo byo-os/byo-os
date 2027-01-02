@@ -5,6 +5,7 @@ use std::f32::consts::{PI, TAU};
 
 use serde_json::Value;
 
+use super::options::{SPEED, much, switch};
 use super::{About, Ask, Group, Now, Saver};
 use crate::draw::{Color, Sheet, mix, rows, scale, smooth};
 use crate::noise::{Chance, soft};
@@ -17,6 +18,11 @@ pub const ALL: &[About] = &[About {
     note: tr_later!("Our letters at a party. Somebody let go of the strings."),
     themes: &["cupertino-classic", "redmond-glass"],
     lines: 900,
+    settings: &[
+        SPEED,
+        much("wind", tr_later!("weather", "Wind")),
+        switch("strings", tr_later!("Strings"), true),
+    ],
     make: |ask| Box::new(Balloons::new(ask)),
 }];
 
@@ -89,12 +95,12 @@ const LAMPS: [Lamp; 9] = [
 
 /// What a room looks like in all directions, for what is reflected. It is an octahedron that was unfolded into a square, as it takes
 /// little to find a place in it. What is behind the balloons is at its corners.
-struct Room(Vec<Color>);
+pub(super) struct Room(Vec<Color>);
 
 const SIDE: usize = 896;
 
 impl Room {
-    fn new() -> Self {
+    pub fn new() -> Self {
         let mut all = vec![[0.0; 3]; SIDE * SIDE];
         rows(&mut all, SIDE, |j, row| {
             for (i, pixel) in row.iter_mut().enumerate() {
@@ -154,7 +160,7 @@ impl Room {
         sum
     }
 
-    fn seen(&self, [x, y, z]: V3) -> Color {
+    pub fn seen(&self, [x, y, z]: V3) -> Color {
         let share = 1.0 / (x.abs() + y.abs() + z.abs());
         let (x, y) = (x * share, y * share);
         let (x, y) = match z < 0.0 {
@@ -173,15 +179,15 @@ impl Room {
 const FOIL: [Color; 3] = [[0.01, 0.95, 0.04], [1.0, 0.035, 0.15], [1.0, 0.68, 0.03]];
 
 /// From light to what screens show. Metal keeps its color where it is bright, and only lamps themselves get pale.
-struct Tone([f32; 1026]);
+pub(super) struct Tone([f32; 1026]);
 
 impl Tone {
     /// Square roots are close to what screens do with light, so few numbers are enough to get from one to the other.
-    fn new() -> Self {
+    pub fn new() -> Self {
         Self(std::array::from_fn(|i| (i as f32 / 1024.0).powf(2.0 / 2.2)))
     }
 
-    fn shown(&self, light: Color) -> Color {
+    pub fn shown(&self, light: Color) -> Color {
         let most = light[0].max(light[1]).max(light[2]);
         // About 1 - e^-x
         let soft = |x: f32| 1.0 - 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x);
@@ -231,6 +237,9 @@ struct Balloons {
     /// When the next breath of air comes
     gust: f32,
     lines: f32,
+    /// How strong the wind is
+    wind: f32,
+    has_strings: bool,
 }
 
 /// How far they are to the sides, and if they are below each other on a narrow screen
@@ -286,6 +295,8 @@ impl Balloons {
             chance,
             gust: 9.0,
             lines: ask.high(),
+            wind: ask.number("wind"),
+            has_strings: ask.is("strings"),
         }
     }
 
@@ -300,7 +311,7 @@ impl Balloons {
         let at = time % ROUND;
         let is_leaving = at > ROUND - 7.0;
         if time > self.gust {
-            self.gust = time + self.chance.range(5.0, 11.0);
+            self.gust = time + self.chance.range(5.0, 11.0) / self.wind;
             let i = self.chance.below(3);
             let side = if self.chance.is(0.5) { 1.0 } else { -1.0 };
             self.all[i].spin[1] += side * self.chance.range(1.2, 3.4);
@@ -308,7 +319,8 @@ impl Balloons {
         }
         for (i, home) in homes.iter().enumerate() {
             let own = self.seed + i as f32 * 17.3;
-            let wind = |k: f32| soft(time * 0.21 + k, own, 3) * 2.0 - 1.0;
+            let much = self.wind;
+            let wind = |k: f32| (soft(time * 0.21 + k, own, 3) * 2.0 - 1.0) * much;
             let balloon = &mut self.all[i];
             // One after the other
             let is_gone = is_leaving && at - (ROUND - 7.0) > i as f32 * 0.7;
@@ -455,7 +467,7 @@ impl Saver for Balloons {
             });
         }
         let thick = (0.0042f32).max(0.0031 * 900.0 / self.lines.max(200.0));
-        for balloon in &self.all {
+        for balloon in self.all.iter().filter(|_| self.has_strings) {
             let mut string = Mesh::default();
             for pair in balloon.string.windows(2) {
                 let way = unit(less(pair[1].0, pair[0].0));

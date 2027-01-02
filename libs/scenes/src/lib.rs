@@ -17,6 +17,7 @@ macro_rules! tr_later {
 pub mod draw;
 pub mod logo;
 pub mod noise;
+pub mod pictures;
 pub mod savers;
 pub mod solid;
 pub mod text;

@@ -4388,6 +4388,10 @@ msgstr "Her seferinde başka biri."
 msgid "Start Now"
 msgstr "Şimdi Başlat"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Seçenekler…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6144,6 +6148,10 @@ msgstr "Ekran Koruyucu Mesajı"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Ekran Koruyucu Klasörü"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Ekran Koruyucu Seçenekleri"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

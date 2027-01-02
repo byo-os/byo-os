@@ -1892,6 +1892,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "‘그림’ 화면 보호기에 사용할 이미지가 있는 폴더입니다. 비어 있으면 그림 폴더를 사용합니다."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "화면 보호기에서 변경한 내용입니다(예: “pipes.speed=1.5”)."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "사용하지 않을 때 디스플레이를 끄기까지의 시간(분)입니다. 0이면 계속 켜져 있습니다."
 

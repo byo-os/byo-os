@@ -14,7 +14,37 @@ msgstr "Bóng bay tráng bạc"
 msgid "Our letters at a party. Somebody let go of the strings."
 msgstr "Các chữ cái của chúng tôi ở một bữa tiệc. Ai đó đã thả dây ra."
 
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "Gió"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "Dây"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "Bo tròn"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "Chữ viết tay"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "Máy đánh chữ"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "Điểm ảnh"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "Đen"
 
@@ -30,6 +60,10 @@ msgstr "Đồng hồ"
 msgid "The time and the day, which wander around slowly."
 msgstr "Giờ và ngày, thong thả dạo quanh màn hình."
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "Hiển thị ngày"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -44,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "Hình trong một thư mục, hoặc hình nền của chúng tôi."
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "Số giây mỗi hình ảnh"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "Thu phóng chậm"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "Trúng góc"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Logo của chúng tôi bật từ cạnh này sang cạnh kia. Liệu có trúng góc không?"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "Hoàng hôn"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "Nửa đêm"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "Bạc hà"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "Than hồng"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "Xám"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -86,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "Những chú cá không bao giờ cần cho ăn."
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "Cá"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "Sinh vật biển khác"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "Bong bóng"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "Đèn dung nham"
 
@@ -101,6 +181,14 @@ msgstr "Thành phố về đêm"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Đèn sau những ô cửa bật rồi tắt, và đôi khi có một ngôi sao rơi."
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "Ánh đèn cửa sổ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "Sao băng"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -112,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "Con đường không bao giờ kết thúc, trong một mùa hè chưa từng có."
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "Màu"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "Cửa sổ ngày mưa"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "Những giọt mưa chảy xuống trước hình nền của bạn."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "Kiểu"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "Hình nền của bạn"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "Ánh đèn thành phố"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "Mưa"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "Cỡ giọt nước"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "Sương mù"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -128,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "Hàng nghìn sinh vật tí hon tìm đến nhau và xây nên những con đường."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "Chữ cái và logo"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "Chữ cái"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "Logo"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "Xanh lá"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "Đỏ"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "Tím"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "Xuyên qua các vì sao"
 
@@ -136,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "Bay xuyên không gian, mỗi lúc một nhanh."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "Sao"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "Tăng tốc đột ngột"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "Đường rối"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "Những hình chỉ gồm vài nét, để lại tiếng vọng phía sau."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "Hình khối"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "Góc"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "Độ dài vệt"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -160,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "Các chữ cái của chúng tôi hiện ra từ bóng tối và bay vụt qua."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "Đồ vật"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "Bong bóng xà phòng"
 
@@ -175,6 +350,10 @@ msgstr "Dải sáng"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "Những luồng sáng xoay quanh nhau."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "Luồng"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -209,6 +388,10 @@ msgstr "Pháo hoa"
 msgid "Above a lake, without the noise."
 msgstr "Trên mặt hồ, và không hề ồn ào."
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "Pháo hoa"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -217,6 +400,42 @@ msgstr "Bạn đã thắng"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "Phần hay nhất của trò chơi bài, mà không cần phải chơi."
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "Bàn"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "Để lại vệt"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "Hỗn hợp"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "Quả cầu"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "Khúc cong"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "Gạch"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "Hàng rào cây"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "Đường sáng"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -228,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "Những đường ống cứ dài ra cho đến khi hết chỗ."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "Số ống cùng lúc"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "Khớp nối"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "Mê cung gạch"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "Có ai đó đang tìm lối ra. Đừng chạm vào những viên đá xám."
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "Tường"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "Lật ngược"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -268,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "Những dải lụa màu bay xuyên qua bóng tối."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "Chiều rộng"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "Đôi cánh sắc màu"
 
@@ -284,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "Đó là bữa ăn quan trọng nhất trong ngày, và nó đang bay đi mất."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "Máy nướng bánh mì"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "Độ nướng"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "Đếm cừu"
 
@@ -292,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "Máy tính của bạn đang cố ngủ."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "Hiện số lượng"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "Bảo tàng sự cố"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "Máy tính mọi thời đại đã nói lời xin lỗi thế nào. Không có gì hỏng thật đâu."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "Số giây mỗi màn hình"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -316,12 +573,65 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "Bẻ cong ánh sáng, thỉnh thoảng lại nuốt một chiếc ghế văn phòng."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "Ghế văn phòng"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "Màn hình tan chảy"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "Hình nền của bạn nóng quá rồi."
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "Số lượng"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "Chất liệu"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "Men"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "Crôm"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "Vàng kim"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "Thay đổi"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "Cam"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "Vàng"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "Hồng"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "Tự nhiên"
 
 #. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
 #: libs/scenes/src/savers/verbs.rs

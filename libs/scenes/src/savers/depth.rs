@@ -3,11 +3,25 @@
 use std::collections::VecDeque;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
+use super::look::{self, Look};
+use super::options::{
+    AMOUNT, COLOR, MATERIAL, RED_COLOR, SIZE, SPEED, Tint, choice, count, much, switch,
+};
 use super::{About, Ask, Group, Now, Saver};
-use crate::draw::{Color, Sheet, add, hex, hsv, mix, scale, smooth};
-use crate::logo;
+use crate::draw::{Color, Sheet, add, hex, mix, scale, smooth};
 use crate::noise::{Chance, at, rough, soft};
-use crate::solid::{Mesh, Place, V3, View, along, dot, less, unit};
+use crate::solid::{Mesh, Place, V3, View, along, cross, dot, less, unit};
+
+const JOINTS: [(&str, &str); 3] = [
+    ("mixed", tr_later!("joints of pipes", "Mixed")),
+    ("balls", tr_later!("Balls")),
+    ("bends", tr_later!("joints of pipes", "Bends")),
+];
+const WALLS: [(&str, &str); 3] = [
+    ("brick", tr_later!("Brick")),
+    ("hedge", tr_later!("Hedge")),
+    ("light", tr_later!("Lines of light")),
+];
 
 pub const ALL: &[About] = &[
     About {
@@ -18,6 +32,12 @@ pub const ALL: &[About] = &[
         note: tr_later!("Pipes that grow until there is no space left."),
         themes: &["redmond-classic", "redmond-vintage"],
         lines: 800,
+        settings: &[
+            SPEED,
+            COLOR,
+            count("pipes", tr_later!("Pipes at once"), (1.0, 8.0), 3.0),
+            choice("joints", tr_later!("Joints"), &JOINTS),
+        ],
         make: |ask| Box::new(Pipes::new(ask)),
     },
     About {
@@ -27,6 +47,12 @@ pub const ALL: &[About] = &[
         note: tr_later!("Somebody looks for the way out. Don’t touch the gray stones."),
         themes: &["redmond-classic", "redmond-vintage"],
         lines: 540,
+        settings: &[
+            SPEED,
+            // Translators: The walls of a maze
+            choice("walls", tr_later!("Walls"), &WALLS),
+            switch("roll", tr_later!("Turn upside down"), true),
+        ],
         make: |ask| Box::new(Maze::new(ask)),
     },
     About {
@@ -36,6 +62,7 @@ pub const ALL: &[About] = &[
         note: tr_later!("A cube that would rather be a ball, or a flower."),
         themes: &["redmond-classic", "workstation-classic"],
         lines: 720,
+        settings: &[SPEED, SIZE, COLOR],
         make: |ask| Box::new(FlowerBox::new(ask)),
     },
     About {
@@ -45,7 +72,8 @@ pub const ALL: &[About] = &[
         note: tr_later!("Our letters in shiny metal."),
         themes: &["workstation-classic", "redmond-classic"],
         lines: 720,
-        make: |ask| Box::new(Solid(View::new(&ask.sheet(), 2), letters())),
+        settings: &[SPEED, SIZE, MATERIAL],
+        make: |ask| Box::new(Solid::new(ask)),
     },
     About {
         id: "bouncing-ball",
@@ -54,8 +82,15 @@ pub const ALL: &[About] = &[
         note: tr_later!("The ball that once showed what a home computer could do."),
         themes: &["workstation-classic", "menlo-classic"],
         lines: 720,
-        make: |_| {
+        settings: &[SPEED, SIZE, RED_COLOR],
+        make: |ask| {
             Box::new(Checkered {
+                size: ask.number("size").min(1.6),
+                // The usual red is exactly this.
+                color: match &*ask.choice("color") {
+                    "red" => None,
+                    _ => Some(ask.tint()),
+                },
                 at: 0.5,
                 way: 0.16,
                 turn: 0.0,
@@ -69,6 +104,12 @@ pub const ALL: &[About] = &[
         note: tr_later!("Ribbons of colored silk that fly through the dark."),
         themes: &["redmond-glass"],
         lines: 800,
+        settings: &[
+            SPEED,
+            COLOR,
+            count("amount", tr_later!("Ribbons"), (1.0, 12.0), 7.0),
+            much("width", tr_later!("Width")),
+        ],
         make: |ask| Box::new(Ribbons::new(ask)),
     },
     About {
@@ -78,6 +119,7 @@ pub const ALL: &[About] = &[
         note: tr_later!("Turning sheets of color, as on the workstations of the nineties."),
         themes: &["redwood-classic", "workstation-classic"],
         lines: 720,
+        settings: &[SPEED, SIZE, COLOR, AMOUNT],
         make: |ask| Box::new(Wings::new(ask)),
     },
 ];
@@ -105,6 +147,9 @@ struct Pipes {
     done: f32,
     ball: Mesh,
     tube: Mesh,
+    count: usize,
+    joints: String,
+    tint: Tint,
 }
 
 const THICK: f32 = 0.30;
@@ -124,6 +169,9 @@ impl Pipes {
             done: 0.0,
             ball: Mesh::ball(28),
             tube: Mesh::tube(24),
+            count: ask.number("pipes") as usize,
+            joints: ask.choice("joints"),
+            tint: ask.tint(),
         };
         pipes.restart();
         pipes
@@ -172,8 +220,8 @@ impl Pipes {
         }
         let hue = self.chance.one();
         let color = match self.chance.below(5) {
-            0 => [0.82; 3],
-            _ => hsv(
+            0 if self.tint == Tint::All => [0.82; 3],
+            _ => self.tint.hsv(
                 hue,
                 self.chance.range(0.65, 0.95),
                 self.chance.range(0.75, 1.0),
@@ -230,7 +278,9 @@ impl Saver for Pipes {
             }
             return;
         }
-        if self.pipes.len() < 3 && self.made < 24 && (self.pipes.is_empty() || self.chance.is(0.05))
+        if self.pipes.len() < self.count
+            && self.made < 24
+            && (self.pipes.is_empty() || self.chance.is(0.05))
         {
             self.begin();
             self.made += 1;
@@ -257,7 +307,11 @@ impl Saver for Pipes {
                         }
                         let way = *self.chance.pick(&free);
                         if way != pipe.way {
-                            let is_large = self.chance.is(0.25);
+                            let is_large = match &*self.joints {
+                                "balls" => true,
+                                "bends" => false,
+                                _ => self.chance.is(0.25),
+                            };
                             let size = THICK * if is_large { 1.5 } else { 1.0 };
                             let ball = Place::at(cell_at(pipe.cell)).all(size);
                             Self::draw(&mut self.view, &self.ball, ball, look);
@@ -311,6 +365,8 @@ struct Maze {
     roll: (f32, f32),
     since: f32,
     won: f32,
+    look: String,
+    turns_over: bool,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -340,6 +396,8 @@ impl Maze {
             roll: (0.0, 0.0),
             since: 0.0,
             won: 0.0,
+            look: ask.choice("walls"),
+            turns_over: ask.is("roll"),
         };
         maze.build();
         maze
@@ -468,6 +526,63 @@ fn brick(u: f32, v: f32, x: f32, z: f32) -> Color {
     mix(hex(0xb9ada0), red, edge)
 }
 
+/// A hedge that somebody cuts often
+fn leaves(u: f32, v: f32) -> Color {
+    let large = soft(u * 4.0, v * 4.0, 3);
+    let (a, b) = (
+        rough(u * 44.0, v * 44.0, 3, 5),
+        rough(u * 44.0 + 0.5, v * 44.0 + 0.8, 3, 5),
+    );
+    // Light from above, on each leaf
+    let lit = (0.5 + (a - b) * 2.6).clamp(0.0, 1.0);
+    let green = mix(hex(0x0f3314), hex(0x5f9a33), lit * 0.75 + large * 0.25);
+    let bloom = at((u * 22.0) as i32, (v * 22.0) as i32, 12);
+    let middle = ((u * 22.0).fract() - 0.5).hypot((v * 22.0).fract() - 0.5);
+    let flower = if bloom > 0.985 {
+        smooth(0.42, 0.25, middle)
+    } else {
+        0.0
+    };
+    let green = mix(green, hex(0xffe3ee), flower);
+    scale(green, 0.45 + 0.60 * v.clamp(0.0, 1.0))
+}
+
+fn lawn(x: f32, z: f32) -> Color {
+    let grass = rough(x * 30.0, z * 30.0, 3, 15);
+    let green = mix(hex(0x2c5a1e), hex(0x86b84a), grass);
+    // A path in the middle of each way
+    let side = ((x.fract() - 0.5).abs()).min((z.fract() - 0.5).abs());
+    let edge = 0.24 + 0.05 * soft(x * 9.0, z * 9.0, 16);
+    let sand = mix(
+        hex(0xb89a6a),
+        hex(0xe2cc9c),
+        rough(x * 40.0, z * 40.0, 2, 17),
+    );
+    mix(sand, green, smooth(edge - 0.03, edge + 0.03, side))
+}
+
+fn sky(way: V3, time: f32) -> Color {
+    let up = way[1].max(0.02);
+    let (x, z) = (way[0] / up * 0.5 + time * 0.01, way[2] / up * 0.5);
+    let cloud = smooth(0.50, 0.75, rough(x, z, 5, 19)) * smooth(0.02, 0.25, up);
+    let blue = mix(hex(0xbfe0f5), hex(0x3f8fdc), smooth(0.0, 0.8, up));
+    mix(blue, [1.0; 3], cloud * 0.9)
+}
+
+/// Bright lines on something dark
+fn lines(u: f32, v: f32, time: f32) -> Color {
+    let near = |x: f32| (x + 0.5).rem_euclid(1.0) - 0.5;
+    let far = near(u).abs().min(near(v).abs());
+    let wave = (u * 0.35 + v * 0.2 - time * 0.25).sin() * 0.5 + 0.5;
+    let color = mix(hex(0x18e0ff), hex(0xff2fb0), wave);
+    let line = smooth(0.030, 0.012, far);
+    add(
+        add(hex(0x05061a), color, 0.22 * (-far * 11.0).exp()),
+        mix(color, [1.0; 3], 0.45),
+        line,
+    )
+}
+
 impl Saver for Maze {
     fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
         let step = now.step.min(0.25);
@@ -497,9 +612,12 @@ impl Saver for Maze {
                         let (dx, dy) = MOVES[self.way.rem_euclid(4) as usize];
                         self.cell = (self.cell.0 + dx, self.cell.1 + dy);
                         let here = (self.cell.0 as usize, self.cell.1 as usize);
-                        if let Some(i) = self.stones.iter().position(|s| *s == here) {
+                        let found = self.stones.iter().position(|s| *s == here);
+                        if let Some(i) = found {
                             self.stones.remove(i);
-                            self.roll.1 += PI;
+                            if self.turns_over {
+                                self.roll.1 += PI;
+                            }
                         }
                     }
                     Step::Turn(turn) => self.way += turn,
@@ -528,10 +646,19 @@ impl Saver for Maze {
         self.view.long = 1.05;
         self.view.look(eye, along(eye, [cos, 0.0, sin], 1.0));
         self.view.eye = self.view.eye.turn(2, self.roll.0);
+        let (look, time) = (&*self.look, now.time);
         self.view.clear(|_, _| [0.0; 3]);
         let fog =
             |far: V3| 1.0 - smooth(0.5, 7.5, dot(less(far, eye), less(far, eye)).sqrt()) * 0.80;
         self.view.draw(&self.floor, |hit| {
+            match look {
+                "hedge" => return scale(lawn(hit.at[0], hit.at[2]), fog(hit.at)),
+                "light" => {
+                    let lines = lines(hit.at[0] * 2.0, hit.at[2] * 2.0, time);
+                    return scale(lines, fog(hit.at));
+                }
+                _ => {}
+            }
             let (x, z) = (hit.at[0] * 5.0, hit.at[2]);
             let plank = x.floor() as i32;
             let end = (z + at(plank, 0, 2) * 3.0).fract();
@@ -545,6 +672,14 @@ impl Saver for Maze {
             scale(wood, fog(hit.at) * (0.5 + 0.5 * edge))
         });
         self.view.draw(&self.roof, |hit| {
+            match look {
+                "hedge" => {
+                    let way = unit(less(hit.at, eye));
+                    return sky(way, time);
+                }
+                "light" => return hex(0x02020a),
+                _ => {}
+            }
             let (x, z) = (hit.at[0] * 3.0, hit.at[2] * 3.0);
             let edge = |x: f32| smooth(0.0, 0.05, x.fract().min(1.0 - x.fract()));
             let holes = at((x * 14.0) as i32, (z * 14.0) as i32, 8);
@@ -558,9 +693,15 @@ impl Saver for Maze {
             } else {
                 hit.at[0]
             };
+            let light = side * fog(hit.at);
+            match look {
+                "hedge" => return scale(leaves(along, hit.at[1]), light),
+                "light" => return scale(lines(along * 2.0, hit.at[1] * 2.0, time), light),
+                _ => {}
+            }
             scale(
                 brick(along.fract(), hit.at[1], hit.at[0] + 0.01, hit.at[2] + 0.01),
-                side * fog(hit.at),
+                light,
             )
         });
         // The stones
@@ -614,6 +755,8 @@ struct FlowerBox {
     view: View,
     hue: f32,
     shift: f32,
+    size: f32,
+    tint: Tint,
 }
 
 impl FlowerBox {
@@ -623,6 +766,8 @@ impl FlowerBox {
             view: View::new(&ask.sheet(), 2),
             hue: chance.one(),
             shift: chance.range(0.0, 9.0),
+            size: ask.number("size"),
+            tint: ask.tint(),
         }
     }
 }
@@ -630,16 +775,22 @@ impl FlowerBox {
 impl Saver for FlowerBox {
     fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
         let t = now.time + self.shift;
-        self.view.clear(|_, _| [0.0; 3]);
+        let (hue, tint) = (self.hue + now.time * 0.006, self.tint);
+        let back = tint.hsv(hue + 0.55, 0.65, 0.20);
+        self.view.clear(|x, y| {
+            let far = (x - 0.5).hypot(y - 0.5);
+            mix(back, hex(0x030308), smooth(0.0, 0.62, far))
+        });
         self.view.long = 1.7;
-        self.view.look([0.0, 0.0, 5.4], [0.0; 3]);
-        let at = [(t * 0.37).sin() * 1.5, (t * 0.53).sin() * 0.6, 0.0];
+        self.view.look([0.0, 0.0, 4.3], [0.0; 3]);
+        let at = [(t * 0.37).sin() * 1.1, (t * 0.53).sin() * 0.35, 0.0];
         let place = Place::at(at)
-            .turn(0, t * 0.7)
-            .turn(1, t * 0.9)
-            .turn(2, t * 0.31);
+            .turn(0, t * 0.55)
+            .turn(1, t * 0.7)
+            .turn(2, t * 0.25)
+            .all(self.size);
         // From a cube over a ball to a flower, and back
-        let grow = (t * 0.85).sin() * 1.75 + 0.75;
+        let grow = (t * 0.7).sin() * 1.55 + 0.75;
         let shape = |p: V3| {
             let far = dot(p, p).sqrt();
             let much = 1.0 + (1.25 / far - 1.0) * grow;
@@ -648,17 +799,26 @@ impl Saver for FlowerBox {
         for side in 0..6 {
             let axis = side % 3;
             let front = if side < 3 { 1.0 } else { -1.0 };
-            let mesh = Mesh::surface(18, 18, |u, v| {
+            let mesh = Mesh::surface(40, 40, |u, v| {
                 let (a, b) = (u * 2.0 - 1.0, v * 2.0 - 1.0);
                 let mut p = [0.0; 3];
                 (p[axis], p[(axis + 1) % 3], p[(axis + 2) % 3]) = (front, a * front, b);
                 shape(p)
             });
-            let one = hsv(self.hue + side as f32 / 6.0, 0.80, 1.0);
-            let other = hsv(self.hue + side as f32 / 6.0 + 0.42, 0.65, 0.95);
+            let hue = hue + side as f32 / 6.0;
+            let one = tint.hsv(hue, 0.82, 1.0);
+            let other = match side % 2 {
+                0 => [0.97, 0.95, 0.90],
+                _ => tint.hsv(hue + 0.10, 0.55, 1.0),
+            };
             self.view.draw(&mesh.placed(&place), |hit| {
-                let is_odd = ((hit.uv[0] * 8.0) as i32 + (hit.uv[1] * 8.0) as i32) % 2 == 1;
-                hit.lit(if is_odd { one } else { other }, 0.8)
+                let wave = |x: f32| (x * 3.0 * TAU).sin();
+                let check = wave(hit.uv[0]) * wave(hit.uv[1]);
+                let paint = mix(one, other, smooth(-0.05, 0.05, check));
+                // Light comes around from behind, as through petals.
+                let rim = (1.0 - dot(hit.normal, hit.eye).abs()).powi(3);
+                let lit = add(scale(hit.lit(paint, 0.45), 0.80), paint, 0.20);
+                add(lit, tint.hsv(hue + 0.5, 0.5, 1.0), rim * 0.35)
             });
         }
         self.view.onto(sheet);
@@ -667,58 +827,47 @@ impl Saver for FlowerBox {
 
 // Our logo
 
-fn letters() -> Vec<Mesh> {
-    let middle = Place::at([-logo::WIDTH / 2.0, 0.5, 0.0]).size([1.0, 1.0, 0.16]);
-    logo::letters()
-        .iter()
-        .map(|l| Mesh::thick(l).placed(&middle))
-        .collect()
+struct Solid {
+    view: View,
+    letters: Vec<Mesh>,
+    look: Look,
+    size: f32,
 }
 
-struct Solid(View, Vec<Mesh>);
-
-/// What is around shiny things: a bright sky above, and a dark floor
-fn studio(way: V3, time: f32) -> Color {
-    let up = way[1];
-    let sky = mix(hex(0xbcd3ff), hex(0x3a4f8a), smooth(0.0, 0.9, up));
-    let floor = mix(hex(0x3c3040), hex(0x0b0a12), smooth(0.0, -0.7, up));
-    let color = mix(
-        floor,
-        sky,
-        smooth(-0.04, 0.05, up + 0.05 * (way[0] * 5.0 + time).sin()),
-    );
-    let lamp = (way[0] * 3.0 + way[2] * 2.0 + time * 0.6).sin();
-    add(color, [1.0, 0.96, 0.9], smooth(0.90, 1.0, lamp) * 0.7)
+impl Solid {
+    fn new(ask: &Ask) -> Self {
+        let mut view = View::new(&ask.sheet(), 2);
+        view.long = 1.8;
+        // All of it fits on a narrow screen, too.
+        let wide = ask.wide() / ask.high();
+        view.look([0.0, 0.25, 2.65 * (1.5 / wide).max(1.0)], [0.0; 3]);
+        Self {
+            view,
+            letters: look::letters(6),
+            look: Look::of(ask),
+            size: ask.number("size"),
+        }
+    }
 }
 
 impl Saver for Solid {
     fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
         let t = now.time;
-        let view = &mut self.0;
-        view.clear(|x, y| {
+        self.view.clear(|x, y| {
             let far = (x - 0.5).hypot(y - 0.55);
-            mix(hex(0x1b1d33), hex(0x04040a), smooth(0.0, 0.75, far))
+            mix(hex(0x2a2c4a), hex(0x05050c), smooth(0.0, 0.75, far))
         });
-        view.long = 1.8;
-        view.look([0.0, 0.4, 3.9], [0.0; 3]);
-        let at = [(t * 0.31).sin() * 0.5, (t * 0.43).sin() * 0.25, 0.0];
+        let at = [(t * 0.31).sin() * 0.22, (t * 0.43).sin() * 0.12, 0.0];
         let place = Place::at(at)
-            .turn(1, t * 0.8)
-            .turn(0, (t * 0.5).sin() * 0.35);
-        for (i, mesh) in self.1.iter().enumerate() {
-            let base = logo::COLORS[i];
-            view.draw(&mesh.clone().placed(&place), |hit| {
-                let around = studio(hit.mirror(), t);
-                let edge = (1.0 - dot(hit.normal, hit.eye).abs()).powi(3);
-                let metal = [0, 1, 2].map(|i| base[i] * (around[i] * 1.25 + 0.16));
-                add(
-                    mix(metal, hit.lit(base, 0.9), 0.45),
-                    around,
-                    0.10 + edge * 0.5,
-                )
-            });
+            .turn(1, t * 0.6)
+            .turn(0, (t * 0.5).sin() * 0.30)
+            .all(self.size);
+        for (i, mesh) in self.letters.iter().enumerate() {
+            let look = &self.look;
+            self.view
+                .draw(&mesh.clone().placed(&place), |hit| look.color(hit, i));
         }
-        view.onto(sheet);
+        self.view.onto(sheet);
     }
 }
 
@@ -728,13 +877,15 @@ struct Checkered {
     at: f32,
     way: f32,
     turn: f32,
+    size: f32,
+    color: Option<Tint>,
 }
 
 impl Saver for Checkered {
     fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
         let (w, h) = sheet.size();
         let step = now.step.min(0.5);
-        let r = h.min(w) * 0.215;
+        let r = h.min(w) * 0.215 * self.size;
         let room = (w - 2.6 * r).max(1.0);
         self.at += self.way * step;
         if self.at < 0.0 || self.at > 1.0 {
@@ -761,6 +912,10 @@ impl Saver for Checkered {
         };
         let (tilt_sin, tilt_cos) = 0.28f32.sin_cos();
         let turn = self.turn;
+        let red = match self.color {
+            Some(tint) => tint.hsv(now.time * 0.03, 0.90, 1.0),
+            None => hex(0xff1a1a),
+        };
         sheet.shade(|x, y| {
             let u = x - w / 2.0;
             let mut much = 0.0f32;
@@ -796,12 +951,15 @@ impl Saver for Checkered {
                 );
                 let east = a.atan2(z) + turn;
                 let north = b.clamp(-1.0, 1.0).asin();
-                let is_odd =
-                    ((east / PI * 8.0).floor() + (north / PI * 8.0).floor()) as i32 & 1 == 1;
-                let paint = if is_odd { hex(0xff1a1a) } else { [1.0; 3] };
-                let light = 0.62 + 0.45 * (z * 0.7 - dx * 0.35 - dy * 0.45).max(0.0);
+                // Both together say which of the two colors it is, and edges are soft.
+                let wave = (east * 8.0).sin() * (north * 8.0).sin();
+                let fine = 9.0 / r * north.cos().max(0.15);
+                let paint = mix([1.0; 3], red, smooth(-fine, fine, wave));
+                let light = 0.55 + 0.52 * (z * 0.7 - dx * 0.35 - dy * 0.45).max(0.0);
                 let soft = smooth(1.0, -1.0, (far.sqrt() - 1.0) * r);
-                color = mix(color, scale(paint, light.min(1.0)), soft);
+                let shine = smooth(0.30, 0.0, (dx + 0.38).hypot(dy + 0.46)).powi(2) * 0.55;
+                let paint = mix(scale(paint, light.min(1.0)), [1.0; 3], shine);
+                color = mix(color, paint, soft);
             }
             color
         });
@@ -824,12 +982,15 @@ struct Ribbons {
     all: Vec<Ribbon>,
     left: f32,
     age: f32,
+    wide: f32,
+    tint: Tint,
 }
 
 impl Ribbons {
     fn new(ask: &Ask) -> Self {
         let mut chance = Chance::new(ask.seed);
-        let all = (0..7)
+        let count = ask.number("amount") as usize;
+        let all = (0..count)
             .map(|i| Ribbon {
                 path: VecDeque::new(),
                 at: [0.0; 3].map(|_: f32| chance.range(-1.5, 1.5)),
@@ -843,8 +1004,10 @@ impl Ribbons {
             all,
             left: 0.0,
             age: 0.0,
+            wide: 0.42 * ask.number("width"),
+            tint: ask.tint(),
         };
-        (0..150).for_each(|_| ribbons.go());
+        (0..190).for_each(|_| ribbons.go());
         ribbons
     }
 
@@ -863,7 +1026,7 @@ impl Ribbons {
             let side = Place::from_to([0.0; 3], ribbon.way);
             let edge = along(side.axes[0].map(|v| v * cos), side.axes[1], sin);
             ribbon.path.push_back((ribbon.at, edge));
-            if ribbon.path.len() > 150 {
+            if ribbon.path.len() > 190 {
                 ribbon.path.pop_front();
             }
         }
@@ -878,15 +1041,20 @@ impl Saver for Ribbons {
             self.go();
         }
         let t = now.time;
-        self.view.clear(|_, _| [0.0; 3]);
+        let (tint, wide) = (self.tint, self.wide);
+        let back = tint.hsv(t * 0.01 + 0.62, 0.7, 0.13);
+        self.view.clear(|x, y| {
+            let far = (x - 0.5).hypot(y - 0.5);
+            mix(back, [0.0, 0.0, 0.01], smooth(0.0, 0.65, far))
+        });
         self.view.long = 1.5;
-        self.view.look([(t * 0.1).sin() * 1.5, 0.4, 6.0], [0.0; 3]);
+        self.view.look([(t * 0.1).sin() * 1.2, 0.3, 4.7], [0.0; 3]);
         for ribbon in &self.all {
             let count = ribbon.path.len();
             if count < 3 {
                 continue;
             }
-            let mesh = Mesh::surface(count - 1, 2, |u, v| {
+            let mesh = Mesh::surface(count - 1, 6, |u, v| {
                 // Between two of them, so that its light has no steps
                 let along_it = u.clamp(0.0, 1.0) * (count - 1) as f32;
                 let i = (along_it as usize).min(count - 2);
@@ -894,17 +1062,37 @@ impl Saver for Ribbons {
                 let ((a, x), (b, y)) = (ribbon.path[i], ribbon.path[i + 1]);
                 let at = along(a, less(b, a), t);
                 let edge = along(x, less(y, x), t);
-                let thin = smooth(0.0, 0.35, u) * smooth(1.0, 0.93, u);
-                along(at, edge, (v - 0.5) * 0.52 * thin)
+                // The ends are round, and it is bent a bit, like silk.
+                let thin = 0.02
+                    + (u / 0.30).min(1.0).powf(0.6)
+                        * (1.0 - ((u - 0.94) / 0.06).max(0.0).powi(2)).max(0.0).sqrt();
+                let side = v - 0.5;
+                let over = cross(edge, unit(less(b, a)));
+                let at = along(at, edge, side * wide * thin);
+                along(at, over, (side * side - 0.12) * 0.55 * wide * thin)
             });
             let (from, to) = (
-                hsv(ribbon.hue + t * 0.01, 0.85, 1.0),
-                hsv(ribbon.hue + 0.16 + t * 0.01, 0.75, 1.0),
+                tint.hsv(ribbon.hue + t * 0.01, 0.90, 1.0),
+                tint.hsv(ribbon.hue + 0.14 + t * 0.01, 0.78, 1.0),
             );
             self.view.draw(&mesh, |hit| {
                 let color = mix(from, to, hit.uv[1]);
                 let fade = smooth(0.0, 0.5, hit.uv[0]);
-                scale(hit.lit(color, 0.55), fade)
+                // Silk shines in long lines, more so where it turns away.
+                let normal = match dot(hit.normal, hit.eye) < 0.0 {
+                    true => hit.normal.map(|n| -n),
+                    false => hit.normal,
+                };
+                let front = dot(normal, hit.eye);
+                let sheen = (1.0 - front).powi(3) * 0.45;
+                let gloss = dot(normal, unit([0.3, 0.8, 0.6])).max(0.0).powi(14) * 0.55;
+                let near = 0.55 + 0.45 * smooth(-2.2, 1.2, hit.at[2]);
+                let lit = add(
+                    hit.lit(color, 0.25),
+                    mix(color, [1.0; 3], 0.6),
+                    sheen + gloss,
+                );
+                scale(lit, fade * near)
             });
         }
         self.view.onto(sheet);
@@ -917,6 +1105,9 @@ struct Wings {
     view: View,
     seed: u32,
     shift: f32,
+    count: usize,
+    size: f32,
+    tint: Tint,
 }
 
 impl Wings {
@@ -926,6 +1117,9 @@ impl Wings {
             view: View::new(&ask.sheet(), 2),
             seed: chance.below(1 << 20) as u32,
             shift: chance.range(0.0, 500.0),
+            count: (60.0 * ask.number("amount")) as usize,
+            size: ask.number("size"),
+            tint: ask.tint(),
         }
     }
 }
@@ -934,7 +1128,8 @@ impl Saver for Wings {
     fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
         self.view.clear(|_, _| [0.0; 3]);
         self.view.long = 1.5;
-        self.view.look([0.0, 0.0, 6.0], [0.0; 3]);
+        self.view.look([0.0, 0.0, 3.9], [0.0; 3]);
+        let (tint, count) = (self.tint, self.count as f32);
         let quad = Mesh::quad(
             [
                 [0.0, -1.0, 0.0],
@@ -947,29 +1142,30 @@ impl Saver for Wings {
         );
         let (seed, shift) = (self.seed, self.shift);
         // Each is how the first one was some time ago.
-        for i in 0..60 {
+        for i in 0..self.count {
             let t = now.time * 0.55 + shift - i as f32 * 0.07;
             let wave = |k: u32, speed: f32| soft(t * speed, k as f32 * 9.1, seed + k) * 2.0 - 1.0;
-            let place = Place::at([wave(0, 0.5) * 1.5, wave(1, 0.5) * 1.0, -(i as f32) * 0.07])
+            let place = Place::at([wave(0, 0.5) * 2.4, wave(1, 0.5) * 1.3, -(i as f32) * 0.07])
                 .turn(2, wave(2, 0.35) * 7.0 + i as f32 * wave(8, 0.12) * 0.22)
                 .then(Place::at([wave(3, 0.6) * 2.2, 0.0, wave(9, 0.3) * 1.4]))
                 .turn(1, wave(4, 0.5) * 3.2)
                 .turn(0, wave(5, 0.4) * 2.4)
                 .size([
-                    0.6 + 0.6 * (wave(6, 0.6) + 1.0),
-                    0.45 + 0.5 * (wave(7, 0.5) + 1.0),
+                    self.size * (0.6 + 0.6 * (wave(6, 0.6) + 1.0)),
+                    self.size * (0.45 + 0.5 * (wave(7, 0.5) + 1.0)),
                     1.0,
                 ]);
             let hue = t * 0.10 + i as f32 * 0.008 + wave(10, 0.2) * 0.4;
-            let color = hsv(hue, 0.90, 1.0);
-            let line = hsv(hue + 0.45, 0.45, 1.0);
-            let old = 1.0 - i as f32 / 75.0;
+            let color = tint.hsv(hue, 0.90, 1.0);
+            let line = tint.hsv(hue + 0.45, 0.30, 1.0);
+            let other = tint.hsv(hue + 0.16, 0.85, 1.0);
+            let old = 1.0 - i as f32 / (count * 1.2);
             self.view.draw(&quad.clone().placed(&place), |hit| {
                 let [u, v] = hit.uv;
                 let edge = u.min(1.0 - u).min(v.min(1.0 - v));
                 let fill = scale(
-                    mix(color, hsv(hue + 0.16, 0.85, 1.0), v),
-                    0.55 + 0.45 * hit.normal[2].abs(),
+                    mix(color, other, v),
+                    0.35 + 0.65 * dot(hit.normal, hit.eye).abs(),
                 );
                 scale(mix(line, fill, smooth(0.012, 0.022, edge)), old)
             });

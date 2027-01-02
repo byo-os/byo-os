@@ -1,13 +1,13 @@
 //! Our own drawings of cards, for where those of Nudge aren't installed.
 //!
-//! They are SVG without any text, as that would need fonts. The figures of court cards are in `art`: the
+//! They are SVG without any text, as that would need fonts. The figures of court cards are in files: the
 //! upper half, which is there twice.
 
 use std::fmt::Write as _;
 
-use crate::cards::{Card, Suit};
-use byo_kit::icons::Picture;
-use byo_kit::pieces::{Files, Look};
+use super::{Card, Suit};
+use crate::icons::Picture;
+use crate::pieces::{Files, Look};
 
 /// How wide and high all drawings are
 const SIZE: (f64, f64) = (284.0, 384.0);
@@ -209,9 +209,9 @@ fn face(card: Card) -> String {
 
 fn court(card: Card) -> String {
     let figure = match card.rank {
-        11 => include_str!("art/jack.svg"),
-        12 => include_str!("art/queen.svg"),
-        _ => include_str!("art/king.svg"),
+        11 => include_str!("jack.svg"),
+        12 => include_str!("queen.svg"),
+        _ => include_str!("king.svg"),
     };
     let [main, dark, petal, back] = match card.suit.is_red() {
         true => ["#d4242c", "#8f1620", "#fff1f1", "#fdf3e3"],
@@ -385,7 +385,7 @@ fn fish(is_second: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use byo_kit::icons::decode;
+    use crate::icons::decode;
 
     #[test]
     fn all_can_be_drawn() {

@@ -2,6 +2,7 @@
 
 use tiny_skia::{FillRule, Mask, Path, PathBuilder, Rect, Transform};
 
+use super::options::SPEED;
 use super::{About, Ask, Group, Now, Saver};
 use crate::draw::{Color, Ink, Sheet, add, hex, mix, smooth};
 use crate::logo;
@@ -15,6 +16,7 @@ pub const ALL: &[About] = &[About {
     note: tr_later!("Or bring, bake, brew or boot it. What our name can stand for."),
     themes: &["paper"],
     lines: 1440,
+    settings: &[SPEED],
     make: |ask| Box::new(Verbs::new(ask)),
 }];
 

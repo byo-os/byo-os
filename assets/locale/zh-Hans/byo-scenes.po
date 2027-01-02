@@ -14,7 +14,37 @@ msgstr "铝箔气球"
 msgid "Our letters at a party. Somebody let go of the strings."
 msgstr "我们的字母在派对上。有人松开了绳子。"
 
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "风"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "绳子"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "圆体"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "手写体"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "打字机"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "像素"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "黑色"
 
@@ -30,6 +60,10 @@ msgstr "时钟"
 msgid "The time and the day, which wander around slowly."
 msgstr "时间和日期，在屏幕上慢慢散步。"
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "显示日期"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -44,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "某个文件夹中的图片，或我们的壁纸。"
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "每张图像的秒数"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "缓慢缩放"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "直奔角落"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "我们的标志在边缘之间来回弹跳。它会正中角落吗？"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "日落"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "午夜"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "薄荷"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "余烬"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "灰色"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -86,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "永远不用喂的鱼。"
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "鱼"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "其他海洋生物"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "气泡"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "熔岩灯"
 
@@ -101,6 +181,14 @@ msgstr "城市夜晚"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "窗后的灯明明灭灭，偶尔有一颗流星划过。"
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "窗户灯光"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "流星"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -112,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "一条没有尽头的路，一个从未有过的夏天。"
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "颜色"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "雨中窗"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "雨滴在你的壁纸前滑落。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "样式"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "你的墙纸"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "城市灯光"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "雨"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "水滴大小"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "雾"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -128,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "成千上万个小家伙互相寻找，修出条条道路。"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "字母和标志"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "字母"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "标志"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "绿色"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "蓝色"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "红色"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "紫罗兰色"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "星空穿梭"
 
@@ -136,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "穿越太空，越来越快。"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "星星"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "突然加速"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "缠绕的线"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "几根线条组成的图形，身后留下阵阵回影。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "形状"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "角"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "轨迹长度"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -160,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "我们的字母从黑暗中飞来，又从你身边掠过。"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "物品"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "肥皂泡"
 
@@ -175,6 +350,10 @@ msgstr "流光"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "一道道光流彼此环绕。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "流束"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -209,6 +388,10 @@ msgstr "烟花"
 msgid "Above a lake, without the noise."
 msgstr "在湖面上绽放，而且不吵。"
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "烟花"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -217,6 +400,42 @@ msgstr "你赢了"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "纸牌游戏最精彩的部分，不用玩就能看到。"
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "桌面"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "留下轨迹"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "混合"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "球形"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "弯管"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "砖墙"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "树篱"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "光线"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -228,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "管道不断生长，直到无处可去。"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "同时出现的管道"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "接头"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "砖墙迷宫"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "有人在找出口。别碰那些灰色石头。"
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "墙壁"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "上下翻转"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -268,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "彩色丝带在黑暗中飞舞。"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "宽度"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "彩翼"
 
@@ -284,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "一天中最重要的一餐，正在飞走。"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "烤面包机"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "烘烤程度"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "数羊"
 
@@ -292,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "你的电脑正在努力入睡。"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "显示数量"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "崩溃博物馆"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "历代电脑是怎样说抱歉的。放心，什么都没坏。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "每个画面的秒数"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -316,12 +573,65 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "它弯曲光线，偶尔还吞掉一把办公椅。"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "办公椅"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "融化的屏幕"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "你的壁纸太热了。"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "速度"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "数量"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "材质"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "珐琅"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "铬"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "金"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "变换"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "橙色"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "黄色"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "粉色"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "自然"
 
 #. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
 #: libs/scenes/src/savers/verbs.rs

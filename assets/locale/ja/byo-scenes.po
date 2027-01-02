@@ -14,7 +14,37 @@ msgstr "アルミ風船"
 msgid "Our letters at a party. Somebody let go of the strings."
 msgstr "パーティーに来た私たちのロゴの文字。誰かがひもを放してしまいました。"
 
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "風"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "ひも"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "丸文字"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "手書き"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "タイプライター"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "ピクセル"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "ブラック"
 
@@ -30,6 +60,10 @@ msgstr "時計"
 msgid "The time and the day, which wander around slowly."
 msgstr "時刻と日付が、ゆっくりと散歩します。"
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "日付を表示"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -44,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "フォルダーの中の画像、または付属の壁紙を映します。"
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "画像ごとの秒数"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "ゆっくりズーム"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "角までとどけ"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "ロゴが端から端へ。今度こそ角に当たるか？"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "夕焼け"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "真夜中"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "ミント"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "残り火"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "グレイ"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -86,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "えさやりのいらない魚たち。"
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "魚"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "ほかの海の生き物"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "泡"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "ラバランプ"
 
@@ -101,6 +181,14 @@ msgstr "街の夜"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "窓の明かりがついたり消えたり。ときどき星も流れます。"
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "窓の明かり"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "流れ星"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -112,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "どこにもなかった夏の、終わらない道。"
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "カラー"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "雨の窓辺"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "壁紙の前を、しずくが伝い落ちます。"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "スタイル"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "あなたの壁紙"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "街の明かり"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "雨"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "しずくの大きさ"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "霧"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -128,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "何千もの小さな粒が互いを探し、道を作ります。"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "文字とロゴ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "文字"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "ロゴ"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "グリーン"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "ブルー"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "レッド"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "紫"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "スターフィールド"
 
@@ -136,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "宇宙を駆け抜けます。どんどん速く。"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "星"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "急加速"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "からまる線"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "数本の線でできた図形が、残像を残していきます。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "図形"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "角の数"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "軌跡の長さ"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -160,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "闇の中からロゴの文字が現れ、通り過ぎていきます。"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "物"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "シャボン玉"
 
@@ -175,6 +350,10 @@ msgstr "光の乱舞"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "光の流れが、互いのまわりを巡ります。"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "流れ"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -209,6 +388,10 @@ msgstr "花火"
 msgid "Above a lake, without the noise."
 msgstr "湖の上で、音もなく。"
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "打ち上げ数"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -217,6 +400,42 @@ msgstr "クリアしました"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "カードゲームのいちばんいいところだけ。遊ばなくても楽しめます。"
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "テーブル"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "軌跡を残す"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "混合"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "球"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "曲がり"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "れんが"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "生け垣"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "光の線"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -228,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "隙間がなくなるまで、パイプが伸びていきます。"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "同時に伸びるパイプ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "継ぎ目"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "レンガの迷路"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "誰かが出口を探しています。灰色の石には触らないで。"
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "壁"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "上下反転"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -268,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "闇を舞う、色とりどりの絹のリボン。"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "幅"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "彩りの翼"
 
@@ -284,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "一日でいちばん大事な食事が、飛び去っていきます。"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "トースター"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "焼き加減"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "羊を数えて"
 
@@ -292,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "コンピューターが眠ろうとしています。"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "数を表示"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "クラッシュ博物館"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "歴代のコンピューターのおわび集。本当に壊れたわけではありません。"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "画面ごとの秒数"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -316,12 +573,65 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "光を曲げ、ときどきオフィスチェアを食べます。"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "オフィスチェア"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "とける画面"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "壁紙が暑さに耐えられなくなりました。"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "速度"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "量"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "素材"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "エナメル"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "クロム"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "ゴールド"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "変化する色"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "オレンジ"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "イエロー"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "ピンク"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "自然な色"
 
 #. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
 #: libs/scenes/src/savers/verbs.rs

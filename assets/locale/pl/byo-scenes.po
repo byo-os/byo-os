@@ -14,7 +14,37 @@ msgstr "Balony foliowe"
 msgid "Our letters at a party. Somebody let go of the strings."
 msgstr "Nasze litery na imprezie. Ktoś puścił sznurki."
 
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "Wiatr"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "Sznurki"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "Zaokrąglona"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "Pismo odręczne"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "Maszyna do pisania"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "Piksele"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "Czarny"
 
@@ -30,6 +60,10 @@ msgstr "Zegar"
 msgid "The time and the day, which wander around slowly."
 msgstr "Godzina i dzień, które powoli wędrują po ekranie."
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "Pokazuj datę"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -44,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "Obrazy z folderu albo nasze tapety."
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "Sekundy na obraz"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "Powolne powiększanie"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "Prosto w róg"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Nasze logo wędruje od krawędzi do krawędzi. Czy trafi w róg?"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "Zachód słońca"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "Północ"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "Mięta"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "Żar"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "Szary"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -86,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "Ryby, których nigdy nie trzeba karmić."
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "Ryby"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "Inne stworzenia morskie"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "Bąbelki"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "Lampa lawa"
 
@@ -101,6 +181,14 @@ msgstr "Miasto nocą"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Światła w oknach zapalają się i gasną, a czasem spada gwiazda."
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "Światła w oknach"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "Spadające gwiazdy"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -112,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "Droga, która nigdy się nie kończy, w lecie, którego nigdy nie było."
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "Kolory"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "Deszcz za oknem"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "Krople spływają przed Twoją tapetą."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "Styl"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "Twoja tapeta"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "Światła miasta"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "Deszcz"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "Wielkość kropli"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "Mgła"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -128,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "Tysiące maleństw, które szukają się nawzajem i budują drogi."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "Litery i logo"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "Litery"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "Logo"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "Zielony"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "Niebieski"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "Czerwony"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "Fioletowy"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "Gwiezdne pole"
 
@@ -136,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "Przez kosmos, coraz szybciej i szybciej."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "Gwiazdy"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "Nagłe przyspieszenia"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "Splątane linie"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "Kształty z kilku linii, które zostawiają za sobą echo."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "Kształty"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "Rogi"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "Długość śladów"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -160,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "Nasze litery wyłaniają się z ciemności i przelatują obok."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "Przedmioty"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "Bańki mydlane"
 
@@ -175,6 +350,10 @@ msgstr "Zawierucha"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "Strumienie światła, które wirują wokół siebie."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "Strumienie"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -209,6 +388,10 @@ msgstr "Fajerwerki"
 msgid "Above a lake, without the noise."
 msgstr "Nad jeziorem, tylko bez huku."
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "Rakiety"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -217,6 +400,42 @@ msgstr "Wygrywasz"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "Najlepsza część gry w karty, bez konieczności grania."
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "Stół"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "Zostawiaj ślady"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "Mieszane"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "Kule"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "Kolanka"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "Cegła"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "Żywopłot"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "Linie światła"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -228,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "Rury, które rosną, aż zabraknie miejsca."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "Rury naraz"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "Złącza"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "Ceglany labirynt"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "Ktoś szuka wyjścia. Nie dotykaj szarych kamieni."
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "Ściany"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "Obracaj do góry nogami"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -268,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "Wstążki z kolorowego jedwabiu, które lecą przez ciemność."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "Szerokość"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "Malowane skrzydła"
 
@@ -284,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "To najważniejszy posiłek dnia i właśnie odlatuje."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "Tostery"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "Stopień przypieczenia"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "Liczenie owiec"
 
@@ -292,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "Twój komputer próbuje zasnąć."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "Pokaż liczbę"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "Muzeum awarii"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "Jak przepraszały komputery wszystkich epok. Nic się nie zepsuło, naprawdę."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "Sekundy na ekran"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -316,12 +573,65 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "Zakrzywia światło, a od czasu do czasu zjada krzesło biurowe."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "Krzesło biurowe"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "Topniejący ekran"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "Twojej tapecie robi się za gorąco."
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "Szybkość"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "Ilość"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "Materiał"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "Emalia"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "Chrom"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "Złoto"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "Zmienny"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "Pomarańczowy"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "Żółty"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "Różowy"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "Naturalny"
 
 #. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
 #: libs/scenes/src/savers/verbs.rs

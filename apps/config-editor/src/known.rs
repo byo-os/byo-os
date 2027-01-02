@@ -117,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 464] = [
+static KEYS: [Known; 465] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -832,6 +832,8 @@ static KEYS: [Known; 464] = [
         tr_later!("What the screen saver “Message” shows.")),
     key("screensaver", "folder", "''", &[],
         tr_later!("The folder with images for the screen saver “Pictures”. If empty, your folder for pictures.")),
+    key("screensaver", "options", "[]", &[],
+        tr_later!("What you’ve changed about screen savers, such as “pipes.speed=1.5”.")),
     key("screensaver", "display-off", "15", &[],
         tr_later!("Turn the display off after this many minutes of inactivity. With 0, it stays on.")),
     key("screensaver", "sleep-power", "0", &[],

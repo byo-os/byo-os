@@ -17,6 +17,11 @@ Any key, click or movement ends it, and the program below doesn’t hear about t
 
 `pictures` shows those in a folder, and `random` is another one each time.
 
+Most have settings of their own, such as how fast they are. `byo-scenes` says which there are, and Settings shows them. What someone has changed is a line in
+`options`, such as `pipes.speed=1.5`.
+
+Cards and emoji are the same as elsewhere: `byo_kit::scenes::pieces()` gives them to those that have some.
+
 ## With the lock screen
 
 `byo-lock` decides when the screen is locked, and nothing here can open it. While it is locked, the saver goes on: `byo-lock` shows the buffer that
@@ -43,7 +48,8 @@ with power, which is never at first. Not each computer is there again after it h
 | `.start screensaver:all` | show it now. With `saver`, it is that one, and with the flag `dark`, the display goes off instead |
 | `.stop screensaver:all` | end it |
 
-A `screensaver-view` is a small one for others, such as in Settings: `+screensaver-view v saver=pipes text="Hello" class="w-64 h-40"`.
+A `screensaver-view` is a small one for others, such as in Settings: `+screensaver-view v saver=pipes options="speed=1.5" class="w-64 h-40"`. `text` is
+for `message`.
 
 A corner of the screen can start it, too: `corner-bottom-left=screensaver` or `display-off` in the domain `windows`, see
 [`WINDOWS.md`](../windows/WINDOWS.md).
@@ -57,6 +63,7 @@ In the domain `screensaver`. All times are minutes, and `0` is never.
 | `saver` | `aurora` | the ID of one, or `random` |
 | `after` | `5` | when it starts |
 | `text` | | what `message` shows |
+| `options` | `[]` | what was changed about savers, such as `pipes.speed=1.5` |
 | `folder` | | where `pictures` are from, or else the folder for pictures |
 | `display-off` | `15` | when the displays are turned off |
 | `sleep-battery` | `20` | when the computer sleeps if it runs on its battery |

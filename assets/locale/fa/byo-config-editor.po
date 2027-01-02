@@ -1896,6 +1896,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "پوشهٔ تصویرهای محافظ صفحهٔ «تصویرها». اگر خالی باشد، پوشهٔ تصویرهای شما."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "آنچه در محافظ‌های صفحه تغییر داده‌اید، مانند «pipes.speed=1.5»."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "خاموش کردن نمایشگر پس از این تعداد دقیقه بی‌فعالیتی. با ۰، روشن می‌ماند."
 

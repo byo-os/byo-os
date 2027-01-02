@@ -1896,6 +1896,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "A pasta com as imagens do protetor de tela “Imagens”. Se vazio, sua pasta de imagens."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "O que você mudou nos protetores de tela, como “pipes.speed=1.5”."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "Desligar o monitor após este número de minutos de inatividade. Com 0, ele fica ligado."
 

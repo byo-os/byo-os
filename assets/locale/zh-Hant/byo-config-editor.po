@@ -1892,6 +1892,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "螢幕保護程式「圖片」所用影像的資料夾。如果留空，則為你的圖片資料夾。"
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "你對螢幕保護程式所做的變更，例如「pipes.speed=1.5」。"
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "閒置這麼多分鐘後關閉顯示器。設為 0 時，顯示器會保持開啟。"
 

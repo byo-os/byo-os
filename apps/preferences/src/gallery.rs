@@ -64,7 +64,8 @@ pub const SCENES: byo_kit::localized::Domain = byo_kit::localized::Domain("byo-s
 
 fn saver(id: &str) -> Option<Picture> {
     let about = savers::find(id)?;
-    let ask = savers::Ask::new(PIXELS, 11);
+    let mut ask = savers::Ask::new(PIXELS, 11);
+    ask.pieces = Some(byo_kit::scenes::pieces());
     let (mut saver, mut sheet) = (about.make(&ask), Sheet::new(PIXELS.0, PIXELS.1));
     let now = jiff::Zoned::now();
     let of = |format| byo_kit::formats::drawn_time(&now, format);

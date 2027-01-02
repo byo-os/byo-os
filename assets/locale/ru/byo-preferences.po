@@ -4400,6 +4400,10 @@ msgstr "Каждый раз другая."
 msgid "Start Now"
 msgstr "Начать сейчас"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Параметры…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6157,6 +6161,10 @@ msgstr "Сообщение на заставке"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Папка заставки"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Параметры заставки"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

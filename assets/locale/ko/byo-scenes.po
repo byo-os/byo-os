@@ -14,7 +14,37 @@ msgstr "은박 풍선"
 msgid "Our letters at a party. Somebody let go of the strings."
 msgstr "파티에 온 우리 로고 글자들. 누군가 끈을 놓쳤습니다."
 
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "바람"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "끈"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "둥근 글꼴"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "손글씨"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "타자기"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "픽셀"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "검은색"
 
@@ -30,6 +60,10 @@ msgstr "시계"
 msgid "The time and the day, which wander around slowly."
 msgstr "시간과 날짜가 천천히 돌아다닙니다."
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "날짜 표시"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -44,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "폴더에 있는 그림이나 기본 제공 배경화면입니다."
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "이미지당 초"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "느린 확대"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "모서리를 향해"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "로고가 이쪽 끝에서 저쪽 끝으로 움직입니다. 과연 모서리에 딱 맞을까요?"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "노을"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "한밤중"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "민트"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "잉걸불"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "회색"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -86,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "먹이를 주지 않아도 되는 물고기."
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "물고기"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "다른 바다 생물"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "거품"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "라바 램프"
 
@@ -101,6 +181,14 @@ msgstr "도시의 밤"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "창문마다 불이 켜졌다 꺼지고, 가끔 별똥별도 떨어집니다."
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "창문 불빛"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "별똥별"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -112,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "존재한 적 없는 여름의 끝나지 않는 길."
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "색상"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "비 오는 창가"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "배경화면 앞으로 빗방울이 흘러내립니다."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "스타일"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "내 배경화면"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "도시 불빛"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "비"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "빗방울 크기"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "안개"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -128,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "수천 개의 작은 입자가 서로를 찾아다니며 길을 만듭니다."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "글자와 로고"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "글자"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "로고"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "초록색"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "파란색"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "빨간색"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "보라색"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "별무리"
 
@@ -136,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "우주를 가로질러 점점 더 빠르게."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "별"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "순간 가속"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "얽힌 선"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "선 몇 개로 된 도형이 잔상을 남기며 지나갑니다."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "도형"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "꼭짓점"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "자취 길이"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -160,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "로고의 글자가 어둠 속에서 나타나 스쳐 지나갑니다."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "사물"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "비눗방울"
 
@@ -175,6 +350,10 @@ msgstr "빛의 소용돌이"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "빛줄기가 서로를 휘감으며 돕니다."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "줄기"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -209,6 +388,10 @@ msgstr "불꽃놀이"
 msgid "Above a lake, without the noise."
 msgstr "호수 위에서, 시끄러운 소리 없이."
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "폭죽"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -217,6 +400,42 @@ msgstr "승리했습니다"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "카드 게임의 가장 신나는 순간을 게임도 하지 않고 즐기세요."
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "테이블"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "자취 남기기"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "혼합"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "공"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "굽은 관"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "벽돌"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "산울타리"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "빛나는 선"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -228,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "빈 공간이 없어질 때까지 파이프가 뻗어 나갑니다."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "동시에 뻗는 파이프"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "이음매"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "벽돌 미로"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "누군가 출구를 찾고 있습니다. 회색 돌은 건드리지 마세요."
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "벽"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "거꾸로 뒤집기"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -268,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "어둠 속을 날아다니는 색색의 비단 리본."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "너비"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "물감 날개"
 
@@ -284,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "하루 중 가장 중요한 식사가 날아가고 있습니다."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "토스터"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "굽기 정도"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "양 세기"
 
@@ -292,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "컴퓨터가 잠을 청하고 있습니다."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "숫자 표시"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "오류 화면 박물관"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "역대 컴퓨터들이 사과하던 방식입니다. 정말로 고장 난 것은 아닙니다."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "화면당 초"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -316,12 +573,65 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "빛을 휘게 하고, 가끔 사무용 의자도 삼킵니다."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "사무용 의자"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "녹아내리는 화면"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "배경화면이 더위를 먹었습니다."
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "속도"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "양"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "재질"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "에나멜"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "크롬"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "금"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "변하는 색"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "주황색"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "노란색"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "분홍색"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "자연색"
 
 #. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
 #: libs/scenes/src/savers/verbs.rs

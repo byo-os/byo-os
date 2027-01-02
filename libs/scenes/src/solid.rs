@@ -234,6 +234,60 @@ impl Mesh {
         mesh
     }
 
+    /// The same with a round rim around it, which catches the light. It goes outward, so what is in front stays as large as it was.
+    pub fn round(path: &Path, rim: f32, fine: u32) -> Self {
+        let lines: Vec<_> = flat(path).into_iter().filter(|(a, b)| a != b).collect();
+        let mut mesh = Self::default();
+        for (side, normal) in [(1.0, [0.0, 0.0, 1.0]), (-1.0, [0.0, 0.0, -1.0])] {
+            for corners in slabs(&lines) {
+                let at = corners.map(|(x, y)| [x, -y, side]);
+                mesh.add(Self::quad(at, normal, corners.map(|(x, y)| [x, y])));
+            }
+        }
+        let outward = |((ax, ay), (bx, by)): Line| unit([by - ay, bx - ax, 0.0]);
+        // Lines that belong together come one after the other.
+        let mut from = 0;
+        while from < lines.len() {
+            let begins = |i: usize| i == lines.len() || lines[i].0 != lines[i - 1].1;
+            let end = (from + 1..=lines.len()).find(|i| begins(*i));
+            let all = &lines[from..end.unwrap_or(lines.len())];
+            from += all.len();
+            for (i, line) in all.iter().enumerate() {
+                let own = outward(*line);
+                let before = all[(i + all.len() - 1) % all.len()];
+                let after = all[(i + 1) % all.len()];
+                let ends = [(line.0, before), (line.1, after)].map(|(p, next)| {
+                    let other = outward(next);
+                    let same = dot(own, other);
+                    let sum = along(own, other, 1.0).map(|v| v / (1.0 + same).max(0.3));
+                    // Curves are smooth, and corners aren't.
+                    let normal = if same > 0.8 { unit(sum) } else { own };
+                    ([p.0, -p.1, 0.0], sum, normal)
+                });
+                let first = mesh.corners.len() as u32;
+                let steps = fine * 2 + 1;
+                for k in 0..=steps {
+                    let side = if k <= fine { 1.0 } else { -1.0 };
+                    let part = k.min(steps - k) as f32 / fine as f32;
+                    let (sin, cos) = (part * std::f32::consts::FRAC_PI_2).sin_cos();
+                    for (p, sum, normal) in ends {
+                        let mut at = along(p, sum, rim * sin);
+                        at[2] = side * (1.0 - RIM + RIM * cos);
+                        let mut normal = normal.map(|n| n * sin);
+                        normal[2] = side * cos;
+                        let uv = [p[0], -p[1]];
+                        mesh.corners.push(Corner { at, normal, uv });
+                    }
+                }
+                for k in 0..steps {
+                    let a = first + k * 2;
+                    mesh.faces.extend([[a, a + 1, a + 3], [a, a + 3, a + 2]]);
+                }
+            }
+        }
+        mesh
+    }
+
     pub fn add(&mut self, other: Self) {
         let first = self.corners.len() as u32;
         self.corners.extend(other.corners);
@@ -251,6 +305,9 @@ impl Mesh {
 }
 
 pub type Line = ((f32, f32), (f32, f32));
+
+/// How much of half of its depth a round rim takes
+const RIM: f32 = 0.45;
 
 /// The edges of a shape, with curves as short lines
 pub fn flat(path: &Path) -> Vec<Line> {
@@ -588,6 +645,30 @@ impl View {
                 });
             }
         });
+    }
+
+    /// What was drawn, and nothing where nothing is. The colors are multiplied with the alpha.
+    pub fn picture(&self) -> Option<tiny_skia::Pixmap> {
+        let (fine, width) = (self.fine, self.width);
+        let share = 255.0 / (fine * fine) as f32;
+        let size = [self.width, self.height].map(|v| (v / fine) as u32);
+        let mut map = tiny_skia::Pixmap::new(size[0], size[1])?;
+        rows(map.data_mut(), size[0] as usize * 4, |y, row| {
+            for (x, pixel) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                let mut sum = [0.0; 4];
+                for dy in 0..fine {
+                    for p in &self.pixels[(y * fine + dy) * width + x * fine..][..fine] {
+                        if p.near > 0.0 {
+                            let [r, g, b] = p.color.map(|c| c.clamp(0.0, 1.0));
+                            let all = [r, g, b, 1.0];
+                            sum = [0, 1, 2, 3].map(|i| sum[i] + all[i]);
+                        }
+                    }
+                }
+                *pixel = sum.map(|c| (c * share).round() as u8);
+            }
+        });
+        Some(map)
     }
 
     /// Puts it on a sheet of the size that it was made for, with soft edges

@@ -8,6 +8,7 @@ pub mod alphabet;
 pub mod app_menu;
 pub mod apps;
 pub mod bar;
+pub mod cards;
 pub mod checks;
 pub mod component;
 pub mod consent;
@@ -65,6 +66,8 @@ pub mod random;
 pub mod ranges;
 mod recycle;
 pub mod routes;
+#[cfg(feature = "scenes")]
+pub mod scenes;
 pub mod scrolls;
 pub mod settings;
 #[cfg(target_vendor = "apple")]

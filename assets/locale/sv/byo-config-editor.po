@@ -1896,6 +1896,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "Mappen med bilder för skärmsläckaren ”Bilder”. Om tomt används din mapp för bilder."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Det du har ändrat i skärmsläckare, till exempel ”pipes.speed=1.5”."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "Stäng av skärmen efter så här många minuters inaktivitet. Med 0 förblir den på."
 

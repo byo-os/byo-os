@@ -58,3 +58,7 @@ objc2-app-kit = { version = "0.3", default-features = false, features = ["std", 
 
 [target.'cfg(all(target_vendor = "apple", not(target_os = "macos")))'.dependencies]
 objc2-ui-kit = { version = "0.3", default-features = false, features = ["std", "UIGraphics", "UIImage", "UIImageConfiguration", "UIImageSymbolConfiguration", "objc2-core-foundation"] }
+
+[[example]]
+name = "savers"
+required-features = ["scenes"]

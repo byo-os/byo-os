@@ -6,7 +6,45 @@ msgstr ""
 "Language: mn\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: libs/scenes/src/savers/balloons.rs
+msgid "Foil Balloons"
+msgstr "Тугалган бөмбөлөг"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Our letters at a party. Somebody let go of the strings."
+msgstr "Манай үсгүүд үдэшлэг дээр. Хэн нэгэн утсыг нь тавьчихжээ."
+
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "Салхи"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "Утас"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "Дугуйвтар"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "Гар бичмэл"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "Бичгийн машин"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "Пиксел"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "Хар"
 
@@ -22,6 +60,10 @@ msgstr "Цаг"
 msgid "The time and the day, which wander around slowly."
 msgstr "Цаг ба өдөр дэлгэцээр аажуухан хэсүүчилнэ."
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "Огноог харуулах"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -36,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "Таны хавтас доторх зураг, эсвэл манай дэвсгэр зураг."
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "Зураг бүрийн секунд"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "Удаан томруулах"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "Яг буландаа"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Манай лого ирмэгээс ирмэг рүү ойно. Буланг онох болов уу?"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "Нар жаргах"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "Шөнө дунд"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "Гаа"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "Цог"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "Саарал"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -78,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "Хэзээ ч хооллох шаардлагагүй загас."
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "Загас"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "Бусад далайн амьтад"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "Бөмбөлөг"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "Лаав чийдэн"
 
@@ -93,6 +181,14 @@ msgstr "Хотын шөнө"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Цонхны цаана гэрэл асаж унтарна, хааяа нэг од харвана."
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "Цонхны гэрэл"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "Харваж буй од"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -104,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "Хэзээ ч болоогүй зуны хэзээ ч дуусахгүй зам."
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "Өнгө"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "Бороотой цонх"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "Таны дэвсгэр зургийн өмнүүр дуслууд гоожино."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "Хэв маяг"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "Таны дэлгэцийн зураг"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "Хотын гэрэл"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "Бороо"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "Дуслын хэмжээ"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "Манан"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -120,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "Бие биеэ хайж, зам тавьдаг мянга мянган өчүүхэн амьтад."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "Үсэг ба лого"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "Үсэг"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "Лого"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "Ногоон"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "Цэнхэр"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "Улаан"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "Нил ягаан"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "Оддын дундуур"
 
@@ -128,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "Сансрыг туулна, улам бүр хурдална."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "Од"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "Гэнэтийн хурдатгал"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "Орооцолдсон шугам"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "Араасаа цуурай үлдээдэг хэдхэн шугаман дүрс."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "Дүрс"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "Булан"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "Мөрийн урт"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -152,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "Манай үсгүүд харанхуйгаас гарч ирээд хажуугаар нисэн өнгөрнө."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "Эд зүйл"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "Савангийн хөөс"
 
@@ -167,6 +350,10 @@ msgstr "Шуурган бужигнаан"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "Бие биеэ тойрон эргэлдэх гэрлийн урсгал."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "Урсгал"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -201,6 +388,10 @@ msgstr "Салют"
 msgid "Above a lake, without the noise."
 msgstr "Нуурын дээгүүр, дуу чимээгүйхэн."
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "Пуужин"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -209,6 +400,42 @@ msgstr "Та хожлоо"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "Хөзрийн тоглоомын хамгийн сайхан хэсэг, тоглох ч шаардлагагүй."
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "Ширээ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "Мөр үлдээх"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "Холимог"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "Бөмбөг"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "Тахир"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "Тоосго"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "Бутан хашаа"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "Гэрлийн шугам"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -220,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "Зай дуустал ургадаг хоолойнууд."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "Зэрэг гарах хоолой"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "Холбоос"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "Тоосгон төөрдөг байшин"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "Хэн нэгэн гарах замаа хайж байна. Саарал чулуунд бүү хүрээрэй."
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "Хана"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "Дээр доороо орох"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -260,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "Харанхуй дундуур нисэх өнгө өнгийн торгон тууз."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "Өргөн"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "Будагт далавч"
 
@@ -276,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "Өдрийн хамгийн чухал хоол, тэгээд нисээд явчихлаа."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "Талх шарагч"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "Шаралтын зэрэг"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "Хонь тоолъё"
 
@@ -284,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "Таны компьютер унтах гэж оролдож байна."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "Тоог харуулах"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "Гэмтлийн музей"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "Бүх цаг үеийн компьютерүүд хэрхэн уучлал гуйдаг байсан бэ. Үнэндээ юу ч эвдрээгүй шүү."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "Дэлгэц бүрийн секунд"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -308,12 +573,74 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "Гэрлийг нугалж, хааяа нэг оффисын сандал иддэг."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "Оффисын сандал"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "Хайлдаг дэлгэц"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "Таны дэвсгэр зураг хэтэрхий халчихлаа."
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "Хурд"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "Тоо хэмжээ"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "Материал"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "Паалан"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "Хром"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "Алт"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "Хувирах"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "Улбар шар"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "Шар"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "Ягаан"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "Байгалийн"
+
+#. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
+#: libs/scenes/src/savers/verbs.rs
+msgid "Build Your Own"
+msgstr "Build Your Own"
+
+#: libs/scenes/src/savers/verbs.rs
+msgid "Or bring, bake, brew or boot it. What our name can stand for."
+msgstr "Эсвэл авчир, жигнэ, исгэ, асаа. Манай нэр юу гэсэн үг байж болох вэ."
 
 #: libs/scenes/src/savers.rs
 msgctxt "screen savers"

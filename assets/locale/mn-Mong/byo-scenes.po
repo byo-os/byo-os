@@ -6,7 +6,45 @@ msgstr ""
 "Language: mn_Mong\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: libs/scenes/src/savers/balloons.rs
+msgid "Foil Balloons"
+msgstr ""
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Our letters at a party. Somebody let go of the strings."
+msgstr ""
+
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr ""
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr ""
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr ""
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr ""
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr ""
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr ""
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "ᠬᠠᠷ᠎ᠠ"
 
@@ -22,6 +60,10 @@ msgstr "ᠴᠠᠭ"
 msgid "The time and the day, which wander around slowly."
 msgstr "ᠠᠯᠭᠤᠷ ᠬᠥᠳᠡᠯᠦᠬᠦ ᠴᠠᠭ ᠪᠠ ᠡᠳᠦᠷ᠃"
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -36,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "ᠨᠢᠭᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ ᠪᠤᠶᠤ ᠮᠠᠨ᠎ᠤ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠃"
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr ""
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr ""
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "ᠪᠤᠯᠤᠩ᠎ᠳᠤ ᠬᠦᠷᠬᠦ"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "ᠮᠠᠨ᠎ᠤ ᠲᠡᠮᠳᠡᠭ ᠵᠠᠬ᠎ᠠ᠎ᠠᠴᠠ ᠵᠠᠬ᠎ᠠ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠶᠠᠪᠤᠨ᠎ᠠ᠃ ᠪᠤᠯᠤᠩ᠎ᠢ ᠣᠨᠣᠬᠤ ᠤᠤ?"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "ᠪᠣᠷᠣ ᠥᠩᠭᠡ"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -78,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "ᠬᠡᠵᠢᠶᠡ ᠴᠤ ᠬᠣᠭᠣᠯᠯᠠᠬᠤ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ ᠵᠢᠭᠠᠰᠤ᠃"
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr ""
 
@@ -93,6 +181,14 @@ msgstr "ᠬᠣᠲᠠ᠎ᠶᠢᠨ ᠰᠥᠨᠢ"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠠᠷᠤ᠎ᠳᠤ ᠭᠡᠷᠡᠯ ᠠᠰᠠᠵᠤ ᠤᠨᠲᠠᠷᠠᠨ᠎ᠠ᠃ ᠵᠠᠷᠢᠮᠳᠠᠭᠠᠨ ᠣᠳᠤ ᠬᠠᠷᠪᠤᠨ᠎ᠠ᠃"
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr ""
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -104,6 +200,10 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "ᠬᠡᠵᠢᠶᠡ ᠴᠤ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠤᠨ᠎ᠤ᠂ ᠬᠡᠵᠢᠶᠡ ᠴᠤ ᠳᠠᠭᠤᠰᠬᠤ ᠦᠭᠡᠢ ᠵᠠᠮ᠃"
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "ᠥᠩᠭᠡ"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "ᠪᠣᠷᠣᠭ᠎ᠠ᠎ᠲᠠᠢ ᠴᠣᠩᠬᠣ"
 
@@ -112,11 +212,70 @@ msgid "Drops run down in front of your wallpaper."
 msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠳᠤᠰᠤᠯ ᠭᠣᠣᠵᠢᠨ᠎ᠠ᠃"
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "ᠶᠠᠩᠵᠤ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr ""
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
 msgstr ""
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "ᠬᠥᠬᠡ"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "ᠤᠯᠠᠭᠠᠨ"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
 msgstr ""
 
 #: libs/scenes/src/savers/classics.rs
@@ -128,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "ᠰᠠᠨᠰᠠᠷ᠎ᠢᠶᠠᠷ ᠤᠯᠠᠮ ᠬᠤᠷᠳᠤᠨ ᠨᠢᠰᠦᠨ᠎ᠡ᠃"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "ᠣᠷᠢᠶᠠᠯᠳᠤᠭᠰᠠᠨ ᠱᠤᠭᠤᠮ"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "ᠠᠷᠤ᠎ᠳᠤ᠎ᠪᠠᠨ ᠮᠥᠷ ᠦᠯᠡᠳᠡᠭᠡᠳᠡᠭ ᠬᠡᠳᠦᠨ ᠵᠢᠷᠤᠭᠠᠰᠤᠨ᠎ᠤ ᠳᠦᠷᠰᠦ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "ᠳᠦᠷᠰᠦ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr ""
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -152,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "ᠮᠠᠨ᠎ᠤ ᠦᠰᠦᠭ ᠬᠠᠷᠠᠩᠬᠤᠢ᠎ᠠᠴᠠ ᠭᠠᠷᠴᠤ ᠬᠠᠵᠠᠭᠤ᠎ᠪᠠᠷ ᠨᠢᠰᠦᠨ ᠥᠩᠭᠡᠷᠡᠨ᠎ᠡ᠃"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "ᠡᠳ ᠵᠦᠢᠯ"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "ᠰᠠᠪᠤᠩ᠎ᠤ ᠬᠥᠭᠡᠰᠦ"
 
@@ -167,6 +350,10 @@ msgstr ""
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "ᠬᠠᠷᠢᠯᠴᠠᠨ ᠲᠣᠭᠣᠷᠢᠨ ᠡᠷᠭᠢᠬᠦ ᠭᠡᠷᠡᠯ᠎ᠦᠨ ᠤᠷᠤᠰᠬᠠᠯ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr ""
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -201,6 +388,10 @@ msgstr "ᠭᠠᠯ ᠴᠡᠴᠡᠭ"
 msgid "Above a lake, without the noise."
 msgstr "ᠨᠠᠭᠤᠷ ᠳᠡᠭᠡᠷ᠎ᠡ᠂ ᠳᠠᠭᠤ ᠴᠢᠮᠡᠭᠡ ᠦᠭᠡᠢ᠃"
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr ""
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -209,6 +400,42 @@ msgstr "ᠲᠠ ᠢᠯᠠᠪᠠ"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠬᠠᠮᠤᠭ ᠰᠠᠢᠨ ᠬᠡᠰᠡᠭ᠂ ᠲᠣᠭᠯᠠᠬᠤ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ᠃"
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr ""
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -220,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "ᠣᠷᠣᠨ ᠵᠠᠢ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ ᠤᠷᠭᠤᠬᠤ ᠬᠣᠭᠣᠯᠠᠢ᠃"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr ""
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠭᠠᠷᠬᠤ ᠵᠠᠮ᠎ᠢᠶᠠᠨ ᠡᠷᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠪᠣᠷᠣ ᠴᠢᠯᠠᠭᠤᠨ᠎ᠳᠤ ᠪᠦᠦ ᠬᠦᠷᠦᠭᠡᠷᠡᠢ᠃"
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr ""
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -260,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "ᠬᠠᠷᠠᠩᠬᠤᠢ᠎ᠪᠠᠷ ᠨᠢᠰᠬᠦ ᠥᠩᠭᠡ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠲᠣᠷᠭ᠎ᠠ᠃"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "ᠥᠷᠭᠡᠨ"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠳᠠᠯᠠᠪᠴᠢ"
 
@@ -276,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠬᠠᠮᠤᠭ ᠴᠢᠬᠤᠯᠠ ᠬᠣᠭᠣᠯᠠ᠂ ᠲᠡᠭᠡᠳ ᠨᠢᠰᠴᠦ ᠣᠳᠴᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr ""
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr ""
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "ᠬᠣᠨᠢ ᠲᠣᠭᠠᠯᠠᠬᠤ"
 
@@ -284,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠤᠨᠲᠠᠬᠤ ᠭᠡᠵᠦ ᠣᠷᠣᠯᠳᠣᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr ""
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "ᠪᠤᠷᠤᠭᠤ᠎ᠶᠢᠨ ᠮᠦᠽᠧᠢ"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "ᠦᠶ᠎ᠡ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠡᠷᠬᠢᠨ ᠠᠭᠤᠴᠢᠯᠠᠯ ᠭᠤᠶᠤᠭᠰᠠᠨ ᠪᠤᠢ᠃ ᠦᠨᠡᠨᠳᠡᠭᠡᠨ ᠶᠠᠭᠤ ᠴᠤ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr ""
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -308,12 +573,74 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "ᠭᠡᠷᠡᠯ᠎ᠢ ᠮᠠᠲᠠᠵᠤ᠂ ᠵᠠᠷᠢᠮᠳᠠᠭᠠᠨ ᠠᠯᠪᠠᠨ ᠭᠡᠷ᠎ᠦᠨ ᠨᠢᠭᠡ ᠰᠠᠨᠳᠠᠯᠢ᠎ᠶᠢ ᠢᠳᠡᠨ᠎ᠡ᠃"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr ""
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "ᠬᠠᠢᠯᠠᠵᠤ ᠪᠤᠢ ᠳᠡᠯᠭᠡᠴᠡ"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠨᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠬᠠᠯᠠᠭᠤᠨ ᠪᠣᠯᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr ""
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr ""
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr ""
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr ""
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr ""
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr ""
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "ᠤᠯᠠᠪᠤᠷ ᠥᠩᠭᠡ"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "ᠰᠢᠷ᠎ᠠ"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "ᠶᠠᠭᠠᠨ"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr ""
+
+#. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
+#: libs/scenes/src/savers/verbs.rs
+msgid "Build Your Own"
+msgstr ""
+
+#: libs/scenes/src/savers/verbs.rs
+msgid "Or bring, bake, brew or boot it. What our name can stand for."
+msgstr ""
 
 #: libs/scenes/src/savers.rs
 msgctxt "screen savers"

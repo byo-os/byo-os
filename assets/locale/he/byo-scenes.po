@@ -14,7 +14,37 @@ msgstr "בלוני מיילר"
 msgid "Our letters at a party. Somebody let go of the strings."
 msgstr "האותיות שלנו במסיבה. מישהו שחרר את החוטים."
 
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "רוח"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "חוטים"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "מעוגל"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "כתב יד"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "מכונת כתיבה"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "פיקסלים"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "שחור"
 
@@ -30,6 +60,10 @@ msgstr "שעון"
 msgid "The time and the day, which wander around slowly."
 msgstr "השעה והיום, משוטטים להם לאט."
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "הצגת התאריך"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -44,12 +78,45 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "התמונות מתיקייה, או תמונות הרקע שלנו."
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "שניות לכל תמונה"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "זום איטי"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "היישר לפינה"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "הלוגו שלנו נע מקצה לקצה. האם הוא יפגע בפינה?"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "שקיעה"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "חצות"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "מנטה"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "גחלים"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "אפור"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -86,6 +153,19 @@ msgid "Fish that never need to be fed."
 msgstr "דגים שאף פעם לא צריך להאכיל."
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "דגים"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "יצורי ים אחרים"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "בועות"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "מנורת לבה"
 
@@ -101,6 +181,14 @@ msgstr "לילה בעיר"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "אורות נדלקים ונכבים מאחורי חלונות, ולפעמים נופל כוכב."
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "אורות בחלונות"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "כוכבים נופלים"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -112,12 +200,43 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "כביש שלא נגמר, בקיץ שמעולם לא היה."
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "צבעים"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "חלון גשום"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
 msgstr "טיפות זולגות מול תמונת הרקע שלכם."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "סגנון"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "הרקע שלך"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "אורות העיר"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "גשם"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "גודל הטיפות"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "ערפל"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
@@ -128,6 +247,38 @@ msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "אלפי יצורים קטנטנים שמחפשים זה את זה וסוללים דרכים."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "אותיות וסמלים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "אותיות"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "סמלים"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "ירוק"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "כחול"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "אדום"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "סגול"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
 msgstr "שדה כוכבים"
 
@@ -136,12 +287,32 @@ msgid "Through space, with more and more speed."
 msgstr "דרך החלל, מהר יותר ויותר."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "כוכבים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "פרצי מהירות"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "קווים סבוכים"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "צורות של כמה קווים שמשאירות אחריהן הדים."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "צורות"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "פינות"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "אורך השובלים"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -160,6 +331,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "האותיות שלנו מגיחות מהחושך וחולפות על פניכם."
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "חפצים"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "בועות סבון"
 
@@ -175,6 +350,10 @@ msgstr "מערבולת"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "זרמי אור שמתפתלים זה סביב זה."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "זרמים"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -209,6 +388,10 @@ msgstr "זיקוקים"
 msgid "Above a lake, without the noise."
 msgstr "מעל אגם, בלי הרעש."
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "זיקוקים"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -217,6 +400,42 @@ msgstr "ניצחתם"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "החלק הכי טוב במשחק קלפים, בלי שצריך לשחק."
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "שולחן"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "השארת שובלים"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "מעורב"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "כדורים"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "כיפופים"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "לבנים"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "גדר חיה"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "קווי אור"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -228,12 +447,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "צינורות שגדלים עד שנגמר המקום."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "צינורות בו־זמנית"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "חיבורים"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "מבוך לבנים"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "מישהו מחפש את היציאה. לא לגעת באבנים האפורות."
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "קירות"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "היפוך"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -268,6 +504,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "סרטי משי צבעוניים שעפים בחושך."
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "רוחב"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "כנפיים מצוירות"
 
@@ -284,6 +524,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "זו הארוחה החשובה ביותר ביום, והיא עפה לה."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "מצנמים"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "מידת הקלייה"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "סופרים כבשים"
 
@@ -292,12 +541,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "המחשב שלכם מנסה להירדם."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "הצגת המספר"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "מוזיאון הקריסות"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "איך מחשבים מכל הזמנים ביקשו סליחה. שום דבר לא התקלקל, באמת."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "שניות לכל מסך"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -316,12 +573,65 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "מכופף אור, ומדי פעם בולע כיסא משרדי."
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "כיסא משרדי"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "מסך נמס"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "לתמונת הרקע שלכם נעשה חם מדי."
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "מהירות"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "כמות"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "חומר"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "אמייל"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "כרום"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "זהב"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "משתנה"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "כתום"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "צהוב"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "ורוד"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "טבעי"
 
 #. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
 #: libs/scenes/src/savers/verbs.rs
