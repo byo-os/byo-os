@@ -269,7 +269,8 @@ fn line_of(address: &str, control: &Path) -> Line {
     }
 }
 
-fn start_sftp(mut command: Command) -> Option<Sftp> {
+/// Nothing if there is none, or no connection
+pub fn start_sftp(mut command: Command) -> Option<Sftp> {
     let mut child = command.stderr(Stdio::null()).spawn().ok()?;
     let pipes = (child.stdout.take()?, child.stdin.take()?);
     let sftp = Sftp::start(BufReader::new(pipes.0), pipes.1);

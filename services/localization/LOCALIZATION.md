@@ -88,7 +88,8 @@ A `catalog` says where the translations of a program are. It counts for all `t` 
 |---|---|
 | `path` | A folder with a file for each language: `pt-BR.po`, `pt_BR.po` or `pt.po` |
 | `source` | The language that messages are written in, `en` without it |
-| `language`, `text` | Instead of `path`: the content of one `.po` file, for programs that are one file, or on another computer |
+| `language`, `text` | Instead of `path`: the content of one `.po` file, for programs that are one file |
+| `text-<language>` | The same for several languages, such as `text-ja` and `text-pt-BR` |
 
 Put it before the `t` objects in the first batch.
 
@@ -153,9 +154,16 @@ Try it with Hebrew first: the script is simple, so only the direction can be wro
 
 ## Apps on other computers
 
-With [Remote Apps](../remote/REMOTE.md), all daemons are here and only the app is there. So a `t` is translated here, into the language of whoever sees it. Only the catalog is there. `byo-remote-run` must not
-pass on its `path`, as that would be a file of this computer. Instead, the helper reads the file for the language that `region` here says, and sends it as `text`, in parts if it has to, and only once for each version.
-Until then, the source is shown. What comes that way is as untrusted as the rest: a catalog is only text, and can't name files or objects.
+With [Remote Apps](../remote/REMOTE.md), all daemons are here and only the app is there. So a `t` is translated here, into the language of whoever sees it. Only the catalog is there, and the app doesn't have to do
+anything for that: it makes the same `+catalog main path=…`. `byo-remote-run` never passes on its `path`, as that would be a folder of this computer. Instead, it reads the files there over SFTP, and adds them to the object as `text-<language>`
+(`catalogs.rs`):
+
+- Only for the languages in `region` here, and those that the app has named in a `?text`. If people choose another language, its file is read then.
+- If the app makes the object again, it has the texts at once, and files that have changed are read again.
+- Until then, the source is shown. A `?text` waits for the files, so its answer is the right one. If the connection is lost, it is the source, and the files are read with the next connection.
+- A file can have 4 MB, and all of a catalog 16 MB. Others are left out.
+
+What comes that way is as untrusted as the rest: a catalog is only text, and can't name files or objects.
 
 A session of its own in [Remote Desktop](../../apps/remote-desktop/REMOTE-DESKTOP.md) has its own daemons, and its own language. As the orchestrator there puts texts in their place before its compositor gets them, nothing has to change, and
 viewers don't have to know about `t` (`VERSION` of `byo-remote-objects` stays).
@@ -196,7 +204,7 @@ Apps that run [on their own](../../platforms/PLATFORMS.md) have this daemon with
 - Numbers are written as in the language of the text. Only if it is that of the settings, they follow the settings.
 - For several texts, send several requests in one batch. The answers come in the same order.
 - `?text 0 left` gives the text of a `t`, and takes the same props: `?text 0 left language=ja`, or with another `arg-count`. What is shown stays as it is.
-- Programs can only ask their own objects, as `text` is also what types for someone. Apps on other computers can't have a `catalog` yet, so they ask a `t`.
+- Programs can only ask their own objects, as `text` is also what types for someone.
 - `?translate` of `byo-assistant` is something else: it has a language model translate any text.
 
 ## Programs in Rust
@@ -223,13 +231,13 @@ its own forms, and gets those of Taiwan if there is no such font. The language a
 3. ✓ An example in Brazilian Portuguese, Japanese, Arabic and Hebrew ([`example`](example/example.sh), in 50 lines of bash)
 4. ✓ `tr!` for programs in Rust, and `byo-strings`, which finds texts in source code
 5. ✓ All of our apps and daemons
-6. Catalogs of remote apps
+6. ✓ Catalogs of remote apps
 7. ✓ Layout from right to left
 8. Agreement with words
 
 ## What is there
 
-Steps 1 to 5, and 7. All of our texts are translated into 25 other languages, and CI checks that nothing is missing. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
+Steps 1 to 7. All of our texts are translated into 25 other languages, and CI checks that nothing is missing. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
 
 [The example](example/example.sh) was tried in all of these languages, which were changed while it ran. What that has shown:
 

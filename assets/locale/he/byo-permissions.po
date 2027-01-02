@@ -96,74 +96,6 @@ msgid "process {number}, which belongs to someone else or has ended"
 msgstr "תהליך {number}, ששייך למישהו אחר או שהסתיים"
 
 #: services/permissions/src/words.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "היישום יכול לראות את כל מה שמוצג במסך, כולל יישומים אחרים."
-
-#: services/permissions/src/words.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "היישום יכול להקליד וללחוץ ביישומים אחרים כאילו עשיתם זאת בעצמכם."
-
-#: services/permissions/src/words.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "היישום יכול להפעיל את המצלמה כדי לקרוא קודי QR. הוא מקבל את הטקסט של הקודים, אבל לא תמונות."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change everyone in your address books."
-msgstr "היישום יכול לקרוא ולשנות את כל אנשי הקשר בספרי הכתובות שלכם."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "היישום יכול לקרוא את כל הדואר שלכם ולשלוח דואר בשמכם."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "היישום יכול לקרוא את כל ההודעות שלכם ולשלוח הודעות בשמכם."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change all of your reminders."
-msgstr "היישום יכול לקרוא ולשנות את כל התזכורות שלכם."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change all of your events."
-msgstr "היישום יכול לקרוא ולשנות את כל האירועים שלכם."
-
-#: services/permissions/src/words.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "היישום יכול לבקש שכתוב, תרגום וסיכום של טקסט מהספק שבחרתם בהגדרות."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "היישום יכול לקרוא את כל הסיסמאות שלכם כשהן לא נעולות."
-
-#: services/permissions/src/words.rs
-msgid "It can show notifications while you use other apps."
-msgstr "היישום יכול להציג עדכונים בזמן שאתם משתמשים ביישומים אחרים."
-
-#: services/permissions/src/words.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "היישום יכול להגיב למקשים מסוימים בזמן שאתם משתמשים ביישומים אחרים."
-
-#: services/permissions/src/words.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "היישום יכול לקרוא את מה שהעתקתם, גם אם לא תדביקו אותו."
-
-#: services/permissions/src/words.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "היישום יכול לראות את השמות שלהם, והם עלולים לחשוף את המיקום שלכם."
-
-#: services/permissions/src/words.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "הווידג׳טים שלו יכולים להתעדכן ברגע שרואים אותם. היישום יידע מתי מסתכלים עליהם."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "היישום יכול לקרוא ולשנות את כל מה שנמצא בתיקיית הבית שלכם ובדיסקים אחרים."
-
-#: services/permissions/src/words.rs
-msgid "It can send any data it has access to over the network."
-msgstr "היישום יכול לשלוח דרך הרשת כל מידע שיש לו גישה אליו."
-
-#: services/permissions/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
 msgstr "מאפשר הכול, כולל הקלדה ביישומים אחרים וצפייה במסך שלכם."
 
@@ -263,3 +195,54 @@ msgstr "לאפשר ל-״{name}״ לחפש רשתות ומכשירים בקרבת
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to know when you look at its widgets?"
 msgstr "לאפשר ל-״{name}״ לדעת מתי מסתכלים על הווידג׳טים שלו?"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "היישום יכול לראות את כל מה שמוצג במסך, כולל יישומים אחרים."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "היישום יכול להקליד וללחוץ ביישומים אחרים כאילו עשיתם זאת בעצמכם."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "היישום יכול להפעיל את המצלמה כדי לקרוא קודי QR. הוא מקבל את הטקסט של הקודים, אבל לא תמונות."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "היישום יכול לקרוא ולשנות את כל אנשי הקשר בספרי הכתובות שלכם."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "היישום יכול לקרוא את כל הדואר שלכם ולשלוח דואר בשמכם."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "היישום יכול לקרוא את כל ההודעות שלכם ולשלוח הודעות בשמכם."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "היישום יכול לקרוא ולשנות את כל התזכורות שלכם."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "היישום יכול לקרוא ולשנות את כל האירועים שלכם."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "היישום יכול לבקש שכתוב, תרגום וסיכום של טקסט מהספק שבחרתם בהגדרות."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "היישום יכול לקרוא את כל הסיסמאות שלכם כשהן לא נעולות."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "היישום יכול להציג עדכונים בזמן שאתם משתמשים ביישומים אחרים."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "היישום יכול להגיב למקשים מסוימים בזמן שאתם משתמשים ביישומים אחרים."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "היישום יכול לקרוא את מה שהעתקתם, גם אם לא תדביקו אותו."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "היישום יכול לראות את השמות שלהם, והם עלולים לחשוף את המיקום שלכם."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "הווידג׳טים שלו יכולים להתעדכן ברגע שרואים אותם. היישום יידע מתי מסתכלים עליהם."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "היישום יכול לקרוא ולשנות את כל מה שנמצא בתיקיית הבית שלכם ובדיסקים אחרים."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "היישום יכול לשלוח דרך הרשת כל מידע שיש לו גישה אליו."

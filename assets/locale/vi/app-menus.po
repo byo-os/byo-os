@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "New Private Window"
+msgstr "Cửa sổ riêng tư mới"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Open File…"
+msgstr "Mở tệp…"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Save Page As…"
+msgstr "Lưu trang thành…"
+
+#. In the menu “View” of chromium
+#. In the menu “View” of firefox
+#. In the menu “View” of org.gnome.Epiphany
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.TextEditor
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Homepage"
+msgstr "Trang chủ"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Open Location…"
+msgstr "Mở vị trí…"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Reopen Closed Tab"
+msgstr "Mở lại tab đã đóng"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show History"
+msgstr "Hiển thị lịch sử"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Downloads"
+msgstr "Hiển thị mục tải về"
+
+#. In the menu bar of chromium
+#. In the menu bar of firefox
+#. In the menu bar of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Add Bookmark…"
+msgstr "Thêm dấu trang…"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show All Bookmarks"
+msgstr "Hiển thị tất cả dấu trang"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Developer Tools"
+msgstr "Công cụ cho nhà phát triển"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Page Source"
+msgstr "Hiển thị mã nguồn trang"
+
+#. In the menu of the app of org.gnome.Calculator
+#. In the menu of the app of org.gnome.Epiphany
+#. In the menu of the app of org.gnome.Evince
+#. In the menu of the app of org.gnome.Nautilus
+#. In the menu of the app of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.Calculator.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+#. In the menu bar of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Mode"
+msgstr "Chế độ"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Basic"
+msgstr "Cơ bản"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Financial"
+msgstr "Tài chính"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Programming"
+msgstr "Lập trình"
+
+#. In the menu “File” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Open a Copy"
+msgstr "Mở bản sao"
+
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+#. In the menu “View” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Present"
+msgstr "Trình bày"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Previous Page"
+msgstr "Trang trước"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Next Page"
+msgstr "Trang tiếp theo"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "First Page"
+msgstr "Trang đầu"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Last Page"
+msgstr "Trang cuối"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Go to Page…"
+msgstr "Đi tới trang…"
+
+#. In the menu “File” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Properties"
+msgstr "Thuộc tính"
+
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Show Hidden Files"
+msgstr "Hiển thị tệp ẩn"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Enclosing Folder"
+msgstr "Thư mục chứa"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Home"
+msgstr "Thư mục chính"
+
+#. In the menu “Edit” of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Go to Line…"
+msgstr "Đi tới dòng…"

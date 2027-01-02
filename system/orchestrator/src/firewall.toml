@@ -717,12 +717,14 @@ rules = [
   "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",
   "allow make    color-*,font-well,font-dialog,font-view,map-view,map-pin,map-line,map-area,map-item,location-well,location-dialog,character-view",
   "allow make    clipboard,clipboard-item,drag,setting,task,tray-item,media-player,*.*",
-  # Texts that are translated here. A `catalog` would name a file of this computer.
-  "allow make    t",
+  # Texts that are translated here. `byo-remote-run` leaves out the folder that a `catalog` names, and reads the files there.
+  "allow make    t,catalog",
   # `byo-remote-run` makes these itself, with its own memory. Paths and names of memory that the app says are left out before.
   "allow make    buffer",
   # How large the screen is, and what the toolkits of Wayland and X11 apps should look like
   "allow observe appearance,theme,key-bindings,opener,screen,display,toolkit-theme",
+  # Which translations `byo-remote-run` has to read. It doesn't tell the app.
+  "allow observe region",
   # People are asked, as for all other apps.
   "usual make    notification,shortcut",
   "usual observe clipboard",
