@@ -6633,8 +6633,8 @@ msgid "Looking for models…"
 msgstr "Модель хайж байна…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Энэ үйлчилгээ үзүүлэгч сонгох моделийн жагсаалт өгдөггүй"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Энэ үйлчилгээ үзүүлэгч моделийн жагсаалт өгдөггүй. Моделийн нэрийг оруулна уу."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6659,6 +6659,9 @@ msgstr "Бичих хэрэгсэл сонгосон үед л текстийг 
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Текст хүлээн авахыг зөвшөөрсөн"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Энэ үйлчилгээ үзүүлэгч сонгох моделийн жагсаалт өгдөггүй"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Чиглэлийн товч эсвэл зүүн стикээр удирдлагуудын хооронд шилжиж, баруун стикээр гүйлгэнэ"

@@ -6620,8 +6620,8 @@ msgid "Looking for models…"
 msgstr "Đang tìm mô hình…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Nhà cung cấp này không liệt kê mô hình nào để chọn"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Nhà cung cấp này không liệt kê mô hình nào. Hãy nhập tên một mô hình."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6646,6 +6646,9 @@ msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Được phép nhận văn bản"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Nhà cung cấp này không liệt kê mô hình nào để chọn"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Di chuyển giữa các mục bằng D-pad hoặc cần trái, và cuộn bằng cần phải"

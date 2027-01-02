@@ -6633,8 +6633,8 @@ msgid "Looking for models…"
 msgstr "मॉडल ढूँढे जा रहे हैं…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "यह प्रदाता चुनने के लिए कोई मॉडल नहीं दिखाता"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "यह प्रदाता कोई मॉडल नहीं दिखाता। किसी मॉडल का नाम दर्ज करें।"
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6659,6 +6659,9 @@ msgstr "टेक्स्ट सिर्फ़ तभी भेजा जा�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "टेक्स्ट पाने की अनुमति है"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "यह प्रदाता चुनने के लिए कोई मॉडल नहीं दिखाता"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "डी-पैड या बाईं स्टिक से कंट्रोल के बीच जाएँ, और दाईं स्टिक से स्क्रोल करें"

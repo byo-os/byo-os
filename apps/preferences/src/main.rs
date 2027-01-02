@@ -1083,6 +1083,10 @@ impl App {
             self.settings.set("text-spelling", &new, out);
             return true;
         }
+        if let ("press", Some(wish)) = (kind, byo_kit::help::wanted(props)) {
+            self.defaults.open_with(&wish, out);
+            return true;
+        }
         if let Some(url) = self.wallpapers.event(kind, id, props, &self.settings, out) {
             if let Some(url) = url {
                 self.defaults.open(&url, out);
@@ -1462,6 +1466,7 @@ impl App {
                         self.privacy.update(command.clone());
                     }
                     self.defaults.update(command);
+                    self.hardware.has_help = self.defaults.can_open();
                     has_changed = true;
                 }
                 Command::Upsert { ref kind, .. }

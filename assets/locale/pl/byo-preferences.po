@@ -6646,8 +6646,8 @@ msgid "Looking for models…"
 msgstr "Szukanie modeli…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Ten dostawca nie udostępnia listy modeli do wyboru"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Ten dostawca nie udostępnia listy modeli. Wpisz nazwę modelu."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6672,6 +6672,9 @@ msgstr "Tekst jest wysyłany tylko po wybraniu narzędzia pisania"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Może otrzymywać tekst"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Ten dostawca nie udostępnia listy modeli do wyboru"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Przechodź między elementami krzyżakiem lub lewą gałką i przewijaj prawą gałką"

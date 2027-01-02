@@ -6620,8 +6620,8 @@ msgid "Looking for models…"
 msgstr "正在尋找模型…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "此供應商沒有列出可選擇的模型"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "此供應商沒有列出模型。請輸入模型名稱。"
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6646,6 +6646,9 @@ msgstr "只有在你選擇書寫工具時才會傳送文字"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "已允許接收文字"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "此供應商沒有列出可選擇的模型"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "使用十字鍵或左搖桿在控制項之間移動，使用右搖桿捲動"

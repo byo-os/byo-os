@@ -6631,7 +6631,7 @@ msgid "Looking for models…"
 msgstr ""
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
+msgid "This provider lists no models. Enter the name of one."
 msgstr ""
 
 #: apps/preferences/src/writing.rs

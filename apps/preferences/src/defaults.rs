@@ -192,10 +192,18 @@ impl Defaults {
         });
     }
 
+    pub fn can_open(&self) -> bool {
+        self.opener.is_some()
+    }
+
     /// Show a website.
     pub fn open(&mut self, url: &str, out: &SharedOut) {
+        self.open_with(&[val("url", url)], out);
+    }
+
+    pub fn open_with(&mut self, wish: &[Prop], out: &SharedOut) {
         if let Some(opener) = &self.opener {
-            out.batch(|em| em.request("open", self.next, opener, &[val("url", url)]));
+            out.batch(|em| em.request("open", self.next, opener, wish));
             self.next += 1;
         }
     }

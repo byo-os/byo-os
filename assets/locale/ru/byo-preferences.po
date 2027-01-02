@@ -6646,8 +6646,8 @@ msgid "Looking for models…"
 msgstr "Поиск моделей…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Этот поставщик не предоставляет список моделей для выбора"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Этот поставщик не предоставляет список моделей. Введите название модели."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6672,6 +6672,9 @@ msgstr "Текст отправляется, только когда вы выб
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Разрешено получать текст"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Этот поставщик не предоставляет список моделей для выбора"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Переход между элементами крестовиной или левым стиком, прокрутка правым стиком"

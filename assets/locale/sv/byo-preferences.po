@@ -6633,8 +6633,8 @@ msgid "Looking for models…"
 msgstr "Letar efter modeller …"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Leverantören har inga modeller att välja bland"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Leverantören listar inga modeller. Ange namnet på en modell."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6659,6 +6659,9 @@ msgstr "Text skickas bara när du väljer ett skrivverktyg"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Får ta emot text"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Leverantören har inga modeller att välja bland"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Flytta mellan reglage med styrkorset eller vänster spak och rulla med höger spak"

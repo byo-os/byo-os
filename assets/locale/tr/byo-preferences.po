@@ -6633,8 +6633,8 @@ msgid "Looking for models…"
 msgstr "Modeller aranıyor…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Bu sağlayıcı seçilebilecek model listelemiyor"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Bu sağlayıcı model listelemiyor. Bir model adı girin."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6659,6 +6659,9 @@ msgstr "Metin yalnızca siz bir yazma aracı seçtiğinizde gönderilir"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Metin almasına izin verildi"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Bu sağlayıcı seçilebilecek model listelemiyor"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Yön tuşlarıyla veya sol çubukla denetimler arasında gezinin, sağ çubukla kaydırın"

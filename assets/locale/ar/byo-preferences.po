@@ -6685,8 +6685,8 @@ msgid "Looking for models…"
 msgstr "جارٍ البحث عن نماذج…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "لا يعرض هذا المزود أي نماذج للاختيار منها"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "لا يعرض هذا المزود أي نماذج. أدخل اسم أحدها."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6711,6 +6711,9 @@ msgstr "لا يُرسل النص إلا عند اختيار إحدى أدوات 
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "مسموح له باستلام النصوص"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "لا يعرض هذا المزود أي نماذج للاختيار منها"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "تنقل بين عناصر التحكم بلوحة الاتجاهات أو العصا اليسرى، ومرر بالعصا اليمنى"

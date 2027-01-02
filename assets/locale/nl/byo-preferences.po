@@ -6633,8 +6633,8 @@ msgid "Looking for models…"
 msgstr "Modellen zoeken…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Deze aanbieder heeft geen modellen om uit te kiezen"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Deze aanbieder geeft geen lijst met modellen. Voer de naam van een model in."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6659,6 +6659,9 @@ msgstr "Tekst wordt alleen verstuurd als je een hulpmiddel van Schrijfhulp kiest
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Mag tekst ontvangen"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Deze aanbieder heeft geen modellen om uit te kiezen"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Ga met het D-pad of de linkerstick van het ene naar het andere bedieningselement en scrol met de rechterstick"
