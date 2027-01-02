@@ -205,17 +205,23 @@ fn without_a_file_on_a_phone() {
     t.player.ask();
     let out = t.send("");
     assert!(!out.contains("+app-window w "), "{out}");
-    // The dialog is in front of a window then.
+    // There is a window with a button for it then.
     let out = t.send("+appearance settings:look device=phone");
-    assert!(out.contains("-file-dialog ask"), "{out}");
     assert!(
-        out.contains("+app-window w ") && out.contains("parent=w"),
+        out.contains("-file-dialog ask") && !out.contains("+file-dialog"),
+        "{out}"
+    );
+    assert!(
+        out.contains("+app-window w ") && out.contains("none-open"),
+        "{out}"
+    );
+    let out = t.send("!press 0 none-open");
+    assert!(
+        out.contains("+file-dialog ask") && out.contains("parent=w"),
         "{out}"
     );
     let out = t.send("!close 0 ask");
     assert!(t.goes_on && !out.contains("-app-window"), "{out}");
-    let out = t.send("!press 0 none-open");
-    assert!(out.contains("+file-dialog ask"), "{out}");
     let out = t.send("!select 0 ask paths=/a.mp3");
     assert!(out.contains("-view none"), "{out}");
     assert!(out.contains("+toolbar phone-bar"), "{out}");

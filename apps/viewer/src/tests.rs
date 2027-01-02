@@ -560,9 +560,15 @@ fn without_a_file_on_a_phone() {
     std::fs::write(folder.join("a.png"), "").unwrap();
     let mut t = Test::new();
     t.0.ask();
+    t.send("");
     let out = t.send("+appearance settings:look device=phone");
     assert!(
-        out.contains("+app-window start ") && out.contains("parent=start"),
+        out.contains("+app-window start ") && !out.contains("+file-dialog"),
+        "{out}"
+    );
+    let out = t.send("!press 1 start-open");
+    assert!(
+        out.contains("+file-dialog ask0") && out.contains("parent=start"),
         "{out}"
     );
     t.send("!close 0 ask0");

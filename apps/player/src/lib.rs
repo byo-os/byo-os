@@ -203,7 +203,8 @@ impl Player {
         }
     }
 
-    /// On a phone, there is no desktop that the dialog could be on, so it is in front of our window.
+    /// On a phone, there is no desktop that the dialog could be on, and nobody expects one before they have asked for it. So our window is
+    /// there, which has a button for that.
     fn set_phone(&mut self, is_phone: bool) {
         if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
             return;
@@ -212,7 +213,8 @@ impl Player {
         self.has_list = self.files.len() > 1 && !is_phone;
         if is_phone && self.is_asking && !self.is_open {
             self.page(|page| page.remove("file-dialog", "ask"));
-            self.ask();
+            self.is_asking = false;
+            self.start();
         }
         self.draw();
     }
@@ -257,6 +259,15 @@ impl Player {
     /// Tell the media daemon what to do.
     fn say(&self, what: &str, props: &[Prop]) {
         self.page(|page| page.message(what, "media", props));
+    }
+
+    /// Without anything to play
+    fn start(&mut self) {
+        if !self.is_phone {
+            return self.ask();
+        }
+        self.open_window();
+        self.draw();
     }
 
     fn ask(&mut self) {
@@ -548,7 +559,7 @@ impl Player {
                 let url = get(props, "url").map(str::to_owned);
                 self.open(paths.map(str::to_owned).chain(url));
             }
-            ("main", "activate") if !self.is_open => self.ask(),
+            ("main", "activate") if !self.is_open => self.start(),
             ("main", _) => return false,
             ("player", "activate") => self.page(|page| page.message("activate", "w", &[])),
             ("player", "seek") => {
@@ -676,7 +687,7 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
         .collect();
     match files.is_empty() {
         true if wants_settings => drop(player.act("settings")),
-        true => player.ask(),
+        true => player.start(),
         false => player.open(files.into_iter()),
     }
     byo_kit::input::read_from(io.input, |commands| {

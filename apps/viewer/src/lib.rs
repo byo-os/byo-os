@@ -601,7 +601,8 @@ impl Viewer {
         let was_phone = std::mem::replace(&mut self.is_phone, is_phone);
         if is_phone && !was_phone && self.is_asking && self.windows.is_empty() {
             self.page(|page| page.remove("file-dialog", "ask0"));
-            self.ask();
+            self.is_asking = false;
+            self.open_start();
         }
     }
 
@@ -1291,7 +1292,7 @@ impl Viewer {
                 "activate" if self.has_start => {
                     self.page(|page| page.message("activate", "start", &[]));
                 }
-                "activate" if self.windows.is_empty() => self.ask(),
+                "activate" if self.windows.is_empty() => self.start(),
                 "action" if get(props, "name") == Some("settings") => {
                     self.settings.show(seat, &self.out);
                 }
@@ -1439,7 +1440,15 @@ impl Viewer {
         true
     }
 
-    /// Without a file, ask for one.
+    /// Without a file, ask for one. On a phone, nobody expects that before they have pressed something, so there is a window with a
+    /// button for it.
+    fn start(&mut self) {
+        match self.is_phone {
+            true => self.open_start(),
+            false => self.ask(),
+        }
+    }
+
     fn ask(&mut self) {
         self.is_asking = true;
         if self.is_phone && self.windows.is_empty() {
@@ -1534,7 +1543,7 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
     let paths: Vec<PathBuf> = paths.collect();
     match paths.is_empty() {
         true if wants_settings => viewer.settings.show("", &viewer.out),
-        true => viewer.ask(),
+        true => viewer.start(),
         false => viewer.open(paths),
     }
     byo_kit::input::read_from(io.input, |commands| {
