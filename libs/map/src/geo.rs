@@ -48,6 +48,8 @@ pub struct Camera {
     pub pitch: f64,
 }
 
+/// How many pixels there are around an area that should be seen as a whole
+pub const AROUND_AREA: f64 = 48.0;
 /// More would show the horizon.
 pub const STEEPEST: f64 = 60.0;
 /// What is closer than this share of the way to the middle of the map can't be drawn.
@@ -296,13 +298,18 @@ impl Camera {
 
     /// One that shows all of an area, with some space around it
     pub fn showing(area: Area, size: Size, most: f64) -> Self {
+        Self::showing_with(area, size, most, AROUND_AREA)
+    }
+
+    /// The same, with at least so many pixels at each side
+    pub fn showing_with(area: Area, size: Size, most: f64, around: f64) -> Self {
         let from = area.from.point();
         let mut to = area.to.point();
         if to.x < from.x {
             // Across the date line
             to.x += 1.0;
         }
-        let space = |size: f64| (size - 96.0).max(size / 2.0).max(1.0) / SIDE;
+        let space = |size: f64| (size - 2.0 * around).max(size / 2.0).max(1.0) / SIDE;
         let wide = space(size.0) / (to.x - from.x).max(1e-9);
         let high = space(size.1) / (from.y - to.y).max(1e-9);
         let zoom = wide.min(high).log2();

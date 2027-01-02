@@ -15,7 +15,8 @@ pub const SPACE: f64 = 8.0;
 /// How long the line for the scale is at most
 const SCALE: f64 = 100.0;
 
-/// Where something at the side is: in which row from the top, which is so far down
+/// Where something at the side is: in which row from the top, which is so far down. It can also be in a column, where it
+/// needs nothing of this.
 pub fn beside(size: (f64, f64), top: f64, row: f64) -> [Prop; 2] {
     [
         val("left", format!("{:.0}", size.0 - COMPASS - SPACE)),
@@ -26,12 +27,22 @@ pub fn beside(size: (f64, f64), top: f64, row: f64) -> [Prop; 2] {
     ]
 }
 
+fn position(place: &[Prop]) -> &'static str {
+    match place.is_empty() {
+        true => "shrink-0",
+        false => "absolute",
+    }
+}
+
 /// Where the north is, which also turns the map. It is `place`d by whoever shows it, and its name is `do-compass`.
-pub fn compass(ids: &Ids, bearing: f64, place: [Prop; 2]) -> Part {
+pub fn compass(ids: &Ids, bearing: f64, place: &[Prop]) -> Part {
     let mut props = vec![
         val(
             "class",
-            "absolute flex-row items-center justify-center skin-bubble skin-bubble-solid",
+            format!(
+                "{} flex-row items-center justify-center skin-bubble skin-bubble-solid",
+                position(place)
+            ),
         ),
         val("width", COMPASS.to_string()),
         val("height", COMPASS.to_string()),
@@ -39,7 +50,7 @@ pub fn compass(ids: &Ids, bearing: f64, place: [Prop; 2]) -> Part {
         val("cursor", "pointer"),
         val("aria-label", tr!("Compass")),
     ];
-    props.extend(place);
+    props.extend_from_slice(place);
     // Not the negative number, as that would make -0 of 0.
     let turn = val("rotate", format!("{:.1}", 0.0 - bearing));
     let (needle, icon) = (ids.of("compass-needle"), ids.of("compass-icon"));
@@ -59,25 +70,25 @@ pub fn compass(ids: &Ids, bearing: f64, place: [Prop; 2]) -> Part {
 }
 
 /// A button next to the compass that tilts the map: `do-tilt`
-pub fn tilt(ids: &Ids, pitch: f64, place: [Prop; 2]) -> Part {
+pub fn tilt(ids: &Ids, pitch: f64, place: &[Prop]) -> Part {
     // It says what one gets, as the map shows what there is.
     let label = if pitch > 0.0 { "2D" } else { "3D" };
-    button(ids, "tilt", val("label", label), place)
+    button(ids, "tilt", vec![val("label", label)], place)
 }
 
 /// One of the round buttons at the side: `do-<name>`, in the view `<name>-place`. `what` is its label or icon.
-pub fn button(ids: &Ids, name: &str, what: Prop, place: [Prop; 2]) -> Part {
+pub fn button(ids: &Ids, name: &str, what: Vec<Prop>, place: &[Prop]) -> Part {
     let id = ids.of(&format!("do-{name}"));
     Part::new("view", ids.of(&format!("{name}-place")), |around, page| {
-        let [left, top] = place;
-        let class = val("class", "absolute");
-        page.put_with("view", around, &[class, left, top], |page| {
-            let props = [
-                what,
+        let mut around_it = vec![val("class", position(place))];
+        around_it.extend_from_slice(place);
+        page.put_with("view", around, &around_it, |page| {
+            let mut props = what;
+            props.extend([
                 val("variant", "bubble"),
                 val("class", "w-8 px-0"),
                 flag("solid"),
-            ];
+            ]);
             page.put("button", &id, &props);
         });
     })

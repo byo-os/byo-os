@@ -144,7 +144,7 @@ impl Map {
             mover: Mover::new(camera),
             canvas: Canvas::new(ids.clone()),
             skyline: Skyline::idle(ids.clone()),
-            stage: Stage::default(),
+            stage: Stage::off(ids.clone()),
             labels: Labels::new(ids.clone()),
             drawings: Drawings::new(ids.clone()),
             loader,
@@ -343,6 +343,8 @@ impl Map {
         if self.stage.waits() {
             self.formats = Some(self.request("buffer-formats"));
         }
+        // It needs other houses.
+        self.refresh();
     }
 
     pub fn learn_formats(&mut self, seq: u64, props: &[Prop]) -> bool {
@@ -558,6 +560,8 @@ impl Map {
         match painted.walls {
             Some(walls) if self.stage.is_on() => self.stage.put_houses(painted.tile, walls),
             Some(_) => return Change::Nothing,
+            // Flat houses, from before there was a GPU. They aren't the ground.
+            None if self.stage.is_on() && painted.part == Part::Houses => return Change::Nothing,
             None => self.learn_picture(painted.tile, painted.part, painted.picture),
         }
         Change::Map

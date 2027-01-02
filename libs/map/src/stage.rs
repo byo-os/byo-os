@@ -166,10 +166,7 @@ impl Stage {
         tell: impl Fn(News) + Send + 'static,
     ) -> Self {
         if renderer == Renderer::Cpu {
-            return Self {
-                ids,
-                ..Self::default()
-            };
+            return Self::off(ids);
         }
         let devices = devices.clone();
         let shared = Shared::default();
@@ -191,6 +188,14 @@ impl Stage {
             is_on: true,
             shared: Mine { shared },
             begin: Some(Box::new(begin)),
+            ..Self::default()
+        }
+    }
+
+    /// Nothing is drawn like this, or not yet.
+    pub fn off(ids: Ids) -> Self {
+        Self {
+            ids,
             ..Self::default()
         }
     }

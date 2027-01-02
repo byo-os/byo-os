@@ -946,8 +946,8 @@ pub fn compass(maps: &Maps) -> Vec<Part> {
     let place = |row| beside(size, maps.bar_height, row);
     let pitch = maps.map.mover.goal().pitch;
     vec![
-        chrome::compass(&ids, camera.bearing, place(0.0)),
-        chrome::tilt(&ids, pitch, place(1.0)),
+        chrome::compass(&ids, camera.bearing, &place(0.0)),
+        chrome::tilt(&ids, pitch, &place(1.0)),
     ]
 }
 

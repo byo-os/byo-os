@@ -34,6 +34,7 @@ members = [
     "apps/color-meter",
     "apps/trackpad",
     "services/pickers",
+    "services/places",
     "services/share",
     "services/inference",
     "services/shelf",

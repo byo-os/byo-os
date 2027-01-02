@@ -103,6 +103,12 @@ impl Saved {
         })
     }
 
+    /// Only to look at. What makes no sense stays as it is.
+    pub fn peek(path: &Path) -> Self {
+        let text = std::fs::read_to_string(path).unwrap_or_default();
+        Self::parse(&text).unwrap_or_default()
+    }
+
     pub fn store(&self, path: &Path) -> io::Result<()> {
         byo_kit::files::store(path, self.write())
     }

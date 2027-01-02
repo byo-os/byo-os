@@ -141,6 +141,11 @@ impl Consent {
 
     /// Show it, or show it again.
     pub fn ask(&self, app: &str, page: &mut Page, is_new: bool) {
+        self.ask_in("w", app, page, is_new);
+    }
+
+    /// The same for another window than `w`
+    pub fn ask_in(&self, window: &str, app: &str, page: &mut Page, is_new: bool) {
         let question = Question {
             app,
             title: self.title(),
@@ -150,8 +155,8 @@ impl Consent {
             yes: self.yes(),
         };
         match is_new {
-            true => question.open(page, ""),
-            false => question.draw(page),
+            true => question.open_in(window, page, ""),
+            false => question.draw_in(window, page),
         }
     }
 }

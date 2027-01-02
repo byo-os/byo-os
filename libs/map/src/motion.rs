@@ -1,6 +1,6 @@
 //! How the map moves: with fingers, and by itself afterwards. All times are seconds.
 
-use crate::geo::{Area, Camera, Point};
+use crate::geo::{AROUND_AREA, Area, Camera, Point};
 
 /// How fast it gets slower after it was let go
 const SLOWS: f64 = 0.325;
@@ -107,8 +107,8 @@ enum Aim {
     Place(Camera),
     /// Also how far it is turned and tilted
     Exactly(Camera),
-    /// All of it, and how close at most
-    Area(Area, f64),
+    /// All of it, how close at most, and how many pixels there are around it
+    Area(Area, f64, f64),
 }
 
 pub struct Mover {
@@ -238,7 +238,7 @@ impl Mover {
                 ..camera
             },
             // All of something is best seen from above.
-            Aim::Area(area, most) => Camera::showing(area, self.free(), most),
+            Aim::Area(area, most, around) => Camera::showing_with(area, self.free(), most, around),
         };
         let (least, most) = self.limits();
         let zoom = camera.zoom.clamp(least, most);
@@ -291,7 +291,12 @@ impl Mover {
 
     /// Show all of it in that part.
     pub fn show(&mut self, area: Area, most: f64) {
-        self.aim_at(Aim::Area(area, most));
+        self.show_with(area, most, AROUND_AREA);
+    }
+
+    /// The same, with at least so many pixels at each side
+    pub fn show_with(&mut self, area: Area, most: f64, around: f64) {
+        self.aim_at(Aim::Area(area, most, around));
     }
 
     fn aim_at(&mut self, aim: Aim) {

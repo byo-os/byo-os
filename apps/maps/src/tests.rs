@@ -848,6 +848,26 @@ fn with_gpu() -> Test {
     t
 }
 
+#[test]
+fn flat_houses_from_before_the_gpu() {
+    let mut t = with_gpu();
+    let painted = |part| Painted {
+        tile: VILLAGE,
+        part,
+        generation: t.maps.map.drawing,
+        picture: Some(Picture {
+            width: 1,
+            height: 1,
+            rgba: vec![0; 4],
+        }),
+        walls: None,
+    };
+    let (houses, ground) = (painted(Part::Houses), painted(Part::Ground));
+    // They would be in the place of the ground.
+    assert!(matches!(t.maps.map.learn_painted(houses), Change::Nothing));
+    assert!(matches!(t.maps.map.learn_painted(ground), Change::Map));
+}
+
 impl Test {
     /// Give it the picture that it wants, and then the next frame.
     fn drawn(&mut self) -> String {
