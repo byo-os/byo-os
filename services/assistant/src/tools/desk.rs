@@ -120,7 +120,7 @@ pub fn is_never(app: &str, owner: &str, blocked: &[String]) -> bool {
         rest.is_some_and(|r| r.is_empty() || r.starts_with(['-', '.']))
     };
     NEVER.contains(&app)
-        || NEVER_BY.iter().any(|name| is_ours(name))
+        || NEVER_BY.iter().any(is_ours)
         || blocked.iter().any(|b| b == app || b == owner)
 }
 
