@@ -120,11 +120,12 @@ jobs:
             tail -c 2000000 shots/$name.log > shots/log && mv shots/log shots/$name.log
             [ -s shots/$name.png ] || { tail -n 40 shots/$name.log | cut -c1-1500; is_bad=1; }
           done
-          # From right to left
+          # From right to left. The runner has variables for English, which apps that someone opens don't get.
+          env | grep '^LC_\|^LANG' || true
           defaults write -g AppleLanguages -array ar en; defaults write -g AppleLocale ar_EG
           for app in gallery reminders; do
             program=$(find target/native/macos/$app -name start -path '*/MacOS/*' | head -1)
-            BYO_HOST_SHOT=$PWD/shots/arabic-$app.png "$program" > shots/arabic-$app.log 2>&1 & pid=$!
+            BYO_HOST_SHOT=$PWD/shots/arabic-$app.png env -u LC_ALL -u LANG "$program" > shots/arabic-$app.log 2>&1 & pid=$!
             for i in $(seq 60); do [ -s shots/arabic-$app.png ] && break; kill -0 $pid || break; sleep 1; done
             sleep 2; screencapture -x shots/arabic-$app-screen.png || true
             kill $pid || true; wait $pid || true
