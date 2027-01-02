@@ -1,46 +1,72 @@
-"""Bands of cloth that turn around each other, dark blue to pink"""
+"""Heavy silk that lies in folds, dark blue to pink"""
 
 import math
 
-import bpy
-from common import area, camera, material, rgb, sky
+from common import area, around, camera, graded, grid, material, rgb
+from mathutils import Vector, noise
 
-COLORS = ["#0b1a6b", "#1d3fd1", "#3e7bff", "#8a5cff", "#d14fd6", "#ff5f8f", "#ff9a6b"]
+COLORS = ["#0a1550", "#1d3fd1", "#5a52e8", "#c23fb4", "#ff5f8f", "#ff9a6b"]
 
 
-def band(k, count):
-    """A wide band whose height and turn change along its way"""
-    long, wide = 260, 40
-    points, faces = [], []
-    shift = k / (count - 1)
-    for i in range(long + 1):
-        u = i / long
-        x = -9 + 18 * u
-        for j in range(wide + 1):
-            v = j / wide - 0.5
-            turn = 0.9 * math.sin(2.1 * u * math.pi + shift * 1.9) + shift * 1.1 - 0.5
-            lift = 1.35 * math.sin(1.35 * u * math.pi * 1.2 + shift * 1.3 + 0.4) + 1.9 * (shift - 0.5)
-            fold = 0.12 * math.sin(7 * v + 5 * u + k)
-            points.append((x, 2.6 * v * math.sin(turn) + 0.9 * k - 2.5 + fold, lift + 2.6 * v * math.cos(turn)))
-    for i in range(long):
-        for j in range(wide):
-            a = i * (wide + 1) + j
-            faces.append((a, a + 1, a + wide + 2, a + wide + 1))
-    mesh = bpy.data.meshes.new(f"Band {k}")
-    mesh.from_pydata(points, [], faces)
-    mesh.shade_smooth() if hasattr(mesh, "shade_smooth") else [setattr(p, "use_smooth", True) for p in mesh.polygons]
-    made = bpy.data.objects.new(f"Band {k}", mesh)
-    bpy.context.collection.objects.link(made)
-    made.modifiers.new("Thick", "SOLIDIFY").thickness = 0.03
+def folds(x, y):
+    """Long folds that run from one corner to the other, join and part, with small creases where they bend"""
+    along, across = 0.86 * x + 0.5 * y, -0.5 * x + 0.86 * y
+    bend = noise.noise(Vector((along * 0.22, across * 0.28, 1.7))) * 2.1
+    bend += noise.noise(Vector((along * 0.5, across * 0.6, 4.2))) * 0.5
+    way = across * 1.25 + bend
+    # Folds are narrow above and wide below.
+    wave = math.sin(way * 1.5)
+    high = 0.62 * (1 - math.sqrt(0.02 + (0.5 - 0.5 * wave) ** 1.5)) + 0.18 * math.sin(way * 3.3 + along * 0.35)
+    small = noise.noise(Vector((along * 0.9, way * 2.6, 9.0))) * 0.075
+    tiny = noise.noise(Vector((along * 2.4, way * 6.5, 3.0))) * 0.012
+    return high * (0.75 + 0.45 * noise.noise(Vector((along * 0.3, way * 0.4, 7.0)))) + small + tiny
+
+
+def silk():
+    """Threads that lie next to each other, so what it reflects is long and thin"""
+    made = material("Silk", rgb(COLORS[0]), rough=0.34, sheen=0.25)
+    nodes, links = made.node_tree.nodes, made.node_tree.links
+    main = nodes["Principled BSDF"]
+    main.inputs["Anisotropic"].default_value = 0.7
+    main.inputs["Specular IOR Level"].default_value = 0.85
+    place, parts, wide, ramp = (nodes.new(f"ShaderNode{n}") for n in ("TexCoord", "SeparateXYZ", "MapRange", "ValToRGB"))
+    links.new(place.outputs["Object"], parts.inputs[0])
+    links.new(parts.outputs["X"], wide.inputs[0])
+    wide.inputs[1].default_value, wide.inputs[2].default_value = -5.2, 5.2
+    links.new(wide.outputs[0], ramp.inputs[0])
+    all_ = ramp.color_ramp.elements
+    while len(all_) < len(COLORS):
+        all_.new(0.5)
+    for i, color in enumerate(COLORS):
+        all_[i].position, all_[i].color = i / (len(COLORS) - 1), (*rgb(color), 1)
+    links.new(ramp.outputs[0], main.inputs["Base Color"])
+    # The weave, which one only sees close up
+    sums = None
+    for turn in (0.0, math.pi / 2):
+        move, wave = nodes.new("ShaderNodeMapping"), nodes.new("ShaderNodeTexWave")
+        move.inputs["Rotation"].default_value = (0, 0, turn)
+        wave.inputs["Scale"].default_value = 52 if turn else 38
+        wave.inputs["Distortion"].default_value, wave.inputs["Detail Scale"].default_value = 0.5, 2
+        links.new(place.outputs["Object"], move.inputs[0])
+        links.new(move.outputs[0], wave.inputs[0])
+        if sums is None:
+            sums = wave.outputs["Fac"]
+        else:
+            add = nodes.new("ShaderNodeMath")
+            links.new(sums, add.inputs[0])
+            links.new(wave.outputs["Fac"], add.inputs[1])
+            sums = add.outputs[0]
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.35, 0.0016
+    links.new(sums, bump.inputs["Height"])
+    links.new(bump.outputs[0], main.inputs["Normal"])
     return made
 
 
 def make(scene):
-    sky(rgb("#070b2c"), rgb("#101a52"), 0.9)
-    for k, color in enumerate(COLORS):
-        stuff = material(f"Cloth {k}", rgb(color), rough=0.34, sheen=0.5)
-        band(k, len(COLORS)).data.materials.append(stuff)
-    area((-6, -7, 7), (0, 0, 0), 1400, 5, rgb("#ffe7da"))
-    area((7, -5, -3), (0, 0, 0), 500, 4, rgb("#86a7ff"))
-    area((0, 8, 6), (0, 0, 0), 700, 6, rgb("#ff9ad0"))
-    camera((0, -11, 0.6), (0, 0, 0.1), lens=46)
+    around("studio_small_09.hdr", 100, 0.22)
+    grid("Silk", (15, 10), (900, 600), folds, silk())
+    area((-5, 5.5, 3.4), (0, 0, 0), 620, 1.8, rgb("#fff1e4"))
+    area((6, 3, 2.2), (1, 0, 0), 130, 2.5, rgb("#ffc2d4"))
+    camera((0, -4.6, 7.6), (0, -0.1, 0), lens=45, blur=2.0, focus=(0, -0.4, 0.3))
+    graded(scene)

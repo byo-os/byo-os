@@ -3,7 +3,6 @@
 //! The rules, the scoring and where things are on the table are in modules that know nothing of
 //! windows. This is about what is pressed, dragged and typed.
 
-mod art;
 mod backs;
 mod cards;
 mod draw;
@@ -25,6 +24,7 @@ use backs::Back;
 use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::cards::art;
 use byo_kit::icons::Picture;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};

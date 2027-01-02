@@ -153,6 +153,30 @@ msgstr "Teks dikirim ke penyedia yang disiapkan untuk {name}."
 msgid "Text is sent to {name}."
 msgstr "Teks dikirim ke {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} sedang menggunakan komputer ini"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} telah menggambar di layar"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Hapus Gambar"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "Dibuat oleh {agent}. Apa yang Anda masukkan di sini dikirim kepadanya."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "Saya menekan “{name}” di “{title}”."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "Saya mengubah “{name}” di “{title}”."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "Server memerlukan kunci, yang belum didukung."

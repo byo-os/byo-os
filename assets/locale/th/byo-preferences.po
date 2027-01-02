@@ -4516,6 +4516,10 @@ msgstr "เปลี่ยนไปทุกครั้ง"
 msgid "Start Now"
 msgstr "เริ่มเดี๋ยวนี้"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "ตัวเลือก…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6275,6 +6279,10 @@ msgstr "ข้อความของภาพพักหน้าจอ"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "โฟลเดอร์ของภาพพักหน้าจอ"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "ตัวเลือกของภาพพักหน้าจอ"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

@@ -4540,6 +4540,10 @@ msgstr "אחר בכל פעם."
 msgid "Start Now"
 msgstr "התחלה עכשיו"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "אפשרויות…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6301,6 +6305,10 @@ msgstr "הודעת שומר המסך"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "תיקיית שומר המסך"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "אפשרויות שומר המסך"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

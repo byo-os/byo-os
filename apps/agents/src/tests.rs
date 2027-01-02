@@ -22,8 +22,12 @@ fn fake_agent() {
 
 mod fake {
     use std::io::{BufRead, Write};
+    use std::sync::OnceLock;
 
     use serde_json::{Value, json};
+
+    /// What the first MCP server that it was given is called
+    static SERVER: OnceLock<String> = OnceLock::new();
 
     /// `print!` would be caught by the tests.
     fn write(value: &Value) {
@@ -94,6 +98,20 @@ mod fake {
                 let got = ask(lines, "fs/write_text_file", params);
                 say(&format!("wrote {}", got["error"].is_null()));
             }
+            ("tool", name) => {
+                let name = name.replace("OURS", SERVER.get().map_or("", String::as_str));
+                let call = json!({"sessionUpdate": "tool_call", "toolCallId": "m", "title": name,
+                                  "rawInput": {"text": "hello", "reason": "why"},
+                                  "_meta": {"claudeCode": {"toolName": name}}});
+                update(call);
+                let options = json!([{"optionId": "a", "name": "Always", "kind": "allow_always"},
+                                     {"optionId": "y", "name": "Yes", "kind": "allow_once"}]);
+                // What the model has written could be anything.
+                let call = json!({"toolCallId": "m", "title": "mcp__byo-computer__click"});
+                let params = json!({"toolCall": call, "options": options});
+                let got = ask(lines, "session/request_permission", params);
+                say(&format!("{}", got["result"]["outcome"]["optionId"]));
+            }
             ("run", command) => {
                 let call = json!({"toolCallId": "c", "title": "Say hi", "kind": "execute",
                                   "rawInput": {"command": command}});
@@ -155,6 +173,9 @@ mod fake {
                     write(&json!({"jsonrpc": "2.0", "id": id, "error": error}));
                 }
                 "session/new" => {
+                    if let Some(name) = params["mcpServers"][0]["name"].as_str() {
+                        SERVER.set(name.to_owned()).unwrap();
+                    }
                     let modes = json!({"currentModeId": "ask", "availableModes": [
                         {"id": "ask", "name": "Ask"}, {"id": "code", "name": "Code"}]});
                     answer(id, json!({"sessionId": "s1", "modes": modes}));
@@ -374,6 +395,40 @@ fn commands_need_permission() {
 }
 
 #[test]
+fn own_tools_ask_by_themselves() {
+    use byo_acp::tools::Servers;
+    let mut t = Test::new("");
+    t.engine().set_servers(Some(Servers {
+        program: "/bin/x".into(),
+        words: vec![],
+        socket: "/s".into(),
+        names: vec!["byo-computer"],
+    }));
+    t.app.open();
+    t.send("!configure 0 w width=1000 height=700 active");
+    t.app.close_sheet();
+    t.app.start("fake".into(), t.folder.to_path_buf());
+    t.until(|app| app.chat().is_some_and(|c| c.state != State::Starting));
+    // Only this time, as nobody was asked
+    t.ask("tool mcp__OURS__type_text");
+    assert_eq!(t.answer(), "\"y\"");
+    assert!(t.app.asks.is_empty());
+    // A project can have a server with the name that ours had, or one that looks like it.
+    let others = [
+        "mcp__byo-computer__click",
+        "mcp__byo-computer-0123456789abcdef__click",
+        "mcp__OURS-2__click",
+        "mcp__my-OURS__click",
+        "mcp__other__OURS__click",
+        "Bash",
+    ];
+    for other in others {
+        t.asked(&format!("tool {other}"));
+        t.press(1);
+    }
+}
+
+#[test]
 fn stopping() {
     let mut t = Test::started("");
     t.write("wait");
@@ -543,6 +598,66 @@ fn drafts() {
         "{out}"
     );
     assert_eq!(t.app.chat().unwrap().state, State::Asleep);
+}
+
+#[test]
+fn what_tools_may_do() {
+    use byo_acp::tools::{Access, Deed, Level, Order, Scope};
+    let mut t = Test::started("");
+    let key = t.app.current.unwrap();
+    let mail = Scope::App {
+        id: "org.x.Mail".into(),
+        name: "Mail".into(),
+    };
+    let access = Access::new(mail, Level::Control);
+    t.write("wait");
+    t.engine()
+        .ask_access(key, access, "To test\u{202e}")
+        .unwrap();
+    t.app.ask_news();
+    let out = t.drawn();
+    assert!(
+        out.contains("Allow Fake to see and use Mail?") && out.contains("only-people"),
+        "{out}"
+    );
+    assert!(
+        out.contains("org.x.Mail") && out.contains("To test"),
+        "{out}"
+    );
+    let id = t.app.asks[0].id;
+    t.send(&format!("!press 0 ans-{id}-1"));
+    assert!(t.app.chat().unwrap().has_tools());
+
+    let deed = Deed::Setting {
+        domain: "dock".into(),
+        key: "size".into(),
+        old: Some("48".into()),
+        new: Some("64".into()),
+    };
+    t.engine().ask_change(key, deed.clone(), "").unwrap();
+    t.app.ask_news();
+    let out = t.drawn();
+    assert!(
+        out.contains("change a setting?") && out.contains("48") && out.contains("64"),
+        "{out}"
+    );
+    let id = t.app.asks[0].id;
+    t.send(&format!("!press 0 ans-{id}-0"));
+    assert!(t.app.asks.is_empty());
+    t.engine().add_change(key, deed, true);
+    // The service is asked for news by itself after each call of a tool.
+    t.app.ask_news();
+    t.drawn();
+
+    let out = t.send("!activate 0 menu-access");
+    assert!(out.contains("revoke-0") && out.contains("48 → 64"), "{out}");
+    let change = t.app.chat().unwrap().changes[0].id;
+    t.send(&format!("!press 0 undo-{change}"));
+    let orders = t.engine().take_orders();
+    let is_it = |o: &Order| matches!(o, Order::Undo(k, c) if (*k, *c) == (key, change));
+    assert!(orders.iter().any(is_it));
+    t.send("!press 0 revoke-0");
+    assert!(t.app.chat().unwrap().grants.is_empty());
 }
 
 #[test]

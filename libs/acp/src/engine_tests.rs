@@ -2,7 +2,9 @@ use byo_kit::out::test_out;
 use serde_json::json;
 
 use super::*;
+use crate::asks::About;
 use crate::paths::testing::Folder;
+use crate::tools::{Access, Act, Asked, Deed, Level, Scope};
 
 struct Test {
     engine: Engine,
@@ -182,4 +184,133 @@ fn numbers_are_never_the_same() {
     let (a, b) = (t.engine.number(), t.engine.number());
     let mut later = Test::new();
     assert!(b > a && later.engine.number() >= a);
+}
+
+fn use_app(level: Level) -> Access {
+    let (id, name) = ("org.x.Notes".into(), "Notes".into());
+    Access::new(Scope::App { id, name }, level)
+}
+
+#[test]
+fn what_tools_may_do() {
+    let mut t = Test::new();
+    t.make(5);
+    let see = use_app(Level::See);
+    // Nobody waits for the agent.
+    assert!(t.engine.ask_access(5, see.clone(), "").is_err());
+    t.make(5).state = State::Working;
+    let Ok(Asked::Waits(ask)) = t.engine.ask_access(5, see.clone(), "To\u{202e} look") else {
+        panic!("nobody was asked");
+    };
+    assert!((t.take)().contains("+notification asks-5"));
+    let asks = t.engine.news(0).asks.unwrap();
+    assert!(matches!(&asks[0].about, About::Access { why, .. } if why == "To look"));
+
+    // Another one wants the same, so one answer is enough.
+    let Ok(Asked::Waits(other)) = t.engine.ask_access(5, see.clone(), "") else {
+        panic!("nobody was asked");
+    };
+    t.engine.wish(Wish::Answer(ask, 0, vec![]));
+    let orders = t.engine.take_orders();
+    assert_eq!(
+        orders,
+        [Order::Decided(ask, true), Order::Decided(other, true)]
+    );
+    assert!(t.engine.has_access(5, &see) && t.engine.asks.is_empty());
+    assert_eq!(t.engine.ask_access(5, see.clone(), ""), Ok(Asked::Allowed));
+    let control = use_app(Level::Control);
+    assert!(!t.engine.has_access(5, &control));
+
+    // It stays when the agent is done, until someone takes it back.
+    t.engine.finished(5, Ok(json!({"stopReason": "end_turn"})));
+    assert!(t.engine.has_access(5, &see));
+    t.engine.wish(Wish::Revoke(5, see.clone()));
+    assert!(!t.engine.has_access(5, &see));
+    t.make(5).state = State::Working;
+    let Ok(Asked::Waits(ask)) = t.engine.ask_access(5, control.clone(), "") else {
+        panic!("nobody was asked");
+    };
+    // The whole desktop, so that nobody asks for each app
+    t.engine.wish(Wish::Answer(ask, 1, vec![]));
+    assert!(t.engine.has_access(5, &control) && t.engine.has_access(5, &see));
+    let desktop = Access::new(Scope::Desktop, Level::Control);
+    assert!(t.engine.grants(5).eq([&desktop]));
+    t.engine.wish(Wish::Revoke(5, desktop.clone()));
+    assert!(!t.engine.has_access(5, &see));
+
+    // There is nothing wider than that.
+    let Ok(Asked::Waits(ask)) = t.engine.ask_access(5, desktop.clone(), "") else {
+        panic!("nobody was asked");
+    };
+    t.engine.wish(Wish::Answer(ask, 1, vec![]));
+    assert!(!t.engine.has_access(5, &desktop));
+    assert!(t.engine.take_orders().contains(&Order::Decided(ask, false)));
+}
+
+#[test]
+fn changes_of_tools() {
+    let mut t = Test::new();
+    t.make(5).state = State::Working;
+    let window = |act| Deed::Window {
+        window: "Notes".into(),
+        act,
+    };
+    let ask = |t: &mut Test, deed: Deed| match t.engine.ask_change(5, deed, "") {
+        Ok(Asked::Waits(ask)) => ask,
+        other => panic!("{other:?}"),
+    };
+    let close = ask(&mut t, window(Act::Close));
+    // There is no "always" for it, so the second button says no.
+    t.engine.wish(Wish::Answer(close, 1, vec![]));
+    assert_eq!(t.engine.take_orders(), [Order::Decided(close, false)]);
+    let first = ask(&mut t, window(Act::Maximize));
+    t.engine.wish(Wish::Answer(first, 0, vec![]));
+    let second = ask(&mut t, window(Act::Minimize));
+    t.engine.wish(Wish::Answer(second, 1, vec![]));
+    assert_eq!(t.engine.take_orders().len(), 2);
+    let third = t.engine.ask_change(5, window(Act::Maximize), "");
+    assert_eq!(third, Ok(Asked::Allowed));
+    let close = ask(&mut t, window(Act::Close));
+
+    // Whoever stops the agent doesn't have to answer any more.
+    t.engine.wish(Wish::Stop(5));
+    assert_eq!(t.engine.take_orders(), [Order::Decided(close, false)]);
+    assert!(t.engine.ask_change(5, window(Act::Maximize), "").is_err());
+
+    let change = t.engine.add_change(5, window(Act::Maximize), true);
+    t.engine.wish(Wish::Undo(5, change));
+    assert_eq!(t.engine.take_orders(), [Order::Undo(5, change)]);
+    t.engine.set_undone(5, change);
+    let head = t.engine.news(0).chats[0].head.clone().unwrap();
+    assert!(head.changes[0].is_undone && head.grants.len() == 1);
+}
+
+#[test]
+fn secrets_of_sessions() {
+    let mut t = Test::new();
+    t.make(5);
+    assert_eq!(t.engine.servers_for(5), json!([]));
+    assert_eq!(t.engine.session_of(""), None);
+    t.engine.set_servers(Some(Servers {
+        program: "/bin/x".into(),
+        words: vec![],
+        socket: "/s".into(),
+        names: vec!["byo-ui"],
+    }));
+    let token = |all: &Value| all[0]["env"][1]["value"].as_str().unwrap().to_owned();
+    let tool = |all: &Value| format!("mcp__{}__show_ui", all[0]["name"].as_str().unwrap());
+    let all = t.engine.servers_for(5);
+    let (first, old) = (token(&all), tool(&all));
+    assert!(t.engine.is_own_tool(5, &old) && !t.engine.is_own_tool(6, &old));
+    assert!(!t.engine.is_own_tool(5, "mcp__byo-ui__show_ui"));
+    // The model sees the name.
+    assert!(!first.contains(&old["mcp__byo-ui-".len()..][..16]));
+    assert_eq!(t.engine.session_of(&first), Some(5));
+    // Opening it again makes the old one worthless.
+    let all = t.engine.servers_for(5);
+    let second = token(&all);
+    assert!(t.engine.is_own_tool(5, &tool(&all)) && !t.engine.is_own_tool(5, &old));
+    assert!(first != second && t.engine.session_of(&first).is_none());
+    t.engine.wish(Wish::Forget(5));
+    assert_eq!(t.engine.session_of(&second), None);
 }

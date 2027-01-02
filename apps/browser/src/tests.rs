@@ -271,6 +271,42 @@ fn keys_are_for_the_page_first() {
 }
 
 #[test]
+fn the_first_letter_stays() {
+    let mut t = Test::new();
+    t.go("a.org");
+    t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", false, false),
+    );
+    // Another `value` would replace what was typed.
+    let out = t.send("!input 2 address-1 value=S");
+    assert!(!out.contains(" value="), "{out}");
+}
+
+#[test]
+fn what_is_on_a_page() {
+    let mut t = Test::new();
+    t.go("a.org");
+    let out = t.send("?page-contents 4 page-9");
+    assert!(out.contains(".page-contents 4 error=unhandled"), "{out}");
+    t.sent();
+    t.send("?page-contents 5 page-2 node=7 reveal");
+    let what = t.got("view_perform_accessibility_action");
+    assert_eq!(what.get("node_id").id(), 7);
+    let out = t.hear(
+        "view_accessibility_tree_received",
+        record! { view_id: VIEW, sequence: 1u64 },
+    );
+    assert!(out.contains(".page-contents 5 error=failed"), "{out}");
+    // It is told only once.
+    let out = t.hear(
+        "view_accessibility_tree_received",
+        record! { view_id: VIEW, sequence: 2u64 },
+    );
+    assert!(!out.contains("page-contents"), "{out}");
+}
+
+#[test]
 fn tabs_and_windows_come_and_go() {
     let mut t = Test::new();
     t.go("a.org");

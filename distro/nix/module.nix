@@ -96,6 +96,11 @@ in
       # Show it at once, before the driver of the graphics card is there.
       extraConfig = "UseSimpledrm=1";
     };
+    boot.loader.grub = {
+      theme = lib.mkDefault "${branding}/share/grub/themes/${branding.brand.ID}";
+      # NixOS has one as a default itself.
+      splashImage = lib.mkOverride 900 null;
+    };
     boot.kernelParams = [ "quiet" ];
     boot.consoleLogLevel = lib.mkDefault 3;
     system.nixos.distroName = lib.mkDefault branding.brand.NAME;

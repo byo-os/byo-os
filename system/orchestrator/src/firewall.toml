@@ -101,6 +101,8 @@ rules = [
   # This is for one's own objects, too, as it has what others show there. It can go to a view in
   # something of any type.
   "deny  ask     *?screenshot",
+  # What is on a page in a browser
+  "deny  ask     *?page-contents",
   # Not a request, but `$view(…)` in a `background-image`: what a view of someone else looks like
   "deny  ask     *?picture",
   # The same, but only a few pixels, or one that someone chooses
@@ -384,6 +386,20 @@ rules = [
 # Shows the sessions of agents and says what they should do. Only `byo-agents` has it.
 [profile.agent-sessions]
 rules = ["allow observe agent-sessions", "allow ask agent-sessions?*"]
+
+# Has agents see and use apps, once someone has allowed it for each, see “Tools for agents” in services/assistant/ASSISTANT.md.
+# What has passwords, and what people decide about programs with, is never there for it, whatever they have allowed.
+[profile.computer-use]
+rules = [
+  "allow observe @shown",
+  "allow ask     *?screenshot",
+  "allow ask     view?page-contents",
+  "allow ask     @shown?measure,reveal",
+  "allow make    seat,keyboard,pointer",
+  "deny  observe * to app-byo-keyring*,app-byo-agents*,app-byo-rules*,app-byo-config-editor*,passwords,permissions,lock,rules,elevation,network-firewall",
+  # Whether the app for sessions is there
+  "allow observe app",
+]
 
 # Changes which dictionaries words are looked up in, see services/dictionary/DICTIONARY.md
 [profile.dictionaries]

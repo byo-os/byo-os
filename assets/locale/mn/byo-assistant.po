@@ -153,6 +153,30 @@ msgstr "Текстийг {name} дээр тохируулсан үйлчилгэ
 msgid "Text is sent to {name}."
 msgstr "Текст хүлээн авагч: {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} энэ компьютерыг ашиглаж байна"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} дэлгэц дээр зурсан байна"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Зургийг арилгах"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "{agent} үүсгэсэн. Таны энд оруулсан зүйл түүнд илгээгдэнэ."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "Би “{title}” доторх “{name}”-г дарлаа."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "Би “{title}” доторх “{name}”-г өөрчиллөө."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "Сервер түлхүүр шаардаж байна, үүнийг одоогоор дэмждэггүй."

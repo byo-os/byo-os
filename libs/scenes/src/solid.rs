@@ -234,6 +234,60 @@ impl Mesh {
         mesh
     }
 
+    /// The same with a round rim around it, which catches the light. It goes outward, so what is in front stays as large as it was.
+    pub fn round(path: &Path, rim: f32, fine: u32) -> Self {
+        let lines: Vec<_> = flat(path).into_iter().filter(|(a, b)| a != b).collect();
+        let mut mesh = Self::default();
+        for (side, normal) in [(1.0, [0.0, 0.0, 1.0]), (-1.0, [0.0, 0.0, -1.0])] {
+            for corners in slabs(&lines) {
+                let at = corners.map(|(x, y)| [x, -y, side]);
+                mesh.add(Self::quad(at, normal, corners.map(|(x, y)| [x, y])));
+            }
+        }
+        let outward = |((ax, ay), (bx, by)): Line| unit([by - ay, bx - ax, 0.0]);
+        // Lines that belong together come one after the other.
+        let mut from = 0;
+        while from < lines.len() {
+            let begins = |i: usize| i == lines.len() || lines[i].0 != lines[i - 1].1;
+            let end = (from + 1..=lines.len()).find(|i| begins(*i));
+            let all = &lines[from..end.unwrap_or(lines.len())];
+            from += all.len();
+            for (i, line) in all.iter().enumerate() {
+                let own = outward(*line);
+                let before = all[(i + all.len() - 1) % all.len()];
+                let after = all[(i + 1) % all.len()];
+                let ends = [(line.0, before), (line.1, after)].map(|(p, next)| {
+                    let other = outward(next);
+                    let same = dot(own, other);
+                    let sum = along(own, other, 1.0).map(|v| v / (1.0 + same).max(0.3));
+                    // Curves are smooth, and corners aren't.
+                    let normal = if same > 0.8 { unit(sum) } else { own };
+                    ([p.0, -p.1, 0.0], sum, normal)
+                });
+                let first = mesh.corners.len() as u32;
+                let steps = fine * 2 + 1;
+                for k in 0..=steps {
+                    let side = if k <= fine { 1.0 } else { -1.0 };
+                    let part = k.min(steps - k) as f32 / fine as f32;
+                    let (sin, cos) = (part * std::f32::consts::FRAC_PI_2).sin_cos();
+                    for (p, sum, normal) in ends {
+                        let mut at = along(p, sum, rim * sin);
+                        at[2] = side * (1.0 - RIM + RIM * cos);
+                        let mut normal = normal.map(|n| n * sin);
+                        normal[2] = side * cos;
+                        let uv = [p[0], -p[1]];
+                        mesh.corners.push(Corner { at, normal, uv });
+                    }
+                }
+                for k in 0..steps {
+                    let a = first + k * 2;
+                    mesh.faces.extend([[a, a + 1, a + 3], [a, a + 3, a + 2]]);
+                }
+            }
+        }
+        mesh
+    }
+
     pub fn add(&mut self, other: Self) {
         let first = self.corners.len() as u32;
         self.corners.extend(other.corners);
@@ -250,10 +304,13 @@ impl Mesh {
     }
 }
 
-type Line = ((f32, f32), (f32, f32));
+pub type Line = ((f32, f32), (f32, f32));
+
+/// How much of half of its depth a round rim takes
+const RIM: f32 = 0.45;
 
 /// The edges of a shape, with curves as short lines
-fn flat(path: &Path) -> Vec<Line> {
+pub fn flat(path: &Path) -> Vec<Line> {
     let mut all = Vec::new();
     let (mut start, mut at) = ((0.0, 0.0), (0.0, 0.0));
     let mut go = |at: &mut (f32, f32), to: (f32, f32)| {
@@ -374,10 +431,43 @@ pub struct View {
 
 const NEAR: f32 = 0.05;
 
+/// How much of each corner there is at X = 0, and how it changes
+type Shares = [(f32, f32); 3];
+
 struct Ready {
     /// X and Y in pixels, and 1 / Z
     at: [V3; 3],
     corners: [Corner; 3],
+}
+
+impl Ready {
+    /// How much of each corner there is on a line of pixels, and where it begins and ends
+    fn line(&self, y: f32, width: usize) -> Option<(Shares, usize, usize)> {
+        let [a, b, c] = self.at;
+        let area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+        if area.abs() < 1e-6 {
+            return None;
+        }
+        let edge = |p: V3, q: V3| {
+            let slope = -(q[1] - p[1]) / area;
+            let start = ((q[0] - p[0]) * (y - p[1]) + (q[1] - p[1]) * p[0]) / area;
+            (start, slope)
+        };
+        let parts = [edge(b, c), edge(c, a), edge(a, b)];
+        let (mut from, mut to) = (0.0f32, width as f32);
+        for (start, slope) in parts {
+            if slope > 0.0 {
+                from = from.max(-start / slope);
+            } else if slope < 0.0 {
+                to = to.min(-start / slope);
+            } else if start < 0.0 {
+                return None;
+            }
+        }
+        let from = (from - 0.5).ceil().max(0.0) as usize;
+        let to = (to - 0.5).ceil().max(0.0) as usize;
+        (from < to.min(width)).then_some((parts, from, to.min(width)))
+    }
 }
 
 impl View {
@@ -411,10 +501,12 @@ impl View {
 
     pub fn clear(&mut self, f: impl Fn(f32, f32) -> Color + Sync) {
         let (w, h) = (self.width as f32, self.height as f32);
+        let fine = self.fine;
         rows(&mut self.pixels, self.width, |y, row| {
-            for (x, pixel) in row.iter_mut().enumerate() {
-                pixel.near = 0.0;
-                pixel.color = f(x as f32 / w, y as f32 / h);
+            // It has no edges, so one color for each pixel of the sheet is enough.
+            for (x, pixels) in row.chunks_mut(fine).enumerate() {
+                let color = f((x * fine) as f32 / w, y as f32 / h);
+                pixels.fill(Pixel { near: 0.0, color });
             }
         });
     }
@@ -486,7 +578,7 @@ impl View {
 
     /// Draws something where it isn't behind what is there. The function says what color each pixel has.
     pub fn draw(&mut self, mesh: &Mesh, color: impl Fn(&Hit) -> Color + Sync) {
-        const BAND: usize = 16;
+        const BAND: usize = 4;
         let all = self.ready(mesh);
         let mut bands: Vec<Vec<u32>> = vec![Vec::new(); self.height.div_ceil(BAND)];
         for (i, t) in all.iter().enumerate() {
@@ -501,63 +593,93 @@ impl View {
                 .iter_mut()
                 .for_each(|band| band.push(i as u32));
         }
+        // Only the rows where it is, so that little ones don't need threads
+        let is_used = |band: &Vec<u32>| !band.is_empty();
+        let Some(top) = bands.iter().position(is_used) else {
+            return;
+        };
+        let end = bands.iter().rposition(is_used).map_or(0, |b| b + 1);
+        let (top, end) = (top * BAND, (end * BAND).min(self.height));
         let eye = self.eye.at;
-        rows(&mut self.pixels, self.width, |y, row| {
+        let pixels = &mut self.pixels[top * self.width..end * self.width];
+        rows(pixels, self.width, |y, row| {
+            let y = y + top;
             let py = y as f32 + 0.5;
+            // First what is in front, so that only what one sees needs a color
+            let mut front: Vec<u32> = Vec::new();
+            let (mut first, mut last) = (self.width, 0);
             for i in &bands[y / BAND] {
                 let t = &all[*i as usize];
-                let [a, b, c] = t.at;
-                let area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-                if area.abs() < 1e-6 {
+                let Some((parts, from, to)) = t.line(py, self.width) else {
                     continue;
-                }
-                // How much of each corner there is: a number at X = 0, and how it changes
-                let edge = |p: V3, q: V3| {
-                    let slope = -(q[1] - p[1]) / area;
-                    let start = ((q[0] - p[0]) * (py - p[1]) + (q[1] - p[1]) * p[0]) / area;
-                    (start, slope)
                 };
-                let parts = [edge(b, c), edge(c, a), edge(a, b)];
-                let (mut from, mut to) = (0.0f32, self.width as f32);
-                for (start, slope) in parts {
-                    if slope > 0.0 {
-                        from = from.max(-start / slope);
-                    } else if slope < 0.0 {
-                        to = to.min(-start / slope);
-                    } else if start < 0.0 {
-                        to = -1.0;
-                    }
+                if front.is_empty() {
+                    front.resize(self.width, u32::MAX);
                 }
-                let (from, to) = ((from - 0.5).ceil().max(0.0), (to - 0.5).ceil());
-                if from >= to {
-                    continue;
-                }
-                for x in from as usize..(to as usize).min(row.len()) {
-                    let px = x as f32 + 0.5;
-                    let w = parts.map(|(start, slope)| start + slope * px);
-                    let near = w[0] * a[2] + w[1] * b[2] + w[2] * c[2];
-                    let pixel = &mut row[x];
-                    if near <= pixel.near {
-                        continue;
+                (first, last) = (first.min(from), last.max(to));
+                // How near it is changes evenly along a line.
+                let near = |x: f32| {
+                    (0..3)
+                        .map(|i| (parts[i].0 + parts[i].1 * x) * t.at[i][2])
+                        .sum()
+                };
+                let px = from as f32 + 0.5;
+                let (start, slope): (f32, f32) = (near(px), near(px + 1.0) - near(px));
+                for x in from..to {
+                    let near = start + slope * (x - from) as f32;
+                    if near > row[x].near {
+                        row[x].near = near;
+                        front[x] = *i;
                     }
-                    let w = [w[0] * a[2] / near, w[1] * b[2] / near, w[2] * c[2] / near];
-                    let of = |f: &dyn Fn(&Corner) -> V3| {
-                        let [p, q, r] = [0, 1, 2].map(|i| f(&t.corners[i]));
-                        [0, 1, 2].map(|i| p[i] * w[0] + q[i] * w[1] + r[i] * w[2])
-                    };
-                    let at = of(&|c| c.at);
-                    let uv = of(&|c| [c.uv[0], c.uv[1], 0.0]);
-                    let hit = Hit {
-                        at,
-                        normal: unit(of(&|c| c.normal)),
-                        uv: [uv[0], uv[1]],
-                        eye: unit(less(eye, at)),
-                    };
-                    pixel.near = near;
-                    pixel.color = color(&hit);
                 }
             }
+            for x in first..last {
+                let Some(t) = all.get(front[x] as usize) else {
+                    continue;
+                };
+                let Some((parts, ..)) = t.line(py, self.width) else {
+                    continue;
+                };
+                let (px, near) = (x as f32 + 0.5, row[x].near);
+                let w = [0, 1, 2].map(|i| (parts[i].0 + parts[i].1 * px) * t.at[i][2] / near);
+                let of = |f: fn(&Corner) -> V3| {
+                    let [p, q, r] = [0, 1, 2].map(|i| f(&t.corners[i]));
+                    [0, 1, 2].map(|i| p[i] * w[0] + q[i] * w[1] + r[i] * w[2])
+                };
+                let at = of(|c| c.at);
+                let uv = of(|c| [c.uv[0], c.uv[1], 0.0]);
+                row[x].color = color(&Hit {
+                    at,
+                    normal: unit(of(|c| c.normal)),
+                    uv: [uv[0], uv[1]],
+                    eye: unit(less(eye, at)),
+                });
+            }
         });
+    }
+
+    /// What was drawn, and nothing where nothing is. The colors are multiplied with the alpha.
+    pub fn picture(&self) -> Option<tiny_skia::Pixmap> {
+        let (fine, width) = (self.fine, self.width);
+        let share = 255.0 / (fine * fine) as f32;
+        let size = [self.width, self.height].map(|v| (v / fine) as u32);
+        let mut map = tiny_skia::Pixmap::new(size[0], size[1])?;
+        rows(map.data_mut(), size[0] as usize * 4, |y, row| {
+            for (x, pixel) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                let mut sum = [0.0; 4];
+                for dy in 0..fine {
+                    for p in &self.pixels[(y * fine + dy) * width + x * fine..][..fine] {
+                        if p.near > 0.0 {
+                            let [r, g, b] = p.color.map(|c| c.clamp(0.0, 1.0));
+                            let all = [r, g, b, 1.0];
+                            sum = [0, 1, 2, 3].map(|i| sum[i] + all[i]);
+                        }
+                    }
+                }
+                *pixel = sum.map(|c| (c * share).round() as u8);
+            }
+        });
+        Some(map)
     }
 
     /// Puts it on a sheet of the size that it was made for, with soft edges
