@@ -65,7 +65,11 @@ struct ContainerView: View {
   let widget: Widget
 
   var body: some View {
-    container.frame(maxWidth: .infinity, maxHeight: .infinity)
+    // What the system has is turned around by it. What is behind a group is where our layout has its buttons.
+    let isTurned: Bool = widget.has("rtl") && widget.name != "button-group"
+    container
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .environment(\.layoutDirection, isTurned ? .rightToLeft : .leftToRight)
   }
 
   @ViewBuilder private var container: some View {
