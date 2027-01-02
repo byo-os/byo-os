@@ -166,10 +166,17 @@ fn draw_level(
         (true, _) => "skin-menu-plain",
         _ => "",
     };
+    // Items that go from top to bottom are next to each other, and as high as the longest one.
+    let size = match popups.is_turned(open) {
+        true => format!(
+            "flow-auto min-h-[140px] min-w-[{least:.0}px] max-h-[{most:.0}px] max-w-[{:.0}px]",
+            screen.w - 2.0 * EDGE
+        ),
+        false => format!("min-w-[{:.0}px] max-h-[{most:.0}px]", least.max(140.0)),
+    };
     let class = format!(
-        "absolute dir-auto pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
-         flex-col overflow-y-scroll skin-menu {plain} {look}",
-        least.max(140.0)
+        "absolute dir-auto pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] {size} \
+         flex-col overflow-y-scroll skin-menu {plain} {look}"
     );
     let (class, events) = match is_stacked {
         false => (class, "resize, pointerdown, pointermove"),

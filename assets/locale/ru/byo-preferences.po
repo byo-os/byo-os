@@ -3601,6 +3601,26 @@ msgstr "локаль перевод перевести"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Непереведенные тексты"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "язык перевод неполный замена"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Вертикальный макет (бета)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "монгольский столбцы направление"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "Язык системы"
 
@@ -5320,6 +5340,14 @@ msgid "Add language"
 msgstr "Добавить язык"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (бета)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Автоматически ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Дата и время"
 
@@ -5377,12 +5405,20 @@ msgid "Same as system ({language})"
 msgstr "Как в системе ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Изменения вступят в силу при следующем входе в систему"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Перевод неполный, и его не проверяли люди, читающие на этом языке. Все остальное отображается на этом языке"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Для языков, на которых пишут сверху вниз, например монгольского. Некоторые приложения ещё не готовы к этому"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "По языку"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Изменения вступят в силу при следующем входе в систему"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5841,6 +5877,10 @@ msgstr "Цвет логотипа"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Часы"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Вертикальный макет"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

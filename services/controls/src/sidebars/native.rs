@@ -153,6 +153,7 @@ impl Sidebars {
             // One sees the other page already.
             "back" if side.can_go_back() => {
                 let before = side.page();
+                self.has_left = true;
                 if side.go_inside() {
                     self.show_turn(out, id, before)?;
                     return Ok(Some(true.into()));

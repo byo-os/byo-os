@@ -513,6 +513,10 @@ msgstr ""
 msgid "Wrap lines"
 msgstr ""
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr ""
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

@@ -1,5 +1,5 @@
 use crate::TextError;
-use crate::{FontSmoothing, FontSource, GenericFontFamily};
+use crate::{FontSmoothing, FontSource, GenericFontFamily, Turn};
 use bevy_derive::Deref;
 use bevy_derive::DerefMut;
 use bevy_ecs::resource::Resource;
@@ -18,6 +18,8 @@ pub struct TextBrush {
     pub section_index: u32,
     /// Antialiasing method to use when rendering the text.
     pub font_smoothing: FontSmoothing,
+    /// BYO/OS: how it stands in a vertical line
+    pub turn: Turn,
 }
 
 impl TextBrush {
@@ -26,6 +28,7 @@ impl TextBrush {
         TextBrush {
             section_index,
             font_smoothing,
+            turn: Turn::default(),
         }
     }
 }

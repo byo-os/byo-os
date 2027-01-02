@@ -3601,6 +3601,26 @@ msgstr "תרגום לתרגם שפה"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "טקסטים חסרים"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "שפה תרגום חלקי לא מלא חלופה"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "פריסה אנכית (בטא)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "מונגולית עמודות כיוון"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "שפת המערכת"
 
@@ -5320,6 +5340,14 @@ msgid "Add language"
 msgstr "הוספת שפה"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (בטא)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "אוטומטי ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "תאריך ושעה"
 
@@ -5377,12 +5405,20 @@ msgid "Same as system ({language})"
 msgstr "זהה למערכת ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "השינויים ייכנסו לתוקף בהתחברות הבאה שלכם"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "התרגום אינו מלא ולא נבדק על ידי אנשים שקוראים את השפה. כל השאר מוצג בשפה הזו"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "לשפות שנכתבות מלמעלה למטה, כגון מונגולית. חלק מהיישומים עדיין לא מוכנים לכך"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "לפי השפה"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "השינויים ייכנסו לתוקף בהתחברות הבאה שלכם"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5841,6 +5877,10 @@ msgstr "צבע הלוגו"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "שעון"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "פריסה אנכית"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

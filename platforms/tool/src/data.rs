@@ -59,6 +59,10 @@ pub fn put(from: &Path, to: &Path, way: Way) -> Result<()> {
     // On Windows, only some people may make links.
     #[cfg(unix)]
     if way == Way::Link {
+        // Programs in a sandbox can’t follow a link out of their folder, but read translations themselves.
+        if from.is_file() && std::fs::hard_link(from, to).is_ok() {
+            return Ok(());
+        }
         return std::os::unix::fs::symlink(from, to).map_err(wrong);
     }
     let _ = way;

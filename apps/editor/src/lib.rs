@@ -25,6 +25,7 @@ use std::time::{Duration, Instant};
 use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::mirror::Writing;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -132,6 +133,7 @@ const MENUS: [(&str, &[Item]); 5] = [
         &[
             ("wrap", tr_later!("Wrap Lines"), "Ctrl+Alt+W"),
             ("mono", tr_later!("Monospaced Font"), "Ctrl+Alt+M"),
+            ("writing", tr_later!("Text Direction"), ""),
             LINE,
             ("larger", tr_later!("Larger"), "Ctrl++"),
             ("smaller", tr_later!("Smaller"), "Ctrl+-"),
@@ -155,6 +157,8 @@ struct Settings {
     /// As `font-well` says it
     family: String,
     size: i64,
+    /// Where lines go, unless a document has its own
+    writing: String,
     /// In a tab of the window that was used last, and not in one of their own
     in_tabs: bool,
 }
@@ -243,7 +247,7 @@ struct Tab {
     is_following: bool,
     /// The panel with fonts is about this text.
     has_fonts: bool,
-    /// Another font was chosen since it was saved last. That isn't part of the content.
+    /// Another font or direction was chosen since it was saved last. That isn't part of the content.
     has_new_font: bool,
     /// Someone has said that what isn't saved can go.
     is_lost: bool,
@@ -401,6 +405,7 @@ impl Editor {
             wraps: true,
             family: settings::MONO.to_owned(),
             size: SIZE,
+            writing: "auto".to_owned(),
             in_tabs: false,
         };
         byo_kit::formats::observe(&out);
@@ -545,6 +550,8 @@ impl Editor {
         let old = &tab.document.content.text;
         let change = text::difference(old, &document.content.text);
         let is_same = *old == document.content.text;
+        let mut document = document;
+        document.writing = document.writing.or(tab.document.writing);
         let fits = !document.is_large() && !document.is_rich() && !tab.seat.is_empty();
         match change {
             _ if is_same && fits => tab.document = document,
@@ -1015,6 +1022,24 @@ impl Editor {
         }
     }
 
+    /// Have the lines of one document go somewhere else. What it says itself is part of a file only if that is rich.
+    fn choose_writing(&mut self, n: u64, chosen: &str) {
+        let Some(tab) = self.tabs.get_mut(&n).filter(|t| !t.document.is_large()) else {
+            return;
+        };
+        let new = (chosen != "auto").then(|| Writing::named(chosen));
+        if std::mem::replace(&mut tab.document.writing, new) == new {
+            return;
+        }
+        if tab.document.is_rich() {
+            tab.has_new_font = true;
+            tab.document.saved = None;
+            tab.is_lost = false;
+        }
+        tab.is_drafted = false;
+        self.draw(n);
+    }
+
     // -- finding ----------------------------------------------------------------------------------
 
     fn open_find(&mut self, n: u64, is_replacing: bool, seat: &str) {
@@ -1173,6 +1198,10 @@ impl Editor {
             self.format(n, val("paragraph", block), seat);
             return is_rich;
         }
+        if let Some(chosen) = name.strip_prefix("writing-") {
+            self.choose_writing(n, chosen);
+            return !is_large;
+        }
         if let Some(at) = name.strip_prefix("recent-") {
             let path = at.parse().ok().and_then(|at: usize| self.recent.get(at));
             let path = path.map(PathBuf::from);
@@ -1330,6 +1359,7 @@ impl Editor {
             wraps: self.preferences.is("wrap"),
             family: self.preferences.get("font-family").trim().to_owned(),
             size: size.clamp(*SIZES.start(), *SIZES.end()),
+            writing: self.preferences.get("writing").to_owned(),
             in_tabs: self.preferences.is("open-in-tabs"),
         };
         self.draw_all();

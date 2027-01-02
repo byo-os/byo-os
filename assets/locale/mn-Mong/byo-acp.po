@@ -1,0 +1,282 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "ᠵᠠᠷᠯᠢᠭ ᠳᠤᠲᠠᠭᠤ ᠪᠤᠶᠤ ᠬᠠᠰᠢᠯᠲᠠ᠎ᠶᠢ ᠨᠢ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "《{line}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ NAME=value ᠭᠡᠬᠦ ᠬᠡᠯᠪᠡᠷᠢ᠎ᠪᠡᠷ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ᠃"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "《{name}》 ᠨᠢ ᠨᠢᠭᠤᠴᠠ ᠮᠡᠳᠡᠭᠡ ᠪᠣᠯᠤᠯᠲᠠᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ᠎ᠶᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠳᠠᠭ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠰᠢᠭᠤᠳ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠠᠷᠠᠢ᠃"
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠰᠠᠩ᠎ᠳᠤ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "ᠡᠭᠦᠨ᠎ᠳᠦ curl ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "ᠶᠡᠷᠦ᠎ᠡᠴᠡ ᠦᠭᠡᠢ᠄ {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "ᠪᠠᠢᠩᠭᠤ᠄ {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ᠄ {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "ᠤᠩᠰᠢᠬᠤ᠄ {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠄ {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "ᠪᠠᠢᠩᠭᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "ᠶᠡᠷᠦ᠎ᠡᠴᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr "ᠣᠷᠣᠭᠤᠯᠲᠠ"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠬᠡᠰᠡᠭ᠎ᠢ ᠡᠷᠬᠡᠪᠰᠢ ᠪᠥᠭᠯᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "《{title}》 ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠬᠣᠷ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "《{title}》 ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠲᠣᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "《{title}》 ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ {least} ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "《{title}》 ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ᠎ᠪᠡᠷ {most} ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠬᠡᠰᠡᠭ᠎ᠲᠦ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ {least} ᠵᠦᠢᠯ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠬᠡᠰᠡᠭ᠎ᠲᠦ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ᠎ᠪᠡᠷ {most} ᠵᠦᠢᠯ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "ᠨᠠᠭᠠᠭᠰᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠭᠰᠠᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠲᠠᠰᠤᠯᠳᠠᠪᠠ᠃"
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} ᠲᠠᠰᠤᠯᠳᠠᠪᠠ"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "ᠡᠨᠡ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠬᠠᠶᠢᠭ᠄ {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "ᠡᠨᠡ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠡᠮᠦᠨᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "ᠡᠨᠡ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠵᠢᠷᠤᠭ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠤᠭᠰᠠᠨ"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} ᠲᠠᠨ᠎ᠢ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠱᠠᠭᠠᠷᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠭᠡᠷ᠎ᠡ᠎ᠶᠢᠨ {version} ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ᠃ ᠭᠡᠪᠡᠴᠦ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠵᠥᠪᠬᠡᠨ {supported} ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠨ᠎ᠡ᠃"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠭᠡᠷ᠎ᠡ᠎ᠶᠢᠨ ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ᠃ ᠭᠡᠪᠡᠴᠦ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠵᠥᠪᠬᠡᠨ {supported} ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠨ᠎ᠡ᠃"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠭᠠᠷᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ"
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} ᠳᠠᠭᠤᠰᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} ᠳᠠᠭᠤᠰᠪᠠ"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "ᠡᠨᠡ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠤᠶᠤ ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠭᠠᠷᠪᠠ"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠵᠣᠭᠰᠣᠪᠠ᠃"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠫᠷᠣᠭᠷᠠᠮ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠵᠣᠭᠰᠣᠪᠠ᠃ ᠪᠠᠢᠳᠠᠯ᠄ {code}᠃"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃ ᠳᠣᠬᠢᠶ᠎ᠠ᠄ {signal}᠃"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠵᠣᠭᠰᠣᠪᠠ᠄ {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "ᠵᠠᠩᠭᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(ᠳᠠᠭᠤ᠂ {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "ᠵᠠᠭᠪᠤᠷ"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "ᠵᠢᠷᠤᠭ"

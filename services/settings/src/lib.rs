@@ -322,6 +322,8 @@ impl Settings {
                 "region" => {
                     let (country, chosen) = Formats::choose(&props, formats::system());
                     let languages = language::wanted(get(&props, "language").unwrap_or_default());
+                    // What a language that isn't complete doesn't have depends on the country.
+                    let languages = language::with_instead(languages, &country);
                     // What we say ourselves. Tests run at the same time, and see English.
                     if !cfg!(test) {
                         byo_kit::localized::set(&languages);
@@ -429,7 +431,7 @@ impl Settings {
         props.extend(device.map(|d| val(DEVICE, d)));
     }
 
-    /// The language, and whether it is written from right to left, so that rows are, too. Nobody can choose that alone.
+    /// The language, and whether it is written from right to left or from top to bottom, so that rows are, too.
     fn show_direction(&self, props: &mut Vec<Prop>) {
         let chosen = self.store.get("region", "language").map(|s| s.value);
         let chosen = chosen.filter(|c| !matches!(c.trim(), "" | "auto"));
@@ -437,7 +439,18 @@ impl Settings {
         let languages = language::wanted(&chosen.unwrap_or_default());
         props.retain(|p| p.key() != "direction");
         let is_rtl = languages.first().is_some_and(|l| language::is_rtl(l));
-        props.extend(is_rtl.then(|| val("direction", "rtl")));
+        // The last one is still a beta, so people can try it with any language, or go without it.
+        let is_vertical = match self.store.get("region", "vertical").map(|s| s.value) {
+            Some(chosen) if chosen == "always" => true,
+            Some(chosen) if chosen == "never" => false,
+            _ => languages.first().is_some_and(|l| language::is_vertical(l)),
+        };
+        let direction = match (is_vertical, is_rtl) {
+            (true, _) => Some("vertical"),
+            (_, true) => Some("rtl"),
+            _ => None,
+        };
+        props.extend(direction.map(|d| val("direction", d)));
         props.retain(|p| p.key() != "language");
         // Otherwise, it is that of the system, which everyone knows.
         let first = languages.into_iter().next().filter(|_| is_chosen);
@@ -942,6 +955,35 @@ mod tests {
     }
 
     #[test]
+    fn vertical_layout_is_up_to_people() {
+        let folder = std::env::temp_dir().join(format!("byo-vertical-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        assert!(!send("").contains("direction="));
+        let out = send(".set settings:region language=mn-Mong");
+        assert!(out.contains("direction=vertical"), "{out}");
+        assert!(out.contains("language=\"mn-Mong zh-Hans\""), "{out}");
+        let out = send(".set settings:region locale=mn-MN");
+        assert!(out.contains("language=\"mn-Mong mn\""), "{out}");
+        let out = send(".set settings:region language=\"mn-Mong ja\"");
+        assert!(out.contains("language=\"mn-Mong ja\""), "{out}");
+        let out = send(".set settings:region vertical=never");
+        assert!(
+            out.contains("+appearance look") && !out.contains("direction="),
+            "{out}"
+        );
+        send(".set settings:region language=en vertical=auto");
+        let out = send(".set settings:region vertical=always");
+        assert!(out.contains("direction=vertical"), "{out}");
+        let _ = std::fs::remove_dir_all(folder);
+    }
+
+    #[test]
     fn everyone_hears_about_what_they_asked_for() {
         let folder = std::env::temp_dir().join(format!("byo-settings-{}", std::process::id()));
         let (out, take) = byo_kit::out::test_out();
@@ -965,6 +1007,8 @@ mod tests {
         let out = send(".set settings:region language=\"he pt_BR\"");
         assert!(out.contains("language=\"he pt-BR\""), "{out}");
         assert!(out.contains("direction=rtl"), "{out}");
+        let out = send(".set settings:region language=mn-Mong");
+        assert!(out.contains("direction=vertical"), "{out}");
         let out = send(".set settings:region ~clock clock=24");
         assert!(
             out.contains("clock=24") && out.contains("temperature=f"),

@@ -45,6 +45,8 @@ struct FontFallback {
     mono: Vec<String>,
     families: Vec<String>,
     han: Vec<HanFont>,
+    /// After all others
+    last: Vec<String>,
 }
 
 /// A font for a language that writes the characters which it shares with others in its
@@ -360,6 +362,7 @@ impl FontStore {
             serif.chain(&h.families)
         });
         let families = self.fallback.families.iter().chain(han);
+        let families = families.chain(&self.fallback.last);
         families.map(FontSource::family).collect()
     }
 
@@ -387,6 +390,12 @@ impl FontStore {
             } else if let Some(font) = self.resolve_font(family, query, asset_server) {
                 sources.push(font.into());
             }
+        }
+        // This space decides about the letters after it, which only works if it is from the same font as these.
+        let is_mongolian = |c: char| ('\u{1820}'..='\u{18aa}').contains(&c);
+        if text.contains('\u{202f}') && text.contains(is_mongolian) {
+            let first = self.fallback.last.iter().map(FontSource::family);
+            sources.splice(0..0, first);
         }
         // All fonts have these.
         if !text.is_ascii() {
@@ -906,6 +915,7 @@ pub fn setup_font_store(
         .families
         .iter()
         .chain(han)
+        .chain(&store.fallback.last)
         // Noto has the same.
         .filter(|f| !matches!(f.as_str(), "Nudge Emoji" | "Apple Color Emoji"))
         .filter(|f| font_cx.collection.family_id(f).is_none())

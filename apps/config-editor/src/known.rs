@@ -117,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 460] = [
+static KEYS: [Known; 463] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -524,6 +524,8 @@ static KEYS: [Known; 460] = [
         tr_later!("Open files in tabs instead of new windows.")),
     key("editor", "recent", "[]", &[],
         tr_later!("Recently opened files.")),
+    key("editor", "writing", "'auto'", &["auto", "horizontal", "vertical-rl", "vertical-lr"],
+        tr_later!("Whether text is horizontal or vertical. “auto” follows the text.")),
     key("files", "view", "'grid'", &["grid", "list", "tree", "columns"],
         tr_later!("The view of new windows.")),
     key("files", "sort", "'name'", &["name", "size", "modified", "kind"],
@@ -778,6 +780,8 @@ static KEYS: [Known; 460] = [
         tr_later!("Whether books have pages or scroll.")),
     key("reader", "folder", "''", &[],
         tr_later!("The folder with your books. If empty, it’s Books in your Documents folder.")),
+    key("reader", "writing", "'auto'", &["auto", "horizontal", "vertical-rl", "vertical-lr"],
+        tr_later!("Whether text is horizontal or vertical. “auto” follows the text.")),
     key("region", "locale", "'auto'", &[],
         tr_later!("The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language.")),
     key("region", "clock", "'auto'", &["auto", "12", "24"],
@@ -796,6 +800,8 @@ static KEYS: [Known; 460] = [
         tr_later!("The currency that is suggested, such as “EUR”. “auto” follows the region.")),
     key("region", "language", "''", &[],
         tr_later!("The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system.")),
+    key("region", "vertical", "'auto'", &["auto", "always", "never"],
+        tr_later!("Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian.")),
     key("region", "temperature", "'auto'", &["auto", "c", "f"],
         tr_later!("Show temperatures in Celsius or Fahrenheit. “auto” follows the region.")),
     key("region", "units", "'auto'", &["auto", "metric", "us", "uk"],

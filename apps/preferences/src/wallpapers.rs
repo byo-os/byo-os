@@ -20,7 +20,7 @@ pub const OBSERVED: [&str; 3] = ["wallpapers", "wallpaper", "wallpaper-choice"];
 pub const NAME: &str = "online-wallpapers";
 
 /// How wide the pictures to choose from are
-const TILE: &str = "flex-1 min-w-[224px] max-w-[300px]";
+const TILE: &str = "flex-1 min-w-[224px] max-w-[300px] vertical-ui:min-w-[160px]";
 
 /// The source that is chosen there at first
 const FIRST: &str = "collection";

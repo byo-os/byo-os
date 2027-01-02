@@ -345,7 +345,7 @@ impl Themes {
         let file = entry.file(look);
         let image = file.and_then(|f| self.pictures.get(&f)?.as_ref());
         let border = ring(is_chosen);
-        let class = format!("shrink-0 {border} overflow-clip pointer-events-none");
+        let class = format!("flow-horizontal shrink-0 {border} overflow-clip pointer-events-none");
         let props = vec![
             val("class", class),
             val("width", width.to_string()),

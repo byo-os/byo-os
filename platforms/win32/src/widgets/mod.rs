@@ -147,6 +147,8 @@ pub struct Drawing<'a> {
     /// Its window is the one that someone uses.
     is_active: bool,
     boxes: Boxes,
+    /// All of it is turned around, once it has been drawn from left to right.
+    is_rtl: bool,
     /// For what moves by itself, in seconds
     pub time: f32,
     out: Vec<(Piece, i32, i32)>,
@@ -172,6 +174,7 @@ impl<'a> Drawing<'a> {
             has_focus: false,
             is_active: false,
             boxes: Boxes::default(),
+            is_rtl: props.has("rtl"),
             time: 0.0,
             out: Vec::new(),
         }
@@ -265,7 +268,15 @@ impl<'a> Drawing<'a> {
 
     /// One of these symbols, in a square
     fn sign(&mut self, sign: char, color: [u8; 3], at: [i32; 4]) {
-        self.put(What::Sign { sign, color }, at);
+        let is_turned = self.props.has("mirrored-icon");
+        self.put(
+            What::Sign {
+                sign,
+                color,
+                is_turned,
+            },
+            at,
+        );
     }
 
     /// The dots of the focus, if it has it
@@ -285,6 +296,23 @@ impl<'a> Drawing<'a> {
                 dpi: self.dpi,
             };
             self.out.push((piece, x, y));
+        }
+    }
+
+    /// Turn everything around if it goes from right to left.
+    fn turn(&mut self) {
+        if !self.is_rtl {
+            return;
+        }
+        for (piece, x, _) in &mut self.out {
+            *x = self.size[0] - *x - piece.width;
+            if let What::Text { align, .. } = &mut piece.what {
+                *align = match align {
+                    Align::Start => Align::End,
+                    Align::Center => Align::Center,
+                    Align::End => Align::Start,
+                };
+            }
         }
     }
 
@@ -606,6 +634,8 @@ impl Widgets {
         d.has_focus = d.props.has("focused") || self.has_cues && widget.has_focus;
         d.is_active = self.is_active;
         d.time = self.began.elapsed().as_secs_f32();
+        // Where its thumb is doesn't depend on that.
+        d.is_rtl &= widget.name != "scroll-bar";
         d
     }
 
@@ -617,8 +647,17 @@ impl Widgets {
         };
         let mut d = self.drawing(id, widget, on.size, on.scale, theme);
         d.is_dark = self.is_dark.unwrap_or_else(|| is_dark(on.behind));
-        d.boxes = on.boxes;
+        // Our layout has turned these around already, but the widget draws from left to right.
+        let turned = |at: [i32; 4]| match d.is_rtl {
+            true => [on.size[0] - at[0] - at[2], at[1], at[2], at[3]],
+            false => at,
+        };
+        d.boxes = Boxes {
+            start: on.boxes.start.map(turned),
+            label: on.boxes.label.map(turned),
+        };
         (kind.draw)(&mut d);
+        d.turn();
         let parts = d.out;
         let now = Instant::now();
         let props = Props(&widget.props);

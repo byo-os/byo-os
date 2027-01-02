@@ -38,6 +38,8 @@ pub struct Frame {
     pub cursor: Option<String>,
     /// Whether everything is light or dark, if that has changed. Widgets and title bars have to be as well.
     pub is_dark: Option<bool>,
+    /// Whether the language goes from right to left, if that has changed. For menus, title bars and so on. Widgets have `rtl`.
+    pub is_rtl: Option<bool>,
     /// Keys that nobody had a use for. A widget with the focus can use them, or the system.
     pub keys: Vec<KeyLeft>,
     /// Whether text can be typed now, if that has changed
@@ -61,6 +63,7 @@ impl Frame {
             && self.removed.is_empty()
             && self.cursor.is_none()
             && self.is_dark.is_none()
+            && self.is_rtl.is_none()
             && self.keys.is_empty()
             && self.typing.is_none()
             && self.menus.is_empty()

@@ -57,11 +57,18 @@ fn languages(now: &str, auto: String) -> String {
     let mut all = byo_kit::localized::languages();
     // Text in the source
     all.push("en-US".to_owned());
+    // Also before there is anything to read, as people can see how they are laid out
+    all.extend(language::BETA.map(str::to_owned));
     if !matches!(now, "" | "auto") {
         all.push(now.to_owned());
     }
     let name = |code: &String| {
-        let each = code.split(' ').map(language::own_name);
+        let each = code.split(' ').map(|code| match code {
+            code if language::is_beta(code) => {
+                tr!("{language} (Beta)", language = language::own_name(code))
+            }
+            _ => language::own_name(code),
+        });
         (each.collect::<Vec<_>>().join(", "), code.clone())
     };
     let mut all: Vec<_> = all.iter().map(name).collect();
@@ -69,6 +76,31 @@ fn languages(now: &str, auto: String) -> String {
     all.dedup();
     let all = all.iter().map(|(name, code)| format!("\n{code}={name}"));
     format!("auto={auto}{}", all.collect::<String>())
+}
+
+/// What can be instead of texts that the language doesn't have yet. Each of these is the whole setting, as that is a list.
+fn instead(beta: &str, locale: &str) -> String {
+    let country = match locale {
+        "" | "auto" => country_of(&language::system()),
+        chosen => country_of(chosen),
+    };
+    let usual = language::instead(beta, &country).unwrap_or("en");
+    let auto = tr!(
+        "Automatic ({language})",
+        language = language::own_name(usual)
+    );
+    let mut all = byo_kit::localized::languages();
+    all.push("en-US".to_owned());
+    all.retain(|code| !language::is_beta(code));
+    let mut all: Vec<_> = all
+        .iter()
+        .map(|code| (language::own_name(code), code))
+        .collect();
+    all.sort();
+    let all = all
+        .iter()
+        .map(|(name, code)| format!("\n{beta} {code}={name}"));
+    format!("{beta}={auto}{}", all.collect::<String>())
 }
 
 impl Hardware {
@@ -155,11 +187,42 @@ impl Hardware {
     pub fn draw_region(&self, settings: &Settings, page: &mut Page) {
         card("translations", tr!("Language"), page, |page| {
             let note = tr!("For BYO/OS and apps that follow it. They change right away");
+            let now = settings.get("region-language");
+            let first = now.split([' ', ',']).next();
+            let beta = first.filter(|l| language::is_beta(l));
+            let locale = settings.get("region-locale");
             row("region-language-r", tr!("Language"), note, page, |page| {
-                let now = settings.get("region-language");
                 let of_system = language::own_name(&language::system());
                 let auto = tr!("Same as system ({language})", language = of_system);
+                let now = beta.unwrap_or(now);
                 select("opt-region-language", &languages(now, auto), now, page);
+            });
+            if let Some(beta) = beta {
+                let note = tr!(
+                    "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+                );
+                row(
+                    "missing-texts-r",
+                    tr!("Missing texts"),
+                    note,
+                    page,
+                    |page| {
+                        select("missing-texts", &instead(beta, locale), now, page);
+                    },
+                );
+            }
+            let note = tr!(
+                "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+            );
+            let label = tr!("Vertical layout (Beta)");
+            row("region-vertical-r", label, note, page, |page| {
+                let choices = options(&[
+                    ("auto", tr!("Based on language")),
+                    ("always", tr!("On")),
+                    ("never", tr!("Off")),
+                ]);
+                let now = settings.get("region-vertical");
+                select("opt-region-vertical", &choices, now, page);
             });
         });
         if let Some(language) = self.first("system-language") {

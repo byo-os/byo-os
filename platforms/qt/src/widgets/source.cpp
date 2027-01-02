@@ -111,7 +111,7 @@ private:
     {
         const auto found = room("start");
         const QRect box = this->box("start");
-        const QIcon icon = iconOf(text("icon"));
+        const QIcon icon = is("drawn-icon") ? QIcon() : Widget::icon();
         if (!found || !found->isEmpty || box.isEmpty() || icon.isNull())
             return;
         // Symbols are only sharp in the sizes that the style has for them.

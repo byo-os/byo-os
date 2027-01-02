@@ -18,6 +18,10 @@ Press ⌘F to find text, and ⌥⌘F to replace it. ⌘G goes to the next result
 
 Press ⌥⌘W to wrap long lines, and ⌥⌘M for a monospaced font. ⌘+ and ⌘- change the size of the text on the screen, but not in the document.
 
+## Write from top to bottom
+
+Choose *View > Text Direction* to have the lines of a document go from left to right, or from top to bottom as in Japanese books or in Mongolian. Each document has its own. Rich text keeps it in its file. For all plain text, choose *Text direction* in Settings.
+
 ## If something goes wrong
 
 Unsaved text is kept, and opens again the next time. To go back to the last saved version, press ⌥⌘R.

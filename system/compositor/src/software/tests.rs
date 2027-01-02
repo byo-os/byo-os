@@ -6,7 +6,7 @@ use crate::frame::FrameRequests;
 use crate::render::skip::{Drawn, NeedsFrame};
 use crate::screens::MainCamera;
 use crate::screenshot::ScreenshotRequests;
-use crate::tests::{app, send};
+use crate::tests::{STACKS, app, send};
 
 /// An app that draws into memory, in the size of its window
 fn drawing(software: Software) -> App {
@@ -752,6 +752,57 @@ fn letters_use_the_strips_of_pixels() {
     assert_eq!(seen(&mut app, "text-smoothing=subpixel").0, 0);
 }
 
+/// Put the main camera where it sees planes as with a GPU.
+fn look_at_planes(app: &mut App) {
+    // As in `setup` and `frame_layers`
+    let fov = crate::CAMERA_3D_FOV;
+    let away = 720.0 * crate::WORLD_SCALE / 2.0 / (fov / 2.0).tan();
+    let place = Transform::from_xyz(0.0, 0.0, away);
+    let camera = main(app);
+    let projection = PerspectiveProjection { fov, ..default() };
+    app.world_mut().entity_mut(camera).insert((
+        Projection::from(projection),
+        place,
+        GlobalTransform::from(place),
+    ));
+}
+
+/// What has a higher order is in front, also if that changes later.
+#[test]
+fn planes_are_stacked_by_where_they_are() {
+    for is_direct in [false, true] {
+        let mut app = drawing(Software {
+            is_direct,
+            ..default()
+        });
+        look_at_planes(&mut app);
+        for (step, order) in STACKS {
+            send(&mut app, step);
+            // Bevy's own system for this needs a window.
+            let world = app.world_mut();
+            let mut cameras = world.query_filtered::<&mut Camera, Without<MainCamera>>();
+            for mut camera in cameras.iter_mut(world) {
+                camera.computed.target_info = Some(bevy::camera::RenderTargetInfo {
+                    physical_size: UVec2::new(900, 500),
+                    scale_factor: 1.0,
+                });
+            }
+            send(&mut app, "");
+            app.update();
+            let seen = picture(&mut app);
+            let pixel = seen.row(seen.size().y / 2)[seen.size().x as usize / 2];
+            let [_, red, green, blue] = pixel.to_be_bytes();
+            let front = match red.max(green).max(blue) {
+                most if most == red => "back",
+                most if most == green => "a",
+                _ => "c",
+            };
+            assert_eq!(front, order[2], "{is_direct}: {step}: {pixel:08x}");
+            check(&mut app, step);
+        }
+    }
+}
+
 /// The side that is farther away is smaller, also without pictures of groups, and what changes in it is drawn again.
 #[test]
 fn tilted_layers_have_perspective() {
@@ -760,17 +811,7 @@ fn tilted_layers_have_perspective() {
             is_direct,
             ..default()
         });
-        // As in `setup` and `frame_layers`
-        let fov = crate::CAMERA_3D_FOV;
-        let away = 720.0 * crate::WORLD_SCALE / 2.0 / (fov / 2.0).tan();
-        let place = Transform::from_xyz(0.0, 0.0, away);
-        let camera = main(&mut app);
-        let projection = PerspectiveProjection { fov, ..default() };
-        app.world_mut().entity_mut(camera).insert((
-            Projection::from(projection),
-            place,
-            GlobalTransform::from(place),
-        ));
+        look_at_planes(&mut app);
         send(
             &mut app,
             "+layer a width=400 height=300 rotate-y=50 {

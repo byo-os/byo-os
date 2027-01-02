@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "ᠦᠵᠦᠭᠦᠷ ᠨᠢ 1᠎ᠡᠴᠡ 65535 ᠬᠦᠷᠲᠡᠯᠡᠬᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "ᠬᠣᠶᠠᠳᠤᠭᠠᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠣᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "ᠮᠢᠨᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠲᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "ᠬᠣᠶᠠᠳᠤᠭᠠᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠣᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "ᠡᠵᠡᠮᠰᠢᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠭᠤᠰᠬᠠᠬᠤ…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠲᠠᠭᠠᠷᠠᠭᠤᠯᠬᠤ"
+
+#. Shows the other computer without controlling it
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠦᠵᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠦᠭᠡᠢ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠮᠡᠪᠡᠯ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠨᠢ ᠦᠵᠡᠵᠦ᠂ ᠡᠵᠡᠮᠰᠢᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "BYO/OS᠎ᠲᠡᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠃ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠨᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "BYO/OS᠎ᠲᠡᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠰ᠎ᠦᠨ ᠬᠠᠷᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠳᠡᠯᠭᠡᠴᠡ᠃ ᠲᠡᠨᠳᠡᠬᠢ ᠬᠦᠮᠦᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "Mac ᠪᠤᠶᠤ VNC ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠡᠢ ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "ᠬᠠᠶᠢᠭ᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "VNC ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "SSH ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "SSH ᠦᠭᠡᠢ ᠪᠣᠯ ᠳᠡᠯᠭᠡᠴᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠪᠦᠬᠦᠨ᠎ᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "SSH᠎ᠪᠡᠷ ᠳᠠᠮᠵᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠦᠵᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠨ᠎ᠠ᠃ ᠲᠡᠨᠳᠡ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ {number}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "ᠣᠳᠣ ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ BYO/OS᠎ᠦᠨ ᠢᠯᠡᠭᠦᠦ ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠨᠢ ᠵᠢᠷᠤᠭ᠎ᠢᠶᠠᠷ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠭᠦᠦ ᠲᠣᠳᠠ᠂ ᠬᠤᠷᠳᠤᠨ ᠪᠣᠯᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ BYO/OS᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"ᠲᠠ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠡᠮᠦᠨ᠎ᠡ ᠨᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠭᠠᠷᠤᠯ᠎ᠢ ᠨᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ᠎ᠢ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ᠎ᠲᠡᠢ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃\n"
+"{kind}᠄ {fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠦᠦ?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ {path} ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ᠃"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "SSH ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠩ ᠣᠯᠠᠨ ᠮᠡᠳᠡᠭᠡ ᠱᠠᠭᠠᠷᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠦᠦ?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠭᠤᠰᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠭᠠᠭᠳᠠᠵᠤ᠂ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠳᠠᠭᠳᠠᠨ᠎ᠠ᠃ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ ᠪᠣᠯ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠰᠠᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠭᠤᠰᠬᠠᠬᠤ"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "《{path}》 ᠹᠠᠢᠯ᠎ᠳᠤ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠳᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠪᠡᠨ ᠦᠵᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠡ᠎ᠶᠢ ᠨᠢ ᠬᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "ᠮᠢᠨᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠲᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "ᠬᠣᠶᠠᠳᠤᠭᠠᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠣᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ 《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠬᠣᠭᠣᠰᠣᠨ ᠵᠠᠢ ᠪᠤᠶᠤ ᠲᠤᠰᠬᠠᠢ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{person}᠂ {computer}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠳᠡ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠲᠧᠺᠰᠲ ᠪᠠ ᠵᠢᠷᠤᠭ᠎ᠢ ᠲᠡᠨᠳᠡ᠂ ᠲᠡᠨᠳᠡ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ᠎ᠢ ᠡᠨᠳᠡ ᠨᠠᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠦᠵᠡᠭᠰᠡᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠵᠢᠵᠢᠭ ᠵᠢᠷᠤᠭ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠦᠰᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ SSH᠎ᠪᠡᠷ ᠳᠠᠮᠵᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠬᠦᠮᠦᠨ ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "ᠠᠰᠠᠭᠤᠬᠤ"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ OpenSSH ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ BYO/OS ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠥᠪᠡᠷ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠴᠢᠳᠠᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠵᠤ᠂ VNC᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠬᠠᠶᠢᠭ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "《{name}》 ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃ ᠲᠡᠨᠳᠡ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "《{name}》 ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃ ᠲᠡᠨᠳᠡ SSH ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠤᠢ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠭᠣᠣᠯ ᠮᠠᠰᠢᠨ᠎ᠤ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠪᠡ᠃ ᠬᠡᠨ ᠨᠢᠭᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠤᠯᠠᠭᠠᠢᠯᠠᠨ ᠰᠣᠨᠣᠰᠵᠤ ᠪᠠᠢᠬᠤ ᠪᠣᠯᠣᠮᠵᠢᠲᠠᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠰᠢᠨ᠎ᠡ᠎ᠪᠡᠷ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠬᠤ ᠪᠣᠯᠣᠮᠵᠢᠲᠠᠢ᠃ ᠬᠡᠷᠪᠡ ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠠᠢᠭᠰᠠᠨ ᠪᠣᠯ ᠬᠠᠭᠤᠴᠢᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ~/.ssh/known_hosts ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠭᠠᠷᠤᠯ᠎ᠢ ᠪᠠᠲᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠂ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠶᠤ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠣᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ᠎ᠪᠠᠨ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "ᠡᠵᠡᠮᠰᠢᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠦᠵᠡᠬᠦ · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "《{name}》 ᠬᠦᠰᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ BYO/OS᠎ᠲᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠰᠠᠨ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ 《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠵᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "ᠡᠨᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠪᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "《{name}》 ᠳᠡᠯᠭᠡᠴᠡ᠎ᠪᠡᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠪᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠨᠠᠷᠢᠨ᠎ᠢ ᠨᠢ ᠲᠡᠨᠳᠡᠬᠢ ~/.local/share/byo-os/remote/session.log ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠦᠵᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "ᠲᠠ ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ ᠦᠵᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠪᠡ"

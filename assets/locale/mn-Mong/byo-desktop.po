@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠲᠤᠬᠠᠢ"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠢᠷᠤᠭ"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠹᠠᠢᠯ᠎ᠤᠨ ᠴᠣᠩᠬᠣ"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "ᠠᠪᠴᠢᠭᠤᠯᠬᠤ"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "ᠵᠠᠮ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "ᠵᠦᠢᠯ᠎ᠢ ᠡᠨᠳᠡ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "ᠪᠠᠭᠴᠠᠯᠠᠬᠤ"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠠᠶᠠᠳᠠᠯ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "ᠨᠢᠭᠤᠭᠳᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "ᠭᠠᠷ᠎ᠢᠶᠠᠷ"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "ᠨᠡᠮᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠣᠯᠢᠬᠤ…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "byo-apps ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠲᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠪᠠ"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"

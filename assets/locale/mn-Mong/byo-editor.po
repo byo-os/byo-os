@@ -1,0 +1,545 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠡᠩ᠎ᠦᠨ ᠹᠠᠢᠯ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ {size} ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠧᠺᠰᠲ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠴᠢ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ ᠪᠡᠷ {largest} ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢᠨ ᠲᠧᠺᠰᠲ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠲᠤᠯᠠ ᠶᠠᠩᠵᠤ ᠬᠡᠯᠪᠡᠷᠢ᠎ᠲᠡᠢ ᠨᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠧᠺᠰᠲ ᠹᠠᠢᠯ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "ᠹᠠᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠳᠦᠭᠦᠷᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "ᠦᠨᠳᠦᠰᠦᠨ ᠲᠧᠺᠰᠲ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "ᠪᠦᠳᠦᠭᠦᠨ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "ᠨᠠᠯᠠᠭᠤ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "ᠳᠣᠣᠭᠤᠷ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "ᠳᠤᠮᠳᠠᠭᠤᠷ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "ᠲᠡᠮᠳᠡᠭᠲᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "ᠳᠤᠭᠠᠭᠠᠷᠲᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} / {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} ᠣᠯᠳᠠᠪᠠ"
+msgstr[1] "{count} ᠣᠯᠳᠠᠪᠠ"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "ᠲᠣᠮᠣ᠂ ᠵᠢᠵᠢᠭ ᠦᠰᠦᠭ᠎ᠢ ᠢᠯᠭᠠᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "ᠰᠣᠯᠢᠬᠤ ᠲᠧᠺᠰᠲ"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠲᠤᠯᠠ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠵᠥᠪᠬᠡᠨ ᠡᠬᠢᠨ᠎ᠦ {count, number} ᠮᠥᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠲᠤᠯᠠ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "ᠮᠥᠷ {line, number}᠂ ᠪᠠᠭᠠᠨ᠎ᠠ {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "{words, plural, one {# ᠦᠭᠡ} other {# ᠦᠭᠡ}}᠂ {characters, plural, one {# ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ} other {# ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ}} ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} ᠮᠥᠷ"
+msgstr[1] "{count} ᠮᠥᠷ"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} ᠦᠭᠡ"
+msgstr[1] "{count} ᠦᠭᠡ"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+msgstr[1] "{count} ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "ᠹᠠᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "ᠥᠪᠡᠷ᠎ᠦᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "ᠮᠥᠨ ᠬᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "UTF-8 ᠺᠣᠳ᠋ᠯᠠᠯ᠎ᠢᠶᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "ᠬᠤᠪᠢᠷᠠᠭᠠᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "ᠤᠤᠯ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "ᠣᠴᠢᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠤᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠪᠠᠯ ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠬᠤ ᠪᠤᠶᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "ᠲᠠᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠹᠠᠢᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠥᠪᠡᠷ᠎ᠦᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠢᠶᠡᠷ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ ᠠᠭᠤᠯᠭ᠎ᠠ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "ᠲᠧᠺᠰᠲ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠴᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠄ {things}᠃ ᠡᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠬᠡᠪ᠎ᠢᠶᠡᠷ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠪᠣᠯ ᠥᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "《{c}》 ᠭᠡᠬᠦ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ {encoding} ᠺᠣᠳ᠋ᠯᠠᠯ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠪᠥᠭᠥᠳ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠡᠨᠡ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠦᠭᠡᠢ᠃ UTF-8 ᠪᠦᠬᠦ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠳᠡᠮᠵᠢᠨ᠎ᠡ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "ᠶᠠᠩᠵᠤ ᠬᠡᠯᠪᠡᠷᠢ᠂ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠂ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠪᠠ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠲᠡᠦᠬᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠨᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠬᠢᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠬᠠᠶᠢᠭ ᠪᠤᠶᠤ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "ᠮᠥᠷ᠎ᠲᠦ ᠣᠴᠢᠬᠤ"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "1᠎ᠡᠴᠡ {count, number} ᠬᠦᠷᠲᠡᠯ ᠮᠥᠷ᠎ᠦᠨ ᠳᠤᠭᠠᠭᠠᠷ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "ᠶᠠᠩᠵᠤ ᠬᠡᠯᠪᠡᠷᠢ᠎ᠲᠡᠢ ᠲᠧᠺᠰᠲ"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠧᠺᠰᠲ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠠᠢ ᠲᠧᠺᠰᠲ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "ᠰᠠᠶᠢ᠎ᠶᠢᠨ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "ᠡᠷᠢᠬᠦ ᠪᠠ ᠰᠣᠯᠢᠬᠤ…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "ᠮᠥᠷ᠎ᠲᠦ ᠣᠴᠢᠬᠤ…"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "ᠺᠣᠳ᠋"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "ᠭᠠᠷᠴᠠᠭ 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "ᠭᠠᠷᠴᠠᠭ 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "ᠭᠠᠷᠴᠠᠭ 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "ᠶᠠᠩᠵᠤ ᠬᠡᠯᠪᠡᠷᠢ᠎ᠲᠡᠢ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "ᠤᠷᠲᠤ ᠮᠥᠷ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠮᠥᠷ᠎ᠲᠦ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "ᠢᠵᠢᠯ ᠥᠷᠭᠡᠨ᠎ᠲᠡᠢ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "ᠠᠶᠠᠳᠠᠯ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠲᠧᠺᠰᠲ"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} ᠬᠠᠭᠤᠯᠪᠤᠷᠢ"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "ᠣᠯᠠᠨ ᠳᠠᠪᠬᠤᠷ ᠪᠦᠯᠦᠭ"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "ᠬᠠᠭᠤᠴᠢᠨ ᠺᠣᠳ᠋ᠯᠠᠯ᠎ᠤᠨ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "ᠥᠩᠭᠡ"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "ᠳᠡᠭᠡᠭᠦᠷ ᠪᠠ ᠳᠣᠣᠭᠤᠷ ᠲᠡᠮᠳᠡᠭ"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤᠨ᠎ᠤ ᠲᠣᠯᠣᠭᠠᠢ ᠪᠠ ᠬᠥᠯ"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤᠨ᠎ᠤ ᠳᠣᠣᠷᠬᠢ ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠲᠧᠺᠰᠲ"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤᠨ᠎ᠤ ᠵᠠᠭ"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "ᠬᠦᠰᠦᠨᠦᠭᠲᠦ"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷ᠎ᠠᠴᠠ ᠬᠣᠢᠰᠢ ᠪᠠᠢᠭ᠎ᠠ ᠪᠦᠬᠦ ᠵᠦᠢᠯ"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠵᠡᠷᠭᠡ"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "ᠵᠡᠷᠭᠡᠴᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "ᠮᠥᠷ᠎ᠦᠨ ᠡᠮᠦᠨᠡᠬᠢ ᠵᠠᠢ"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠪᠠ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "ᠤᠷᠲᠤ ᠮᠥᠷ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠮᠥᠷ᠎ᠲᠦ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠴᠢᠭᠯᠡᠯ"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "ᠴᠣᠩᠬᠣ"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷ ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠣᠷᠣᠨ᠎ᠳᠤ"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "ᠤᠩᠰᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "ᠬᠣᠯᠢᠮᠠᠭ ᠮᠥᠷ᠎ᠦᠨ ᠲᠡᠭᠦᠰᠭᠡᠯ"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "ᠡᠵᠡᠮᠳᠡᠯ᠎ᠦᠨ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"

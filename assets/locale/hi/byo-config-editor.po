@@ -1284,6 +1284,10 @@ msgid "Recently opened files."
 msgstr "हाल में खोली गई फ़ाइलें।"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "टेक्स्ट क्षैतिज हो या लंबवत। “auto” टेक्स्ट के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "नई विंडो का दृश्य।"
 
@@ -1826,6 +1830,10 @@ msgstr "सुझाई जाने वाली मुद्रा, जैस�
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "ऐप की भाषाएँ, सबसे अच्छी पहले, जैसे “pt-BR en”। कोई न होने पर सिस्टम की भाषा।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "ऐप ऊपर से नीचे की ओर व्यवस्थित हों या नहीं, जो अभी बीटा है। “auto” भाषा के अनुसार चलता है, जैसे मंगोलियाई।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

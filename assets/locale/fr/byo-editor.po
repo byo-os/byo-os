@@ -515,6 +515,10 @@ msgstr "Texte brut"
 msgid "Wrap lines"
 msgstr "Renvoyer les lignes automatiquement"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Sens du texte"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

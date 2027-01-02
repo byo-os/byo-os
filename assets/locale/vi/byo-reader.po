@@ -618,6 +618,14 @@ msgid "Justify text"
 msgstr "Căn đều văn bản"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Hướng văn bản"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "Tự động hiển thị văn bản như khi được xuất bản"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Kiểm tra bài viết mới"
 

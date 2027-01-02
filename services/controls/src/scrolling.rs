@@ -221,10 +221,8 @@ impl StdinHandler {
         source_qid: &str,
         props: &[Prop],
     ) -> io::Result<()> {
-        byo_read_props!(props,
-            client_y: f64 = "client-y",
-        );
         let client_x = mirror::across(props).unwrap_or(0.0);
+        let client_y = mirror::down(props).unwrap_or(0.0);
         let state = self.daemon.get(source_qid).unwrap();
 
         let is_vertical = state.is_vertical();

@@ -511,6 +511,10 @@ msgstr "標準テキスト"
 msgid "Wrap lines"
 msgstr "行を折り返す"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "文字の方向"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

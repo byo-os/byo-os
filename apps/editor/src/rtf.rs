@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use crate::pages::Page;
 use crate::styles::{BOLD, Block, CODE, ITALIC, Look, Paragraph, STRIKE, UNDERLINE, clean_link};
+use byo_kit::mirror::Writing;
 use byo_kit::tr_later;
 
 /// Groups in groups. No program needs that many.
@@ -47,6 +48,8 @@ impl Default for Base {
 pub struct Document {
     pub paragraphs: Vec<Paragraph>,
     pub base: Base,
+    /// Where its lines go, if it says so
+    pub writing: Option<Writing>,
     /// What the file has that isn't here
     pub loses: Vec<String>,
 }
@@ -172,6 +175,7 @@ struct Reader<'a> {
     is_exact: bool,
     /// We wrote it, with this size.
     own: Option<i32>,
+    writing: Option<Writing>,
     /// In English, as they are kept in drafts. See [`Document::loses`](crate::doc::Document::loses).
     loses: BTreeSet<&'static str>,
 }
@@ -292,6 +296,7 @@ impl<'a> Reader<'a> {
             letters: 0,
             is_exact: false,
             own: None,
+            writing: None,
             loses: BTreeSet::new(),
         }
     }
@@ -343,6 +348,7 @@ impl<'a> Reader<'a> {
                 if words.next() == Some("byo-editor") {
                     self.is_exact = true;
                     self.own = words.next().and_then(|w| w.parse().ok());
+                    self.writing = words.next().map(Writing::named).or(self.writing);
                 }
                 self.name.clear();
             }
@@ -693,6 +699,8 @@ impl<'a> Reader<'a> {
                 self.state.format.font = number;
             }
             "cocoartf" => self.is_exact = true,
+            // Other programs only have a number for the one of Japanese.
+            "stextflow" if number == 1 => self.writing = self.writing.or(Some(Writing::VerticalRl)),
 
             // Letters
             "plain" => {
@@ -811,6 +819,7 @@ impl<'a> Reader<'a> {
                 font: name.filter(|n| !n.is_empty()).unwrap_or(usual.font),
                 size,
             },
+            writing: self.writing,
             loses: self.loses.iter().map(|l| (*l).to_owned()).collect(),
         }
     }
@@ -977,7 +986,7 @@ fn style_of(block: Block) -> (i32, &'static str) {
     }
 }
 
-pub fn write(paragraphs: &[Paragraph], base: &Base) -> Vec<u8> {
+pub fn write(paragraphs: &[Paragraph], base: &Base, writing: Option<Writing>) -> Vec<u8> {
     let size = base.size.clamp(2, 400);
     let font: String = base.font.chars().filter(|c| *c != ';').take(60).collect();
     let mut out = String::from("{\\rtf1\\ansi\\ansicpg1252\\deff0\\uc1\n");
@@ -996,7 +1005,11 @@ pub fn write(paragraphs: &[Paragraph], base: &Base) -> Vec<u8> {
     }
     out.push_str("}\n");
     write_lists(paragraphs, &mut out);
-    out.push_str(&format!("{{\\*\\generator byo-editor {size};}}\n"));
+    let named = writing.map_or(String::new(), |w| format!(" {}", w.name()));
+    out.push_str(&format!("{{\\*\\generator byo-editor {size}{named};}}\n"));
+    if writing == Some(Writing::VerticalRl) {
+        out.push_str("\\stextflow1\n");
+    }
 
     // Each list with numbers begins with 1.
     let mut list = 1;

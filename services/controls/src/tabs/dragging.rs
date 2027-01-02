@@ -30,7 +30,8 @@ impl Tabs {
             return Ok(());
         }
         let (mut along, mut across) = (x - held.from.0, y - held.from.1);
-        if is_vertical {
+        // Lines that go down turn the bar.
+        if is_vertical != mirror::is_turned(props) {
             std::mem::swap(&mut along, &mut across);
         }
         if can_leave && across.abs() > OUT {

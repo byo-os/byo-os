@@ -1816,10 +1816,13 @@ impl Tabs {
                 let at = view.index(name);
                 let place = |x, y| (side(x).unwrap_or(0.0), side(y).unwrap_or(0.0));
                 let from = place("client-x", "client-y");
-                let grip = (mirror::from_left(props).unwrap_or(0.0), place("x", "y").1);
+                let grip = (
+                    mirror::from_left(props).unwrap_or(0.0),
+                    mirror::from_top(props).unwrap_or(0.0),
+                );
                 let card = Card {
                     grip,
-                    size: place("width", "height"),
+                    size: mirror::size(props).unwrap_or((0.0, 0.0)),
                     at: from,
                     home: (from.0 - grip.0, from.1 - grip.1),
                     ..Card::default()
@@ -1950,7 +1953,7 @@ mod tests {
     fn pictures_fit() {
         for (width, count) in [(300.0, 1), (800.0, 3), (1600.0, 40), (0.0, 2)] {
             let (wide, high) = picture((width, 600.0), count);
-            assert!(wide >= 1.0 && wide <= MOST, "{wide}");
+            assert!((1.0..=MOST).contains(&wide), "{wide}");
             assert!(wide <= width.max(1.0) && high.is_finite());
         }
         assert_eq!(

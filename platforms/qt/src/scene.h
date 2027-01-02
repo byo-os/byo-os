@@ -218,6 +218,7 @@ struct Frame {
     std::vector<ImageId> unused;
     std::optional<QString> cursor;
     std::optional<bool> isDark;
+    std::optional<bool> isRtl;
     std::optional<Typing> typing;
     /// Those without Ctrl and so on that nobody had a use for
     std::vector<QString> keys;

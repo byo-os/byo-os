@@ -119,6 +119,9 @@ fn check(project: &Project, languages: &[String]) -> std::io::Result<bool> {
         some => some.to_vec(),
     };
     for language in chosen {
+        // Betas may be incomplete, but mustn't have mistakes.
+        let is_beta = byo_kit::language::is_beta(&language);
+        let mut not_yet = 0;
         for (domain, template) in &all {
             let document = project.read(&project.translation(&language, domain));
             let file = format!("{language}/{domain}.po");
@@ -144,10 +147,15 @@ fn check(project: &Project, languages: &[String]) -> std::io::Result<bool> {
                     }
                 }
             }
-            if let Some(first) = missing.first() {
-                let count = missing.len();
+            let count = missing.len();
+            if is_beta {
+                not_yet += count;
+            } else if let Some(first) = missing.first() {
                 problems.push(format!("{file}: {count} not translated, such as {first}"));
             }
+        }
+        if not_yet > 0 {
+            println!("{language} is a beta: {not_yet} not translated yet");
         }
     }
     problems.iter().for_each(|p| eprintln!("error: {p}"));

@@ -1,0 +1,700 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "ᠲᠧᠺᠰᠲ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠨᠥᠭᠥᠭᠡ ᠠᠰᠠᠭᠤᠯᠲᠠ᠎ᠳᠤ ᠬᠠᠷᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠦ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠲᠠᠨ᠎ᠳᠤ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠹᠠᠢᠯ ᠲᠠᠨ᠎ᠤ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠣᠷᠣᠨ᠎ᠠ᠃"
+msgstr[1] "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠦ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠲᠠᠨ᠎ᠳᠤ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠹᠠᠢᠯ ᠲᠠᠨ᠎ᠤ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠣᠷᠣᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠶᠠᠭᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠤᠢ?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "ᠬᠠᠮᠤᠭ ᠣᠯᠠᠨ᠎ᠳᠤ {count} ᠤᠳᠠᠭ᠎ᠠ"
+msgstr[1] "ᠬᠠᠮᠤᠭ ᠣᠯᠠᠨ᠎ᠳᠤ {count} ᠤᠳᠠᠭ᠎ᠠ"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠦ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠂ {times}᠃"
+msgstr[1] "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠦ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠂ {times}᠃"
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "ᠲᠠ ᠭᠠᠷ ᠤᠲᠠᠰᠤᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠨᠢᠭᠡ᠎ᠶᠢ ᠨᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠢᠷᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤᠨ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠬᠠᠷᠠᠬᠠᠨ ᠪᠡᠯᠡᠨ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠡᠯᠡᠨ ᠪᠣᠯᠪᠠ"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠦ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠢᠶᠡᠷ ᠲᠠᠨ᠎ᠳᠤ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠦ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠢᠶᠡᠷ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ᠂ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠭᠡᠭᠡᠭᠡᠳᠡᠢ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "ᠬᠡᠨ ᠨᠢᠭᠡᠨ"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "ᠹᠠᠢᠯ ᠳᠠᠮᠵᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠢᠷᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name} ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠵᠦᠢᠯ ᠢᠯᠡᠭᠡᠪᠡ᠃"
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤᠨ᠎ᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠪᠠ᠃"
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠭᠦᠨ᠎ᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "ᠹᠠᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠳᠦ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/links.rs
+msgid "There are too many files for a link."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠳᠦ ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "ᠹᠠᠢᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠢᠨ᠎ᠡ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠣᠳᠣ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠣᠢᠷ᠎ᠠ ᠣᠷᠴᠢᠮ᠎ᠳᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There are too many files. Put them in a folder first."
+msgstr "ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠢᠭᠡᠷᠡᠢ᠃"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠨᠢᠭᠤᠴᠠᠯᠠᠯ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ LocalSend ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠨᠢᠭᠤᠴᠠᠯᠠᠯ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "ᠶᠠᠭᠠᠪᠠ᠎ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "LocalSend᠎ᠢᠶᠡᠷ 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "《{device}》 ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "《{device}》 PIN ᠺᠣᠳ᠋ ᠱᠠᠭᠠᠷᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "《{device}》 ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ PIN ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ LocalSend ᠵᠥᠪᠬᠡᠨ PIN ᠺᠣᠳ᠋᠎ᠲᠠᠢ ᠹᠠᠢᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠳᠠᠭ᠃"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "PIN ᠺᠣᠳ᠋"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ LocalSend᠎ᠡᠴᠡ ᠢᠷᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠶᠠᠮᠠᠷ ᠴᠦ ᠨᠡᠷ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠪᠣᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "LocalSend᠎ᠢᠶᠡᠷ 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "{name} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠲᠧᠺᠰᠲ"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "{name} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠪᠡᠨ ᠵᠣᠭᠰᠣᠭᠠᠪᠠ᠃"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ ᠹᠠᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend ᠨᠢᠭᠡ ᠳᠣᠷ ᠡᠳᠦᠢ ᠣᠯᠠᠨ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠪᠴᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠤᠰᠤᠳ ᠹᠠᠢᠯ᠎ᠢᠶᠠᠷ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠳᠣᠬᠠᠨ᠎ᠳᠤ ᠶᠠᠭᠤ ᠴᠤ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠠᠰᠠᠭᠤᠳᠠᠯ ᠭᠠᠷᠪᠠ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠢᠯᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠪᠡ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "《{file}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "《{file}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "ᠨᠢᠭᠡ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠶᠣᠰᠣᠭᠠᠷ ᠢᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠳᠣᠯᠣᠭᠠᠨ ᠡᠳᠦᠷ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "《{file}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ 《{file}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠹᠠᠢᠯ᠎ᠢ ᠶᠠᠭᠤᠨ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠨᠢ ᠲᠣᠳᠤᠷᠬᠠᠢ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "{name} ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ᠃ ᠲᠡᠭᠡᠪᠡᠴᠦ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠪᠣᠯ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ᠄ {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "ᠢᠯᠡᠭᠡᠭᠴᠢ᠄ {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠬᠤ"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠥᠭᠡᠷ᠎ᠡ ᠲᠣᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠪᠡᠯ ᠲᠡᠨᠳᠡ ᠪᠦ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "{name} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "ᠵᠣᠴᠢᠨ"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "ᠵᠣᠴᠢᠨ ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠂ {size}"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠂ {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠪᠢᠰᠢ᠃ ᠵᠥᠪᠬᠡᠨ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠢᠵᠢᠯ ᠲᠣᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠪᠡᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠃"
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "{name} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠶᠡᠷᠦ᠎ᠳᠦ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#. What was sent, on its own in a list, next to “a link” and “files”
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "ᠹᠠᠢᠯ"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ"
+msgstr[1] "{count} ᠵᠦᠢᠯ"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "《{name}》 ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "《{name}》 ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠵᠦᠢᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "ᠲᠧᠺᠰᠲ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "ᠹᠠᠢᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "《{name}》 ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "{from} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "{from} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "{from} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "{from} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ 《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "{from} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ {count} ᠵᠦᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠤᠤ?"
+msgstr[1] "{from} ᠢᠯᠡᠭᠡᠭᠰᠡᠨ {count} ᠵᠦᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "《{name}》 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "{count} ᠵᠦᠢᠯ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+msgstr[1] "{count} ᠵᠦᠢᠯ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "ᠹᠠᠢᠯ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from} 《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠢᠯᠡᠭᠡᠪᠡ᠃"
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from} {count} ᠵᠦᠢᠯ᠎ᠢ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠢᠯᠡᠭᠡᠪᠡ᠃"
+msgstr[1] "{from} {count} ᠵᠦᠢᠯ᠎ᠢ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠢᠯᠡᠭᠡᠪᠡ᠃"
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from} ᠹᠠᠢᠯ᠎ᠢ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠢᠯᠡᠭᠡᠪᠡ᠃"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠤᠤ?"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "ᠡᠨᠡ ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠡᠯᠡᠨ ᠪᠣᠯᠪᠠ"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠡᠯᠡᠨ ᠪᠣᠯᠪᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠡᠯᠡᠨ ᠪᠣᠯᠪᠠ"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠡᠯᠡᠨ ᠪᠣᠯᠪᠠ"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "《{name}》"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"

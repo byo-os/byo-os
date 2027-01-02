@@ -1,0 +1,946 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "ᠦᠵᠦᠭ"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "ᠲᠣᠳᠤᠳᠬᠠᠭᠴᠢ ᠦᠵᠦᠭ"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "ᠪᠠᠯᠠᠯᠤᠭᠤᠷ"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "ᠰᠢᠯᠤᠭᠤᠨ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "ᠰᠤᠮᠤ"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "ᠲᠡᠭᠰᠢ ᠥᠨᠴᠥᠭᠲᠦ"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "ᠵᠤᠤᠪᠠᠩ ᠳᠦᠷᠰᠦ"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: services/pickers/src/annotate.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: services/pickers/src/annotate.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "ᠳᠤᠭᠠᠷ"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ"
+
+#. A tool that makes a part of a picture unreadable
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "ᠪᠦᠳᠡᠭᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. A tool that hides a part of a picture under large squares
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "ᠫᠢᠺᠰᠧᠯᠴᠢᠯᠡᠬᠦ"
+
+#. The verb: a tool that covers a part of a picture with black
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "ᠬᠠᠷ᠎ᠠ᠎ᠪᠠᠷ ᠬᠠᠯᠬᠠᠯᠠᠬᠤ"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠨᠠᠷᠢᠨ"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "ᠨᠠᠷᠢᠨ"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "ᠳᠤᠮᠳᠠ"
+
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "ᠪᠦᠳᠦᠭᠦᠨ"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "ᠮᠠᠰᠢ ᠪᠦᠳᠦᠭᠦᠨ"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠵᠥᠪᠬᠡᠨ PNG᠂ JPEG ᠪᠤᠶᠤ WebP ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨᠲᠡᠢ ᠵᠢᠷᠤᠭ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠥᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠭᠤᠯᠵᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#. The activity, not a picture: a group of tools
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "ᠵᠢᠷᠤᠭ ᠵᠢᠷᠤᠬᠤ"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "ᠳᠦᠷᠰᠦ"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "ᠬᠠᠯᠬᠠᠯᠠᠯᠲᠠ"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "ᠵᠢᠷᠤᠭᠠᠰᠤᠨ᠎ᠤ ᠥᠷᠭᠡᠨ"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "ᠳᠦᠭᠦᠷᠭᠡᠭᠰᠡᠨ ᠳᠦᠷᠰᠦ"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "ᠡᠨᠳᠡ ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ᠎ᠢᠶᠡᠨ ᠵᠢᠷᠤᠭᠠᠷᠠᠢ"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "ᠵᠠᠮ ᠨᠢ ᠪᠦᠷᠢᠨ ᠵᠠᠮ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#. A circle with all colors to choose from
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠬᠦᠷᠳᠦ"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "ᠭᠤᠯᠠᠰᠤᠭᠤᠯᠤᠭᠴᠢ"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "ᠥᠩᠭᠡ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "ᠯᠠᠸᠠ᠎ᠶᠢᠨ ᠬᠠᠷᠠᠨᠳᠠ"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgctxt "color model"
+msgid "Gray"
+msgstr "ᠰᠠᠭᠠᠷᠠᠯ"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠠᠶᠠᠰ ᠪᠠ ᠬᠠᠨᠤᠯᠲᠠ"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "ᠰᠫᠧᠺᠲᠷ"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "ᠵᠢᠷᠤᠭ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "ᠯᠠᠸᠠ᠎ᠶᠢᠨ ᠬᠠᠷᠠᠨᠳᠠ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠢᠷᠴᠠᠭ ᠯᠠᠸᠠ᠎ᠶᠢᠨ ᠬᠠᠷᠠᠨᠳᠠ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠯᠠᠸᠠ᠎ᠶᠢᠨ ᠬᠠᠷᠠᠨᠳᠠ ᠪᠦᠭᠦᠳᠡ ᠳᠠᠬᠢᠨ ᠪᠦᠷᠢᠨ ᠤᠷᠲᠤ᠎ᠲᠠᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠢᠷᠴᠠᠭ"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "ᠥᠩᠭᠡ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠳᠤ ᠥᠩᠭᠡ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "ᠥᠩᠭᠡ"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "ᠥᠩᠭᠡ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠡᠴᠡ ᠥᠩᠭᠡ ᠠᠪᠬᠤ"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠥᠩᠭᠡ"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠥᠩᠭᠡ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "ᠥᠩᠭᠡ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "ᠥᠩᠭᠡ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠢᠷᠴᠠᠭ ᠯᠠᠸᠠ᠎ᠶᠢᠨ ᠬᠠᠷᠠᠨᠳᠠ…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "ᠮᠢᠨᠤ ᠥᠩᠭᠡ"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "ᠵᠢᠷᠤᠭ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "ᠥᠩᠭᠡ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "ᠭᠠᠯ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ ᠲᠡᠷᠭᠡ"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "ᠲᠦᠭᠦᠳᠡᠭ ᠭᠠᠯ"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "ᠭᠦᠢᠯᠡᠰᠦᠨ᠎ᠦ ᠴᠢᠨᠠᠮᠠᠯ"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "ᠲᠠᠺᠰᠢ"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "ᠯᠢᠮᠣᠨ᠎ᠤ ᠬᠠᠯᠢᠰᠤ"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "ᠡᠮᠡᠭᠡ᠎ᠶᠢᠨ ᠠᠯᠢᠮ᠎ᠠ"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "ᠲᠧᠨᠨᠢᠰ᠎ᠦᠨ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "ᠨᠣᠬᠠᠢ᠎ᠶᠢᠨ ᠬᠣᠰᠢᠭᠤ"
+
+#. The name of a color, a strong pink like the berry
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "ᠪᠥᠭᠡᠷᠡᠯᠵᠢᠭᠡᠨ᠎ᠡ"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "ᠬᠠᠪᠤᠷ᠎ᠤᠨ ᠨᠠᠪᠴᠢ"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "ᠨᠠᠷᠠᠰᠤᠨ᠎ᠤ ᠰᠢᠯᠮᠦᠭᠦᠰᠦ"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "ᠤᠯᠠᠭᠠᠨ ᠮᠠᠨᠵᠢᠩ"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr ""
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "ᠦᠵᠦᠮ᠎ᠦᠨ ᠤᠮᠳᠠᠭ᠎ᠠ"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "ᠰᠥᠨᠢ ᠳᠦᠯᠢ᠎ᠶᠢᠨ ᠭᠠᠯᠲᠤ ᠲᠡᠷᠭᠡ"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "ᠰᠤᠷᠭᠠᠭᠤᠯᠢ᠎ᠶᠢᠨ ᠬᠤᠪᠴᠠᠰᠤ"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "ᠬᠥᠬᠡ ᠵᠢᠷᠤᠭ"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "ᠤᠰᠤ ᠰᠡᠯᠡᠬᠦ ᠴᠥᠭᠥᠷᠦᠮ"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "ᠴᠡᠯᠮᠡᠭ ᠲᠡᠩᠷᠢ"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "ᠮᠥᠰᠦᠨ ᠭᠣᠣᠯ"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "ᠪᠣᠭᠣᠮᠲᠠ᠎ᠶᠢᠨ ᠮᠠᠨᠠᠨ"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "ᠳᠠᠯᠠᠢ᠎ᠶᠢᠨ ᠪᠤᠯᠤᠩ"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "ᠲᠣᠭᠣᠰ"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "ᠤᠯᠠᠭᠠᠨ ᠰᠢᠪᠠᠷ"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "ᠺᠠᠺᠠᠣ ᠨᠤᠨᠲᠠᠭ"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "ᠺᠣᠹᠧ᠎ᠶᠢᠨ ᠪᠤᠷᠴᠠᠭ"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr ""
+
+#. The name of a color, light yellow like sand
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "ᠡᠯᠡᠰᠦᠨ ᠴᠠᠢᠵᠠ"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "ᠰᠦᠷᠡᠯ ᠮᠠᠯᠠᠭᠠᠢ"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "ᠰᠢᠷᠠᠪᠲᠤᠷ ᠮᠠᠢᠬᠠᠨ"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr ""
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "ᠬᠠᠷ᠎ᠠ ᠰᠠᠮᠪᠠᠷ᠎ᠠ"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "ᠨᠡᠭᠦᠷᠡᠰᠦᠨ᠎ᠦ ᠵᠣᠭᠣᠷᠢ"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "ᠨᠣᠢᠲᠠᠨ ᠴᠢᠯᠠᠭᠤ"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "ᠬᠠᠷᠠᠨᠳᠠ᠎ᠶᠢᠨ ᠪᠠᠯ"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "ᠪᠣᠷᠣᠭᠠᠨ᠎ᠤ ᠡᠭᠦᠯᠡ"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr ""
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "ᠬᠠᠢᠷᠭ᠎ᠠ"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "ᠱᠠᠵᠠᠩ"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠴᠠᠰᠤ"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "ᠯᠠᠸᠠ᠎ᠶᠢᠨ ᠲᠣᠰᠤ"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "ᠴᠢᠯᠦᠭᠡᠲᠦ"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "ᠡᠬᠢ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "ᠳᠥᠷᠪᠡᠯᠵᠢᠨ"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "ᠣᠢᠷ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "ᠬᠥᠨᠳᠡᠯᠡᠨ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "ᠭᠤᠯᠳᠤ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "ᠲᠡᠭᠰᠢᠯᠡᠬᠦ"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "ᠡᠢᠮᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "ᠡᠢᠮᠦ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ"
+
+#: services/pickers/src/lib.rs
+msgid "Images"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/pickers/src/lib.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Basic"
+msgstr "ᠦᠨᠳᠦᠰᠦᠨ"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠥᠩᠭᠡ"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ"
+
+#. Colors that were used lately
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠪᠡᠯᠡᠳᠬᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "PDF ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠳᠦ Poppler᠎ᠦᠨ 《pdftoppm》 ᠫᠷᠣᠭᠷᠠᠮ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "ᠡᠨᠡ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "ᠡᠨᠡ ᠨᠢ ᠵᠥᠪ PDF ᠹᠠᠢᠯ ᠪᠤᠰᠤ"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "ᠡᠨᠡ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "ᠡᠨᠡ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠳᠤ {number} ᠳᠤᠭᠠᠷ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "ᠡᠨᠡ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠨᠢᠭᠡ ᠴᠢᠳᠠᠪᠬᠢ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "ᠡᠨᠡ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ ᠭᠡᠮᠲᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "ᠡᠢᠮᠦ ᠹᠠᠢᠯ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠵᠢᠷᠤᠭ ᠪᠤᠰᠤ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠯᠪᠡᠷᠢ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤᠨ᠎ᠤ ᠳᠤᠭᠠᠷ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠂ ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "ᠴᠠᠭᠠᠰᠤ {number, number} / {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠴᠠᠭᠠᠰᠤ"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠴᠠᠭᠠᠰᠤ"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "PDF ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "ᠪᠡᠯᠡᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. How many copies to print
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "ᠬᠤᠪᠢ"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "ᠬᠤᠪᠢ ᠪᠦᠷᠢ᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠭᠤᠯᠤᠨ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "{number, number} ᠳᠤᠭᠠᠷ ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "ᠬᠡᠪᠴᠢᠶ᠎ᠡ"
+
+#. Whether to print on one or both sides of the paper
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "ᠲᠠᠯ᠎ᠠ"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "ᠨᠢᠭᠡ ᠲᠠᠯ᠎ᠠ᠎ᠲᠠᠢ"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠠᠯ᠎ᠠ᠎ᠲᠠᠢ᠂ ᠤᠷᠲᠤ ᠢᠷᠮᠡᠭ᠎ᠢᠶᠡᠷ"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠠᠯ᠎ᠠ᠎ᠲᠠᠢ᠂ ᠪᠣᠭᠣᠨᠢ ᠢᠷᠮᠡᠭ᠎ᠢᠶᠡᠷ"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "ᠴᠠᠭᠠᠰᠤ"
+
+#: services/pickers/src/print.rs
+msgctxt "paper"
+msgid "Orientation"
+msgstr "ᠴᠢᠭᠯᠡᠯ"
+
+#. The paper is higher than wide
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "ᠭᠤᠯᠳᠤ"
+
+#. The paper is wider than high
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "ᠬᠥᠨᠳᠡᠯᠡᠨ"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "ᠴᠠᠭᠠᠰᠤ ᠪᠦᠷᠢ᠎ᠳᠦ"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} ᠬᠠᠭᠤᠳᠠᠰᠤ"
+msgstr[1] "{count} ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#. How large the page is printed, in percent
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "ᠴᠠᠭᠠᠰᠤᠨ᠎ᠳᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "ᠬᠠᠷ᠎ᠠ ᠴᠠᠭᠠᠨ"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "ᠪᠡᠯᠡᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "ᠪᠡᠯᠡᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "ᠪᠡᠯᠡᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "PDF ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠠᠵᠢᠯ᠎ᠢ ᠪᠡᠯᠡᠳᠬᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠫᠷᠢᠨᠲ᠋ᠧᠷ᠎ᠢ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "ᠺᠠᠮᠧᠷ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "ᠺᠣᠳ᠋ ᠰᠢᠷᠪᠢᠭᠦᠷ"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠺᠠᠮᠧᠷ"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#. A size of paper (11 × 17 inches)
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#. A paper size
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "10 ᠳᠤᠭᠠᠷ ᠳᠤᠭᠲᠤᠢ"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "《{part}》 ᠨᠢ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠪᠤᠶᠤ ᠬᠠᠭᠤᠳᠠᠰᠤᠨ᠎ᠤ ᠬᠡᠪᠴᠢᠶ᠎ᠡ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "ᠵᠥᠪᠬᠡᠨ {count} ᠬᠠᠭᠤᠳᠠᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "ᠵᠥᠪᠬᠡᠨ {count} ᠬᠠᠭᠤᠳᠠᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "ᠡᠨᠡ ᠬᠡᠪᠴᠢᠶ᠎ᠡ᠎ᠳᠦ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "ᠡᠨᠡ ᠬᠡᠪᠴᠢᠶ᠎ᠡ᠎ᠳᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠦᠭᠡᠢ"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "ᠤᠯᠠᠭᠠᠨ"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "ᠬᠥᠬᠡ"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠠᠶᠠᠰ"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠬᠠᠨᠤᠯᠲᠠ"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "ᠭᠡᠷᠡᠯᠲᠦᠴᠡ"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr ""
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr ""
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "ᠰᠢᠷ᠎ᠠ"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "ᠬᠠᠷ᠎ᠠ"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠪᠤᠰᠤ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"

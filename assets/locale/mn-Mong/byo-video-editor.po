@@ -1,0 +1,703 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠥᠰᠥᠯ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "ᠲᠥᠰᠥᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "ᠲᠥᠰᠥᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "ᠲᠥᠰᠥᠯ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠤᠶᠤ ᠳᠠᠭᠤ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠳᠠᠭᠤ᠎ᠶᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠤᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠠᠢᠷᠢ᠎ᠪᠠᠷ ᠬᠤᠪᠢᠶᠠᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "ᠡᠬᠢᠨ᠎ᠡᠴᠡ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠠᠢᠷᠢ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠠᠢᠷᠠᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠠᠢᠷᠢ᠎ᠠᠴᠠ ᠲᠡᠭᠦᠰᠬᠡᠯ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠠᠢᠷᠠᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "ᠲᠠᠭᠠᠷᠢᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "ᠬᠥᠨᠳᠡᠯᠡᠨ ᠴᠢᠭᠯᠡᠯ᠎ᠢᠶᠡᠷ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "ᠪᠣᠰᠣᠭ᠎ᠠ ᠴᠢᠭᠯᠡᠯ᠎ᠢᠶᠡᠷ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "ᠳᠤᠲᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠵᠢᠭᠠᠬᠤ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "ᠳᠠᠭᠤ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "ᠨᠡᠮᠡᠭᠰᠡᠨ ᠳᠠᠭᠤ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "ᠡᠬᠢ ᠳᠠᠭᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠡᠰᠡᠪᠡᠯ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "ᠤᠬᠤᠷᠠᠭᠠᠵᠤ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "ᠬᠤᠷᠳᠤᠨ ᠤᠷᠤᠭᠰᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠦᠵᠡᠭᠳᠡᠯ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠵᠡᠭᠳᠡᠯ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠬᠠᠢᠴᠢᠯᠠᠯᠲᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠬᠠᠢᠴᠢᠯᠠᠯᠲᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "ᠡᠬᠢᠯᠡᠯᠲᠡ᠎ᠳᠦ ᠣᠴᠢᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "ᠲᠥᠭᠦᠰᠭᠡᠯ᠎ᠳᠦ ᠣᠴᠢᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "ᠴᠢᠯᠦᠭᠡ᠎ᠲᠡᠢ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "ᠡᠬᠢ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (ᠥᠷᠭᠡᠨ ᠳᠡᠯᠭᠡᠴᠡ)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (ᠪᠣᠰᠣᠭ᠎ᠠ)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (ᠳᠥᠷᠪᠡᠯᠵᠢᠨ)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠤᠶᠤ ᠳᠠᠭᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ᠂ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠭᠰᠡᠨ᠂ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ᠂ ᠡᠰᠡᠪᠡᠯ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "ᠤᠷᠢᠳᠴᠢᠯᠠᠵᠤ ᠦᠵᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠴᠤ ᠪᠣᠯᠬᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠳᠠᠭᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "ᠡᠨᠳᠡ ᠵᠢᠷᠤᠭ ᠬᠠᠷ᠎ᠠ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠵᠢᠭᠠᠬᠤ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠦᠭᠡᠢ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢ ᠡᠨᠳᠡ ᠲᠠᠯᠪᠢᠭᠠᠷᠠᠢ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠬᠠᠢᠴᠢᠯᠠᠬᠤ᠂ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ᠂ ᠲᠠᠭᠠᠷᠢᠬᠤ᠂ ᠪᠠᠰᠠ ᠥᠭᠡᠷ᠎ᠡ ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠤ ᠬᠥᠷᠪᠡᠭᠦᠯᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠬᠢ ᠹᠠᠢᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} ᠫᠢᠺᠰᠧᠯ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "ᠤᠷᠲᠤ ᠥᠷᠭᠡᠨ᠎ᠦ ᠬᠠᠷᠢᠴᠠᠭ᠎ᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "ᠪᠦᠬᠦ ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ᠎ᠲᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "ᠲᠠᠭᠠᠷᠢᠯᠲᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "ᠲᠠᠭᠠᠷᠢᠬᠤ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠳᠠᠭᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "100%᠎ᠠᠴᠠ ᠶᠡᠬᠡ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠵᠥᠪᠬᠡᠨ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠤᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠳᠤ ᠰᠣᠨᠣᠰᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠵᠢᠮ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "ᠠᠵᠢᠮ ᠢᠯᠡᠷᠡᠬᠦ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "ᠠᠵᠢᠮ ᠪᠦᠳᠦᠭᠡᠷᠡᠬᠦ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "ᠬᠡᠪ᠎ᠦᠨ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "ᠲᠥᠰᠥᠯ᠎ᠦᠨ ᠳᠠᠭᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠤᠭᠰᠠᠨ ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "ᠡᠨᠡ ᠲᠥᠰᠥᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠯᠲᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠬᠢ ᠸᠢᠳᠧᠣ᠋ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "ᠣᠢᠷᠠᠯᠴᠠᠭ᠎ᠠ {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "ᠵᠠᠷᠢᠮ ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ HDR ᠪᠠᠢᠨ᠎ᠠ᠃ ffmpeg᠎ᠦᠨ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ ᠡᠭᠦᠨ᠎ᠢ ᠰᠠᠢᠨ ᠬᠥᠷᠪᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ (zscale ᠦᠭᠡᠢ)᠃ ᠥᠩᠭᠡ ᠨᠢ ᠴᠠᠢᠪᠤᠷ ᠦᠵᠡᠭᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "ᠴᠥᠭᠡᠨ ᠰᠣᠩᠭᠣᠯᠲᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ ᠰᠣᠩᠭᠣᠯᠲᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠪᠢᠲ᠎ᠦᠨ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "ᠹᠣᠷᠮᠠᠲ᠋"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "ᠡᠬᠢ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "ᠢᠯᠭᠠᠮᠵᠢ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "ᠡᠬᠢ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "Codec"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "ᠵᠣᠷᠢᠯᠲᠠ"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "ᠴᠢᠨᠠᠷ"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "ᠪᠣᠯᠣᠮᠵᠢᠲᠠᠢ ᠪᠣᠯ ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ᠎ᠢᠶᠠᠷ ᠺᠣᠳ᠋ᠯᠠᠬᠤ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "ᠨᠡᠯᠢᠶᠡᠳ ᠬᠤᠷᠳᠤᠨ ᠪᠣᠯᠪᠠᠴᠤ ᠹᠠᠢᠯ ᠠᠷᠠᠢ ᠶᠡᠬᠡ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM ᠨᠢ Opus ᠳᠠᠭᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "ᠥᠨᠳᠥᠷ ᠴᠢᠨᠠᠷ᠂ ᠬᠣᠬᠢᠷᠣᠯ ᠪᠠᠷᠤᠭ ᠦᠵᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠂ ᠬᠠᠮᠢᠭ᠎ᠠ᠎ᠴᠤ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "ᠬᠠᠮᠤᠭ ᠪᠠᠭ᠎ᠠ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠹᠠᠢᠯ"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "ᠬᠥᠳᠡᠯᠦᠭᠡᠨᠲᠦ GIF᠂ ᠳᠠᠭᠤ ᠦᠭᠡᠢ"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠦᠭᠡᠢ᠂ ᠬᠤᠷᠳᠤᠨ᠂ ᠬᠣᠬᠢᠷᠣᠯ ᠦᠭᠡᠢ"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (ᠬᠠᠮᠤᠭ ᠥᠷᠭᠡᠨ ᠳᠡᠮᠵᠢᠭᠳᠡᠳᠡᠭ)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (ᠪᠠᠷᠤᠭ ᠬᠠᠭᠠᠰ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠲᠡᠢ)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (ᠪᠦᠷ ᠪᠠᠭ᠎ᠠ᠂ ᠪᠣᠯᠪᠠᠴᠤ ᠤᠳᠠᠭᠠᠨ)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (ᠬᠣᠬᠢᠷᠣᠯ ᠦᠭᠡᠢ)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (ᠬᠣᠬᠢᠷᠣᠯ ᠦᠭᠡᠢ)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "ᠡᠬᠢ ᠹᠠᠢᠯ᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠳᠦ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ ᠥᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷ᠎ᠡ ᠳᠠᠭᠤᠨ᠎ᠤ ᠵᠢᠮ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "ᠲᠠᠭᠠᠷᠢᠬᠤ᠂ ᠡᠷᠭᠢᠭᠦᠯᠬᠦ᠂ ᠪᠦᠳᠦᠭᠡᠷᠡᠬᠦ᠂ ᠪᠠᠰᠠ ᠬᠤᠷᠳᠤᠴᠠ ᠪᠤᠶᠤ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠳᠦ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "ᠨᠡᠮᠡᠭᠰᠡᠨ ᠳᠠᠭᠤ᠎ᠳᠤ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "ᠡᠨᠡ ᠲᠥᠰᠥᠯ᠎ᠳᠦ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ 《ᠵᠥᠪᠬᠡᠨ ᠳᠠᠭᠤ》 ᠭᠡᠬᠦ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "ᠡᠨᠡ ᠹᠣᠷᠮᠠᠲ᠋᠎ᠢ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠣᠨᠣᠪᠴᠢᠲᠠᠢ ᠬᠠᠢᠴᠢᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "ᠡᠷᠭᠢᠭᠦᠯᠦᠭᠰᠡᠨ ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠳᠦ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "ᠡᠨᠡ ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢ ᠬᠠᠮᠢᠭ᠎ᠠ ᠬᠠᠢᠴᠢᠯᠠᠵᠤ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "ᠪᠦᠬᠦ ᠬᠠᠢᠴᠢᠯᠠᠯᠲᠠ ᠶᠠᠭ ᠲᠠᠭᠠᠷᠠᠭᠰᠠᠨ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "ᠸᠢᠳᠧᠣ᠋ {much} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢᠶᠡᠷ {way, select, earlier {ᠡᠷᠲᠡ} other {ᠣᠷᠣᠢ}} ᠡᠬᠢᠯᠡᠨ᠎ᠡ᠄ {wanted} ᠪᠢᠰᠢ᠂ {there} ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "ᠨᠢᠭᠡ ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ {much} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢᠶᠡᠷ {way, select, earlier {ᠡᠷᠲᠡ} other {ᠣᠷᠣᠢ}} ᠡᠬᠢᠯᠡᠨ᠎ᠡ᠄ {wanted} ᠪᠢᠰᠢ᠂ {there} ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠴᠢᠯᠠᠭᠰᠠᠨ ᠭᠠᠵᠠᠷ᠎ᠠᠴᠠ ᠡᠬᠢᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠠᠩᠬᠠᠳᠤᠭᠠᠷ ᠨᠢ {much} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢᠶᠡᠷ {way, select, earlier {ᠡᠷᠲᠡ} other {ᠣᠷᠣᠢ}} ᠡᠬᠢᠯᠡᠨ᠎ᠡ᠄ {wanted} ᠪᠢᠰᠢ᠂ {there} ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+msgstr[1] "{count} ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠴᠢᠯᠠᠭᠰᠠᠨ ᠭᠠᠵᠠᠷ᠎ᠠᠴᠠ ᠡᠬᠢᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠠᠩᠬᠠᠳᠤᠭᠠᠷ ᠨᠢ {much} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢᠶᠡᠷ {way, select, earlier {ᠡᠷᠲᠡ} other {ᠣᠷᠣᠢ}} ᠡᠬᠢᠯᠡᠨ᠎ᠡ᠄ {wanted} ᠪᠢᠰᠢ᠂ {there} ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "ᠣᠨᠣᠪᠴᠢᠲᠠᠢ ᠬᠠᠢᠴᠢᠯᠠᠬᠤ᠎ᠳᠤ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "ᠬᠡᠳᠦ ᠬᠡᠳᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠳᠦ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "ᠪᠦᠳᠦᠭᠡᠷᠡᠬᠦ᠂ ᠪᠠᠰᠠ ᠬᠤᠷᠳᠤᠴᠠ ᠪᠤᠶᠤ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠳᠦ ᠺᠣᠳ᠋ᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "ᠲᠥᠰᠥᠯ᠎ᠦᠨ ᠳᠠᠭᠤ ᠹᠠᠢᠯ᠎ᠤᠨ ᠳᠠᠭᠤ᠎ᠠᠴᠠ ᠥᠭᠡᠷ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "ᠡᠨᠡ ᠸᠢᠳᠧᠣ᠋ ᠬᠡᠰᠡᠭ᠎ᠲᠦ ᠳᠠᠭᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "ᠶᠠᠮᠠᠷ ᠴᠦ ᠳᠠᠭᠤᠨ᠎ᠤ ᠹᠣᠷᠮᠠᠲ᠋ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠄ {codec}᠃"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "ᠨᠢᠭᠡ ᠳᠣᠷ ᠬᠠᠮᠤᠭ ᠣᠯᠠᠨ᠎ᠳᠤ {most} ᠬᠡᠰᠡᠭ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠴᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠲᠥᠰᠥᠯ᠎ᠢ ᠬᠡᠰᠡᠭ ᠬᠡᠰᠡᠭ᠎ᠢᠶᠡᠷ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠤᠭᠠᠳ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠨᠡᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ᠎ᠳᠦ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "ᠶᠠᠮᠠᠷ ᠴᠦ ᠹᠠᠢᠯ᠎ᠤᠨ ᠹᠣᠷᠮᠠᠲ᠋ ᠡᠨᠡ ᠳᠠᠭᠤ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "ᠡᠨᠡ ᠲᠥᠰᠥᠯ᠎ᠳᠦ ᠳᠠᠭᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "ffmpeg᠎ᠦᠨ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ 《{encoder}》 ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{length} ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠬᠦ ᠸᠢᠳᠧᠣ᠋᠎ᠳᠤ {size} MB ᠬᠡᠲᠦᠷᠬᠡᠢ ᠪᠠᠭ᠎ᠠ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠲᠥᠰᠥᠯ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "ffmpeg᠎ᠦᠨ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ {codec} ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢ ᠺᠣᠳ᠋ᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "ᠲᠣᠬᠢᠷᠠᠮᠵᠢᠲᠠᠢ ᠺᠣᠳ᠋ᠯᠠᠭᠤᠷ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠪᠢᠴᠢᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "ᠲᠥᠰᠥᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠮᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "ᠪᠠᠰᠠ {count} ᠹᠠᠢᠯ ᠪᠦᠲᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+msgstr[1] "ᠪᠠᠰᠠ {count} ᠹᠠᠢᠯ ᠪᠦᠲᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "ᠸᠢᠳᠧᠣ᠋"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠳᠠᠭᠤ"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "ᠲᠥᠰᠥᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "ᠲᠥᠰᠥᠯ"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "ᠳᠠᠭᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "ᠳᠠᠭᠤ"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠵᠢᠭᠠᠬᠤ"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "ffmpeg ᠪᠠᠢᠴᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠤᠭᠰᠠᠨ"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠳᠤ ᠸᠢᠳᠧᠣ᠋ ᠪᠤᠶᠤ ᠳᠠᠭᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠨᠢ ᠲᠣᠳᠤᠷᠬᠠᠢ ᠦᠭᠡᠢ᠃ ᠹᠠᠢᠯ ᠳᠤᠲᠠᠭᠤ᠂ ᠡᠰᠡᠪᠡᠯ ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "ᠵᠢᠮ {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "ᠡᠨᠡ ᠲᠥᠰᠥᠯ᠎ᠢ ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ᠎ᠤᠨ ᠨᠡᠩ ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠢᠶᠡᠷ ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠃"
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ᠎ᠤᠨ ᠲᠥᠰᠥᠯ ᠪᠢᠰᠢ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "Homebrew᠎ᠦᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠠᠷᠠᠢ᠄ brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "ᠵᠠᠷᠢᠮ Linux᠎ᠳᠦ ᠡᠨᠡ ᠪᠠᠢᠳᠠᠭ ᠦᠭᠡᠢ᠃ RPM Fusion (Fedora) ᠪᠠ Packman (openSUSE) ᠬᠥᠮᠥᠷᠭᠡ᠎ᠶᠢᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠪᠣᠯᠪᠠᠴᠤ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "ffmpeg᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "ᠹᠠᠢᠯ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠪᠠ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠳᠦᠭᠦᠷᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠨᠢᠭᠡ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠪᠤᠶᠤ ᠪᠢᠴᠢᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "ffmpeg᠎ᠦᠨ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "ᠨᠢᠭᠡ ᠹᠠᠢᠯ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠤᠶᠤ ᠳᠤᠲᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg᠎ᠦᠨ ᠮᠡᠳᠡᠭᠳᠡᠯ᠄ {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg ᠪᠤᠷᠤᠭᠤ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠢᠯᠠᠭᠳᠠᠪᠠ᠃"

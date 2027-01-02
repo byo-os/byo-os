@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠠᠮᠤᠷ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "ᠠᠶᠠᠳᠠᠯ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "ᠪᠦᠬᠦ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "ᠠᠮᠤᠷ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠴᠣᠩᠬᠣ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "《{one}》 ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠠᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "ᠬᠠᠭᠠᠪᠠᠯ ᠡᠨᠡ ᠫᠷᠣᠭᠷᠠᠮ ᠵᠣᠭᠰᠣᠨ᠎ᠠ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "{count} ᠫᠷᠣᠭᠷᠠᠮ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠠᠭᠠᠬᠤ ᠤᠤ?"
+msgstr[1] "{count} ᠫᠷᠣᠭᠷᠠᠮ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠠᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "ᠬᠠᠭᠠᠪᠠᠯ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠫᠷᠣᠭᠷᠠᠮ ᠵᠣᠭᠰᠣᠨ᠎ᠠ᠄ {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠄ {reason}᠃ ᠬᠠᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠶᠠᠮᠠᠷᠪᠠ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "ᠤᠳᠤᠷᠢᠳᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠠᠪᠴᠠᠩ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃ ᠬᠠᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠶᠠᠮᠠᠷᠪᠠ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠦᠵᠦᠭᠦᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ 《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ Return ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "ssh᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "{name} ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "ᠬᠠᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠶᠠᠮᠠᠷᠪᠠ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "ᠶᠠᠪᠤᠴᠠ {code} ᠺᠣᠳ᠋᠎ᠲᠠᠢ ᠳᠠᠭᠤᠰᠪᠠ᠃ ᠬᠠᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠶᠠᠮᠠᠷᠪᠠ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "ᠶᠠᠪᠤᠴᠠ ᠳᠠᠭᠤᠰᠪᠠ᠃ ᠬᠠᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠶᠠᠮᠠᠷᠪᠠ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1,000 ᠮᠥᠷ"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5,000 ᠮᠥᠷ"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10,000 ᠮᠥᠷ"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "ᠪᠤᠴᠠᠭᠠᠨ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "ᠪᠤᠴᠠᠭᠠᠨ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠵᠦ ᠦᠵᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠮᠥᠷ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#. The program that reads commands, such as bash
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠨ᠎ᠡ"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "ᠬᠠᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠪᠠᠲᠤᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ ᠠᠵᠢᠯᠯᠠᠰᠠᠭᠠᠷ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ"

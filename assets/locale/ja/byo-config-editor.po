@@ -1280,6 +1280,10 @@ msgid "Recently opened files."
 msgstr "最近開いたファイル。"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "文字を横書きにするか縦書きにするか。「auto」では文章に従います。"
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "新規ウィンドウの表示方法。"
 
@@ -1822,6 +1826,10 @@ msgstr "候補として表示する通貨（例：「EUR」）。「auto」で�
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "アプリの言語（優先順、例：「pt-BR en」）。指定しない場合はシステムの言語。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "アプリを上から下へレイアウトするかどうか(ベータ版)。“auto”ではモンゴル語など、言語に従います。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

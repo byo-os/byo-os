@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠠᠢ ᠳᠠᠪᠬᠤᠴᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "ᠲᠡᠢᠮᠦ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠃ ᠡᠬᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "ᠪᠤᠰᠤᠳ᠎ᠲᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠳᠤ Syncthing 2.2 ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠬᠣᠢᠰᠢᠬᠢ ᠬᠡᠪᠯᠡᠯ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthing᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "ᠲᠡᠨᠳᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "ᠲᠡᠨᠳᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠳᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "ᠲᠡᠨᠳᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠷᠢᠨ᠎ᠳᠠᠭᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳ᠋ᠢᠰᠺ ᠨᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠦᠦ?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠳᠠᠭᠤᠰᠪᠠ᠃"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ᠃ ᠡᠨᠳᠡᠬᠢ ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ᠃ ᠡᠨᠳᠡᠬᠢ ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠤᠪᠢ᠎ᠶᠢᠨ ᠹᠠᠢᠯ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠨᠢᠭᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠤᠪᠢ᠎ᠶᠢᠨ ᠹᠠᠢᠯ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠬᠠᠷᠢᠶᠠᠯᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠠᠮ᠎ᠳᠤ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} ᠹᠠᠢᠯ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠤᠴᠠᠵᠤ ᠢᠷᠡᠪᠡ᠃"
+msgstr[1] "{count} ᠹᠠᠢᠯ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠤᠴᠠᠵᠤ ᠢᠷᠡᠪᠡ᠃"
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "ᠹᠠᠢᠯ ᠨᠢ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠳᠣᠲᠣᠷᠠᠬᠢ 《.stversions》 ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠠᠢᠭᠰᠠᠭᠠᠷ ᠪᠠᠢᠨ᠎ᠠ᠄ {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "ᠲᠡᠢᠮᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠄ {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠦᠮᠦᠰ ᠬᠢᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ᠃"
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠥᠪᠡᠷ᠎ᠢ ᠨᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠠᠯᠤᠰ᠎ᠠᠴᠠ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠨᠢᠭᠡᠨᠲᠡ ᠵᠦᠢᠯ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} ᠲᠠᠨ᠎ᠲᠠᠢ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠪᠠ"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ ᠹᠠᠢᠯ ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} ᠲᠠᠨ᠎ᠲᠠᠢ {count} ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠪᠠ"
+msgstr[1] "{name} ᠲᠠᠨ᠎ᠲᠠᠢ {count} ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠪᠠ"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ {count} ᠹᠠᠢᠯ ᠤᠰᠠᠳᠬᠠᠭᠳᠠᠪᠠ"
+msgstr[1] "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ {count} ᠹᠠᠢᠯ ᠤᠰᠠᠳᠬᠠᠭᠳᠠᠪᠠ"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "ᠬᠡᠨ ᠨᠢᠭᠡᠨ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ 30 ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠡᠨᠳᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ\n"
+"\n"
+"ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠪᠠᠯ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠪᠠᠷ ᠡᠭᠦᠨ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠣᠯᠬᠤ ᠦᠭᠡᠢ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃\n"
+"\n"
+"ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ID᠄  {id}\n"
+"ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠄   {password}\n"
+"\n"
+"ᠹᠠᠢᠯ᠎ᠢᠶᠠᠨ ᠪᠤᠴᠠᠭᠠᠵᠤ ᠠᠪᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ Syncthing᠎ᠲᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠠᠭᠤᠯᠤᠭᠠᠳ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠡᠨᠡ ᠵᠠᠷᠯᠢᠭ᠎ᠢ ᠶᠠᠪᠤᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠠᠰᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠣᠭᠣᠰᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ᠄\n"
+"\n"
+"FOLDER_PASSWORD=<ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋> syncthing decrypt --folder-id={id} --to=<ᠰᠢᠨ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ> <ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "{name} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "ᠣᠳᠣ {size} ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ᠎ᠪᠡᠷ {largest} ᠡᠵᠡᠯᠡᠨ᠎ᠡ᠃ ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ {name} ᠲᠠᠨ᠎ᠤ ᠶᠠᠮᠠᠷ ᠴᠤ ᠵᠦᠢᠯ᠎ᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠢ ᠡᠮᠦᠨ᠎ᠡ ᠪᠠᠢᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳ᠋ᠢᠰᠺ ᠨᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠦᠦ?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "《{name}》"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{names} ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠄ {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} ᠹᠠᠢᠯ ᠬᠣᠶᠠᠷ ᠬᠡᠪᠯᠡᠯ᠎ᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠹᠠᠢᠯ ᠬᠣᠶᠠᠷ ᠬᠡᠪᠯᠡᠯ᠎ᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ"

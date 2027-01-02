@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ restic᠎ᠦᠨ ᠬᠡᠪᠯᠡᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠬᠠᠭᠤᠴᠢᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ 0.17 ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "ᠡᠨᠡ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠳᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠫᠷᠣᠭᠷᠠᠮ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠡᠨᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠳᠦ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ᠃"
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠳᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic ᠢᠯᠠᠭᠳᠠᠪᠠ᠃"
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic ᠢᠯᠠᠭᠳᠠᠪᠠ᠄ {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "ᠪᠡᠯᠡᠳᠬᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ (ᠠᠯᠬᠤᠮ {number} / {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "ᠬᠠᠭᠤᠴᠢᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠬᠠᠰᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠰᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "《{name}》 ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠲᠥᠯᠥᠪᠦᠷᠢ ᠦᠭᠡᠢ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠭᠦᠰᠭᠡᠭᠴᠢ᠎ᠳᠦ ᠵᠠᠯᠭᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ᠃"
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "ᠪᠤᠰᠤᠳ ᠵᠦᠢᠯ"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ {count} ᠡᠳᠦᠷ ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ {count} ᠡᠳᠦᠷ ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "《{name}》 ᠳᠡᠭᠡᠷᠡᠬᠢ ᠡᠮᠦᠨᠡᠬᠢ {count} ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+msgstr[1] "《{name}》 ᠳᠡᠭᠡᠷᠡᠬᠢ ᠡᠮᠦᠨᠡᠬᠢ {count} ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ᠎ᠢ ᠲᠡᠨᠳᠡ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 30 ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ᠎ᠢ 《ᠨᠥᠭᠡᠴᠡᠯᠡᠯ》 ᠪᠢᠰᠢ᠂ ᠥᠭᠡᠷ᠎ᠡ ᠫᠷᠣᠭᠷᠠᠮ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠠᠩᠬᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡᠨᠲᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠳᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "ᠹᠠᠢᠯ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠲᠠᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠬᠠᠩᠭᠠᠭᠰᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ 1 GB ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ᠃"
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr ""
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Steam᠎ᠦᠨ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "《{name}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ ᠬᠠᠩᠭᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠭᠰᠠᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠪᠢᠰᠢ᠂ ᠥᠭᠡᠷ᠎ᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "《{name}》 ᠳᠡᠭᠡᠷᠡᠬᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ {least} ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠲᠡᠢ ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ᠃"
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ᠎ᠶᠢᠨ ᠰᠠᠩ ᠬᠠᠷᠢᠭᠤᠯᠪᠠ᠄ {status}"

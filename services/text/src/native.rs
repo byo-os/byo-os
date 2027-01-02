@@ -78,7 +78,9 @@ impl Field {
             _ if self.kind == Kind::Tokens => {
                 "flex-row flex-wrap items-center w-full min-h-control px-1 py-0.5 gap-1".to_owned()
             }
-            _ if self.editor.is_multiline => "flex-col shrink-0 w-full overflow-clip".to_owned(),
+            _ if self.editor.is_multiline => {
+                "flex-col shrink-0 w-full overflow-clip flow-auto".to_owned()
+            }
             Some("inline") => "flex items-center w-full h-6 px-1".to_owned(),
             Some("bubble") => format!("flex items-center w-full h-tool-field px-field {space}"),
             _ => format!("flex items-center w-full h-control px-field {space}"),

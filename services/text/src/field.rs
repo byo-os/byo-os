@@ -13,6 +13,7 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::events::EventSubscriptionSet;
 use byo::protocol::{EventKind, Prop};
+use byo_kit::mirror;
 use byo_kit::spelling::Spelling;
 
 use crate::choices::{Kind, List, Tokens};
@@ -141,6 +142,8 @@ pub struct Field {
     /// The sign that it has if it is for that, and whether it is there
     pub search: Option<SearchSign>,
     has_sign: bool,
+    /// What one sees of it is in a view of its own, which can be larger than its place, see [`Self::can_hang`].
+    hangs: bool,
     /// Whoever shows it edits the text, see `native.rs`.
     pub native: Option<Shown>,
     /// The platform draws what is around the text, see `native.rs`.
@@ -218,6 +221,7 @@ impl Field {
             signs: Vec::new(),
             search: None,
             has_sign: false,
+            hangs: false,
             native: None,
             has_frame: false,
             prefix: id_prefix(id),
@@ -1020,7 +1024,7 @@ impl Field {
         let shape = match self.editor.is_multiline {
             true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
             // Arabic and Hebrew begin at the right, whatever the language of everything else is.
-            true => "break-words w-full text-auto",
+            true => "break-words inline-full text-auto",
             false if self.is_at_end() => "whitespace-nowrap shrink-0 ms-auto",
             false => "whitespace-nowrap shrink-0",
         };
@@ -1063,7 +1067,10 @@ impl Field {
                 em.upsert("text", &id, &props)?;
                 continue;
             }
-            let class = format!("relative shrink-0 w-full flex-col {}", paragraph.around);
+            let class = format!(
+                "relative shrink-0 inline-full flex-col {}",
+                paragraph.around
+            );
             let class = [Prop::val("class", class)];
             em.upsert_with("view", &outer(paragraph.number), &class, |em| {
                 em.upsert("text", &id, &props)?;
@@ -1085,10 +1092,67 @@ impl Field {
         Ok(())
     }
 
+    /// Whether it is for searching in a toolbar, which is horizontal also if the interface goes down. There, nobody could read a line of
+    /// Mongolian while they type it, so it hangs down from the toolbar as long as it has the focus.
+    fn can_hang(&self) -> bool {
+        let is_bubble = prop(&self.props, "variant") == Some("bubble");
+        mirror::is_vertical()
+            && is_bubble
+            && self.is_search()
+            && !self.is_framed()
+            && !self.is_native()
+    }
+
+    /// What one sees of a field that can hang down
+    fn pill_class(&self) -> String {
+        let place = match self.seats.is_empty() {
+            true => "w-full h-full",
+            false => "w-tool-field h-[280px] flow-vertical shadow-lg",
+        };
+        let look = self.bubble_look();
+        format!("relative flex items-center shrink-0 {place} {look}")
+    }
+
+    fn bubble_look(&self) -> String {
+        let has_focus = !self.seats.is_empty();
+        let focus = match has_focus {
+            true => "skin-field-bubble-focus",
+            false => "",
+        };
+        // A theme where these aren't round has another space at the sides.
+        format!(
+            "px-3.5 skin-field-bubble {focus} {} {} {}",
+            self.search_class(),
+            self.faint_class(),
+            self.space()
+        )
+    }
+
+    /// Themes can have others for searching, on top of the usual ones.
+    fn search_class(&self) -> &'static str {
+        match (self.is_search(), self.seats.is_empty()) {
+            (false, _) => "",
+            (true, true) => "skin-field-search",
+            (true, false) => "skin-field-search skin-field-search-focus",
+        }
+    }
+
+    fn faint_class(&self) -> &'static str {
+        match self.is_disabled() {
+            true => "skin-field-disabled",
+            false => "",
+        }
+    }
+
     fn root_class(&self) -> String {
         let has_focus = !self.seats.is_empty();
         let class = prop(&self.props, "class").unwrap_or_default();
         let variant = prop(&self.props, "variant");
+        if self.hangs {
+            return format!(
+                "relative flex-row justify-end items-start w-full h-tool-field {class}"
+            );
+        }
         if self.is_framed() {
             return self.framed_class(class);
         }
@@ -1098,24 +1162,17 @@ impl Field {
             (false, true) => "skin-field-focus",
             (false, false) => "",
         };
-        // Themes can have others for searching, on top of the usual ones.
-        let search = match (self.is_search(), has_focus) {
-            (false, _) => "",
-            (true, false) => "skin-field-search",
-            (true, true) => "skin-field-search skin-field-search-focus",
-        };
-        let faint = match self.is_disabled() {
-            true => "skin-field-disabled",
-            false => "",
-        };
+        let (search, faint) = (self.search_class(), self.faint_class());
         if self.editor.is_multiline {
             // For one that is all that there is in a window, or a part of it
             return match variant {
                 Some("plain") => {
-                    format!("relative flex-col w-full h-full min-h-0 overflow-clip {faint} {class}")
+                    format!(
+                        "relative flex-col w-full h-full min-h-0 overflow-clip flow-auto {faint} {class}"
+                    )
                 }
                 _ => format!(
-                    "relative flex-col shrink-0 w-full overflow-clip skin-field {focus} {faint} \
+                    "relative flex-col shrink-0 w-full overflow-clip flow-auto skin-field {focus} {faint} \
                      {class}"
                 ),
             };
@@ -1132,15 +1189,8 @@ impl Field {
         }
         // Among other bubbles, such as in a toolbar
         if variant == Some("bubble") {
-            let focus = match has_focus {
-                true => "skin-field-bubble-focus",
-                false => "",
-            };
-            // A theme where these aren't round has another space at the sides.
-            return format!(
-                "relative flex items-center w-full h-tool-field px-3.5 skin-field-bubble {focus} {search} {faint} {} {class}",
-                self.space()
-            );
+            let look = self.bubble_look();
+            return format!("relative flex items-center w-full h-tool-field {look} {class}");
         }
         let space = self.space();
         format!(
@@ -1204,10 +1254,10 @@ impl Field {
         };
         // At least as large as what one sees of it
         let shape = match self.is_unwrapped() {
-            true => "items-start min-w-full",
-            false => "w-full",
+            true => "items-start min-inline-full",
+            false => "inline-full",
         };
-        format!("flex-col self-start shrink-0 min-h-full {shape} {around} {faint}")
+        format!("flex-col self-start shrink-0 min-block-full {shape} {around} {faint}")
     }
 
     /// Whether its text is at the end, as numbers that are below each other
@@ -1224,14 +1274,27 @@ impl Field {
         let is_plain = prop(&self.props, "variant") == Some("plain");
         let class = match self.has_flag("grow") && !is_plain {
             // As high as what is in it
-            true => "shrink min-h-0 w-full",
-            false => "flex-1 min-h-0 w-full",
+            true => "shrink min-block-0 inline-full",
+            false => "flex-1 min-block-0 inline-full",
         };
-        let both = self.is_unwrapped();
-        let both = both.then(|| Prop::val("direction", "both"));
+        // Lines that go down are next to each other, also if only the text is turned. An interface that is turned has that by itself.
+        let direction = match (self.is_unwrapped(), self.is_written()) {
+            (true, _) => Some("both"),
+            (_, true) => Some("horizontal"),
+            _ => None,
+        };
+        let both = direction.map(|d| Prop::val("direction", d));
         // It doesn't matter here where it is: the caret is shown with `.reveal`.
         let props = [Prop::val("class", class), Prop::val("events", "none")];
         props.into_iter().chain(both).collect()
+    }
+
+    /// Whether its class has a `writing-mode` from top to bottom
+    fn is_written(&self) -> bool {
+        let class = prop(&self.props, "class").unwrap_or_default();
+        class
+            .split_whitespace()
+            .any(|c| c.starts_with("writing-vertical-"))
     }
 
     /// What Vim waits for, in a corner
@@ -1261,12 +1324,8 @@ impl Field {
     }
 
     pub fn expand<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
-        let (root, line) = (
-            format!("{}-root", self.prefix),
-            format!("{}-line", self.prefix),
-        );
-        // All of it is new.
-        self.has_sign = false;
+        let root = format!("{}-root", self.prefix);
+        self.hangs = self.can_hang();
         let class = self.root_class();
         let purpose = self.purpose().map(str::to_owned);
         let role = match self.kind {
@@ -1313,29 +1372,66 @@ impl Field {
             .into_iter()
             .flatten()
             .collect::<Vec<_>>(),
-            |em| {
-                self.signs.clear();
-                self.draw_frame(em)?;
-                self.draw_signs(em, false)?;
-                self.draw_tokens(em, true)?;
-                let class = [Prop::val("class", self.line_class())];
-                if is_native {
-                    self.draw_native(em, true)?;
-                } else if self.editor.is_multiline {
-                    let scroll = format!("{}-scroll", self.prefix);
-                    let props = self.scroll();
-                    em.upsert_with("scroll-view", &scroll, &props, |em| {
-                        em.upsert_with("view", &line, &class, |em| self.lines(em, true))
-                    })?;
-                } else {
-                    em.upsert_with("view", &line, &class, |em| self.lines(em, true))?;
-                }
-                self.draw_signs(em, true)?;
-                self.draw_opener(em)?;
-                self.draw_search_sign(em)?;
-                self.status(em)
+            |em| match self.hangs {
+                true => self.pill(em),
+                false => self.inside(em),
             },
         )
+    }
+
+    fn pill<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        let class = [Prop::val("class", self.pill_class())];
+        em.upsert_with("view", &format!("{}-pill", self.prefix), &class, |em| {
+            self.inside(em)
+        })
+    }
+
+    /// What is in it, all of which is new
+    fn inside<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        self.has_sign = false;
+        self.signs.clear();
+        let line = format!("{}-line", self.prefix);
+        self.draw_frame(em)?;
+        self.draw_signs(em, false)?;
+        self.draw_tokens(em, true)?;
+        let class = [Prop::val("class", self.line_class())];
+        if self.is_native() {
+            self.draw_native(em, true)?;
+        } else if self.editor.is_multiline {
+            let scroll = format!("{}-scroll", self.prefix);
+            let props = self.scroll();
+            em.upsert_with("scroll-view", &scroll, &props, |em| {
+                em.upsert_with("view", &line, &class, |em| self.lines(em, true))
+            })?;
+        } else {
+            em.upsert_with("view", &line, &class, |em| self.lines(em, true))?;
+        }
+        self.draw_signs(em, true)?;
+        self.draw_opener(em)?;
+        self.draw_search_sign(em)?;
+        self.status(em)
+    }
+
+    /// The interface goes in another direction now, so it may hang down or not any more.
+    pub fn turn<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        let hangs = self.can_hang();
+        if std::mem::replace(&mut self.hangs, hangs) == hangs {
+            return Ok(());
+        }
+        let root = format!("{}-root", self.prefix);
+        let class = [Prop::val("class", self.root_class())];
+        let has_sign = self.has_sign;
+        em.patch_with("view", &root, &class, |em| {
+            if !hangs {
+                em.destroy("view", &format!("{}-pill", self.prefix))?;
+                return self.inside(em);
+            }
+            em.destroy("view", &format!("{}-line", self.prefix))?;
+            if has_sign {
+                em.destroy("icon", &format!("{}-sign", self.prefix))?;
+            }
+            self.pill(em)
+        })
     }
 
     /// Change what is shown to what it should be.
@@ -1357,6 +1453,14 @@ impl Field {
             });
         }
         let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
+        if self.hangs {
+            em.patch("view", &root, &[class, autofocus])?;
+            let class = [Prop::val("class", self.pill_class())];
+            em.patch_with("view", &format!("{}-pill", self.prefix), &class, |em| {
+                self.draw_search_sign(em)
+            })?;
+            return em.patch_with("view", &line, &[] as &[Prop], |em| self.lines(em, false));
+        }
         let mut props = vec![class, autofocus];
         if self.form.is_some() || self.has_flag("required") {
             props.push(match self.looks_wrong() {

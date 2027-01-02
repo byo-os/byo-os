@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "ᠵᠢᠷᠤᠭ᠂ {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} ᠪᠠ ᠪᠤᠰᠤᠳ {count} ᠵᠦᠢᠯ"
+msgstr[1] "{name} ᠪᠠ ᠪᠤᠰᠤᠳ {count} ᠵᠦᠢᠯ"
+
+#. Files that were copied
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠᠰᠠ {count}"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠠᠢ ᠲᠧᠺᠰᠲ"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠡᠴᠡ ᠬᠠᠢᠬᠤ"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠨ ᠨᠠᠭᠠᠬᠤ"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "ᠥᠩᠭᠡ"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ (ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ᠃ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ ᠪᠣᠯ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ ᠳᠡᠬᠢ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠣᠪᠶᠣᠭ᠎ᠠᠴᠠ 《ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"

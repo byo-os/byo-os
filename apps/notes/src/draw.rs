@@ -180,10 +180,7 @@ fn sidebar(page: &mut Page) {
     };
     // The other one has the route.
     split::split_below_at(page, APP, 200, split::Route::Private, folders, |page| {
-        let notes = [
-            val("class", "w-full h-full flex-col"),
-            val("events", "pointerdown"),
-        ];
+        let notes = [val("class", split::LIST_AREA), val("events", "pointerdown")];
         page.put_with("view", "notes-box", &notes, |page| {
             page.view("head", HEAD, |_| ());
             page.view("notes-rest", "relative w-full flex-1 min-h-0", |page| {
@@ -211,7 +208,7 @@ fn swipe() -> Prop {
 }
 
 /// What is above the list if there is space for the folders next to it
-const HEAD: &str = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
+const HEAD: &str = split::LIST_HEAD;
 
 fn head_class(notes: &Notes) -> &'static str {
     match (notes.is_stepping(), notes.is_narrow() || can_empty(notes)) {

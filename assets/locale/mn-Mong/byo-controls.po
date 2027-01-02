@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "ᠵᠠᠢ"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "ᠤᠶᠠᠨ ᠬᠠᠲᠠᠨ ᠵᠠᠢ"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠴᠢ"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠪᠠ ᠲᠧᠺᠰᠲ"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠴᠢᠷᠬᠦᠵᠦ ᠨᠡᠮᠡᠬᠦ᠂ ᠭᠠᠳᠠᠭᠰᠢ ᠴᠢᠷᠬᠦᠵᠦ ᠬᠠᠰᠤᠬᠤ᠃"
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠨᠠᠷᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠤᠭᠳᠠᠭᠰᠠᠨ"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠄ {name}"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ ᠬᠠᠢᠬᠤ"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠭᠠᠬᠤ"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠲᠠᠯ᠎ᠠ᠎ᠶᠢᠨ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠭᠠᠬᠤ"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ᠎ᠶᠢ ᠪᠣᠯᠢᠬᠤ"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢᠨ ᠳᠠᠭᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠰᠢᠨ᠎ᠡ ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "ᠪᠦᠬᠦ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "ᠪᠤᠰᠤᠳ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠭᠠᠬᠤ"

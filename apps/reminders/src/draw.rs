@@ -272,7 +272,7 @@ pub fn translate(page: &mut Page) {
 }
 
 fn content(page: &mut Page) {
-    page.view("sheet", "w-full h-full flex-col", |page| {
+    page.view("sheet", "w-full h-full flex-col flow-auto", |page| {
         page.view("head", HEAD, |_| ());
         page.view("entry", ENTRY, |_| ());
         page.view("stage", "relative w-full flex-1 min-h-0", |page| {

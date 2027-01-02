@@ -1,6 +1,7 @@
 //! Which symbols of different libraries mean the same, by their names: SF Symbols (`sf:`), Material Symbols (`md:`), Segoe Fluent
 //! Icons (`fluent:`) and those of freedesktop.org (`fd:`). There are only names here, no drawings. See `services/icons/ICONS.md`.
 
+pub mod mirrored;
 mod same;
 
 use std::borrow::Cow;

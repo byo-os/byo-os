@@ -42,6 +42,8 @@ pub struct Menus {
     looping: Cell<Option<NodeId>>,
     /// Which one is open, if it isn't in a bar
     open: Cell<Option<NodeId>>,
+    /// They go from right to left.
+    pub is_rtl: Cell<bool>,
     /// They are dark, which not every Windows can do.
     is_dark: Cell<bool>,
 }
@@ -120,7 +122,7 @@ fn text(props: Props) -> String {
 }
 
 impl RowLook {
-    fn of(item: &MenuItem) -> Self {
+    fn of(item: &MenuItem, is_rtl: bool) -> Self {
         let props = Props(&item.props);
         let mut state = MFS_ENABLED;
         if props.has("disabled") {
@@ -133,8 +135,16 @@ impl RowLook {
             text: text(props),
             kind: match props.get("type") {
                 Some("separator") => MFT_SEPARATOR,
-                Some("radio") => MFT_RADIOCHECK,
-                _ => MFT_STRING,
+                // The bar begins at the right with that, and menus open to the left.
+                kind => {
+                    let order = if is_rtl { MFT_RIGHTORDER } else { MFT_STRING };
+                    order
+                        | if kind == Some("radio") {
+                            MFT_RADIOCHECK
+                        } else {
+                            MFT_STRING
+                        }
+                }
             },
             state,
         }
@@ -186,7 +196,13 @@ impl List {
     }
 
     /// Have exactly these items. Says whether any of this level is different.
-    fn fill(&mut self, items: &[MenuItem], numbers: &mut Numbers, old: &mut Vec<HMENU>) -> bool {
+    fn fill(
+        &mut self,
+        items: &[MenuItem],
+        is_rtl: bool,
+        numbers: &mut Numbers,
+        old: &mut Vec<HMENU>,
+    ) -> bool {
         let mut is_different = false;
         if items.is_empty() {
             self.set_blank(true);
@@ -203,7 +219,7 @@ impl List {
             }
         }
         for (at, item) in items.iter().enumerate() {
-            let look = RowLook::of(item);
+            let look = RowLook::of(item, is_rtl);
             let rest = self.rows.get(at..).unwrap_or_default();
             match rest.iter().position(|row| row.id == item.id) {
                 Some(0) => is_different |= self.change(at, look),
@@ -228,7 +244,7 @@ impl List {
                 }
             }
             if let Some(inner) = &mut self.rows[at].inner {
-                inner.fill(&item.items, numbers, old);
+                inner.fill(&item.items, is_rtl, numbers, old);
             }
         }
         if !items.is_empty() {
@@ -426,7 +442,9 @@ impl Host {
                         (true, free.insert(one))
                     }
                 };
-                let is_different = one.list.fill(&menu.items, numbers, old);
+                let is_different =
+                    one.list
+                        .fill(&menu.items, self.menus.is_rtl.get(), numbers, old);
                 if one.is_bar {
                     windows.entry(one.window).or_insert(false);
                     *windows.entry(menu.window).or_insert(false) |= is_different;
@@ -518,7 +536,11 @@ impl Host {
                 true => TPM_RIGHTBUTTON,
                 false => TPM_VERTICAL,
             };
-            let flags = (TPM_RETURNCMD | how).0;
+            let (side, x) = match self.menus.is_rtl.get() {
+                true => (TPM_LAYOUTRTL | TPM_RIGHTALIGN, at.right),
+                false => (TPM_LEFTALIGN, at.left),
+            };
+            let flags = (TPM_RETURNCMD | how | side).0;
             let exclude = (!is_point).then_some(exclude);
             let was_modal = self.is_modal.replace(true);
             self.menus.open.set(Some(id));
@@ -526,7 +548,7 @@ impl Host {
             let chosen = unsafe {
                 // The menu gets the release of the button, so the engine has to hear now that it is up.
                 let _ = ReleaseCapture();
-                TrackPopupMenuEx(menu, flags, at.left, at.bottom, window, exclude).0
+                TrackPopupMenuEx(menu, flags, x, at.bottom, window, exclude).0
             };
             self.menus.open.set(None);
             self.is_modal.set(was_modal);
@@ -891,7 +913,7 @@ mod tests {
         );
         assert_eq!(text(Props(&new.props)), "Cut && Paste\tCtrl+X");
         let radio = item(1, &[("type", "radio"), ("disabled", "true")], vec![]);
-        let look = RowLook::of(&radio);
+        let look = RowLook::of(&radio, false);
         assert_eq!((look.kind, look.state), (MFT_RADIOCHECK, MFS_DISABLED));
     }
 
@@ -899,23 +921,28 @@ mod tests {
     fn only_what_is_different_changes() {
         let (mut numbers, mut old) = (Numbers::default(), Vec::new());
         let mut list = List::new(false).unwrap();
-        list.fill(&[], &mut numbers, &mut old);
+        list.fill(&[], false, &mut numbers, &mut old);
         assert_eq!(numbers_in(list.handle), [0]);
         let plain = |id| item(id, &[("label", "A")], vec![]);
         let more = |items| item(3, &[("label", "More"), ("submenu", "")], items);
-        list.fill(&[plain(1), plain(2), more(vec![])], &mut numbers, &mut old);
+        list.fill(
+            &[plain(1), plain(2), more(vec![])],
+            false,
+            &mut numbers,
+            &mut old,
+        );
         assert_eq!(numbers_in(list.handle), [1, 2, 3]);
         let inner = list.rows[2].inner.as_ref().unwrap().handle;
         assert_eq!(list.holder(inner), Some(3));
         let next = [more(vec![plain(4)]), plain(5), plain(1)];
-        assert!(list.fill(&next, &mut numbers, &mut old));
+        assert!(list.fill(&next, false, &mut numbers, &mut old));
         // The same items keep their numbers (4 is in the menu of the first one), and the menu in one of them stays.
         assert_eq!(numbers_in(list.handle), [3, 5, 1]);
         assert_eq!(list.rows[0].inner.as_ref().unwrap().handle, inner);
         assert_eq!(numbers_in(inner).len(), 1);
-        assert!(!list.fill(&next, &mut numbers, &mut old));
+        assert!(!list.fill(&next, false, &mut numbers, &mut old));
         assert!(old.is_empty());
-        list.fill(&[plain(3)], &mut numbers, &mut old);
+        list.fill(&[plain(3)], false, &mut numbers, &mut old);
         assert_eq!(old, [inner]);
         assert_eq!(numbers.known.len(), 1);
         old.push(list.handle);

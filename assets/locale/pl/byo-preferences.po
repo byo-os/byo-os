@@ -3601,6 +3601,26 @@ msgstr "ustawienia regionalne tłumaczenie przetłumacz"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Brakujące teksty"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "język tłumaczenie niepełne zastępczy"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Układ pionowy (beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "mongolski kolumny kierunek"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "Język systemu"
 
@@ -5320,6 +5340,14 @@ msgid "Add language"
 msgstr "Dodaj język"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Automatycznie ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Data i godzina"
 
@@ -5377,12 +5405,20 @@ msgid "Same as system ({language})"
 msgstr "Taki jak systemu ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Zmiany zadziałają po następnym zalogowaniu"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Tłumaczenie jest niepełne i nie sprawdziły go osoby czytające w tym języku. Pozostałe teksty są w tym języku"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Dla języków pisanych od góry do dołu, takich jak mongolski. Niektóre aplikacje nie są jeszcze na to gotowe"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Zależnie od języka"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Zmiany zadziałają po następnym zalogowaniu"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5841,6 +5877,10 @@ msgstr "Kolor logo"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Zegar"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Układ pionowy"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

@@ -1,0 +1,144 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "ᠠᠩᠬᠠᠨ ᠵᠡᠷᠭᠡ"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "ᠳᠤᠮᠳᠠ ᠵᠡᠷᠭᠡ"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "ᠳᠡᠭᠡᠳᠦ ᠵᠡᠷᠭᠡ"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "ᠠᠰᠠᠭᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠠᠢᠨ ᠴᠠᠭ…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "ᠬᠡᠷᠬᠢᠨ ᠲᠣᠭᠯᠠᠬᠤ ᠪᠤᠢ"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#. What a button does: put a flag on a cell
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Flag"
+msgstr "ᠲᠤᠭ"
+
+#. What a button does: start a new game. It has to be short.
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "New"
+msgstr "ᠰᠢᠨ᠎ᠡ"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "ᠮᠢᠨᠠ᠎ᠲᠠᠢ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "ᠲᠦᠪᠰᠢᠨ"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠠᠢᠨ ᠴᠠᠭ"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level} ({count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋)᠃ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+msgstr[1] "{level} ({count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋)᠃ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠠᠢᠨ ᠴᠠᠭ"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠲᠣᠭᠯᠠᠭᠴᠢ"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "ᠥᠨᠳᠥᠷ"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "ᠥᠷᠭᠡᠨ"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "ᠮᠢᠨᠠ"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+msgstr[1] "{count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "ᠮᠢᠨᠠ ᠦᠭᠡᠢ ᠪᠦᠭᠦᠳᠡ ᠨᠢᠳᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃ ᠲᠣᠭ᠎ᠠ ᠨᠢ ᠲᠡᠭᠦᠨ᠎ᠢ ᠲᠣᠢᠷᠣᠭᠰᠠᠨ ᠨᠠᠢᠮᠠᠨ ᠨᠢᠳᠦᠨ᠎ᠳᠦ ᠬᠡᠳᠦᠨ ᠮᠢᠨᠠ ᠪᠠᠢᠬᠤ᠎ᠶᠢ ᠵᠢᠭᠠᠨ᠎ᠠ᠃ ᠠᠩᠬᠠᠨ᠎ᠤ ᠨᠢᠳᠦ ᠶᠠᠮᠠᠭᠲᠠ ᠠᠶᠤᠯ ᠦᠭᠡᠢ᠃"
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "ᠨᠢᠳᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠲᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃ ᠮᠢᠨᠠ᠎ᠲᠠᠢ ᠭᠡᠵᠦ ᠪᠣᠳᠣᠭᠰᠠᠨ ᠨᠢᠳᠦᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠷᠠᠭᠤᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠲᠣᠪᠴᠢᠳᠠᠪᠠᠯ ᠲᠤᠭ ᠲᠠᠯᠪᠢᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠣᠪᠴᠢᠳᠠᠪᠠᠯ ᠠᠰᠠᠭᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠡᠮᠳᠡᠭ ᠪᠣᠯᠣᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ ᠠᠷᠢᠯᠤᠨ᠎ᠠ᠃ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ ᠳᠡᠭᠡᠷ᠎ᠡ Ctrl ᠪᠤᠶᠤ ⌘ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠵᠤ ᠲᠣᠪᠴᠢᠳᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "ᠲᠣᠭᠠᠨ᠎ᠤ ᠡᠷᠭᠢᠨ ᠲᠣᠢᠷᠣᠨ᠎ᠳᠤ ᠲᠡᠭᠦᠨ᠎ᠲᠡᠢ ᠠᠳᠠᠯᠢ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠤᠭ ᠪᠠᠢᠪᠠᠯ ᠪᠤᠰᠤᠳ ᠨᠢᠳᠦ᠎ᠶᠢ ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠲᠣᠭ᠎ᠠ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠬᠣᠶᠠᠷ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠬᠠᠮᠲᠤ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠳᠤᠮᠳᠠᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠲᠣᠪᠴᠢᠳᠠᠬᠤ᠂ Shift ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠵᠤ ᠲᠣᠪᠴᠢᠳᠠᠬᠤ᠂ ᠬᠣᠣᠰ ᠲᠣᠪᠴᠢᠳᠠᠬᠤ ᠠᠷᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃ ᠲᠤᠭ ᠪᠤᠷᠤᠭᠤ ᠪᠣᠯ ᠲᠠ ᠬᠣᠵᠢᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ᠄ ᠨᠢᠳᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠲᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃ ᠲᠣᠭᠠᠨ᠎ᠤ ᠡᠷᠭᠢᠨ ᠲᠣᠢᠷᠣᠨ᠎ᠤ ᠨᠢᠳᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃ ᠲᠤᠭ ᠲᠠᠯᠪᠢᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠳᠦ᠎ᠶᠢ ᠤᠳᠠᠭᠠᠨ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "ᠵᠡᠭᠦᠨ ᠲᠣᠭᠠᠯᠠᠭᠤᠷ ᠲᠤᠭ ᠲᠠᠯᠪᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠮᠢᠨᠠ᠎ᠶᠢᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠪᠠᠷᠠᠭᠤᠨ ᠲᠣᠭᠠᠯᠠᠭᠤᠷ ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠰᠢᠨ᠎ᠡ ᠲᠣᠭᠯᠠᠭᠠᠮ ᠡᠬᠢᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠄ ᠰᠢᠯᠵᠢᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠰᠤᠮᠤᠲᠤ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃ ᠵᠠᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠪᠴᠢ ᠪᠤᠶᠤ Enter ᠨᠢ ᠨᠢᠳᠦ᠎ᠶᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠲᠣᠭᠠᠨ᠎ᠤ ᠡᠷᠭᠢᠨ ᠲᠣᠢᠷᠣᠨ᠎ᠤ ᠪᠦᠬᠦ ᠨᠢᠳᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠨ᠎ᠡ᠃ F ᠨᠢ ᠲᠤᠭ ᠲᠠᠯᠪᠢᠨ᠎ᠠ᠃ F2 ᠨᠢ ᠰᠢᠨ᠎ᠡ ᠲᠣᠭᠯᠠᠭᠠᠮ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃"
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "ᠠᠰᠠᠭᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "ᠲᠠ ᠪᠠᠲᠤᠲᠠᠢ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ ᠨᠢᠳᠦᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ"

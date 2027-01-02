@@ -166,6 +166,9 @@ pixels: that takes `?screenshot`.
 
 - What [others show](#pictures-of-views) becomes a group for as long as they do, with everything that is in it, even next to the
   screen. Its camera goes before all others, and then `mirror.rs` makes the average of what it has drawn for each of them.
+- Planes are drawn from the back to the front, by how far away the middle of each is (`order` and `translate-z`) and its
+  `depth-bias`. Of those that are as far away as each other, the later one is in front. `src/render/stack.rs` tells Bevy where
+  they are in each frame, and `planes` in `src/software/collect.rs` does the same without a GPU.
 - Shadows are blurred before the pass of the parent, from the group's texture. The stand-in is
   as large as the group with its shadow.
 

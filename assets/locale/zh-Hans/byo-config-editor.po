@@ -1280,6 +1280,10 @@ msgid "Recently opened files."
 msgstr "最近打开的文件。"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "文字是横排还是竖排。“auto”表示跟随文本。"
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "新窗口的视图。"
 
@@ -1822,6 +1826,10 @@ msgstr "建议的货币，例如“EUR”。“auto”表示跟随地区。"
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "应用的语言，首选语言在前，例如“pt-BR en”。如果未设定，则为系统语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "App 是否从上到下布局，此功能为测试版。“auto”会跟随语言，例如蒙古语。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

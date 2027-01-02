@@ -3594,6 +3594,26 @@ msgstr "språkområde översättning översätta"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Texter som saknas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "språk översättning ofullständig ersättning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Vertikal layout (beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "mongoliska kolumner riktning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "Systemets språk"
 
@@ -5307,6 +5327,14 @@ msgid "Add language"
 msgstr "Lägg till språk"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Automatiskt ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Datum och tid"
 
@@ -5364,12 +5392,20 @@ msgid "Same as system ({language})"
 msgstr "Samma som systemet ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Ändringarna börjar gälla nästa gång du loggar in"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Översättningen är inte fullständig och har inte granskats av personer som läser språket. Allt annat visas på det här språket"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "För språk som skrivs uppifrån och ned, till exempel mongoliska. Vissa appar är inte redo för det än"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Baserat på språk"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Ändringarna börjar gälla nästa gång du loggar in"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5828,6 +5864,10 @@ msgstr "Logotypens färg"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Klocka"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Vertikal layout"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

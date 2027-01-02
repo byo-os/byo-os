@@ -1,0 +1,731 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "《{name}》 ᠪᠣᠯ QCOW2 ᠬᠡᠯᠪᠡᠷᠢ᠎ᠲᠡᠢ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠢᠰᠢ᠃"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ ᠥᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠰᠢᠲᠦᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "ᠡᠢᠮᠦ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠬᠡᠳᠦᠨ ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠢᠭᠡ᠎ᠶᠢ ᠨᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠮᠠᠰᠢᠨ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "ᠡᠨᠡ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠥᠭᠡᠷ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠰᠢᠲᠦᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "《{format}》 ᠬᠡᠯᠪᠡᠷᠢ᠎ᠲᠡᠢ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "ᠰᠢᠯᠲᠠᠭᠠᠨ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠮᠠᠰᠢᠨ…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠬᠦ…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "ᠮᠠᠰᠢᠨ"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "ᠮᠠᠰᠢᠨ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠰᠣᠩᠭᠣᠬᠤ…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠭᠠᠷᠭᠠᠬᠤ"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ ᠠᠪᠬᠤ…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Ctrl+Alt+Delete ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠮᠠᠰᠢᠨ"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "ᠮᠠᠰᠢᠨ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "ᠮᠠᠰᠢᠨ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "ᠮᠠᠰᠢᠨ ᠦᠭᠡᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "ᠮᠠᠰᠢᠨ ᠪᠠᠢᠭᠤᠯᠬᠤ᠂ ᠡᠰᠡᠪᠡᠯ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠡᠨᠳᠡ ᠲᠠᠯᠪᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "ᠡᠨᠡ ᠮᠠᠰᠢᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠴᠥᠯᠥᠭᠡᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ {keys} ᠳᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠨᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "ᠡᠨᠡ ᠮᠠᠰᠢᠨ᠎ᠤ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠲᠥᠷᠥᠯ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠥᠭᠡᠷ᠎ᠡ ᠲᠤᠯᠠ ᠤᠳᠠᠭᠠᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "ᠡᠨᠡ ᠮᠠᠰᠢᠨ ᠤᠳᠠᠭᠠᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "ᠡᠨᠡ ᠮᠠᠰᠢᠨ᠎ᠢ ᠶᠠᠪᠤᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ {arch} ᠪᠦᠲᠦᠴᠡ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ QEMU ᠤᠭᠰᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠤᠳᠠᠭ᠎ᠠ ᠡᠬᠢᠯᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠦᠴᠦᠨ᠎ᠲᠡᠢ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠬᠥᠳᠡᠯᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ ᠨᠢ ᠪᠠᠢᠭ᠎ᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠨ᠎ᠠ"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "ᠪᠦᠲᠦᠴᠡ"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠰᠢᠰᠲ᠋ᠧᠮ ᠶᠡᠷᠦ᠎ᠳᠦ ᠵᠥᠪᠬᠡᠨ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠷ ᠡᠬᠢᠯᠡᠳᠡᠭ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr ""
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "ᠥᠨᠳᠥᠷ ᠢᠯᠭᠠᠮᠵᠢ᠎ᠲᠠᠢ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠢᠯᠡᠭᠦᠦ ᠲᠣᠳᠠ᠂ ᠭᠡᠪᠡᠴᠦ ᠤᠳᠠᠭᠠᠨ"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "ᠪᠦᠷᠢᠨ ᠢᠯᠭᠠᠮᠵᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}᠂ {used} ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "ᠦᠰᠦᠷᠴᠦ ᠭᠠᠷᠬᠤ"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠭᠤᠯᠤᠨ᠎ᠠ᠂ ᠬᠠᠷᠢᠨ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠲᠤ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠠᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠦᠵᠦᠭᠦᠷ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠮᠠᠰᠢᠨ᠎ᠤ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠦᠵᠦᠭᠦᠷ᠃ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "ᠳᠠᠮᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠵᠦᠭᠦᠷ"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠯᠲᠠ"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠳᠤ spice-vdagent ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ QEMU ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "/mnt ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠮᠠᠰᠢᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠡᠨᠡ ᠵᠠᠷᠯᠢᠭ᠎ᠢ ᠶᠠᠪᠤᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠄ {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "ᠬᠣᠭᠣᠰᠣᠨ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "ISO ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠰᠢᠰᠲ᠋ᠧᠮ ᠤᠭᠰᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "ᠨᠢᠭᠡᠨᠲᠡ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠲᠡᠢ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠬᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠡᠬᠢ ᠳ᠋ᠢᠰᠺ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠦᠭᠡᠢ ᠮᠠᠰᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠰᠠᠶᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠷᠣᠨ ᠵᠠᠢ ᠡᠵᠡᠯᠡᠨ᠎ᠡ"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ TPM ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠡᠳᠡᠭᠡᠷ ᠮᠠᠰᠢᠨ᠎ᠳᠤ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ ᠠᠪᠬᠤ"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "ᠲᠠ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠡᠨᠡ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠮᠠᠰᠢᠨ᠎ᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠪᠠᠯ ᠰᠠᠢᠨ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ᠎ᠤ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ ᠲᠡᠷᠡ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠣᠷᠣᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠬᠣᠢᠰᠢᠬᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ GB᠎ᠢᠶᠠᠷ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠮᠠᠰᠢᠨ᠎ᠤ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠰᠢᠰᠲ᠋ᠧᠮ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢᠶᠡᠨ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ (GB)"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ᠎ᠢ ᠠᠯᠪᠠᠳᠠᠨ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠴᠠᠬᠢᠯᠭᠠᠨ᠎ᠤ ᠤᠲᠠᠰᠤ᠎ᠶᠢ ᠰᠤᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ᠃ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠠᠵᠢᠯ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ᠎ᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠠᠵᠢᠯ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠬᠦ ᠦᠦ?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠪᠣᠯᠣᠨ ᠪᠦᠬᠦ ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ ᠨᠢ ᠬᠠᠮᠲᠤ ᠣᠷᠣᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠭᠠᠷ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "{count} ᠮᠠᠰᠢᠨ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠭᠠᠷ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠦ?"
+msgstr[1] "{count} ᠮᠠᠰᠢᠨ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠭᠠᠷ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠭᠠᠷ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠮᠠᠰᠢᠨ 《ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠳᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "ᠨᠢᠭᠡᠨᠲᠡ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr ""
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "QEMU᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "QEMU᠎ᠲᠠᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ {port} ᠦᠵᠦᠭᠦᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠨᠢ ᠥᠭᠡᠷ᠎ᠡ ᠫᠷᠣᠭᠷᠠᠮ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "ᠰᠤᠯᠠ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel ᠪᠤᠶᠤ AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ 《{key}》 ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠪᠣᠯᠬᠤ ᠤᠳᠬ᠎ᠠ᠄ {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ 《{key}》 ᠨᠢ ᠨᠢᠭᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠠᠢᠭ᠎ᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ 《{key}》 ᠨᠢ {list} ᠮᠡᠲᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ 《{key}》 ᠨᠢ ᠲᠧᠺᠰᠲ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ 《{key}》 ᠨᠢ true ᠪᠤᠶᠤ false ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ 《{key}》 ᠨᠢ {least}–{most} ᠬᠣᠭᠣᠷᠣᠨᠳᠣᠬᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ 《{key}》 ᠨᠢ ᠪᠦᠷᠢᠨ ᠵᠠᠮ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "《{file}》 ᠹᠠᠢᠯ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "ᠮᠠᠰᠢᠨ"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠤᠨᠲᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ 《ᠮᠠᠰᠢᠨ》 ᠲᠣᠪᠶᠣᠭ᠎ᠠᠴᠠ 《ᠠᠯᠪᠠᠳᠠᠨ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "ᠵᠠᠷᠢᠮ ᠮᠠᠰᠢᠨ ᠬᠠᠷᠠᠬᠠᠨ ᠤᠨᠲᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠭᠡᠨᠡᠳᠲᠡ ᠵᠣᠭᠰᠣᠪᠠ᠄ {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠮᠠᠰᠢᠨ ᠤᠨᠲᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "ᠮᠠᠰᠢᠨ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ QEMU ᠤᠭᠰᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "《{name}》 ᠪᠣᠯ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠢᠰᠢ᠃"
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠣᠳᠣᠬᠢ᠎ᠠᠴᠠ ᠶᠡᠬᠡ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠦᠵᠦᠭᠦᠷ ᠪᠦᠷᠢ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "《{text}》 ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠦᠵᠦᠭᠦᠷ᠎ᠢ 《2222:22》 ᠪᠤᠶᠤ 《5353:53/udp》 ᠭᠡᠬᠦ ᠮᠡᠲᠦ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr ""
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "《{path}》 ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠬᠣᠷ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr ""
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠭᠠᠷᠭᠠᠬᠤ ᠪᠤᠶᠤ ᠥᠭᠡᠷ᠎ᠡ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "《{path}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠤ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠮᠠᠰᠢᠨ᠎ᠤ ᠠᠶᠠᠳᠠᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠮᠠᠰᠢᠨ᠎ᠲᠠᠢ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠬᠠᠭᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠨ᠎ᠠ"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "ᠮᠠᠰᠢᠨ᠎ᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠨ᠎ᠠ"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "⌘ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠮᠠᠰᠢᠨ᠎ᠳᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Command ᠪᠤᠶᠤ Windows ᠳᠠᠷᠤᠪᠴᠢ"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "《{path}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr ""
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ KVM ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ 《kvm》 ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠨᠡᠮᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr ""

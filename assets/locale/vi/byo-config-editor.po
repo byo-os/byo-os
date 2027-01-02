@@ -1280,6 +1280,10 @@ msgid "Recently opened files."
 msgstr "Các tệp được mở gần đây."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Văn bản theo chiều ngang hay dọc. “auto” theo văn bản."
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "Chế độ xem của cửa sổ mới."
 
@@ -1822,6 +1826,10 @@ msgstr "Đơn vị tiền tệ được gợi ý, chẳng hạn “EUR”. “au
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "Các ngôn ngữ của ứng dụng, ưu tiên nhất đứng đầu, chẳng hạn “pt-BR en”. Nếu không đặt, dùng ngôn ngữ của hệ thống."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Ứng dụng có được bố trí từ trên xuống dưới hay không, hiện là bản beta. “auto” theo ngôn ngữ, chẳng hạn như tiếng Mông Cổ."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

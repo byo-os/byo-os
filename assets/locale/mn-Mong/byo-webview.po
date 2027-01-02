@@ -1,0 +1,190 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠺᠠᠮᠧᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠴᠢᠳᠠᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢᠨ ᠵᠠᠩᠭᠢ"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "{site} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "ᠥᠩᠭᠡ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "ᠴᠠᠭ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "ᠰᠠᠷ᠎ᠠ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "ᠭᠠᠷᠠᠭ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠢᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "ᠪᠤᠰᠤᠳ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠲᠤ ᠨᠥᠯᠥᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+#. A button that stays on the page without closing it
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "ᠦᠯᠡᠳᠡᠬᠦ"
+
+#: services/webview/src/asks.rs
+msgctxt "page"
+msgid "Leave"
+msgstr "ᠭᠠᠷᠬᠤ"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠡᠬᠢ᠄ {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ᠄ {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "ᠳᠡᠮᠵᠢᠳᠡᠭ ᠹᠠᠢᠯ"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ {site} ᠤᠷᠤᠭᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠡᠨᠳᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ 《{words}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠬᠤ"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠦᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠬᠡᠳᠦᠨ ᠤᠳᠠᠭ᠎ᠠ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠢ ᠡᠨᠳᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠯ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ᠎ᠶᠢ ᠰᠤᠷᠬᠤ"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ᠎ᠶᠢ ᠲᠣᠭᠤᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠲᠧᠺᠰᠲ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "ᠲᠧᠺᠰᠲ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"

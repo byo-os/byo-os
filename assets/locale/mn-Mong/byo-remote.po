@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "《{name}》 ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠦᠵᠦᠭᠦᠷ ᠪᠣᠯᠣᠨ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠶᠠᠮᠠᠷ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠲᠡᠢ ᠪᠣᠯᠬᠤ᠎ᠪᠠᠨ ᠮᠡᠳᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "《{system}》 ᠭᠡᠬᠦ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠨᠳᠡ ᠪᠦᠲᠦᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ Rust ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠲᠡᠨᠳᠡ ᠴᠤ ᠪᠦᠲᠦᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠲᠦᠭᠡᠭᠰᠡᠨ ᠪᠣᠯᠪᠠᠴᠤ ᠲᠡᠨᠳᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠠᠩᠭᠠᠯᠲᠠᠲᠠᠢ ᠣᠷᠣᠨ ᠵᠠᠢ ᠪᠤᠢ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ~/.local/bin ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠣᠯᠪᠠᠴᠤ ᠲᠡᠨᠳᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "ᠡᠬᠢ ᠺᠣᠳ᠋᠎ᠢ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ~/.local/bin ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠹᠠᠢᠯ ᠬᠢᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "ᠪᠤᠷᠤᠭᠤ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠢᠯᠡᠭᠡᠪᠡ"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "macOS ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠵᠥᠪᠬᠡᠨ Mac ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠪᠦᠲᠦᠭᠡᠬᠦ᠎ᠳᠦ Rust ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "ᠡᠬᠢ ᠺᠣᠳ᠋᠎ᠢ ᠪᠢᠴᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ Rust {system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ {target} ᠭᠡᠬᠦ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Rust᠎ᠦᠨ {target} ᠭᠡᠬᠦ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠳᠠᠷᠤᠢ ᠲᠠᠰᠤᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "ᠲᠡᠨᠳᠡᠬᠢ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠲᠡᠨᠳᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠲᠡᠢ ᠬᠠᠮᠲᠤ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "ᠬᠣᠶᠠᠷ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠦᠨ ᠲᠤᠬᠠᠢ ᠮᠡᠳᠡᠭᠡ ᠲᠣᠬᠢᠷᠠᠯᠴᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠠᠭ ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠡᠮᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "《{name}》 ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "《{computer}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ᠂ BYO/OS᠎ᠲᠡᠢ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠦ ᠲᠤᠯᠠ rustup ᠨᠢ Rust ᠲᠥᠰᠦᠯ᠎ᠡᠴᠡ {target} ᠭᠡᠬᠦ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ᠃"
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠪᠦᠲᠦᠭᠡᠬᠦ᠎ᠳᠦ Rust᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} 《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ Rust ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠲᠡᠨᠳᠡ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠬᠢ ᠺᠣᠳ᠋᠎ᠢ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠠᠭᠤᠯᠵᠤ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠬᠠᠰᠤᠨ᠎ᠠ᠃"
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ 《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠲᠦᠭᠡᠬᠦ ᠦᠦ?"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "ᠪᠦᠷᠢᠯᠳᠦᠭᠦᠯᠬᠦ"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/config ᠹᠠᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "office.example.com ᠪᠤᠶᠤ ana@office.example.com ᠮᠡᠲᠦ ᠬᠠᠶᠢᠭ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "ᠦᠵᠦᠭᠦᠷ ᠨᠢ 1᠎ᠡᠴᠡ 65535 ᠬᠦᠷᠲᠡᠯᠡᠬᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ 《ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ》᠎ᠡᠴᠡ ᠬᠠᠰᠤᠭᠰᠠᠨ᠃"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "《{computer}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ 《{app}》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠠᠩᠬ᠎ᠠ ᠤᠳᠠᠭ᠎ᠠ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ {kind} ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠦᠨ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ 《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ᠎ᠲᠡᠢ ᠠᠳᠠᠯᠢ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃ ᠠᠳᠠᠯᠢ ᠪᠤᠰᠤ ᠪᠣᠯ ᠬᠡᠨ ᠨᠢᠭᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠤᠯᠠᠭᠠᠢᠯᠠᠨ ᠰᠣᠨᠣᠰᠵᠤ ᠪᠠᠢᠬᠤ ᠪᠣᠯᠣᠮᠵᠢᠲᠠᠢ᠃\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠢᠲᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "ᠢᠲᠡᠭᠡᠬᠦ"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠡᠨᠡ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ 《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠩ ᠣᠯᠠᠨ ᠮᠡᠳᠡᠭᠡ ᠱᠠᠭᠠᠷᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "《{computer}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ 《{app}》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠨ᠎ᠡ᠄\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠰᠠᠨᠠᠮᠰᠠᠷ ᠦᠭᠡᠢ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠢᠯᠡᠭᠡᠪᠡ"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ OpenSSH ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "《{address}》 ᠬᠠᠶᠢᠭ᠎ᠲᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "《{name}》 ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃ ᠲᠡᠨᠳᠡ SSH ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠤᠢ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠭᠣᠣᠯ ᠮᠠᠰᠢᠨ᠎ᠤ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠪᠡ᠃ ᠬᠡᠨ ᠨᠢᠭᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠤᠯᠠᠭᠠᠢᠯᠠᠨ ᠰᠣᠨᠣᠰᠵᠤ ᠪᠠᠢᠬᠤ ᠪᠣᠯᠣᠮᠵᠢᠲᠠᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠰᠢᠨ᠎ᠡ᠎ᠪᠡᠷ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠬᠤ ᠪᠣᠯᠣᠮᠵᠢᠲᠠᠢ᠃ ᠬᠡᠷᠪᠡ ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠠᠢᠭᠰᠠᠨ ᠪᠣᠯ ᠬᠠᠭᠤᠴᠢᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ~/.ssh/known_hosts ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠭᠠᠷᠤᠯ᠎ᠢ ᠪᠠᠲᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠂ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠶᠤ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "《{name}》 ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠤᠶᠤ ᠤᠨᠲᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "《{name}》 ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ 《ᠦᠵᠦᠭᠦᠷ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠹᠠᠢᠯ》 ᠭᠡᠬᠦ ᠭᠠᠵᠠᠷ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠡᠨ ᠴᠤ ᠬᠠᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "《{name}》 ᠣᠨᠢᠰᠤᠯᠠᠭᠠᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ》᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ SSH ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠨᠳᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ > ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠲᠦ OpenSSH ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ SSH ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "x86-64 ᠳᠡᠭᠡᠷᠡᠬᠢ Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "64 ᠪᠢᠲ᠎ᠦᠨ ARM ᠳᠡᠭᠡᠷᠡᠬᠢ Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "32 ᠪᠢᠲ᠎ᠦᠨ ARM ᠳᠡᠭᠡᠷᠡᠬᠢ Linux"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "Intel ᠳᠡᠭᠡᠷᠡᠬᠢ macOS"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "Apple silicon ᠳᠡᠭᠡᠷᠡᠬᠢ macOS"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "ᠪᠡᠯᠡᠳᠬᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ Rust᠎ᠦᠨ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠲᠦᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}᠃"

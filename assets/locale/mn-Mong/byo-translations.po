@@ -1,0 +1,585 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "ᠹᠠᠢᠯ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠳᠦᠭᠦᠷᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠡᠩ᠎ᠦᠨ ᠹᠠᠢᠯ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠪᠣᠯ UTF-8 ᠲᠧᠺᠰᠲ ᠪᠢᠰᠢ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ msgconv᠎ᠢᠶᠡᠷ ᠬᠥᠷᠪᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠹᠠᠢᠯ ᠪᠢᠰᠢ᠃"
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "ᠬᠡᠪ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠠᠴᠠ ᠰᠢᠨ᠎ᠡ᠎ᠪᠡᠷ ᠪᠠᠢᠭᠤᠯᠬᠤ…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "ᠰᠠᠶᠢ᠎ᠶᠢᠨ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "ᠬᠡᠪ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠠᠴᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "ᠡᠬᠢ ᠺᠣᠳ᠋᠎ᠠᠴᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "ᠬᠡᠯᠡ ᠪᠠ ᠣᠯᠠᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ ᠰᠣᠩᠭᠣᠬᠤ…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "ᠡᠬᠢ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#. Shows only texts without a translation
+#: apps/translations/src/draw.rs
+msgctxt "filter"
+msgid "Untranslated"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "ᠠᠰᠠᠭᠤᠳᠠᠯ᠎ᠲᠠᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠢᠶᠠᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠎ᠶᠢ ᠡᠬᠢᠨ᠎ᠳᠦ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "ᠴᠠᠭᠠᠨ ᠲᠣᠯᠣᠭᠠᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠢᠶᠠᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "ᠪᠠᠲᠤᠯᠠᠭᠠᠳ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠧᠺᠰᠲ"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠧᠺᠰᠲ"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠰᠠᠨᠠᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "ᠬᠣᠶᠠᠳᠤᠭᠠᠷ ᠰᠠᠨᠠᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "ᠭᠤᠷᠪᠠᠳᠤᠭᠠᠷ ᠰᠠᠨᠠᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠰᠠᠨᠠᠯ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#. The verb: has mistakes in a text corrected
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ᠎ᠶᠢ ᠵᠠᠰᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠎ᠶᠢ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠳᠠᠭᠠᠯᠭᠠᠬᠤ…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "PO ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠡᠪ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠠᠴᠠ ᠰᠢᠨ᠎ᠡ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠡᠬᠢᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number} / {count}"
+
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠨᠢ ᠡᠬᠢᠨ᠎ᠳᠦ"
+
+#. How texts are sorted
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "ᠴᠠᠭᠠᠨ ᠲᠣᠯᠣᠭᠠᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+
+#. A label for the order of the texts
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. The state of a text
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {number} / {count}…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠄ {number} / {count}"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "ᠲᠧᠺᠰᠲ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠬᠡᠪ ᠬᠠᠪᠲᠠᠰᠤ᠃ ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ…"
+
+#. The text that gets translated. A noun
+#: apps/translations/src/draw.rs
+msgctxt "text"
+msgid "Original"
+msgstr "ᠡᠬᠢ ᠲᠧᠺᠰᠲ"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "ᠣᠯᠠᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠡᠬᠢ ᠲᠧᠺᠰᠲ"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦ ᠭᠠᠵᠠᠷ᠄ {context}"
+
+#. Places in the source where a text is used
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠᠰᠠ {count}"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "{numbers} ᠭᠡᠬᠦ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ᠎ᠳᠤ 《{term}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ 《{translation}》 ᠭᠡᠵᠦ ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ ᠦᠭᠡ"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "ᠣᠳᠣ ᠪᠣᠯᠠᠲᠠᠯ᠎ᠠ ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "ᠪᠤᠰᠤᠳ ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠴᠢ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "ᠬᠡᠯᠡ ᠪᠠ ᠣᠯᠠᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠣᠯᠠᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ᠂ Gettext᠎ᠦᠨ ᠪᠢᠴᠢᠯᠭᠡ᠎ᠪᠡᠷ"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "ᠣᠯᠠᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "ᠬᠡᠪ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "《{name}》 ᠹᠠᠢᠯ᠎ᠤᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠫᠷᠣᠭᠷᠠᠮ ᠴᠦ ᠹᠠᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "《{name}》 ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "ᠮᠢᠨᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠶᠠᠬᠤ"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "ᠮᠢᠨᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠨᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠬᠣᠢᠰᠢᠬᠢ ᠪᠦᠬᠦ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "ᠤᠤᠯ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "ᠬᠡᠪ ᠬᠠᠪᠲᠠᠰᠤ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ᠎ᠶᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ ᠪᠣᠯ ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠲᠠᠢ TOML ᠹᠠᠢᠯ ᠶᠤᠮ᠃"
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "ᠲᠧᠺᠰᠲ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠢ tr! ᠳᠣᠲᠣᠷ᠎ᠠ ᠲᠧᠺᠰᠲ᠎ᠲᠠᠢ Rust ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} ᠰᠢᠨ᠎ᠡ ᠲᠧᠺᠰᠲ"
+msgstr[1] "{count} ᠰᠢᠨ᠎ᠡ ᠲᠧᠺᠰᠲ"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} ᠲᠥᠰᠲᠡᠢ ᠲᠧᠺᠰᠲ᠂ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠲᠥᠰᠲᠡᠢ ᠲᠧᠺᠰᠲ᠂ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "{count} ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠠᠰᠤᠭᠰᠠᠨ"
+msgstr[1] "{count} ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠠᠰᠤᠭᠰᠠᠨ"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠪᠡ"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count} ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "ᠬᠡᠯᠡ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "ᠣᠯᠠᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ"
+
+#. A heading above the name and email of the person who translates
+#: apps/translations/src/settings.rs
+msgctxt "person"
+msgid "Translator"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠴᠢ"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠡᠰᠡᠭ᠎ᠲᠡᠢ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "ᠪᠤᠰᠤᠳ ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠣᠢᠷ᠎ᠠ ᠪᠠᠢᠭ᠎ᠠ ᠠᠳᠠᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠲᠥᠰᠲᠡᠢ ᠲᠧᠺᠰᠲ ᠬᠠᠢᠨ᠎ᠠ"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "《{name}》 ᠣᠷᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "{count} ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠳᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠣᠷᠣᠭᠤᠯᠳᠠᠭ ᠬᠡᠰᠡᠭ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠄ {path}᠃ ᠵᠣᠷᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠡ᠄ {language}᠃"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ {count} ᠲᠧᠺᠰᠲ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ》 ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠰᠡᠨ᠃"
+msgstr[1] "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ {count} ᠲᠧᠺᠰᠲ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ》 ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠰᠡᠨ᠃"
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr ""
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ᠎ᠶᠢᠨ ᠦᠭᠡ ᠪᠠ ᠶᠠᠩᠵᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠄ {path}᠃"
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ᠎ᠢ ᠡᠨᠡ ᠵᠠᠷᠯᠢᠭ᠎ᠢᠶᠠᠷ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠄ {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "ᠢᠲᠡᠭᠡᠯᠲᠡᠢ ᠪᠢᠰᠢ ᠵᠦᠢᠯ᠎ᠢ 《ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ》 ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "ᠣᠯᠠᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ᠎ᠶᠢᠨ ᠲᠣᠭ᠎ᠠ {found} ᠪᠠᠢᠨ᠎ᠠ᠃ {expected} ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr ""
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} ᠡᠬᠢ ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "{name} ᠳᠤᠲᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "ᠡᠬᠢᠨ ᠪᠤᠶᠤ ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠳᠦ ᠢᠯᠡᠭᠦᠦ ᠵᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "ᠡᠬᠢ ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠡᠬᠢᠨ ᠪᠤᠶᠤ ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠳᠦ ᠵᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠦᠨ “…” ᠡᠬᠢ ᠲᠧᠺᠰᠲ᠎ᠲᠡᠢ ᠲᠠᠭᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "ᠭᠤᠷᠪᠠᠨ ᠴᠡᠭ᠎ᠦᠨ ᠣᠷᠣᠨ᠎ᠳᠤ “…” ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "ᠡᠬᠢ ᠲᠧᠺᠰᠲ ᠴᠡᠭ᠎ᠢᠶᠡᠷ ᠲᠡᠭᠦᠰᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "ᠮᠥᠷ᠎ᠦᠨ ᠲᠣᠭ᠎ᠠ ᠡᠬᠢ ᠲᠧᠺᠰᠲ᠎ᠲᠡᠢ ᠲᠠᠭᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "ᠦᠵᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"

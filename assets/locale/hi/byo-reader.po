@@ -620,6 +620,14 @@ msgid "Justify text"
 msgstr "टेक्स्ट जस्टिफ़ाई करें"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "टेक्स्ट की दिशा"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "“स्वचालित” टेक्स्ट को वैसे ही दिखाता है जैसे वह प्रकाशित हुआ था"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "नए लेख देखें"
 

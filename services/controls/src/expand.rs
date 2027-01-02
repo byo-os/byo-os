@@ -232,10 +232,10 @@ fn checkbox_box_class(state: &ControlState) -> String {
 
 /// The tick, as two edges of a box that is turned, unless the theme has another sign. Characters
 /// aren't in the middle of what they are drawn into, and look different in each font.
-/// `services/toolkits` has the same shape.
+/// `services/toolkits` has the same shape. It stays as it is in an interface that is turned for Mongolian.
 fn tick_class(state: &ControlState) -> &'static str {
     match state.checked().unwrap_or(false) {
-        true => "shrink-0 skin-checkbox-sign",
+        true => "flow-horizontal shrink-0 skin-checkbox-sign",
         false if state.is_mixed() => "shrink-0 skin-checkbox-mixed",
         false => "hidden",
     }
@@ -895,7 +895,10 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
         (true, false) => " skin-scroll-bar skin-scroll-bar-horizontal",
     };
     BarClasses {
-        root: format!("{}{row} pointer-events-none{back}", scrollbar_place(state)),
+        root: format!(
+            "{}{row} pointer-events-none writing-none{back}",
+            scrollbar_place(state)
+        ),
         track,
         thumb: format!(
             "absolute {thumb_size}{inside} transition-colors duration-{duration} {skins}"
@@ -1159,9 +1162,9 @@ const PLACING: [&str; 6] = [
     "flex-row-reverse",
     "flex-col-reverse",
 ];
-const PLACING_STARTS: [&str; 13] = [
+const PLACING_STARTS: [&str; 15] = [
     "p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-", "ps-", "pe-", "gap-", "items-", "justify-",
-    "content-",
+    "content-", "pbs-", "pbe-",
 ];
 
 /// The classes of a scroll-view, for what is around it, and for what is scrolled in it. So it can have the
@@ -1211,7 +1214,8 @@ pub fn expand_scroll_view<W: io::Write>(
     // Root uses flex-col so the viewport can fill it, or make it as high as the content is.
     // relative is needed for absolutely-positioned scrollbar overlays.
     let (around, _) = split_classes(extra_class);
-    let root_class = format!("relative flex flex-col overflow-clip {around}");
+    // What scrolls is turned if lines go from top to bottom, and goes to the side then. Only its place and its size stay.
+    let root_class = format!("relative flex flex-col overflow-clip flow-auto {around}");
 
     // Determine which axes scroll
     let scroll_y = direction == "vertical" || direction == "both";
@@ -1829,7 +1833,7 @@ mod tests {
         let state = ControlState::new(ControlKind::ScrollView, "app:any", &props);
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
         assert!(
-            out.contains("overflow-clip w-full max-h-72 bg-field\""),
+            out.contains("overflow-clip flow-auto w-full max-h-72 bg-field\""),
             "{out}"
         );
         assert!(out.contains("flex-col gap-2 pb-safe-or-6\""), "{out}");

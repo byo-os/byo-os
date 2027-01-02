@@ -1,0 +1,810 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "ᠨᠣᠣᠷᠠᠭ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "《ᠰᠢᠤᠳᠠᠨ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠡᠭᠦᠨ᠎ᠢ 《ᠢᠯᠡᠭᠡᠭᠰᠡᠨ》 ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠨᠡᠮᠡᠬᠦ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "ᠨᠣᠣᠷᠠᠭ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ ᠨᠢᠭᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "《{subject}》 ᠭᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠬᠤ"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠢᠤᠳᠠᠨ ᠠᠪᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "ᠳᠠᠭᠠᠯᠳᠠ ᠮᠠᠲ᠋ᠧᠷᠢᠶᠠᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "ᠳᠠᠩᠰᠠ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "ᠳᠠᠩᠰᠠ"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠣᠭᠣᠰᠣᠯᠠᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "ᠨᠣᠣᠷᠠᠭ᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠳᠦ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "ᠲᠤᠭ ᠲᠠᠯᠪᠢᠭᠰᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "ᠬᠤᠷᠢᠶᠠᠩᠭᠤᠢᠯᠠᠬᠤ"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ ᠪᠤᠰᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "ᠰᠢᠭᠵᠢᠬᠦ ᠭᠠᠵᠠᠷ"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ᠎ᠪᠠᠷ ᠪᠦᠯᠦᠭᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "ᠡᠩᠭ᠎ᠦᠨ ᠲᠧᠺᠰᠲ᠎ᠢᠶᠡᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "ᠪᠦᠬᠦ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "ᠲᠤᠭ ᠲᠠᠯᠪᠢᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ ᠪᠠ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠬᠦ ᠪᠠ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "ᠪᠦᠬᠦ ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "ᠲᠤᠭ ᠲᠠᠯᠪᠢᠭᠰᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "ᠨᠣᠣᠷᠠᠭ"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "ᠢᠯᠡᠭᠡᠭᠳᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠪᠤᠰᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "ᠰᠢᠯᠭᠠᠬᠤ…"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠯᠳᠤᠭᠰᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠤᠳᠠᠨ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠰᠢᠤᠳᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "ᠵᠠᠩᠭᠢ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ᠄ {people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "ᠭᠠᠷᠴᠠᠭ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ᠎ᠪᠡᠷ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "ᠰᠢᠤᠳᠠᠨ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ"
+msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "ᠦᠭᠡᠢᠰᠬᠡᠵᠦ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠄ {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "ᠴᠥᠭᠡᠬᠡᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "ᠢᠯᠡᠭᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ ᠮᠡᠲᠦ ᠬᠠᠷᠠᠭᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠭᠡᠪᠡᠴᠦ ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ {address} ᠭᠡᠬᠦ ᠬᠠᠶᠢᠭ᠎ᠠᠴᠠ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "{address} ᠭᠡᠬᠦ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠲᠥᠰᠲᠡᠢ ᠬᠠᠷᠠᠭᠳᠠᠳᠠᠭ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠢᠯᠡᠭᠡᠭᠴᠢ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠣᠳᠣᠭᠰᠠᠨ ᠬᠦᠮᠦᠨ ᠪᠢᠰᠢ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠨᠢ ᠢᠯᠡᠭᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ᠎ᠡᠴᠡ ᠥᠭᠡᠷ᠎ᠡ ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ᠎ᠳᠦ ᠢᠯᠡᠭᠡᠭᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "ᠠᠯᠤᠰ᠎ᠤᠨ {count} ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠠᠴᠢᠶᠠᠯᠠᠪᠠᠯ ᠲᠠ ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠩᠰᠢᠭᠰᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠭᠴᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠣᠯᠬᠤ᠃"
+msgstr[1] "ᠠᠯᠤᠰ᠎ᠤᠨ {count} ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠠᠴᠢᠶᠠᠯᠠᠪᠠᠯ ᠲᠠ ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠩᠰᠢᠭᠰᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠭᠴᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠣᠯᠬᠤ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}᠂ ᠫᠷᠣᠭᠷᠠᠮ ᠪᠣᠯᠤᠨ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠪᠣᠯᠣᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "ᠡᠨᠡ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠶᠡᠷ᠎ᠦᠨ ᠪᠤᠰᠤ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠮᠡᠳᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠭᠤᠷᠢᠶᠠᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ᠃"
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠲᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "ᠨᠣᠣᠷᠠᠭ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠬᠤ…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "ᠨᠣᠣᠷᠠᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "ᠬᠡᠯᠪᠡᠷᠢᠲᠦ ᠲᠧᠺᠰᠲ"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "ᠪᠦᠳᠦᠭᠦᠨ"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "ᠨᠠᠯᠠᠭᠤ"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "ᠳᠣᠣᠭᠤᠷ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "ᠲᠡᠮᠳᠡᠭᠲᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "ᠳᠤᠭᠠᠭᠠᠷᠲᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "ᠢᠰᠢᠯᠡᠯ"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠬᠤ"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠯᠬᠤ"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "ᠭᠠᠷᠴᠠᠭ"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠂ ᠨᠢᠭᠤᠴᠠ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "ᠢᠯᠡᠭᠡᠭᠴᠢ"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ"
+msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠭᠰᠡᠨ"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "ᠰᠢᠤᠳᠠᠨ ᠬᠠᠷᠠᠬᠠᠨ ᠢᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ 《ᠰᠢᠤᠳᠠᠨ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠡᠭᠦᠨ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠲᠤᠬᠠᠢ᠎ᠶᠢᠨ ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ᠃"
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠤᠳᠠᠨ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠤᠳᠠᠨ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠬᠤᠷᠢᠶᠠᠩᠭᠤᠢᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "ᠳᠠᠭᠠᠯᠳᠠ ᠮᠠᠲ᠋ᠧᠷᠢᠶᠠᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "ᠳᠠᠭᠠᠯᠳᠠ ᠮᠠᠲ᠋ᠧᠷᠢᠶᠠᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+msgstr[1] "ᠡᠨᠡ {count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "ᠡᠨᠡ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠬᠦᠷᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "ᠹᠠᠢᠯ ᠪᠠ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠭᠡᠭᠡᠳᠡᠭ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "ᠡᠨᠳᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+msgstr[1] "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠪᠦᠬᠦ {count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "ᠮᠢᠨᠦ᠋ᠲ ᠲᠤᠲᠤᠮ"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "5 ᠮᠢᠨᠦ᠋ᠲ ᠲᠤᠲᠤᠮ"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "15 ᠮᠢᠨᠦ᠋ᠲ ᠲᠤᠲᠤᠮ"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30 ᠮᠢᠨᠦ᠋ᠲ ᠲᠤᠲᠤᠮ"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "ᠴᠠᠭ ᠲᠤᠲᠤᠮ"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠢᠤᠳᠠᠨ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠮᠡᠳᠡᠭᠳᠡᠳᠡᠭ ᠦᠭᠡᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠮᠡᠳᠡᠭᠳᠡᠯ"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "ᠤᠩᠰᠢᠬᠤ"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ᠎ᠪᠠᠷ ᠪᠦᠯᠦᠭᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠬᠤ"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "ᠲᠠ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠨᠢ ᠤᠩᠰᠢᠭᠰᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠭᠴᠢ ᠮᠡᠳᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "ᠪᠢᠴᠢᠬᠦ"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "ᠦᠭᠡᠢ (ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ)"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "ᠳᠠᠩᠰᠠ"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠯ"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "ᠳᠠᠩᠰᠠ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠭᠠᠷᠤᠯ᠎ᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "ᠡᠨᠡ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "{address} ᠭᠡᠬᠦ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠡᠭᠦᠨ᠎ᠢ 《ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "ᠬᠠᠰᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "ᠭᠡᠪᠡᠴᠦ ᠢᠲᠡᠭᠡᠬᠦ"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "《ᠰᠢᠤᠳᠠᠨ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ᠎ᠤᠨ 《@》 ᠲᠡᠮᠳᠡᠭ᠎ᠦᠨ ᠬᠣᠢᠰᠢᠬᠢ ᠬᠡᠰᠡᠭ᠎ᠢᠶᠡᠷ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠬᠠᠢᠨ᠎ᠠ᠃ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠰᠢᠯᠭᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ᠎ᠳᠤ ᠬᠠᠷᠠᠭᠳᠠᠨ᠎ᠠ"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "ᠡᠳᠡ ᠪᠣᠯ ᠡᠨᠡ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠳᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "ᠬᠠᠩᠭᠠᠭᠴᠢ ᠡᠳᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ ᠡᠳᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠦᠭᠡᠢ᠃ ᠡᠳᠡ ᠨᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠯ ᠲᠤᠯᠠ ᠰᠠᠢᠲᠤᠷ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "ᠶᠠᠮᠠᠷ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠣᠷᠣᠭᠤᠯᠬᠤ᠎ᠪᠠᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠠᠴᠠ᠎ᠪᠠᠨ ᠠᠰᠠᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠡᠳᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "{website} ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "ᠢᠷᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠯ ᠦᠭᠡᠢ ᠪᠣᠯ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ ᠶᠠᠮᠠᠷ ᠴᠤ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠰᠢᠤᠳᠠᠨ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ {server} ᠭᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠳᠦ ᠢᠲᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠬᠦᠮᠦᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠤᠮᠳᠠ᠎ᠠᠴᠠ ᠨᠢ ᠲᠠᠰᠤᠯᠵᠤ᠂ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠯᠵᠤ ᠠᠪᠴᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠥᠭᠥᠭᠡᠳ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ (SHA-256) ᠨᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ ᠪᠣᠯ ᠰᠠᠶᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠄"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "ᠲᠠ ᠤᠷᠢᠳᠠ ᠨᠢ ᠥᠭᠡᠷ᠎ᠡ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠳᠦ ᠢᠲᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠰᠣᠯᠢᠭᠰᠠᠨ᠎ᠢ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "{address} ᠭᠡᠬᠦ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠡᠴᠡ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠴᠤ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠰᠢᠤᠳᠠᠨ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠪᠠᠰᠠ ᠤᠰᠠᠳᠬᠠᠬᠤ"

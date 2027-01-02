@@ -95,7 +95,7 @@ fn source_of(id: &str) -> String {
 
 /// The place of the picture. There has to be a [`Source`] with the same ID.
 pub fn picture(id: &str, page: &mut Page) {
-    let class = "shrink-0 skin-picture overflow-clip pointer-events-none";
+    let class = "flow-horizontal shrink-0 skin-picture overflow-clip pointer-events-none";
     let frame = [
         val("class", class),
         val("width", (SHOWN.0 + 2.0 * FRAME).to_string()),
@@ -143,7 +143,8 @@ impl Source {
             logo: icons::decode(LOGO, 93).map(upload),
             panel_logo: icons::decode(&panel_logo.unwrap_or_default(), 100).map(upload),
         };
-        let class = "absolute left-[-100000px] top-0 overflow-clip pointer-events-none";
+        let class =
+            "flow-horizontal absolute left-[-100000px] top-0 overflow-clip pointer-events-none";
         let mut props = vec![
             val("class", class),
             val("width", DESKTOP.0.to_string()),

@@ -233,7 +233,7 @@ impl Surroundings<'_, '_> {
         let view = self.scrolling.view_of(entity).unwrap_or(entity);
         self.positions.get(view).is_ok_and(|(position, node)| {
             let most = (node.content_size().x - node.size().x) * node.inverse_scale_factor;
-            let is_rtl = self.views.get(view).is_ok_and(|v| v.around.is_rtl());
+            let is_rtl = (self.views.get(view)).is_ok_and(|v| v.around.is_from_right());
             match (moved > 0.0) != is_rtl {
                 true => position.x > 0.5,
                 false => position.x < most - 0.5,

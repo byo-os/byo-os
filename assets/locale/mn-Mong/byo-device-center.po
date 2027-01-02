@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. The verb: shows the files of another device
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ᠎ᠨᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#. The verb: shows the apps of another device
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ᠎ᠨᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠪᠣᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+#. Makes the other device play a sound so that it can be found
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠬᠤ"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "ᠠᠯᠳᠠᠭᠳᠠᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. The state of a device
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "ᠪᠠᠲᠤᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. The state of a device that its owner can’t find
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "ᠠᠯᠳᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "ᠨᠠᠳᠲᠠᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠣᠷᠴᠢᠮ"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "ᠳᠠᠩᠰᠠ…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ"

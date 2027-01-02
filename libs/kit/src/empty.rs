@@ -15,7 +15,7 @@ use crate::page::{Page, Part};
 /// The class of a view that has something in its middle, and fills all space that there is. What is at the bottom of the
 /// screen doesn't cover it.
 pub const MIDDLE: &str = "w-full h-full flex-1 min-h-0 flex-col items-center justify-center gap-3 p-6 \
-                          pb-safe-offset-6";
+                          pb-safe-offset-6 flow-auto";
 
 #[derive(Debug, Clone, Default)]
 pub struct Empty {

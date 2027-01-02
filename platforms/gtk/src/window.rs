@@ -198,13 +198,17 @@ impl Window {
                 self.window.set_content(Some(&view));
                 tell_covered(id, &left, &right);
                 // People can choose which buttons there are, and where.
+                // In languages from right to left, they change sides.
                 for buttons in [left_buttons, right_buttons] {
                     let (left, right) = (left.downgrade(), right.downgrade());
-                    buttons.connect_empty_notify(move |_| {
+                    let tell = move || {
                         if let (Some(left), Some(right)) = (left.upgrade(), right.upgrade()) {
                             tell_covered(id, &left, &right);
                         }
-                    });
+                    };
+                    let also = tell.clone();
+                    buttons.connect_empty_notify(move |_| also());
+                    buttons.connect_direction_changed(move |_, _| tell());
                 }
             }
             _ => {
@@ -347,7 +351,9 @@ fn menu_button(content: &Content) -> gtk::Button {
 }
 
 /// How much of the top the buttons of an `overlay` need, with the space around them
-fn tell_covered(window: NodeId, left: &gtk::Box, right: &gtk::Box) {
+fn tell_covered(window: NodeId, start: &gtk::Box, end: &gtk::Box) {
+    let is_rtl = start.direction() == gtk::TextDirection::Rtl;
+    let (left, right) = if is_rtl { (end, start) } else { (start, end) };
     let size = |buttons: &gtk::Box| {
         let children = buttons.observe_children();
         let mut all = children.into_iter().flatten();

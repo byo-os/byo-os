@@ -289,6 +289,9 @@ impl Host {
             self.is_moving.set(news.is_moving);
             self.keys.borrow_mut().append(&mut news.keys);
             let is_dark = news.is_dark;
+            if let Some(is_rtl) = news.is_rtl {
+                self.menus.is_rtl.set(is_rtl);
+            }
             let (menus, gone) = (
                 std::mem::take(&mut news.menus),
                 std::mem::take(&mut news.menus_gone),

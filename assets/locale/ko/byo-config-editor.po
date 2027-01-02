@@ -1280,6 +1280,10 @@ msgid "Recently opened files."
 msgstr "최근에 연 파일입니다."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "텍스트를 가로로 쓸지 세로로 쓸지 여부입니다. ‘auto’이면 텍스트를 따릅니다."
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "새 창의 보기입니다."
 
@@ -1822,6 +1826,10 @@ msgstr "제안되는 통화입니다(예: ‘EUR’). ‘auto’이면 지역을
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "앱의 언어이며 선호하는 순서입니다(예: ‘pt-BR en’). 지정하지 않으면 시스템 언어입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "앱을 위에서 아래로 배치할지 여부이며, 베타입니다. “auto”는 몽골어와 같이 언어를 따릅니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

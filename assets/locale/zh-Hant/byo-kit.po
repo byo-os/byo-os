@@ -350,6 +350,14 @@ msgstr "瀏覽記錄"
 msgid "Other Devices"
 msgstr "其他裝置"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "蒙古文（西里爾文）"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "蒙古文（傳統蒙古文）"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"

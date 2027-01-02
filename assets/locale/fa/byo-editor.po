@@ -515,6 +515,10 @@ msgstr "متن ساده"
 msgid "Wrap lines"
 msgstr "شکستن خطوط"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "جهت متن"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

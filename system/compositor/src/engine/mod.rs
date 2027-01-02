@@ -75,6 +75,7 @@ pub struct Engine {
     used: EntityHashMap<Instant>,
     cursor: String,
     is_dark: Option<bool>,
+    is_rtl: bool,
     typing: Typing,
     /// The windows that the platform knows about
     told: EntityHashMap<WindowProps>,
@@ -262,6 +263,7 @@ impl Engine {
             used: EntityHashMap::default(),
             cursor: String::new(),
             is_dark: None,
+            is_rtl: false,
             typing: Typing::default(),
             told: EntityHashMap::default(),
         }
@@ -492,7 +494,12 @@ impl Engine {
             cursor.clone_into(&mut self.cursor);
             frame.cursor = Some(cursor.to_owned());
         }
-        let is_dark = Some(!crate::style::theme::current().is_light);
+        let theme = crate::style::theme::current();
+        if self.is_rtl != theme.is_rtl {
+            self.is_rtl = theme.is_rtl;
+            frame.is_rtl = Some(theme.is_rtl);
+        }
+        let is_dark = Some(!theme.is_light);
         if self.is_dark != is_dark {
             self.is_dark = is_dark;
             frame.is_dark = is_dark;

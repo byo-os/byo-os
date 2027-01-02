@@ -90,11 +90,11 @@ fn size(props: Props) -> (f64, f32) {
     }
 }
 
-pub fn symbol(sign: &str, size: f32) -> Result<UIElement> {
+pub fn symbol(sign: &str, size: f32) -> Result<FontIcon> {
     let icon = FontIcon::new()?;
     icon.SetGlyph(sign)?;
     icon.SetFontSize(f64::from(size))?;
-    icon.cast()
+    Ok(icon)
 }
 
 impl Button {
@@ -129,7 +129,9 @@ impl Button {
             space.framework()?.SetHeight(f64::from(ICON))?;
             parts.push(space.element()?);
         } else if let Some(sign) = content.sign {
-            parts.push(symbol(&sign.to_string(), ICON)?);
+            let icon = symbol(&sign.to_string(), ICON)?;
+            icon.SetMirroredWhenRightToLeft(content.is_mirrored)?;
+            parts.push(icon.cast()?);
         }
         if !content.label.is_empty() {
             let words = TextBlock::new()?;
@@ -147,7 +149,7 @@ impl Button {
             parts.push(words.element()?);
         }
         if content.has_arrow {
-            parts.push(symbol(ARROW, ARROW_SIZE)?);
+            parts.push(symbol(ARROW, ARROW_SIZE)?.cast()?);
         }
         Ok(parts)
     }
@@ -180,6 +182,8 @@ struct Content {
     /// One of our icons is on top of it, which only needs the space.
     has_space: bool,
     sign: Option<char>,
+    /// The symbol points to where lines go to or come from.
+    is_mirrored: bool,
     label: String,
     has_arrow: bool,
     /// The words are below the symbol.
@@ -201,6 +205,7 @@ impl Content {
         Self {
             has_space,
             sign,
+            is_mirrored: props.has("mirrored-icon"),
             label: label.to_owned(),
             // There is only space for one next to the words.
             has_arrow: props.has("opens-menu") && !is_tall,

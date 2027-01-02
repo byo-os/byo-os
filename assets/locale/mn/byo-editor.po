@@ -515,6 +515,10 @@ msgstr "Энгийн текст"
 msgid "Wrap lines"
 msgstr "Урт мөрийг дараагийн мөрөнд шилжүүлэх"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Текстийн чиглэл"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

@@ -97,7 +97,8 @@ pub fn window(page: &mut Page) {
                     });
                 });
                 page.view("board", "hidden", |page| {
-                    page.scroll("desk", "w-full h-full", "flex-col", table);
+                    // Cables are drawn from place to place.
+                    page.scroll("desk", "w-full h-full flow-horizontal", "flex-col", table);
                 });
             });
         });

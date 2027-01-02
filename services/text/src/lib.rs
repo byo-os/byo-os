@@ -33,10 +33,10 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, Response
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 use byo_kit::device;
-use byo_kit::formats;
 use byo_kit::native::Native;
 use byo_kit::spelling::Spelling;
 use byo_kit::text_tools::{OBSERVED, TextTools};
+use byo_kit::{formats, mirror};
 
 use crate::actions::Actions;
 use crate::choices::Kind;
@@ -159,9 +159,7 @@ struct Daemon {
     client: String,
     fields: HashMap<String, Field>,
     /// What the `appearance` objects say about search fields. There is one, usually.
-    looks: BTreeMap<String, Option<SearchSign>>,
-    /// Whether the first of them wants shapes next to colors
-    shapes: BTreeMap<String, bool>,
+    looks: BTreeMap<String, Look>,
     /// What numbers look like, and where someone is
     region: (formats::Since, String),
     /// Fields by the start of the IDs of their expansion.
@@ -256,14 +254,38 @@ impl Handler for Daemon {
     }
 }
 
+/// What an `appearance` says about fields
+#[derive(Debug, Clone, Copy, Default)]
+struct Look {
+    sign: Option<SearchSign>,
+    is_vertical: bool,
+    /// Shapes next to colors, for those who can't see all of them
+    has_shapes: bool,
+}
+
+impl Look {
+    fn learn(&mut self, props: &[Prop]) {
+        let is_about = |name: &str| props.iter().any(|p| p.key() == name);
+        if is_about("search-sign") {
+            self.sign = prop(props, "search-sign").and_then(SearchSign::parse);
+        }
+        if is_about("direction") {
+            self.is_vertical = prop(props, "direction") == Some("vertical");
+        }
+        if is_about("differentiate-without-color") {
+            self.has_shapes = flag(props, "differentiate-without-color");
+        }
+    }
+}
+
 impl Daemon {
     /// Where search fields have their sign, as the first `appearance` says
     fn search_sign(&self) -> Option<SearchSign> {
-        self.looks.values().next().copied().flatten()
+        self.looks.values().next().and_then(|l| l.sign)
     }
 
     fn has_shapes(&self) -> bool {
-        self.shapes.values().next().copied().unwrap_or(false)
+        self.looks.values().next().is_some_and(|l| l.has_shapes)
     }
 
     /// Numbers are written in another way now, or someone is in another country.
@@ -289,6 +311,11 @@ impl Daemon {
                 Emitter::new(&mut self.out).frame(|em| field.update(em))?;
             }
         }
+        if mirror::set_vertical(self.looks.values().next().is_some_and(|l| l.is_vertical)) {
+            for field in self.fields.values_mut() {
+                Emitter::new(&mut self.out).frame(|em| field.turn(em))?;
+            }
+        }
         let sign = self.search_sign();
         for field in self.fields.values_mut().filter(|f| f.search != sign) {
             field.search = sign;
@@ -306,7 +333,6 @@ impl Daemon {
             client,
             fields: HashMap::new(),
             looks: BTreeMap::new(),
-            shapes: BTreeMap::new(),
             region: (formats::Since::now(), formats::country()),
             prefixes: HashMap::new(),
             saved: HashMap::new(),
@@ -347,15 +373,17 @@ impl Daemon {
                 Ok(())
             }
             Command::Upsert { kind, id, props } if kind == "appearance" => {
-                let sign = prop(&props, "search-sign").and_then(SearchSign::parse);
-                self.looks.insert(id.to_string(), sign);
-                let has_shapes = flag(&props, "differentiate-without-color");
-                self.shapes.insert(id.to_string(), has_shapes);
+                let mut look = Look::default();
+                look.learn(&props);
+                self.looks.insert(id.to_string(), look);
+                self.use_look()
+            }
+            Command::Patch { kind, id, props } if kind == "appearance" => {
+                self.looks.entry(id.to_string()).or_default().learn(&props);
                 self.use_look()
             }
             Command::Destroy { kind, id } if kind == "appearance" => {
                 self.looks.remove(&*id);
-                self.shapes.remove(&*id);
                 self.use_look()
             }
             Command::Upsert { kind, props, .. } if kind == "key-bindings" => {
@@ -1080,6 +1108,10 @@ impl Daemon {
         props: &[Prop],
         seq: Option<u64>,
     ) -> io::Result<Handled> {
+        // If lines go down, ↓ goes to the next letter, and so on.
+        let is_vertical = mirror::Writing::of(props).is_vertical();
+        let along = is_vertical.then(|| mirror::event(props));
+        let props = along.as_deref().unwrap_or(props);
         if let Some(handled) = self.choice_key(id, seat, props)? {
             return Ok(handled);
         }

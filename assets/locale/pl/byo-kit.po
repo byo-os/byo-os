@@ -374,6 +374,14 @@ msgstr "Historia"
 msgid "Other Devices"
 msgstr "Inne urządzenia"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Mongolski (cyrylica)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Mongolski (pismo tradycyjne)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"

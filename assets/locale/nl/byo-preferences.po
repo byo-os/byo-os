@@ -3594,6 +3594,26 @@ msgstr "landinstelling vertaling vertalen"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Ontbrekende teksten"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "taal vertaling onvolledig vervanging"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Verticale indeling (bèta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "mongools kolommen richting"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "Taal van het systeem"
 
@@ -5307,6 +5327,14 @@ msgid "Add language"
 msgstr "Voeg taal toe"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (bèta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Automatisch ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Datum en tijd"
 
@@ -5364,12 +5392,20 @@ msgid "Same as system ({language})"
 msgstr "Zelfde als systeem ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Wijzigingen gaan in als je de volgende keer inlogt"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "De vertaling is niet volledig en is niet gecontroleerd door mensen die deze taal lezen. Al het andere is in deze taal"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Voor talen die van boven naar beneden worden geschreven, zoals Mongools. Sommige apps zijn er nog niet klaar voor"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Op basis van taal"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Wijzigingen gaan in als je de volgende keer inlogt"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5828,6 +5864,10 @@ msgstr "Kleur van logo"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Klok"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Verticale indeling"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

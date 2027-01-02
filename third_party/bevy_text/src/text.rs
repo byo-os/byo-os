@@ -1,10 +1,11 @@
+use crate::vertical::{Cell, Place, Writing};
 use crate::{Font, InlineBox, TextBrush, TextError, TextLayoutInfo, TextSection};
 use alloc::borrow::Cow;
 use bevy_asset::{Assets, Handle};
 use bevy_color::Color;
 use bevy_derive::{Deref, DerefMut};
 use bevy_ecs::{prelude::*, reflect::ReflectComponent};
-use bevy_math::Vec2;
+use bevy_math::{Rect, Vec2};
 use bevy_reflect::prelude::*;
 use bevy_utils::{default, once};
 use core::fmt::{Debug, Formatter};
@@ -68,6 +69,13 @@ pub struct ComputedTextBlock {
     pub(crate) uses_rem_sizes: bool,
     // BYO/OS: ascent and descent of the first font of sections, which may have letters from other fonts.
     pub(crate) struts: SmallVec<[(u32, f32, f32); 1]>,
+    /// BYO/OS: where lines are on the page
+    #[reflect(ignore, clone)]
+    pub place: Place,
+    // BYO/OS: see `TextLayout::combine_digits`
+    pub(crate) combine_digits: bool,
+    #[reflect(ignore, clone)]
+    pub(crate) cells: SmallVec<[Cell; 1]>,
 }
 
 /// BYO/OS: where a line is, as its own fonts say
@@ -82,6 +90,12 @@ pub struct LineBox {
 }
 
 impl ComputedTextBlock {
+    /// BYO/OS: from a line to the page, which is something else if the text is vertical
+    pub fn to_page(&self, line: usize, rect: Rect) -> Rect {
+        let line = self.line_box(line).map_or((0.0, 0.0), |l| (l.min, l.max));
+        self.place.to_page(line, rect)
+    }
+
     /// BYO/OS: where a line is. Letters that come from another font, as the first one of a text doesn't have them, make no
     /// difference, as in CSS. Parley moves everything if those are higher, so lines would jump while someone types.
     pub fn line_box(&self, line: usize) -> Option<LineBox> {
@@ -114,9 +128,13 @@ impl ComputedTextBlock {
         // The same as in Parley, which rounds them
         let above = |ascent: f32, descent: f32| {
             let leading = metrics.line_height - (ascent.round() + descent.round());
-            ((leading * 0.5).floor(), leading.round() - (leading * 0.5).floor())
+            (
+                (leading * 0.5).floor(),
+                leading.round() - (leading * 0.5).floor(),
+            )
         };
-        let top = metrics.baseline - metrics.ascent.round() - above(metrics.ascent, metrics.descent).0;
+        let top =
+            metrics.baseline - metrics.ascent.round() - above(metrics.ascent, metrics.descent).0;
         let (over, under) = above(ascent, descent);
         let baseline = top + over + ascent.round();
         Some(LineBox {
@@ -176,6 +194,9 @@ impl Default for ComputedTextBlock {
             needs_rerender: true,
             uses_rem_sizes: false,
             struts: SmallVec::default(),
+            place: Place::default(),
+            combine_digits: false,
+            cells: SmallVec::default(),
             uses_viewport_sizes: false,
         }
     }
@@ -197,12 +218,21 @@ pub struct TextLayout {
     pub justify: Justify,
     /// How the text should linebreak when running out of the bounds determined by `max_size`.
     pub linebreak: LineBreak,
+    /// BYO/OS: whether lines go from top to bottom
+    pub writing: Writing,
+    /// BYO/OS: numbers with one or two digits stand upright in vertical lines, in the space of one character.
+    pub combine_digits: bool,
 }
 
 impl TextLayout {
     /// Makes a new [`TextLayout`].
     pub const fn new(justify: Justify, linebreak: LineBreak) -> Self {
-        Self { justify, linebreak }
+        Self {
+            justify,
+            linebreak,
+            writing: Writing::Horizontal,
+            combine_digits: false,
+        }
     }
 
     /// Makes a new [`TextLayout`] with the specified [`Justify`].
@@ -1242,6 +1272,13 @@ pub struct FontFeatures {
 }
 
 impl FontFeatures {
+    /// BYO/OS: the same with one more
+    pub(crate) fn with(&self, tag: FontFeatureTag) -> Self {
+        let mut new = self.clone();
+        new.features.push((tag, 1));
+        new
+    }
+
     /// Create a new [`FontFeaturesBuilder`].
     pub fn builder() -> FontFeaturesBuilder {
         FontFeaturesBuilder::default()

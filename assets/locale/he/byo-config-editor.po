@@ -1288,6 +1288,10 @@ msgid "Recently opened files."
 msgstr "קבצים שנפתחו לאחרונה."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "אם הטקסט אופקי או אנכי. ״auto״ תואם את הטקסט."
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "התצוגה של חלונות חדשים."
 
@@ -1830,6 +1834,10 @@ msgstr "המטבע שמוצע, למשל ״EUR״. ״auto״ תואם את האזו
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "השפות של היישומים, הטובה ביותר תחילה, למשל ״pt-BR en״. אם לא הוגדר, שפת המערכת."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "האם היישומים מסודרים מלמעלה למטה, שזו תכונת בטא. “auto” פועל לפי השפה, כגון מונגולית."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

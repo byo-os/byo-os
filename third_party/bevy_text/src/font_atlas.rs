@@ -15,6 +15,8 @@ const GLYPH_ATLAS_PADDING: u32 = 2;
 pub struct GlyphCacheKey {
     /// Id used to look up the glyph
     pub glyph_id: u16,
+    /// BYO/OS: it lies on its side, as its line is vertical
+    pub is_turned: bool,
 }
 
 /// Rasterized glyphs are cached, stored in, and retrieved from, a `FontAtlas`.
@@ -141,9 +143,14 @@ pub fn add_glyph_to_atlas(
     scaler: &mut Scaler,
     font_smoothing: FontSmoothing,
     glyph_id: u16,
+    is_turned: bool,
 ) -> Result<GlyphAtlasInfo, TextError> {
-    let texture = get_outlined_glyph_texture(scaler, glyph_id, font_smoothing)?;
-    add_texture_to_atlas(font_atlases, textures, texture, font_smoothing, glyph_id)
+    let key = GlyphCacheKey {
+        glyph_id,
+        is_turned,
+    };
+    let texture = get_outlined_glyph_texture(scaler, glyph_id, font_smoothing, is_turned)?;
+    add_texture_to_atlas(font_atlases, textures, texture, font_smoothing, key)
 }
 
 /// BYO/OS: the second half of [`add_glyph_to_atlas`]
@@ -152,16 +159,10 @@ pub(crate) fn add_texture_to_atlas(
     textures: &mut Assets<Image>,
     (glyph_texture, offset, is_alpha_mask): (Image, Vec2, bool),
     font_smoothing: FontSmoothing,
-    glyph_id: u16,
+    key: GlyphCacheKey,
 ) -> Result<GlyphAtlasInfo, TextError> {
     let mut add_char_to_font_atlas = |atlas: &mut FontAtlas| -> Result<(), TextError> {
-        atlas.add_glyph(
-            textures,
-            GlyphCacheKey { glyph_id },
-            &glyph_texture,
-            offset,
-            is_alpha_mask,
-        )
+        atlas.add_glyph(textures, key, &glyph_texture, offset, is_alpha_mask)
     };
     if !font_atlases
         .iter_mut()
@@ -182,36 +183,50 @@ pub(crate) fn add_texture_to_atlas(
 
         let mut new_atlas = FontAtlas::new(textures, UVec2::splat(containing), font_smoothing);
 
-        new_atlas.add_glyph(
-            textures,
-            GlyphCacheKey { glyph_id },
-            &glyph_texture,
-            offset,
-            is_alpha_mask,
-        )?;
+        new_atlas.add_glyph(textures, key, &glyph_texture, offset, is_alpha_mask)?;
 
         font_atlases.push(new_atlas);
     }
 
-    get_glyph_atlas_info(font_atlases, GlyphCacheKey { glyph_id })
-        .ok_or(TextError::InconsistentAtlasState)
+    get_glyph_atlas_info(font_atlases, key).ok_or(TextError::InconsistentAtlasState)
 }
 
 /// BYO/OS: the same for a glyph whose pixels are all or nothing
-pub(crate) fn hard_glyph_texture(glyph: &crate::hard::HardGlyph) -> (Image, Vec2, bool) {
+pub(crate) fn hard_glyph_texture(
+    glyph: &crate::hard::HardGlyph,
+    is_turned: bool,
+) -> (Image, Vec2, bool) {
     let pixel = |is_on: &bool| [255, 255, 255, if *is_on { 255 } else { 0 }];
+    let (width, height) = (glyph.width as usize, glyph.height as usize);
+    // Clockwise by 90°
+    let turned: Vec<bool> = match is_turned {
+        true => (0..width * height)
+            .map(|i| glyph.pixels[(height - 1 - i % height) * width + i / height])
+            .collect(),
+        false => Vec::new(),
+    };
+    let (pixels, width, height, left, top) = match is_turned {
+        true => {
+            let left = -(glyph.top as f32) - height as f32;
+            (&turned[..], glyph.height, glyph.width, left, glyph.left as f32)
+        }
+        false => {
+            let (left, top) = (glyph.left as f32, glyph.top as f32);
+            (&glyph.pixels[..], glyph.width, glyph.height, left, top)
+        }
+    };
     let image = Image::new(
         Extent3d {
-            width: glyph.width,
-            height: glyph.height,
+            width,
+            height,
             depth_or_array_layers: 1,
         },
         TextureDimension::D2,
-        glyph.pixels.iter().flat_map(pixel).collect(),
+        pixels.iter().flat_map(pixel).collect(),
         TextureFormat::Rgba8UnormSrgb,
         RenderAssetUsages::MAIN_WORLD,
     );
-    (image, Vec2::new(glyph.left as f32, glyph.top as f32), true)
+    (image, Vec2::new(left, top), true)
 }
 
 /// Get the texture of the glyph as a rendered image, and its offset
@@ -223,13 +238,17 @@ pub fn get_outlined_glyph_texture(
     scaler: &mut Scaler,
     glyph_id: u16,
     font_smoothing: FontSmoothing,
+    is_turned: bool,
 ) -> Result<(Image, Vec2, bool), TextError> {
+    // BYO/OS: clockwise by 90°, with y going up
+    let turn = is_turned.then(|| swash::zeno::Transform::new(0.0, -1.0, 1.0, 0.0, 0.0, 0.0));
     let image = swash::scale::Render::new(&[
         swash::scale::Source::ColorOutline(0),
         swash::scale::Source::ColorBitmap(swash::scale::StrikeWith::BestFit),
         swash::scale::Source::Outline,
     ])
     .format(swash::zeno::Format::Alpha)
+    .transform(turn)
     .render(scaler, glyph_id)
     .ok_or(TextError::FailedToGetGlyphImage(glyph_id))?;
 
@@ -321,6 +340,7 @@ mod allocation_regression_tests {
             &mut measurement_scaler,
             glyph_id,
             FontSmoothing::AntiAliased,
+            false,
         )
         .expect("glyph should rasterize");
         assert_eq!(
@@ -339,6 +359,7 @@ mod allocation_regression_tests {
             &mut scaler,
             FontSmoothing::AntiAliased,
             glyph_id,
+            false,
         )
         .expect("a newly created atlas should fit the glyph that requested it");
     }

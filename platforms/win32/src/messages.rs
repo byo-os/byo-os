@@ -343,13 +343,18 @@ pub fn menu(host: &Host, node: NodeId) {
             cbSize: size_of::<TPMPARAMS>() as u32,
             rcExclude: at,
         };
-        let flags = TPM_RETURNCMD | TPM_NONOTIFY | TPM_LEFTBUTTON | TPM_VERTICAL;
+        let mut flags = TPM_RETURNCMD | TPM_NONOTIFY | TPM_LEFTBUTTON | TPM_VERTICAL;
+        let mut x = at.left;
+        if Props(&props).has("rtl") {
+            flags |= TPM_LAYOUTRTL | TPM_RIGHTALIGN;
+            x = at.right;
+        }
         // The menu gets the release of the button, so nothing may wait for it.
         let _ = ReleaseCapture();
         let was_modal = host.is_modal.replace(true);
         host.menu.set(Some(node));
         access::opened(host, node, true);
-        let chosen = TrackPopupMenuEx(menu, flags.0, at.left, at.bottom, window, Some(&around)).0;
+        let chosen = TrackPopupMenuEx(menu, flags.0, x, at.bottom, window, Some(&around)).0;
         host.is_modal.set(was_modal);
         host.menu.set(None);
         access::opened(host, node, false);

@@ -622,6 +622,14 @@ msgid "Justify text"
 msgstr "יישור הטקסט לשני הצדדים"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "כיוון הטקסט"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "האפשרות ״אוטומטי״ מציגה את הטקסט כפי שפורסם"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "בדיקת כתבות חדשות"
 

@@ -723,3 +723,19 @@ msgstr "Opties"
 
 msgid "Not Now"
 msgstr "Niet nu"
+
+#. Where lines of a text go
+msgid "Text Direction"
+msgstr "Tekstrichting"
+
+#. A text whose lines go from left to right, or from right to left in Arabic
+msgid "Horizontal"
+msgstr "Horizontaal"
+
+#. A text whose lines go from top to bottom, and the next one is at the left, as in Japanese books
+msgid "Vertical, Right to Left"
+msgstr "Verticaal, van rechts naar links"
+
+#. A text whose lines go from top to bottom, and the next one is at the right, as in Mongolian
+msgid "Vertical, Left to Right"
+msgstr "Verticaal, van links naar rechts"
