@@ -460,14 +460,15 @@ Every event with `pointer-type=touch` counts, on any device. Apps do nothing for
 | The last of them, moved | Selects whole words on the way |
 | Hold | Selects the word, and more words when the finger moves. Where there is none, it takes the caret along. On what is selected, it is for the bar |
 | Move to the side | Takes the caret along from wherever the finger is, without covering it. Up and down scrolls, if there is something to scroll |
-| Move a grip | There is one at the caret, and one at each end of a selection. Each can go past the other one |
+| Move an end of the selection | Each has a line with a dot, as on iOS: above the line of text at the start, and below it at the end. Each can go past the other one |
+| Move the caret itself | Takes it along in all directions |
 | Another finger taps while one moves the caret | Begins to select there. The next tap stops that, with the caret at the finger that moves it |
 | Another finger moves as well | It takes the other end of the selection |
 
 - While something is moved, a magnifying glass shows the text there. Close to an edge behind which there is more, the field scrolls.
-- The bar has Cut, Copy, Paste and Select All, as far as they can be used, and “More” for the [menu](#text-fields) with everything. With `menu=none`, neither comes.
-- Grips are at the side where one begins or ends to read: for Hebrew and Arabic the other way around, and next to the column in
-  [vertical text](VERTICAL.md).
+- The bar has Cut, Copy, Paste, Select All and Deselect, as far as they can be used, and “More” for the [menu](#text-fields) with everything. What doesn't
+  fit on a narrow screen is only in the menu. With `menu=none`, neither comes.
+- In [vertical text](VERTICAL.md), the dots are next to the column: where the one before is at the start, and where the next one is at the end.
 - Themes can change `skin-text-grip` and `skin-text-loupe`. The bar looks like a menu.
 
 A first `pointerdown` isn't captured, as the finger may still scroll. The field sends `.capture` once it knows better. How it works is in

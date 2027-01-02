@@ -126,7 +126,8 @@ A view at the top level can stay next to a character, such as a grip for fingers
 ```
 
 `left` and `top` are then from the caret before that character, where its line ends towards the next one: in the middle of the caret at the bottom, or at its left or right in
-[vertical text](VERTICAL.md). `at-upstream` is for the other of two places, as above. It goes along in the same frame if something scrolls or the text
+[vertical text](VERTICAL.md). With `at-start`, it is where the line begins instead.
+`at-upstream` is for the other of two places, as above. It goes along in the same frame if something scrolls or the text
 changes, and isn't there while nobody can see the caret, as it was scrolled away. The text has to be of the same client.
 
 What people type into is a `text-field`, see [`INPUT.md`](INPUT.md#text-fields).
