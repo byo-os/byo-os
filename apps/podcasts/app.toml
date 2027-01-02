@@ -13,7 +13,7 @@ schemes = ["podcast", "itpc"]
 background = 30
 
 services = ["files", "media", "preview", "share"]
-needs = ["web"]
+needs = ["web", "background-sound"]
 
 [[action]]
 name = "settings"

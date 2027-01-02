@@ -29,7 +29,7 @@ msgid "Clear Menu"
 msgstr "Очистити меню"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Resize…"
 msgstr "Змінити розмір…"
 
@@ -38,7 +38,7 @@ msgid "Zoom"
 msgstr "Масштаб"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Crop to Selection"
 msgstr "Обрізати до виділення"
 
@@ -213,124 +213,124 @@ msgstr "Файл завеликий."
 msgid "The image couldn’t be converted to {format}: {error}."
 msgstr "Не вдалося перетворити зображення на {format}: {error}."
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Images"
 msgstr "Зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "All files"
 msgstr "Усі файли"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "New from Clipboard"
 msgstr "Нове з буфера обміну"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Open Recent"
 msgstr "Відкрити недавні"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Revert to Saved"
 msgstr "Повернути до збереженого"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Deselect"
 msgstr "Зняти виділення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgctxt "menu"
 msgid "Image"
 msgstr "Зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Canvas Size…"
 msgstr "Розмір полотна…"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Rotate 180°"
 msgstr "Обернути на 180°"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Horizontal"
 msgstr "Віддзеркалити горизонтально"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Vertical"
 msgstr "Віддзеркалити вертикально"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Invert Colors"
 msgstr "Інвертувати кольори"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Transparent Background"
 msgstr "Прозоре тло"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pixel Grid"
 msgstr "Піксельна сітка"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Full Screen"
 msgstr "Повний екран"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "There is no image on the clipboard."
 msgstr "У буфері обміну немає зображення."
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Paint"
 msgstr "Малювання"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Untitled {count}"
 msgstr "Без назви {count}"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Opening “{name}”"
 msgstr "Відкриття «{name}»"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be opened"
 msgstr "Не вдалося відкрити програму «{name}»"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Saving “{name}”"
 msgstr "Збереження «{name}»"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be saved"
 msgstr "Не вдалося зберегти «{name}»"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Save As"
 msgstr "Зберегти як"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Preparing Image"
 msgstr "Підготовка зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be shared"
 msgstr "Не вдалося поширити зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Image"
 msgstr "Зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Copying Image"
 msgstr "Копіювання зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pasting Image"
 msgstr "Вставлення зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be pasted"
 msgstr "Не вдалося вставити зображення"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "Не вдалося відкрити файл"
 

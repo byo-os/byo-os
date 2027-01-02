@@ -14,7 +14,15 @@ msgstr "Tela Cheia"
 msgid "Playlist"
 msgstr "Playlist"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "sem conexão"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "formato não compatível"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Mídia"
 

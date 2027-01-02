@@ -9,7 +9,7 @@ use std::sync::OnceLock;
 use byo::pipes::Program;
 use byo_engine::{Asking, Measured, Session, Widgets, asked, sized};
 use jni::errors::Error;
-use jni::objects::{GlobalRef, JByteArray, JByteBuffer, JClass, JFloatArray, JValue};
+use jni::objects::{GlobalRef, JByteArray, JByteBuffer, JClass, JFloatArray, JObject, JValue};
 use jni::sys::{JNI_ERR, JNI_VERSION_1_6, jboolean, jbyteArray, jint, jlong, jobject, jstring};
 use jni::{JNIEnv, JavaVM, NativeMethod};
 
@@ -52,6 +52,11 @@ fn register(vm: JavaVM) -> Result<(), Error> {
     let class = env.find_class("org/byo/host/engine/Native")?;
     let methods = [
         ("look", "()Ljava/lang/String;", look as *mut c_void),
+        (
+            "attach",
+            "(Landroid/content/Context;)V",
+            attach as *mut c_void,
+        ),
         ("start", "([B[B[B)Z", begin as *mut c_void),
         ("update", "()[B", update as *mut c_void),
         ("input", "([B)Z", input as *mut c_void),
@@ -142,6 +147,26 @@ fn text(env: &JNIEnv, bytes: &JByteArray) -> Result<String, Error> {
 extern "system" fn look<'a>(env: JNIEnv<'a>, _: JClass<'a>) -> jstring {
     let look = APP.get().map_or("byo", |app| app.look);
     guarded(null_mut(), || Ok(env.new_string(look)?.into_raw()))
+}
+
+/// What plays sound asks for these, and panics without them.
+extern "system" fn attach<'a>(env: JNIEnv<'a>, _: JClass<'a>, context: JObject<'a>) {
+    static CONTEXT: OnceLock<GlobalRef> = OnceLock::new();
+    guarded((), || {
+        let context = env.new_global_ref(&context)?;
+        if CONTEXT.set(context).is_ok()
+            && let (Some(context), Some((vm, _))) = (CONTEXT.get(), KOTLIN.get())
+        {
+            // SAFETY: Both stay for as long as the process does, and this happens once.
+            unsafe {
+                ndk_context::initialize_android_context(
+                    vm.get_java_vm_pointer().cast(),
+                    context.as_obj().as_raw().cast(),
+                );
+            }
+        }
+        Ok(())
+    })
 }
 
 /// `arguments` have a zero between them.

@@ -1,12 +1,12 @@
-//! Menus and dialogs that the platform shows, with all that is in them: `native-menu` and `native-dialog` objects. They have no
-//! place in our layout.
+//! Menus and dialogs that the platform shows, with all that is in them, and what it plays and does: `native-menu`, `native-dialog`,
+//! `native-player` and `native-task` objects. They have no place in our layout.
 
 use std::collections::BTreeMap;
 
 use bevy::prelude::*;
 
 use super::collect::{Known, is_same};
-use super::scene::{Dialog, Menu, MenuItem, NodeId};
+use super::scene::{Dialog, Menu, MenuItem, NodeId, Player};
 use crate::native::{NativeProps, WindowOf};
 use crate::tree::ByoNode;
 
@@ -38,6 +38,9 @@ pub fn collect(
             "native-menu",
             "native-dialog",
             "native-item",
+            "native-player",
+            "native-task",
+            "media-player",
             "native-window",
         ];
         kinds.contains(&n.kind.as_str())
@@ -49,6 +52,9 @@ pub fn collect(
     }
     let mut found = BTreeMap::new();
     let mut dialogs = BTreeMap::new();
+    let mut players = BTreeMap::new();
+    let mut playing = BTreeMap::new();
+    let mut tasks = BTreeMap::new();
     for (entity, node, props) in &all {
         if node.kind == "native-dialog" {
             let said = |name: &str| props.0.get(name).map(String::as_str);
@@ -65,6 +71,21 @@ pub fn collect(
                 items: items(&nodes, node, 1),
             };
             dialogs.insert(dialog.id, dialog);
+            continue;
+        }
+        let kind = match node.kind.as_str() {
+            "native-player" => Some(&mut players),
+            "native-task" => Some(&mut tasks),
+            "media-player" => Some(&mut playing),
+            _ => None,
+        };
+        if let Some(kind) = kind {
+            let player = Player {
+                id: entity.to_bits(),
+                name: node.id.clone().unwrap_or_default(),
+                props: props.0.clone(),
+            };
+            kind.insert(player.id, player);
             continue;
         }
         if node.kind != "native-menu" {
@@ -95,6 +116,12 @@ pub fn collect(
     keep(&mut known.menus, found, menus, gone);
     let (new, gone) = (&mut known.frame.dialogs, &mut known.frame.dialogs_gone);
     keep(&mut known.dialogs, dialogs, new, gone);
+    let (new, gone) = (&mut known.frame.players, &mut known.frame.players_gone);
+    keep(&mut known.players, players, new, gone);
+    let (new, gone) = (&mut known.frame.playing, &mut known.frame.playing_gone);
+    keep(&mut known.playing, playing, new, gone);
+    let (new, gone) = (&mut known.frame.tasks, &mut known.frame.tasks_gone);
+    keep(&mut known.tasks, tasks, new, gone);
 }
 
 /// The props of something that the platform draws. Platforms only know some of the names that an icon can have.

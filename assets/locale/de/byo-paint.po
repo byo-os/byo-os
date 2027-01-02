@@ -29,7 +29,7 @@ msgid "Clear Menu"
 msgstr "Menü leeren"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Resize…"
 msgstr "Größe ändern …"
 
@@ -38,7 +38,7 @@ msgid "Zoom"
 msgstr "Zoomen"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Crop to Selection"
 msgstr "Auf Auswahl zuschneiden"
 
@@ -213,124 +213,124 @@ msgstr "Die Datei ist zu groß."
 msgid "The image couldn’t be converted to {format}: {error}."
 msgstr "Das Bild konnte nicht in {format} konvertiert werden: {error}."
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Images"
 msgstr "Bilder"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "All files"
 msgstr "Alle Dateien"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "New from Clipboard"
 msgstr "Neu aus Zwischenablage"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Open Recent"
 msgstr "Zuletzt geöffnet"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Revert to Saved"
 msgstr "Auf gespeicherte Version zurücksetzen"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Deselect"
 msgstr "Auswahl aufheben"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgctxt "menu"
 msgid "Image"
 msgstr "Bild"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Canvas Size…"
 msgstr "Leinwandgröße …"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Rotate 180°"
 msgstr "Um 180° drehen"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Horizontal"
 msgstr "Horizontal spiegeln"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Vertical"
 msgstr "Vertikal spiegeln"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Invert Colors"
 msgstr "Farben umkehren"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Transparent Background"
 msgstr "Transparenter Hintergrund"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pixel Grid"
 msgstr "Pixelraster"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Full Screen"
 msgstr "Vollbild"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "There is no image on the clipboard."
 msgstr "In der Zwischenablage ist kein Bild."
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Paint"
 msgstr "Malen"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Untitled {count}"
 msgstr "Ohne Titel {count}"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Opening “{name}”"
 msgstr "„{name}“ wird geöffnet"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be opened"
 msgstr "„{name}“ konnte nicht geöffnet werden"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Saving “{name}”"
 msgstr "„{name}“ wird gespeichert"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be saved"
 msgstr "„{name}“ konnte nicht gespeichert werden"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Save As"
 msgstr "Speichern unter"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Preparing Image"
 msgstr "Bild wird vorbereitet"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be shared"
 msgstr "Das Bild konnte nicht geteilt werden"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Image"
 msgstr "Bild"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Copying Image"
 msgstr "Bild wird kopiert"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pasting Image"
 msgstr "Bild wird eingefügt"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be pasted"
 msgstr "Das Bild konnte nicht eingefügt werden"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "Die Datei konnte nicht geöffnet werden"
 

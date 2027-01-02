@@ -53,6 +53,14 @@ fn a_bubble_needs_a_platform_that_has_them() {
 }
 
 #[test]
+fn a_bubble_with_an_icon_says_what_it_is_only_to_the_pointer() {
+    let out = with(ALL).send("?expand 0 app:x kind=button variant=bubble icon=sf:swap label=Swap");
+    has(&out, "tooltip=Swap");
+    has(&out, "aria-label=Swap");
+    has_not(&out, " label=Swap");
+}
+
+#[test]
 fn rows_of_a_list() {
     let mut t = with("+native-widgets host:w types=\"button list-item\"");
     t.send("?expand 0 app:l kind=list-view count=3 item-height=20 selected=1");

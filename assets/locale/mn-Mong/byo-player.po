@@ -69,15 +69,15 @@ msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
 msgid "Volume Down"
 msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠦᠷ"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠬᠥᠭᠵᠢᠮ"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
 

@@ -11,9 +11,21 @@ msgid "Add to Favorites"
 msgstr "Add to Favourites"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "Remove from Favourites"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "No Favourites"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Some items couldn’t be moved to the Bin"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "“{name}” is still in the Bin. {why}"
 
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
@@ -30,18 +42,6 @@ msgstr "Redo Favourite"
 #: apps/photos/src/library.rs
 msgid "Redo Move to Trash"
 msgstr "Redo Move to Bin"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "No Favourites"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "Some items couldn’t be moved to the Bin"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "“{name}” is still in the Bin. {why}"
 
 #: apps/photos/src/settings.rs
 msgid "Organize imported photos"

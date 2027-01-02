@@ -14,6 +14,10 @@ app  --- +web-view --->  byo-webview  <--- socket --->  ladybird-hub  <--->  Web
                       +buffer path=/proc/… ------> compositor <---- shared memory +
 ```
 
+On phones, where no app may have an engine of its own, the platform shows the pages: WebKit on iOS, and WebView on Android (`hosted.rs`, and “Websites” in
+[`WIDGETS.md`](../../platforms/WIDGETS.md#websites)). Of what is below, there are `url`, `html`, `untrusted`, `remote-content`, `private` and `scope`, the events `!state`, `!link`, `!blocked`
+and `!close`, and the messages `.load`, `.reload`, `.again`, `.stop`, `.back`, `.forward` and `.close`.
+
 What is inside of the `web-view` is shown until there is something of the page to see. So an app can put its background or a
 `progress-bar` there.
 

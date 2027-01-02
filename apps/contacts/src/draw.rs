@@ -127,6 +127,7 @@ pub struct Drawn {
     places: Parts,
     head: Parts,
     people: Parts,
+    no_people: Parts,
     card: Parts,
     titles: Parts,
 }
@@ -200,11 +201,14 @@ fn sidebar(page: &mut Page) {
                 val("count", "0"),
                 val("item-height", "44"),
                 val("selection", "multiple"),
-                val("class", "w-full flex-1 min-h-0"),
+                val("class", "w-full h-full"),
                 flag("draggable"),
                 flag("headings"),
             ];
-            page.put("list-view", "people", &list);
+            page.view("people-rest", "relative w-full flex-1 min-h-0", |page| {
+                page.put("list-view", "people", &list);
+                page.view("no-people", "absolute inset-0 pointer-events-none", |_| ());
+            });
         });
     });
 }
@@ -310,6 +314,10 @@ impl Drawn {
         let range = contacts.range.0.min(count)..contacts.range.1.min(count);
         let items = range.map(|i| row(contacts, i)).collect();
         self.people.update_in("list-view", "people", items, page);
+        // With more space, the card next to the list says it.
+        let none = (count == 0 && contacts.is_stepping()).then(|| no_people(contacts, "none"));
+        self.no_people
+            .update("no-people", none.into_iter().collect(), page);
     }
 }
 
@@ -625,16 +633,25 @@ fn paper(contacts: &Contacts) -> Part {
         (_, 2..) => several(contacts),
         (Some(card), 1) => shown(contacts, card),
         (None, 1) => Part::new("view", "waiting", |id, page| page.view(id, "", |_| ())),
-        _ if contacts.service.is_none() => nothing(tr!("The contacts service isn’t running")),
-        _ if !contacts.rows.is_empty() => nothing(tr!("No Contact Selected")),
-        _ if !contacts.text.is_empty() => nothing(tr!("No Results")),
-        _ => nothing(tr!("No Contacts")),
+        _ if contacts.service.is_some() && !contacts.rows.is_empty() => {
+            nothing(tr!("No Contact Selected"), "nothing")
+        }
+        _ => no_people(contacts, "nothing"),
     }
 }
 
-fn nothing(text: &str) -> Part {
+fn no_people(contacts: &Contacts, id: &str) -> Part {
+    let text = match (&contacts.service, contacts.text.is_empty()) {
+        (None, _) => tr!("The contacts service isn’t running"),
+        (_, false) => tr!("No Results"),
+        (_, true) => tr!("No Contacts"),
+    };
+    nothing(text, id)
+}
+
+fn nothing(text: &str, id: &str) -> Part {
     let nothing = Empty::new(text).icon("sf:person.crop.circle fd:x-office-address-book");
-    nothing.part("nothing")
+    nothing.part(id)
 }
 
 fn several(contacts: &Contacts) -> Part {

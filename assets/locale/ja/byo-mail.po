@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "ポートは数字で入力してください。"
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "メール"
 
@@ -160,6 +160,41 @@ msgstr "サーバーが接続を閉じました。"
 msgid "it doesn’t allow sign-in with a password"
 msgstr "パスワードによるサインインが許可されていません"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "（件名なし）"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "「{subject}」をダウンロード中"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "サーバーで変更を行えませんでした"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count}件の新着メッセージ"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "アーカイブ"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "返信"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "メッセージをアーカイブできませんでした"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "「{subject}」を送信中"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "フォルダーがありません。"
@@ -210,12 +245,6 @@ msgstr "フラグを外す"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "フラグは「seen」または「flagged」である必要があります。"
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "アーカイブ"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,35 +316,6 @@ msgstr "このメッセージはもうサーバーにありません。"
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "サーバーにフォルダー「{name}」を作成できませんでした：{reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "（件名なし）"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "「{subject}」をダウンロード中"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "サーバーで変更を行えませんでした"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count}件の新着メッセージ"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "返信"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "メッセージをアーカイブできませんでした"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "「{subject}」を送信中"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

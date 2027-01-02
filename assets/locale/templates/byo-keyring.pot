@@ -34,12 +34,12 @@ msgid "Lock"
 msgstr ""
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy User Name"
 msgstr ""
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy Password"
 msgstr ""
 
@@ -48,12 +48,12 @@ msgid "Copy Code"
 msgstr ""
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open Website"
 msgstr ""
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords"
 msgstr ""
 
@@ -203,65 +203,65 @@ msgstr ""
 msgid "Redo Delete"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Permanently delete this password?"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You can’t undo this action."
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You have unsaved changes"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Save or cancel your changes first."
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "CSV files"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Import Passwords"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open KeePass File"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords {number}"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item no longer exists."
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item doesn’t contain this information."
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The vault no longer exists."
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Imported {count} password"
 msgid_plural "Imported {count} passwords"
 msgstr[0] ""
 msgstr[1] ""
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Delete the original file. The passwords in it can be read by anyone."
 msgstr ""
 

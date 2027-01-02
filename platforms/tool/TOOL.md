@@ -60,7 +60,7 @@ So end it before you start an app that has one of them.
 | `[[step]]` | `run`, a command `in` a folder, before cargo or `after` it |
 | `[[file]]` | More files, `from` somewhere `to` a place in the folder of the app |
 | `[[requires]]` | A `program`, `library` (for pkg-config), `folder` or `target` (of Rust) for `doctor`, with packages in `get` |
-| `[info]`, `[reasons]` | For `Info.plist` |
+| `[info]`, `[reasons]` | For `Info.plist`. `[info-with.<need>]` is only for apps with that need |
 | `[permissions]` | What the system calls them, for needs of apps |
 | `[gradle]` | For an APK: its version, the sums of what is downloaded, and where the host is |
 

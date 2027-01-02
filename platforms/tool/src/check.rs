@@ -139,6 +139,7 @@ fn in_platform(all: &Workspace, system: &System, platform: &Platform) -> Vec<Str
     }
     let named = platform.provides.iter().chain(platform.lacks.keys());
     let asked = platform.reasons.keys().chain(platform.permissions.keys());
+    let asked = asked.chain(platform.info_with.keys());
     for need in named.chain(asked) {
         if !all.common.needs.contains_key(need) {
             found.push(format!("“{need}” isn’t in platforms/platforms.toml"));

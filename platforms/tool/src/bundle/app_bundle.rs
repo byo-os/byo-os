@@ -116,6 +116,11 @@ pub fn info(platform: &Platform, app: &App, executable: &str) -> String {
         add_opened(app, &mut all);
     }
     all.extend(platform.info.clone());
+    let more = platform
+        .info_with
+        .iter()
+        .filter(|(need, _)| app.needs.contains(need));
+    all.extend(more.flat_map(|(_, info)| info.clone()));
     let mut text = HEAD.to_owned();
     write(&Value::Table(all), &mut text);
     text.push_str("</plist>\n");

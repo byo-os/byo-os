@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "موتور گفتار دیگر نصب نیست."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "موتور گفتار صدایی برنگرداند."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "موتور گفتار به طور نامنتظر بسته شد."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "صدای {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

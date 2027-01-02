@@ -63,7 +63,7 @@ msgstr "接続が中断されました。"
 
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/feeds.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/play.rs
@@ -85,7 +85,7 @@ msgid "Up Next"
 msgstr "次に再生"
 
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/settings.rs
@@ -214,43 +214,43 @@ msgstr "オーディオブックを保存できませんでした"
 msgid "Its folder couldn’t be renamed."
 msgstr "フォルダーの名称を変更できませんでした。"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Allowed"
 msgstr "許可済み"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Your changes couldn’t be saved"
 msgstr "変更を保存できませんでした"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "There may not be enough space on the disk."
 msgstr "ディスクの空き領域が足りない可能性があります。"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Import Podcasts"
 msgstr "ポッドキャストを読み込む"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Export Podcasts"
 msgstr "ポッドキャストを書き出す"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Open Audiobook"
 msgstr "オーディオブックを開く"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "All files"
 msgstr "すべてのファイル"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow “{podcast}”?"
 msgstr "「{podcast}」のフォローを解除しますか？"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Its downloads and your place in its episodes are removed."
 msgstr "ダウンロードとエピソードの再生位置が取り除かれます。"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow"
 msgstr "フォローを解除"
 

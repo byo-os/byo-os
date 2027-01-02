@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "Port harus berupa angka."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "Email"
 
@@ -160,6 +160,41 @@ msgstr "Server menutup sambungan."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "server tidak mengizinkan masuk dengan kata sandi"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(Tanpa Subjek)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "Mengunduh “{subject}”"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Perubahan tidak dapat dibuat di server"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} pesan baru"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "Arsipkan"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "Balas"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "Pesan tidak dapat diarsipkan"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "Mengirim “{subject}”"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "Folder tidak ada."
@@ -210,12 +245,6 @@ msgstr "Hapus Bendera"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Penanda harus “seen” atau “flagged”."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "Arsipkan"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,35 +316,6 @@ msgstr "Pesan ini tidak ada lagi di server."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "Folder “{name}” tidak dapat dibuat di server: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(Tanpa Subjek)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "Mengunduh “{subject}”"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "Perubahan tidak dapat dibuat di server"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} pesan baru"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "Balas"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "Pesan tidak dapat diarsipkan"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "Mengirim “{subject}”"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

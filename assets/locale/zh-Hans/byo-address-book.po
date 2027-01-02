@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "新建联系人"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "新建群组"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "发送电子邮件"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "群组"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "向全部发送电子邮件"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "联系人"
 
@@ -186,19 +186,19 @@ msgid "Merge"
 msgstr "合并"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "联系人服务未运行"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "未选择联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "联系人服务未运行"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "无联系人"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} 位联系人"
@@ -322,51 +322,51 @@ msgstr "移除照片"
 msgid "Label"
 msgstr "标签"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "联系人服务未运行，或“联系人”未获准使用该服务。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "你没有权限进行此更改。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "通讯录"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "清理"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "没有应用可以打开链接，或“联系人”未获准打开其他应用。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "无法打开此项目"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "无法保存联系人"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "无法重命名群组"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "无法完成此操作"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "新群组 {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "用于打开文件和链接的服务未运行。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "图像"
 

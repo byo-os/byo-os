@@ -97,63 +97,63 @@ msgstr "ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
 msgid "Report on GitHub"
 msgstr "GitHub ᠳᠡᠭᠡᠷ᠎ᠡ ᠮᠡᠳᠡᠭᠦᠯᠬᠦ"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard this report?"
 msgstr "ᠡᠨᠡ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠶᠠᠬᠤ ᠤᠤ?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Your changes will be lost."
 msgstr "ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard"
 msgstr "ᠬᠠᠶᠠᠬᠤ"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The app couldn’t be opened."
 msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The page couldn’t be opened. Save the report to a file instead."
 msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Opened in your browser. Submit the report there."
 msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ᠃ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠪᠡᠨ ᠲᠡᠨᠳᠡ ᠢᠯᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Saved as “{name}”."
 msgstr "《{name}》 ᠭᠡᠬᠦ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠪᠠ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
 msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ ᠲᠠᠨ᠎ᠤ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠳᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠭᠠᠷᠴᠠᠭ᠂ ᠲᠠᠢᠯᠪᠤᠷᠢ ᠪᠣᠯᠣᠨ ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ GitHub᠎ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠲᠠ ᠲᠡᠨᠳᠡ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ ᠨᠡᠢᠲᠡ᠎ᠳᠦ ᠢᠯ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠳᠦ GitHub ᠳᠠᠩᠰᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The screenshot isn’t included."
 msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠣᠷᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Open this report on GitHub?"
 msgstr "ᠡᠨᠡ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ GitHub ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠦ?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "No app can open websites. Save the report to a file instead."
 msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Save Report"
 msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Add Screenshot"
 msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠨᠡᠮᠡᠬᠦ"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Images"
 msgstr "ᠵᠢᠷᠤᠭ"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Only images can be added."
 msgstr "ᠵᠥᠪᠬᠡᠨ ᠵᠢᠷᠤᠭ ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
 

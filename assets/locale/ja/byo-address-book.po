@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "新規連絡先"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "新規グループ"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "メールを送信"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "グループ"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "全員にメール"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "連絡先"
 
@@ -186,19 +186,19 @@ msgid "Merge"
 msgstr "統合"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "連絡先サービスが動作していません"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "連絡先が選択されていません"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "連絡先サービスが動作していません"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "連絡先なし"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count}件の連絡先"
@@ -322,51 +322,51 @@ msgstr "写真を取り除く"
 msgid "Label"
 msgstr "ラベル"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "連絡先サービスが動作していないか、「連絡先」に使用が許可されていません。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "この変更を行う権限がありません。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "アドレス帳"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "整理"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "リンクを開けるアプリがないか、「連絡先」にほかのアプリを開くことが許可されていません。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "この項目を開けませんでした"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "連絡先を保存できませんでした"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "グループの名称を変更できませんでした"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "操作を完了できませんでした"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "新規グループ{n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "ファイルとリンクを開くサービスが動作していません。"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "画像"
 

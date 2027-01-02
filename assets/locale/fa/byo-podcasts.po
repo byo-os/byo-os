@@ -63,7 +63,7 @@ msgstr "اتصال قطع شد."
 
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/feeds.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/play.rs
@@ -85,7 +85,7 @@ msgid "Up Next"
 msgstr "بعدی‌ها"
 
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/settings.rs
@@ -215,43 +215,43 @@ msgstr "کتاب صوتی ذخیره نشد"
 msgid "Its folder couldn’t be renamed."
 msgstr "نام پوشهٔ آن تغییر نکرد."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Allowed"
 msgstr "مجاز"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Your changes couldn’t be saved"
 msgstr "تغییرات شما ذخیره نشد"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "There may not be enough space on the disk."
 msgstr "شاید فضای کافی روی دیسک نباشد."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Import Podcasts"
 msgstr "درون‌برد پادکست‌ها"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Export Podcasts"
 msgstr "صدور پادکست‌ها"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Open Audiobook"
 msgstr "باز کردن کتاب صوتی"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "All files"
 msgstr "همهٔ پرونده‌ها"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow “{podcast}”?"
 msgstr "«{podcast}» دیگر دنبال نشود؟"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Its downloads and your place in its episodes are removed."
 msgstr "بارگیری‌های آن و جای شما در قسمت‌هایش برداشته می‌شوند."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow"
 msgstr "لغو دنبال کردن"
 

@@ -8,7 +8,7 @@ bundle = "web"
 icon = "app.ico"
 programs = "threads"
 looks = ["byo", "native"]
-provides = ["own-files"]
+provides = ["own-files", "background-sound"]
 # The page draws icons. There are no other apps that a service could start, and the engine of the browser only runs on Linux and macOS.
 without = ["apps", "icons", "webview"]
 

@@ -69,15 +69,15 @@ msgstr "वॉल्यूम बढ़ाएँ"
 msgid "Volume Down"
 msgstr "वॉल्यूम घटाएँ"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "प्लेयर"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "वीडियो और संगीत"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "सभी फ़ाइलें"
 

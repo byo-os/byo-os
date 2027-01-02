@@ -31,32 +31,32 @@ msgstr "ตำแหน่งงาน"
 msgid "Birthday: {date}"
 msgstr "วันเกิด: {date}"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The birthday must look like 1985-04-12 or --04-12."
 msgstr "วันเกิดต้องอยู่ในรูปแบบ 1985-04-12 หรือ --04-12."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This image is too large."
 msgstr "รูปภาพนี้มีขนาดใหญ่เกินไป"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This file isn’t a supported image."
 msgstr "ไฟล์นี้ไม่ใช่รูปภาพที่รองรับ"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "รายชื่อติดต่อ"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 #: services/contacts/src/store.rs
 msgid "The contact doesn’t exist."
 msgstr "ไม่มีรายชื่อติดต่อนี้"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This contact has no photo."
 msgstr "รายชื่อติดต่อนี้ไม่มีรูปถ่าย"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The photo couldn’t be read."
 msgstr "อ่านรูปถ่ายไม่ได้"
 

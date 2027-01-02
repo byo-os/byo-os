@@ -29,7 +29,7 @@ msgid "Clear Menu"
 msgstr "清除選單"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Resize…"
 msgstr "調整大小…"
 
@@ -38,7 +38,7 @@ msgid "Zoom"
 msgstr "縮放"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Crop to Selection"
 msgstr "裁切至選取範圍"
 
@@ -213,124 +213,124 @@ msgstr "檔案太大。"
 msgid "The image couldn’t be converted to {format}: {error}."
 msgstr "無法將影像轉換為 {format}：{error}。"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Images"
 msgstr "影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "All files"
 msgstr "所有檔案"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "New from Clipboard"
 msgstr "從剪貼簿新增"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Open Recent"
 msgstr "打開最近使用過的檔案"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Revert to Saved"
 msgstr "回復為已儲存的版本"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Deselect"
 msgstr "取消選取"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgctxt "menu"
 msgid "Image"
 msgstr "影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Canvas Size…"
 msgstr "畫布大小…"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Rotate 180°"
 msgstr "旋轉 180°"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Horizontal"
 msgstr "水平翻轉"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Vertical"
 msgstr "垂直翻轉"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Invert Colors"
 msgstr "反轉顏色"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Transparent Background"
 msgstr "透明背景"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pixel Grid"
 msgstr "像素格線"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Full Screen"
 msgstr "全螢幕"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "There is no image on the clipboard."
 msgstr "剪貼簿上沒有影像。"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Paint"
 msgstr "小畫家"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Untitled {count}"
 msgstr "未命名 {count}"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Opening “{name}”"
 msgstr "正在打開「{name}」"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be opened"
 msgstr "無法打開「{name}」"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Saving “{name}”"
 msgstr "正在儲存「{name}」"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be saved"
 msgstr "無法儲存「{name}」"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Save As"
 msgstr "儲存為"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Preparing Image"
 msgstr "正在準備影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be shared"
 msgstr "無法分享影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Image"
 msgstr "影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Copying Image"
 msgstr "正在複製影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pasting Image"
 msgstr "正在貼上影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be pasted"
 msgstr "無法貼上影像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "無法打開檔案"
 

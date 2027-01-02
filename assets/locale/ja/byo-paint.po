@@ -29,7 +29,7 @@ msgid "Clear Menu"
 msgstr "メニューを消去"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Resize…"
 msgstr "サイズを変更…"
 
@@ -38,7 +38,7 @@ msgid "Zoom"
 msgstr "拡大/縮小"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Crop to Selection"
 msgstr "選択範囲でトリミング"
 
@@ -213,124 +213,124 @@ msgstr "ファイルが大きすぎます。"
 msgid "The image couldn’t be converted to {format}: {error}."
 msgstr "画像を{format}に変換できませんでした：{error}。"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Images"
 msgstr "画像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "All files"
 msgstr "すべてのファイル"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "New from Clipboard"
 msgstr "クリップボードから新規作成"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Open Recent"
 msgstr "最近使った項目を開く"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Revert to Saved"
 msgstr "保存時の状態に戻す"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Deselect"
 msgstr "選択を解除"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgctxt "menu"
 msgid "Image"
 msgstr "画像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Canvas Size…"
 msgstr "キャンバスサイズ…"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Rotate 180°"
 msgstr "180°回転"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Horizontal"
 msgstr "左右反転"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Vertical"
 msgstr "上下反転"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Invert Colors"
 msgstr "カラーを反転"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Transparent Background"
 msgstr "背景を透明にする"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pixel Grid"
 msgstr "ピクセルグリッド"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Full Screen"
 msgstr "フルスクリーン"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "There is no image on the clipboard."
 msgstr "クリップボードに画像がありません。"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Paint"
 msgstr "ペイント"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Untitled {count}"
 msgstr "名称未設定{count}"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Opening “{name}”"
 msgstr "「{name}」を開いています"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be opened"
 msgstr "「{name}」を開けませんでした"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Saving “{name}”"
 msgstr "「{name}」を保存中"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be saved"
 msgstr "「{name}」を保存できませんでした"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Save As"
 msgstr "別名で保存"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Preparing Image"
 msgstr "画像を準備中"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be shared"
 msgstr "画像を共有できませんでした"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Image"
 msgstr "画像"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Copying Image"
 msgstr "画像をコピー中"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pasting Image"
 msgstr "画像をペースト中"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be pasted"
 msgstr "画像をペーストできませんでした"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "ファイルを開けませんでした"
 

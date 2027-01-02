@@ -14,7 +14,15 @@ msgstr "Во весь экран"
 msgid "Playlist"
 msgstr "Плейлист"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "нет подключения"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "неподдерживаемый формат"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Мультимедиа"
 

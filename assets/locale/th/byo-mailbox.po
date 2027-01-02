@@ -45,7 +45,7 @@ msgstr "กำลังส่ง “{subject}”…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "เมล"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "แสดงทั้งหมด"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "บริการเมลไม่ได้ทำงานอยู่ หรือเมลไม่ได้รับอนุญาตให้ใช้บริการนี้"
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "ไม่ได้เลือกข้อความ"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} ข้อความ"
@@ -491,109 +491,109 @@ msgstr "กำลังแนบ…"
 msgid "Link address"
 msgstr "ที่อยู่ลิงก์"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "ลบ {count} ข้อความแล้ว"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "เก็บถาวร {count} ข้อความแล้ว"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "ย้าย {count} ข้อความแล้ว"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "ย้าย {count} ข้อความไปที่อีเมลขยะแล้ว"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "ย้าย {count} ข้อความไปที่กล่องขาเข้าแล้ว"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "ข้อความนี้ยังมาไม่ถึงที่นี่"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "เมลบนอุปกรณ์เครื่องนี้อาจยังไม่ได้รับข้อความ หรือไม่มีบัญชีนี้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "ค้นหาบนเซิร์ฟเวอร์ไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "ไม่มีแอปที่เปิดรายการนี้ได้ หรือเมลไม่ได้รับอนุญาตให้เปิดแอปอื่น"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "เปิดรายการนี้ไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "ข้อความยาวเกินไป"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "เครื่องมือการเขียนปิดอยู่ในการตั้งค่า"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "บริการเครื่องมือการเขียนไม่ได้ทำงานอยู่ หรือเมลไม่ได้รับอนุญาตให้ใช้บริการนี้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "สรุปข้อความไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "เปิดไฟล์แนบไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "บันทึกไฟล์แนบไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "แนบไฟล์ไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "ดำเนินการไม่สำเร็จ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "ลบ {count} ข้อความนี้หรือไม่"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "เปิดลิงก์นี้ไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "ลิงก์นี้ไม่ได้นำไปยังเว็บไซต์"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "บริการที่เปิดไฟล์และลิงก์ไม่ได้ทำงานอยู่"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "บันทึกที่นี่"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "เชื่อมต่อกับเซิร์ฟเวอร์ไม่ได้"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "ลบทั้ง {count} ข้อความในโฟลเดอร์นี้หรือไม่"

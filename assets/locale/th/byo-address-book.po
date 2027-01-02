@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "รายชื่อติดต่อใหม่"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "กลุ่มใหม่"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "ส่งอีเมล"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "กลุ่ม"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "ส่งอีเมลถึงทุกคน"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "รายชื่อติดต่อ"
 
@@ -186,19 +186,19 @@ msgid "Merge"
 msgstr "ผสาน"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "บริการรายชื่อติดต่อไม่ได้ทำงานอยู่"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "ไม่ได้เลือกรายชื่อติดต่อ"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "บริการรายชื่อติดต่อไม่ได้ทำงานอยู่"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "ไม่มีรายชื่อติดต่อ"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} รายชื่อติดต่อ"
@@ -322,51 +322,51 @@ msgstr "เอารูปถ่ายออก"
 msgid "Label"
 msgstr "ป้ายกำกับ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "บริการรายชื่อติดต่อไม่ได้ทำงานอยู่ หรือรายชื่อติดต่อไม่ได้รับอนุญาตให้ใช้บริการนี้"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "คุณไม่มีสิทธิ์ทำการเปลี่ยนแปลงนี้"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "สมุดที่อยู่"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "จัดระเบียบข้อมูล"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "ไม่มีแอปที่เปิดลิงก์ได้ หรือรายชื่อติดต่อไม่ได้รับอนุญาตให้เปิดแอปอื่น"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "เปิดรายการนี้ไม่ได้"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "บันทึกรายชื่อติดต่อไม่ได้"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "เปลี่ยนชื่อกลุ่มไม่ได้"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "ดำเนินการไม่สำเร็จ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "กลุ่มใหม่ {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "บริการที่เปิดไฟล์และลิงก์ไม่ได้ทำงานอยู่"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "รูปภาพ"
 

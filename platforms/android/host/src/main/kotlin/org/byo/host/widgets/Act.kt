@@ -59,7 +59,7 @@ internal fun Widget.choices(withSeparators: Boolean = false): List<Choice> {
 private val containers = setOf("toolbar", "button-group", "source-item")
 
 /** Fingers on these are for the engine. All others are controls, which get what is for them from the system. */
-internal val Widget.isControl get() = name !in containers && name != "text-frame"
+internal val Widget.isControl get() = name !in containers && name != "text-frame" && name != "video"
 
 /** How large an icon of ours in a widget is, in units of the layout */
 internal const val ICON = 24

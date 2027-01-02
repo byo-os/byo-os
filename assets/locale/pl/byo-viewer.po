@@ -23,7 +23,7 @@ msgid "Everything outside the crop will be deleted. You can’t undo this action
 msgstr "Wszystko poza kadrem zostanie usunięte. Tej czynności nie można cofnąć."
 
 #: apps/viewer/src/dialogs.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy…"
 msgstr "Zachowaj kopię…"
 
@@ -49,91 +49,91 @@ msgstr "Powiększenie"
 
 #. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Markup"
 msgstr "Oznaczenia"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Sidebar"
 msgstr "Pasek boczny"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Crop…"
 msgstr "Przytnij…"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Full Screen"
 msgstr "Pełny ekran"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Images and documents"
 msgstr "Obrazy i dokumenty"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "All files"
 msgstr "Wszystkie pliki"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Delete Annotation"
 msgstr "Usuń adnotację"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "Ciągłe przewijanie"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/settings.rs
 msgid "Single Page"
 msgstr "Jedna strona"
 
 #. Two pages of a book next to each other
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/settings.rs
 msgid "Two Pages"
 msgstr "Dwie strony"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "Siatka przezroczystości"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Filled Shapes"
 msgstr "Wypełnione kształty"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "New Signature…"
 msgstr "Nowy podpis…"
 
 #. Goes to the first page
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "First"
 msgstr "Pierwsza"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Last"
 msgstr "Ostatnia"
 
 #. The name of the app for pictures and PDFs, not a person
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Viewer"
 msgstr "Podgląd"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Open pictures or documents to view them"
 msgstr "Otwórz obrazki lub dokumenty, aby je przeglądać"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy"
 msgstr "Zachowaj kopię"
 
 #. The name of a copy of a file
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "{name} copy"
 msgstr "{name} – kopia"
 

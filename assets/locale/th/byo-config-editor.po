@@ -2679,47 +2679,47 @@ msgstr "ผู้ให้บริการที่คุณอนุญาต
 msgid "The languages to translate text into."
 msgstr "ภาษาที่จะแปลข้อความเป็น"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Config Editor"
 msgstr "ตัวแก้ไขการกำหนดค่า"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "No app is installed that can open this type of file."
 msgstr "ไม่ได้ติดตั้งแอปที่เปิดไฟล์ประเภทนี้ได้"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "เปิดไฟล์ไม่ได้"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "A key with this name already exists"
 msgstr "มีคีย์ชื่อนี้อยู่แล้ว"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file is too large."
 msgstr "ไฟล์มีขนาดใหญ่เกินไป"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be imported"
 msgstr "นำเข้าไฟล์ไม่ได้"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Apps can’t be opened because byo-apps isn’t running."
 msgstr "เปิดแอปไม่ได้เนื่องจาก byo-apps ไม่ได้ทำงานอยู่"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "All files"
 msgstr "ไฟล์ทั้งหมด"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Export “{domain}”"
 msgstr "ส่งออก “{domain}”"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Import Settings"
 msgstr "นำเข้าการตั้งค่า"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The settings couldn’t be exported"
 msgstr "ส่งออกการตั้งค่าไม่ได้"
 

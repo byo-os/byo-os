@@ -72,6 +72,12 @@ class MainActivity : ComponentActivity() {
         super.onPause()
     }
 
+    override fun onStop() {
+        // Not while the activity is only made again
+        if (!isChangingConfigurations) host.session?.players?.hide()
+        super.onStop()
+    }
+
     override fun onDestroy() {
         host.disconnect(this)
         super.onDestroy()

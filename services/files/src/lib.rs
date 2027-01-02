@@ -550,7 +550,9 @@ impl Files {
                 dialog
                     .view
                     .add_places(&page.icons.sources, &page.icons.devices);
-                if self.native.has("file-dialog") {
+                // Some platforms only give files to apps.
+                let is_folder = get(props, "mode") == Some("folder");
+                if self.native.has("file-dialog") && !(is_folder && self.native.has("no-folder")) {
                     dialog.use_platform(props);
                 }
                 self.objects

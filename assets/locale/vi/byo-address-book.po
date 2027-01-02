@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "Liên hệ mới"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "Nhóm mới"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "Gửi email"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "Nhóm"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "Gửi email cho tất cả"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "Danh bạ"
 
@@ -186,19 +186,19 @@ msgid "Merge"
 msgstr "Hợp nhất"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "Dịch vụ danh bạ không chạy"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Chưa chọn liên hệ"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Dịch vụ danh bạ không chạy"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "Không có liên hệ"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} liên hệ"
@@ -322,51 +322,51 @@ msgstr "Gỡ bỏ ảnh"
 msgid "Label"
 msgstr "Nhãn"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "Dịch vụ danh bạ không chạy hoặc Danh bạ không được phép sử dụng dịch vụ này."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "Bạn không có quyền thực hiện thay đổi này."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "Sổ địa chỉ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "Dọn dẹp"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "Không có ứng dụng nào mở được liên kết hoặc Danh bạ không được phép mở các ứng dụng khác."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Không thể mở mục này"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "Không thể lưu liên hệ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "Không thể đổi tên nhóm"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Không thể hoàn tất tác vụ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "Nhóm mới {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "Dịch vụ mở tệp và liên kết không chạy."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "Hình ảnh"
 

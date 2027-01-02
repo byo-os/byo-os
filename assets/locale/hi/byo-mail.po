@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "पोर्ट एक संख्या होना चाहिए।"
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "मेल"
 
@@ -160,6 +160,42 @@ msgstr "सर्वर ने कनेक्शन बंद कर दिय�
 msgid "it doesn’t allow sign-in with a password"
 msgstr "यह पासवर्ड से साइन इन करने की अनुमति नहीं देता"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(कोई विषय नहीं)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "“{subject}” को डाउनलोड किया जा रहा है"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "सर्वर पर एक बदलाव नहीं किया जा सका"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} नया संदेश"
+msgstr[1] "{count} नए संदेश"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "आर्काइव करें"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "जवाब दें"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "संदेश आर्काइव नहीं किया जा सका"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "भेजा जा रहा है: “{subject}”"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "फ़ोल्डर मौजूद नहीं है।"
@@ -210,12 +246,6 @@ msgstr "फ़्लैग हटाएँ"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "फ़्लैग “seen” या “flagged” होना चाहिए।"
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "आर्काइव करें"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,36 +317,6 @@ msgstr "यह संदेश अब सर्वर पर नहीं है
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "फ़ोल्डर “{name}” सर्वर पर नहीं बनाया जा सका: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(कोई विषय नहीं)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "“{subject}” को डाउनलोड किया जा रहा है"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "सर्वर पर एक बदलाव नहीं किया जा सका"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} नया संदेश"
-msgstr[1] "{count} नए संदेश"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "जवाब दें"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "संदेश आर्काइव नहीं किया जा सका"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "भेजा जा रहा है: “{subject}”"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

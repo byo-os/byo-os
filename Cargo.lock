@@ -3017,6 +3017,7 @@ dependencies = [
  "byo-engine",
  "byo-orchestrator",
  "jni 0.21.1",
+ "ndk-context",
  "tracing",
  "tracing-subscriber",
 ]

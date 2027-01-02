@@ -1,8 +1,8 @@
 # Reading aloud
 
 `byo-speech` reads text to people, with programs and voices that work offline: `say` on macOS, and
-[Piper](https://github.com/rhasspy/piper) or [eSpeak NG](https://github.com/espeak-ng/espeak-ng) on Linux. Nothing is sent
-to anyone.
+[Piper](https://github.com/rhasspy/piper) or [eSpeak NG](https://github.com/espeak-ng/espeak-ng) on Linux. Phones have
+voices of their own (`phone.rs`). Nothing is sent to anyone.
 
 ```
 .speak speech:main text="It is raining." seat=compositor:seat

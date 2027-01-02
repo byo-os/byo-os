@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "नया संपर्क"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "नया समूह"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "ईमेल भेजें"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "समूह"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "सभी को ईमेल करें"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "संपर्क"
 
@@ -187,19 +187,19 @@ msgid "Merge"
 msgstr "मर्ज करें"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "संपर्क सेवा नहीं चल रही है"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "कोई संपर्क नहीं चुना गया"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "संपर्क सेवा नहीं चल रही है"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "कोई संपर्क नहीं"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} संपर्क"
@@ -325,51 +325,51 @@ msgstr "तस्वीर हटाएँ"
 msgid "Label"
 msgstr "लेबल"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "संपर्क सेवा नहीं चल रही है, या “संपर्क” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "आपको यह बदलाव करने की अनुमति नहीं है।"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "पता पुस्तिकाएँ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "सफ़ाई"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "कोई ऐप लिंक नहीं खोल सकता, या “संपर्क” को दूसरे ऐप खोलने की अनुमति नहीं है।"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "यह आइटम नहीं खोला जा सका"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "संपर्क सेव नहीं किया जा सका"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "समूह का नाम नहीं बदला जा सका"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "कार्रवाई पूरी नहीं की जा सकी"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "नया समूह {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "फ़ाइलें और लिंक खोलने वाली सेवा नहीं चल रही है।"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "इमेज"
 

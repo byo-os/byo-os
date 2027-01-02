@@ -7,7 +7,9 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
-libloading = "0.8"
 memmap2 = "0.9"
 tracing.workspace = true
 tracing-subscriber.workspace = true
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+libloading = "0.8"

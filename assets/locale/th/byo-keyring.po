@@ -36,12 +36,12 @@ msgid "Lock"
 msgstr "ล็อก"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy User Name"
 msgstr "คัดลอกชื่อผู้ใช้"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy Password"
 msgstr "คัดลอกรหัสผ่าน"
 
@@ -50,12 +50,12 @@ msgid "Copy Code"
 msgstr "คัดลอกรหัส"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open Website"
 msgstr "เปิดเว็บไซต์"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords"
 msgstr "รหัสผ่าน"
 
@@ -205,64 +205,64 @@ msgstr "เลิกทำการลบ"
 msgid "Redo Delete"
 msgstr "ทำการลบกลับมาใหม่"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Permanently delete this password?"
 msgstr "ลบรหัสผ่านนี้อย่างถาวรหรือไม่"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You can’t undo this action."
 msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You have unsaved changes"
 msgstr "คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Save or cancel your changes first."
 msgstr "บันทึกหรือยกเลิกการเปลี่ยนแปลงก่อน"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "CSV files"
 msgstr "ไฟล์ CSV"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Import Passwords"
 msgstr "นำเข้ารหัสผ่าน"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open KeePass File"
 msgstr "เปิดไฟล์ KeePass"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords {number}"
 msgstr "รหัสผ่าน {number}"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
 msgstr "บริการรหัสผ่านไม่ได้ทำงานอยู่ หรือแอปรหัสผ่านไม่ได้รับอนุญาตให้ใช้บริการนี้"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item no longer exists."
 msgstr "ไม่มีรายการนี้แล้ว"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item doesn’t contain this information."
 msgstr "รายการนี้ไม่มีข้อมูลนี้"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The vault no longer exists."
 msgstr "ไม่มีตู้นิรภัยนี้แล้ว"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "ดำเนินการไม่สำเร็จ"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Imported {count} password"
 msgid_plural "Imported {count} passwords"
 msgstr[0] "นำเข้าแล้ว {count} รหัสผ่าน"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Delete the original file. The passwords in it can be read by anyone."
 msgstr "ลบไฟล์ต้นฉบับ เพราะทุกคนอ่านรหัสผ่านในไฟล์นั้นได้"
 

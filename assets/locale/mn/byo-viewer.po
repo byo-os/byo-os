@@ -23,7 +23,7 @@ msgid "Everything outside the crop will be deleted. You can’t undo this action
 msgstr "Тайрах хүрээнээс гаднах бүх зүйл устана. Энэ үйлдлийг буцаах боломжгүй."
 
 #: apps/viewer/src/dialogs.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy…"
 msgstr "Хуулбарыг хадгалах…"
 
@@ -49,91 +49,91 @@ msgstr "Томруулалт"
 
 #. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Markup"
 msgstr "Тэмдэглэгээ"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Sidebar"
 msgstr "Хажуугийн самбар"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Crop…"
 msgstr "Тайрах…"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Full Screen"
 msgstr "Бүтэн дэлгэц"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Images and documents"
 msgstr "Зураг ба документ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "All files"
 msgstr "Бүх файл"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Delete Annotation"
 msgstr "Тэмдэглэгээг устгах"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "Тасралтгүй гүйлгэх"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/settings.rs
 msgid "Single Page"
 msgstr "Нэг хуудас"
 
 #. Two pages of a book next to each other
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/settings.rs
 msgid "Two Pages"
 msgstr "Хоёр хуудас"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "Тунгалаг хэсгийн тор"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Filled Shapes"
 msgstr "Дүүргэсэн дүрс"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "New Signature…"
 msgstr "Шинэ гарын үсэг…"
 
 #. Goes to the first page
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "First"
 msgstr "Эхний"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Last"
 msgstr "Сүүлийн"
 
 #. The name of the app for pictures and PDFs, not a person
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Viewer"
 msgstr "Үзүүлэгч"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Open pictures or documents to view them"
 msgstr "Зураг эсвэл документ нээж үзнэ үү"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy"
 msgstr "Хуулбарыг хадгалах"
 
 #. The name of a copy of a file
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "{name} copy"
 msgstr "{name} хуулбар"
 

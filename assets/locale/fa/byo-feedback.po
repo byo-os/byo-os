@@ -97,63 +97,63 @@ msgstr "باز کردن دوباره"
 msgid "Report on GitHub"
 msgstr "گزارش در GitHub"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard this report?"
 msgstr "این گزارش دور انداخته شود؟"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Your changes will be lost."
 msgstr "تغییرات شما از دست می‌رود."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard"
 msgstr "دور انداختن"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The app couldn’t be opened."
 msgstr "برنامه باز نشد."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The page couldn’t be opened. Save the report to a file instead."
 msgstr "صفحه باز نشد. به جای آن، گزارش را در پرونده ذخیره کنید."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Opened in your browser. Submit the report there."
 msgstr "در مرورگر شما باز شد. گزارش را در آنجا ثبت کنید."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Saved as “{name}”."
 msgstr "با نام «{name}» ذخیره شد."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
 msgstr "وقتی صفحه در مرورگر شما باز شود، عنوان، توضیح و جزئیات به GitHub فرستاده می‌شوند. وقتی گزارش را در آنجا ثبت کنید عمومی می‌شود و این کار به حساب GitHub نیاز دارد."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The screenshot isn’t included."
 msgstr "نماگرفت گنجانده نمی‌شود."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Open this report on GitHub?"
 msgstr "این گزارش در GitHub باز شود؟"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "No app can open websites. Save the report to a file instead."
 msgstr "برنامه‌ای نیست که بتواند وبگاه‌ها را باز کند. به جای آن، گزارش را در پرونده ذخیره کنید."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Save Report"
 msgstr "ذخیرهٔ گزارش"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Add Screenshot"
 msgstr "افزودن نماگرفت"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Images"
 msgstr "تصویرها"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Only images can be added."
 msgstr "فقط تصویر می‌توان اضافه کرد."
 

@@ -14,7 +14,15 @@ msgstr "フルスクリーン"
 msgid "Playlist"
 msgstr "プレイリスト"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "接続がありません"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "対応していないフォーマットです"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "メディア"
 

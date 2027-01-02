@@ -45,7 +45,7 @@ msgstr "שליחת ״{subject}״…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "דואר"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "הצגת הכול"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "שירות הדואר אינו פועל, או שהיישום ״דואר״ אינו מורשה להשתמש בו."
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "לא נבחרה הודעה"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "הודעה אחת"
@@ -495,121 +495,121 @@ msgstr "בצירוף…"
 msgid "Link address"
 msgstr "כתובת הקישור"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "נמחקה הודעה אחת"
 msgstr[1] "נמחקו שתי הודעות"
 msgstr[2] "נמחקו {count} הודעות"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "הודעה אחת הועברה לארכיון"
 msgstr[1] "שתי הודעות הועברו לארכיון"
 msgstr[2] "{count} הודעות הועברו לארכיון"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "הודעה אחת הועברה"
 msgstr[1] "שתי הודעות הועברו"
 msgstr[2] "{count} הודעות הועברו"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "הודעה אחת הועברה לדואר הזבל"
 msgstr[1] "שתי הודעות הועברו לדואר הזבל"
 msgstr[2] "{count} הודעות הועברו לדואר הזבל"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "הודעה אחת הועברה לדואר הנכנס"
 msgstr[1] "שתי הודעות הועברו לדואר הנכנס"
 msgstr[2] "{count} הודעות הועברו לדואר הנכנס"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "ההודעה עדיין לא כאן"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "ייתכן שהיישום ״דואר״ במכשיר הזה לא קיבל אותה, או שהחשבון לא מוגדר בו."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "לא ניתן היה לחפש בשרת"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "אין יישום שיכול לפתוח את הפריט הזה, או שהיישום ״דואר״ אינו מורשה לפתוח יישומים אחרים."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "לא ניתן היה לפתוח את הפריט הזה"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "הטקסט ארוך מדי."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "כלי הכתיבה כבויים בהגדרות."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "השירות לכלי הכתיבה אינו פועל, או שהיישום ״דואר״ אינו מורשה להשתמש בו."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "לא ניתן היה לסכם את ההודעה"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "לא ניתן היה לפתוח את הקובץ המצורף"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "לא ניתן היה לשמור את הקובץ המצורף"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "לא ניתן היה לצרף את הקובץ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "לא ניתן היה להשלים את הפעולה"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "למחוק את ההודעה הזו?"
 msgstr[1] "למחוק את שתי ההודעות האלה?"
 msgstr[2] "למחוק את {count} ההודעות האלה?"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "לא ניתן לפתוח את הקישור הזה"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "הוא לא מוביל לאתר אינטרנט."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "השירות שפותח קבצים וקישורים אינו פועל."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "שמירה כאן"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "לא ניתן להתחבר לשרת"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "למחוק את ההודעה שבתיקייה הזו?"

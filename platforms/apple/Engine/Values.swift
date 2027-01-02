@@ -27,13 +27,25 @@ struct Frame: Decodable {
   /// The same for questions and dialogs for files
   let dialogs: [DialogState]
   let dialogsGone: [NodeID]
+  /// What plays
+  let players: [PlayerState]
+  let playersGone: [NodeID]
+  /// What the app says about what it plays, for the lock screen
+  let playing: [PlayerState]
+  let playingGone: [NodeID]
+  /// What we have to do, and then to tell about
+  let tasks: [PlayerState]
+  let tasksGone: [NodeID]
   let isMoving: Bool
 
   enum CodingKeys: String, CodingKey {
     case windows, closed, asked, changed, removed, images, fonts, unused, cursor, keys, typing
-    case menus, dialogs
+    case menus, dialogs, players, playing, tasks
     case menusGone = "menus_gone"
     case dialogsGone = "dialogs_gone"
+    case playersGone = "players_gone"
+    case playingGone = "playing_gone"
+    case tasksGone = "tasks_gone"
     case isDark = "is_dark"
     case isMoving = "is_moving"
   }
@@ -155,6 +167,31 @@ struct DialogState: Decodable, Equatable {
     if let text = text { props.append(["text", text]) }
     if isChecked { props.append(["checked", "true"]) }
     return props
+  }
+}
+
+/// Something that plays, a `media-player` object that says so, or a task. See “Players” and “Tasks” in platforms/WIDGETS.md.
+struct PlayerState: Decodable, Equatable {
+  let id: NodeID
+  /// How a `video` refers to it
+  let name: String
+  let props: [String: String]
+
+  func text(_ key: String) -> String { props[key] ?? "" }
+  func has(_ key: String) -> Bool { props[key] != nil && props[key] != "false" }
+  func number(_ key: String) -> Double? { Double(text(key)).flatMap { $0.isFinite ? $0 : nil } }
+
+  var isPlaying: Bool { text("status") == "playing" }
+  var source: String { text("source") }
+  /// Another number for each time that something is opened
+  var opened: String { text("opened") }
+  /// In seconds
+  var start: Double { number("start") ?? 0 }
+  /// How many times it had to go somewhere in this file, and where to
+  var seek: (Int, Double) {
+    let parts: [Substring] = text("seek").split(separator: " ")
+    guard parts.count == 2, let count = Int(parts[0]), let position = Double(parts[1]) else { return (0, 0) }
+    return (count, position)
   }
 }
 

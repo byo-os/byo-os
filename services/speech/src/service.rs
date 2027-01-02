@@ -2,6 +2,10 @@
 
 use std::ops::Range;
 
+use crate::detect;
+use crate::language::{self, main_part};
+use crate::setup::{self, Outcome, Setup};
+use crate::wav::Sound;
 use byo::{Command, Prop};
 use byo_kit::alert::Alert;
 use byo_kit::component::items::{self, Item};
@@ -11,10 +15,6 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::{tr, trc};
-use byo_speech::detect;
-use byo_speech::language::{self, main_part};
-use byo_speech::setup::{self, Outcome, Setup};
-use byo_speech::wav::Sound;
 
 use crate::engine::{Voice, choose};
 use crate::player;

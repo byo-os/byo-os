@@ -27,18 +27,23 @@ use crate::tree::ByoNode;
 pub struct Types(pub Vec<String>);
 
 impl Types {
-    /// What is left of it if someone wants to see our look: only windows, as there is no desktop that could have others.
+    /// What is left of it if someone wants to see our look: only windows, as there is no desktop that could have others, and what plays
+    /// videos, which has no look.
     pub fn for_look(mut self, look: Option<&str>) -> Self {
         if look == Some("byo") {
-            self.0.retain(|name| name == "window");
+            self.0.retain(|name| !has_look(name));
         }
         self
     }
 
     /// Whether something has the look of the platform. Windows always do.
     fn has_look(&self) -> bool {
-        self.0.iter().any(|name| name != "window")
+        self.0.iter().any(|name| has_look(name))
     }
+}
+
+fn has_look(name: &str) -> bool {
+    !matches!(name, "window" | "player" | "now-playing")
 }
 
 /// What people have chosen in the system around us. Whoever has the settings takes it, unless they have chosen something else here.
@@ -113,6 +118,10 @@ fn announce(
         props.extend(palette.map(|(name, value)| Prop::val(name.clone(), value.clone())));
     }
     emitter.frame(|em| em.upsert("native-widgets", WIDGETS, &props));
+    // Only some have a place for these.
+    if types.is_changed() && types.0.iter().any(|name| name == "now-playing") {
+        emitter.frame(|em| em.observe_many(&["media-player"]));
+    }
 }
 
 /// What of the props of a native object is for the layout, as if it were a view. Most of them mean something else there,

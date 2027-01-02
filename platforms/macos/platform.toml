@@ -5,7 +5,7 @@ bundle = "app-bundle"
 icon = "Contents/Resources/app.icns"
 programs = "processes"
 looks = ["native", "byo"]
-provides = ["own-files", "system-files", "web", "network", "other-programs", "camera", "microphone", "hardware", "disks", "other-devices"]
+provides = ["own-files", "system-files", "web", "network", "other-programs", "camera", "microphone", "hardware", "disks", "other-devices", "background-sound"]
 
 [lacks]
 screen = "Only our own desktop gives pictures of the whole screen so far."

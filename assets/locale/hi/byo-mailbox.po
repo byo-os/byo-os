@@ -45,7 +45,7 @@ msgstr "भेजा जा रहा है: “{subject}”…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "मेल"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "सभी दिखाएँ"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "मेल सेवा नहीं चल रही है, या “मेल” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "कोई संदेश नहीं चुना गया"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} संदेश"
@@ -493,115 +493,115 @@ msgstr "अटैच हो रहा है…"
 msgid "Link address"
 msgstr "लिंक का पता"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "{count} संदेश डिलीट किया गया"
 msgstr[1] "{count} संदेश डिलीट किए गए"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "{count} संदेश आर्काइव किया गया"
 msgstr[1] "{count} संदेश आर्काइव किए गए"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "{count} संदेश दूसरी जगह ले जाया गया"
 msgstr[1] "{count} संदेश दूसरी जगह ले जाए गए"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "{count} संदेश जंक में ले जाया गया"
 msgstr[1] "{count} संदेश जंक में ले जाए गए"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "{count} संदेश इनबॉक्स में ले जाया गया"
 msgstr[1] "{count} संदेश इनबॉक्स में ले जाए गए"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "संदेश अभी यहाँ नहीं है"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "हो सकता है कि इस डिवाइस पर “मेल” को यह न मिला हो, या इसमें वह खाता न हो।"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "सर्वर पर नहीं खोजा जा सका"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "कोई ऐप यह आइटम नहीं खोल सकता, या “मेल” को दूसरे ऐप खोलने की अनुमति नहीं है।"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "यह आइटम नहीं खोला जा सका"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "यह बहुत लंबा है।"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "सेटिंग्ज़ में लेखन टूल बंद हैं।"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "लेखन टूल की सेवा नहीं चल रही है, या “मेल” को उसका उपयोग करने की अनुमति नहीं है।"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "संदेश का सारांश नहीं बनाया जा सका"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "अटैचमेंट नहीं खोला जा सका"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "अटैचमेंट सेव नहीं किया जा सका"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "फ़ाइल अटैच नहीं की जा सकी"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "कार्रवाई पूरी नहीं की जा सकी"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "यह संदेश डिलीट करें?"
 msgstr[1] "ये {count} संदेश डिलीट करें?"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "यह लिंक नहीं खोला जा सकता"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "यह किसी वेबसाइट पर नहीं ले जाता।"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "फ़ाइलें और लिंक खोलने वाली सेवा नहीं चल रही है।"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "यहाँ सेव करें"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "सर्वर से कनेक्ट नहीं किया जा सकता"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "इस फ़ोल्डर का संदेश डिलीट करें?"

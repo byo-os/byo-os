@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "음성 엔진이 더 이상 설치되어 있지 않습니다."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "음성 엔진에서 오디오를 반환하지 않았습니다."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "음성 엔진이 예기치 않게 종료되었습니다."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "음성 {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

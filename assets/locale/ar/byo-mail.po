@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "يجب أن يكون المنفذ رقمًا."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "البريد"
 
@@ -160,6 +160,46 @@ msgstr "أغلق الخادم الاتصال."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "لا يسمح بتسجيل الدخول بكلمة سر"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(بدون موضوع)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "جارٍ تنزيل \"{subject}\""
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "تعذر إجراء أحد التغييرات على الخادم"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "لا توجد رسائل جديدة"
+msgstr[1] "رسالة جديدة واحدة"
+msgstr[2] "رسالتان جديدتان"
+msgstr[3] "{count} رسائل جديدة"
+msgstr[4] "{count} رسالة جديدة"
+msgstr[5] "{count} رسالة جديدة"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "أرشفة"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "رد"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "تعذرت أرشفة الرسالة"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "جارٍ إرسال \"{subject}\""
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "المجلد غير موجود."
@@ -210,12 +250,6 @@ msgstr "إزالة العلم"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "يجب أن تكون العلامة \"seen\" أو \"flagged\"."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "أرشفة"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,40 +321,6 @@ msgstr "لم تعد هذه الرسالة موجودة على الخادم."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "تعذر إنشاء المجلد \"{name}\" على الخادم: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(بدون موضوع)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "جارٍ تنزيل \"{subject}\""
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "تعذر إجراء أحد التغييرات على الخادم"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "لا توجد رسائل جديدة"
-msgstr[1] "رسالة جديدة واحدة"
-msgstr[2] "رسالتان جديدتان"
-msgstr[3] "{count} رسائل جديدة"
-msgstr[4] "{count} رسالة جديدة"
-msgstr[5] "{count} رسالة جديدة"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "رد"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "تعذرت أرشفة الرسالة"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "جارٍ إرسال \"{subject}\""
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

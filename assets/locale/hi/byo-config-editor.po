@@ -2683,47 +2683,47 @@ msgstr "वे प्रदाता जिन्हें आपने टे�
 msgid "The languages to translate text into."
 msgstr "वे भाषाएँ जिनमें टेक्स्ट का अनुवाद करना है।"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Config Editor"
 msgstr "कॉन्फ़िग संपादक"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "No app is installed that can open this type of file."
 msgstr "इस प्रकार की फ़ाइल खोलने वाला कोई ऐप इंस्टॉल नहीं है।"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "फ़ाइल नहीं खोली जा सकी"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "A key with this name already exists"
 msgstr "इस नाम की कुंजी पहले से मौजूद है"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file is too large."
 msgstr "फ़ाइल बहुत बड़ी है।"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be imported"
 msgstr "फ़ाइल इंपोर्ट नहीं की जा सकी"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Apps can’t be opened because byo-apps isn’t running."
 msgstr "ऐप नहीं खोले जा सकते, क्योंकि byo-apps नहीं चल रहा है।"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "All files"
 msgstr "सभी फ़ाइलें"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Export “{domain}”"
 msgstr "“{domain}” को एक्सपोर्ट करें"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Import Settings"
 msgstr "सेटिंग्ज़ इंपोर्ट करें"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The settings couldn’t be exported"
 msgstr "सेटिंग्ज़ एक्सपोर्ट नहीं की जा सकीं"
 

@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "Novo Contato"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "Novo Grupo"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "Enviar E-mail"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "Grupos"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "Enviar E-mail a Todos"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "Contatos"
 
@@ -187,19 +187,19 @@ msgid "Merge"
 msgstr "Mesclar"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "O serviço de contatos não está em execução"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Nenhum Contato Selecionado"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "O serviço de contatos não está em execução"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "Nenhum Contato"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} contato"
@@ -325,51 +325,51 @@ msgstr "Remover Foto"
 msgid "Label"
 msgstr "Etiqueta"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "O serviço de contatos não está em execução ou o Contatos não tem permissão para usá-lo."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "Você não tem permissão para fazer esta alteração."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "Agendas de contatos"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "Limpeza"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "Nenhum app pode abrir links ou o Contatos não tem permissão para abrir outros apps."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Não foi possível abrir este item"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "Não foi possível salvar o contato"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "Não foi possível renomear o grupo"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Não foi possível concluir a ação"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "Novo Grupo {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "O serviço que abre arquivos e links não está em execução."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "Imagens"
 

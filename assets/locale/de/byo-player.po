@@ -69,15 +69,15 @@ msgstr "Lauter"
 msgid "Volume Down"
 msgstr "Leiser"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Player"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Videos und Musik"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Alle Dateien"
 

@@ -31,32 +31,32 @@ msgstr "الوظيفة"
 msgid "Birthday: {date}"
 msgstr "عيد الميلاد: {date}"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The birthday must look like 1985-04-12 or --04-12."
 msgstr "يجب أن يكون عيد الميلاد بالشكل 1985-04-12 أو --04-12."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This image is too large."
 msgstr "هذه الصورة كبيرة جدًا."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This file isn’t a supported image."
 msgstr "هذا الملف ليس صورة مدعومة."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "جهات الاتصال"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 #: services/contacts/src/store.rs
 msgid "The contact doesn’t exist."
 msgstr "جهة الاتصال غير موجودة."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This contact has no photo."
 msgstr "ليس لجهة الاتصال هذه صورة."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The photo couldn’t be read."
 msgstr "تعذرت قراءة الصورة."
 

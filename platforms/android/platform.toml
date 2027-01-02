@@ -13,9 +13,7 @@ target = "aarch64-linux-android"
 bundle = "apk"
 programs = "threads"
 looks = ["native", "byo"]
-provides = ["own-files", "network", "web"]
-# The engine of the browser only runs on Linux and macOS.
-without = ["webview"]
+provides = ["own-files", "network", "web", "background-sound"]
 
 [lacks]
 other-programs = "Android doesn’t let apps see or end others."
@@ -36,6 +34,7 @@ network = ["android.permission.INTERNET"]
 web = ["android.permission.INTERNET"]
 camera = ["android.permission.CAMERA"]
 microphone = ["android.permission.RECORD_AUDIO"]
+background-sound = ["android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"]
 
 [device]
 ask = ["{sdk}/platform-tools/adb", "shell", "getprop", "ro.product.cpu.abi"]

@@ -50,6 +50,9 @@ internal class Folders(context: Context) {
     /** What people have made */
     val home get() = File(files, "home")
 
+    /** Our copies of files that people have chosen. Android would delete those in the cache. */
+    val picked get() = File(unpacked, "picked")
+
     /** Files that others share with this app, until it ends */
     val given get() = File(cache, "tmp/given")
 

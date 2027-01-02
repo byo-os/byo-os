@@ -95,6 +95,9 @@ own colors (ASS) can be brighter. In the first moment of a video, a picture can 
 
 Where files were closed is in `$XDG_STATE_HOME/byo-os/media`, or `~/.local/state/byo-os/media`.
 
+On phones, the platform plays everything instead, as it does wherever a backend has [`player`](../../platforms/WIDGETS.md#players): see
+[`hosted.rs`](src/hosted.rs), which takes the same words as libmpv. There are only the formats that the system knows, and no tracks, chapters, subtitles or frames to step through.
+
 ## Limits
 
 - It has no `media-player` object. An app that wants the keys of a keyboard makes one, as

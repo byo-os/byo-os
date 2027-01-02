@@ -352,6 +352,11 @@ fn dialogs_of_the_platform() {
     // It doesn't know places that aren't folders here.
     let out = t.send("?expand 1 app:e kind=file-dialog folder=remote://office/home");
     assert!(out.contains("+app-window"), "{out}");
+    t.send("+native-widgets c:w types=\"file-dialog no-folder\"");
+    let out = t.send("?expand 2 app:f kind=file-dialog mode=folder");
+    assert!(out.contains("+app-window"), "{out}");
+    let out = t.send("?expand 3 app:g kind=file-dialog mode=save");
+    assert!(out.contains("+native-dialog"), "{out}");
 }
 
 #[test]

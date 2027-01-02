@@ -14,7 +14,15 @@ msgstr "Pantalla completa"
 msgid "Playlist"
 msgstr "Lista de reproducción"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "no hay conexión"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "formato no compatible"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Multimedia"
 

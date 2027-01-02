@@ -14,7 +14,15 @@ msgstr "Schermvullende weergave"
 msgid "Playlist"
 msgstr "Afspeellijst"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "geen verbinding"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "niet-ondersteund formaat"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Media"
 

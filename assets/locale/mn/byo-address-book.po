@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "Шинэ харилцагч"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "Шинэ бүлэг"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "Имэйл илгээх"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "Бүлэг"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "Бүгдэд имэйл илгээх"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "Харилцагчид"
 
@@ -187,19 +187,19 @@ msgid "Merge"
 msgstr "Нэгтгэх"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "Харилцагчийн үйлчилгээ ажиллахгүй байна"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Харилцагч сонгоогүй байна"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Харилцагчийн үйлчилгээ ажиллахгүй байна"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "Харилцагч алга"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} харилцагч"
@@ -325,51 +325,51 @@ msgstr "Зургийг хасах"
 msgid "Label"
 msgstr "Шошго"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "Харилцагчийн үйлчилгээ ажиллахгүй байна эсвэл “Харилцагчид” апп түүнийг ашиглах зөвшөөрөлгүй байна."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "Энэ өөрчлөлтийг хийх зөвшөөрөл алга."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "Хаягийн дэвтэр"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "Цэгцлэх"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "Холбоос нээх апп алга эсвэл “Харилцагчид” апп бусад аппыг нээх зөвшөөрөлгүй байна."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Энэ зүйлийг нээж чадсангүй"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "Харилцагчийг хадгалж чадсангүй"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "Бүлгийн нэрийг өөрчилж чадсангүй"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "Шинэ бүлэг {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "Файл, холбоос нээдэг үйлчилгээ ажиллахгүй байна."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "Зураг"
 

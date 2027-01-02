@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "جهة اتصال جديدة"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "مجموعة جديدة"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "إرسال بريد إلكتروني"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "المجموعات"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "مراسلة الكل"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "جهات الاتصال"
 
@@ -191,19 +191,19 @@ msgid "Merge"
 msgstr "دمج"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "خدمة جهات الاتصال لا تعمل"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "لم تُحدد أي جهة اتصال"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "خدمة جهات الاتصال لا تعمل"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "لا توجد جهات اتصال"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "لا توجد جهات اتصال"
@@ -337,51 +337,51 @@ msgstr "إزالة الصورة"
 msgid "Label"
 msgstr "التسمية"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "خدمة جهات الاتصال لا تعمل، أو لا يُسمح لتطبيق جهات الاتصال باستخدامها."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "ليس لديك إذن بإجراء هذا التغيير."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "دفاتر العناوين"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "التنظيف"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "لا يوجد تطبيق يمكنه فتح الروابط، أو لا يُسمح لتطبيق جهات الاتصال بفتح تطبيقات أخرى."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "تعذر فتح هذا العنصر"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "تعذر حفظ جهة الاتصال"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "تعذرت إعادة تسمية المجموعة"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "تعذر إكمال الإجراء"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "مجموعة جديدة {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "الخدمة التي تفتح الملفات والروابط لا تعمل."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "الصور"
 

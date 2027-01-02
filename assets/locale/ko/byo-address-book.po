@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "새 연락처"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "새 그룹"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "이메일 보내기"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "그룹"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "모두에게 이메일"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "연락처"
 
@@ -186,19 +186,19 @@ msgid "Merge"
 msgstr "병합"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "연락처 서비스가 실행 중이 아닙니다"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "선택한 연락처 없음"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "연락처 서비스가 실행 중이 아닙니다"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "연락처 없음"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "연락처 {count}개"
@@ -322,51 +322,51 @@ msgstr "사진 제거"
 msgid "Label"
 msgstr "레이블"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "연락처 서비스가 실행 중이 아니거나 연락처 앱에 사용 권한이 없습니다."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "변경할 권한이 없습니다."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "주소록"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "정리"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "링크를 열 수 있는 앱이 없거나 연락처 앱에 다른 앱을 열 권한이 없습니다."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "이 항목을 열 수 없습니다"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "연락처를 저장할 수 없습니다"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "그룹의 이름을 변경할 수 없습니다"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "작업을 완료할 수 없습니다"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "새 그룹 {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "파일과 링크를 여는 서비스가 실행 중이 아닙니다."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "이미지"
 

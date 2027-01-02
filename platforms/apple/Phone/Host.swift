@@ -8,6 +8,7 @@ import UIKit
 @MainActor func runHost(input: Int, output: Int) -> Int32 {
   signal(SIGPIPE, SIG_IGN)
   ends = (input, output)
+  PickedFiles.begin()
   return UIApplicationMain(
     CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(PhoneApp.self))
 }
@@ -24,6 +25,9 @@ import UIKit
     let session = Session(engine: engine, windows: host)
     session.onEnd = { exit(0) }
     host.session = session
+    Players.shared.session = session
+    NowPlaying.shared.session = session
+    Tasks.shared.session = session
     session.tell(host.surroundings)
     session.updateSoon()
     return true
@@ -132,6 +136,9 @@ import UIKit
     if #available(iOS 17.4, *), let menus = menus as? Menus {
       menus.take(frame.menus, gone: frame.menusGone)
     }
+    Players.shared.take(frame.players, gone: frame.playersGone)
+    NowPlaying.shared.take(frame.playing, gone: frame.playingGone)
+    Tasks.shared.take(frame.tasks, gone: frame.tasksGone)
     dialogs.take(frame.dialogs, gone: frame.dialogsGone)
     let hasDialogs: Bool = !frame.dialogs.isEmpty || !frame.dialogsGone.isEmpty
     if !frame.windows.isEmpty || !frame.closed.isEmpty || hasDialogs { arrange() }

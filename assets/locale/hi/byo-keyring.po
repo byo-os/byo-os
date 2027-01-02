@@ -36,12 +36,12 @@ msgid "Lock"
 msgstr "लॉक करें"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy User Name"
 msgstr "यूज़र का नाम कॉपी करें"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy Password"
 msgstr "पासवर्ड कॉपी करें"
 
@@ -50,12 +50,12 @@ msgid "Copy Code"
 msgstr "कोड कॉपी करें"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open Website"
 msgstr "वेबसाइट खोलें"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords"
 msgstr "पासवर्ड"
 
@@ -205,65 +205,65 @@ msgstr "डिलीट करना पूर्ववत करें"
 msgid "Redo Delete"
 msgstr "फिर से डिलीट करें"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Permanently delete this password?"
 msgstr "यह पासवर्ड हमेशा के लिए डिलीट करें?"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You can’t undo this action."
 msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You have unsaved changes"
 msgstr "आपके कुछ बदलाव सेव नहीं हुए हैं"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Save or cancel your changes first."
 msgstr "पहले अपने बदलाव सेव या रद्द करें।"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "CSV files"
 msgstr "CSV फ़ाइलें"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Import Passwords"
 msgstr "पासवर्ड इंपोर्ट करें"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open KeePass File"
 msgstr "KeePass फ़ाइल खोलें"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords {number}"
 msgstr "पासवर्ड {number}"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
 msgstr "पासवर्ड सेवा नहीं चल रही है, या “पासवर्ड” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item no longer exists."
 msgstr "आइटम अब मौजूद नहीं है।"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item doesn’t contain this information."
 msgstr "आइटम में यह जानकारी नहीं है।"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The vault no longer exists."
 msgstr "वॉल्ट अब मौजूद नहीं है।"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "कार्रवाई पूरी नहीं की जा सकी"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Imported {count} password"
 msgid_plural "Imported {count} passwords"
 msgstr[0] "{count} पासवर्ड इंपोर्ट किया गया"
 msgstr[1] "{count} पासवर्ड इंपोर्ट किए गए"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Delete the original file. The passwords in it can be read by anyone."
 msgstr "मूल फ़ाइल डिलीट करें। उसमें मौजूद पासवर्ड कोई भी पढ़ सकता है।"
 

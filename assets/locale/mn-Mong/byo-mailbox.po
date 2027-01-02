@@ -45,7 +45,7 @@ msgstr "《{subject}》 ᠭᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠵ
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "ᠰᠢᠤᠳᠠᠨ"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠤᠳᠠᠨ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "ᠰᠢᠤᠳᠠᠨ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ"
@@ -493,115 +493,115 @@ msgstr "ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
 msgid "Link address"
 msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ"
 msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠭᠰᠡᠨ"
 msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠭᠰᠡᠨ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
 msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
 msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
 msgstr[1] "{count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ 《ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ》᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "ᠰᠢᠤᠳᠠᠨ ᠬᠠᠷᠠᠬᠠᠨ ᠢᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ 《ᠰᠢᠤᠳᠠᠨ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠡᠭᠦᠨ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠲᠤᠬᠠᠢ᠎ᠶᠢᠨ ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ᠃"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠤᠳᠠᠨ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠰᠢᠤᠳᠠᠨ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠬᠤᠷᠢᠶᠠᠩᠭᠤᠢᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "ᠳᠠᠭᠠᠯᠳᠠ ᠮᠠᠲ᠋ᠧᠷᠢᠶᠠᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "ᠳᠠᠭᠠᠯᠳᠠ ᠮᠠᠲ᠋ᠧᠷᠢᠶᠠᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
 msgstr[1] "ᠡᠨᠡ {count} ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "ᠡᠨᠡ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "ᠡᠨᠡ ᠨᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠬᠦᠷᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "ᠹᠠᠢᠯ ᠪᠠ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠭᠡᠭᠡᠳᠡᠭ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "ᠡᠨᠳᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"

@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "آلبوم جدید"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "افزودن پوشه…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "حذف آلبوم"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "عکس‌ها"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "برداشتن از برگزیده‌ها"
 
@@ -257,6 +257,160 @@ msgstr "فضای آزاد کافی نیست."
 msgid "“{name}” can’t be copied. {why}"
 msgstr "نمی‌توان از «{name}» رونوشت گرفت. {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "کتابخانه"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "ویرایش‌شده‌ها"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "مکان‌ها"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "پنهان کردن اطلاعات"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "در حال صدور {count} مورد…"
+msgstr[1] "در حال صدور {count} مورد…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "در حال درون‌برد…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "در حال بارگذاری عکس‌ها: {done, number} از {all, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "پوشهٔ «{folder}» در دسترس نیست."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "عکسی روی این دستگاه نیست"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "پوشه‌ای را که عکس دارد اضافه کنید، یا عکس‌ها را از دوربین درون‌برد کنید."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "عکسی نیست"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "برگزیده‌ای نیست"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "عکسی را انتخاب کنید و قلب را بزنید تا به اینجا اضافه شود."
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "ویدیویی نیست"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "عکس ویرایش‌شده‌ای نیست"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "مکانی نیست"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "عکس‌هایی که مکان دارند در اینجا ظاهر می‌شوند."
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "برای افزودن عکس به این آلبوم، آن را به اینجا بکشید."
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "عکس‌ها درون‌برد نشدند"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "درون‌برد {count} مورد"
+msgstr[1] "درون‌برد {count} مورد"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "برخی موارد درون‌برد نشدند"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "«{name}» هنوز آنجاست. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "برخی موارد به زباله‌دان منتقل نشدند"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "«{name}» هنوز در زباله‌دان است. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "برخی موارد برگردانده نشدند"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "عکس ویرایش نشد"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "تغییرات این عکس ذخیره شود؟"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "عکس اصلی تغییر نمی‌کند."
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "کمی بعد دوباره تلاش کنید. اگر کمکی نکرد، عکس‌هایی را که ویرایش نشدند به نسخهٔ اصلی برگردانید."
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "برخی ویرایش‌ها هنوز تمام نشده‌اند"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "افزودن پوشه به عکس‌ها"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "انتخاب مبدأ درون‌برد"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "انتخاب"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "صدور به"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "صدور"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "تغییر نام این مکان"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "برخی موارد صادر نشدند"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "واگرد برگزیدن"
@@ -386,160 +540,6 @@ msgstr "نوآر"
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr "سپیا"
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "کتابخانه"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "ویرایش‌شده‌ها"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "مکان‌ها"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "پنهان کردن اطلاعات"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "در حال صدور {count} مورد…"
-msgstr[1] "در حال صدور {count} مورد…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "در حال درون‌برد…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "در حال بارگذاری عکس‌ها: {done, number} از {all, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "پوشهٔ «{folder}» در دسترس نیست."
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "عکسی روی این دستگاه نیست"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "پوشه‌ای را که عکس دارد اضافه کنید، یا عکس‌ها را از دوربین درون‌برد کنید."
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "عکسی نیست"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "برگزیده‌ای نیست"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "عکسی را انتخاب کنید و قلب را بزنید تا به اینجا اضافه شود."
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "ویدیویی نیست"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "عکس ویرایش‌شده‌ای نیست"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "مکانی نیست"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "عکس‌هایی که مکان دارند در اینجا ظاهر می‌شوند."
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "برای افزودن عکس به این آلبوم، آن را به اینجا بکشید."
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "عکس‌ها درون‌برد نشدند"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "درون‌برد {count} مورد"
-msgstr[1] "درون‌برد {count} مورد"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "برخی موارد درون‌برد نشدند"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "«{name}» هنوز آنجاست. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "برخی موارد به زباله‌دان منتقل نشدند"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "«{name}» هنوز در زباله‌دان است. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "برخی موارد برگردانده نشدند"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "عکس ویرایش نشد"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "تغییرات این عکس ذخیره شود؟"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "عکس اصلی تغییر نمی‌کند."
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "کمی بعد دوباره تلاش کنید. اگر کمکی نکرد، عکس‌هایی را که ویرایش نشدند به نسخهٔ اصلی برگردانید."
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "برخی ویرایش‌ها هنوز تمام نشده‌اند"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "افزودن پوشه به عکس‌ها"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "انتخاب مبدأ درون‌برد"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "انتخاب"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "صدور به"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "صدور"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "تغییر نام این مکان"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "برخی موارد صادر نشدند"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

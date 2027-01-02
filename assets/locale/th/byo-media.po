@@ -14,7 +14,15 @@ msgstr "เต็มหน้าจอ"
 msgid "Playlist"
 msgstr "เพลย์ลิสต์"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "ไม่มีการเชื่อมต่อ"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "ไม่รองรับรูปแบบนี้"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "สื่อ"
 

@@ -1,5 +1,13 @@
 package org.byo.host.widgets
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.webkit.MimeTypeMap
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,6 +36,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,9 +51,11 @@ import org.byo.host.engine.MenuEntry
 import org.byo.host.engine.NodeID
 import org.byo.host.engine.Session
 import org.byo.host.system.LocalSymbols
+import org.byo.host.system.Picked
+import kotlin.concurrent.thread
 
-/** Questions, one after the other, on top of all windows */
-internal class Dialogs(private val session: Session) {
+/** Questions and dialogs for files, one after the other, on top of all windows */
+internal class Dialogs(private val session: Session, private val picked: Picked?) {
     /** In the order in which they have come */
     private val waiting = mutableStateListOf<DialogState>()
 
@@ -69,12 +80,91 @@ internal class Dialogs(private val session: Session) {
         val input = if (button != null) Input.widget(button.id, "press", props) else Input.widget(state.id, "close")
         session.send(input)
     }
+
+    /** Files that someone has chosen. They may still have to come from elsewhere. */
+    fun take(state: DialogState, files: List<Uri>) {
+        if (files.isEmpty()) return answer(state, null, emptyList())
+        waiting.removeAll { it.id == state.id }
+        thread(name = "chosen") {
+            val paths = files.mapNotNull { picked?.take(it, state.text("mode") == "save")?.path }
+            val props = listOfNotNull("paths" to paths.joinToString("\n"), FileFilter.of(state)?.let { "filter" to it.name })
+            val input = if (paths.isEmpty()) Input.widget(state.id, "close") else Input.widget(state.id, "select", props)
+            Handler(Looper.getMainLooper()).post { session.send(input) }
+        }
+    }
+}
+
+/** Which files can be chosen, such as `Images:*.png *.jpg`, as in services/files/src/dialog.rs */
+internal class FileFilter(val name: String, private val patterns: List<String>) {
+    /** What Android calls these. Without a name for one of them, people can choose all files. */
+    val types: List<String>
+        get() {
+            val all = patterns.map { pattern ->
+                val ending = pattern.removePrefix("*.").takeIf { it != pattern }?.substringAfterLast('.')?.lowercase()
+                ending?.let(MimeTypeMap.getSingleton()::getMimeTypeFromExtension)
+            }
+            return if (all.isEmpty() || null in all) listOf("*/*") else all.filterNotNull().distinct()
+        }
+
+    companion object {
+        /** The one that is chosen in a dialog. Those of Android have no place for others. */
+        fun of(state: DialogState): FileFilter? {
+            val all = state.text("filters").split(';').filter { ':' in it }.map { part ->
+                val patterns = part.substringAfter(':').split(' ', ',').filter { it.isNotEmpty() }
+                FileFilter(part.substringBefore(':').trim(), patterns)
+            }
+            return all.firstOrNull { it.name == state.text("filter") } ?: all.firstOrNull()
+        }
+    }
+}
+
+/** What opens the dialog of Android for it */
+internal fun fileIntent(state: DialogState): Intent {
+    val isSave = state.text("mode") == "save"
+    val intent = Intent(if (isSave) Intent.ACTION_CREATE_DOCUMENT else Intent.ACTION_OPEN_DOCUMENT)
+        .addCategory(Intent.CATEGORY_OPENABLE)
+    if (isSave) {
+        val name = state.text("name")
+        val type = MimeTypeMap.getSingleton().getMimeTypeFromExtension(name.substringAfterLast('.', "").lowercase())
+        return intent.setType(type ?: "application/octet-stream").putExtra(Intent.EXTRA_TITLE, name)
+    }
+    val types = FileFilter.of(state)?.types ?: listOf("*/*")
+    return intent.setType(types.singleOrNull() ?: "*/*").putExtra(Intent.EXTRA_MIME_TYPES, types.toTypedArray())
+        .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, state.has("multiple"))
+}
+
+/** All that were chosen, also if it is only one */
+internal fun filesIn(answer: Intent?): List<Uri> {
+    val several = answer?.clipData?.let { clip -> List(clip.itemCount) { clip.getItemAt(it).uri } }.orEmpty().filterNotNull()
+    return several.ifEmpty { listOfNotNull(answer?.data) }
+}
+
+@Composable
+private fun Files(state: DialogState, done: (List<Uri>) -> Unit) {
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { done(filesIn(it.data)) }
+    // The activity can be made again while it is open.
+    var isOpen by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (isOpen) return@LaunchedEffect
+        isOpen = true
+        try {
+            launcher.launch(fileIntent(state))
+        } catch (_: ActivityNotFoundException) {
+            done(emptyList())
+        }
+    }
 }
 
 @Composable
 internal fun DialogView(dialogs: Dialogs) {
     val state = dialogs.front ?: return
-    key(state.id) { Question(state) { button, props -> dialogs.answer(state, button, props) } }
+    key(state.id) {
+        if (state.kind == "files") {
+            Files(state) { dialogs.take(state, it) }
+        } else {
+            Question(state) { button, props -> dialogs.answer(state, button, props) }
+        }
+    }
 }
 
 @Composable

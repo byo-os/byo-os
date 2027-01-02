@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠮᠡᠬᠦ…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
 
@@ -257,6 +257,160 @@ msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬ�
 msgid "“{name}” can’t be copied. {why}"
 msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "ᠰᠠᠩ"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "ᠭᠠᠵᠠᠷ"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {done, number} / {all, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠺᠠᠮᠧᠷ᠎ᠡᠴᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "ᠳᠤᠷᠠᠲᠠᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ ᠵᠢᠷᠦᠬᠡᠨ᠎ᠦ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠳᠠᠷᠤᠪᠠᠯ ᠡᠨᠳᠡ ᠨᠡᠮᠡᠭᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "ᠭᠠᠵᠠᠷ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠤᠨ ᠮᠡᠳᠡᠭᠡ᠎ᠲᠡᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ᠎ᠲᠤ ᠨᠡᠮᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠴᠢᠷᠵᠦ ᠡᠨᠳᠡ ᠲᠠᠯᠪᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ ᠬᠡᠪᠡᠭᠡᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠡᠪᠡᠭᠡᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠡᠬᠢ ᠪᠠᠢᠷᠢ᠎ᠳᠤ ᠨᠢ ᠪᠤᠴᠠᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "ᠡᠨᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "ᠡᠬᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃ ᠲᠤᠰᠠ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠨᠠᠢᠷᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠡᠬᠢ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠨᠢ ᠪᠤᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "ᠵᠠᠷᠢᠮ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠠᠵᠢᠯ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ ᠡᠬᠢ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "ᠡᠨᠡ ᠭᠠᠵᠠᠷ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "ᠳᠤᠷᠠᠲᠠᠢ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠰᠡᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
@@ -386,160 +540,6 @@ msgstr ""
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr ""
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "ᠰᠠᠩ"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "ᠭᠠᠵᠠᠷ"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠨᠢᠭᠤᠬᠤ"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
-msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {done, number} / {all, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠺᠠᠮᠧᠷ᠎ᠡᠴᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃"
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "ᠳᠤᠷᠠᠲᠠᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ ᠵᠢᠷᠦᠬᠡᠨ᠎ᠦ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠳᠠᠷᠤᠪᠠᠯ ᠡᠨᠳᠡ ᠨᠡᠮᠡᠭᠳᠡᠨ᠎ᠡ᠃"
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "ᠸᠢᠳᠧᠣ᠋ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "ᠭᠠᠵᠠᠷ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠤᠨ ᠮᠡᠳᠡᠭᠡ᠎ᠲᠡᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ᠎ᠲᠤ ᠨᠡᠮᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠴᠢᠷᠵᠦ ᠡᠨᠳᠡ ᠲᠠᠯᠪᠢᠭᠠᠷᠠᠢ᠃"
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
-msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ ᠬᠡᠪᠡᠭᠡᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠡᠪᠡᠭᠡᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠡᠬᠢ ᠪᠠᠢᠷᠢ᠎ᠳᠤ ᠨᠢ ᠪᠤᠴᠠᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "ᠡᠨᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "ᠡᠬᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃"
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃ ᠲᠤᠰᠠ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠨᠠᠢᠷᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠡᠬᠢ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠨᠢ ᠪᠤᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "ᠵᠠᠷᠢᠮ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠠᠵᠢᠯ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠮᠡᠬᠦ"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ ᠡᠬᠢ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ ᠭᠠᠵᠠᠷ"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "ᠡᠨᠡ ᠭᠠᠵᠠᠷ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "ᠰᠢᠨ᠎ᠡ ᠪᠦᠯᠦᠭ"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ ᠢᠯᠡᠭᠡᠬᠦ"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "ᠪᠦᠯᠦᠭ"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠳᠦ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ ᠢᠯᠡᠭᠡᠬᠦ"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
 
@@ -187,19 +187,19 @@ msgid "Merge"
 msgstr "ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"
 msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠦᠭᠡᠢ"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
@@ -325,51 +325,51 @@ msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
 msgid "Label"
 msgstr "ᠲᠡᠮᠳᠡᠭ ᠨᠡᠷ᠎ᠡ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠪᠤᠶᠤ 《ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠢᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠳᠡᠪᠲᠡᠷ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "ᠴᠡᠭᠴᠢᠯᠡᠬᠦ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠂ ᠪᠤᠶᠤ 《ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "ᠪᠦᠯᠦᠭ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "ᠰᠢᠨ᠎ᠡ ᠪᠦᠯᠦᠭ {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "ᠹᠠᠢᠯ ᠪᠠ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠭᠡᠭᠡᠳᠡᠭ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "ᠵᠢᠷᠤᠭ"
 

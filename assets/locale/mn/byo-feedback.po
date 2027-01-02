@@ -97,63 +97,63 @@ msgstr "Дахин нээх"
 msgid "Report on GitHub"
 msgstr "GitHub-д мэдэгдэх"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard this report?"
 msgstr "Энэ тайланг хаях уу?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Your changes will be lost."
 msgstr "Таны өөрчлөлт алга болно."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard"
 msgstr "Хаях"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The app couldn’t be opened."
 msgstr "Аппыг нээж чадсангүй."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The page couldn’t be opened. Save the report to a file instead."
 msgstr "Хуудсыг нээж чадсангүй. Оронд нь тайланг файлд хадгална уу."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Opened in your browser. Submit the report there."
 msgstr "Хөтчид нээлээ. Тайлангаа тэндээс илгээнэ үү."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Saved as “{name}”."
 msgstr "“{name}” нэрээр хадгаллаа."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
 msgstr "Хуудас таны хөтчид нээгдэх үед гарчиг, тайлбар болон дэлгэрэнгүй мэдээллийг GitHub руу илгээнэ. Таныг тэндээс илгээхэд тайлан нийтэд ил болох бөгөөд үүнд GitHub бүртгэл шаардлагатай."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The screenshot isn’t included."
 msgstr "Дэлгэцийн агшин ороогүй."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Open this report on GitHub?"
 msgstr "Энэ тайланг GitHub дээр нээх үү?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "No app can open websites. Save the report to a file instead."
 msgstr "Вебсайт нээх апп алга. Оронд нь тайланг файлд хадгална уу."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Save Report"
 msgstr "Тайлан хадгалах"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Add Screenshot"
 msgstr "Дэлгэцийн агшин нэмэх"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Images"
 msgstr "Зураг"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Only images can be added."
 msgstr "Зөвхөн зураг нэмэх боломжтой."
 

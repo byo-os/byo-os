@@ -69,15 +69,15 @@ msgstr "Увеличить громкость"
 msgid "Volume Down"
 msgstr "Уменьшить громкость"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Плеер"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Видео и музыка"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Все файлы"
 

@@ -51,7 +51,7 @@ internal class Given(private val context: Context, private val folders: Folders)
 
     private fun copy(from: Uri, folder: File): File? {
         folder.mkdirs()
-        val to = free(folder, name(from))
+        val to = free(folder, nameOf(context.contentResolver, from))
         return try {
             val input = context.contentResolver.openInputStream(from) ?: return null
             input.use { to.outputStream().use(it::copyTo) }
@@ -67,19 +67,6 @@ internal class Given(private val context: Context, private val folders: Folders)
         Log.w(TAG, "can't read $from", e)
         to.delete()
         return null
-    }
-
-    private fun name(of: Uri): String {
-        val resolver = context.contentResolver
-        val columns = arrayOf(OpenableColumns.DISPLAY_NAME)
-        // Whoever has the file answers this, in whatever way.
-        val said = runCatching {
-            resolver.query(of, columns, null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
-        }.getOrNull()
-        val name = safeName(said.orEmpty())
-        if (name.contains('.')) return name
-        val ending = resolver.getType(of)?.let(MimeTypeMap.getSingleton()::getExtensionFromMimeType)
-        return if (ending == null) name else "$name.$ending"
     }
 
     internal companion object {
@@ -103,4 +90,17 @@ internal class Given(private val context: Context, private val folders: Folders)
                 .first { !it.exists() }
         }
     }
+}
+
+/** What people call it */
+internal fun nameOf(resolver: ContentResolver, of: Uri): String {
+    val columns = arrayOf(OpenableColumns.DISPLAY_NAME)
+    // Whoever has the file answers this, in whatever way.
+    val said = runCatching {
+        resolver.query(of, columns, null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+    }.getOrNull()
+    val name = Given.safeName(said.orEmpty())
+    if (name.contains('.')) return name
+    val ending = resolver.getType(of)?.let(MimeTypeMap.getSingleton()::getExtensionFromMimeType)
+    return if (ending == null) name else "$name.$ending"
 }

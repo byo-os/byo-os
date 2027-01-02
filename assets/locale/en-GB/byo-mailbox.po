@@ -14,7 +14,7 @@ msgstr "Summarise"
 msgid "Organize by Conversation"
 msgstr "Organise by Conversation"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "The message couldn’t be summarised"
 

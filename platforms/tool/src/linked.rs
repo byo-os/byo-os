@@ -1,16 +1,17 @@
 //! One program that has all others in it, for where programs can't start others, see “One process” in `PLATFORMS.md`. It is a crate that
 //! is made here, as only we know which programs an app needs.
 
+use std::iter;
 use std::path::Path;
 
 use toml::{Table, Value};
 
-use crate::Result;
 use crate::apps::App;
 use crate::build::{Look, ORCHESTRATOR};
 use crate::packages::{Package, Packages};
-use crate::platforms::Platform;
-use crate::session::Daemon;
+use crate::platforms::{Platform, Programs};
+use crate::session::{Daemon, System};
+use crate::{Result, Workspace};
 
 /// What the crate is called, and so what cargo makes
 pub const NAME: &str = "byo-app";
@@ -82,10 +83,50 @@ fn make_absolute(value: &mut Value, root: &Path) {
     }
 }
 
-/// Whether a program can be a thread
+/// Whether a program can be a thread. Its `run` is in the library, or in a file that the library names.
 fn has_run(package: &Package) -> bool {
     let library = std::fs::read_to_string(package.folder.join("src/lib.rs"));
-    library.is_ok_and(|code| code.contains("pub fn run("))
+    library.is_ok_and(|code| {
+        let is_one = |line: &str| {
+            line.starts_with("pub fn run(")
+                || line.starts_with("pub use ") && line.ends_with("::run;")
+        };
+        code.lines().any(is_one)
+    })
+}
+
+fn unready_of(packages: &Packages, app: &App, daemons: &[&Daemon]) -> Result<Vec<String>> {
+    let daemons = daemons.iter().map(|d| (&d.program, &d.package));
+    let mut found = Vec::new();
+    for (program, package) in iter::once((&app.program, &app.program)).chain(daemons) {
+        if !has_run(packages.find(package)?) {
+            found.push(program.clone());
+        }
+    }
+    Ok(found)
+}
+
+/// The apps that can't be built for a platform yet, as some of their programs can only run on their own, with those programs
+pub fn unready<'a>(
+    all: &Workspace,
+    platform: &Platform,
+    apps: impl IntoIterator<Item = &'a App>,
+) -> Result<Vec<(&'a App, Vec<String>)>> {
+    if platform.programs != Programs::Threads {
+        return Ok(Vec::new());
+    }
+    let (packages, system) = (Packages::read(&all.root)?, System::read(&all.root)?);
+    let mut found = Vec::new();
+    for app in apps {
+        let services = all.common.services(app, &platform.without);
+        let daemons = services.iter().map(|s| system.daemon(s));
+        let daemons = daemons.collect::<Result<Vec<_>>>()?;
+        let programs = unready_of(&packages, app, &daemons)?;
+        if !programs.is_empty() {
+            found.push((app, programs));
+        }
+    }
+    Ok(found)
 }
 
 fn dependency(package: &Package) -> (String, Value) {
@@ -98,22 +139,10 @@ fn dependency(package: &Package) -> (String, Value) {
 /// Write the crate into a folder.
 pub fn write(parts: &Parts, folder: &Path) -> Result<()> {
     let host = &parts.platform.host;
-    let title = &parts.platform.title;
     let mut programs = vec![(&parts.app.program, parts.packages.find(&parts.app.program)?)];
     for daemon in parts.daemons {
         programs.push((&daemon.program, parts.packages.find(&daemon.package)?));
     }
-    let unready = programs.iter().filter(|(_, package)| !has_run(package));
-    let unready: Vec<&str> = unready.map(|(program, _)| program.as_str()).collect();
-    if !unready.is_empty() {
-        return Err(format!(
-            "On {title}, all programs have to be in one, but these can only run on their own so \
-             far: {}. Each needs a library with “run”, see “One process” in \
-             platforms/PLATFORMS.md.",
-            unready.join(", ")
-        ));
-    }
-
     let mut dependencies = Table::new();
     dependencies.extend(programs.iter().map(|(_, package)| dependency(package)));
     for name in ["byo", ORCHESTRATOR]

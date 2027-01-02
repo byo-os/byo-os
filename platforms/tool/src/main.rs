@@ -137,13 +137,22 @@ fn arguments(mut all: impl Iterator<Item = String>) -> Result<Args> {
     Ok(Args { words, options })
 }
 
-fn show_apps(all: &Workspace, platform: &Platform) {
+fn show_apps(all: &Workspace, platform: &Platform) -> Result<()> {
     let is_offered = |app: &&App| app.part_of.is_none();
     let (there, others): (Vec<&App>, Vec<&App>) =
         (all.apps.iter().filter(is_offered)).partition(|app| platform.lacks_for(app).is_empty());
+    let unready = linked::unready(all, platform, there.iter().copied())?;
+    let is_ready = |app: &&&App| unready.iter().all(|(other, _)| other.folder != app.folder);
     println!("On {}:\n", platform.title);
-    for app in there {
+    for app in there.iter().filter(is_ready) {
         println!("  {:<18} {}", app.folder, app.name);
+    }
+    if !unready.is_empty() {
+        println!("\nNot yet, as all programs have to be in one there:\n");
+    }
+    for (app, programs) in &unready {
+        let programs = programs.join(", ");
+        println!("  {:<18} {programs} can only run on their own", app.folder);
     }
     if !others.is_empty() {
         println!("\nNot there:\n");
@@ -154,6 +163,7 @@ fn show_apps(all: &Workspace, platform: &Platform) {
             println!("  {name:<18} {}: {}", why.need, why.reason);
         }
     }
+    Ok(())
 }
 
 fn show_all(all: &Workspace) {
@@ -189,6 +199,17 @@ fn build_all(all: &Workspace, words: &[&str], options: &Options, is_run: bool) -
     // All names first, before one of them takes long
     let apps = apps.iter().map(|name| all.app(name));
     let apps = apps.collect::<Result<Vec<_>>>()?;
+    let unready = linked::unready(all, platform, apps.iter().copied())?;
+    if !unready.is_empty() {
+        let list = unready.iter();
+        let list = list.map(|(app, programs)| format!("\n  {}: {}", app.name, programs.join(", ")));
+        return Err(format!(
+            "On {}, all programs have to be in one, but these can only run on their own so far:{}\n\
+             Each needs a library with “run”, see “One process” in platforms/PLATFORMS.md.",
+            platform.title,
+            list.collect::<String>()
+        ));
+    }
     let mut options = options.clone();
     if is_run && options.target.is_none() {
         options.target = build::target_of_device(platform)?;
@@ -212,10 +233,7 @@ fn act(args: &Args) -> Result<()> {
     let all = Workspace::read(&root()?)?;
     match (command, rest) {
         ("build" | "run", _) => build_all(&all, rest, &args.options, command == "run"),
-        ("apps", [platform]) => {
-            show_apps(&all, all.platform(platform)?);
-            Ok(())
-        }
+        ("apps", [platform]) => show_apps(&all, all.platform(platform)?),
         ("apps", _) => Err("Say on which platform, such as “byo-native apps ios”.".into()),
         ("list", []) => {
             show_all(&all);

@@ -14,7 +14,15 @@ msgstr "Tam Ekran"
 msgid "Playlist"
 msgstr "Oynatma Listesi"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "bağlantı yok"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "desteklenmeyen biçim"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Ortam"
 

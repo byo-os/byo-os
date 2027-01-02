@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "Album mới"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "Thêm thư mục…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "Xóa album"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "Ảnh"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "Gỡ bỏ khỏi mục ưa thích"
 
@@ -256,6 +256,158 @@ msgstr "Không đủ dung lượng trống."
 msgid "“{name}” can’t be copied. {why}"
 msgstr "Không thể sao chép “{name}”. {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "Thư viện"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "Đã chỉnh sửa"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "Địa điểm"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "Ẩn thông tin"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Đang xuất {count} mục…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "Đang nhập…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Đang tải ảnh: {done, number}/{all, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "Thư mục “{folder}” không khả dụng."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "Không có ảnh trên thiết bị này"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Thêm thư mục chứa ảnh hoặc nhập ảnh từ camera."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "Không có ảnh"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "Không có mục ưa thích"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Chọn một ảnh và nhấn hình trái tim để thêm vào đây."
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "Không có video"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "Không có ảnh đã sửa"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "Không có địa điểm"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "Các ảnh có chứa vị trí xuất hiện tại đây."
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Kéo ảnh vào đây để thêm vào album này."
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "Không thể nhập ảnh"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Đang nhập {count} mục"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "Không thể nhập một số mục"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "“{name}” vẫn còn ở đó. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Không thể chuyển một số mục vào Thùng rác"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "“{name}” vẫn ở trong Thùng rác. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "Không thể đặt một số mục lại chỗ cũ"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "Không thể sửa ảnh"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "Lưu các thay đổi của bạn đối với ảnh này?"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "Ảnh gốc không bị thay đổi."
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Hãy thử lại sau giây lát. Nếu vẫn không được, hãy hoàn nguyên các ảnh không thể sửa."
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Một số chỉnh sửa chưa hoàn tất"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "Thêm thư mục vào Ảnh"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "Chọn nơi để nhập"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "Chọn"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "Xuất vào"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "Xuất"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "Đổi tên địa điểm này"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "Không thể xuất một số mục"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "Hoàn tác mục ưa thích"
@@ -385,158 +537,6 @@ msgstr "Noir"
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr "Nâu đỏ"
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "Thư viện"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "Đã chỉnh sửa"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "Địa điểm"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "Ẩn thông tin"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "Đang xuất {count} mục…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "Đang nhập…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "Đang tải ảnh: {done, number}/{all, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "Thư mục “{folder}” không khả dụng."
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "Không có ảnh trên thiết bị này"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Thêm thư mục chứa ảnh hoặc nhập ảnh từ camera."
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "Không có ảnh"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "Không có mục ưa thích"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "Chọn một ảnh và nhấn hình trái tim để thêm vào đây."
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "Không có video"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "Không có ảnh đã sửa"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "Không có địa điểm"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "Các ảnh có chứa vị trí xuất hiện tại đây."
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "Kéo ảnh vào đây để thêm vào album này."
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "Không thể nhập ảnh"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "Đang nhập {count} mục"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "Không thể nhập một số mục"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "“{name}” vẫn còn ở đó. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "Không thể chuyển một số mục vào Thùng rác"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "“{name}” vẫn ở trong Thùng rác. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "Không thể đặt một số mục lại chỗ cũ"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "Không thể sửa ảnh"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "Lưu các thay đổi của bạn đối với ảnh này?"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "Ảnh gốc không bị thay đổi."
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "Hãy thử lại sau giây lát. Nếu vẫn không được, hãy hoàn nguyên các ảnh không thể sửa."
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "Một số chỉnh sửa chưa hoàn tất"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "Thêm thư mục vào Ảnh"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "Chọn nơi để nhập"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "Chọn"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "Xuất vào"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "Xuất"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "Đổi tên địa điểm này"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "Không thể xuất một số mục"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

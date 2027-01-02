@@ -40,15 +40,38 @@ fn there_are_no_mistakes() {
     assert!(mistakes.is_empty(), "{}", mistakes.join("\n"));
 }
 
-/// It can't be a thread of another program, nor does the engine run there.
+/// Otherwise, one only hears of it after the others were built.
 #[test]
-fn only_linux_and_macos_show_websites() {
+fn what_github_builds_for_phones_is_ready() {
+    let all = all();
+    let workflow = std::fs::read_to_string(root().join(".github/workflows/platforms.yml")).unwrap();
+    let list = |name: &str| {
+        let line = workflow.lines().find_map(|l| l.trim().strip_prefix(name));
+        line.unwrap()
+            .split_whitespace()
+            .map(|app| all.app(app).unwrap())
+    };
+    let apps: Vec<&App> = list("APPS:").chain(list("PHONE:")).collect();
+    for platform in ["ios", "android"] {
+        let unready = linked::unready(&all, all.platform(platform).unwrap(), apps.iter().copied());
+        let unready: Vec<_> = unready
+            .unwrap()
+            .into_iter()
+            .map(|(a, p)| (&a.folder, p))
+            .collect();
+        assert_eq!(unready, [], "{platform}");
+    }
+}
+
+/// The engine only runs on Linux and macOS, and phones have one of their own.
+#[test]
+fn websites_need_an_engine() {
     let all = all();
     for (platform, is_there) in [
         ("gtk", true),
         ("macos", true),
-        ("ios", false),
-        ("android", false),
+        ("ios", true),
+        ("android", true),
         ("web", false),
         ("win32", false),
         ("winui", false),
@@ -148,6 +171,10 @@ fn an_app_bundle_says_what_it_is() {
     assert!(info.contains("<key>CFBundleIdentifier</key>\n<string>org.byo.Camera</string>"));
     assert!(info.contains("<key>NSCameraUsageDescription</key>\n<string>To take"));
     assert!(info.contains("<key>LSRequiresIPhoneOS</key>\n<true/>"));
+    let background = "<key>UIBackgroundModes</key>\n<array>\n<string>audio</string>";
+    assert!(!info.contains(background));
+    let info = bundle::info(ios, all.app("podcasts").unwrap(), "byo-podcasts");
+    assert!(info.contains(background), "{info}");
 }
 
 #[test]

@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "Рушій мовлення більше не встановлено."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "Рушій мовлення не повернув аудіо."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "Рушій мовлення неочікувано завершив роботу."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "Голос {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

@@ -59,6 +59,7 @@ import org.byo.host.input.fingers
 import org.byo.host.input.showKeyboard
 import org.byo.host.input.typing
 import org.byo.host.system.HostTheme
+import org.byo.host.system.Picked
 import org.byo.host.widgets.DialogView
 import org.byo.host.widgets.Dialogs
 import org.byo.host.widgets.MenuView
@@ -81,11 +82,11 @@ internal class Pane(val item: Item, state: WindowState) {
 }
 
 /** What is on the screen. It stays if the activity is made again. */
-internal class Screen(private val session: Session) {
+internal class Screen(private val session: Session, picked: Picked? = null) {
     /** In the order in which they have come, so each is on top of those before it */
     val panes = mutableStateListOf<Pane>()
     val menus = Menus(session)
-    val dialogs = Dialogs(session)
+    val dialogs = Dialogs(session, picked)
     var typing by mutableStateOf<Typing?>(null)
         private set
 

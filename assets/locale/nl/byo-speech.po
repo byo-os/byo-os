@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "De spraakengine is niet meer geïnstalleerd."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "De spraakengine gaf geen audio terug."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "De spraakengine is onverwacht gestopt."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "Stem {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

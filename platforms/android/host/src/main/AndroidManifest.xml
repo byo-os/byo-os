@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What is the same for all apps. byo-native makes the rest: the name, the icon, what an app opens, and what it has to ask for. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- To find what reads text aloud -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name="org.byo.host.HostApplication"
         android:enableOnBackInvokedCallback="true"
@@ -17,5 +24,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Only apps that play something without a window may start it, see platform.toml. -->
+        <service
+            android:name="org.byo.host.playing.PlayingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
     </application>
 </manifest>

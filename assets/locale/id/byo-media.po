@@ -14,7 +14,15 @@ msgstr "Layar Penuh"
 msgid "Playlist"
 msgstr "Daftar Putar"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "tidak ada koneksi"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "format tidak didukung"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Media"
 

@@ -33,6 +33,14 @@ pub trait Engine {
     fn release(&self, frame: u64);
     /// How to draw what comes next: as it is in the video, with what its numbers stand for, or in sRGB
     fn show_light(&self, light: Option<Light>);
+    /// If the platform plays it: what others call the `native-player`, and its props
+    fn player(&self) -> Option<(String, Vec<Prop>)> {
+        None
+    }
+    /// What the platform says about that, in the words of libmpv
+    fn heard(&self, _: &[Prop]) -> Vec<Event> {
+        Vec::new()
+    }
 }
 
 /// What the numbers of an HDR video stand for, as `color` of a `buffer`
@@ -764,6 +772,23 @@ impl<E: Engine> View<E> {
         }
     }
 
+    /// The `native-player`, if the platform plays it
+    pub fn player(&self) -> Option<(String, Vec<Prop>)> {
+        self.engine.as_ref()?.player()
+    }
+
+    /// Something else plays from now on, such as the platform. It goes on where it was.
+    pub fn change_engine(&mut self) {
+        let was_opened = self.engine.take().is_some() || self.playing.error.is_some();
+        if was_opened && !self.settings.path.is_empty() {
+            let (position, plays) = (self.playing.position, !self.playing.is_paused);
+            self.open(plays);
+            if position > 0.0 {
+                self.seek(position);
+            }
+        }
+    }
+
     /// Something that happened to a part of it. Returns whether it was handled.
     pub fn event(&mut self, part: &str, kind: &str, props: &[Prop]) -> bool {
         // The window can be moved there, like next to the buttons of any other.
@@ -776,6 +801,11 @@ impl<E: Engine> View<E> {
                 let side = |name| number(props, name).unwrap_or(0.0);
                 self.space = (side("width"), side("height"));
                 self.resize();
+            }
+            ("player", "playing") => {
+                let events = self.engine.as_ref().map(|e| e.heard(props));
+                let events = events.into_iter().flatten();
+                events.for_each(|event| self.player_event(event));
             }
             ("root", "pointermove") => self.moved = Instant::now(),
             ("root", "pointerleave") => {

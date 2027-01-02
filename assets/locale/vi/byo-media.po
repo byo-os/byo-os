@@ -14,7 +14,15 @@ msgstr "Toàn màn hình"
 msgid "Playlist"
 msgstr "Danh sách phát"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "không có kết nối"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "định dạng không được hỗ trợ"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Phương tiện"
 

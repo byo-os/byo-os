@@ -261,8 +261,91 @@ and so on are something else than before. It can also get a new `title` and `par
 the platform has for it, so that it is the same one as in the well.
 
 An alert with something else in it, and a file dialog that begins at a place that isn’t a folder, such as another computer, are still drawn by us. If a platform can’t have a checkbox in an alert, it has `no-check` in `types`, and we draw those, too.
-It is the same with `no-alpha` for colors, and `no-monospaced` for fonts. With `no-modal`, both are only panels that stay open, and we draw those that the window waits for. One for fonts that can show only families, without styles and sizes, is a `font-family-dialog` in `types`. With `panels=byo` in the
+It is the same with `no-alpha` for colors, and `no-monospaced` for fonts. With `no-modal`, both are only panels that stay open, and we draw those that the window waits for. One for fonts that can show only families, without styles and sizes, is a `font-family-dialog` in `types`. With `no-folder`, people can’t choose folders in those for files, so we draw that one. With `panels=byo` in the
 `appearance`, those for colors and fonts are always ours.
+
+## Players
+
+On phones, where there is no libmpv, the platform plays sound and videos itself: with `player` in the types, [`byo-media`](../services/media/MEDIA.md) makes an object for each file that plays, and a widget where its video is to be seen. Everything
+else, such as the buttons, is drawn as always, also with our look.
+
+```
++native-player m1-player source="/home/ana/Film.mp4" opened=1 start=0.000 volume=1.00 speed=1.00 seek="0 0.000" playing
++native m1-picture widget=video player=media:m1-player left=0 top=40 width=640 height=360 keep-awake
+!playing 0 m1-player opened=1 state=ready position=0 duration=90 width=640 height=480 title="My Film"
+```
+
+They aren't in the layout, and can be in something hidden, as there may be only something to hear. A backend gets them in `Frame::players`, each as a whole whenever something in it has changed, and those to end in `Frame::players_gone`.
+A `video` refers to one by its `name`. Either can be there first. Pointers over it are for the engine.
+
+| Prop | |
+|---|---|
+| `source` | An absolute path, or an address with `://`. Nothing plays without one |
+| `opened` | Another number for each time that something is opened, also if it is the same file again. Everything that is said has it, so that nobody takes it for news of another file |
+| `start` | Where it begins, in seconds |
+| `playing`, `muted`, `loop` | Flags. What has come to its end doesn't begin again before `seek` has changed |
+| `volume`, `speed` | 1 is as loud and fast as it was recorded. Voices keep their pitch |
+| `seek` | How many times it had to go somewhere else in this file, and where to, in seconds. It goes there if the first number has changed. It is 0 in a new file |
+
+There is one event, `playing`, several times each second while something plays, and whenever something has changed.
+
+| Prop of `!playing` | |
+|---|---|
+| `opened` | As above |
+| `state` | `ready`, `ended`, or `error` |
+| `error` | `network` or `format` |
+| `position`, `duration` | In seconds. There is no `duration` for what has no end |
+| `width`, `height` | Of the video, if there is one |
+| `title`, `artist`, `album` | If the file says so |
+| `playing=false` | The platform has stopped it, such as for a call, for another app, or as headphones were taken off. Videos also stop if nobody sees the app any more |
+
+With `now-playing` in the types, the platform shows what plays on its lock screen and so on, as the app says in its [`media-player`](../services/DESKTOP.md#media-players) object, and sends the same events to it as others do, such as
+`!pause`. These come in `Frame::playing` and `Frame::playing_gone`, with the same props. An app goes on without being seen only with `background-sound` in the `needs` of its `app.toml`.
+
+## Tasks
+
+What a service needs from the system, but nobody sees, is a `native-task`. So far only [`byo-speech`](../services/speech/SPEECH.md) makes them, on phones, where there are no programs that read.
+
+```
++native-task task-1 task=voices
+!done 0 task-1 voices="com.apple.voice.compact.en-US.Samantha\tSamantha\ten-US\n…"
+-native-task task-1
++native-task task-2 task=speech voice=com.apple.voice.compact.en-US.Samantha language=en-US path="/…/0.wav" text="It is raining."
+!done 1 task-2
+```
+
+They are in `Frame::tasks` and `Frame::tasks_gone`, in the same form as players, and never change. A backend answers each once with `done`, which has an `error` if it has failed, for the log. If one goes before that, nobody needs it any more.
+
+| `task` | |
+|---|---|
+| `voices` | A line for each in `voices`, with what the system calls it, its name for people and its language, and tabs between them, the best ones first. Names can be empty. Only those that read without a network |
+| `speech` | Write the sound of `text` to `path`, as a WAV file with 16 bits, as fast as it is normally read |
+
+## Websites
+
+Nobody may bring an engine of their own to phones, so there the platform shows websites and documents: WebKit on iOS, and WebView on Android. [`byo-webview`](../services/webview/WEBVIEW.md) makes such a widget for each `web-view`. Documents of others, such as
+mails, are cleaned by it before, as for Ladybird.
+
+```
++native w1-page widget=web class="absolute inset-0" opened=1 html="<!DOCTYPE html>…" private
+!page 0 w1-page opened=1 title="Our summer party"
+!link 0 w1-page opened=1 url="byo-link:https%3A%2F%2Fexample.org" reason=document
+```
+
+| Prop | |
+|---|---|
+| `url`, or `html` | What it shows. Links in `html` are never followed, only told |
+| `opened` | Another number for each time that something is opened. Everything that is said has it |
+| `do` | What it has to do with the page: how many times there was something, and `reload`, `stop`, `back` or `forward` |
+| `scripts`, `network`, `private` | Flags: scripts run, something may come from the network, and nothing is kept. They don’t change while it is there. Without `network`, a backend that can’t keep a page from it shows none |
+| `scope` | Pages that don’t begin with it aren’t opened here. The same goes for everything but websites, such as files and other apps |
+
+| Event | |
+|---|---|
+| `!page` | All that is known, whenever something is different: `url`, `title`, `error`, and the flags `loading`, `back` and `forward` |
+| `!link` | A `url` that isn’t opened here. `reason` is `document`, `scope` or `window`, if it wants one of its own |
+
+Fingers on it are for the platform, which also has the menus for text in it. One can’t type into pages on Android yet, as the app has the keyboard there.
 
 ## Containers
 

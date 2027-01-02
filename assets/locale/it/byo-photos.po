@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "Nuovo album"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "Aggiungi cartella…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "Elimina album"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "Foto"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "Rimuovi dai preferiti"
 
@@ -257,6 +257,160 @@ msgstr "Lo spazio libero non è sufficiente."
 msgid "“{name}” can’t be copied. {why}"
 msgstr "Impossibile copiare “{name}”. {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "Libreria"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "Modificate"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "Luoghi"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "Nascondi info"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Esportazione di {count} elemento…"
+msgstr[1] "Esportazione di {count} elementi…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "Importazione in corso…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Caricamento delle foto: {done, number} di {all, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "La cartella “{folder}” non è disponibile."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "Nessuna foto su questo dispositivo"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Aggiungi una cartella che contiene foto o importale da una fotocamera."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "Nessuna foto"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "Nessun preferito"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Seleziona una foto e premi il cuore per aggiungerla qui."
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "Nessun video"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "Nessuna foto modificata"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "Nessun luogo"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "Le foto che contengono una posizione appaiono qui."
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Trascina qui le foto per aggiungerle a questo album."
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "Impossibile importare le foto"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Importazione di {count} elemento"
+msgstr[1] "Importazione di {count} elementi"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "Impossibile importare alcuni elementi"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "“{name}” è ancora al suo posto. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Impossibile spostare alcuni elementi nel Cestino"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "“{name}” è ancora nel Cestino. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "Impossibile rimettere a posto alcuni elementi"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "Impossibile modificare la foto"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "Salvare le modifiche a questa foto?"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "La foto originale non viene modificata."
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Riprova tra poco. Se non funziona, ripristina le foto che non è stato possibile modificare."
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Alcune modifiche non sono ancora terminate"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "Aggiungi una cartella a Foto"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "Scegli da dove importare"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "Scegli"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "Esporta in"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "Esporta"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "Rinomina questo luogo"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "Impossibile esportare alcuni elementi"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "Annulla preferito"
@@ -386,160 +540,6 @@ msgstr "Noir"
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr "Seppia"
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "Libreria"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "Modificate"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "Luoghi"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "Nascondi info"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "Esportazione di {count} elemento…"
-msgstr[1] "Esportazione di {count} elementi…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "Importazione in corso…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "Caricamento delle foto: {done, number} di {all, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "La cartella “{folder}” non è disponibile."
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "Nessuna foto su questo dispositivo"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Aggiungi una cartella che contiene foto o importale da una fotocamera."
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "Nessuna foto"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "Nessun preferito"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "Seleziona una foto e premi il cuore per aggiungerla qui."
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "Nessun video"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "Nessuna foto modificata"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "Nessun luogo"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "Le foto che contengono una posizione appaiono qui."
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "Trascina qui le foto per aggiungerle a questo album."
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "Impossibile importare le foto"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "Importazione di {count} elemento"
-msgstr[1] "Importazione di {count} elementi"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "Impossibile importare alcuni elementi"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "“{name}” è ancora al suo posto. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "Impossibile spostare alcuni elementi nel Cestino"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "“{name}” è ancora nel Cestino. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "Impossibile rimettere a posto alcuni elementi"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "Impossibile modificare la foto"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "Salvare le modifiche a questa foto?"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "La foto originale non viene modificata."
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "Riprova tra poco. Se non funziona, ripristina le foto che non è stato possibile modificare."
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "Alcune modifiche non sono ancora terminate"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "Aggiungi una cartella a Foto"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "Scegli da dove importare"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "Scegli"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "Esporta in"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "Esporta"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "Rinomina questo luogo"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "Impossibile esportare alcuni elementi"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

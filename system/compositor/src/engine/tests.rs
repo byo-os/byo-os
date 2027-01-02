@@ -57,6 +57,9 @@ struct Host {
     windows: Vec<WindowState>,
     menus: Vec<Menu>,
     dialogs: Vec<Dialog>,
+    players: Vec<Player>,
+    playing: Vec<Player>,
+    tasks: Vec<Player>,
     fonts: Vec<FontId>,
     pictures: std::collections::HashMap<ImageId, Picture>,
 }
@@ -82,6 +85,9 @@ impl Host {
             windows: Vec::new(),
             menus: Vec::new(),
             dialogs: Vec::new(),
+            players: Vec::new(),
+            playing: Vec::new(),
+            tasks: Vec::new(),
             fonts: Vec::new(),
             pictures: Default::default(),
         }
@@ -107,6 +113,14 @@ impl Host {
             self.menus.push(new.clone());
         }
         self.menus.retain(|m| !frame.menus_gone.contains(&m.id));
+        for new in &frame.players {
+            self.players.retain(|p| p.id != new.id);
+            self.players.push(new.clone());
+        }
+        self.players.retain(|p| !frame.players_gone.contains(&p.id));
+        self.playing.extend(frame.playing.iter().cloned());
+        self.tasks.extend(frame.tasks.iter().cloned());
+        self.tasks.retain(|t| !frame.tasks_gone.contains(&t.id));
         for new in &frame.dialogs {
             self.dialogs.retain(|d| d.id != new.id);
             self.dialogs.push(new.clone());
@@ -588,6 +602,33 @@ fn two_windows_are_two_screens() {
 }
 
 #[test]
+fn a_phone_shows_no_keyboard_before_someone_touches_it() {
+    let mut host = Host::new();
+    host.send("+appearance a device=phone");
+    let window = host.window(
+        "+view a:field class=\"w-[200px] h-[40px]\" events=\"textinput\" focusable autofocus
+         +view a:list class=\"w-[200px] h-[40px] bg-black\" focusable",
+    );
+    host.send(".focus a:field");
+    assert!(!host.engine.typing.is_on);
+    host.send(".focus a:list");
+    let (x, y) = (10.0, 60.0);
+    host.engine.input(Input::Pointer { window, x, y });
+    host.settle();
+    for down in [true, false] {
+        let button = "left".to_owned();
+        host.engine.input(Input::Button {
+            window,
+            button,
+            down,
+        });
+        host.settle();
+    }
+    host.send(".focus a:field");
+    assert!(host.engine.typing.is_on);
+}
+
+#[test]
 fn input_methods_know_where_the_caret_is() {
     let mut host = Host::new();
     host.window(
@@ -696,6 +737,52 @@ fn dialogs_of_the_platform() {
     );
     host.send("-native-dialog d");
     assert!(host.dialogs.is_empty());
+}
+
+/// Also in something that is hidden and in no window, as there can be only something to hear
+#[test]
+fn players_of_the_platform() {
+    let mut host = Host::new();
+    host.send("+view a:hidden class=hidden { +native-player a:p source='/m/a.mp3' playing }");
+    let [player] = &host.players[..] else {
+        panic!("{:?}", host.players);
+    };
+    assert_eq!(
+        (&*player.name, &*player.props["source"]),
+        ("a:p", "/m/a.mp3")
+    );
+    let node = player.id;
+    host.send("@native-player a:p ~playing");
+    assert!(!host.players[0].props.contains_key("playing"));
+    host.engine.input(Input::Widget {
+        node,
+        event: "playing".into(),
+        props: vec![("state".into(), "ended".into())],
+    });
+    let said = host.said();
+    assert!(
+        said.contains("!playing 0 a:p") && said.contains("state=ended"),
+        "{said}"
+    );
+    host.send("-view a:hidden +media-player a:now title=Song status=playing");
+    assert!(host.players.is_empty());
+    assert_eq!(host.playing[0].props["title"], "Song");
+}
+
+#[test]
+fn tasks_of_the_platform() {
+    let mut host = Host::new();
+    host.send("+native-task s:t task=voices");
+    let node = host.tasks[0].id;
+    assert_eq!(host.tasks[0].props["task"], "voices");
+    host.engine.input(Input::Widget {
+        node,
+        event: "done".into(),
+        props: vec![("voices".into(), "a\tAna\ten-US".into())],
+    });
+    assert!(host.said().contains("!done 0 s:t"));
+    host.send("-native-task s:t");
+    assert!(host.tasks.is_empty());
 }
 
 /// A picture of what a view shows from a buffer with this format

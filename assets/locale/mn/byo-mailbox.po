@@ -45,7 +45,7 @@ msgstr "“{subject}” имэйлийг илгээж байна…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "Шуудан"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "Бүгдийг харуулах"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "Шуудангийн үйлчилгээ ажиллахгүй байна, эсвэл “Шуудан” аппад үүнийг ашиглах зөвшөөрөл алга."
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "Имэйл сонгоогүй"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} имэйл"
@@ -493,115 +493,115 @@ msgstr "Хавсаргаж байна…"
 msgid "Link address"
 msgstr "Холбоосын хаяг"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "{count} имэйл устгасан"
 msgstr[1] "{count} имэйл устгасан"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "{count} имэйл архивласан"
 msgstr[1] "{count} имэйл архивласан"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "{count} имэйл зөөсөн"
 msgstr[1] "{count} имэйл зөөсөн"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "{count} имэйлийг “Спам” руу зөөсөн"
 msgstr[1] "{count} имэйлийг “Спам” руу зөөсөн"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "{count} имэйлийг “Ирсэн имэйл” рүү зөөсөн"
 msgstr[1] "{count} имэйлийг “Ирсэн имэйл” рүү зөөсөн"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "Имэйл хараахан ирээгүй байна"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "Энэ төхөөрөмж дээрх “Шуудан” апп үүнийг хүлээж аваагүй, эсвэл тухайн бүртгэл байхгүй байж магадгүй."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "Сервер дээр хайж чадсангүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "Энэ зүйлийг нээх апп алга, эсвэл “Шуудан” аппад бусад аппыг нээх зөвшөөрөл алга."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Энэ зүйлийг нээж чадсангүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "Хэт урт байна."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "Бичих хэрэгсэл “Тохиргоо” хэсэгт унтраалттай байна."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "Бичих хэрэгслийн үйлчилгээ ажиллахгүй байна, эсвэл “Шуудан” аппад үүнийг ашиглах зөвшөөрөл алга."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "Имэйлийг хураангуйлж чадсангүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "Хавсралтыг нээж чадсангүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "Хавсралтыг хадгалж чадсангүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "Файлыг хавсаргаж чадсангүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "Энэ имэйлийг устгах уу?"
 msgstr[1] "Эдгээр {count} имэйлийг устгах уу?"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "Энэ холбоосыг нээх боломжгүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "Энэ нь вебсайт руу хөтлөхгүй байна."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "Файл, холбоос нээдэг үйлчилгээ ажиллахгүй байна."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "Энд хадгалах"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "Серверт холбогдох боломжгүй"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "Энэ хавтас дахь имэйлийг устгах уу?"

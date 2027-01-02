@@ -69,15 +69,15 @@ msgstr "Tăng âm lượng"
 msgid "Volume Down"
 msgstr "Giảm âm lượng"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Trình phát"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Video và nhạc"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Tất cả tệp"
 

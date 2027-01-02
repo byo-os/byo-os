@@ -69,15 +69,15 @@ msgstr "Augmenter le volume"
 msgid "Volume Down"
 msgstr "Baisser le volume"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Lecteur"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Vidéos et musique"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Tous les fichiers"
 

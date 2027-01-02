@@ -9,7 +9,7 @@ msgid "The port must be a number."
 msgstr ""
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr ""
 
@@ -158,6 +158,42 @@ msgstr ""
 msgid "it doesn’t allow sign-in with a password"
 msgstr ""
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr ""
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr ""
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr ""
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr ""
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr ""
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr ""
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr ""
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr ""
@@ -207,12 +243,6 @@ msgstr ""
 
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
-msgstr ""
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
 msgstr ""
 
 #: services/mail/src/lists.rs
@@ -284,36 +314,6 @@ msgstr ""
 
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
-msgstr ""
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr ""
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr ""
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr ""
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] ""
-msgstr[1] ""
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr ""
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr ""
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
 msgstr ""
 
 #: services/mail/src/net.rs

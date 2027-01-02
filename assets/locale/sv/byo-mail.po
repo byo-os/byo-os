@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "Porten måste vara ett tal."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "Mejl"
 
@@ -160,6 +160,42 @@ msgstr "Servern stängde anslutningen."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "inloggning med lösenord är inte tillåten"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(Inget ämne)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "Hämtar ”{subject}”"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Det gick inte att göra en ändring på servern"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nytt meddelande"
+msgstr[1] "{count} nya meddelanden"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "Arkivera"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "Svara"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "Det gick inte att arkivera meddelandet"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "Skickar ”{subject}”"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "Mappen finns inte."
@@ -210,12 +246,6 @@ msgstr "Ta bort flagga"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Flaggan måste vara ”seen” eller ”flagged”."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "Arkivera"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,36 +317,6 @@ msgstr "Meddelandet finns inte längre på servern."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "Det gick inte att skapa mappen ”{name}” på servern: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(Inget ämne)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "Hämtar ”{subject}”"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "Det gick inte att göra en ändring på servern"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} nytt meddelande"
-msgstr[1] "{count} nya meddelanden"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "Svara"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "Det gick inte att arkivera meddelandet"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "Skickar ”{subject}”"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

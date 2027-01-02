@@ -14,7 +14,7 @@ internal class Measures(private val ask: (Widget, width: Float?) -> Measured) {
 
     fun measure(widget: Widget): Measured {
         // What is in them says how large they are, or we place them. The frame of a field is as large as that.
-        if (!widget.isControl || widget.name == "tab-bar") return Measured.NONE
+        if (!widget.isControl || widget.name == "tab-bar" || widget.name == "web") return Measured.NONE
         val key = key(widget)
         known[key]?.let { return it }
         val isBar = widget.name in bars

@@ -44,6 +44,9 @@ pub struct Platform {
     /// More for the `Info.plist` of an app bundle
     #[serde(default)]
     pub info: toml::Table,
+    /// The same, only for apps with a need
+    #[serde(default)]
+    pub info_with: BTreeMap<String, toml::Table>,
     /// Keys in there that say what an app wants something for
     #[serde(default)]
     pub reasons: BTreeMap<String, String>,

@@ -20,8 +20,8 @@ use ttf_parser::Face;
 use super::menus::told;
 use super::scene::{
     BoxLook, Dialog, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId,
-    ImageLook, Look, Mark, Menu, NodeId, OutlineLook, Picture, Rgba, Shadow, Text as DrawnText,
-    Widget,
+    ImageLook, Look, Mark, Menu, NodeId, OutlineLook, Picture, Player, Rgba, Shadow,
+    Text as DrawnText, Widget,
 };
 use crate::events::seat::Seats;
 use crate::native::{Aria, NativeProps, Slot, WindowOf};
@@ -48,6 +48,9 @@ pub struct Known {
     pub frame: Frame,
     pub(super) menus: BTreeMap<NodeId, Menu>,
     pub(super) dialogs: BTreeMap<NodeId, Dialog>,
+    pub(super) players: BTreeMap<NodeId, Player>,
+    pub(super) playing: BTreeMap<NodeId, Player>,
+    pub(super) tasks: BTreeMap<NodeId, Player>,
 }
 
 impl Known {

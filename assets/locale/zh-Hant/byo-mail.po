@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "連接埠必須是數字。"
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "郵件"
 
@@ -160,6 +160,41 @@ msgstr "伺服器關閉了連線。"
 msgid "it doesn’t allow sign-in with a password"
 msgstr "它不允許使用密碼登入"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "（沒有主旨）"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "正在下載「{subject}」"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "無法在伺服器上進行更動"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} 則新訊息"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "封存"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "回覆"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "無法封存郵件"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "正在寄送「{subject}」"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "資料夾不存在。"
@@ -210,12 +245,6 @@ msgstr "移除標旗"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "標旗必須是「seen」或「flagged」。"
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "封存"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,35 +316,6 @@ msgstr "此郵件已不在伺服器上。"
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "無法在伺服器上建立資料夾「{name}」：{reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "（沒有主旨）"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "正在下載「{subject}」"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "無法在伺服器上進行更動"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} 則新訊息"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "回覆"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "無法封存郵件"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "正在寄送「{subject}」"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."
