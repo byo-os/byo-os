@@ -7,11 +7,12 @@ use bevy::camera::RenderTarget;
 use bevy::ecs::entity::EntityHashMap;
 use bevy::prelude::*;
 use bevy::window::{PrimaryWindow, RawHandleWrapper, WindowRef};
-use byo_raster::{IRect, Paper, Pixmap, Region, reduce};
+use byo_raster::{IRect, Paper, Pixmap, Region, enlarge_smoothly, reduce};
 
 use super::output::{Format, Memory, Output, Outputs};
 use super::store::{fits, layout, number, palette, screen_of};
 use super::surface::Surface;
+use crate::access::look::Colors;
 use crate::pointer::Pointer;
 use crate::screens::{Shows, ShowsPart, to_content, turned_size};
 
@@ -84,6 +85,8 @@ impl Windows {
                 ratio: 1.0,
                 most: 0.0,
                 turned: None,
+                is_smooth: false,
+                colors: None,
             };
             let parts = match parts.remove(&entity) {
                 Some(parts) => parts,
@@ -179,7 +182,80 @@ fn place(part: &ShowsPart, damage: &IRect) -> IRect {
     let at = part.at.as_irect();
     let all = IRect::new(at.min.x, at.min.y, at.max.x, at.max.y);
     let (min, max) = (corners[0].min(corners[1]), corners[0].max(corners[1]));
+    // The pixels next to it have some of its color, too.
+    let more = if part.is_smooth {
+        1.0 / part.ratio
+    } else {
+        0.0
+    };
+    let (min, max) = (min - more, max + more);
     IRect::around(min + corner, max + corner).intersect(&all)
+}
+
+/// What is left of a part of a window below the others that are on top of it
+fn uncovered(rect: IRect, above: &[ShowsPart]) -> Vec<IRect> {
+    let mut all = vec![rect];
+    for part in above {
+        let at = part.at.as_irect();
+        let hole = IRect::new(at.min.x, at.min.y, at.max.x, at.max.y);
+        let without = |from: IRect| {
+            let hole = hole.intersect(&from);
+            let parts = match hole.is_empty() {
+                true => vec![from],
+                false => vec![
+                    IRect::new(from.x0, from.y0, from.x1, hole.y0),
+                    IRect::new(from.x0, hole.y0, hole.x0, hole.y1),
+                    IRect::new(hole.x1, hole.y0, from.x1, hole.y1),
+                    IRect::new(from.x0, hole.y1, from.x1, from.y1),
+                ],
+            };
+            parts.into_iter().filter(|p| !p.is_empty())
+        };
+        all = all.into_iter().flat_map(without).collect();
+    }
+    all
+}
+
+/// Give pixels their other colors. `origin` is where the first one is in the picture, and `ratio` how far the next one is.
+fn recolor(pixels: &mut Pixmap, colors: &Colors, rect: IRect, origin: Vec2, ratio: f32) {
+    // Most pixels are like the one before them.
+    let mut last = (0, false, 0);
+    for y in rect.y0..rect.y1 {
+        let at_y = origin.y + (y as f32 + 0.5) * ratio;
+        let spared = colors
+            .spared
+            .iter()
+            .filter(|r| r.min.y <= at_y && at_y < r.max.y);
+        let spared: Vec<_> = spared.map(|r| (r.min.x, r.max.x)).collect();
+        let row = &mut pixels.row_mut(y as u32)[rect.x0 as usize..rect.x1 as usize];
+        for (pixel, x) in row.iter_mut().zip(rect.x0..) {
+            let at_x = origin.x + (x as f32 + 0.5) * ratio;
+            let is_spared = spared.iter().any(|(from, to)| *from <= at_x && at_x < *to);
+            if last.0 != *pixel || last.1 != is_spared || last.2 == 0 {
+                let matrix = if is_spared {
+                    colors.spared_are
+                } else {
+                    colors.all
+                };
+                let [b, g, r, a] = pixel.to_le_bytes();
+                let [r, g, b] = matrix.apply([r, g, b].map(|c| f32::from(c) / 255.0));
+                let [b, g, r] = [b, g, r].map(|c| (c.min(1.0) * 255.0 + 0.5) as u8);
+                last = (*pixel, is_spared, u32::from_le_bytes([b, g, r, a]));
+            }
+            *pixel = last.2;
+        }
+    }
+}
+
+/// [`reduce`], or the other way around
+fn scale(part: &ShowsPart, from: &Pixmap, offset: Vec2, result: &mut Pixmap, to: IRect) {
+    match part.is_smooth && part.ratio < 1.0 {
+        true => enlarge_smoothly(from, offset, part.ratio, result, to),
+        false => reduce(from, offset, part.ratio, result, to),
+    }
+    if let Some(colors) = &part.colors {
+        recolor(result, colors, to, offset, part.ratio);
+    }
 }
 
 impl Presented {
@@ -230,32 +306,35 @@ impl Presented {
         }
         let all = picture.rect();
         let own = self.own.take();
-        for part in &self.parts.clone() {
+        let parts = self.parts.clone();
+        for (i, part) in parts.iter().enumerate() {
             let whole = [all];
             let damage = if is_other { &whole[..] } else { damage.rects() };
             for damage in damage {
                 let to = place(part, damage);
-                if to.is_empty() {
-                    continue;
-                }
+                let areas = uncovered(to, &parts[i + 1..]);
                 let corner = part.at.min.as_vec2();
                 let turn = part.turned.as_ref().map_or(0, |t| t.turn % 4);
                 // Each pixel of it is a square of whole ones here, so there are no colors between them.
                 let squares = 1.0 / part.ratio;
-                let is_exact = squares > 0.99 && (squares - squares.round()).abs() < 1e-3;
+                let is_as_is = part.colors.is_none() && !part.is_smooth;
+                let is_exact =
+                    is_as_is && squares > 0.99 && (squares - squares.round()).abs() < 1e-3;
                 let (from, rest) = match paper {
                     _ if own.is_some() => (picture, own.as_ref()),
                     Some((paper, _)) if is_exact => (paper, None),
                     Some((_, paper)) => (picture, Some(paper)),
                     None => (picture, None),
                 };
-                if turn == 0 && rest.is_none() {
-                    let offset = part.offset - corner * part.ratio;
-                    reduce(from, offset, part.ratio, &mut self.pixels, to);
-                } else {
-                    self.turn(part, turn, from, rest, to);
+                for to in areas.into_iter().filter(|to| !to.is_empty()) {
+                    if turn == 0 && rest.is_none() {
+                        let offset = part.offset - corner * part.ratio;
+                        scale(part, from, offset, &mut self.pixels, to);
+                    } else {
+                        self.turn(part, turn, from, rest, to);
+                    }
+                    new.add(to);
                 }
-                new.add(to);
             }
         }
         self.own = own;
@@ -279,7 +358,7 @@ impl Presented {
         let (min, max) = (a.min(b), a.max(b));
         let needed = IRect::new(min.x as i32, min.y as i32, max.x as i32, max.y as i32);
         let mut all = Pixmap::new(content);
-        reduce(from, part.offset, part.ratio, &mut all, needed);
+        scale(part, from, part.offset, &mut all, needed);
         if let Some(paper) = paper {
             let mut shown = Pixmap::new(content);
             paper.show(&all, &mut shown, needed, &[]);
@@ -469,6 +548,8 @@ mod tests {
                 ratio: 1.0 / zoom as f32,
                 most: 0.0,
                 turned: None,
+                is_smooth: false,
+                colors: None,
             };
             let mut shown = Presented::new(None);
             let paper = Some((&dots, &paper));
@@ -494,6 +575,8 @@ mod tests {
                 ratio: 1.0,
                 most: 0.0,
                 turned: (turn > 0).then_some(Turned { turn, going: None }),
+                is_smooth: false,
+                colors: None,
             };
             // One pixel of the picture is one of the window.
             let mut seen = Vec::new();

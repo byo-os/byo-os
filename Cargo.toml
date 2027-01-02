@@ -33,6 +33,7 @@ members = [
     "apps/about",
     "apps/color-meter",
     "apps/trackpad",
+    "services/accessibility",
     "services/pickers",
     "services/places",
     "services/share",

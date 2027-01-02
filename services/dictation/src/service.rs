@@ -190,6 +190,8 @@ struct Session {
     question: Option<Question>,
     /// The microphone is off. Only what was said until then is still being written.
     is_ending: bool,
+    /// It is for a `voice-listener`, which is the target all the time, and hears what was said instead of getting text.
+    is_listener: bool,
 }
 
 pub struct Service {
@@ -197,6 +199,11 @@ pub struct Service {
     work: Box<dyn Work>,
     settings: HashMap<String, String>,
     session: Option<Session>,
+    /// Programs that are told everything that someone says, such as for voice control. The last one counts.
+    listeners: Vec<String>,
+    /// It was asked for, or didn't work, so it isn't tried again by itself.
+    gave_up: bool,
+    heard: u64,
     run: u64,
     question: u64,
     /// Of the next part that is recognized. None is used twice.
@@ -284,6 +291,30 @@ fn recognizer_language(setting: &str) -> String {
 }
 
 impl Session {
+    fn new(run: u64, seat: &str) -> Self {
+        let now = Instant::now();
+        Self {
+            run,
+            seat: seat.to_owned(),
+            target: None,
+            without_since: now,
+            listener: None,
+            is_opening: false,
+            opened: now,
+            last_said: now,
+            levels: VecDeque::new(),
+            has_new_levels: false,
+            current: None,
+            pending: BTreeMap::new(),
+            unfinished: None,
+            composed: None,
+            ready: VecDeque::new(),
+            question: None,
+            is_ending: false,
+            is_listener: false,
+        }
+    }
+
     fn is_done(&self) -> bool {
         self.is_ending && self.pending.is_empty() && self.ready.is_empty()
     }
@@ -296,6 +327,9 @@ impl Service {
             work,
             settings: HashMap::new(),
             session: None,
+            listeners: Vec::new(),
+            gave_up: false,
+            heard: 0,
             run: 0,
             question: 0,
             index: 0,
@@ -314,6 +348,7 @@ impl Service {
     pub fn start(&mut self) {
         byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
+            em.observe("voice-listener")?;
             for (key, default) in SETTINGS {
                 let mut props = vec![
                     val("domain", "dictation"),
@@ -445,6 +480,10 @@ impl Service {
 
     /// Someone wants to dictate. Ask what has to be asked first.
     fn begin(&mut self, seat: &str) {
+        if self.session.as_ref().is_some_and(|s| s.is_listener) {
+            // Until someone has finished, nobody else hears anything.
+            self.stop();
+        }
         if self.is_listening() {
             return;
         }
@@ -486,25 +525,7 @@ impl Service {
         self.stop();
         self.work.prepare(with);
         self.run += 1;
-        self.session = Some(Session {
-            run: self.run,
-            seat: seat.to_owned(),
-            target: None,
-            without_since: now,
-            listener: None,
-            is_opening: false,
-            opened: now,
-            last_said: now,
-            levels: VecDeque::new(),
-            has_new_levels: false,
-            current: None,
-            pending: BTreeMap::new(),
-            unfinished: None,
-            composed: None,
-            ready: VecDeque::new(),
-            question: None,
-            is_ending: false,
-        });
+        self.session = Some(Session::new(self.run, seat));
         // It hears about the field that has the focus.
         let props: Vec<Prop> = (!seat.is_empty())
             .then(|| val("seat", seat))
@@ -512,6 +533,54 @@ impl Service {
             .collect();
         self.out.batch(|em| em.upsert("ime", METHOD, &props));
         self.tell();
+    }
+
+    /// Hear everything for a `voice-listener`, unless someone dictates now.
+    pub fn listen(&mut self) {
+        let wanted = self.listeners.last().cloned();
+        let now = self.session.as_ref();
+        if now.is_some_and(|s| s.is_listener && s.target != wanted) {
+            self.stop();
+        }
+        let Some(target) = wanted else {
+            self.gave_up = false;
+            return;
+        };
+        if self.session.is_some() || self.gave_up || self.settings.is_empty() {
+            return;
+        }
+        if !self.is_enabled() {
+            // It asks, and if someone agrees, this is tried again.
+            self.gave_up = true;
+            return self.begin("");
+        }
+        let with = match self.with() {
+            Ok(with) => with,
+            Err(missing) => {
+                self.gave_up = true;
+                return self.get(missing, "", false);
+            }
+        };
+        self.work.prepare(with);
+        self.run += 1;
+        let mut session = Session::new(self.run, "");
+        session.target = Some(target);
+        session.is_opening = true;
+        session.is_listener = true;
+        self.session = Some(session);
+        self.work.listen(self.run);
+        self.tell();
+    }
+
+    fn tell_listener(&mut self, text: &str, is_partial: bool) {
+        let Some(target) = self.listeners.last() else {
+            return;
+        };
+        let mut props = vec![val("text", text)];
+        flag_if(&mut props, "partial", is_partial);
+        let seq = self.heard;
+        self.heard += 1;
+        self.out.batch(|em| em.event("heard", seq, target, &props));
     }
 
     /// Open a window for what is missing. `begins` if someone wants to dictate right after.
@@ -659,7 +728,8 @@ impl Service {
         }
     }
 
-    fn fail(&self, why: &str) {
+    fn fail(&mut self, why: &str) {
+        self.gave_up = true;
         let mut page = Page::new(());
         let alert = Alert::new(tr!("Dictation isn’t available")).text(why);
         alert.put("problem", &mut page);
@@ -885,6 +955,9 @@ impl Service {
         let Some(session) = &mut self.session else {
             return;
         };
+        if session.is_listener {
+            return self.tell_listener(&text, true);
+        }
         let target = session.pending.get(&index);
         let Some(target) = target.filter(|t| session.target.as_ref() == Some(*t)) else {
             return;
@@ -953,6 +1026,12 @@ impl Service {
             session.current = None;
         }
         match result {
+            Ok(text) if session.is_listener => {
+                if !text.is_empty() {
+                    self.tell_listener(&text, false);
+                }
+                return;
+            }
             Ok(text) if text.is_empty() => {
                 // It was nothing after all.
                 if let Some(composed) = session.composed.take_if(|c| c.index == index) {
@@ -1100,6 +1179,7 @@ impl Service {
             (None, Some(_)) => session.without_since + LOST,
             (None, None) => session.without_since + CHOOSING,
             (Some(_), Some(listener)) if !listener.has_sound() => session.opened + DEAD,
+            (Some(_), Some(_)) if session.is_listener => return question,
             (Some(_), Some(_)) => session.last_said + SILENCE,
             // It is being turned on.
             (Some(_), None) => return question,
@@ -1134,6 +1214,7 @@ impl Service {
     // -- What others say ---------------------------------------------------------
 
     fn set(&mut self, key: &str, value: &str) {
+        self.gave_up = false;
         let old = self.settings.insert(key.to_owned(), value.to_owned());
         match key {
             "enabled" => {
@@ -1279,6 +1360,16 @@ impl Service {
                     self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
                 }
                 Command::Message { kind, props, .. } => self.message(kind.as_str(), &props),
+                Command::Upsert { kind, id, props } if &*kind == "voice-listener" => {
+                    self.listeners.retain(|l| *l != *id);
+                    self.gave_up = false;
+                    if !has(&props, "disabled") {
+                        self.listeners.push(id.to_string());
+                    }
+                }
+                Command::Destroy { kind, id } if &*kind == "voice-listener" => {
+                    self.listeners.retain(|l| *l != *id);
+                }
                 Command::Request { kind, seq, .. } => {
                     let error = [val("error", "unhandled")];
                     self.out.batch(|em| em.response(kind.as_str(), seq, &error));
@@ -1296,13 +1387,15 @@ impl Service {
                 _ => {}
             }
         }
+        self.listen();
     }
 
     // -- Showing it --------------------------------------------------------------
 
     pub fn draw(&mut self) {
         let who = self.who_hears();
-        let Some(session) = &mut self.session else {
+        // Whoever listens shows what it hears.
+        let Some(session) = self.session.as_mut().filter(|s| !s.is_listener) else {
             if std::mem::take(&mut self.has_frame) {
                 self.drawn.clear();
                 (self.out).batch(|em| em.destroy(floating::KIND, PANEL));
@@ -1475,6 +1568,36 @@ mod tests {
             assert_eq!(test.did(), ["listen 1"]);
             test
         }
+    }
+
+    #[test]
+    fn listeners_hear_everything() {
+        let mut t = Test::new();
+        let out = t.send("+voice-listener access:voice");
+        assert_eq!(t.did(), ["listen 1"]);
+        assert!(!out.contains("floating-panel"), "{out}");
+        let format = sound::Format {
+            rate: 16_000,
+            channels: 1,
+        };
+        t.0.opened(1, Ok(format));
+        t.say(1, 800);
+        let index = *t.0.session.as_ref().unwrap().pending.keys().next().unwrap();
+        t.0.recognized(index, Ok("Click Save".into()));
+        let out = t.send("");
+        assert!(
+            out.contains("!heard 0 access:voice text=\"Click Save\""),
+            "{out}"
+        );
+        // It doesn't end by itself, and goes on after someone has dictated.
+        assert_eq!(t.0.next(), None);
+        t.did();
+        t.send(".start dictation:main seat=c:s !focus 0 voice target=app:f seat=c:s");
+        assert!(!t.0.session.as_ref().unwrap().is_listener);
+        t.send(".stop dictation:main");
+        assert!(t.0.session.as_ref().unwrap().is_listener);
+        let out = t.send("-voice-listener access:voice");
+        assert!(t.0.session.is_none(), "{out}");
     }
 
     #[test]

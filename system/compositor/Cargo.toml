@@ -35,6 +35,7 @@ kms = ["dep:drm", "dep:drm-ffi", "dep:xkbcommon-dl"]
 
 [dependencies]
 byo.workspace = true
+byo-access.workspace = true
 byo-pointers.workspace = true
 byo-symbols.workspace = true
 byo-raster.workspace = true

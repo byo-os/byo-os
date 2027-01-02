@@ -7,6 +7,8 @@ pub mod draw;
 pub mod hands;
 pub mod layout;
 pub mod names;
+#[cfg(target_os = "linux")]
+pub mod sensors;
 pub mod state;
 mod symbols;
 pub mod wants;

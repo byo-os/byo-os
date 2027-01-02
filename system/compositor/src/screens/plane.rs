@@ -3,6 +3,8 @@
 //! Bevy lays out what is at the top level in all that its camera draws, beginning at its corner. So
 //! [`fit_roots`] says how large the screen of each is, and [`shift`] moves it there afterwards.
 
+use std::sync::Arc;
+
 use bevy::app::Propagate;
 use bevy::camera::{Hdr, RenderTarget, RenderTargetInfo};
 use bevy::ecs::entity::EntityHashMap;
@@ -16,6 +18,7 @@ use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
 use wgpu_types::{TextureFormat, TextureUsages};
 
 use super::{BEYOND, Plane, Screen, Screens, Source, Turned, Turns};
+use crate::access::look::{Colors, Looks};
 use crate::gpu::{HasBloom, only_ui};
 use crate::plugin::WorldScale;
 use crate::props::view::ViewProps;
@@ -52,6 +55,10 @@ pub struct ShowsPart {
     pub most: f32,
     /// If the screen is turned, or was. `turn.rs` next to `backdrop.rs` draws it then.
     pub turned: Option<Turned>,
+    /// Pixels that are larger than those of the screen flow into each other, instead of being squares.
+    pub is_smooth: bool,
+    /// Other colors, see `access/look.rs`
+    pub colors: Option<Arc<Colors>>,
 }
 
 impl ShowsPart {
@@ -66,6 +73,8 @@ impl ShowsPart {
                 0.0
             },
             turned: None,
+            is_smooth: false,
+            colors: None,
         }
     }
 }
@@ -90,7 +99,7 @@ pub fn fit_plane(
     >,
     mut presents: Query<(Entity, &RenderTarget, &mut Shows), Without<MainCamera>>,
     mut images: ResMut<Assets<Image>>,
-    turns: Res<Turns>,
+    (turns, looks): (Res<Turns>, Option<Res<Looks>>),
     mut redraw: MessageWriter<RequestRedraw>,
     mut commands: Commands,
     mut settles: Local<u8>,
@@ -189,13 +198,17 @@ pub fn fit_plane(
             turned: turns.shown(&screen.id),
             ..ShowsPart::new(at, screen, &plane)
         };
+        let parts = match &looks {
+            Some(looks) => looks.parts(part, screen, plane.density, plane.min),
+            None => vec![part],
+        };
         match wanted.iter_mut().find(|(w, _)| *w == window) {
-            Some((_, shows)) => shows.parts.push(part),
+            Some((_, shows)) => shows.parts.extend(parts),
             None => wanted.push((
                 window,
                 Shows {
                     image: plane.image.clone(),
-                    parts: vec![part],
+                    parts,
                 },
             )),
         }

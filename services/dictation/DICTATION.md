@@ -86,3 +86,16 @@ of a program or in a message to another one.
 
 On macOS, the app that has started BYO/OS, such as Terminal, needs the permission for the microphone as well. If it doesn’t have that,
 there is only silence, which an alert explains after a few seconds.
+
+## Listening for commands
+
+A program with a `voice-listener` object hears everything that someone says, without a field and until the object is gone:
+
+```
++voice-listener voice
+!heard 4 voice text="Click Sa" partial
+!heard 5 voice text="Click Save."
+```
+
+`byo-accessibility` uses it for Voice Control, and nobody else may make one. It uses the same engine, model and language, and the same consent. While someone dictates as
+always, the listener hears nothing. If the microphone or the recognizer doesn't work, it is only tried again once the object or a setting changes.

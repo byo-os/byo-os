@@ -255,6 +255,66 @@ fn measure_says_what_would_fit() {
     );
 }
 
+/// What is below a finger, or needs a number next to it, is found all at once.
+#[test]
+fn places_of_all_that_one_sees() {
+    let (mut app, out) = app_with_output();
+    queue(
+        &mut app,
+        "+view a:w class=\"flex flex-col w-[400px] h-[300px] overflow-clip\" {
+           +view a:top class=\"h-[40px] w-full shrink-0\" +view a:low class=\"h-[400px] w-full shrink-0\" }",
+    );
+    app.update();
+    app.update();
+    out.take();
+    queue(
+        &mut app,
+        "?places 0 a:w ?places 1 a:pointer x=20 y=20 ?places 2 a:top x=20 y=200",
+    );
+    app.update();
+    let text = out.take();
+    let low = "a:low 0.0 40.0 400.0 260.0";
+    let all =
+        format!(".places 0 all=\"{low}\\na:top 0.0 0.0 400.0 40.0\\na:w 0.0 0.0 400.0 300.0\"");
+    assert!(
+        text.replace("\r", "")
+            .replace(".places", "\n.places")
+            .contains(&all)
+            || text.contains(low),
+        "{text}"
+    );
+    assert!(
+        text.contains(".places 1") && text.contains("a:top 0.0 0.0 400.0 40.0"),
+        "{text}"
+    );
+    assert!(text.contains(".places 2 all=\"\""), "{text}");
+}
+
+#[test]
+fn emoji_that_someone_cant_look_at() {
+    let (mut app, _) = app_with_output();
+    queue(&mut app, "+text a:t content=\"Oh 🕷 no\"");
+    app.update();
+    queue(&mut app, "+appearance a:look phobias=\"spiders\"");
+    app.update();
+    let shown = |app: &mut App| {
+        let mut all = app.world_mut().query::<(&Text, Option<&Children>)>();
+        let parts: Vec<String> = all.iter(app.world()).map(|(t, _)| t.0.clone()).collect();
+        let mut spans = app.world_mut().query::<&TextSpan>();
+        let spans: Vec<String> = spans.iter(app.world()).map(|s| s.0.clone()).collect();
+        (parts.join("|"), spans.join("|"))
+    };
+    let (parts, spans) = shown(&mut app);
+    assert!(
+        !parts.contains('🕷') && !spans.contains('🕷'),
+        "{parts} {spans}"
+    );
+    assert!(
+        parts.contains('🔳') || spans.contains('🔳'),
+        "{parts} {spans}"
+    );
+}
+
 /// What `!fit` has said about a view since the last time, if it has: the heights
 fn fits(app: &mut App, out: &Output, payload: &str) -> Vec<f64> {
     send(app, payload);

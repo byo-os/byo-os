@@ -170,6 +170,7 @@ pub fn add_object_systems(app: &mut App) {
         .init_resource::<scale::Scale>();
     screens::build(app);
     crate::native::build(app);
+    crate::access::build(app);
     app.add_systems(
         PostUpdate,
         (scale::tell_display, scale::fit_camera)

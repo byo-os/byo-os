@@ -29,6 +29,9 @@ use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers
 use super::lock::PointerLock;
 use super::shortcut::{self, ShortcutProps, Which};
 use super::toward::{self, Around, Candidate, Step, Way};
+use crate::access::grabs::{Held, KeyGrabProps, Pressed, key_grabs};
+use crate::access::keys::{Keyboard, Passed};
+use crate::access::pointers::MouseKeys;
 use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
@@ -36,10 +39,12 @@ use crate::io::{Overtaking, Received, StdoutEmitter};
 use crate::locked::{Locked, is_usable};
 use crate::props::types::Focusable;
 use crate::props::view::ViewProps;
+use crate::render::skip::wake_after;
 use crate::screens::{Screen, Screens};
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::theme::Made;
 use crate::tree::ByoNode;
+use crate::wake::Waker;
 use byo::screens::Place;
 
 /// Local IDs of the objects that the compositor makes.
@@ -183,6 +188,8 @@ struct KeyInput {
     is_remote: bool,
     /// It is from a controller, which has no Tab key or mouse, see [`toward`].
     is_directional: bool,
+    /// It only sticks for the next key, so it isn't a shortcut by itself.
+    is_sticking: bool,
 }
 
 /// An accent that waits for its letter
@@ -258,6 +265,10 @@ pub struct Seats {
     done: Mutex<Receiver<KeyDone>>,
     /// Modifiers that are down on the window's keyboard.
     modifiers: HashSet<KeyCode>,
+    /// What someone has set for that, see `access/keys.rs`
+    access: Keyboard,
+    /// What of it is held for those who get keys before everyone else
+    grabbed: Held,
     /// As the engine knows it.
     pointer_seat: Option<String>,
     /// Keys that nobody had a use for, see [`Self::take_left`]
@@ -288,6 +299,8 @@ impl Seats {
             seats: HashMap::new(),
             done: Mutex::new(done),
             modifiers: HashSet::new(),
+            access: Keyboard::default(),
+            grabbed: Held::default(),
             pointer_seat: None,
             left: Vec::new(),
             typing: Vec::new(),
@@ -414,9 +427,7 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         for input in inputs {
             run.input(input);
         }
-        for key in keys {
-            run.window_key(key, is_lost);
-        }
+        run.window_keys(keys, is_lost);
         run.finish_keys();
         run.start_keys();
         run.finish_quickly();
@@ -1695,7 +1706,44 @@ impl Run<'_> {
         }
     }
 
-    fn window_key(&mut self, input: KeyboardInput, is_lost: bool) {
+    /// What was pressed here, after all that someone has set for it
+    fn window_keys(&mut self, mut inputs: Vec<KeyboardInput>, is_lost: bool) {
+        let now = Instant::now();
+        self.seats.access.update(self.world);
+        let grabs = key_grabs(self.world);
+        for input in &mut inputs {
+            self.seats.grabbed.correct(input);
+        }
+        if let Some(buttons) = self.world.get_resource::<ButtonInput<MouseButton>>()
+            && buttons.get_just_released().next().is_some()
+        {
+            self.seats.access.clicked();
+        }
+        let mouse = self.world.get_resource::<MouseKeys>();
+        for key in self.seats.access.pass(inputs, mouse, now) {
+            self.window_key(key, is_lost, &grabs);
+        }
+        if std::mem::take(&mut self.seats.access.has_let_go)
+            && let Some(seat) = self.seat_of_device(&self.seats.own(KEYBOARD))
+        {
+            self.release_held(&seat);
+        }
+        if let (Some(props), Some(id)) = (self.seats.access.news(), self.seats.access.id.clone())
+            && let Some(engine) = self.world.get_resource::<EngineHandle>()
+        {
+            let kind = EventKind::Other("sticky".into());
+            engine.send(EngineInput::Direct { kind, id, props });
+        }
+        if let (Some(next), Some(waker)) =
+            (self.seats.access.next(), self.world.get_resource::<Waker>())
+        {
+            wake_after(waker, next.saturating_duration_since(now));
+        }
+    }
+
+    fn window_key(&mut self, passed: Passed, is_lost: bool, grabs: &[(String, KeyGrabProps)]) {
+        let is_sticking = passed.is_sticking;
+        let input = passed.input.clone();
         let drags = self.world.get_resource::<Drags>();
         if input.key_code == KeyCode::Escape && drags.is_some_and(|d| d.is_cancelled) {
             // It was meant for what was being dragged.
@@ -1718,17 +1766,37 @@ impl Run<'_> {
             alt: any([KeyCode::AltLeft, KeyCode::AltRight]),
             meta: any([KeyCode::SuperLeft, KeyCode::SuperRight]),
         };
-        self.queue_key(KeyInput {
+        let key = KeyInput {
             down,
             repeat: input.repeat,
             keyboard: self.seats.own(KEYBOARD),
             key: key_name(&input.logical_key),
             code: code_name(&input.key_code),
             text: input.text.map(|t| t.to_string()),
-            modifiers,
+            modifiers: passed.modifiers(modifiers),
             is_lost: is_lost && !down,
+            is_sticking,
             ..KeyInput::default()
-        });
+        };
+        if !grabs.is_empty() || !self.seats.grabbed.is_empty() {
+            let seat = self.seat_of_device(&key.keyboard);
+            let target = seat.and_then(|seat| self.seats.focus_of(&seat).map(str::to_owned));
+            let is_secret = target.is_some_and(|target| self.is_secret(&target));
+            let pressed = Pressed {
+                key: &key.key,
+                code: &key.code,
+                text: key.text.as_deref().filter(|_| inserts_text(&key)),
+                down: key.down,
+                repeat: key.repeat,
+                modifiers: key.modifiers,
+                is_secret,
+            };
+            let engine = self.world.get_resource::<EngineHandle>();
+            if self.seats.grabbed.take(grabs, &pressed, engine) {
+                return;
+            }
+        }
+        self.queue_key(key);
     }
 
     fn queue_key(&mut self, mut key: KeyInput) {
@@ -1942,6 +2010,13 @@ impl Run<'_> {
     fn shortcut(&mut self, seat: &str, key: &KeyInput) -> bool {
         let held = (key.keyboard.clone(), key.code.clone());
         let is_modifier = shortcut::is_modifier(&key.key);
+        if key.is_sticking {
+            let m = key.modifiers;
+            if !key.down && !(m.ctrl || m.alt || m.meta) && !self.seats.access.sticks() {
+                self.release_held(seat);
+            }
+            return false;
+        }
         let has_all = self.all_keys(seat);
         let which = has_all.as_deref().map_or(Which::All, Which::Only);
         if key.is_lost {
@@ -1964,9 +2039,7 @@ impl Run<'_> {
                 ctrl, alt, meta, ..
             } = key.modifiers;
             if is_modifier && !(ctrl || alt || meta) {
-                for found in std::mem::take(&mut self.state(seat).held) {
-                    self.tell(seat, found, "release");
-                }
+                self.release_held(seat);
             }
             return self.state(seat).taken.remove(&held);
         }
@@ -2038,6 +2111,13 @@ impl Run<'_> {
             state.last_tap = Some((key.key.clone(), alone.since));
         }
         alone.is_second
+    }
+
+    /// Shortcuts that wait for that hear that nothing is held any more.
+    fn release_held(&mut self, seat: &str) {
+        for found in std::mem::take(&mut self.state(seat).held) {
+            self.tell(seat, found, "release");
+        }
     }
 
     fn activate(&self, seat: &str, shortcut: Entity) {
@@ -2294,7 +2374,7 @@ fn key_name(key: &Key) -> String {
 }
 
 /// The W3C's name for a key.
-fn code_name(code: &KeyCode) -> String {
+pub fn code_name(code: &KeyCode) -> String {
     match code {
         KeyCode::SuperLeft => "MetaLeft".into(),
         KeyCode::SuperRight => "MetaRight".into(),

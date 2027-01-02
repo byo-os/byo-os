@@ -10,6 +10,10 @@ use byo::props::FromProps;
 use byo::protocol::MessageKind;
 use byo::tree::arrange_children;
 
+use crate::access::grabs::{KeyGrabProps, TouchGrabProps};
+use crate::access::keys::KeyFilterProps;
+use crate::access::look::{ColorFilterProps, ZoomProps};
+use crate::access::pointers::{PointerFilterProps, PointerWatcherProps};
 use crate::buffer::{self, BufferProps};
 use crate::components::*;
 use crate::events::drag::{self, DragProps, DragWatcherProps, Drags, HoldProps};
@@ -184,6 +188,21 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                         is_fit: props.iter().any(|p| p.key() == "fit"),
                     });
                 }
+            }
+
+            byo::Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } if kind.as_str() == "places" => {
+                let at = prop_f32(props, "x").zip(prop_f32(props, "y"));
+                world.write_message(crate::access::places::PlacesRequest {
+                    seq: *seq,
+                    target: targets.first().map(ToString::to_string).unwrap_or_default(),
+                    at: at.map(Vec2::from),
+                });
+                world.write_message(bevy::window::RequestRedraw);
             }
 
             byo::Command::Request { kind, seq, .. } if kind.as_str() == "buffer-formats" => {
@@ -693,6 +712,13 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         }
         "screen-copy" => set_component::<CopyProps>(world, entity, props, replace),
         "screen-edge" => set_component::<EdgeProps>(world, entity, props, replace),
+        "zoom" => set_component::<ZoomProps>(world, entity, props, replace),
+        "color-filter" => set_component::<ColorFilterProps>(world, entity, props, replace),
+        "key-filter" => set_component::<KeyFilterProps>(world, entity, props, replace),
+        "pointer-filter" => set_component::<PointerFilterProps>(world, entity, props, replace),
+        "pointer-watcher" => set_component::<PointerWatcherProps>(world, entity, props, replace),
+        "key-grab" => set_component::<KeyGrabProps>(world, entity, props, replace),
+        "touch-grab" => set_component::<TouchGrabProps>(world, entity, props, replace),
         "skin" => set_component::<SkinProps>(world, entity, props, replace),
         "palette" => set_component::<PaletteProps>(world, entity, props, replace),
         "shortcut" => set_component::<ShortcutProps>(world, entity, props, replace),
@@ -799,8 +825,11 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
         "clipboard" | "app" => world.spawn(node).id(),
         "screen-copy" => world.spawn((node, CopyProps::default())).id(),
         "screen-edge" => world.spawn((node, EdgeProps::default())).id(),
+        "key-grab" => world.spawn((node, KeyGrabProps::default())).id(),
+        "touch-grab" => world.spawn((node, TouchGrabProps::default())).id(),
         "screen-inset" => world.spawn((node, InsetProps::default())).id(),
         "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings"
+        | "zoom" | "color-filter" | "key-filter" | "pointer-filter" | "pointer-watcher"
         | "screen-settings" | "virtual-screen" | "screen-orientation" | "orientation-sensor" => {
             let mut all = world.query::<&Made>();
             let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
@@ -813,6 +842,11 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 "screen-orientation" | "orientation-sensor" => {
                     world.spawn((node, OrientationProps::default()))
                 }
+                "zoom" => world.spawn((node, ZoomProps::default())),
+                "color-filter" => world.spawn((node, ColorFilterProps::default())),
+                "key-filter" => world.spawn((node, KeyFilterProps::default())),
+                "pointer-filter" => world.spawn((node, PointerFilterProps::default())),
+                "pointer-watcher" => world.spawn((node, PointerWatcherProps::default())),
                 "skin" => world.spawn((node, SkinProps::default())),
                 "palette" => world.spawn((node, PaletteProps::default())),
                 "key-bindings" => world.spawn((node, KeyBindingsProps::default())),
