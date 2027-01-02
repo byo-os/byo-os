@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "New Private Window"
+msgstr "Nytt privat fönster"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Open File…"
+msgstr "Öppna fil …"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Save Page As…"
+msgstr "Spara sidan som …"
+
+#. In the menu “View” of chromium
+#. In the menu “View” of firefox
+#. In the menu “View” of org.gnome.Epiphany
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.TextEditor
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Homepage"
+msgstr "Startsida"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Open Location…"
+msgstr "Öppna adress …"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Reopen Closed Tab"
+msgstr "Öppna stängd flik igen"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show History"
+msgstr "Visa historik"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Downloads"
+msgstr "Visa hämtade filer"
+
+#. In the menu bar of chromium
+#. In the menu bar of firefox
+#. In the menu bar of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Bookmarks"
+msgstr "Bokmärken"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Add Bookmark…"
+msgstr "Lägg till bokmärke …"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show All Bookmarks"
+msgstr "Visa alla bokmärken"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Developer Tools"
+msgstr "Utvecklarverktyg"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Page Source"
+msgstr "Visa sidans källkod"
+
+#. In the menu of the app of org.gnome.Calculator
+#. In the menu of the app of org.gnome.Epiphany
+#. In the menu of the app of org.gnome.Evince
+#. In the menu of the app of org.gnome.Nautilus
+#. In the menu of the app of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.Calculator.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Keyboard Shortcuts"
+msgstr "Kortkommandon"
+
+#. In the menu bar of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Mode"
+msgstr "Läge"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Basic"
+msgstr "Enkel"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Financial"
+msgstr "Finansiell"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Programming"
+msgstr "Programmerare"
+
+#. In the menu “File” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Open a Copy"
+msgstr "Öppna en kopia"
+
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Sidebar"
+msgstr "Sidofält"
+
+#. In the menu “View” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Present"
+msgstr "Presentera"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Previous Page"
+msgstr "Föregående sida"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Next Page"
+msgstr "Nästa sida"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "First Page"
+msgstr "Första sidan"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Last Page"
+msgstr "Sista sidan"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Go to Page…"
+msgstr "Gå till sida …"
+
+#. In the menu “File” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Properties"
+msgstr "Egenskaper"
+
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Show Hidden Files"
+msgstr "Visa gömda filer"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Enclosing Folder"
+msgstr "Överordnad mapp"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Home"
+msgstr "Hem"
+
+#. In the menu “Edit” of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Go to Line…"
+msgstr "Gå till rad …"

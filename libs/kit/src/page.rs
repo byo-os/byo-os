@@ -409,6 +409,29 @@ impl<I> Page<I> {
             .collect();
         self.put("text", id, &[val("content", content), val("class", class)]);
     }
+
+    /// Like [`Self::text`], for what takes a moment, such as “Loading…”, with a spinner in front of it. If all there is
+    /// to see is that, it is an [`Empty::busy`](crate::empty::Empty::busy).
+    pub fn busy(&mut self, id: &str, content: &str, class: &str) {
+        // The view takes the place that the text would have.
+        let is_look = |c: &&str| {
+            ["text-", "font-", "truncate"]
+                .iter()
+                .any(|s| c.starts_with(s))
+        };
+        let (look, place): (Vec<_>, Vec<_>) = class.split_whitespace().partition(is_look);
+        let middle = match look.contains(&"text-center") {
+            true => "justify-center",
+            false => "",
+        };
+        let place = format!("flex-row items-center gap-1.5 {middle} {}", place.join(" "));
+        self.view(id, place.trim_end(), |page| {
+            let small = [val("size", "sm"), val("class", "shrink-0")];
+            page.put("spinner", &format!("{id}-spinner"), &small);
+            let class = format!("min-w-0 {}", look.join(" "));
+            page.text(&format!("{id}-text"), content, &class);
+        });
+    }
 }
 
 /// At least as high as what one sees of it, so that things can be in the middle.
@@ -475,6 +498,14 @@ impl Part {
 
     pub fn id(&self) -> &str {
         &self.id
+    }
+
+    /// What something is waiting for, or how that went: [`Page::busy`] or [`Page::text`].
+    pub fn note(id: impl Into<String>, content: &str, class: &str, is_busy: bool) -> Self {
+        match is_busy {
+            true => Self::new("view", id, |id, page| page.busy(id, content, class)),
+            false => Self::new("text", id, |id, page| page.text(id, content, class)),
+        }
     }
 
     /// Put it into another one.

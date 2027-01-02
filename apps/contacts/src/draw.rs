@@ -845,6 +845,19 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
     page.put_with("view", &id, &props, |page| {
         let class = "text-xs text-fg-muted w-20 shrink-0 text-end truncate";
         page.text(&format!("{id}-label"), &label_of(label), class);
+        let url = card::url_of(name, value);
+        if name == "urls" && url.is_some() {
+            page.view(&format!("{id}-lines"), "flex-1 min-w-0 flex-row", |page| {
+                let props = [
+                    val("label", value),
+                    val("size", "sm"),
+                    val("class", "max-w-full"),
+                    val("url", url.unwrap_or_default()),
+                ];
+                page.put("hyperlink", &format!("pop-reach-{kind}-{i}"), &props);
+            });
+            return;
+        }
         page.view(&format!("{id}-lines"), "flex-1 min-w-0 flex-col", |page| {
             for (n, line) in lines.iter().enumerate() {
                 page.text(
@@ -854,7 +867,7 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
                 );
             }
         });
-        if card::url_of(name, value).is_some() {
+        if url.is_some() {
             // Translators: The verb, on a button: call this phone number
             let label = [
                 tr!("Call"),
@@ -1071,14 +1084,22 @@ fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
             ];
             page.put("select", &format!("{start}-label-{kind}-{i}"), &props);
         }
+        // What else is in a file stays as it is, see `FIELDS.md`.
+        let format = match name {
+            "phones" => "phone",
+            "emails" => "email",
+            "urls" => "website",
+            _ => "",
+        };
         let field = |page: &mut Page, id: &str, value: &str, hint: &str| {
-            let props = [
+            let mut props = vec![
                 val("value", value),
                 val("placeholder", hint),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
             ];
+            props.extend((!format.is_empty()).then(|| val("format", format)));
             page.put("text-field", id, &props);
         };
         page.view(

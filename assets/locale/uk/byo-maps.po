@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Попередній крок"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Поточне місцезнаходження"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Автоматично"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Карти"
 
@@ -279,11 +279,11 @@ msgstr "Сервер надіслав неприпустиму відповід�
 msgid "Your places can’t be saved"
 msgstr "Не вдалося зберегти ваші місця"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Потім {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Визначення вашого місцезнаходження…"
 

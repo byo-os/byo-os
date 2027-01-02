@@ -151,6 +151,10 @@ msgid "Albums"
 msgstr "Album"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "Memuat Foto…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "Video"
 
@@ -420,10 +424,6 @@ msgstr "Folder “{folder}” tidak tersedia."
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "Tidak Ada Foto di Perangkat Ini"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "Memuat Foto…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

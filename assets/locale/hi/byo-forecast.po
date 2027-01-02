@@ -70,7 +70,7 @@ msgid "Show in Menu Bar"
 msgstr "मेन्यू बार में दिखाएँ"
 
 #: apps/forecast/src/draw.rs
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather"
 msgstr "मौसम"
 
@@ -181,43 +181,43 @@ msgstr "जगह"
 msgid "Results"
 msgstr "नतीजे"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
 msgstr "मौसम सेवा नहीं चल रही है, या “मौसम” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "This is no longer allowed in Settings."
 msgstr "सेटिंग्ज़ में अब इसकी अनुमति नहीं है।"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "कार्रवाई पूरी नहीं की जा सकी"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Next update at {time}."
 msgstr "अगला अपडेट {time} बजे।"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Allowed"
 msgstr "अनुमति है"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The forecast is up to date. {next}"
 msgstr "पूर्वानुमान अप-टू-डेट है। {next}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "“{text}” के लिए कोई नतीजा नहीं"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No server is configured for this."
 msgstr "इसके लिए कोई सर्वर कॉन्फ़िगर नहीं है।"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Nothing was sent."
 msgstr "कुछ भी नहीं भेजा गया।"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather in {place}"
 msgstr "{place} का मौसम"
 

@@ -25,7 +25,7 @@ use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
-use byo_kit::{context, routes, uri};
+use byo_kit::{context, help, routes, uri};
 use byo_kit::{tr, tr_now};
 
 use crate::guard::What;
@@ -170,6 +170,8 @@ struct App {
     note: String,
     has_notification: bool,
     next: u64,
+    /// Who opens pages of help
+    opener: Option<String>,
     drawn: Drawn,
 }
 
@@ -187,7 +189,10 @@ struct Drawn {
 impl App {
     fn new(out: SharedOut, wishes: Sender<Wish>) -> Self {
         byo_kit::formats::observe(&out);
-        out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
+        out.batch(|em| {
+            em.observe(help::OPENER)?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
         Self {
             out,
             wishes,
@@ -213,6 +218,7 @@ impl App {
             note: String::new(),
             has_notification: false,
             next: 0,
+            opener: None,
             drawn: Drawn::default(),
         }
     }
@@ -225,6 +231,17 @@ impl App {
         if self.wishes.send(wish).is_err() {
             tracing::error!("the thread for disks has ended");
         }
+    }
+
+    /// Show a page of help. Returns whether that was wanted.
+    fn open_help(&mut self, props: &[Prop]) -> bool {
+        let Some((opener, wish)) = self.opener.clone().zip(help::wanted(props)) else {
+            return false;
+        };
+        self.next += 1;
+        self.out
+            .batch(|em| em.request("open", self.next, &opener, &wish));
+        true
     }
 
     // -- The window -----------------------------------------------------------
@@ -1143,6 +1160,9 @@ impl App {
             self.draw();
             return true;
         }
+        if kind == "press" && self.open_help(props) {
+            return true;
+        }
         match (id, kind) {
             (_, "ping") => {}
             ("main", "activate") => self.open(),
@@ -1293,7 +1313,11 @@ impl App {
                 let answer = [val("handled", is_handled.to_string())];
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }
-            _ => {}
+            other => {
+                if help::hear(&mut self.opener, &other) {
+                    self.draw();
+                }
+            }
         }
     }
 }

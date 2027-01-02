@@ -1,7 +1,8 @@
 //! Help: our own pages about apps and how things work here, and the manual pages of the system. See `HELP-APP.md`.
 //!
 //! `pages` reads ours, which are Markdown. `manual` asks `man`, and `man` (the module) makes a page of what that writes. Both
-//! become the same `content`, which `draw` shows with our own views.
+//! become the same `content`, which `web` writes as HTML for the engine of the browser. Without one, `draw` shows it with
+//! our own views.
 
 mod content;
 mod draw;
@@ -10,6 +11,7 @@ mod manual;
 mod pages;
 mod place;
 mod search;
+mod web;
 
 use std::collections::HashMap;
 use std::sync::mpsc::{self, Sender};
@@ -29,8 +31,12 @@ use manual::{Index, Name, PARTS, Source};
 use pages::Topic;
 use place::{Address, History, Place};
 use search::Row;
+use web::Paint;
 
 const APP: &str = "org.byo.Help";
+
+/// The `web-view` with the page
+const WEB: &str = "web";
 
 const TEXT: &str = "text/plain;charset=utf-8";
 
@@ -57,6 +63,9 @@ pub struct Document {
     pub pieces: Vec<Piece>,
 }
 
+/// Elsewhere, the service isn't there, so nobody would say that there is no engine. See `without` in `platforms`.
+const HAS_WEB_VIEW: bool = cfg!(any(target_os = "linux", target_os = "macos"));
+
 pub enum Stage {
     Page(Document),
     List(Vec<Row>),
@@ -81,8 +90,10 @@ pub enum Side {
 #[derive(Default)]
 pub struct Finder {
     pub text: String,
+    /// Where that is, if we have looked for it ourselves
     pub all: Vec<Found>,
     pub at: Option<usize>,
+    pub total: usize,
 }
 
 /// What an answer is for
@@ -147,6 +158,13 @@ pub struct App {
     asked: HashMap<u64, Asked>,
     seq: u64,
     copied: String,
+    /// Whether pages are shown by the engine of the browser, as long as nothing says that there is none, see [`HAS_WEB_VIEW`]
+    pub has_engine: bool,
+    /// The page as it is shown there, which one that is, and whether it was scrolled when it was written again
+    pub html: String,
+    html_of: u64,
+    goes_back: bool,
+    pub paint: Paint,
     look: Look,
 }
 
@@ -154,7 +172,7 @@ impl App {
     fn new(out: SharedOut, asks: Sender<Ask>, topics: Vec<Topic>, has_man: bool) -> Self {
         formats::observe(&out);
         out.batch(|em| {
-            em.observe_many(&["opener"])?;
+            em.observe_many(&["opener", "skin", "theme"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let mut installer = Installer::new(&manual::COMPONENT, APP);
@@ -190,6 +208,11 @@ impl App {
             asked: HashMap::new(),
             seq: 0,
             copied: String::new(),
+            has_engine: HAS_WEB_VIEW,
+            html: String::new(),
+            html_of: 0,
+            goes_back: false,
+            paint: Paint::default(),
             look: Look::default(),
         }
     }
@@ -240,9 +263,31 @@ impl App {
         if !self.is_open {
             return;
         }
+        self.write_page();
         let mut look = std::mem::take(&mut self.look);
         self.page(|page| draw::all(&mut look, self, page));
         self.look = look;
+        if std::mem::take(&mut self.goes_back) && self.document().is_some() {
+            self.scroll(self.history.here().map_or(0.0, |v| v.at));
+            self.find_in_engine();
+        }
+    }
+
+    /// Write the page for the engine again, if it is another one or looks different. It begins at its top then, so it has to
+    /// go back to where someone was.
+    fn write_page(&mut self) {
+        let Stage::Page(document) = &self.shown_stage else {
+            return self.html.clear();
+        };
+        if !self.has_engine {
+            return;
+        }
+        let html = web::write(self, document);
+        if html != self.html {
+            let is_same = std::mem::replace(&mut self.html_of, self.number) == self.number;
+            self.html = html;
+            self.goes_back = is_same;
+        }
     }
 
     // -- What there is ------------------------------------------------------------
@@ -451,7 +496,10 @@ impl App {
     }
 
     fn scroll(&self, to: f64) {
-        let place = format!("page-{}-scroll", self.number);
+        let place = match self.has_engine {
+            true => WEB.to_owned(),
+            false => format!("page-{}-scroll", self.number),
+        };
         self.page(|page| page.message("scroll-to", &place, &[val("y", format!("{to:.0}"))]));
     }
 
@@ -471,6 +519,10 @@ impl App {
         let Some(index) = index else {
             return;
         };
+        if self.has_engine {
+            let to = [val("to", web::id(index))];
+            return self.page(|page| page.message("scroll-to", WEB, &to));
+        }
         self.show_until(index);
         (self.start, self.target) = (None, None);
         let number = self.number;
@@ -608,13 +660,38 @@ impl App {
         let Some(finder) = &mut self.finder else {
             return;
         };
+        if self.has_engine {
+            (finder.at, finder.total) = (None, 0);
+            self.find_in_engine();
+            return self.draw();
+        }
         finder.all = content::find(&document.pieces, &finder.text);
+        finder.total = finder.all.len();
         finder.at = (!finder.all.is_empty()).then_some(0);
         self.reveal();
     }
 
+    /// The engine says how often there is such a text with `!found`.
+    fn find_in_engine(&self) {
+        let Some(finder) = self.finder.as_ref().filter(|_| self.has_engine) else {
+            return;
+        };
+        self.page(|page| match finder.text.trim() {
+            "" => page.message("find-end", WEB, &[]),
+            _ => page.message("find", WEB, &[val("text", &*finder.text)]),
+        });
+    }
+
     /// Go to the next place where it was found, or the one before.
     fn find_by(&mut self, step: isize) {
+        if self.has_engine {
+            let is_there = self.finder.as_ref().is_some_and(|f| f.total > 0);
+            let way = if step > 0 { "next" } else { "previous" };
+            if is_there {
+                self.page(|page| page.message(way, WEB, &[]));
+            }
+            return;
+        }
         if let Some(finder) = &mut self.finder
             && let Some(at) = finder.at
         {
@@ -692,7 +769,10 @@ impl App {
             "find-end" => {
                 self.finder = None;
                 self.draw();
-                self.page(|page| page.focus("body", seat));
+                if self.has_engine && self.document().is_some() {
+                    self.page(|page| page.message("find-end", WEB, &[]));
+                }
+                self.page(|page| page.focus(self.reading(), seat));
             }
             "copy-page" => self.copy(seat),
             "toolbar" => {
@@ -709,6 +789,52 @@ impl App {
                 self.put_copied(seat);
             }
             name if self.installer.act(name, &self.out) => self.draw(),
+            _ => return false,
+        }
+        true
+    }
+
+    /// What has the focus while someone reads, so that keys scroll
+    fn reading(&self) -> &'static str {
+        match self.has_engine && self.document().is_some() {
+            true => WEB,
+            false => "body",
+        }
+    }
+
+    /// The engine says something about the page.
+    fn web_event(&mut self, kind: &str, props: &[Prop], seat: &str) -> bool {
+        match kind {
+            // We can show it ourselves, without selecting.
+            "state" if get(props, "error").is_some() && self.has_engine => {
+                let had_finder = self.finder.is_some();
+                self.has_engine = false;
+                self.arrive();
+                if had_finder {
+                    self.find();
+                }
+            }
+            "state" => {}
+            "scroll" => {
+                if let Some(at) = number(props, "scroll-y") {
+                    self.history.note(at);
+                }
+            }
+            "link" => {
+                let url = get(props, "url").unwrap_or_default().to_owned();
+                if self.can_open(&url) {
+                    self.open_address(&url, seat);
+                }
+            }
+            "found" => {
+                if let Some(finder) = &mut self.finder {
+                    let count = |name| number(props, name).map(|n| n.max(0.0) as usize);
+                    finder.total = count("total").unwrap_or(0);
+                    finder.at = count("at").filter(|at| *at < finder.total);
+                    self.draw();
+                }
+            }
+            "key" => return self.key(props, seat),
             _ => return false,
         }
         true
@@ -810,13 +936,14 @@ impl App {
             }
             ("w", "activate") => {
                 let place = match self.is_narrow() && self.is_in_page {
-                    true => "body",
+                    true => self.reading(),
                     // On a phone, that would bring up the keyboard, and hide half of the topics.
                     false if byo_kit::device::is_phone("w") => "topics",
                     false => "search",
                 };
                 self.page(|page| page.focus(place, seat));
             }
+            (WEB, _) => return self.web_event(kind, props, seat),
             ("body", "keydown") => return self.key(props, seat),
             ("split", "navigate") => return self.go_to(get(props, "route").unwrap_or_default()),
             ("split", "back") => return self.act("topics", seat),
@@ -951,6 +1078,11 @@ impl App {
                 self.opener = Some(id.to_string());
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Upsert { kind, props, .. } if matches!(&*kind, "skin" | "theme") => {
+                if self.paint.learn(&kind, &props) {
+                    self.draw();
+                }
+            }
             Command::Upsert { kind, .. } | Command::Patch { kind, .. }
                 if kind == formats::OBSERVED =>
             {

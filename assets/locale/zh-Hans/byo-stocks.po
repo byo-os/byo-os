@@ -45,7 +45,7 @@ msgstr "下移代码"
 
 #. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Stocks"
 msgstr "股票"
 
@@ -205,60 +205,60 @@ msgstr "1年"
 msgid "5Y"
 msgstr "5年"
 
-#. Shares and funds that someone follows
-#: apps/stocks/src/lists.rs
-msgid "Watchlist"
-msgstr "自选"
-
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 #: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "已允许"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "无法完成此操作"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Your changes couldn’t be saved to the disk."
 msgstr "无法将你的更改保存到磁盘。"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Next attempt at {time}."
 msgstr "将于{time}再次尝试。"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Prices are up to date."
 msgstr "价格已是最新。"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "没有“{text}”的结果"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Enter the letters and digits of the key you received."
 msgstr "输入你收到的密钥中的字母和数字。"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Nothing was sent."
 msgstr "未发送任何内容。"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Delete “{name}”?"
 msgstr "删除“{name}”？"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "This list has {count} symbol."
 msgid_plural "This list has {count} symbols."
 msgstr[0] "此列表包含 {count} 个代码。"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "New list"
 msgstr "新建列表"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Rename list"
 msgstr "重命名列表"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "自选"
 
 #: apps/stocks/src/settings.rs
 #: apps/stocks/src/sources/ecb.rs

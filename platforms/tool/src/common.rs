@@ -19,6 +19,8 @@ pub struct Common {
     pub asks: Vec<String>,
     /// Those that others can't do without
     pub with: BTreeMap<String, Vec<String>>,
+    /// What they make use of if the platform has it
+    pub uses: BTreeMap<String, Vec<String>>,
     /// What they are told if they are only there for one app
     pub args: BTreeMap<String, Vec<String>>,
     /// What an app can need, and what that is
@@ -63,6 +65,16 @@ impl Common {
         }
         found.sort();
         found
+    }
+
+    /// What an app needs, and what its services make use of
+    pub fn uses<'a>(
+        &'a self,
+        app: &'a App,
+        services: &'a [String],
+    ) -> impl Iterator<Item = &'a String> {
+        let used = services.iter().filter_map(|s| self.uses.get(s)).flatten();
+        app.needs.iter().chain(used)
     }
 
     /// The files for an app with these services on a platform

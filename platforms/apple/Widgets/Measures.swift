@@ -25,7 +25,7 @@ import SwiftUI
   /// These change often, and never the size.
   private static let others: [String] = [
     "checked", "pressed", "focused", "disabled", "tooltip", "aria-label", "min", "max", "step",
-    "mark", "from", "ticks", "default", "selected",
+    "mark", "from", "ticks", "default", "selected", "endless", "paused", "visited",
   ]
 
   /// As it was measured the last time, if it was

@@ -40,6 +40,24 @@ fn there_are_no_mistakes() {
     assert!(mistakes.is_empty(), "{}", mistakes.join("\n"));
 }
 
+/// It can't be a thread of another program, nor does the engine run there.
+#[test]
+fn only_linux_and_macos_show_websites() {
+    let all = all();
+    for (platform, is_there) in [
+        ("gtk", true),
+        ("macos", true),
+        ("ios", false),
+        ("android", false),
+        ("web", false),
+        ("win32", false),
+        ("winui", false),
+    ] {
+        let found = process(&session(&all, platform, "help"), "webview").is_some();
+        assert_eq!(found, is_there, "{platform}");
+    }
+}
+
 #[test]
 fn an_app_is_only_where_it_can_work() {
     let all = all();
@@ -289,7 +307,11 @@ fn arguments_get_to_phones() {
 fn a_manifest_says_what_the_app_opens() {
     let all = all();
     let android = all.platform("android").unwrap();
-    let text = bundle::manifest(android, all.app("notes").unwrap(), true).unwrap();
+    let manifest = |app: &App, icon| {
+        let services = all.common.services(app, &[]);
+        bundle::manifest(android, app, all.common.uses(app, &services), icon).unwrap()
+    };
+    let text = manifest(all.app("notes").unwrap(), true);
     assert!(text.contains("android:label=\"Notes\""));
     assert!(text.contains("android:icon=\"@mipmap/app_icon\""));
     assert!(text.contains("<data android:mimeType=\"text/markdown\" />"));
@@ -301,15 +323,19 @@ fn a_manifest_says_what_the_app_opens() {
     assert!(!text.contains("uri-list") && !text.contains("uses-permission"));
 
     // Nothing more than it needs
-    let text = bundle::manifest(android, all.app("calculator").unwrap(), false).unwrap();
+    let text = manifest(all.app("calculator").unwrap(), false);
     assert!(!text.contains("intent-filter") && !text.contains("android:icon"));
-    let text = bundle::manifest(android, all.app("camera").unwrap(), true).unwrap();
+    let text = manifest(all.app("camera").unwrap(), true);
     assert_eq!(text.matches("uses-permission").count(), 2);
     assert!(text.contains("android.permission.RECORD_AUDIO"));
+    // Only its service for maps makes use of that.
+    let text = manifest(all.app("gallery").unwrap(), false);
+    assert_eq!(text.matches("uses-permission").count(), 1);
+    assert!(text.contains("android.permission.INTERNET"));
 
     let mut app = crate::apps::read_all(&root()).unwrap().remove(0);
     app.name = "@A & \"B\"".into();
-    let text = bundle::manifest(android, &app, true).unwrap();
+    let text = manifest(&app, true);
     assert!(text.contains("android:label=\"\\@A &amp; &quot;B&quot;\""));
 }
 

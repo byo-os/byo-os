@@ -774,6 +774,10 @@ msgid "Can’t refuse this"
 msgstr "לא ניתן לדחות זאת"
 
 #: apps/backup/src/main.rs
+msgid "Can’t open the help page"
+msgstr "לא ניתן לפתוח את דף העזרה"
+
+#: apps/backup/src/main.rs
 msgid "Can’t open the file"
 msgstr "לא ניתן לפתוח את הקובץ"
 

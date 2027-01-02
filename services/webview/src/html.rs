@@ -238,6 +238,12 @@ pub fn link_of(url: &str) -> Option<String> {
     is_link(&url).then_some(url)
 }
 
+/// The same in a document that the app has made itself, so its links can be whatever it knows. They are only told to it.
+pub fn own_link_of(url: &str) -> Option<String> {
+    let encoded = starts_with(url, LINK).then(|| &url[LINK.len()..])?;
+    Some(byo_kit::plain::line(&uri::decode(encoded), 4096)).filter(|url| !url.is_empty())
+}
+
 /// Whether it may be told to the app
 fn is_link(url: &str) -> bool {
     ["http:", "https:", "mailto:", "tel:"]

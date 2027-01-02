@@ -45,7 +45,7 @@ msgstr "Przenieś symbol w dół"
 
 #. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Stocks"
 msgstr "Giełda"
 
@@ -205,62 +205,62 @@ msgstr "1R"
 msgid "5Y"
 msgstr "5L"
 
-#. Shares and funds that someone follows
-#: apps/stocks/src/lists.rs
-msgid "Watchlist"
-msgstr "Lista obserwowanych"
-
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 #: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Dozwolone"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Nie udało się wykonać czynności"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Your changes couldn’t be saved to the disk."
 msgstr "Nie udało się zachować zmian na dysku."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Next attempt at {time}."
 msgstr "Następna próba o {time}."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Prices are up to date."
 msgstr "Ceny są aktualne."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "Brak wyników dla „{text}”"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Enter the letters and digits of the key you received."
 msgstr "Wpisz litery i cyfry otrzymanego klucza."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Nothing was sent."
 msgstr "Niczego nie wysłano."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Delete “{name}”?"
 msgstr "Usunąć „{name}”?"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "This list has {count} symbol."
 msgid_plural "This list has {count} symbols."
 msgstr[0] "Ta lista zawiera {count} symbol."
 msgstr[1] "Ta lista zawiera {count} symbole."
 msgstr[2] "Ta lista zawiera {count} symboli."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "New list"
 msgstr "Nowa lista"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Rename list"
 msgstr "Zmień nazwę listy"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "Lista obserwowanych"
 
 #: apps/stocks/src/settings.rs
 #: apps/stocks/src/sources/ecb.rs

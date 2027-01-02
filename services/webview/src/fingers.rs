@@ -64,6 +64,8 @@ pub struct Fingers {
     /// The page is on a phone. There, the mouse is a finger, too, so that one can try things out.
     pub is_phone: bool,
     finger: Option<Finger>,
+    /// Where one was held that is gone already, as the page may take a moment to want a menu
+    was_held: Option<(f64, f64)>,
     /// A menu that the page wants is about text that can still become more.
     has_menu: bool,
     /// We hear of momentum that the engine does by itself.
@@ -80,6 +82,11 @@ pub struct Outcome {
     pub captures: bool,
 }
 
+fn place(props: &[Prop]) -> (f64, f64) {
+    let side = |name| number(props, name).unwrap_or(0.0);
+    (side("x"), side("y"))
+}
+
 fn distance(a: &[Prop], b: &[Prop]) -> f64 {
     let side = |props, name| number(props, name).unwrap_or(0.0);
     let by = |name| side(a, name) - side(b, name);
@@ -92,6 +99,9 @@ impl Fingers {
         let mut outcome = Outcome::default();
         let is_right = number(props, "button") == Some(2.0);
         let is_primary = number(props, "button").unwrap_or(0.0) == 0.0;
+        if kind == "pointerdown" {
+            self.was_held = None;
+        }
         if kind == "pointerdown" && is_primary {
             if !self.is_phone && get(props, "pointer-type") != Some("touch") {
                 return None;
@@ -148,6 +158,7 @@ impl Fingers {
                         steps
                     }
                 };
+                self.was_held = (state == State::Held).then(|| place(&finger.down));
                 self.finger = None;
                 outcome.shows_menu = std::mem::take(&mut self.has_menu);
             }
@@ -158,6 +169,26 @@ impl Fingers {
             _ => return None,
         }
         Some(outcome)
+    }
+
+    /// Where one is that may still do anything
+    pub fn start(&self) -> Option<(f64, f64)> {
+        let finger = self.finger.as_ref()?;
+        (finger.state == State::Pressed).then(|| place(&finger.down))
+    }
+
+    /// Where one is held that nothing has come of yet, and whether it is still there
+    pub fn held(&self) -> Option<((f64, f64), bool)> {
+        let finger = self.finger.as_ref().filter(|f| f.state == State::Held);
+        let here = finger.map(|f| (place(&f.down), true));
+        here.or(self.was_held.map(|at| (at, false)))
+    }
+
+    /// Something else knows what it is for.
+    pub fn forget(&mut self) {
+        self.finger = None;
+        self.was_held = None;
+        self.has_menu = false;
     }
 
     fn cancel(&mut self, props: &[Prop]) -> Vec<Step> {
@@ -200,7 +231,15 @@ impl Fingers {
     }
 }
 
-fn right(props: &[Prop]) -> Vec<Step> {
+/// A press of the left button
+pub fn press(props: &[Prop]) -> Vec<Step> {
+    ["pointerdown", "pointerup"]
+        .map(|kind| Step::new(kind, props, 0, None))
+        .into()
+}
+
+/// A press of the right button
+pub fn right(props: &[Prop]) -> Vec<Step> {
     ["pointerdown", "pointerup"]
         .map(|kind| Step::new(kind, props, 2, Some(1)))
         .into()

@@ -150,6 +150,10 @@ msgid "Albums"
 msgstr ""
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr ""
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr ""
 
@@ -419,10 +423,6 @@ msgstr ""
 
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
-msgstr ""
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
 msgstr ""
 
 #: apps/photos/src/main.rs

@@ -121,6 +121,15 @@ msgstr "ไฟล์ทั้งหมด"
 msgid "The web engine quit unexpectedly."
 msgstr "เอนจินของเว็บหยุดทำงานกะทันหัน"
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "เลิกเลือก"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "เพิ่มเติม"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "แสดงหน้านี้ไม่ได้"

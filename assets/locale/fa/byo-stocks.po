@@ -45,7 +45,7 @@ msgstr "انتقال نماد به پایین"
 
 #. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Stocks"
 msgstr "بورس"
 
@@ -205,61 +205,61 @@ msgstr "۱ سال"
 msgid "5Y"
 msgstr "۵ سال"
 
-#. Shares and funds that someone follows
-#: apps/stocks/src/lists.rs
-msgid "Watchlist"
-msgstr "دیده‌بان"
-
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 #: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "مجاز"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "این کار کامل نشد"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Your changes couldn’t be saved to the disk."
 msgstr "تغییرات شما روی دیسک ذخیره نشد."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Next attempt at {time}."
 msgstr "تلاش بعدی ساعت {time}."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Prices are up to date."
 msgstr "قیمت‌ها به‌روز هستند."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "نتیجه‌ای برای «{text}» نیست"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Enter the letters and digits of the key you received."
 msgstr "حرف‌ها و رقم‌های کلیدی را که دریافت کرده‌اید وارد کنید."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Nothing was sent."
 msgstr "چیزی فرستاده نشد."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Delete “{name}”?"
 msgstr "«{name}» حذف شود؟"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "This list has {count} symbol."
 msgid_plural "This list has {count} symbols."
 msgstr[0] "این فهرست {count} نماد دارد."
 msgstr[1] "این فهرست {count} نماد دارد."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "New list"
 msgstr "فهرست جدید"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Rename list"
 msgstr "تغییر نام فهرست"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "دیده‌بان"
 
 #: apps/stocks/src/settings.rs
 #: apps/stocks/src/sources/ecb.rs

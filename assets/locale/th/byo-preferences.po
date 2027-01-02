@@ -2111,7 +2111,6 @@ msgstr "บันทึกไปที่"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "คลิปบอร์ด"
 
@@ -2208,7 +2207,6 @@ msgid "Lock before sleep"
 msgstr "ล็อกก่อนพักเครื่อง"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "รหัสผ่าน"
 
@@ -2613,7 +2611,6 @@ msgid "recordings videos screen capture"
 msgstr "การบันทึก วิดีโอ จับภาพหน้าจอ แคปหน้าจอ อัดหน้าจอ"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "เครื่องมือการเขียน"
@@ -4230,129 +4227,6 @@ msgstr[0] "ใช้เมื่อ {count} ชั่วโมงที่แล
 msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "ใช้เมื่อ {count} วันที่แล้ว"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "การบันทึกหน้าจอ"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "ควบคุมแอปอื่น"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "การสแกนโค้ด"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "รายชื่อติดต่อ"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "เมล"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "ข้อความ"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "เตือนความจำ"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "ปฏิทิน"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "ปุ่มลัดทั่วทั้งระบบ"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "เครือข่ายและอุปกรณ์ใกล้เคียง"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "เวลาที่มองเห็นวิดเจ็ต"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "ไฟล์ทั้งหมด"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "อินเทอร์เน็ตและเครือข่ายในพื้นที่"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "แอปนี้จะเห็นทุกอย่างบนหน้าจอ รวมถึงแอปอื่นๆ"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "แอปนี้จะพิมพ์และคลิกในแอปอื่นได้เสมือนเป็นคุณ"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "แอปนี้จะเปิดกล้องเพื่ออ่านคิวอาร์โค้ดได้ โดยจะได้รับข้อความในโค้ด แต่ไม่ได้รับภาพ"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงข้อมูลของทุกคนในสมุดที่อยู่ได้"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "แอปนี้จะอ่านเมลทั้งหมดและส่งเมลในนามของคุณได้"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "แอปนี้จะอ่านข้อความทั้งหมดและส่งข้อความในนามของคุณได้"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงเตือนความจำทั้งหมดได้"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงกิจกรรมทั้งหมดได้"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "แอปนี้จะให้ผู้ให้บริการที่คุณเลือกไว้ในการตั้งค่าเขียนข้อความใหม่ แปล และสรุปข้อความได้"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "แอปนี้จะอ่านรหัสผ่านทั้งหมดได้ขณะที่ปลดล็อกอยู่"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "แอปนี้จะแสดงการแจ้งเตือนได้ขณะที่คุณใช้แอปอื่น"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "แอปนี้จะตอบสนองต่อปุ่มบางปุ่มได้ขณะที่คุณใช้แอปอื่น"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "แอปนี้จะอ่านสิ่งที่คุณคัดลอกไว้ได้ แม้คุณจะไม่ได้วาง"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "แอปนี้จะเห็นชื่อของเครือข่ายและอุปกรณ์ ซึ่งอาจเปิดเผยตำแหน่งที่ตั้งของคุณ"
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "วิดเจ็ตของแอปนี้สามารถอัปเดตได้ทันทีที่คุณเห็น แอปจะรู้ว่าคุณดูวิดเจ็ตเมื่อใด"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงทุกอย่างในโฟลเดอร์บ้านและบนดิสก์อื่นๆ ได้"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "แอปนี้จะส่งข้อมูลใดก็ได้ที่เข้าถึงได้ผ่านเครือข่าย"
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6620,8 +6494,8 @@ msgid "Looking for models…"
 msgstr "กำลังค้นหาโมเดล…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "ผู้ให้บริการนี้ไม่มีรายการโมเดลให้เลือก"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "ผู้ให้บริการนี้ไม่มีรายการโมเดล ป้อนชื่อโมเดล"
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6646,6 +6520,99 @@ msgstr "ข้อความจะถูกส่งเฉพาะเมื่
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "อนุญาตให้รับข้อความ"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "ผู้ให้บริการนี้ไม่มีรายการโมเดลให้เลือก"
+
+#~ msgid "Screen recording"
+#~ msgstr "การบันทึกหน้าจอ"
+
+#~ msgid "Control other apps"
+#~ msgstr "ควบคุมแอปอื่น"
+
+#~ msgid "Scanning codes"
+#~ msgstr "การสแกนโค้ด"
+
+#~ msgid "Contacts"
+#~ msgstr "รายชื่อติดต่อ"
+
+#~ msgid "Mail"
+#~ msgstr "เมล"
+
+#~ msgid "Messages"
+#~ msgstr "ข้อความ"
+
+#~ msgid "Reminders"
+#~ msgstr "เตือนความจำ"
+
+#~ msgid "Calendars"
+#~ msgstr "ปฏิทิน"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "ปุ่มลัดทั่วทั้งระบบ"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "เครือข่ายและอุปกรณ์ใกล้เคียง"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "เวลาที่มองเห็นวิดเจ็ต"
+
+#~ msgid "All files"
+#~ msgstr "ไฟล์ทั้งหมด"
+
+#~ msgid "Internet and local network"
+#~ msgstr "อินเทอร์เน็ตและเครือข่ายในพื้นที่"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "แอปนี้จะเห็นทุกอย่างบนหน้าจอ รวมถึงแอปอื่นๆ"
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "แอปนี้จะพิมพ์และคลิกในแอปอื่นได้เสมือนเป็นคุณ"
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "แอปนี้จะเปิดกล้องเพื่ออ่านคิวอาร์โค้ดได้ โดยจะได้รับข้อความในโค้ด แต่ไม่ได้รับภาพ"
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงข้อมูลของทุกคนในสมุดที่อยู่ได้"
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "แอปนี้จะอ่านเมลทั้งหมดและส่งเมลในนามของคุณได้"
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "แอปนี้จะอ่านข้อความทั้งหมดและส่งข้อความในนามของคุณได้"
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงเตือนความจำทั้งหมดได้"
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงกิจกรรมทั้งหมดได้"
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "แอปนี้จะให้ผู้ให้บริการที่คุณเลือกไว้ในการตั้งค่าเขียนข้อความใหม่ แปล และสรุปข้อความได้"
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "แอปนี้จะอ่านรหัสผ่านทั้งหมดได้ขณะที่ปลดล็อกอยู่"
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "แอปนี้จะแสดงการแจ้งเตือนได้ขณะที่คุณใช้แอปอื่น"
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "แอปนี้จะตอบสนองต่อปุ่มบางปุ่มได้ขณะที่คุณใช้แอปอื่น"
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "แอปนี้จะอ่านสิ่งที่คุณคัดลอกไว้ได้ แม้คุณจะไม่ได้วาง"
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "แอปนี้จะเห็นชื่อของเครือข่ายและอุปกรณ์ ซึ่งอาจเปิดเผยตำแหน่งที่ตั้งของคุณ"
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "วิดเจ็ตของแอปนี้สามารถอัปเดตได้ทันทีที่คุณเห็น แอปจะรู้ว่าคุณดูวิดเจ็ตเมื่อใด"
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงทุกอย่างในโฟลเดอร์บ้านและบนดิสก์อื่นๆ ได้"
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "แอปนี้จะส่งข้อมูลใดก็ได้ที่เข้าถึงได้ผ่านเครือข่าย"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทางหรือก้านควบคุมซ้าย และเลื่อนด้วยก้านควบคุมขวา"

@@ -650,10 +650,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "Każdego portu tego komputera można użyć tylko raz."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "„{text}” jest nieprawidłowe. Wpisuj porty w postaci „2222:22” lub „5353:53/udp”."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "Nie udało się pokazać folderu: {error}"
 
@@ -730,6 +726,9 @@ msgstr "Nie masz uprawnień do używania KVM. Dodaj swoje konto do grupy „kvm�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM jest niedostępny. Wirtualizacja sprzętowa może być wyłączona w ustawieniach oprogramowania układowego tego komputera."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "„{text}” jest nieprawidłowe. Wpisuj porty w postaci „2222:22” lub „5353:53/udp”."
 
 #~ msgid "Restart"
 #~ msgstr "Uruchom ponownie"

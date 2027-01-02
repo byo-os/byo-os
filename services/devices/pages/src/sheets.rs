@@ -547,6 +547,7 @@ fn field_with(name: &str, label: &str, placeholder: &str, is_long: bool, first: 
                 _ => "",
             };
             props.extend((!purpose.is_empty()).then(|| val("purpose", purpose)));
+            props.extend((name == "email").then(|| val("format", "email")));
             props.extend((!first.is_empty()).then(|| val("default-value", first)));
             if is_long {
                 props.extend([flag("multiline"), flag("submit"), val("rows", "4")]);
@@ -784,9 +785,11 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
                         byo_kit::alert::NUMBER,
                     ));
                 }
-                false if error.is_empty() => {
-                    parts.push(middle(tr!("Waiting for the other device…")))
-                }
+                false if error.is_empty() => parts.push(busy(
+                    "dp-sheet-middle",
+                    tr!("Waiting for the other device…"),
+                    MIDDLE,
+                )),
                 false => {}
             }
             if *is_confirmed {
@@ -897,7 +900,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             if *is_scanning {
                 let note = tr!("Hold the page in front of the camera.");
                 let mut parts = vec![text("dp-sheet-note", note, TEXT), scanner()];
-                parts.extend(is_busy.then(|| text("dp-sheet-busy", tr!("Recovering…"), NOTE)));
+                parts.extend(is_busy.then(|| busy("dp-sheet-busy", tr!("Recovering…"), NOTE)));
                 parts.extend(problem(error));
                 return Look {
                     title: tr!("Recovery Kit").to_owned(),
@@ -1014,7 +1017,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             if *is_busy {
                 // Someone there is asked, which can take a while.
                 let what = tr!("Waiting for the other person to allow it…");
-                look.parts.push(text("dp-help-busy", what, NOTE));
+                look.parts.push(busy("dp-help-busy", what, NOTE));
             }
             look
         }
@@ -1163,7 +1166,7 @@ fn look_of_digits(digits: &str, error: &str, is_filled: bool, is_busy: bool) -> 
         let theirs = tr!("Address of the person you trust");
         parts.push(field("helper", theirs, "ben@example.org", false));
         if is_busy {
-            parts.push(text(
+            parts.push(busy(
                 "dp-sheet-busy",
                 tr!("Waiting for one of their devices to answer…"),
                 NOTE,
@@ -1348,7 +1351,7 @@ fn look_of_help(app: &Pages, help: &Helping) -> Look {
     let mut parts = vec![text("dp-sheet-note", warning, TEXT)];
     if help.code.is_empty() {
         if help.error.is_empty() {
-            parts.push(middle(tr!("Creating a code…")));
+            parts.push(busy("dp-sheet-middle", tr!("Creating a code…"), MIDDLE));
         }
     } else {
         let class = "text-2xl font-semibold text-fg text-center w-full py-3";
@@ -1672,11 +1675,9 @@ fn look_of_outcomes(task: &Task, all: &[Outcome]) -> Look {
                     &outcome.name,
                     "text-sm font-semibold text-fg",
                 );
+                let id = format!("{id}-text");
                 let (content, class) = match &outcome.result {
-                    None => (
-                        tr!("Waiting for an answer…"),
-                        "text-sm text-fg-muted w-full",
-                    ),
+                    None => return page.busy(&id, tr!("Waiting for an answer…"), NOTE),
                     Some(Err(why)) => (&**why, "text-sm text-danger w-full"),
                     Some(Ok(said)) if said.is_empty() => {
                         (trc!("state", "Done"), "text-sm text-fg-muted w-full")
@@ -1685,7 +1686,7 @@ fn look_of_outcomes(task: &Task, all: &[Outcome]) -> Look {
                 };
                 // It can have several lines, unlike a name.
                 let props = [val("content", content), val("class", class)];
-                page.put("text", &format!("{id}-text"), &props);
+                page.put("text", &id, &props);
             });
         })
     });
@@ -1838,7 +1839,11 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         return use_pass(pair);
     }
     if pair.is_check {
-        let parts = vec![middle(tr!("Waiting for the other device…"))];
+        let parts = vec![busy(
+            "dp-sheet-middle",
+            tr!("Waiting for the other device…"),
+            MIDDLE,
+        )];
         return look(parts, vec![cancel()]);
     }
     if pair.is_scanning {
@@ -1862,13 +1867,13 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         }
     }
     if is_waiting {
-        let busy = match invite.is_some_and(|i| i.is_searching) {
+        let what = match invite.is_some_and(|i| i.is_searching) {
             true => {
                 tr!("Looking for the other device… Both have to be on, and in the same network.")
             }
             false => tr!("Connecting…"),
         };
-        parts.push(text("dp-pair-busy", busy, NOTE));
+        parts.push(busy("dp-pair-busy", what, NOTE));
     }
     parts.extend(problem(&pair.error));
     // Nothing is said about devices nearby if there are none, as the code works without that.
@@ -1948,12 +1953,16 @@ pub fn name_of(invite: &Invite) -> &str {
     }
 }
 
+/// What is in the middle of a sheet
+const MIDDLE: &str = "text-sm text-fg text-center w-full py-3";
+
 fn middle(content: &str) -> Part {
-    text(
-        "dp-sheet-middle",
-        content,
-        "text-sm text-fg text-center w-full py-3",
-    )
+    text("dp-sheet-middle", content, MIDDLE)
+}
+
+/// What takes a moment
+fn busy(id: &'static str, content: &'static str, class: &'static str) -> Part {
+    Part::note(id, content, class, true)
 }
 
 fn failed(title: &str, why: &str, pair: &Pair) -> Look {
@@ -1972,7 +1981,7 @@ fn failed(title: &str, why: &str, pair: &Pair) -> Look {
 /// The code of this device, large. The picture is there if there is a long one, too.
 fn code(app: &Pages, invite: Option<&Invite>) -> Vec<Part> {
     let Some(invite) = invite.filter(|i| !i.text.is_empty() || !i.code.is_empty()) else {
-        return vec![middle(tr!("Creating a code…"))];
+        return vec![busy("dp-sheet-middle", tr!("Creating a code…"), MIDDLE)];
     };
     let mut all = Vec::new();
     if let Some(qr) = app.qr.as_ref().filter(|qr| qr.text == text_of(invite)) {
@@ -2079,7 +2088,7 @@ fn use_pass(pair: &Pair) -> Look {
     );
     let mut parts = vec![text("dp-sheet-note", note, TEXT)];
     if is_busy {
-        parts.push(text("dp-pair-busy", tr!("Connecting…"), NOTE));
+        parts.push(busy("dp-pair-busy", tr!("Connecting…"), NOTE));
     }
     parts.extend(problem(&pair.error));
     Look {
@@ -2119,7 +2128,7 @@ fn your_name(pair: &Pair) -> Look {
         own_name(&pair.first_name),
     ];
     if pair.is_busy {
-        parts.push(text("dp-pair-busy", tr!("Connecting…"), NOTE));
+        parts.push(busy("dp-pair-busy", tr!("Connecting…"), NOTE));
     }
     parts.extend(problem(&pair.error));
     let can = !pair.name.trim().is_empty() && !pair.is_busy;

@@ -649,10 +649,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "Энэ компьютерийн порт бүрийг зөвхөн нэг удаа ашиглаж болно."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "“{text}” буруу байна. Портыг “2222:22” эсвэл “5353:53/udp” хэлбэрээр оруулна уу."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "Хавтсыг харуулж чадсангүй: {error}"
 
@@ -729,3 +725,6 @@ msgstr "Танд KVM ашиглах зөвшөөрөл алга. Бүртгэл�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM-ийг ашиглах боломжгүй. Энэ компьютерийн фирмвэрийн тохиргоонд техник хангамжийн виртуалчлал унтраалттай байж магадгүй."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "“{text}” буруу байна. Портыг “2222:22” эсвэл “5353:53/udp” хэлбэрээр оруулна уу."

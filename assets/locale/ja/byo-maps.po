@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "前のステップ"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "現在地"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "自動"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "地図"
 
@@ -279,11 +279,11 @@ msgstr "サーバーから正しくない応答がありました"
 msgid "Your places can’t be saved"
 msgstr "場所を保存できません"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "その後{distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "現在地を検出中…"
 

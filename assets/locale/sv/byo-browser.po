@@ -314,6 +314,10 @@ msgid "Search the Web for “{words}”"
 msgstr "Sök efter ”{words}” på webben"
 
 #: apps/browser/src/draw.rs
+msgid "Deselect"
+msgstr "Avmarkera"
+
+#: apps/browser/src/draw.rs
 msgid "Look Up Selection"
 msgstr "Slå upp markeringen"
 

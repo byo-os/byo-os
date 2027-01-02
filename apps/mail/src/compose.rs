@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::tokens::Tokens;
 use byo_kit::tr;
 
 use super::letter::{self, Drawn};
@@ -23,6 +24,9 @@ const AGAIN: Duration = Duration::from_secs(5);
 
 /// How many people to suggest
 const PEOPLE: usize = 6;
+
+/// How many of the fields have people in them
+pub const WITH_PEOPLE: usize = 3;
 
 /// What is in a mail. The order is that of `FIELDS`.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -51,9 +55,8 @@ pub struct File {
 /// People who may be meant
 pub struct Found {
     pub field: &'static str,
-    /// Names and what to put into the field
+    /// Names and addresses
     pub people: Vec<(String, String)>,
-    pub at: usize,
 }
 
 /// A window with a draft
@@ -65,6 +68,8 @@ pub struct Composer {
     /// What is in the fields now, and what was the last thing that we have put there
     now: Content,
     first: Content,
+    /// Who it goes to. The fields in `now` have the same as text, as the service wants it.
+    people: [Tokens; WITH_PEOPLE],
     pub is_rich: bool,
     /// Counts how often it was changed to rich and back, as that needs another field
     turn: usize,
@@ -136,6 +141,11 @@ impl Composer {
         }
     }
 
+    /// Who is in a field
+    pub fn people(&self, name: &str) -> Option<&Tokens> {
+        self.people.get(FIELDS.iter().position(|f| *f == name)?)
+    }
+
     pub fn first_styles(&self) -> (&str, &str) {
         (&self.first.spans, &self.first.paragraphs)
     }
@@ -192,8 +202,13 @@ impl Composer {
         }
         self.is_rich = get(props, "rich") == Some("true");
         self.first = self.now.clone();
+        self.people = read_all_people(&self.now);
         self.change();
     }
+}
+
+fn read_all_people(content: &Content) -> [Tokens; WITH_PEOPLE] {
+    std::array::from_fn(|i| Tokens::new(words::read_people(&content.fields[i])))
 }
 
 impl Mail {
@@ -303,6 +318,7 @@ impl Mail {
             account: text("account"),
             has_copies: !content.fields[1].is_empty() || !content.fields[2].is_empty(),
             first: content.clone(),
+            people: read_all_people(&content),
             now: content.clone(),
             is_rich: has(props, "rich"),
             turn: 0,
@@ -582,8 +598,8 @@ impl Mail {
         };
         composer.question += 1;
         let question = composer.question;
-        let at = FIELDS.iter().position(|f| *f == field).unwrap_or(0);
-        let part = words::last_part(&composer.now.fields[at]).1.to_owned();
+        let typing = composer.people(field).map(Tokens::typing);
+        let part = typing.unwrap_or_default().trim().to_owned();
         let is_done = part.contains('<') || part.chars().count() < 2;
         let Some(contacts) = contacts.filter(|_| !is_done) else {
             composer.found = None;
@@ -607,42 +623,8 @@ impl Mail {
         let names = words::split(props, "names").into_iter();
         let mut people: Vec<_> = names.zip(words::split(props, "values")).collect();
         people.truncate(PEOPLE);
-        composer.found = (!people.is_empty()).then_some(Found {
-            field,
-            people,
-            at: 0,
-        });
+        composer.found = (!people.is_empty()).then_some(Found { field, people });
         self.draw_composer(number);
-    }
-
-    /// Put one of those that were found into the field.
-    fn pick(&mut self, number: u64, at: usize, seat: &str) -> bool {
-        let Some(composer) = self.composers.get_mut(&number) else {
-            return false;
-        };
-        let Some(found) = composer.found.take() else {
-            return false;
-        };
-        let Some((name, address)) = found.people.get(at) else {
-            return false;
-        };
-        composer.question += 1;
-        let row = FIELDS.iter().position(|f| *f == found.field).unwrap_or(0);
-        let typed = composer.now.fields[row].clone();
-        let start = words::last_part(&typed).0;
-        let new = format!("{}{}, ", &typed[..start], words::show_person(name, address));
-        composer.now.fields[row].clone_from(&new);
-        composer.first.fields[row].clone_from(&new);
-        composer.change();
-        let field = composer.name(found.field);
-        // A value only counts if it is another one than the last that we gave, so it has to be what was typed first.
-        self.page(|page| page.patch("text-field", &field, &[val("value", typed)]));
-        self.page(|page| page.patch("text-field", &field, &[val("value", new)]));
-        self.draw_composer(number);
-        let mut end = vec![val("by", "all"), val("to", "forward")];
-        end.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        self.page(|page| page.message("move", &field, &end));
-        true
     }
 
     // -- What people do ---------------------------------------------------------
@@ -781,18 +763,6 @@ impl Mail {
                     self.set_link(number, seat);
                 }
             }
-            ("people", "select" | "open") => {
-                let at = get(props, "selected").or(get(props, "index"));
-                let at = at.and_then(|at| at.parse().ok());
-                return at.is_some_and(|at| self.pick(number, at, seat));
-            }
-            (_, "pointerdown") => {
-                let at = name
-                    .strip_prefix("person-")
-                    .and_then(|at| at.strip_suffix("-in"));
-                let at = at.and_then(|at| at.parse().ok());
-                return at.is_some_and(|at| self.pick(number, at, seat));
-            }
             (_, "dragover") => {
                 let types = get(props, "types").unwrap_or_default();
                 let has_files = types.split(',').any(|t| t.trim() == FILES);
@@ -832,7 +802,6 @@ impl Mail {
             return false;
         };
         let value = get(props, "value").unwrap_or_default();
-        let seat = get(props, "seat").unwrap_or_default();
         let Some(at) = FIELDS.iter().position(|f| *f == name) else {
             if !composer.body().ends_with(&format!("-{name}")) || kind != "input" {
                 return false;
@@ -849,25 +818,20 @@ impl Mail {
             }
             return true;
         };
-        if kind == "change" {
-            // Enter takes the one that is chosen in the list. If the focus went elsewhere, nobody wants any of them.
-            let chosen = composer.found.as_ref().map(|f| f.at);
-            match chosen.filter(|_| has(props, "entered")) {
-                Some(at) => _ = self.pick(number, at, seat),
-                None => {
-                    composer.found = None;
-                    composer.question += 1;
-                    self.draw_composer(number);
-                }
+        if let Some(people) = composer.people.get_mut(at) {
+            if !people.take(props) {
+                return true;
             }
-            return true;
-        }
-        if composer.now.fields[at] != value {
+            let all = people
+                .all()
+                .map(|(address, name)| words::show_person(name, address));
+            composer.now.fields[at] = all.collect::<Vec<_>>().join(", ");
+            composer.change();
+            self.complete(number, FIELDS[at]);
+            self.draw_composer(number);
+        } else if composer.now.fields[at] != value {
             value.clone_into(&mut composer.now.fields[at]);
             composer.change();
-            if at < 3 {
-                self.complete(number, FIELDS[at]);
-            }
             self.draw_composer(number);
         }
         true
@@ -878,24 +842,6 @@ impl Mail {
             return false;
         };
         let key = get(props, "key").unwrap_or_default();
-        let is_plain = !["mod-ctrl", "mod-alt", "mod-meta"]
-            .iter()
-            .any(|m| has(props, m));
-        if let Some(found) = composer.found.as_mut().filter(|_| is_plain) {
-            let last = found.people.len() - 1;
-            match key {
-                "ArrowDown" => found.at = (found.at + 1).min(last),
-                "ArrowUp" => found.at = found.at.saturating_sub(1),
-                "Enter" | "Tab" => {
-                    let at = found.at;
-                    return self.pick(number, at, seat);
-                }
-                "Escape" => composer.found = None,
-                _ => return false,
-            }
-            self.draw_composer(number);
-            return true;
-        }
         if composer.link.is_some() && matches!(key, "Escape" | "Enter") {
             let name = if key == "Enter" {
                 "linkset"

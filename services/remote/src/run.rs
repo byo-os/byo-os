@@ -7,7 +7,7 @@ use std::io::{self, Read, Write};
 use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin};
-use std::sync::mpsc::channel;
+use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -23,7 +23,7 @@ use byo_remote_helper::{HELLO, HELLO_START, new_token};
 
 use crate::entries::What;
 use crate::translate::{Translator, Wish, answer_pings};
-use crate::{door, entries, hosts, ssh};
+use crate::{catalogs, connection, door, entries, hosts, ssh};
 
 /// What the names of processes begin with that have the profile `remote`
 pub const PROCESS: &str = "app-remote_";
@@ -36,6 +36,9 @@ const SOON: Duration = Duration::from_secs(10);
 const OFTEN: u32 = 4;
 /// How long to wait then, if the app was there before
 const PAUSE: Duration = Duration::from_secs(5);
+
+/// How long to wait for the object that says which language people have chosen
+const REGION_WAIT: Duration = Duration::from_secs(2);
 
 /// How long the app has to hear that it should end
 const GOODBYE: Duration = Duration::from_secs(2);
@@ -66,6 +69,10 @@ struct Runner {
     place: Mutex<Option<(String, PathBuf)>>,
     /// What its buffers show
     feeds: OnceLock<Feeds>,
+    /// Held while what the app says is passed on, so translations that were read meanwhile come before or after that
+    order: Mutex<()>,
+    /// Tells the thread that reads translations to look whether something is missing.
+    reading: Mutex<Option<Sender<()>>>,
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -137,6 +144,8 @@ pub fn main() -> std::process::ExitCode {
         has_started: Mutex::new(false),
         place: Mutex::new(None),
         feeds: OnceLock::new(),
+        order: Mutex::new(()),
+        reading: Mutex::new(None),
     });
     let (says, opens) = (runner.clone(), runner.clone());
     let feeds = Feeds::new(move |c| says.say(c), move || opens.connect_feeds());
@@ -240,7 +249,7 @@ impl Runner {
     }
 
     /// Hear from `byo-remote` whether there is a connection. It may be started again meanwhile.
-    fn keep_door(&self, go: &std::sync::mpsc::Sender<(String, PathBuf, String)>) {
+    fn keep_door(&self, go: &Sender<(String, PathBuf, String)>) {
         let is_plain = matches!(self.way, Way::Plain(_));
         loop {
             let stream = door::socket().and_then(UnixStream::connect);
@@ -279,8 +288,8 @@ impl Runner {
     // -- The orchestrator ---------------------------------------------------------------
 
     /// Pass on what the orchestrator says, until it ends.
-    fn listen(&self) {
-        struct Listener<'a>(&'a Runner);
+    fn listen(self: &Arc<Self>) {
+        struct Listener<'a>(&'a Arc<Runner>);
         impl Handler for Listener<'_> {
             fn on_byo(&mut self, payload: &[u8]) {
                 let text = std::str::from_utf8(payload).ok();
@@ -296,9 +305,10 @@ impl Runner {
         });
     }
 
-    fn pass_on(&self, commands: Vec<Command>) {
+    fn pass_on(self: &Arc<Self>, commands: Vec<Command>) {
         opening::hear(&commands);
         let commands = lock(&self.translator).to_app(commands);
+        self.read_catalogs();
         let commands = match self.feeds.get() {
             Some(feeds) => feeds.to_app(commands),
             None => commands,
@@ -373,8 +383,61 @@ impl Runner {
         ssh::run(&address, &control, &ssh::helper(&["feeds", &self.token])).spawn()
     }
 
+    /// Pass on what the app or we for it have to say.
+    fn hand_on(&self, commands: Vec<Command>) {
+        match self.feeds.get() {
+            Some(feeds) => feeds.from_app(commands),
+            None => self.say(&commands),
+        }
+    }
+
+    /// Have the translations read that are missing, if there are any.
+    fn read_catalogs(self: &Arc<Self>) {
+        if !lock(&self.translator).catalogs.is_waiting() {
+            return;
+        }
+        let mut reading = lock(&self.reading);
+        let sender = reading.get_or_insert_with(|| {
+            let (sender, asked) = channel();
+            let runner = self.clone();
+            thread::spawn(move || runner.keep_reading(&asked));
+            sender
+        });
+        let _ = sender.send(());
+    }
+
+    fn keep_reading(&self, asked: &Receiver<()>) {
+        while asked.recv().is_ok() {
+            let start = Instant::now();
+            while !lock(&self.translator).catalogs.knows_languages() {
+                let left = REGION_WAIT.saturating_sub(start.elapsed());
+                if left.is_zero() || asked.recv_timeout(left).is_err() {
+                    lock(&self.translator).catalogs.assume();
+                }
+            }
+            // It ends after that, as servers only allow a few at once for each connection.
+            let mut sftp = None;
+            loop {
+                let Some(job) = lock(&self.translator).catalogs.next() else {
+                    break;
+                };
+                if sftp.is_none() {
+                    let place = lock(&self.place).clone();
+                    sftp = place.and_then(|(address, control)| {
+                        connection::start_sftp(ssh::sftp(&address, &control))
+                    });
+                }
+                let found = sftp.as_ref().and_then(|s| catalogs::read(s, &job).ok());
+                let order = lock(&self.order);
+                let commands = lock(&self.translator).catalogs.done(job, found);
+                self.hand_on(commands);
+                drop(order);
+            }
+        }
+    }
+
     /// Run the app over a connection that is there, or go on with it, until that ends.
-    fn connect(&self, address: &str, control: &Path) -> End {
+    fn connect(self: &Arc<Self>, address: &str, control: &Path) -> End {
         *lock(&self.place) = Some((address.to_owned(), control.to_owned()));
         let has_started = *lock(&self.has_started);
         let line = match &self.what {
@@ -394,6 +457,8 @@ impl Runner {
                 ssh::helper(&words)
             }
         };
+        lock(&self.translator).catalogs.retry();
+        self.read_catalogs();
         let mut child = match ssh::run(address, control, &line).spawn() {
             Ok(child) => child,
             Err(e) => return End::Gone(e.to_string()),
@@ -442,7 +507,12 @@ impl Runner {
         end
     }
 
-    fn follow_link(&self, link: &Link, mut stdin: ChildStdin, stdout: &mut impl Read) -> End {
+    fn follow_link(
+        self: &Arc<Self>,
+        link: &Link,
+        mut stdin: ChildStdin,
+        stdout: &mut impl Read,
+    ) -> End {
         let (out, written) = channel::<Vec<u8>>();
         let number = link.connect(out);
         thread::spawn(move || {
@@ -525,13 +595,13 @@ struct Reader<'a> {
 }
 
 struct Speaker<'a> {
-    runner: &'a Runner,
+    runner: &'a Arc<Runner>,
     /// It has written a command. Before that, it could be the shell.
     has_begun: bool,
 }
 
 impl<'a> Reader<'a> {
-    fn new(runner: &'a Runner) -> Self {
+    fn new(runner: &'a Arc<Runner>) -> Self {
         Self {
             scanner: Scanner::new(),
             to: Speaker {
@@ -555,11 +625,11 @@ impl Handler for Speaker<'_> {
             tracing::warn!("the app has written something that isn't a command");
             return;
         };
+        let order = lock(&runner.order);
         let said = lock(&runner.translator).from_app(commands);
-        match runner.feeds.get() {
-            Some(feeds) => feeds.from_app(said.on),
-            None => runner.say(&said.on),
-        }
+        runner.hand_on(said.on);
+        drop(order);
+        runner.read_catalogs();
         runner.send(&said.back);
         for wish in said.wishes {
             match wish {

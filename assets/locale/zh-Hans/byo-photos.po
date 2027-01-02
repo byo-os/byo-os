@@ -151,6 +151,10 @@ msgid "Albums"
 msgstr "相册"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "正在载入照片…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "视频"
 
@@ -420,10 +424,6 @@ msgstr "文件夹“{folder}”不可用。"
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "此设备上没有照片"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "正在载入照片…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

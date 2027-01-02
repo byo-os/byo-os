@@ -710,7 +710,10 @@ impl Setup {
                 );
                 self.field(self.ask.as_deref().unwrap_or(tr!("Password")), page);
             }
-            Step::Looks => say(tr!("Checking this computer…"), page),
+            Step::Looks => {
+                let class = "w-full text-base text-fg text-center";
+                page.busy("setup-text", tr!("Checking this computer…"), class);
+            }
             Step::Missing(installer) => installer.shown().draw("", page),
             Step::Trouble(why) => say(why, page),
             Step::Pin(None) => {

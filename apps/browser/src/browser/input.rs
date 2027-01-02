@@ -6,9 +6,11 @@ use byo::Prop;
 use byo_kit::keys::{KeyStyle, is_shortcut};
 use byo_kit::mac_keys;
 use byo_kit::out::{flag, val};
+use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 
 use super::Browser;
+use crate::over::Want;
 use crate::{draw, keys, platform, record};
 
 impl Browser {
@@ -193,22 +195,51 @@ impl Browser {
             return vec![val("handled", "false")];
         };
         tab.fingers.is_phone = is_phone;
-        let Some(outcome) = tab.fingers.follow(kind, props) else {
+        let (mut wants, answer) = tab.over.follow(&mut tab.fingers, kind, props);
+        if matches!(kind, "keydown" | "textinput" | "composition" | "blur") {
+            wants.extend(tab.over.end());
+        }
+        if !wants.is_empty() || answer.is_some() {
+            self.carry(t, wants);
+        }
+        let Some((answer, shows_menu)) = answer else {
             return match kind {
                 "pointercancel" => self.mouse_event(t, "pointerup", &keys::cancelled(props), None),
                 _ => self.mouse_event(t, kind, props, None),
             };
         };
-        // A finger is made into a mouse for the page.
-        for step in outcome.steps {
-            self.mouse_event(t, step.kind, &step.props, step.count);
-        }
-        if outcome.shows_menu {
+        if shows_menu {
             self.show_context(t);
         }
-        let mut answer = vec![val("handled", "true")];
-        answer.extend(outcome.captures.then(|| flag("capture")));
         answer
+    }
+
+    /// What someone has done with what is on top of a page, and how that looks now
+    pub(super) fn carry(&mut self, t: u64, wants: Vec<Want>) {
+        for want in wants {
+            match want {
+                Want::Tell(port, message) => {
+                    if let Some(engine) = &self.engine {
+                        engine.tell_page(port, &message);
+                    }
+                }
+                Want::Steps(steps) => {
+                    for step in steps {
+                        self.mouse_event(t, step.kind, &step.props, step.count);
+                    }
+                }
+                Want::Edit(name) => {
+                    self.act_on(t, name, "");
+                }
+                Want::Fit => self.fit(t),
+                Want::Menu => self.show_context(t),
+            }
+        }
+        if let Some(tab) = self.tabs.get_mut(&t) {
+            let mut page = Page::new(());
+            tab.draw_over(t, &mut page);
+            page.send(&self.out);
+        }
     }
 
     /// What someone does in a page, besides what fingers mean. `clicks` is how many presses in a row this is, if that is

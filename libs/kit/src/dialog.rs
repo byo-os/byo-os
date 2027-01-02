@@ -76,6 +76,18 @@ impl Actions {
         self.button(EXTRA, id, label)
     }
 
+    /// A round button that opens a page of our help, such as `help:notes#write-a-note`. See [`crate::help`].
+    pub fn help(mut self, id: &str, address: &str) -> Self {
+        self.0.push(Action {
+            slot: EXTRA,
+            kind: "help-button",
+            id: id.to_owned(),
+            label: "?".to_owned(),
+            props: vec![val("url", address)],
+        });
+        self
+    }
+
     /// Something else to do with what is in the dialog, such as Copy or Print. It is next to Cancel.
     pub fn also(self, id: &str, label: &str) -> Self {
         self.button(ALSO, id, label)

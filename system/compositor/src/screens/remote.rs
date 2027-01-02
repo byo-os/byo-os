@@ -11,6 +11,7 @@ use bevy::prelude::*;
 use bevy::window::{CursorMoved, PrimaryWindow, RequestRedraw, WindowRef};
 use byo::Prop;
 
+use super::guests::{self, GuestInput};
 use super::{Screens, magnet};
 use crate::style::theme;
 
@@ -30,11 +31,25 @@ pub enum RemoteStep {
 #[derive(Resource, Default)]
 pub struct RemoteInput(pub Vec<RemoteStep>);
 
-/// The pointer glides to what is close, as the stick of a controller was let go, see `magnet`.
-#[derive(Resource, Default, PartialEq)]
-pub enum Glide {
-    #[default]
-    No,
+/// Pointers that glide to what is close, as the stick of a controller was let go, see `magnet`. Each is the `pointer` that a program
+/// has made, or `None` for the mouse.
+#[derive(Resource, Default)]
+pub struct Glides(Vec<(Option<Entity>, Glide)>);
+
+impl Glides {
+    pub fn start(&mut self, whose: Option<Entity>) {
+        self.stop(whose);
+        self.0.push((whose, Glide::Soon(1)));
+    }
+
+    /// It is moved by someone again, or pressed.
+    pub fn stop(&mut self, whose: Option<Entity>) {
+        self.0.retain(|(who, _)| *who != whose);
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Glide {
     /// As soon as it is known what is below it, which is after so many frames without movements
     Soon(u8),
     To(Vec2),
@@ -44,25 +59,44 @@ pub enum Glide {
 pub fn glide(world: &mut World) {
     /// The part of the way that is done in each frame
     const PART: f32 = 0.35;
-    let next = match *world.resource::<Glide>() {
-        Glide::No => return,
-        Glide::Soon(_) if !world.resource::<RemoteInput>().0.is_empty() => Glide::Soon(1),
-        Glide::Soon(frames @ 1..) => Glide::Soon(frames - 1),
-        Glide::Soon(0) => magnet::closest(world).map_or(Glide::No, Glide::To),
-        Glide::To(to) => {
-            let Some(at) = world.resource::<Screens>().mouse else {
-                return;
-            };
-            let rest = to - at;
-            let is_last = rest.length() < 2.0 || theme::current().has_reduced_motion;
-            let by = if is_last { rest } else { rest * PART };
-            let mut input = world.resource_mut::<RemoteInput>();
-            input.0.push(RemoteStep::Move(by));
-            if is_last { Glide::No } else { Glide::To(to) }
-        }
-    };
-    *world.resource_mut::<Glide>() = next;
+    if world.resource::<Glides>().0.is_empty() {
+        return;
+    }
+    let all = std::mem::take(&mut world.resource_mut::<Glides>().0);
+    for (whose, glide) in all {
+        let is_moving = match whose {
+            None => !world.resource::<RemoteInput>().0.is_empty(),
+            Some(object) => world.resource::<GuestInput>().is_for(object),
+        };
+        let next = match glide {
+            Glide::Soon(_) if is_moving => Some(Glide::Soon(1)),
+            Glide::Soon(frames @ 1..) => Some(Glide::Soon(frames - 1)),
+            Glide::Soon(0) => whereabouts(world, whose)
+                .and_then(|(pointer, at)| magnet::closest(world, &pointer, at))
+                .map(Glide::To),
+            Glide::To(to) => whereabouts(world, whose).and_then(|(_, at)| {
+                let rest = to - at;
+                let is_last = rest.length() < 2.0 || theme::current().has_reduced_motion;
+                let step = RemoteStep::Move(if is_last { rest } else { rest * PART });
+                match whose {
+                    None => world.resource_mut::<RemoteInput>().0.push(step),
+                    Some(object) => world.resource_mut::<GuestInput>().push(object, step),
+                }
+                (!is_last).then_some(glide)
+            }),
+        };
+        let mut glides = world.resource_mut::<Glides>();
+        glides.0.extend(next.map(|next| (whose, next)));
+    }
     world.write_message(RequestRedraw);
+}
+
+/// Where the mouse is, or the pointer that a program has made, and what Bevy calls it
+pub fn whereabouts(world: &mut World, whose: Option<Entity>) -> Option<(PointerId, Vec2)> {
+    match whose {
+        None => Some((PointerId::Mouse, world.get_resource::<Screens>()?.mouse?)),
+        Some(object) => guests::whereabouts(world, object),
+    }
 }
 
 /// Whether the mouse was pressed last by someone at another device (`remote`), who can't answer what only people here may

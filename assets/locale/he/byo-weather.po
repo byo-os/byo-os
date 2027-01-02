@@ -6,51 +6,51 @@ msgstr ""
 "Language: he\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "השרת השתנה. נסו שוב."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "לא ניתן ליצור קשר עם השרת."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "השרת שלח תגובה לא תקינה."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "השרת דחה את הבקשה."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "השרת עמוס. נסו שוב מאוחר יותר."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "השרת דיווח על שגיאה."
 
-#: services/weather/src/main.rs
-msgid "There are no places."
-msgstr "אין מקומות."
-
-#: services/weather/src/main.rs
-msgid "The place doesn’t exist."
-msgstr "המקום לא קיים."
-
-#: services/weather/src/main.rs
-msgid "There’s nothing to undo."
-msgstr "אין פעולה לבטל."
-
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "הקואורדינטות אינן תקינות."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
+msgid "There are no places."
+msgstr "אין מקומות."
+
+#: services/weather/src/lib.rs
+msgid "The place doesn’t exist."
+msgstr "המקום לא קיים."
+
+#: services/weather/src/lib.rs
+msgid "There’s nothing to undo."
+msgstr "אין פעולה לבטל."
+
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "השם חסר."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "טקסט החיפוש חסר."
 

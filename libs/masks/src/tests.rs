@@ -81,8 +81,10 @@ fn examples_can_be_typed() {
                 problems.push(format!("{}: {text} becomes {as_is}", example.id));
             }
             let finished = shape.finish(&typed(&shape, &bare));
+            // Nobody could know where a number ends.
+            let check = &shape.formats[0].check;
             let is_signed =
-                shape.formats[0].is_free() || shape.formats[0].check.starts_with("ipv4");
+                shape.formats[0].is_free() || check.starts_with("ipv4") || check == "port-forward";
             if !is_signed && shape.problem(&finished).is_some() {
                 problems.push(format!("{}: {bare} becomes {finished}", example.id));
             }
@@ -227,6 +229,15 @@ fn phone_numbers() {
     assert_eq!(plain("ru.phone", "8 (912) 345-67-89"), "+79123456789");
     assert_eq!(plain("ar.phone", "011 15-2345-6789"), "+5491123456789");
     assert_eq!(plain("us.phone", "(201) 555-0123"), "+12015550123");
+    // Extensions stay as they are written.
+    assert_eq!(
+        typed(&br, "(11) 3333-4444 ext. 12"),
+        "(11) 3333-4444 ext. 12"
+    );
+    assert_eq!(typed(&br, "+55 11 3333-4444,12"), "+55 (11) 3333-4444,12");
+    assert_eq!(br.problem("(11) 3333-4444 x12"), None);
+    assert_eq!(br.plain("(11) 3333-4444 x12"), "+551133334444;ext=12");
+    assert!(br.fit("ext", 3).is_none() && br.fit("(11) 3333-4444 exit", 19).is_none());
 }
 
 #[test]
@@ -251,6 +262,42 @@ fn cards_and_accounts() {
     assert_eq!(iban.problem("DE89 3704 0044"), Some(Problem::Incomplete));
     // Letters have no place in a German one.
     assert!(iban.fit("DE89 X", 6).is_none());
+}
+
+#[test]
+fn masks_and_websites() {
+    let mask = shape("ipv4-mask");
+    for text in ["24", "255.255.255.0", "255.255.240.0"] {
+        assert_eq!(typed(&mask, text), text);
+        assert_eq!(mask.finish(text), text);
+        assert_eq!(mask.problem(text), None, "{text}");
+    }
+    assert_eq!(typed(&mask, "/24"), "24");
+    assert_eq!(mask.problem("255.0.255.0"), Some(Problem::Wrong));
+    let site = shape("website");
+    for text in [
+        "example.org",
+        "https://example.org/a?b=c",
+        "example.org:8080/ana",
+    ] {
+        assert_eq!(typed(&site, text), text);
+        assert_eq!(site.problem(text), None, "{text}");
+    }
+    for text in ["ana", "mailto:ana@example.org", "https://", "a..b"] {
+        assert!(site.problem(text).is_some(), "{text}");
+    }
+}
+
+#[test]
+fn forwarded_ports() {
+    let port = shape("port-forward");
+    for text in ["2222:22", "5353:53/udp", "8080:80/tcp"] {
+        assert_eq!(typed(&port, text), text);
+        assert_eq!(port.finish(text), text);
+        assert_eq!(port.problem(text), None, "{text}");
+    }
+    assert_eq!(port.problem("2222"), Some(Problem::Incomplete));
+    assert_eq!(port.problem("2222:99999"), Some(Problem::Wrong));
 }
 
 #[test]

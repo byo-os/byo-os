@@ -1819,26 +1819,114 @@ fn both_ends_move_at_once() {
 
 #[test]
 fn grips_are_where_the_letters_are_read_to() {
-    let corner = |out: &str, which: &str| {
-        let (_, rest) = out.split_once(&format!("grip-{which}-knob")).unwrap();
-        let (_, rest) = rest.split_once("rounded-full").unwrap();
-        rest.split('"').next().unwrap().to_owned()
-    };
     for (text, writing, start, end) in [
-        ("one", "", "tr", "tl"),
-        ("שלום", "", "tl", "tr"),
-        ("one", "writing=vertical-rl", "br", "tr"),
-        ("one", "writing=vertical-lr", "bl", "tl"),
+        ("one", "", "left=16.0 top=22.0", "left=16.0 top=10.0"),
+        ("שלום", "", "left=16.0 top=22.0", "left=16.0 top=10.0"),
+        (
+            "one",
+            "writing=vertical-rl",
+            "left=10.0 top=16.0",
+            "left=22.0 top=16.0",
+        ),
+        (
+            "one",
+            "writing=vertical-lr",
+            "left=22.0 top=16.0",
+            "left=10.0 top=16.0",
+        ),
     ] {
         let mut t = Test::new(&format!("default-value=\"{text}\""));
         let props = format!("pointer-type=touch pointer-id=2 {writing}");
         t.event("pointerdown", &format!("button=0 {props}"));
         let out = t.event("pointerdown", &format!("button=2 {props}"));
         let out = t.hit(&out, 1);
-        let [anchor, head] = ["anchor", "head"].map(|which| corner(&out, which));
-        has(&anchor, &format!("rounded-{start}-none"));
-        has(&head, &format!("rounded-{end}-none"));
+        for (which, place) in [("anchor", start), ("head", end)] {
+            has(
+                &out,
+                &format!(
+                    "grip-{which}-knob class=\"absolute rounded-full skin-text-grip\" {place}"
+                ),
+            );
+        }
+        // The one at the start is where the line begins, and both are at a line of the same color.
+        assert_eq!(out.matches("at-start").count(), 1, "{out}");
+        has(
+            &out,
+            &format!("0 bg-accent, {} bg-accent upstream", text.chars().count()),
+        );
+        // A mouse has the usual caret.
+        let out = t.event("pointerdown", "button=0");
+        has_not(&out, "bg-accent");
+        has(&out, "bg-fg");
     }
+}
+
+#[test]
+fn what_has_no_space_in_the_bar_is_in_the_menu() {
+    let mut t = Test::new("default-value=\"one two\"");
+    t.send("+screen c:s1 x=0 y=0 width=300 height=600");
+    t.tap(5);
+    t.tap(5);
+    let out = t.send("!fire 0 text:app_-f-timer-bar");
+    has(&out, "+view app_-f-bar-all ");
+    let rects = |width| {
+        [
+            SEEN,
+            (40.0, 100.0, 0.0, 20.0),
+            (70.0, 100.0, 0.0, 20.0),
+            (0.0, 0.0, width, 40.0),
+        ]
+    };
+    let out = t.measured(&out, &rects(310.0));
+    has(&out, "-view app_-f-bar-all");
+    has(&out, "+view app_-f-bar-deselect ");
+    has_not(&t.measured(&out, &rects(200.0)), "?measure");
+}
+
+#[test]
+fn fingers_on_tokens() {
+    let mut t = Test::of("token-field", "values=\"a\nb\" default-value=\"one two\"");
+    t.event("focus", "");
+    let on = |kind: &str, button: u8| {
+        format!(
+            "!{kind} 0 app_-f-k1 seat=c:s button={button} pointer-type=touch client-x=5 client-y=6"
+        )
+    };
+    t.send(&on("pointerdown", 0));
+    let out = t.send(&on("pointerdown", 2));
+    has(&out, "+popup app_-f-menu x=5 y=6");
+    has(
+        &out,
+        "+menu-item app_-f-menu-copy label=Copy shortcut=Ctrl+C\n",
+    );
+    t.send("!activate 0 text:app_-f-menu-deselect seat=c:s");
+    t.send("!close 0 text:app_-f-menu");
+    // Selecting text is about that from then on.
+    t.send(&on("pointerdown", 0));
+    let out = t.tap(5);
+    has(&out, "aria-label=a aria-selected=false");
+    t.rest();
+    t.send(&on("pointerdown", 2));
+    let out = t.send("!activate 1 text:app_-f-menu-cut seat=c:s");
+    has(&out, "+clipboard");
+    has(&out, "-view app_-f-k1");
+}
+
+#[test]
+fn fingers_in_a_mask() {
+    let mut t = Test::new("format=br.cpf default-value=39053344705");
+    assert_eq!(t.text(), "390.533.447-05");
+    t.tap(5);
+    let out = t.finger("pointerdown", 2, 50.0, 110.0);
+    t.hit(&out, 5);
+    t.finger("pointerup", 2, 50.0, 110.0);
+    assert_eq!(t.selected(), (0, 11));
+    t.tap(5);
+    assert_eq!(t.selected(), (0, 14));
+    t.send("!fire 0 text:app_-f-timer-bar");
+    let out = t.send("!click 0 text:app_-f-bar-cut seat=c:s");
+    has(&out, "+clipboard");
+    assert_eq!(t.text(), "");
 }
 
 #[test]
@@ -1923,6 +2011,12 @@ fn what_the_bar_does() {
     has(&out, "+clipboard");
     has(&out, "-view app_-f-bar");
     assert_eq!(t.selected(), (4, 7));
+    let out = t.send("!click 0 text:app_-f-bar-deselect seat=c:s");
+    assert_eq!(t.selected(), (7, 7));
+    has(&out, "-view app_-f-grip-anchor");
+    t.rest();
+    t.tap(5);
+    t.tap(5);
     let out = t.send("!click 0 text:app_-f-bar-more seat=c:s client-x=5 client-y=6");
     has(&out, "+popup app_-f-menu x=5.0 y=6.0");
     t.send("!close 0 text:app_-f-menu");

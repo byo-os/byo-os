@@ -322,6 +322,8 @@ impl Browser {
                     tab.zoom,
                 );
                 tab.learn(state);
+                let times = tab.times();
+                tab.over.grow(times);
                 let after = (
                     tab.url.clone(),
                     tab.title.clone(),
@@ -821,8 +823,13 @@ impl Browser {
         let Some((request, here)) = about.zip(self.here(t, "")) else {
             return;
         };
-        let tab = self.tabs.get_mut(&t);
-        if tab.is_some_and(|tab| tab.fingers.delays(&request)) {
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        if let Some(wants) = tab.over.takes_menu(&mut tab.fingers, &request) {
+            return self.carry(t, wants);
+        }
+        if tab.fingers.delays(&request) {
             return;
         }
         let words = self.words.menu(&here, &request);

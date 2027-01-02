@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "گذرواژه‌ای انتخاب نشده است"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "حدس زدن این گذرواژه آسان است. آن را در وبگاه یا برنامه تغییر دهید و سپس در اینجا به‌روز کنید."
 
@@ -114,10 +118,6 @@ msgstr "از این گذرواژه در جای دیگری هم استفاده م
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "نام کاربری"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "وبگاه"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

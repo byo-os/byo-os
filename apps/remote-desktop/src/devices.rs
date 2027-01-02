@@ -122,6 +122,13 @@ impl Devices {
         all.filter(|d| d.has_screen || d.has_display).collect()
     }
 
+    /// Where computers are that were added in Remote Apps, and their names
+    pub fn addresses(&self) -> Vec<(String, String)> {
+        let all = self.tree.objects_of_type(COMPUTER).into_iter();
+        let all = all.map(|c| (text(c, "address").to_owned(), text(c, "name").to_owned()));
+        all.collect()
+    }
+
     /// The one with this card
     pub fn of_card(&self, card: &str) -> Option<Device> {
         self.get(card.strip_prefix(CARD)?)

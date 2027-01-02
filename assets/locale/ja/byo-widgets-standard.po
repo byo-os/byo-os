@@ -494,8 +494,16 @@ msgid "Same as in the Menu Bar"
 msgstr "メニューバーと同じ"
 
 #: services/widgets/standard/src/weather.rs
+msgid "Other Location"
+msgstr "その他の場所"
+
+#: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "場所"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Other location"
+msgstr "その他の場所"
 
 #~ msgid "Selection"
 #~ msgstr "選択範囲"

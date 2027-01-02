@@ -8,6 +8,7 @@ mod group;
 mod range;
 mod select;
 mod sizes;
+mod small;
 mod source_item;
 mod stepper;
 mod text_frame;
@@ -30,7 +31,7 @@ pub use sizes::{Bench, Sizes};
 
 /// Those that there are. `tabs` aren't among them, as both they and `segmented` are a `SelectorBar`, and rows of lists are ours, as
 /// there can be too many of them.
-const NAMES: [&str; 11] = [
+const NAMES: [&str; 13] = [
     "button",
     "checkbox",
     "switch",
@@ -40,6 +41,8 @@ const NAMES: [&str; 11] = [
     "slider",
     "stepper",
     "progress-bar",
+    "spinner",
+    "hyperlink",
     "source-item",
     "text-frame",
 ];
@@ -164,6 +167,8 @@ fn style(name: &str, props: Props, env: &Env) -> String {
         "stepper" => stepper::style(props, env),
         "source-item" | "button-group" => colors::style(env),
         "slider" => range::style(props, env),
+        "hyperlink" => small::style(props, env),
+        "text-frame" => text_frame::style(props, env),
         _ => String::new(),
     }
 }
@@ -185,9 +190,11 @@ impl Native {
             "slider" => Box::new(range::Slide::new(node, &style, env)?),
             "button-group" => Box::new(group::Group::new()?),
             "progress-bar" => Box::new(range::Progress::new()?),
+            "spinner" => Box::new(small::Spinner::new()?),
+            "hyperlink" => Box::new(small::Link::new(node, &style, env)?),
             "stepper" => Box::new(stepper::Stepper::new(node, &style, env)?),
             "source-item" => Box::new(source_item::SourceItem::new(env)?),
-            "text-frame" => Box::new(text_frame::TextFrame::new()?),
+            "text-frame" => Box::new(text_frame::TextFrame::new(&style, env)?),
             _ => Box::new(button::Button::new(node, &style, env)?),
         };
         if !kind.needs_focus() {
@@ -243,7 +250,11 @@ impl Native {
         }
         self.kind.set(props, env)?;
         self.kind.place(boxes);
-        AutomationProperties::SetName(&self.kind.named()?, props.name())?;
+        let name = match props.name() {
+            "" => props.get("url").unwrap_or_default(),
+            name => name,
+        };
+        AutomationProperties::SetName(&self.kind.named()?, name)?;
         let element = self.element()?;
         element
             .framework()?
@@ -271,6 +282,13 @@ pub fn tell(node: NodeId, event: &str, props: Vec<(String, String)>) {
             props,
         });
     }
+}
+
+/// It was pressed, and is there.
+fn press(node: NodeId) {
+    let rect = host().and_then(|host| host.place(node));
+    let from = rect.map(|[x, y, w, h]| ("from".to_owned(), format!("{x} {y} {w} {h}")));
+    tell(node, "press", from.into_iter().collect());
 }
 
 /// What the daemon has to know if one misses the symbol for the icon of one, so that it puts one of ours there

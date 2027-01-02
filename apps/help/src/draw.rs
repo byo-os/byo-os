@@ -14,18 +14,18 @@ use crate::content::{Found, Kind, Piece};
 use crate::manual::PARTS;
 use crate::place::Place;
 use crate::search::Row;
-use crate::{APP, App, Document, Side, Stage};
+use crate::{APP, App, Document, Side, Stage, WEB};
 
 /// Narrower windows have either the topics or a page.
 pub const NARROW: f64 = 640.0;
 const SIDE: f64 = 240.0;
 
 /// How far a column of a terminal moves something to the right, in pixels, and how many of them count
-const COLUMN: usize = 6;
-const COLUMNS: usize = 30;
+pub const COLUMN: usize = 6;
+pub const COLUMNS: usize = 30;
 
 /// Lines of tables that are longer than this are cut. Nobody could read them.
-const ROWS: usize = 500;
+pub const ROWS: usize = 500;
 
 pub const MANUAL: &str = "sf:doc.plaintext fd:text-x-generic";
 const NO_ICON: &str = "sf:questionmark.circle fd:help-contents";
@@ -381,13 +381,13 @@ fn finder(app: &App) -> Vec<Part> {
     let Some(finder) = &app.finder else {
         return Vec::new();
     };
-    let count = match (finder.text.trim().is_empty(), finder.all.len(), finder.at) {
+    let count = match (finder.text.trim().is_empty(), finder.total, finder.at) {
         (true, ..) => String::new(),
         (_, 0, _) => tr!("Not found").to_owned(),
         (_, all, Some(at)) => tr!("{number} of {total}", number = at + 1, total = all),
         (_, all, None) => trn!("{count} found", "{count} found", all),
     };
-    let can = !finder.all.is_empty();
+    let can = finder.total > 0;
     let row = Part::new("view", "find-row", |id, page| {
         let class = "w-full flex-row items-center gap-2 px-4 py-1.5 border-b border-line-faint";
         page.view(id, class, |page| {
@@ -433,6 +433,7 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
         _ => String::new(),
     };
     let part = match stage {
+        Stage::Page(_) if app.has_engine => web_view(app),
         Stage::Page(document) => place_for(app.number, document),
         Stage::List(rows) if rows.is_empty() => match app.is_searching {
             true => {
@@ -450,7 +451,7 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
             ];
             page.put("list-view", id, &props);
         }),
-        Stage::Loading => Empty::line(tr!("Loading…")).part("empty"),
+        Stage::Loading => Empty::busy(tr!("Loading…")).part("empty"),
         Stage::Nothing(title, note) => {
             let mut empty = Empty::new(title).note(note);
             if app.can_retry() {
@@ -468,7 +469,7 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
         look.list.clone_from(&list);
     }
     let key = match stage {
-        Stage::Page(_) => Key {
+        Stage::Page(_) if !app.has_engine => Key {
             number: app.number,
             shown: app.shown,
             found: app.finder.as_ref().map_or(Vec::new(), |f| f.all.clone()),
@@ -482,7 +483,7 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
     }
     look.stage.update("stage", vec![part], page);
     match stage {
-        Stage::Page(document) if look.key != key => {
+        Stage::Page(document) if !app.has_engine && look.key != key => {
             let pieces = document.pieces.iter().enumerate().take(key.shown);
             let pieces = pieces.map(|(i, piece)| draw(app, &key, i, piece)).collect();
             look.pieces
@@ -533,6 +534,39 @@ fn item(index: usize, row: &Row, list: &str) -> Part {
             });
         });
     })
+}
+
+/// The page in the engine of the browser
+fn web_view(app: &App) -> Part {
+    Part::new("view", "web-place", |id, page| {
+        let place = [
+            val("class", "w-full flex-1 min-h-0 flex-col"),
+            // The toolbar is above it, not on top, so the scroll bar needs no space for it.
+            val("safe-area", "0 inherit inherit"),
+        ];
+        page.put_with("view", id, &place, |page| {
+            let props = [
+                val("html", &*app.html),
+                val("window", "w"),
+                val("app-name", tr!("Help")),
+                val("app-id", APP),
+                val("own-keys", own_keys()),
+                val("events", "state,link,scroll,found,key"),
+                val(
+                    "class",
+                    "w-full flex-1 min-h-0 overflow-clip rounded-ee-concentric skin-document",
+                ),
+            ];
+            page.put("web-view", WEB, &props);
+        });
+    })
+}
+
+/// The keys of the menus, and what else has a meaning here, so that the page doesn't take them
+fn own_keys() -> String {
+    let items = MENUS.iter().flat_map(|(_, items)| items.iter());
+    let keys = items.map(|(_, _, keys)| *keys).filter(|k| !k.is_empty());
+    keys.collect::<Vec<_>>().join(" ")
 }
 
 /// What a page is in, with its title. Each has a number of its own, so that it starts at its top.

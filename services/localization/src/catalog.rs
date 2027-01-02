@@ -4,9 +4,11 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::rc::Rc;
 
+use byo::Prop;
 use byo_kit::language::plain;
 use byo_kit::localized::po::Po;
 use byo_kit::localized::read;
+use byo_kit::props::get;
 
 /// How many files of a folder count
 const MOST: usize = 500;
@@ -20,7 +22,8 @@ pub struct Catalog {
 }
 
 impl Catalog {
-    pub fn new(get: impl Fn(&str) -> Option<String>) -> Self {
+    pub fn new(props: &[Prop]) -> Self {
+        let get = |name: &str| get(props, name).map(str::to_owned);
         let mut catalog = Self {
             source: get("source").map_or_else(|| "en".to_owned(), |l| plain(&l)),
             files: HashMap::new(),
@@ -29,6 +32,14 @@ impl Catalog {
         if let (Some(language), Some(text)) = (get("language"), get("text")) {
             let po = Some(Rc::new(Po::read(&text)));
             catalog.read.insert(plain(&language), po);
+        }
+        for prop in props {
+            if let Prop::Value { key, value } = prop
+                && let Some(language) = key.strip_prefix("text-")
+            {
+                let po = Some(Rc::new(Po::read(value)));
+                catalog.read.insert(plain(language), po);
+            }
         }
         let folder = get("path").map(PathBuf::from).filter(|p| p.is_absolute());
         if let Some(folder) = folder {

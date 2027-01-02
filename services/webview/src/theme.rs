@@ -8,6 +8,7 @@ use std::sync::Arc;
 use byo::Prop;
 use byo_kit::props::get;
 
+use crate::extension;
 use crate::platform;
 use crate::record;
 use crate::style::{self, Theme};
@@ -55,7 +56,11 @@ impl Look {
     }
 
     pub fn sheet(&self) -> String {
-        style::sheet(&self.theme, !self.is_plain)
+        let sheet = style::sheet(&self.theme, !self.is_plain);
+        match self.is_plain {
+            true => sheet,
+            false => format!("{}{sheet}", extension::OURS),
+        }
     }
 }
 

@@ -2111,7 +2111,6 @@ msgstr "Lưu vào"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Bảng nhớ tạm"
 
@@ -2208,7 +2207,6 @@ msgid "Lock before sleep"
 msgstr "Khóa trước khi ngủ"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Mật khẩu"
 
@@ -2613,7 +2611,6 @@ msgid "recordings videos screen capture"
 msgstr "bản ghi video quay chụp màn hình"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Công cụ viết"
@@ -4230,129 +4227,6 @@ msgstr[0] "Đã sử dụng {count} giờ trước"
 msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "Đã sử dụng {count} ngày trước"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "Ghi màn hình"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "Điều khiển ứng dụng khác"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "Quét mã"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "Danh bạ"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "Mail"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "Tin nhắn"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "Lời nhắc"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "Lịch"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "Phím tắt toàn cục"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "Mạng và thiết bị ở gần"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "Khi tiện ích hiển thị"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "Tất cả tệp"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "Internet và mạng cục bộ"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Ứng dụng này có thể thấy mọi thứ trên màn hình của bạn, kể cả các ứng dụng khác."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Ứng dụng này có thể gõ và bấm trong các ứng dụng khác như thể đó là bạn."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Ứng dụng này có thể bật camera để đọc mã QR. Ứng dụng nhận được nội dung của mã nhưng không nhận được hình ảnh."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Ứng dụng này có thể đọc và thay đổi mọi người trong sổ địa chỉ của bạn."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Ứng dụng này có thể đọc toàn bộ thư của bạn và gửi thư dưới tên bạn."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Ứng dụng này có thể đọc toàn bộ tin nhắn của bạn và gửi tin nhắn dưới tên bạn."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ lời nhắc của bạn."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ sự kiện của bạn."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Ứng dụng này có thể yêu cầu nhà cung cấp bạn đã chọn trong Cài đặt viết lại, dịch và tóm tắt văn bản."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Ứng dụng này có thể đọc toàn bộ mật khẩu của bạn khi chúng được mở khóa."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Ứng dụng này có thể hiển thị thông báo trong khi bạn dùng các ứng dụng khác."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Ứng dụng này có thể phản hồi một số phím trong khi bạn dùng các ứng dụng khác."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Ứng dụng này có thể đọc nội dung bạn đã sao chép, ngay cả khi bạn không dán."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Ứng dụng này có thể thấy tên của chúng, điều này có thể tiết lộ vị trí của bạn."
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "Widget của ứng dụng có thể cập nhật ngay khi bạn nhìn thấy. Ứng dụng sẽ biết khi nào bạn xem chúng."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Ứng dụng này có thể đọc và thay đổi mọi thứ trong thư mục chính của bạn và trên các đĩa khác."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Ứng dụng này có thể gửi qua mạng mọi dữ liệu mà ứng dụng có quyền truy cập."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6620,8 +6494,8 @@ msgid "Looking for models…"
 msgstr "Đang tìm mô hình…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Nhà cung cấp này không liệt kê mô hình nào để chọn"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Nhà cung cấp này không liệt kê mô hình nào. Hãy nhập tên một mô hình."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6646,6 +6520,99 @@ msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Được phép nhận văn bản"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Nhà cung cấp này không liệt kê mô hình nào để chọn"
+
+#~ msgid "Screen recording"
+#~ msgstr "Ghi màn hình"
+
+#~ msgid "Control other apps"
+#~ msgstr "Điều khiển ứng dụng khác"
+
+#~ msgid "Scanning codes"
+#~ msgstr "Quét mã"
+
+#~ msgid "Contacts"
+#~ msgstr "Danh bạ"
+
+#~ msgid "Mail"
+#~ msgstr "Mail"
+
+#~ msgid "Messages"
+#~ msgstr "Tin nhắn"
+
+#~ msgid "Reminders"
+#~ msgstr "Lời nhắc"
+
+#~ msgid "Calendars"
+#~ msgstr "Lịch"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "Phím tắt toàn cục"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "Mạng và thiết bị ở gần"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "Khi tiện ích hiển thị"
+
+#~ msgid "All files"
+#~ msgstr "Tất cả tệp"
+
+#~ msgid "Internet and local network"
+#~ msgstr "Internet và mạng cục bộ"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Ứng dụng này có thể thấy mọi thứ trên màn hình của bạn, kể cả các ứng dụng khác."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Ứng dụng này có thể gõ và bấm trong các ứng dụng khác như thể đó là bạn."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Ứng dụng này có thể bật camera để đọc mã QR. Ứng dụng nhận được nội dung của mã nhưng không nhận được hình ảnh."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi mọi người trong sổ địa chỉ của bạn."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Ứng dụng này có thể đọc toàn bộ thư của bạn và gửi thư dưới tên bạn."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Ứng dụng này có thể đọc toàn bộ tin nhắn của bạn và gửi tin nhắn dưới tên bạn."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ lời nhắc của bạn."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ sự kiện của bạn."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Ứng dụng này có thể yêu cầu nhà cung cấp bạn đã chọn trong Cài đặt viết lại, dịch và tóm tắt văn bản."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Ứng dụng này có thể đọc toàn bộ mật khẩu của bạn khi chúng được mở khóa."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Ứng dụng này có thể hiển thị thông báo trong khi bạn dùng các ứng dụng khác."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Ứng dụng này có thể phản hồi một số phím trong khi bạn dùng các ứng dụng khác."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Ứng dụng này có thể đọc nội dung bạn đã sao chép, ngay cả khi bạn không dán."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Ứng dụng này có thể thấy tên của chúng, điều này có thể tiết lộ vị trí của bạn."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "Widget của ứng dụng có thể cập nhật ngay khi bạn nhìn thấy. Ứng dụng sẽ biết khi nào bạn xem chúng."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi mọi thứ trong thư mục chính của bạn và trên các đĩa khác."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Ứng dụng này có thể gửi qua mạng mọi dữ liệu mà ứng dụng có quyền truy cập."
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Di chuyển giữa các mục bằng D-pad hoặc cần trái, và cuộn bằng cần phải"

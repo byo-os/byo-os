@@ -1316,6 +1316,11 @@ pub fn context(
             ("search", tr!("Search the Web for “{words}”", words)),
         ]);
     }
+    if tab.over.has_some()
+        && let Some(edit) = (groups.iter_mut()).find(|g| g.iter().any(|(name, _)| *name == "copy"))
+    {
+        edit.push(("deselect", tr!("Deselect").into()));
+    }
     if groups.is_empty() {
         groups.push(own(&[
             ("back", tr!("Back")),

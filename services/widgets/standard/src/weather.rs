@@ -1,20 +1,59 @@
 //! What the weather is like.
 
+use std::collections::BTreeMap;
+
 use byo::tree::ObjectTree;
+use byo::{Command, Prop};
 use byo_kit::form;
 use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
-use byo_kit::page::Page;
+use byo_kit::page::{Page, flag_if};
 use byo_kit::tr;
 use byo_kit::weather::{Day, SERVICE, Sun, Weather, degrees};
-use byo_kit::widgets::{Answers, Ask, Draw, Provider, Question, Size, Timeline};
+use byo_kit::widgets::{Answers, Ask, Config, Draw, Provider, Question, Size, Timeline};
 use jiff::civil::DateTime;
 
 use crate::look;
 
 const APP: &str = "app:byo-forecast";
 
-pub struct Forecast;
+/// The place that someone has chosen only for this widget
+const OTHER: &str = "other";
+
+#[derive(Default)]
+pub struct Forecast {
+    out: Option<SharedOut>,
+    /// The widgets that someone sees now, and of which places
+    seen: BTreeMap<String, Vec<Prop>>,
+}
+
+/// Which place a widget shows, as the service wants to have it: nothing for the one in the menu bar
+fn place_of(ask: &Ask, tree: &ObjectTree) -> Vec<Prop> {
+    let get = |name| ask.config.or(name, "");
+    let is_there = |id: &str| tree.get(&format!("weather:{id}")).is_some();
+    match get("place") {
+        // It may not have been chosen yet.
+        OTHER if get("lat").is_empty() || get("lon").is_empty() => Vec::new(),
+        OTHER => ["lat", "lon", "label"]
+            .map(|name| val(name, get(name)))
+            .into(),
+        place if !place.is_empty() && is_there(place) => vec![val("place", place)],
+        _ => Vec::new(),
+    }
+}
+
+/// With as many digits as people want to read
+fn short(degrees: &str) -> String {
+    degrees
+        .parse()
+        .map_or(String::new(), |n: f64| format!("{n:.2}"))
+}
+
+/// The object that has the service keep the forecast for a widget up to date
+fn viewer(id: &str) -> String {
+    let id: String = id.chars().filter(char::is_ascii_alphanumeric).collect();
+    format!("viewer-{id}")
+}
 
 /// What the sky looks like, from the names of an icon
 fn sky(icon: &str) -> &'static str {
@@ -131,6 +170,24 @@ fn range(day: &Day) -> String {
 }
 
 impl Forecast {
+    /// Forecasts are only asked for while someone looks at one.
+    fn watch(&mut self, id: &str, place: Option<Vec<Prop>>) {
+        let Some(out) = &self.out else { return };
+        if self.seen.get(id) == place.as_ref() {
+            return;
+        }
+        match place {
+            Some(place) => {
+                out.page(|page| page.put("weather-viewer", &viewer(id), &place));
+                self.seen.insert(id.to_owned(), place);
+            }
+            None => {
+                out.page(|page| page.remove("weather-viewer", &viewer(id)));
+                self.seen.remove(id);
+            }
+        }
+    }
+
     fn now(page: &mut Page, weather: &Weather, then: &Then) {
         head(page, weather, then, false);
         look::space(page, "gap");
@@ -360,19 +417,29 @@ fn arc(share: f64) -> String {
 
 impl Provider for Forecast {
     fn start(&mut self, out: &SharedOut) {
+        self.out = Some(out.clone());
         out.page(|page| page.put("widget-watcher", "watcher", &[]));
         out.batch(|em| em.observe_many(&["weather", "weather-place"]));
     }
 
     fn questions(&mut self, ask: &Ask, tree: &ObjectTree) -> Vec<Question> {
-        let chosen = ask.config.or("place", "");
-        let is_there = |id: &str| tree.get(&format!("weather:{id}")).is_some();
-        let place = (!chosen.is_empty() && is_there(chosen)).then(|| val("place", chosen));
-        vec![Question::new(
-            "forecast",
-            SERVICE,
-            place.into_iter().collect(),
-        )]
+        let place = place_of(ask, tree);
+        if !ask.is_icon {
+            self.watch(&ask.id, ask.is_visible.then(|| place.clone()));
+        }
+        vec![Question::new("forecast", SERVICE, place)]
+    }
+
+    fn hear(&mut self, command: &Command, _: &SharedOut) -> bool {
+        match command {
+            Command::Event { kind, props, .. } if kind.as_str() == "disappear" => {
+                let id = byo_kit::props::get(props, "id").unwrap_or_default();
+                self.watch(id, None);
+                false
+            }
+            Command::Upsert { .. } | Command::Patch { .. } | Command::Destroy { .. } => true,
+            _ => false,
+        }
     }
 
     fn draw(&mut self, ask: &Ask, _: &ObjectTree, answers: &Answers) -> Timeline {
@@ -412,6 +479,7 @@ impl Provider for Forecast {
             let label = byo_kit::plain::line(text(p, "label"), 80);
             format!("{}={label}", byo_kit::objects::local(&p.id))
         }));
+        all.extend(["-".to_owned(), format!("{OTHER}={}", tr!("Other Location"))]);
         form::card("card", "", page, |page| {
             form::row("place-row", tr!("Location"), "", page, |page| {
                 form::select_as_wide(
@@ -422,6 +490,41 @@ impl Provider for Forecast {
                     page,
                 );
             });
+            let get = |name| ask.config.or(name, "");
+            let mut row = vec![val("label", tr!("Other location"))];
+            flag_if(&mut row, "hidden", get("place") != OTHER);
+            page.put_with("form-row", "where-row", &row, |page| {
+                let mut props = vec![
+                    val("label", tr!("Location")),
+                    val("placeholder", tr!("Choose…")),
+                    val("class", "w-52"),
+                ];
+                if !get("lat").is_empty() {
+                    let all = [("latitude", "lat"), ("longitude", "lon"), ("name", "label")];
+                    props.extend(all.map(|(prop, key)| val(prop, get(key))));
+                }
+                page.put("location-well", "where", &props);
+            });
         });
+    }
+
+    fn set(&mut self, config: &mut Config, id: &str, props: &[Prop]) -> bool {
+        let get = |name| byo_kit::props::get(props, name).unwrap_or_default();
+        match id {
+            "place" => config.set("place", get("value")),
+            "where" => {
+                let (lat, lon) = (get("latitude"), get("longitude"));
+                // What someone has chosen on the map may have no name.
+                let at = format!("{}, {}", short(lat), short(lon));
+                let names = [get("name"), get("address"), &at];
+                let label = names.into_iter().find(|n| !n.trim().is_empty());
+                config.set("lat", lat);
+                config.set("lon", lon);
+                config.set("label", label.unwrap_or_default());
+            }
+            _ => {}
+        }
+        // The other row comes or goes.
+        true
     }
 }

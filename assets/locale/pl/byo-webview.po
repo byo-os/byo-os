@@ -121,6 +121,15 @@ msgstr "Wszystkie pliki"
 msgid "The web engine quit unexpectedly."
 msgstr "Silnik internetowy nieoczekiwanie zakończył działanie."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Usuń zaznaczenie"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Więcej"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Nie można wyświetlić tej strony"

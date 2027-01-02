@@ -149,7 +149,8 @@ impl WebViews {
             "media_session_update" => self.media(at, value.get("state")),
             "external_url_resolve_handler" => {
                 // Only what is asked about first, in a card
-                let handler = self.opener.is_some().then_some(request);
+                let is_ours = html::own_link_of(&value.get("url").text()).is_some();
+                let handler = (is_ours || self.opener.is_some()).then_some(request);
                 self.tell(
                     hub,
                     "external_url_handler_resolved",
@@ -290,7 +291,7 @@ impl WebViews {
             }
             "view_link_hover" => {
                 let url = text("url");
-                let url = html::link_of(&url).unwrap_or(url);
+                let url = view.link_of(&url).unwrap_or(url);
                 self.offer(n, "hover", &[val("url", url)]);
             }
             "view_link_unhover" => {
@@ -320,8 +321,10 @@ impl WebViews {
                 };
                 self.offer(n, "found", &props);
             }
-            "view_request_external_url_confirmation" if is_document => {
-                if let Some(url) = html::link_of(&text("url")) {
+            "view_request_external_url_confirmation"
+                if is_document || view.link_of(&text("url")).is_some() =>
+            {
+                if let Some(url) = view.link_of(&text("url")) {
                     self.link(n, &url, "document");
                 }
                 self.view(
@@ -484,6 +487,7 @@ impl WebViews {
         };
         let old = view.url.clone();
         view.learn(state);
+        view.over.grow(view.times());
         // The address of a document is none, as far as the app is concerned.
         if view.settings.html.is_some() && Url::parse(&view.url).is_none() {
             view.url.clear();
@@ -705,8 +709,13 @@ impl WebViews {
         let Some((request, here)) = about.zip(self.here(n, "")) else {
             return;
         };
-        let view = self.views.get_mut(&n);
-        if view.is_some_and(|v| v.fingers.delays(&request)) {
+        let Some(view) = self.views.get_mut(&n) else {
+            return;
+        };
+        if let Some(wants) = view.over.takes_menu(&mut view.fingers, &request) {
+            return self.carry(n, wants);
+        }
+        if view.fingers.delays(&request) {
             return;
         }
         let [first, last] = self.words.menu(&here, &request);

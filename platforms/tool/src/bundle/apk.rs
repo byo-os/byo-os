@@ -114,12 +114,15 @@ fn filter(out: &mut String, actions: &[&str], categories: &[&str], data: &[(&str
     out.push_str("            </intent-filter>\n");
 }
 
-/// What Android has to know about the app. The rest is in the manifest of the host.
-pub fn manifest(platform: &Platform, app: &App, icon: bool) -> Result<String> {
+/// What Android has to know about the app, and what it and its services make use of. The rest is in the manifest of the host.
+pub fn manifest<'a>(
+    platform: &Platform,
+    app: &App,
+    uses: impl Iterator<Item = &'a String>,
+    icon: bool,
+) -> Result<String> {
     let activity = &gradle(platform)?.activity;
-    let mut permissions: Vec<&String> = app
-        .needs
-        .iter()
+    let mut permissions: Vec<&String> = uses
         .filter_map(|need| platform.permissions.get(need))
         .flatten()
         .collect();
@@ -449,7 +452,7 @@ pub fn finish(made: &Made) -> Result<String> {
         crate::write(&project_folder.join(path), text)?;
     }
     let has_icon = icon::write_adaptive(made.root, app, &main.join("res"))?;
-    let manifest = manifest(platform, app, has_icon)?;
+    let manifest = manifest(platform, app, made.uses.iter(), has_icon)?;
     crate::write(&main.join("AndroidManifest.xml"), manifest)?;
     crate::write(&main.join("res/values/styles.xml"), STYLES)?;
     crate::write(&main.join("assets/share.txt"), list(&place.share)?)?;

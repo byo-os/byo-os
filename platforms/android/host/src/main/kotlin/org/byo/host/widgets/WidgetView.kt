@@ -22,10 +22,13 @@ import org.byo.host.engine.Item
 import org.byo.host.engine.Widget
 import org.byo.host.system.Symbols
 
+/** These are where lines begin, if there is more space than they need. */
+private val atStart = setOf("checkbox", "switch", "radio-group", "spinner", "hyperlink")
+
 /** A control of Material for each widget, as large as the engine says */
 @Composable
 internal fun WidgetView(item: Item, widget: Widget) {
-    val start = widget.name == "checkbox" || widget.name == "switch" || widget.name == "radio-group"
+    val start = widget.name in atStart
     val direction = if (widget.has("rtl")) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         Box(
@@ -55,6 +58,8 @@ internal fun WidgetBody(widget: Widget, chosen: String?, act: Act) {
             "slider" -> SliderWidget(widget, chosen, act)
             "stepper" -> StepperWidget(widget, chosen, act)
             "progress-bar" -> ProgressWidget(widget)
+            "spinner" -> SpinnerWidget(widget)
+            "hyperlink" -> LinkWidget(widget, act)
             "text-frame" -> TextFrameWidget(widget)
             "toolbar" -> act.item?.let { ToolbarWidget(widget, it) }
             "tab-bar" -> act.item?.let { TabBarWidget(widget, it) }

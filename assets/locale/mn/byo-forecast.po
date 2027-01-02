@@ -70,7 +70,7 @@ msgid "Show in Menu Bar"
 msgstr "Цэсний мөрөнд харуулах"
 
 #: apps/forecast/src/draw.rs
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather"
 msgstr "Цаг агаар"
 
@@ -181,43 +181,43 @@ msgstr "Газар"
 msgid "Results"
 msgstr "Үр дүн"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
 msgstr "Цаг агаарын үйлчилгээ ажиллахгүй байна, эсвэл Цаг агаар аппад үүнийг ашиглахыг зөвшөөрөөгүй байна."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "This is no longer allowed in Settings."
 msgstr "Үүнийг Тохиргоонд зөвшөөрөхөө больсон байна."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Next update at {time}."
 msgstr "Дараагийн шинэчлэлт: {time}."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Allowed"
 msgstr "Зөвшөөрсөн"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The forecast is up to date. {next}"
 msgstr "Урьдчилсан мэдээ хамгийн сүүлийнх байна. {next}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "“{text}” гэсэн хайлтад илэрц алга"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No server is configured for this."
 msgstr "Үүнд зориулсан сервер тохируулаагүй байна."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Nothing was sent."
 msgstr "Юу ч илгээгээгүй."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather in {place}"
 msgstr "Цаг агаар: {place}"
 

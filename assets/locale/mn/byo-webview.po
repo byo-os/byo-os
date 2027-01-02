@@ -121,6 +121,15 @@ msgstr "Бүх файл"
 msgid "The web engine quit unexpectedly."
 msgstr "Веб хөдөлгүүр гэнэт зогслоо."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Сонголтыг болиулах"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Бусад"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Энэ хуудсыг харуулах боломжгүй"
