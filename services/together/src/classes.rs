@@ -105,7 +105,7 @@ static DOMAINS: [Domain; 67] = [
     domain("region", "locale language clock date short-date first-day numbers digits currency temperature units vertical", "", ""),
     domain("reminders", "start sort completed remind-at", "", "list"),
     domain("remote-desktop", "", "", "clipboard screens share"),
-    domain("screensaver", "saver text", "after display-off sleep-power sleep-battery", "folder"),
+    domain("screensaver", "saver text options", "after display-off sleep-power sleep-battery", "folder"),
     domain("search", "content", "", "devices excluded pause sources-off"),
     domain("share", "recent-first", "", "order hidden shown"),
     domain("shelf", "", "show side shortcut", ""),
