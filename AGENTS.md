@@ -1045,6 +1045,11 @@ into `apps/licenses/also.toml`. See [`apps/licenses/LICENSES.md`](apps/licenses/
 
 `byo-maps` draws a map of its own from the vector tiles of OpenFreeMap (OpenStreetMap data), in a calm style, with labels as `text`. What it sends to whom is in [`apps/maps/MAPS.md`](apps/maps/MAPS.md).
 
+Any app can have such a map: a `map-view` of `byo-places`, with `map-pin`, `map-line`, `map-area` and `map-item` in it. People choose a place with a `location-well`, which
+opens the `location-dialog`: one panel for each app, or a sheet with `modal`. The app only gets what they have chosen, and never where the computer is otherwise. See
+[`services/places/PLACES.md`](services/places/PLACES.md). What draws and loads maps is in `libs/map` (`byo-map`). Showing a map loads tiles from a server, so never
+put one where people don't expect that.
+
 ### Photos
 
 `byo-photos` shows the pictures and videos in folders by time, by place and in albums, and changes them without touching the files: what

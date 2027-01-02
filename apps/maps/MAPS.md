@@ -30,6 +30,8 @@ nothing is sent before someone presses *Search* or *Get Directions*. *Cancel* se
 - It only counts for the computer that was named. If `search` or `routes` in the settings is on another one, the app asks again. It
   doesn't follow a server that sends it to another one either.
 - *Settings… › Privacy* takes it back, with *Ask first*.
+- The answer for searching also counts for the dialog with which people choose a place in other apps, and the other way round. See
+  [`PLACES.md`](../../services/places/PLACES.md), which also says what maps in other apps send.
 - Tiles don't ask, as there is no map without them.
 - The first time, the app shows all of the world. Later, it shows what it did in the end.
 - Nothing is sent while someone types. Coordinates such as `38.7, -9.1` aren't sent to a search at all.
@@ -40,7 +42,7 @@ nothing is sent before someone presses *Search* or *Get Directions*. *Cancel* se
   [terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) say.
 
 Favorites, places that were looked for, and what was shown last are in `~/.local/share/byo-os/maps/places.json`, only on this
-computer. *File › Clear Recent Places* removes the second. Tiles are in `~/.cache/byo-os/maps` (`~/Library/Caches/byo-os/maps` on a
+computer. The dialog for a place in other apps shows the first two to people, but the app only gets the one that they choose. *File › Clear Recent Places* removes the second. Tiles are in `~/.cache/byo-os/maps` (`~/Library/Caches/byo-os/maps` on a
 Mac), which also shows where someone has looked. That folder can be deleted at any time.
 
 ## The current location
@@ -162,7 +164,7 @@ go along with them. Zooming, turning and tilting are around the pointer or the m
 
 ## How it is drawn
 
-All of this is in the library `byo-map` ([`libs/map`](../../libs/map/src)), as other programs show maps, too. This app
+All of this is in the library `byo-map` ([`libs/map`](../../libs/map/src)), which `byo-places` shows maps in other apps with. This app
 is only what is around the map.
 
 There are two ways: with the GPU, or without one. Both use the same data, colors, names and pins.
