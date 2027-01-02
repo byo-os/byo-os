@@ -135,6 +135,21 @@ fn an_app_bundle_says_what_it_is() {
 }
 
 #[test]
+fn apps_have_names_in_other_languages() {
+    let all = all();
+    let files = bundle::names(&root(), all.app("notes").unwrap());
+    let of = |language: &str| {
+        let file = format!("{language}.lproj/InfoPlist.strings");
+        let found = files.iter().find(|(name, _)| *name == file);
+        found.map(|(_, text)| &**text)
+    };
+    let german = "CFBundleDisplayName = \"Notizen\";\nCFBundleName = \"Notizen\";\n";
+    assert_eq!(of("de"), Some(german));
+    assert!(of("en").unwrap().contains("\"Notes\""));
+    assert!(of("zh-Hans").is_some());
+}
+
+#[test]
 fn a_mac_knows_what_an_app_opens() {
     let all = all();
     let app = all.app("notes").unwrap();

@@ -6,9 +6,9 @@ use std::path::Path;
 
 use toml::{Table, Value};
 
-use super::{Place, script, write_program};
+use super::{Made, Place, script, write_program};
 use crate::Result;
-use crate::apps::App;
+use crate::apps::{App, Names};
 use crate::platforms::{Platform, Programs};
 
 const HEAD: &str = "\
@@ -139,7 +139,36 @@ pub fn info(platform: &Platform, app: &App, executable: &str, translations: &Pat
     text
 }
 
-pub fn finish(platform: &Platform, place: &Place, app: &App) -> Result<String> {
+/// What the app is called in other languages, which is in a file for each. The system reads them before it starts.
+pub fn names(root: &Path, app: &App) -> Vec<(String, String)> {
+    let quoted = |text: &str| text.replace('\\', "\\\\").replace('"', "\\\"");
+    let file = |language: &str, name: &str| {
+        let name = quoted(name);
+        let lines =
+            ["CFBundleDisplayName", "CFBundleName"].map(|key| format!("{key} = \"{name}\";\n"));
+        (
+            format!("{language}.lproj/InfoPlist.strings"),
+            lines.concat(),
+        )
+    };
+    let all = Names::all(root);
+    let translated = all.iter().map(|names| {
+        let name = names
+            .find(&app.name)
+            .filter(|n| !n.contains(char::is_control));
+        file(&names.language, name.unwrap_or(&app.name))
+    });
+    translated.chain([file("en", &app.name)]).collect()
+}
+
+pub fn finish(made: &Made) -> Result<String> {
+    let &Made {
+        root,
+        platform,
+        place,
+        app,
+        ..
+    } = made;
     let mut start = app.program.clone();
     if platform.programs == Programs::Processes {
         // Next to the programs, as the one in there is the app itself.
@@ -150,5 +179,13 @@ pub fn finish(platform: &Platform, place: &Place, app: &App) -> Result<String> {
     let translations = place.share.join("byo-os/assets/locale");
     let info = info(platform, app, &start, &translations);
     crate::write(&place.config.join("Info.plist"), info)?;
+    // On iOS, there is no folder for resources.
+    let resources = match platform.programs {
+        Programs::Processes => place.config.join("Resources"),
+        Programs::Threads => place.config.clone(),
+    };
+    for (file, text) in names(root, app) {
+        crate::write(&resources.join(file), text)?;
+    }
     Ok(format!("{}.app", app.name))
 }
