@@ -336,6 +336,60 @@ impl Editor {
         }
     }
 
+    /// What each more tap of a finger selects: the word, the sentence, the paragraph and then everything, without those that
+    /// aren't more than the one before.
+    pub fn units_at(&self, position: usize) -> Vec<Range<usize>> {
+        let paragraph = self.paragraph(position);
+        let line = &self.text[paragraph.clone()];
+        let here = position - paragraph.start;
+        let at = |(start, part): (usize, &str)| {
+            let part = part.trim_end_matches(['\r', '\n', ' ', '\u{3000}']);
+            paragraph.start + start..paragraph.start + start + part.len()
+        };
+        let sentence = line.split_sentence_bound_indices();
+        let sentence = sentence.take_while(|(i, _)| *i <= here).last().map(at);
+        let all = [
+            self.word_at(position),
+            sentence,
+            Some(paragraph.clone()),
+            Some(0..self.text.len()),
+        ];
+        let mut units: Vec<Range<usize>> = Vec::new();
+        for unit in all.into_iter().flatten().filter(|u| !u.is_empty()) {
+            let is_more = |last: &Range<usize>| {
+                unit.start <= last.start && unit.end >= last.end && unit != *last
+            };
+            if units.last().is_none_or(is_more) {
+                units.push(unit);
+            }
+        }
+        units
+    }
+
+    /// The word that a finger is on, or next to. There may only be space.
+    pub fn word_at(&self, position: usize) -> Option<Range<usize>> {
+        let paragraph = self.paragraph(position);
+        let words = self.text[paragraph.clone()].split_word_bound_indices();
+        let words = words.map(|(i, word)| {
+            let start = paragraph.start + i;
+            (start..start + word.len(), word)
+        });
+        let words = words.filter(|(range, word)| {
+            (range.start..=range.end).contains(&position) && !word.trim().is_empty()
+        });
+        // Between a word and a comma, it is the word.
+        let is_word = |word: &str| word.contains(char::is_alphanumeric);
+        words
+            .max_by_key(|(range, word)| (is_word(word), range.start))
+            .map(|(range, _)| range)
+    }
+
+    /// Select that, with the caret at its end.
+    pub fn select(&mut self, seat: &str, range: Range<usize>) {
+        self.put_caret(seat, range.start, false);
+        self.put_caret(seat, range.end, true);
+    }
+
     // -- editing --------------------------------------------------------------
 
     /// Change the text, and move all selections along. Returns how it looked.

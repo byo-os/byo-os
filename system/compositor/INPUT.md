@@ -207,14 +207,15 @@ the front with a click, so that one can drag something from a window to one that
 
 ## Fingers and pens
 
-Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`. On the screen of a [phone](../../services/PHONES.md), the mouse
-does what a finger does, so that one can try things out on a computer. On another screen next to it, it is a mouse.
+Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`. In a window that stands for the screen of a [phone](../../services/PHONES.md), the mouse
+does what a finger does, and its events have `pointer-type=touch`, so that one can try things out on a computer. On another screen next to it, and on a real
+phone that it is connected to, it is a mouse.
 
 - **Scrolling**: a finger moves what is in views with `overflow-y-scroll` or `overflow-x-scroll`, and they go on when it is
   lifted. While it isn't clear whether it presses something or scrolls, which is at most 120 ms, nobody hears of it. If it scrolls
   after a `pointerdown`, there is a `pointercancel`. A pointer that someone has captured never scrolls,
   except for what has `touch-action=scroll` and has captured it itself, as it does that for a mouse. A `!scroll` of a finger has
-  `pointer-type=touch`, also if it is the mouse on a phone, so one can tell it from a touchpad.
+  `pointer-type=touch`, so one can tell it from a touchpad.
 - **Holding** something for half a second is what the right button is with a mouse: `pointerdown` and `pointerup` with `button=2`,
   and an `auxclick`. So a menu that opens with the right button opens this way, too. The finger is still pressed after that, and can be
   moved to an item of the menu, or drag something.
@@ -416,7 +417,7 @@ history in it.
 | `disabled`      |                                                                                     |
 | `autofocus`     |                                                                                     |
 
-A double click selects a word, and another one the paragraph.
+A double click selects a word, and another one the paragraph. Fingers can do [more](#text-fields-and-fingers).
 
 Keys don't edit text themselves. They are bound to verbs, as in AppKit, and anyone can
 send those as messages:
@@ -447,6 +448,30 @@ the paragraph says which way is forward. What is selected is always one part of 
 `forward` and `backward`.
 
 If `events` has `selection`, `!selection 0 name from=3 to=6 caret=6` says where a seat is, in characters.
+
+### Text fields and fingers
+
+Every event with `pointer-type=touch` counts, on any device. Apps do nothing for it. What is there for fingers goes as soon as someone types or uses a mouse.
+
+| | |
+|---|---|
+| Tap | The caret goes exactly there. If it is there already, or something is selected there, the bar comes, or goes |
+| Two to five taps | Select the word, the sentence, the paragraph and everything. Those that wouldn't select more are left out. In a password, two select all of it |
+| The last of them, moved | Selects whole words on the way |
+| Hold | Selects the word, and more words when the finger moves. Where there is none, it takes the caret along. On what is selected, it is for the bar |
+| Move to the side | Takes the caret along from wherever the finger is, without covering it. Up and down scrolls, if there is something to scroll |
+| Move a grip | There is one at the caret, and one at each end of a selection. Each can go past the other one |
+| Another finger taps while one moves the caret | Begins to select there. The next tap stops that, with the caret at the finger that moves it |
+| Another finger moves as well | It takes the other end of the selection |
+
+- While something is moved, a magnifying glass shows the text there. Close to an edge behind which there is more, the field scrolls.
+- The bar has Cut, Copy, Paste and Select All, as far as they can be used, and “More” for the [menu](#text-fields) with everything. With `menu=none`, neither comes.
+- Grips are at the side where one begins or ends to read: for Hebrew and Arabic the other way around, and next to the column in
+  [vertical text](VERTICAL.md).
+- Themes can change `skin-text-grip` and `skin-text-loupe`. The bar looks like a menu.
+
+A first `pointerdown` isn't captured, as the finger may still scroll. The field sends `.capture` once it knows better. How it works is in
+[`touch.rs`](../../services/text/src/touch.rs).
 
 ### Rich text
 

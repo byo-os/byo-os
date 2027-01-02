@@ -12,6 +12,7 @@ mod menu;
 mod native;
 mod rich;
 mod speech;
+mod touch;
 mod verb;
 mod vim;
 mod writing;
@@ -40,6 +41,7 @@ use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, SearchSign, Unsaved, id_prefix};
 use crate::menu::Menu;
 use crate::speech::Speech;
+use crate::touch::Asked;
 use crate::verb::{Keys, Side, Verb};
 use crate::vim::{Copied, Input, Register};
 use crate::writing::Tools;
@@ -82,6 +84,8 @@ struct Pocket {
 enum Handled {
     Yes,
     No,
+    /// The same, but the pointer isn't captured, as a finger may still scroll.
+    Seen,
     /// It is answered once the compositor has said something.
     Later,
 }
@@ -161,6 +165,8 @@ struct Daemon {
     /// Fields from before a crash that nobody has asked for yet.
     saved: HashMap<String, Vec<Prop>>,
     hits: HashMap<u64, Hit>,
+    /// The same for fingers, see `touch.rs`. They have the same numbers.
+    asked: HashMap<u64, Asked>,
     next_hit: u64,
     /// What each seat has copied, and with `true`, what it has selected last, which the
     /// middle button pastes.
@@ -216,6 +222,14 @@ fn place(props: &[Prop]) -> (f64, f64) {
         value("client-x").unwrap_or(0.0),
         value("client-y").unwrap_or(0.0),
     )
+}
+
+/// Whether a press may be for something else, so that there is a click if it isn't
+fn waits(field: &Field, seat: &str, props: &[Prop]) -> bool {
+    // A finger from the edge of a phone may go back to the last page.
+    let from_edge = device::from_edge(props).filter(|_| field.is_on_phone());
+    let is_at_edge = from_edge.is_some_and(|x| x < EDGE);
+    is_at_edge || field.waits_for_click() && !field.has(seat)
 }
 
 /// Whether it is for something that programs do, and not for typing.
@@ -296,6 +310,7 @@ impl Daemon {
             prefixes: HashMap::new(),
             saved: HashMap::new(),
             hits: HashMap::new(),
+            asked: HashMap::new(),
             next_hit: 0,
             clipboards: HashMap::new(),
             has_primary: true,
@@ -453,6 +468,17 @@ impl Daemon {
                     let handled = self.choose_action(&id, &props)?.into();
                     return self.acknowledge(&kind, seq, handled);
                 }
+                if kind == EventKind::Fire && self.timer_event(&id)? {
+                    return self.acknowledge(&kind, seq, Handled::Yes);
+                }
+                let handled = match self.grip_event(&kind, &id, &props)? {
+                    Some(handled) => Some(handled),
+                    None => self.bar_event(&kind, &id, &props)?,
+                };
+                if let Some(handled) = handled {
+                    // The grip has asked for the pointer itself.
+                    return self.acknowledge(&kind, seq, handled);
+                }
                 let field = self.field_of(&id);
                 // What is read aloud has got to another word, or to the end.
                 if matches!(kind.as_str(), "speaking" | "spoken") {
@@ -479,7 +505,10 @@ impl Daemon {
                 seq,
                 props,
                 ..
-            } if kind == "text-hit" => self.hit(seq, &props),
+            } if kind == "text-hit" || kind == "measure" => match self.asked.remove(&seq) {
+                Some(asked) => self.answer(asked, &props),
+                None => self.hit(seq, &props),
+            },
             Command::Response {
                 kind: ResponseKind::Other(kind),
                 seq,
@@ -613,6 +642,7 @@ impl Daemon {
             },
             Command::Destroy { id, .. } => {
                 self.saved.remove(id.as_ref());
+                self.end_touch(&id)?;
                 let Some(field) = self.fields.remove(id.as_ref()) else {
                     return Ok(());
                 };
@@ -630,7 +660,7 @@ impl Daemon {
         // Text can only be copied here.
         let copy = handled == Handled::Yes && *kind == EventKind::DragOver;
         let handled = match handled {
-            Handled::Yes => "true",
+            Handled::Yes | Handled::Seen => "true",
             Handled::No => "false",
             Handled::Later => return Ok(()),
         };
@@ -701,6 +731,7 @@ impl Daemon {
         field.set_props(props);
         field.set_keys(self.keys);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))?;
+        self.show_touch(id)?;
         self.save(id)
     }
 
@@ -756,12 +787,19 @@ impl Daemon {
         if field.is_native() {
             return self.native_event(kind, id, seat, props);
         }
+        if let Some(handled) = self.before(kind, id, seat, props)? {
+            return Ok(handled);
+        }
+        let Some(field) = self.fields.get_mut(id) else {
+            return Ok(Handled::No);
+        };
         let old = field.editor.snapshot();
         let mut commit = false;
         let mut handled = true;
         match kind {
             EventKind::Focus => {
                 field.spelling.look_again();
+                field.is_entered |= !field.has(seat);
                 field.focus(seat);
                 field.person(seat).is_over = flag(props, "over");
             }
@@ -817,10 +855,7 @@ impl Daemon {
             }
             EventKind::PointerDown => {
                 field.pressed.remove(seat);
-                // A finger from the edge of a phone may go back to the last page.
-                let from_edge = device::from_edge(props).filter(|_| field.is_on_phone());
-                let is_at_edge = from_edge.is_some_and(|x| x < EDGE);
-                let waits = is_at_edge || field.waits_for_click() && !field.has(seat);
+                let waits = waits(field, seat, props);
                 match prop(props, "button") {
                     Some("0") if waits => {
                         // It may be for the window. If it isn't, there is a click.
@@ -879,7 +914,9 @@ impl Daemon {
                 }
                 // The app may have selected all of it, as browsers do.
                 let is_selected = !field.editor.seat(seat).range().is_empty();
-                if !is_selected {
+                if touch::is_finger(props) {
+                    self.tap_later(id, seat, props)?;
+                } else if !is_selected {
                     self.ask_for_hit(id, seat, HitKind::Move, props)?;
                 }
                 return self.take_focus(id, seat, true);
@@ -907,6 +944,49 @@ impl Daemon {
         }
         self.report(id, seat, old, commit)?;
         Ok(handled.into())
+    }
+
+    /// What fingers do is for `touch.rs`. What is there for them goes as soon as someone uses something else.
+    fn before(
+        &mut self,
+        kind: &EventKind,
+        id: &str,
+        seat: &str,
+        props: &[Prop],
+    ) -> io::Result<Option<Handled>> {
+        let Some(field) = self.fields.get(id) else {
+            return Ok(None);
+        };
+        let is_pointer = match kind {
+            EventKind::PointerDown
+            | EventKind::PointerMove
+            | EventKind::PointerUp
+            | EventKind::PointerCancel
+            | EventKind::LostPointerCapture
+            | EventKind::DblClick => true,
+            EventKind::KeyDown
+            | EventKind::TextInput
+            | EventKind::Composition
+            | EventKind::Blur => false,
+            _ => return Ok(None),
+        };
+        if is_pointer && touch::is_finger(props) {
+            let is_first = *kind == EventKind::PointerDown && prop(props, "button") == Some("0");
+            let waits = match is_first {
+                true => waits(field, seat, props),
+                // Until it is held
+                false => field.pressed.contains_key(seat) && *kind != EventKind::PointerDown,
+            };
+            return match waits {
+                true => Ok(None),
+                false => self.finger_event(kind, id, seat, props),
+            };
+        }
+        let is_over = !is_pointer || *kind == EventKind::PointerDown;
+        if is_over && field.touch.as_ref().is_some_and(|t| t.is_of(seat)) {
+            self.end_touch(id)?;
+        }
+        Ok(None)
     }
 
     /// Ask for the focus, if that is `needed`, after something in the field was pressed.
@@ -1512,13 +1592,14 @@ impl Daemon {
         };
         Emitter::new(&mut self.out).frame(|em| {
             field.update(em)?;
-            match field.caret_of(seat).filter(|_| !has_left) {
+            match field.in_sight(seat).filter(|_| !has_left) {
                 Some((id, index)) => {
                     em.message("reveal", &id, &[Prop::val("index", index.to_string())])
                 }
                 None => Ok(()),
             }
         })?;
+        self.show_touch(id)?;
         self.save(id)?;
         self.tell_format(id, seat)?;
         if !has_left {

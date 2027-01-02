@@ -14,6 +14,10 @@ msgstr "Nenhuma Sugestão Encontrada"
 msgid "Learn Spelling"
 msgstr "Aprender Ortografia"
 
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "Mais"
+
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"

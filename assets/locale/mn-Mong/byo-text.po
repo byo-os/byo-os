@@ -14,6 +14,10 @@ msgstr "ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠯ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 msgid "Learn Spelling"
 msgstr "ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ᠎ᠶᠢ ᠰᠤᠷᠬᠤ"
 
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ"
+
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"

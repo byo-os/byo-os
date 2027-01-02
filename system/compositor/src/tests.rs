@@ -2714,6 +2714,53 @@ fn text_hit_finds_the_character_in_the_closest_line() {
 }
 
 #[test]
+fn views_stay_at_a_caret() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a:s width=100 height=60 class=\"flex-col overflow-y-scroll\" {
+            +view a:one class=\"shrink-0 h-10\"
+            +text a:t class=shrink-0 content=mmméé
+            +view a:more class=\"shrink-0 h-[500px]\"
+        }
+        +view a:g class=absolute left=-4 top=2 width=8 height=8 at-text=t at-index=2 { +view a:k width=8 height=8 }
+        +view b:g class=absolute width=8 height=8 at-text=a:t",
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let ask = |app: &mut App, what: &str| {
+        queue(app, what);
+        app.update();
+        let out = output.take();
+        ["x", "y", "height"].map(|name| value(&out, name))
+    };
+    let [x, y, height] = ask(&mut app, "?measure 0 a:t index=2");
+    assert!(x > 5.0, "{x}");
+    let close = |a: f32, b: f32| (a - b).abs() < 0.3;
+    // Also what is in it, and all in the same frame
+    for id in ["a:g", "a:k"] {
+        let [at_x, at_y, _] = ask(&mut app, &format!("?measure 0 {id}"));
+        assert!(
+            close(at_x, x - 4.0) && close(at_y, y + height + 2.0),
+            "{at_x} {at_y}"
+        );
+    }
+    let [moved, ..] = ask(&mut app, "@view a:g at-index=3 ?measure 0 a:g");
+    assert!(moved > x - 3.0, "{moved}");
+    // Nobody finds out with this where the text of others is.
+    assert!(ask(&mut app, "?measure 0 b:g")[0] < -1e5);
+    // It goes along if that is scrolled, and is gone if nobody sees the caret.
+    let [_, at_y, _] = ask(&mut app, "@view a:s scroll-y=20 ?measure 0 a:g");
+    assert!(close(at_y, y + height - 18.0), "{at_y}");
+    ask(&mut app, "@view a:s scroll-y=200 ?measure 0 a:g");
+    assert!(ask(&mut app, "?measure 0 a:g")[0] < -1e5);
+    let [back, ..] = ask(&mut app, "@view a:g ~at-text ?measure 0 a:g");
+    assert!(close(back, -4.0), "{back}");
+}
+
+#[test]
 fn text_that_is_cut_off() {
     let (mut app, output) = app_with_output();
     send(
@@ -5056,6 +5103,37 @@ fn the_mouse_is_a_finger_on_a_phone() {
     mouse(&mut app, 100.0, 50.0, None);
     mouse(&mut app, 100.0, 20.0, None);
     assert_eq!(scrolled(&app, "list"), 30.0);
+}
+
+#[test]
+fn only_a_window_that_stands_for_a_phone_has_such_fingers() {
+    use ButtonState::{Pressed, Released};
+    use bevy::window::{MonitorSelection, WindowMode};
+    let real = WindowMode::BorderlessFullscreen(MonitorSelection::Current);
+    for (mode, is_finger) in [(WindowMode::Windowed, true), (real, false)] {
+        let (mut app, output) = list_for_fingers();
+        let world = app.world_mut();
+        let mut windows = world.query_filtered::<&mut Window, With<PrimaryWindow>>();
+        windows.single_mut(world).unwrap().mode = mode;
+        send(
+            &mut app,
+            "+appearance a device=phone
+             +view b class=absolute left=300 width=100 height=100 events=\"pointerdown,pointerup\"",
+        );
+        mouse(&mut app, 350.0, 50.0, None);
+        mouse(&mut app, 350.0, 50.0, Some((MouseButton::Left, Pressed)));
+        mouse(&mut app, 350.0, 50.0, Some((MouseButton::Left, Released)));
+        // It isn't clear at once what a finger wants.
+        app.update();
+        let sent = output.take_now();
+        assert!(sent.contains("!pointerdown"), "{sent}");
+        assert_eq!(sent.contains("pointer-type=touch"), is_finger, "{sent}");
+        // A mouse that is connected to a real one selects and drags as anywhere else.
+        mouse(&mut app, 100.0, 90.0, Some((MouseButton::Left, Pressed)));
+        mouse(&mut app, 100.0, 50.0, None);
+        mouse(&mut app, 100.0, 20.0, None);
+        assert_eq!(scrolled(&app, "list") > 0.0, is_finger);
+    }
 }
 
 #[test]

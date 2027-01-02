@@ -51,6 +51,22 @@ Some apps show their sections as tabs at the bottom. To change this, open [Apps]
 
 The keyboard appears when you select a text field. See [Keyboard shortcuts](help:keyboard). To change its layout or size, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.
 
+## Select and edit text
+
+This works wherever you type, also with a touchscreen on a computer.
+
+| To | Do this |
+|---|---|
+| Move the cursor | Tap where you want it, or slide your finger sideways anywhere in the text |
+| Select a word | Tap twice, or touch and hold it |
+| Select a sentence, a paragraph or everything | Tap three, four or five times |
+| Select more words | Keep your finger on the screen after the last tap, and slide |
+| Change what is selected | Drag the handles at both ends. You can move both at the same time |
+| Select from the cursor | While you move the cursor with one finger, tap with another one. Tap again to stop |
+| Cut, copy or paste | Tap the selected text or the cursor. Press “…” for more commands |
+
+While you move the cursor or a handle, a magnifying glass shows the text below your finger. To select more than what fits, drag to the edge of the field.
+
 ## Turn the phone
 
 When you hold the phone sideways, everything on the screen turns with it. To keep it as it is, pull down from the right of the status bar, and turn off Rotate. If your device has no sensor for this, choose Landscape there.
