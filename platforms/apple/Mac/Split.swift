@@ -217,9 +217,9 @@ private struct SplitPanes: NSViewControllerRepresentable {
     let all: CGFloat = splitView.bounds.width
     guard isNewWidth, !isClosed, !sideItem.isCollapsed, all > width else { return }
     isNewWidth = false
-    // The first one of them is at the right if lines begin there.
-    let other: CGFloat = all - width - splitView.dividerThickness
-    splitView.setPosition(isRight != isTurned ? other : width, ofDividerAt: 0)
+    // AppKit counts from where lines begin.
+    let place: CGFloat = isRight ? all - width - splitView.dividerThickness : width
+    splitView.setPosition(place, ofDividerAt: 0)
   }
 
   override func viewDidLayout() {
