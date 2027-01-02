@@ -7,11 +7,11 @@ use byo_kit::alert::Alert;
 use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form;
-use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
+use byo_kit::{formats, help};
 use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, App, Ask, Kind, Row, Running, Sheet};
@@ -292,7 +292,7 @@ fn stage(app: &App) -> Vec<Part> {
     all.extend(app.working_on(&disk.id).map(|(id, r)| progress(id, r)));
     if let Some(plan) = &app.plan {
         all.push(head(disk, None));
-        all.extend(planning(plan, app.part));
+        all.extend(planning(plan, app.part, app.opener.is_some()));
         return all;
     }
     let volume = app.volume();
@@ -599,7 +599,7 @@ fn button(id: &str, label: &str, variant: &str, can: bool, page: &mut Page) {
     page.put("button", id, &props);
 }
 
-fn planning(plan: &Plan, chosen: Option<usize>) -> Vec<Part> {
+fn planning(plan: &Plan, chosen: Option<usize>, has_help: bool) -> Vec<Part> {
     let disk = plan.preview();
     let mut all: Vec<_> = shares(disk, Some(chosen)).into_iter().collect();
     let parts = disk.parts();
@@ -629,7 +629,10 @@ fn planning(plan: &Plan, chosen: Option<usize>) -> Vec<Part> {
     }
     let has_changes = !plan.changes.is_empty();
     all.push(Part::new("view", "plan-buttons", |id, page| {
-        page.view(id, "w-full shrink-0 flex-row gap-2", |page| {
+        page.view(id, "w-full shrink-0 flex-row items-center gap-2", |page| {
+            if has_help {
+                help::button("plan-help", "help:disk-utility#change-partitions", page);
+            }
             button(
                 "do-plan-undo",
                 tr!("Undo Last Change"),
@@ -788,7 +791,12 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
         Kind::Erase { .. } => tr!("Continue"),
         Kind::Add { .. } => tr!("Add"),
     };
+    let page = match &sheet.kind {
+        Kind::Erase { .. } => "help:disk-utility#erase-a-usb-drive",
+        Kind::Add { .. } => "help:disk-utility#change-partitions",
+    };
     let actions = Actions::new()
+        .when(app.opener.is_some(), |all| all.help("sheet-help", page))
         .cancel("sheet-cancel", tr!("Cancel"))
         .confirm("sheet-yes", yes);
     vec![Dialog::new("sheet-dialog", &title, actions).part(all)]

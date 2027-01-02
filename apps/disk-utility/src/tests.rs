@@ -383,3 +383,16 @@ fn how_small_a_partition_can_be() {
     assert!(t.app.problem.contains("damaged"), "{}", t.app.problem);
     assert!(t.app.measured.is_none());
 }
+
+#[test]
+fn a_page_of_help() {
+    let mut t = Test::new();
+    t.send("!select 0 list selected=4");
+    lacks(&t.send("!press 0 do-erase"), "+help-button");
+    t.send("!press 1 sheet-cancel +opener a:opener");
+    has(&t.send("!press 2 do-erase"), "+help-button sheet-help");
+    let out = t.send("!press 0 sheet-help url=\"help:disk-utility#erase-a-usb-drive\"");
+    has(&out, "a:opener url=\"help:disk-utility#erase-a-usb-drive\"");
+    t.send("!press 3 sheet-cancel");
+    has(&t.send("!press 4 do-partition"), "+help-button plan-help");
+}
