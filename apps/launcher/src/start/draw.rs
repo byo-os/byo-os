@@ -9,7 +9,7 @@ use byo_kit::{tr, trc};
 
 use super::board::At;
 use super::{Entry, Line, Style};
-use crate::draw::{self, PANEL, Row};
+use crate::draw::{self, BANDS, PANEL, Row};
 use crate::home::pages::Tile;
 use crate::place::Side;
 use crate::{Does, Found, Launcher, local, text};
@@ -162,8 +162,9 @@ fn menu(launcher: &Launcher, page: &mut Page) {
         views(page);
     });
     page.view("start-body", "w-full flex-1 min-h-0 flex-row", |page| {
-        let class = "w-44 shrink-0 h-full max-sm:hidden";
-        page.scroll("side", class, "flex-col gap-0.5 px-3", |_| ());
+        let class = "flow-normal w-44 shrink-0 h-full max-sm:hidden";
+        let inside = format!("flex-col gap-0.5 px-3 {BANDS}");
+        page.scroll("side", class, &inside, |_| ());
         let class = "flex-1 min-w-0 h-full flex-col skin-launcher-main";
         page.view("start-main", class, |page| {
             results(page);
@@ -224,8 +225,8 @@ fn two_columns(launcher: &Launcher, page: &mut Page) {
             });
             page.view("rows", "hidden", |_| ());
         });
-        let inside = "flex-col gap-0.5 p-2 skin-launcher-side";
-        page.scroll("side", "w-40 shrink-0 h-full", inside, |_| ());
+        let inside = format!("flex-col gap-0.5 p-2 skin-launcher-side {BANDS}");
+        page.scroll("side", "flow-normal w-40 shrink-0 h-full", &inside, |_| ());
     });
     search_and_power(launcher, page);
 }

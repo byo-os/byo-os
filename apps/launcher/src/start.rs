@@ -7,7 +7,7 @@ mod grid;
 
 use byo::Prop;
 use byo_kit::letters;
-use byo_kit::mirror;
+use byo_kit::mirror::{self, Writing};
 use byo_kit::out::val;
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -73,9 +73,68 @@ struct Stops {
     rows: Vec<String>,
     side: Vec<String>,
     is_side_left: bool,
+    /// Where each band of those next to them begins, if they are in some. Then all lines go from top to bottom.
+    bands: Vec<usize>,
 }
 
 impl Stops {
+    /// Put what is next to them in bands. `groups` are how many belong together, and `columns` how many a band has space for.
+    fn in_bands(&mut self, groups: &[usize], columns: usize) {
+        let mut first = 0;
+        for count in groups {
+            self.bands.extend((first..first + count).step_by(columns));
+            first += count;
+        }
+    }
+
+    /// The same for lines that go from top to bottom. `key` is as if they didn't, as for pinned apps: the next row is at the
+    /// right. Those at the side are still at the side, in bands below each other.
+    fn step_turned(&self, from: Option<Cursor>, key: &str) -> Option<Cursor> {
+        let to_side = match self.is_side_left {
+            true => "ArrowUp",
+            false => "ArrowDown",
+        };
+        match from {
+            Some(Cursor::Side(at)) => {
+                let band = self.bands.iter().rposition(|b| *b <= at).unwrap_or(0);
+                let first = |band: usize| self.bands.get(band).copied().unwrap_or(self.side.len());
+                let column = at - first(band);
+                let in_band = |to: usize| {
+                    let last = first(to + 1).saturating_sub(1);
+                    Some(Cursor::Side((first(to) + column).min(last)))
+                };
+                match key {
+                    "ArrowRight" if band + 1 < self.bands.len() => in_band(band + 1),
+                    "ArrowRight" => from,
+                    // Above them is the field.
+                    "ArrowLeft" => band.checked_sub(1).and_then(in_band),
+                    "ArrowDown" if at + 1 < first(band + 1) => Some(Cursor::Side(at + 1)),
+                    "ArrowUp" if at > first(band) => Some(Cursor::Side(at - 1)),
+                    key if key == to_side => from,
+                    _ => (self.tiles + self.rows.len() > 0)
+                        .then_some(Cursor::Main(0))
+                        .or(from),
+                }
+            }
+            Some(Cursor::Main(at)) => {
+                let to = match (self.step(from, key), key) {
+                    // The field is above all columns, and the side isn't.
+                    (_, "ArrowLeft") if at >= self.tiles || at % self.columns.max(1) == 0 => None,
+                    (None, _) => from,
+                    (Some(Cursor::Side(_)), _) => from,
+                    (to, _) => to,
+                };
+                let side = (!self.side.is_empty()).then_some(Cursor::Side(0));
+                if to == from && key == to_side {
+                    side.or(from)
+                } else {
+                    to
+                }
+            }
+            None => self.step(from, key),
+        }
+    }
+
     /// Where an arrow key leads. Nothing is the field to search in.
     fn step(&self, from: Option<Cursor>, key: &str) -> Option<Cursor> {
         let count = self.tiles + self.rows.len();
@@ -510,6 +569,12 @@ impl Launcher {
         self.start.menu_from = self.pressed.clone();
     }
 
+    /// Whether lines go from top to bottom
+    fn is_vertical(&self) -> bool {
+        let look = self.tree.objects_of_type("appearance").pop();
+        look.is_some_and(|l| text(l, "direction") == "vertical")
+    }
+
     // -- The keyboard -----------------------------------------------------------------------------
 
     /// The rows next to pinned apps, or below them, depending on the style
@@ -546,6 +611,16 @@ impl Launcher {
             }
             Style::List | Style::FullScreen => {}
         }
+        if self.is_vertical() && !stops.side.is_empty() {
+            let (count, places) = (stops.side.len(), self.places.len());
+            let (groups, space) = match self.start.style {
+                Style::Menu => ([2, count - 2 - places, places], 176.0 - 24.0),
+                _ => ([places, count - places, 0], 160.0 - 16.0),
+            };
+            // There is no space after the last one.
+            let columns = ((space + 2.0) / crate::draw::IN_BAND) as usize;
+            stops.in_bands(&groups, columns);
+        }
         stops
     }
 
@@ -571,8 +646,14 @@ impl Launcher {
             return None;
         }
         let is_all = self.start.is_all;
+        let is_around = self.is_vertical() && !mirror::is_turned(props);
         let props = &*mirror::event(props);
-        match get(props, "key").unwrap_or_default() {
+        let mut key = get(props, "key").unwrap_or_default();
+        // It is about all of the menu, which isn't turned, but the apps and rows that it goes through are.
+        if is_around && self.start.cursor.is_some() {
+            key = Writing::VerticalLr.key(key);
+        }
+        match key {
             "Escape" if self.start.menu.folder.is_some() => {
                 self.close_pins_folder(At::Menu);
                 self.start.cursor = None;
@@ -632,7 +713,10 @@ impl Launcher {
     fn move_cursor(&mut self, key: &str, seat: Option<&str>) {
         let stops = self.stops();
         let old = self.start.cursor;
-        let mut new = stops.step(old, key);
+        let mut new = match stops.bands.is_empty() {
+            true => stops.step(old, key),
+            false => stops.step_turned(old, key),
+        };
         // At the edge of a page, the next one follows, in the same row.
         let columns = stops.columns.max(1);
         if let Some(Cursor::Main(at)) = old.filter(|_| new == old)

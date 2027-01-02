@@ -192,6 +192,23 @@ fn with_the_keyboard() {
 }
 
 #[test]
+fn with_the_keyboard_if_lines_go_down() {
+    let mut t = start();
+    t.send("+appearance s:look direction=vertical");
+    t.open();
+    let key = |key: &str| format!("!keydown 0 screen key={key} seat=c:s");
+    has(&t.send(&key("ArrowDown")), ".focus pins seat=c:s");
+    // The next one is below it.
+    t.send(&key("ArrowDown"));
+    has(&t.send(&key("Enter")), "?launch 0 apps:b");
+    t.open();
+    t.send(&key("ArrowDown"));
+    let out = t.send(&key("ArrowLeft"));
+    has(&out, ".reveal kind-pinned");
+    has(&t.send(&key("ArrowUp")), ".focus query seat=c:s");
+}
+
+#[test]
 fn where_arrow_keys_lead() {
     let stops = Stops {
         tiles: 7,
@@ -199,6 +216,7 @@ fn where_arrow_keys_lead() {
         rows: vec!["row".into(), "other".into()],
         side: vec!["side".into()],
         is_side_left: true,
+        ..Stops::default()
     };
     let main = |at| Some(Cursor::Main(at));
     let side = Some(Cursor::Side(0));
@@ -214,6 +232,36 @@ fn where_arrow_keys_lead() {
     assert_eq!(stops.step(main(4), "ArrowRight"), main(4));
     assert_eq!(stops.step(side, "ArrowRight"), main(0));
     assert_eq!(stops.step(side, "ArrowLeft"), side);
+}
+
+#[test]
+fn where_arrow_keys_lead_in_bands() {
+    let mut stops = Stops {
+        tiles: 7,
+        columns: 5,
+        side: (0..8).map(|i| format!("side-{i}")).collect(),
+        is_side_left: true,
+        ..Stops::default()
+    };
+    // Two, then five in two bands, and one
+    stops.in_bands(&[2, 5, 1], 4);
+    assert_eq!(stops.bands, [0, 2, 6, 7]);
+    let main = |at| Some(Cursor::Main(at));
+    let side = |at| Some(Cursor::Side(at));
+    // All is as if lines weren't turned, so → is down on the screen.
+    assert_eq!(stops.step_turned(side(0), "ArrowDown"), side(1));
+    assert_eq!(stops.step_turned(side(1), "ArrowDown"), main(0));
+    assert_eq!(stops.step_turned(side(1), "ArrowRight"), side(3));
+    assert_eq!(stops.step_turned(side(5), "ArrowRight"), side(6));
+    assert_eq!(stops.step_turned(side(7), "ArrowRight"), side(7));
+    assert_eq!(stops.step_turned(side(6), "ArrowLeft"), side(2));
+    assert_eq!(stops.step_turned(side(1), "ArrowLeft"), None);
+    assert_eq!(stops.step_turned(side(2), "ArrowUp"), side(2));
+    assert_eq!(stops.step_turned(main(3), "ArrowUp"), side(0));
+    assert_eq!(stops.step_turned(main(5), "ArrowUp"), main(0));
+    assert_eq!(stops.step_turned(main(5), "ArrowLeft"), None);
+    assert_eq!(stops.step_turned(main(5), "ArrowDown"), main(5));
+    assert_eq!(stops.step_turned(main(0), "ArrowRight"), main(1));
 }
 
 #[test]
