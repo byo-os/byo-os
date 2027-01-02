@@ -281,6 +281,100 @@ msgstr "Modo"
 msgid "Image"
 msgstr "Imagem"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "Ver e usar {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "Ver {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Ver e usar toda a secretária"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Ver toda a secretária"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Organizar janelas"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Ver que janelas estão abertas"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Apps abertas"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Ler as definições"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "Alterar as definições em “{domain}”"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Desenhar no ecrã"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "Trazer “{window}” para a frente"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "Maximizar “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "Restaurar o tamanho de “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "Colocar “{window}” em mosaico ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "Colocar “{window}” em ecrã completo"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "Minimizar “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "Mover “{window}” para outra secretária ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "Mover “{window}” para outro ecrã ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "Fechar “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "Abrir {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "Alterar a definição “{key}” em “{domain}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Predefinição"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Não foi possível anular a alteração"
+
 #~ msgid "Input"
 #~ msgstr "Entrada"
 

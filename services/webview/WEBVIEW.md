@@ -155,6 +155,21 @@ they send, and `spelling.rs` the dictionaries.
 `?text-context` also says what is `selected`. If nothing can be typed there, there is `error=read-only` as well, so input methods leave it alone,
 but dictionaries can use it.
 
+## What is on a page
+
+A page is a picture for everyone else. Its view has the flag `page-contents`, and says what is on it if it is asked, also in the browser:
+
+```
+?page-contents 0 webview:page-1
+.page-contents 0 nodes='[{"id":5,"level":0,"role":"link","name":"More","url":"https://…","state":"focused"}]'
+?page-contents 1 webview:page-1 node=5 reveal
+.page-contents 1 x=10.0 y=250.0 width=80.0 height=20.0
+```
+
+The first is a list in JSON from what the engine has for screen readers, without what is in fields for passwords. With `more`, there is more than fits. The second says where one thing is, in
+pixels of the view, and scrolls to it before with `reveal`. Only programs with the profile `computer-use` may ask, such as the tools for agents. All of it is from the
+website, so it is only data. [`contents.rs`](src/contents.rs) reads it, with the layout in `engine/tree.schema`, which has to be looked at for each new version of the engine.
+
 ## Documents of others
 
 Mail and the like comes from people who may want something bad. With `untrusted`, a page has no scripts, no network, and can't lead

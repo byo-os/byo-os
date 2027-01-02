@@ -280,3 +280,97 @@ msgstr "ᠵᠠᠭᠪᠤᠷ"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "ᠵᠢᠷᠤᠭ"
+
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr ""
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr ""

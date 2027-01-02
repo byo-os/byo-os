@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠠᠵᠢᠯ᠎ᠢᠶᠠᠨ ᠳᠠᠭᠤᠰᠭᠠᠬᠤ ᠡᠰᠡᠪᠡᠯ ᠬᠠᠷᠢᠭᠤ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠡᠭᠦᠨ᠎ᠦ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠣᠯ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "ᠭᠠᠳᠠᠭᠠᠳᠤ ᠦᠵᠡᠮᠵᠢ᠄ ᠭᠦᠨ ᠥᠩᠭᠡ ᠡᠰᠡᠪᠡᠯ ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ᠃"
 
@@ -1902,6 +1922,10 @@ msgstr "《ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠦᠭᠡ》 ᠭᠡᠬᠦ ᠳᠡᠯᠭ
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "《ᠵᠢᠷᠤᠭ》 ᠭᠡᠬᠦ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

@@ -291,6 +291,18 @@ fn what_fields_are_for() {
 }
 
 #[test]
+fn what_is_on_a_page() {
+    let (mut test, run) = Test::with("url=\"https://a.org/\"");
+    test.send("?page-contents 7 webview:page-1");
+    test.got("view_request_accessibility_tree");
+    let tree = || record! { view_id: PAGE, sequence: 1u64 };
+    let shown = test.hear(run, "view_accessibility_tree_received", tree());
+    assert!(shown.contains(".page-contents 7 error=failed"), "{shown}");
+    let shown = test.hear(run, "view_accessibility_tree_received", tree());
+    assert!(!shown.contains("page-contents"), "{shown}");
+}
+
+#[test]
 fn what_is_selected() {
     let (mut test, run) = Test::with("url=\"https://a.org/\"");
     test.send(TOOLS);

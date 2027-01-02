@@ -1,5 +1,5 @@
 //! What works with language models: the sessions of agents, which `byo-agents` shows, and writing tools for the
-//! text that someone has selected. See `ASSISTANT.md`.
+//! text that someone has selected. Agents also get tools for this computer from here. See `ASSISTANT.md`.
 
 mod agent;
 mod engines;
@@ -8,6 +8,7 @@ mod panel;
 mod prompts;
 mod provider;
 mod sessions;
+mod tools;
 mod web;
 mod writing;
 
@@ -25,6 +26,7 @@ use byo_kit::props::get;
 
 use provider::{Job, Progress};
 use sessions::Sessions;
+use tools::{Doing, ToMain, Tools, host};
 use web::Curl;
 use writing::Writing;
 
@@ -36,6 +38,8 @@ enum Input {
     Happening(Happening),
     /// What comes from a job with that number
     Progress(u64, Progress),
+    /// Something that a tool of an agent needs
+    Do(Doing),
     End,
 }
 
@@ -43,6 +47,7 @@ struct Assistant {
     out: SharedOut,
     sessions: Sessions,
     writing: Writing,
+    tools: Tools,
     is_ending: bool,
 }
 
@@ -66,7 +71,11 @@ fn local(id: &str) -> &str {
 impl Assistant {
     fn input(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                self.tools.observed(&commands);
+                commands.into_iter().for_each(|c| self.command(c));
+            }
+            Input::Do(doing) => doing(&mut self.sessions.engine, &mut self.tools),
             Input::Happening(what) => self.sessions.hear(what),
             Input::Progress(job, progress) => self.writing.hear(job, progress),
             Input::End => self.is_ending = true,
@@ -111,7 +120,9 @@ impl Assistant {
                     // Whether this still runs
                     "ping" => true,
                     _ => {
-                        let found = self.sessions.event(kind, id, &props);
+                        let engine = &mut self.sessions.engine;
+                        let found = self.tools.event(kind, id, &props, engine);
+                        let found = found.or_else(|| self.sessions.event(kind, id, &props));
                         let found = found.or_else(|| self.writing.event(kind, id, &props));
                         found.unwrap_or(false)
                     }
@@ -119,6 +130,7 @@ impl Assistant {
                 let answer = [val("handled", is_handled.to_string())];
                 self.out.batch(|em| em.ack(kind, seq, &answer));
             }
+            Command::Response { seq, props, .. } if self.tools.answered(seq, &props) => {}
             Command::Response {
                 kind, seq, props, ..
             } if kind.as_str() == "measure" => self.writing.measured(seq, &props),
@@ -146,6 +158,10 @@ impl Assistant {
 
     /// What has to be done after something has happened
     fn tick(&mut self) {
+        if let Some(blocked) = self.sessions.take_blocked() {
+            self.tools.set_blocked(&blocked);
+        }
+        self.tools.tick(&mut self.sessions.engine);
         self.sessions.tick();
         self.writing.draw();
     }
@@ -153,19 +169,36 @@ impl Assistant {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(server) = host::asked_for(&args) {
+        // An agent has started this for its tools.
+        if let Err(e) = host::bridge(server) {
+            tracing::error!("there are no tools: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
     let (sender, inputs) = mpsc::channel();
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "assistant".into());
     let out = SharedOut::new(io::stdout());
     let happens = sender.clone();
     let tell = Arc::new(move |what| happens.send(Input::Happening(what)).is_ok());
     let jobs = sender.clone();
+    let does = sender.clone();
+    let to_main: ToMain = Arc::new(move |doing| does.send(Input::Do(doing)).is_ok());
     let begin = Box::new(move |job| start(&jobs, job));
     let mut assistant = Assistant {
         sessions: Sessions::new(out.clone(), tell, Store::folder()),
         writing: Writing::new(out.clone(), client, begin),
+        tools: Tools::new(out.clone(), to_main.clone()),
         out,
         is_ending: false,
     };
+    let servers = host::listen(to_main)
+        .inspect_err(|e| tracing::warn!("agents can't have tools: {e}"))
+        .ok();
+    let socket = servers.as_ref().map(|s| s.socket.clone());
+    assistant.sessions.set_servers(servers);
     assistant.sessions.begin();
     assistant.writing.agents = assistant.sessions.agents().to_vec();
     assistant.writing.begin();
@@ -199,6 +232,10 @@ fn main() {
             is_new = false;
         }
     }
+    if let Some(socket) = socket {
+        host::forget(&socket);
+    }
+    assistant.tools.end();
     assistant.writing.end();
     assistant.sessions.end();
 }

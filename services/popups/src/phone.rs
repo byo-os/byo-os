@@ -260,6 +260,7 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
         val("opacity", format!("{:.2}", bar.share)),
         val("transition", moves),
     ];
+    props.push(open.whose());
     props.extend(popups.device_of(open));
     page.put_with("view", &id, &props, |page| {
         for (i, item) in popups.items(level).into_iter().enumerate() {

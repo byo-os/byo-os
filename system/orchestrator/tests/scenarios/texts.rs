@@ -186,3 +186,39 @@ async fn events_have_texts() {
     let seen = drain(&mut t.ctl);
     assert!(seen.contains("text=Salvar"), "{seen}");
 }
+
+/// A program can ask its own catalog for a text, without a `t`. Nobody else can, as the daemon doesn't know who asks.
+#[tokio::test]
+async fn a_catalog_can_be_asked() {
+    use byo_orchestrator::firewall::{Firewall, Profiles};
+
+    let mut t = setup(true).await;
+    t.send(TEXTS, "#claim catalog #handle catalog?text").await;
+    let (notes, other) = (10, 11);
+    let mut heard = Vec::new();
+    for (process, name) in [(notes, "notes"), (other, "other")] {
+        let (mut process, rx) = mock_process(process, name);
+        let rules = Firewall::built_in();
+        process.access = rules.access(name, &[], &Profiles::None).unwrap();
+        t.router.add_process(process);
+        heard.push(rx);
+    }
+
+    // It waits until the catalog was read.
+    let ask = "+catalog main ?text 3 main message=Save language=ja";
+    t.send(notes, ask).await;
+    let first = drain(&mut t.texts);
+    assert!(first.contains("?expand 0 notes:main"), "{first}");
+    t.send(TEXTS, ".expand 0 {}").await;
+    let all = first + &drain(&mut t.texts);
+    let asked = "?text 0 notes:main message=Save language=ja";
+    assert!(all.contains(asked), "{all}");
+    t.send(TEXTS, ".text 0 text=保存 language=ja").await;
+    let answer = drain(&mut heard[0]);
+    assert!(answer.contains(".text 3 text=保存 language=ja"), "{answer}");
+
+    t.send(other, "?text 0 notes:main message=Save").await;
+    assert!(!drain(&mut t.texts).contains("?text"));
+    let answer = drain(&mut heard[1]);
+    assert!(answer.contains(".text 0 error="), "{answer}");
+}

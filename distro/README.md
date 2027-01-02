@@ -74,7 +74,8 @@ byo-os.nixosModules.default
 ```
 
 `withoutComponents` leaves out programs of others, `settings` makes files for `/etc/byo-os/system.d`, and `user` logs someone in at the start. The installer writes
-an ordinary configuration into `/etc/nixos` and runs `nixos-install`, which needs the internet. What has no package, such as the engine of the browser, is
+an ordinary configuration into `/etc/nixos` and runs `nixos-install`, which needs the internet. It uses GRUB, and not systemd-boot, as that replaces the
+fallback boot loader of another system on the same disk. What has no package, such as the engine of the browser, is
 downloaded in Settings > Components. The names and the logo are also from `brand.conf`, except for the version, which is that of NixOS.
 
 ## Your own
@@ -105,7 +106,7 @@ Only in virtual machines so far, never on a real computer. “Works” means: in
 | | Ubuntu | Arch | NixOS |
 |---|---|---|---|
 | UEFI, free space, btrfs | works | not yet | not yet |
-| UEFI, free space, encrypted btrfs | works | works | not yet |
+| UEFI, free space, encrypted btrfs | works | works | works |
 | UEFI, whole disk, encrypted btrfs | works | not yet | not yet |
 | UEFI, whole disk, encrypted ext4 | earlier disc | earlier disc | earlier disc |
 | BIOS, free space, ext4 | works | not yet | not yet |

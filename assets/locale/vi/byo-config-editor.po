@@ -484,6 +484,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Hiển thị thông báo khi tác nhân đã xong hoặc cần phản hồi và phiên của tác nhân không hiển thị."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Cho phép tác nhân yêu cầu xem và sử dụng ứng dụng."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Cho phép tác nhân yêu cầu vẽ trên màn hình."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Cho phép tác nhân yêu cầu sắp xếp cửa sổ, mở ứng dụng và thay đổi cài đặt."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Cho phép tác nhân hiển thị cửa sổ riêng."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "ID của các ứng dụng mà tác nhân không bao giờ thấy, phân cách bằng dấu cách."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Giao diện tối hoặc sáng."
 
@@ -1898,6 +1918,10 @@ msgstr "Những gì trình bảo vệ màn hình “Lời nhắn” hiển thị
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "Thư mục chứa hình ảnh cho trình bảo vệ màn hình “Hình ảnh”. Nếu để trống, dùng thư mục hình của bạn."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Những gì bạn đã thay đổi ở trình bảo vệ màn hình, chẳng hạn “pipes.speed=1.5”."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

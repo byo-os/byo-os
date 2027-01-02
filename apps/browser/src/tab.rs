@@ -64,6 +64,8 @@ pub struct Tab {
     pub can_back: bool,
     pub can_forward: bool,
     pub zoom: f64,
+    /// Who wants to know what is on the page, and where one thing in it is
+    pub readers: Vec<(u64, Option<i64>)>,
     pub is_muted: bool,
     pub is_loud: bool,
     /// Where text would go: `InputMethodState`
@@ -113,6 +115,7 @@ impl Tab {
         Self {
             window,
             zoom: 1.0,
+            readers: Vec::new(),
             ..Self::default()
         }
     }

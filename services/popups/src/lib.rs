@@ -124,6 +124,14 @@ struct Drag {
 }
 
 impl Popup {
+    /// What it is for, so that whoever sees what is on the screen knows which app a menu belongs to
+    fn whose(&self) -> Prop {
+        let mut all = vec![self.id.as_str()];
+        all.extend(self.window.as_deref());
+        all.extend(self.at.as_deref());
+        val("for", all.join(" "))
+    }
+
     /// Back to how it is while nobody uses it
     fn rest(&mut self) {
         self.levels.truncate(1);

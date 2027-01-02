@@ -153,6 +153,30 @@ msgstr "टेक्स्ट उस प्रदाता को भेजा �
 msgid "Text is sent to {name}."
 msgstr "टेक्स्ट {name} को भेजा जाता है।"
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} इस कंप्यूटर का इस्तेमाल कर रहा है"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} ने स्क्रीन पर ड्रॉ किया है"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "ड्रॉइंग मिटाएँ"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "{agent} ने बनाया। आप यहाँ जो डालते हैं, वह उसे भेजा जाता है।"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "मैंने “{title}” में “{name}” दबाया।"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "मैंने “{title}” में “{name}” बदला।"
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "सर्वर के लिए कुंजी ज़रूरी है, जो अभी सपोर्ट नहीं की जाती।"

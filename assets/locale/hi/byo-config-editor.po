@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "जब एजेंट का काम पूरा हो या उसे जवाब चाहिए और उसका सत्र दिख न रहा हो, तब सूचना दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "एजेंट को ऐप देखने और इस्तेमाल करने की अनुमति माँगने दें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "एजेंट को स्क्रीन पर ड्रॉ करने की अनुमति माँगने दें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "एजेंट को विंडो व्यवस्थित करने, ऐप खोलने और सेटिंग्ज़ बदलने की अनुमति माँगने दें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "एजेंट को अपनी विंडो दिखाने दें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "उन ऐप के ID जिन्हें एजेंट कभी नहीं देखते, स्पेस से अलग किए गए।"
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "गहरा या हल्का अपीयरेंस।"
 
@@ -1902,6 +1922,10 @@ msgstr "स्क्रीन सेवर “संदेश” क्या �
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "स्क्रीन सेवर “तस्वीरें” के लिए इमेज वाला फ़ोल्डर। ख़ाली होने पर आपका तस्वीरों का फ़ोल्डर।"
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "स्क्रीन सेवर में आपने जो बदला है, जैसे “pipes.speed=1.5”।"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

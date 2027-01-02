@@ -222,6 +222,8 @@ pub struct View {
     /// How large it is, and how many pixels of the screen are one of ours
     pub space: (f64, f64),
     pub ratio: f64,
+    /// Who wants to know what is on the page, and where one thing in it is
+    pub readers: Vec<(u64, Option<i64>)>,
     /// A place in the page for something that has to be next to it
     pub spot: Option<[f64; 4]>,
     pub is_awake: bool,
@@ -310,6 +312,7 @@ impl View {
             background: None,
             space: (0.0, 0.0),
             ratio: 1.0,
+            readers: Vec::new(),
             spot: None,
             is_awake: false,
             has_dialog: false,
@@ -345,7 +348,6 @@ impl View {
         self.settings.title_bar.filter(|_| is_bare)
     }
 
-    /// How much larger the page is than usual
     /// Where a link of a document goes, as the app means it
     pub fn link_of(&self, url: &str) -> Option<String> {
         match self.settings.html.is_some() && !self.settings.is_untrusted {
@@ -354,6 +356,7 @@ impl View {
         }
     }
 
+    /// How much larger the page is than usual
     pub fn times(&self) -> f64 {
         if self.zoom > 0.1 { self.zoom } else { 1.0 }
     }
@@ -476,6 +479,8 @@ impl View {
             let mut props = vec![
                 val("class", class),
                 flag("focusable"),
+                // `?page-contents` says what is on it.
+                flag("page-contents"),
                 val("cursor", &*self.cursor),
             ];
             let mut input = cards::input(self.takes_text(), cards::purpose(&self.ime));

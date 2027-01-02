@@ -153,6 +153,30 @@ msgstr "ข้อความจะถูกส่งไปยังผู้ใ
 msgid "Text is sent to {name}."
 msgstr "ข้อความจะถูกส่งไปยัง {name}"
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} กำลังใช้คอมพิวเตอร์เครื่องนี้"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} วาดบนหน้าจอแล้ว"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "ล้างภาพวาด"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "สร้างโดย {agent} สิ่งที่คุณป้อนที่นี่จะถูกส่งไปให้เอเจนต์"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "ฉันกด “{name}” ใน “{title}”"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "ฉันเปลี่ยน “{name}” ใน “{title}”"
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "เซิร์ฟเวอร์ต้องใช้คีย์ ซึ่งยังไม่รองรับ"

@@ -7,6 +7,7 @@ pub mod address;
 pub mod asks;
 pub mod bridge;
 pub mod cards;
+pub mod contents;
 pub mod downloads;
 pub mod exchange;
 pub mod extension;

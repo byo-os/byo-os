@@ -11,6 +11,7 @@ use byo_kit::tr;
 
 use super::{ICON, Opened, WebViews, menu};
 use crate::asks::Ask;
+use crate::contents::{self, Tree};
 use crate::exchange::{self};
 use crate::url::Url;
 use crate::view::{Trouble, View};
@@ -270,6 +271,16 @@ impl WebViews {
                 if let Some(here) = self.here(n, &seat) {
                     let all = self.words.selected(&here, value);
                     self.carry_out(n, all, &seat);
+                }
+            }
+            // It also comes without being asked for, once it was.
+            "view_accessibility_tree_received" if !view.readers.is_empty() => {
+                let (readers, zoom) = (std::mem::take(&mut view.readers), view.times());
+                let tree = Tree::read(value);
+                for (seq, node) in readers {
+                    let answer = contents::answer(tree.as_ref(), node, zoom);
+                    self.out
+                        .batch(|em| em.response("page-contents", seq, &answer));
                 }
             }
             "view_favicon_change" => {
