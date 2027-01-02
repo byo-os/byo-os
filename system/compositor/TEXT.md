@@ -115,4 +115,18 @@ it does with `text-start`.
 
 Text with the class `select-none`, such as numbers of lines, is left out of all this.
 
+The answer to `?text-hit` also has the places of the caret and of the whole text in the window, as `caret="x y width height"` and `text="x y width height"`.
+
+### At a caret
+
+A view at the top level can stay next to a character, such as a grip for fingers:
+
+```
++view grip class=absolute left=-10 top=0 width=20 height=20 at-text=name-text at-index=5
+```
+
+`left` and `top` are then from the caret before that character, where its line ends towards the next one: in the middle of the caret at the bottom, or at its left or right in
+[vertical text](VERTICAL.md). `at-upstream` is for the other of two places, as above. It goes along in the same frame if something scrolls or the text
+changes, and isn't there while nobody can see the caret, as it was scrolled away. The text has to be of the same client.
+
 What people type into is a `text-field`, see [`INPUT.md`](INPUT.md#text-fields).

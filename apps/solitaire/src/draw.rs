@@ -454,10 +454,14 @@ pub fn places_of_backs(app: &App, page: &mut Page) {
         "text-sm font-semibold text-fg",
     );
     let at = app.back_index().map_or(String::new(), |i| i.to_string());
+    // Five also fit next to a scroll bar. If lines go from top to bottom, the cards still stand upright.
+    let width = match byo_kit::mirror::is_vertical() {
+        true => "86",
+        false => "80",
+    };
     let grid = [
         val("count", app.backs.len().to_string()),
-        // Five also fit next to a scroll bar.
-        val("item-width", "80"),
+        val("item-width", width),
         val("item-height", ROW.to_string()),
         val("selected", at),
         val("height", height_of_backs(app.backs.len()).to_string()),

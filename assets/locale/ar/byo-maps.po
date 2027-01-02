@@ -22,67 +22,6 @@ msgstr "جارٍ الحصول على الاتجاهات…"
 msgid "Nothing was sent"
 msgstr "لم يُرسل أي شيء"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}، وهو خادم تديره مؤسسة OpenStreetMap"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}، وهو خادم تديره FOSSGIS، وهي جمعية ألمانية لـ OpenStreetMap. يُسجّل الطلبات"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "هل تريد البحث عبر الإنترنت؟"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "هل تريد الحصول على الاتجاهات عبر الإنترنت؟"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "يُرسل \"{text}\" إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "يُرسل \"{text}\" والجزء التقريبي الذي تعرضه من الخريطة إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "يُرسل هذا الموقع الدقيق إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "يُرسل الموقعان الدقيقان للبداية والوجهة إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "لا تُرسل أي أماكن إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-msgstr[1] "يُرسل الموقع الدقيق لمكان واحد إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-msgstr[2] "يُرسل الموقعان الدقيقان للمكانين إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-msgstr[3] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-msgstr[4] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-msgstr[5] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "إذا وافقت، تُرسل عمليات البحث اللاحقة أيضًا إلى هذا الخادم، وكذلك الموقع الدقيق عند استخدام \"ماذا يوجد هنا؟\". يتضمن كل طلب لغاتك، وجزء الخريطة بالدرجات الكاملة، واسم هذا التطبيق، وعنوان IP لجهازك. لا يُرسل أي شيء أثناء الكتابة."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "إذا وافقت، تُرسل أماكن الاتجاهات اللاحقة أيضًا إلى هذا الخادم. يتضمن كل طلب وسيلة تنقلك، واسم هذا التطبيق، وعنوان IP لجهازك. لا تُرسل أسماء الأماكن."
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "بحث"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "الحصول على الاتجاهات"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "إضافة إلى المفضلة"
@@ -137,6 +76,10 @@ msgstr "المباني"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "التسميات"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "الحصول على الاتجاهات"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -300,10 +243,6 @@ msgid "End Navigation"
 msgstr "إنهاء الملاحة"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "البوصلة"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "ماذا يوجد هنا؟"
 
@@ -339,66 +278,6 @@ msgstr "أرسل الخادم استجابة غير صالحة"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "تعذر حفظ أماكنك"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} قدم"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} م"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} ميل"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} كم"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} د"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} س"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} س {minutes} د"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "لا يمكن الوصول إلى خادم الخرائط"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "خادم الخرائط مشغول"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "رفض خادم الخرائط وصول هذا التطبيق"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "موقعك غير متوفر لهذا التطبيق على هذا النظام"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "تعذر تحديد موقعك"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "لا يُسمح لهذا التطبيق باستخدام موقعك"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "يتطلب تحديد موقعك GeoClue، وهو غير مثبت أو لا يعمل"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "الخريطة القياسية غير متوفرة، لذا تظهر الخريطة الكلاسيكية"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -501,171 +380,6 @@ msgstr "الاتجاهات عبر الإنترنت"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "يرسل المواقع الدقيقة إلى خادم"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "مطار"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "مهبط طائرات"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "محطة"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "محطة حافلات"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "عبّارة"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "مستشفى"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "متحف"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "قلعة"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "نصب تذكاري"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "معلم سياحي"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "نقطة مشاهدة"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "ملعب رياضي"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "مسرح"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "جبل"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "موقف حافلات"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "موقف ترام"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "مكتبة"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "مبنى حكومي"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "دار عبادة"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "مدرسة"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "شرطة"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "محطة إطفاء"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "صيدلية"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "طبيب"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "سينما"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "معرض فني"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "فندق"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "مطعم"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "مقهى"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "حانة"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "بقالة"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "متجر"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "مكتب بريد"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "بنك"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "محطة وقود"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "موقف سيارات"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "رياضة"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "سباحة"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "ملعب أطفال"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -940,29 +654,232 @@ msgstr "لم يُعثر على مسار"
 msgid "The route is too long for the server"
 msgstr "المسار أطول مما يقبله الخادم"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "عنوان الخادم غير مشفر"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}، وهو خادم تديره مؤسسة OpenStreetMap"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "لا يمكن الوصول إلى الخادم"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}، وهو خادم تديره FOSSGIS، وهي جمعية ألمانية لـ OpenStreetMap. يُسجّل الطلبات"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "لم يعد الخادم موجودًا على هذا العنوان"
+#~ msgid "Search online?"
+#~ msgstr "هل تريد البحث عبر الإنترنت؟"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "رفض الخادم وصول هذا التطبيق"
+#~ msgid "Get directions online?"
+#~ msgstr "هل تريد الحصول على الاتجاهات عبر الإنترنت؟"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "الخادم مشغول. أعد المحاولة لاحقًا."
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "يُرسل \"{text}\" إلى {server}. لا يُرسل أي شيء إلى أن توافق."
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "أبلغ الخادم عن خطأ ({status})"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "يُرسل \"{text}\" والجزء التقريبي الذي تعرضه من الخريطة إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "يُرسل هذا الموقع الدقيق إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "يُرسل الموقعان الدقيقان للبداية والوجهة إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "لا تُرسل أي أماكن إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+#~ msgstr[1] "يُرسل الموقع الدقيق لمكان واحد إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+#~ msgstr[2] "يُرسل الموقعان الدقيقان للمكانين إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+#~ msgstr[3] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+#~ msgstr[4] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+#~ msgstr[5] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "إذا وافقت، تُرسل عمليات البحث اللاحقة أيضًا إلى هذا الخادم، وكذلك الموقع الدقيق عند استخدام \"ماذا يوجد هنا؟\". يتضمن كل طلب لغاتك، وجزء الخريطة بالدرجات الكاملة، واسم هذا التطبيق، وعنوان IP لجهازك. لا يُرسل أي شيء أثناء الكتابة."
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "إذا وافقت، تُرسل أماكن الاتجاهات اللاحقة أيضًا إلى هذا الخادم. يتضمن كل طلب وسيلة تنقلك، واسم هذا التطبيق، وعنوان IP لجهازك. لا تُرسل أسماء الأماكن."
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "بحث"
+
+#~ msgid "Compass"
+#~ msgstr "البوصلة"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} قدم"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} م"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} ميل"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} كم"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} د"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} س"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} س {minutes} د"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "لا يمكن الوصول إلى خادم الخرائط"
+
+#~ msgid "The map server is busy"
+#~ msgstr "خادم الخرائط مشغول"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "رفض خادم الخرائط وصول هذا التطبيق"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "موقعك غير متوفر لهذا التطبيق على هذا النظام"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "تعذر تحديد موقعك"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "لا يُسمح لهذا التطبيق باستخدام موقعك"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "يتطلب تحديد موقعك GeoClue، وهو غير مثبت أو لا يعمل"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "الخريطة القياسية غير متوفرة، لذا تظهر الخريطة الكلاسيكية"
+
+#~ msgid "Airport"
+#~ msgstr "مطار"
+
+#~ msgid "Airfield"
+#~ msgstr "مهبط طائرات"
+
+#~ msgid "Station"
+#~ msgstr "محطة"
+
+#~ msgid "Bus station"
+#~ msgstr "محطة حافلات"
+
+#~ msgid "Ferry"
+#~ msgstr "عبّارة"
+
+#~ msgid "Hospital"
+#~ msgstr "مستشفى"
+
+#~ msgid "Museum"
+#~ msgstr "متحف"
+
+#~ msgid "Castle"
+#~ msgstr "قلعة"
+
+#~ msgid "Monument"
+#~ msgstr "نصب تذكاري"
+
+#~ msgid "Attraction"
+#~ msgstr "معلم سياحي"
+
+#~ msgid "Viewpoint"
+#~ msgstr "نقطة مشاهدة"
+
+#~ msgid "Stadium"
+#~ msgstr "ملعب رياضي"
+
+#~ msgid "Theater"
+#~ msgstr "مسرح"
+
+#~ msgid "Mountain"
+#~ msgstr "جبل"
+
+#~ msgid "Bus stop"
+#~ msgstr "موقف حافلات"
+
+#~ msgid "Tram stop"
+#~ msgstr "موقف ترام"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "مكتبة"
+
+#~ msgid "Government building"
+#~ msgstr "مبنى حكومي"
+
+#~ msgid "Place of worship"
+#~ msgstr "دار عبادة"
+
+#~ msgid "School"
+#~ msgstr "مدرسة"
+
+#~ msgid "Police"
+#~ msgstr "شرطة"
+
+#~ msgid "Fire station"
+#~ msgstr "محطة إطفاء"
+
+#~ msgid "Pharmacy"
+#~ msgstr "صيدلية"
+
+#~ msgid "Doctor"
+#~ msgstr "طبيب"
+
+#~ msgid "Movie theater"
+#~ msgstr "سينما"
+
+#~ msgid "Art gallery"
+#~ msgstr "معرض فني"
+
+#~ msgid "Hotel"
+#~ msgstr "فندق"
+
+#~ msgid "Restaurant"
+#~ msgstr "مطعم"
+
+#~ msgid "Café"
+#~ msgstr "مقهى"
+
+#~ msgid "Bar"
+#~ msgstr "حانة"
+
+#~ msgid "Groceries"
+#~ msgstr "بقالة"
+
+#~ msgid "Shop"
+#~ msgstr "متجر"
+
+#~ msgid "Post office"
+#~ msgstr "مكتب بريد"
+
+#~ msgid "Bank"
+#~ msgstr "بنك"
+
+#~ msgid "Gas station"
+#~ msgstr "محطة وقود"
+
+#~ msgid "Parking"
+#~ msgstr "موقف سيارات"
+
+#~ msgid "Sports"
+#~ msgstr "رياضة"
+
+#~ msgid "Swimming"
+#~ msgstr "سباحة"
+
+#~ msgid "Playground"
+#~ msgstr "ملعب أطفال"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "عنوان الخادم غير مشفر"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "لا يمكن الوصول إلى الخادم"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "لم يعد الخادم موجودًا على هذا العنوان"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "رفض الخادم وصول هذا التطبيق"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "الخادم مشغول. أعد المحاولة لاحقًا."
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "أبلغ الخادم عن خطأ ({status})"
 
 #~ msgid "Standard"
 #~ msgstr "قياسي"

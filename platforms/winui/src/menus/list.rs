@@ -14,7 +14,7 @@ use crate::host::host;
 use crate::order::{Step, steps};
 use crate::signs::Sign;
 use crate::widgets::button::ICON;
-use crate::widgets::{Env, colors, tell};
+use crate::widgets::{Env, colors, flow, tell};
 use crate::xaml::{OrSay, Xaml, brush};
 
 /// Each is another class.
@@ -197,6 +197,7 @@ impl Entry {
     }
 
     fn set(&mut self, item: &MenuItem, env: &Env, has_icons: bool) -> Result<()> {
+        self.base.framework()?.SetFlowDirection(flow(env.is_rtl))?;
         if self.shown.as_ref() == Some(item) {
             return Ok(());
         }
@@ -339,6 +340,7 @@ impl Bar {
 
     /// Have exactly these in it. Returns those that have gone.
     pub fn fill(&mut self, wanted: &[MenuItem], env: &Env) -> Result<Vec<NodeId>> {
+        self.bar.framework()?.SetFlowDirection(flow(env.is_rtl))?;
         let items = self.bar.Items()?;
         let now: Vec<_> = self.titles().collect();
         let keys: Vec<_> = wanted.iter().map(|item| item.id).collect();

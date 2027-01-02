@@ -110,8 +110,13 @@ msgid "All"
 msgstr "Tất cả"
 
 #: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
 msgid "Location"
 msgstr "Vị trí"
+
+#: apps/agenda/src/draw.rs
+msgid "Choose on Map"
+msgstr "Chọn trên bản đồ"
 
 #: apps/agenda/src/draw.rs
 msgid "All day"

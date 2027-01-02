@@ -7,6 +7,8 @@ Plan events, repeat them, and get an alert before they start.
 
 Press ⌘N, or drag over the time in the day or week view. Enter a title, the time, and whatever else you need: a place, an alert, or how often the event repeats.
 
+To find a place or an address, press the pin next to the location, and search or press the map. The map comes from the internet, and searching asks you first.
+
 To move an event, drag it to another time or day. If it repeats, you can change only this event, this and all following ones, or all.
 
 ## Go to a date

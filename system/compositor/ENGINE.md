@@ -30,6 +30,7 @@ First take in `fonts` and `images`, then `windows`, `changed` and `removed`, the
 - With **`is_rtl`**, menus, title bars and so on go from right to left from now on, or not any more. It begins with `false`. Single widgets have the flag `rtl`.
 - An **element** has all that it is, not only what has changed. Its `rect` is where it is in its parent, and `children` are from the back to the front. Something can move to another parent. Then the old one is in
   `changed`, too, without it.
+- There are no gradients around a point (`conic-gradient`), as not every platform has them. Dials have lines around them instead.
 - What is drawn, in this order: `shadows` (not below the box itself), `background`, `gradients`, `image`, `rings`, `border`, its children, and `outlines` on top. With `clips`, children are cut off at the inner edge of the border,
   and the box itself isn't. `opacity` is for all of it together, as a group.
 - **Text** comes as letters that have their places already: draw glyph number `g` of the font at `x y` on its baseline. So lines break in the same places everywhere, and nobody else has to lay out text. `content` is for

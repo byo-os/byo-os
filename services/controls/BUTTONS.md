@@ -30,7 +30,7 @@ In a [`toolbar`](TOOLBARS.md), buttons are bubbles by themselves.
 With `variant=bubble`, a button is a [bubble](../../system/compositor/RELIEF.md#bubbles), as in the toolbar of Files. If it
 is `disabled`, there is only the outline of that. `tone=accent` or `tone=danger` gives it a color, and
 `tone=quiet` makes it darker, for what is less important than those next to it. A [`select`](CONTROLS.md),
-a `text-field`, a [`color-well`](../pickers/PICKERS.md#colors) and a [`font-well`](../fonts/FONTS.md#choosing-one) can have `variant=bubble`, too, to be next to them. Several that belong together share one in a `button-group`.
+a `text-field`, a [`color-well`](../pickers/PICKERS.md#colors), a [`font-well`](../fonts/FONTS.md#choosing-one) and a [`location-well`](../places/PLACES.md) can have `variant=bubble`, too, to be next to them. Several that belong together share one in a `button-group`.
 
 In some themes, bubbles have nothing around them until the pointer is there. With `raised`, they always look like something to
 press, such as the keys of the calculator.

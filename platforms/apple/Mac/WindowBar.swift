@@ -25,7 +25,7 @@ import AppKit
 
   var isShown: Bool { toolbar != nil }
 
-  /// What begins at some place from the left
+  /// What begins at some place from where lines begin
   private struct Section {
     let x: CGFloat
     let item: Item
@@ -35,14 +35,16 @@ import AppKit
   private func sections() -> [Section] {
     var found: [Section] = []
     let containers: [Item] = session.map { Array($0.containers.values) } ?? []
+    let isTurned: Bool = NSApp.userInterfaceLayoutDirection == .rightToLeft
+    let width: CGFloat = stage.bounds.width
     for item in containers {
       let place: CGRect = item.place
-      let isInside: Bool = place.minX > -1 && place.maxX < stage.bounds.width + 1
+      let isInside: Bool = place.minX > -1 && place.maxX < width + 1
       guard isInside, abs(place.minY - item.reach) < 1, place.width > 0, item.root.id == id else { continue }
       if item.look.widget?.name == "toolbar" {
-        found.append(Section(x: place.minX, item: item, split: nil))
+        found.append(Section(x: isTurned ? width - place.maxX : place.minX, item: item, split: nil))
       } else if let split = item.keeper as? SplitController, let edge = split.edge {
-        found.append(Section(x: edge, item: item, split: split.splitView))
+        found.append(Section(x: isTurned ? width - edge : edge, item: item, split: split.splitView))
       }
     }
     // The edge of a pane comes before what is in the next one.

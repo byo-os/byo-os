@@ -29,7 +29,6 @@ mod scan;
 mod sheets;
 mod stamps;
 mod tone;
-mod windows;
 
 use std::collections::HashMap;
 use std::sync::mpsc::{self, Sender};

@@ -189,7 +189,7 @@ pub const SEVERAL: &str = tr_later!("Settings");
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 217] = [
+const LABELS: [(&str, &str); 218] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", tr_later!("Accent Color")),
     ("appearance-accent", tr_later!("Accent Color")),
@@ -212,6 +212,10 @@ const LABELS: [(&str, &str); 217] = [
     ("appearance-app-accents", tr_later!("App Accent Colors")),
     ("appearance-contrast", tr_later!("Contrast")),
     ("appearance-reduced-motion", tr_later!("Reduced Motion")),
+    (
+        "appearance-differentiate-without-color",
+        tr_later!("Differentiate Without Color"),
+    ),
     ("appearance-pointer-size", tr_later!("Pointer Size")),
     ("appearance-pointer-color", tr_later!("Pointer Color")),
     ("appearance-pointer-shake", tr_later!("Shake to Locate")),

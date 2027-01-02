@@ -14,6 +14,7 @@ const INTERFACE: &str = "org.freedesktop.impl.portal.Settings";
 const APPEARANCE: &str = "org.freedesktop.appearance";
 /// GTK looks here for some of it.
 const GNOME: &str = "org.gnome.desktop.interface";
+const GNOME_ACCESS: &str = "org.gnome.desktop.a11y.interface";
 const WINDOWS: &str = "org.gnome.desktop.wm.preferences";
 
 /// The namespace, the key and the value of each.
@@ -25,6 +26,7 @@ struct Appearance {
     accent: (f64, f64, f64),
     has_contrast: bool,
     has_reduced_motion: bool,
+    has_shapes: bool,
     text_scale: f64,
     icon_theme: String,
 }
@@ -36,6 +38,7 @@ impl Default for Appearance {
             accent: parse_color("#3b82f6").expect("it is valid"),
             has_contrast: false,
             has_reduced_motion: false,
+            has_shapes: false,
             text_scale: 1.0,
             icon_theme: "Adwaita".to_owned(),
         }
@@ -73,6 +76,9 @@ impl Appearance {
                 "reduced-motion" => {
                     self.has_reduced_motion = value.is_some_and(|v| v != "false");
                 }
+                "differentiate-without-color" => {
+                    self.has_shapes = value.is_some_and(|v| v != "false");
+                }
                 _ => {}
             }
         }
@@ -103,6 +109,7 @@ impl Appearance {
                 "enable-animations",
                 (!self.has_reduced_motion).into(),
             ),
+            (GNOME_ACCESS, "show-status-shapes", self.has_shapes.into()),
             (GNOME, "text-scaling-factor", self.text_scale.into()),
             (GNOME, "icon-theme", self.icon_theme.clone().into()),
         ]

@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "ᠵᠦᠭ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host} (OpenStreetMap Foundation᠎ᠤᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ)"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host} (ᠭᠧᠷᠮᠠᠨ ᠤᠯᠤᠰ᠎ᠤᠨ OpenStreetMap ᠬᠣᠯᠪᠣᠭ᠎ᠠ FOSSGIS᠎ᠦᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠂ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠳᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠨ᠎ᠡ)"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ ᠤᠤ?"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ 《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ 《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠦᠵᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠣᠢᠷᠠᠯᠴᠠᠭ᠎ᠠ ᠬᠡᠰᠡᠭ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠡᠬᠢᠯᠡᠬᠦ ᠪᠠ ᠬᠦᠷᠬᠦ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ {count} ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+msgstr[1] "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠪᠦᠬᠦ {count} ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢ ᠴᠤ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ 《ᠡᠨᠳᠡ ᠶᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ?》᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠪᠡᠯ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠪᠠᠰᠠ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ ᠪᠦᠷᠢ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠬᠡᠯᠡ᠂ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠰᠡᠭ (ᠪᠦᠬᠦ ᠭᠷᠠᠳᠤᠰ᠎ᠢᠶᠠᠷ)᠂ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ IP ᠬᠠᠶᠢᠭ ᠪᠠᠭᠲᠠᠨ᠎ᠠ᠃ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠭᠠᠵᠠᠷ᠎ᠢ ᠴᠤ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ ᠪᠦᠷᠢ᠎ᠳᠦ ᠲᠠ ᠶᠠᠭᠤ᠎ᠪᠠᠷ ᠶᠠᠪᠤᠬᠤ᠂ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ IP ᠬᠠᠶᠢᠭ ᠪᠠᠭᠲᠠᠨ᠎ᠠ᠃ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "ᠬᠠᠢᠬᠤ"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ ᠠᠪᠬᠤ"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mi"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ᠴᠠᠭ"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ᠴᠠᠭ {minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠵᠠᠪᠰᠠᠷ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "ᠡᠨᠡ ᠰᠢᠰᠲ᠋ᠧᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠣᠯᠵᠤ ᠮᠡᠳᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠣᠯᠬᠤ᠎ᠳᠤ GeoClue ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠡᠭᠦᠨ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠤᠶᠤ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "ᠪᠠᠷᠢᠮᠵᠢᠶ᠎ᠠ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠬᠣᠷ ᠰᠣᠩᠭᠣᠳᠠᠭ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠮᠡᠳᠡᠭᠦᠯᠪᠡ ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "ᠨᠢᠰᠬᠦ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠤ ᠪᠠᠭᠤᠳᠠᠯ"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "ᠨᠢᠰᠬᠦ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠤ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "ᠥᠷᠲᠡᠭᠡ"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠲᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "ᠭᠠᠲᠤᠯᠭ᠎ᠠ ᠣᠩᠭᠣᠴᠠ"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "ᠡᠮᠨᠡᠯᠭᠡ"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "ᠮᠦᠽᠧᠢ"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "ᠴᠠᠢᠵᠠ"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "ᠬᠥᠰᠢᠶ᠎ᠡ"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "ᠦᠵᠡᠮᠵᠢ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "ᠦᠵᠡᠮᠵᠢ᠎ᠶᠢᠨ ᠴᠡᠭ"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠲᠠᠮᠢᠷ᠎ᠤᠨ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "ᠵᠦᠵᠦᠭᠡ᠎ᠶᠢᠨ ᠲᠠᠩᠬᠢᠮ"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "ᠠᠭᠤᠯᠠ"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠲᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠵᠣᠭᠰᠣᠭᠠᠯ"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "ᠲᠷᠠᠮᠸᠠᠢ᠎ᠶᠢᠨ ᠵᠣᠭᠰᠣᠭᠠᠯ"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠰᠠᠩ"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "ᠵᠠᠰᠠᠭ᠎ᠤᠨ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠪᠠᠷᠢᠯᠭ᠎ᠠ"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "ᠰᠢᠲᠦᠯᠭᠡ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "ᠰᠤᠷᠭᠠᠭᠤᠯᠢ"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "ᠴᠠᠭᠳᠠᠭ᠎ᠠ"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠠᠩᠭᠢ"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "ᠡᠮ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "ᠡᠮᠴᠢ"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "ᠺᠢᠨᠣᠨ᠎ᠤ ᠲᠠᠩᠬᠢᠮ"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "ᠤᠷᠠᠯᠢᠭ᠎ᠤᠨ ᠦᠵᠡᠰᠬᠦᠯᠡᠩ"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "ᠵᠣᠴᠢᠳ᠎ᠤᠨ ᠪᠠᠭᠤᠳᠠᠯ"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "ᠬᠣᠭᠣᠯᠠᠨ᠎ᠤ ᠭᠠᠵᠠᠷ"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "ᠺᠣᠹᠧ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "ᠠᠷᠢᠬᠢᠨ᠎ᠤ ᠭᠠᠵᠠᠷ"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "ᠬᠦᠨᠡᠰᠦᠨ᠎ᠦ ᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "ᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠲᠣᠪᠴᠢᠶ᠎ᠠ"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "ᠪᠠᠩᠺ"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "ᠲᠣᠰᠤ ᠨᠡᠮᠡᠬᠦ ᠥᠷᠲᠡᠭᠡ"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "ᠲᠡᠷᠭᠡ ᠵᠣᠭᠰᠣᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠲᠠᠮᠢᠷ"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "ᠤᠰᠤ ᠰᠡᠯᠡᠬᠦ ᠴᠥᠭᠥᠷᠦᠮ"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠲᠠᠯᠠᠪᠠᠢ"

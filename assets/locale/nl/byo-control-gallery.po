@@ -117,6 +117,119 @@ msgstr "Voortgang"
 msgid "Nobody knows how long"
 msgstr "Niemand weet hoe lang"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Activiteitswiel"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Draaiknoppen"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Volume"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Balans"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Lampjes, links en hulp"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Statuslampjes"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Traag"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Mislukt"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Links"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Website"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Bezocht"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Term"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Helpknop"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Getal"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Valuta"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Boekhouding"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Procent"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Met een notatie"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Kaartnummer"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP-adres"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC-adres"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Serienummer"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Met keuzes"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Keuzelijst met invoer"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Tokenveld"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Gewoon"
@@ -263,6 +376,32 @@ msgid "Show…"
 msgstr "Toon…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Kaart"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Plan"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Vast"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Geluid uit"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3D-gebouwen"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Locatie"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Lunch"
 
@@ -282,6 +421,10 @@ msgstr "Knoppen"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Lijsten"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Kaarten"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

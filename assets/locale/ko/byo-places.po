@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "설정에서 이 기능에 사용할 서버가 지정되지 않았습니다"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "아무것도 전송되지 않았습니다"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "서버에서 잘못된 응답을 보냈습니다"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "현재 위치"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "장소 또는 주소 검색"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "장소"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "지도를 클릭하여 핀 놓기"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "주소 찾기"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "반경"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "위치"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "위치 선택"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "선택"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "지도"

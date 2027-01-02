@@ -117,6 +117,119 @@ msgstr "进度"
 msgid "Nobody knows how long"
 msgstr "时长未知"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "旋转指示器"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "旋钮"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "音量"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "平衡"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "指示灯、链接和帮助"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "状态指示灯"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "缓慢"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "失败"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "链接"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "网站"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "已访问"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "术语"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "帮助按钮"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "数字"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "货币"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "会计"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "百分比"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "带格式"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "卡号"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP 地址"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC 地址"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "序列号"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "带选项"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "组合框"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "标记栏"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "普通"
@@ -263,6 +376,32 @@ msgid "Show…"
 msgstr "显示…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "地图"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "计划"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "固定"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "已静音"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3D 建筑"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "位置"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "午餐"
 
@@ -282,6 +421,10 @@ msgstr "按钮"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "列表"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "地图"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

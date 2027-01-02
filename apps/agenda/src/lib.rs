@@ -548,6 +548,11 @@ impl Agenda {
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
+            "place" => {
+                let title = val("title", tr!("Location"));
+                let props = [title, val("parent", "w"), flag("modal")];
+                self.page(|page| page.put("location-dialog", "where", &props));
+            }
             "settings" => self.settings.show(seat, &self.out),
             "close" => self.close(),
             "undo" | "redo" => self.ask(name, &[], Asked::Other),
@@ -841,6 +846,12 @@ impl Agenda {
                 self.page(|page| page.remove("file-dialog", "ask"));
                 for path in get(props, "paths").unwrap_or_default().lines() {
                     self.ask("import", &[val("path", path)], Asked::Other);
+                }
+            }
+            ("where", "select" | "close") => {
+                self.page(|page| page.remove("location-dialog", "where"));
+                if kind == "select" {
+                    return self.edit("place", &[val("value", words::place(props))]);
                 }
             }
             ("find", "input") => {

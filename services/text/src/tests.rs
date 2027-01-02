@@ -22,9 +22,12 @@ const ROOT: &str = "app_-f-root";
 
 impl Test {
     fn new(props: &str) -> Self {
+        Self::of("text-field", props)
+    }
+    fn of(kind: &str, props: &str) -> Self {
         let output = Output::default();
         let mut test = Self(Daemon::new(output.clone(), "text".into()), output);
-        test.send(&format!("?expand 0 app:f kind=text-field {props}"));
+        test.send(&format!("?expand 0 app:f kind={kind} {props}"));
         test.send(&format!("!focus 0 {ROOT} seat=c:s"));
         test
     }
@@ -62,6 +65,297 @@ fn typing_tells_the_app() {
     // The app may do something else with it.
     has(&out, "!ack keydown 0 handled=false");
     has_not(&t.event("blur", ""), "!change");
+}
+
+/// Returns what was sent after the last character.
+fn type_in(t: &mut Test, text: &str) -> String {
+    let mut out = String::new();
+    for c in text.chars() {
+        out = t.event("textinput", &format!("text=\"{c}\""));
+    }
+    out
+}
+
+/// The region counts for the whole process, so tests that change it run again in one of their own. Returns whether this is that one.
+fn is_alone(name: &str) -> bool {
+    if std::env::var_os("TEXT_TEST_ALONE").is_some() {
+        return true;
+    }
+    let mut test = std::process::Command::new(std::env::current_exe().unwrap());
+    let test = test.args(["--exact", &format!("tests::{name}")]);
+    let output = test.env("TEXT_TEST_ALONE", "1").output().unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+    false
+}
+
+#[test]
+fn masks() {
+    let mut t = Test::new("format=br.cpf");
+    let out = type_in(&mut t, "3905x");
+    assert_eq!(t.text(), "390.5");
+    has_not(&out, "!input");
+    let out = type_in(&mut t, "3344706");
+    has(
+        &out,
+        "!input 10 app:f value=390.533.447-06 seat=c:s plain=39053344706 format=br.cpf problem=wrong",
+    );
+    // Undoing goes back to what one has seen.
+    t.event("keydown", "key=z mod-ctrl");
+    assert_eq!(t.text(), "");
+    t.event("keydown", "key=z mod-ctrl mod-shift");
+    assert_eq!(t.text(), "390.533.447-06");
+    // It only looks wrong once someone is done.
+    let out = t.event("blur", "");
+    has(&out, "skin-field-wrong");
+    has(&out, "aria-invalid=true");
+    has(
+        &out,
+        "!change 0 app:f value=390.533.447-06 seat=c:s plain=39053344706 format=br.cpf problem=wrong",
+    );
+    let out = t.send("+appearance a:b differentiate-without-color");
+    has(&out, "+view app_-f-wrong");
+    has(&t.event("focus", ""), "-view app_-f-wrong");
+    t.event("keydown", "key=Backspace");
+    let out = type_in(&mut t, "5");
+    has(&out, "value=390.533.447-05");
+    has_not(&out, "problem");
+    has_not(&t.event("blur", ""), "skin-field-wrong");
+}
+
+#[test]
+fn values_of_masks() {
+    let mut t = Test::new("format=mac value=00005e005301");
+    assert_eq!(t.text(), "00:00:5e:00:53:01");
+    // The app has the other form.
+    t.event("keydown", "key=Backspace");
+    t.send("?expand 1 app:f kind=text-field format=mac value=00005e00530");
+    assert_eq!(t.text(), "00:00:5e:00:53:0");
+    t.send("?expand 2 app:f kind=text-field format=mac value=ffffffffffff");
+    assert_eq!(t.text(), "ff:ff:ff:ff:ff:ff");
+    let out = Test::new("mask=\"AA-00\"").send("?expand 1 app:f kind=text-field mask=\"AA-00\"");
+    has(&out, "content=AA-00");
+    // Without any that we know, it is an ordinary one.
+    let mut t = Test::new("format=nothing");
+    type_in(&mut t, "abc");
+    assert_eq!(t.text(), "abc");
+}
+
+#[test]
+fn of_the_country() {
+    if !is_alone("of_the_country") {
+        return;
+    }
+    let mut t = Test::new("format=phone");
+    t.send("+region settings:region country=BR language=pt-BR currency=BRL");
+    let out = type_in(&mut t, "11961234567");
+    has(&out, "value=\"(11) 96123-4567\"");
+    has(&out, "plain=\"+5511961234567\" format=br.phone");
+    has(
+        &t.send("?text-context 0 app_-f-root seat=c:s"),
+        "spelling=off",
+    );
+}
+
+#[test]
+fn numbers() {
+    let mut t = Test::new("format=number value=1234.5 min=0 max=2000");
+    assert_eq!(t.text(), "1,234.5");
+    let out = t.event("keydown", "key=ArrowUp");
+    has(
+        &out,
+        "!input 0 app:f value=1235.5 seat=c:s text=\"1,235.5\"",
+    );
+    // The app sets what it was told.
+    t.send("?expand 1 app:f kind=text-field format=number value=1235.5 min=0 max=2000");
+    assert_eq!(t.text(), "1,235.5");
+    let out = t.event("keydown", "key=ArrowUp mod-shift");
+    has(&out, "value=1245.5");
+    has(&type_in(&mut t, "00"), "value=1245.5");
+    t.event("keydown", "key=a mod-ctrl");
+    let out = type_in(&mut t, "3000");
+    has(&out, "value=3000 seat=c:s text=\"3,000\" problem=too-large");
+}
+
+#[test]
+fn money() {
+    if !is_alone("money") {
+        return;
+    }
+    let mut t = Test::new("format=accounting currency=USD value=-1234.5");
+    assert_eq!(t.text(), "(1,234.50)");
+    let out =
+        t.send("?expand 1 app:f kind=text-field format=accounting currency=USD value=-1234.5");
+    has(&out, "+text app_-f-before content=$");
+    has(&out, "ms-auto");
+    t.event("keydown", "key=a mod-ctrl");
+    t.event("keydown", "key=Backspace");
+    assert_eq!(t.text(), "");
+    type_in(&mut t, "5");
+    let out = t.event("keydown", "key=Enter");
+    has(&out, "!change 0 app:f value=5 seat=c:s text=5.00 entered");
+    // The same number, as it is written elsewhere
+    let out = t.send("+region settings:region country=DE language=de currency=EUR");
+    has(&out, "content=\"5,00\"");
+    has(&out, "+text app_-f-after content=$");
+    assert_eq!(t.text(), "5,00");
+}
+
+#[test]
+fn combo_box() {
+    let options = "options=\"de=Germany\nfr=France\nfi=Finland\"";
+    let mut t = Test::of("combo-box", &format!("{options} value=de"));
+    assert_eq!(t.text(), "Germany");
+    let out = t.send("!pointerdown 0 app_-f-open button=0 seat=c:s");
+    has(
+        &out,
+        "+popup app_-f-list at=app_-f-root match-width choice passive seat=c:s current=app_-f-o0 {",
+    );
+    has(&out, "+menu-item app_-f-o0 label=Germany checked");
+    has(&out, "aria-expanded=true");
+    t.event("keydown", "key=a mod-ctrl");
+    let out = type_in(&mut t, "f");
+    has(&out, "@popup app_-f-list ~current {");
+    has(&out, "+menu-item app_-f-o0 label=France");
+    has(&out, "-menu-item app_-f-o2");
+    has(&out, "value=f");
+    has(&t.event("keydown", "key=ArrowDown"), "current=app_-f-o0");
+    let out = t.event("keydown", "key=Enter");
+    has(&out, "-popup app_-f-list");
+    has(&out, "value=fr seat=c:s text=France");
+    has(&out, "!ack keydown 0 handled=true");
+    // Something else is fine, too.
+    t.event("keydown", "key=a mod-ctrl");
+    type_in(&mut t, "Italy");
+    has(&t.event("blur", ""), "!change 1 app:f value=Italy seat=c:s");
+}
+
+#[test]
+fn only_what_is_in_the_list() {
+    let options = "options=\"de=Germany\nfr=France\" strict default-value=de";
+    let mut t = Test::of("combo-box", options);
+    t.event("keydown", "key=a mod-ctrl");
+    type_in(&mut t, "Italy");
+    t.event("blur", "");
+    assert_eq!(t.text(), "Germany");
+    t.event("focus", "");
+    t.event("keydown", "key=a mod-ctrl");
+    type_in(&mut t, "france");
+    has(&t.event("blur", ""), "value=fr");
+    assert_eq!(t.text(), "France");
+    t.event("focus", "");
+    type_in(&mut t, " ");
+    t.event("keydown", "key=Escape");
+    t.send("!pointerdown 0 app_-f-open button=0 seat=c:s");
+    let out = t.send("!activate 0 app_-f-o0 seat=c:s");
+    has(&out, "text=Germany");
+    has(&out, "!ack activate 0 handled=true");
+}
+
+#[test]
+fn tokens() {
+    let people = "options=\"ana@b.c=Ana Silva\nben@b.c=Ben\" format=email";
+    let mut t = Test::of(
+        "token-field",
+        &format!("{people} default-values=\"old@b.c\""),
+    );
+    let out = type_in(&mut t, "an");
+    has(&out, "+menu-item app_-f-o0 label=\"Ana Silva\"");
+    has(&out, "current=app_-f-o0");
+    let out = t.event("keydown", "key=Enter");
+    has(&out, "content=\"Ana Silva\"");
+    has(
+        &out,
+        "!change 0 app:f values=\"old@b.c\\nana@b.c=Ana Silva\" seat=c:s",
+    );
+    assert_eq!(t.text(), "");
+    let out = type_in(&mut t, "nobody,");
+    has(&out, "skin-token-wrong");
+    has(&out, "wrong=1");
+    // The first one only selects it.
+    let out = t.event("keydown", "key=Backspace");
+    has(&out, "skin-token-selected");
+    has_not(&out, "!change");
+    has(&t.event("keydown", "key=Backspace"), "!change 2");
+    t.event("keydown", "key=ArrowLeft");
+    let out = t.event("keydown", "key=c mod-ctrl");
+    has(&out, "+clipboard");
+    let out = type_in(&mut t, "x");
+    has(&out, "!change 3 app:f values=old@b.c seat=c:s");
+    assert_eq!(t.text(), "x");
+}
+
+#[test]
+fn several_tokens_at_once() {
+    let mut t = Test::of("token-field", "values=\"a\nb\"");
+    let out = t.event("textinput", "text=\"c\nd; c\\n\"");
+    has(&out, "values=\"a\\nb\\nc\\nd\"");
+    // What the app says counts, unless it only says what it was told.
+    t.send("?expand 1 app:f kind=token-field values=\"a\nb\nc\nd\"");
+    let out = t.send("?expand 2 app:f kind=token-field values=\"a\"");
+    has(&out, "content=a");
+    has_not(&out, "content=b");
+    // What was typed becomes one when someone goes on to the next field.
+    type_in(&mut t, "e");
+    has(&t.event("blur", ""), "values=\"a\\ne\"");
+    let out = t.send("!pointerdown 0 app_-f-x1 button=0 seat=c:s");
+    has(&out, "values=");
+}
+
+#[test]
+fn choices_come_back_after_a_crash() {
+    let mut t = Test::of("token-field", "values=a");
+    let out = type_in(&mut t, "b,");
+    has(&out, "values=\"a\\nb\"");
+    let state = out[out.rfind("state app_-f-state").unwrap()..].to_owned();
+    assert!(state.contains("said-values") || out.contains("values"));
+    let output = Output::default();
+    let mut new = Test(Daemon::new(output.clone(), "text".into()), output);
+    new.send(
+        "+state app_-f-state for=app:f text=c committed=\"\" seats=\"\" kind=token-field values=\"a\nb\" said-values=a",
+    );
+    let out = new.send("?expand 0 app:f kind=token-field values=a");
+    has(&out, "content=b");
+    has(&out, "content=c");
+}
+
+#[test]
+fn masks_in_a_browser() {
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.send("+native-widgets c:w types=text-edit");
+    let out = t.send("?expand 0 app:f kind=text-field format=number");
+    has(&out, "purpose=number");
+    t.send("!focus 0 app_-f-edit seat=c:s");
+    t.send("!input 0 app_-f-edit value=123 seat=c:s");
+    let out = t.send("!input 1 app_-f-edit value=1234 seat=c:s");
+    has(&out, "value=\"1,234\" revision=1");
+    has(&out, ".select app_-f-edit from=5 to=5");
+    has(&out, "!input 1 app:f value=1234");
+    let out = t.send("!keydown 0 app_-f-edit key=ArrowUp seat=c:s");
+    has(&out, "value=1235");
+}
+
+#[test]
+fn tokens_in_a_browser() {
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.send("+native-widgets c:w types=text-edit");
+    let out = t.send("?expand 0 app:f kind=token-field values=a");
+    has(&out, "keys-at-start=\"Backspace,ArrowLeft\"");
+    t.send("!focus 0 app_-f-edit seat=c:s");
+    let out = t.send("!input 0 app_-f-edit value=\"b,c\" seat=c:s");
+    has(&out, "values=\"a\\nb\"");
+    has(&out, "value=c revision=1");
+    t.send("!input 1 app_-f-edit value=\"\" seat=c:s");
+    let out = t.send("!keydown 0 app_-f-edit key=Backspace seat=c:s");
+    has(&out, "skin-token-selected");
+    has(&out, "!ack keydown 0 handled=true");
+    let out = t.send("!keydown 1 app_-f-edit key=Backspace seat=c:s");
+    has(&out, "!change 1 app:f values=a");
 }
 
 #[test]
@@ -1250,4 +1544,405 @@ fn a_controller_gets_out_of_a_field() {
     assert!(go("ArrowRight") && go("ArrowRight"));
     assert!(!go("ArrowRight"));
     assert!(!go("ArrowDown") && !go("ArrowUp"));
+}
+
+// -- fingers --------------------------------------------------------------------
+
+/// The sequence number of the last request of a kind, such as `?text-hit`
+#[track_caller]
+fn asked(out: &str, kind: &str) -> u64 {
+    let Some((_, rest)) = out.rsplit_once(&format!("?{kind} ")) else {
+        panic!("no ?{kind} in {out}");
+    };
+    rest.split(' ').next().unwrap().parse().unwrap()
+}
+
+impl Test {
+    /// Something that a finger does in the text
+    fn finger(&mut self, kind: &str, pointer: u8, x: f64, y: f64) -> String {
+        self.event(
+            kind,
+            &format!("button=0 pointer-type=touch pointer-id={pointer} client-x={x} client-y={y}"),
+        )
+    }
+    /// It was held, as the compositor says it.
+    fn hold(&mut self, pointer: u8, x: f64, y: f64) -> String {
+        let props =
+            format!("button=2 pointer-type=touch pointer-id={pointer} client-x={x} client-y={y}");
+        let out = self.event("pointerdown", &props);
+        self.event("pointerup", &props);
+        out
+    }
+    fn grip(&mut self, kind: &str, which: &str, pointer: u8, x: f64, y: f64) -> String {
+        self.send(&format!(
+            "!{kind} 0 app_-f-grip-{which} seat=c:s button=0 pointer-type=touch pointer-id={pointer} \
+             client-x={x} client-y={y}"
+        ))
+    }
+    /// Say what is at the point that was asked for last in `out`.
+    fn hit(&mut self, out: &str, index: usize) -> String {
+        let seq = asked(out, "text-hit");
+        self.send(&format!(
+            ".text-hit {seq} target=text:app_-f-t0 index={index} caret=\"{}.0 100.0 0.0 20.0\" \
+             text=\"0.0 100.0 300.0 20.0\"",
+            index * 10
+        ))
+    }
+    /// A tap, and what is there
+    fn tap(&mut self, index: usize) -> String {
+        let x = index as f64 * 10.0;
+        let down = self.finger("pointerdown", 2, x, 110.0);
+        if down.contains("?text-hit") {
+            self.hit(&down, index);
+            return self.finger("pointerup", 2, x, 110.0);
+        }
+        let out = self.finger("pointerup", 2, x, 110.0);
+        self.hit(&out, index)
+    }
+    /// Tell where all is that was asked for in `out`, in the order of the questions.
+    fn measured(&mut self, out: &str, rects: &[(f64, f64, f64, f64)]) -> String {
+        let all = out.split("?measure ").skip(1);
+        let mut last = String::new();
+        for (ask, (x, y, w, h)) in all.zip(rects) {
+            let seq = ask.split(' ').next().unwrap();
+            last += &self.send(&format!(".measure {seq} x={x} y={y} width={w} height={h}"));
+        }
+        last
+    }
+    fn selected(&self) -> (usize, usize) {
+        let seat = &self.0.fields["app:f"].editor.seats["c:s"];
+        (seat.anchor, seat.head)
+    }
+    /// The next tap is for itself.
+    fn rest(&mut self) {
+        let touch = self.0.fields.get_mut("app:f").unwrap().touch.as_mut();
+        touch.unwrap().forget_taps();
+    }
+}
+
+const SEEN: (f64, f64, f64, f64) = (0.0, 90.0, 300.0, 40.0);
+
+#[test]
+fn a_tap_puts_the_caret_there() {
+    let mut t = Test::new("default-value=\"one two\"");
+    let out = t.finger("pointerdown", 2, 30.0, 110.0);
+    // It may still scroll.
+    has(&out, "handled=true");
+    has_not(&out, "capture");
+    has_not(&out, "?text-hit");
+    let out = t.finger("pointerup", 2, 30.0, 110.0);
+    let out = t.hit(&out, 3);
+    assert_eq!(t.selected(), (3, 3));
+    has(&out, "+view app_-f-grip-head");
+    has(&out, "at-text=app_-f-t0 at-index=3");
+    has_not(&out, "grip-anchor");
+    has_not(&out, "-bar");
+    t.rest();
+    // Where it is already, it shows what one can do there.
+    let out = t.tap(3);
+    has(&out, "+view app_-f-bar");
+    has(&out, "opacity-0");
+    let out = t.measured(
+        &out,
+        &[
+            SEEN,
+            (30.0, 100.0, 0.0, 20.0),
+            (30.0, 100.0, 0.0, 20.0),
+            (0.0, 0.0, 120.0, 40.0),
+        ],
+    );
+    // Above the caret, in the middle of it
+    has(&out, "top=-70.0");
+    has(&out, "left=-60.0");
+    has(&out, "at-index=3");
+    t.rest();
+    has(&t.tap(3), "-view app_-f-bar");
+    // Typing makes all of it go.
+    has(&t.event("textinput", "text=x"), "-view app_-f-grip-head");
+    assert_eq!(t.text(), "onex two");
+}
+
+#[test]
+fn the_first_tap_in_a_field_shows_no_bar() {
+    let mut t = Test::new("");
+    has_not(&t.tap(0), "-bar");
+    t.rest();
+    has(&t.tap(0), "-bar");
+}
+
+#[test]
+fn each_tap_selects_more() {
+    let mut t = Test::new("multiline default-value=\"One two. Three four.\nFive\"");
+    t.tap(5);
+    let mut steps = Vec::new();
+    for _ in 0..5 {
+        t.tap(5);
+        steps.push(t.selected());
+    }
+    assert_eq!(steps, [(4, 7), (0, 8), (0, 20), (0, 25), (0, 25)]);
+    // The bar waits for more of them.
+    let out = t.send("!fire 0 text:app_-f-timer-bar");
+    has(&out, "+view app_-f-bar");
+    // Nothing of a password can be seen.
+    let mut t = Test::new("default-value=\"one two\" purpose=password");
+    t.tap(5);
+    t.tap(5);
+    assert_eq!(t.selected(), (0, 7));
+}
+
+#[test]
+fn a_second_tap_can_go_on_as_a_drag() {
+    let mut t = Test::new("default-value=\"one two three four\"");
+    t.tap(5);
+    let out = t.finger("pointerdown", 2, 50.0, 110.0);
+    has(&out, "capture=true");
+    let out = t.hit(&out, 5);
+    t.measured(&out, &[SEEN]);
+    assert_eq!(t.selected(), (4, 7));
+    let out = t.finger("pointermove", 2, 100.0, 110.0);
+    let out = t.hit(&out, 10);
+    assert_eq!(t.selected(), (4, 13));
+    has(&out, "+view app_-f-loupe");
+    let out = t.finger("pointermove", 2, 10.0, 110.0);
+    t.hit(&out, 1);
+    assert_eq!(t.selected(), (7, 0));
+    let out = t.finger("pointerup", 2, 10.0, 110.0);
+    has(&out, "-view app_-f-loupe");
+    has(&out, "+view app_-f-bar");
+}
+
+#[test]
+fn holding_selects_a_word_or_takes_the_caret() {
+    let mut t = Test::new("default-value=\"one two \"");
+    t.finger("pointerdown", 2, 50.0, 110.0);
+    let out = t.hold(2, 50.0, 110.0);
+    has(&out, "capture=true");
+    let out = t.hit(&out, 5);
+    assert_eq!(t.selected(), (4, 7));
+    has(&out, "+view app_-f-grip-anchor");
+    has(&out, "+view app_-f-grip-head");
+    has(&out, "+view app_-f-loupe");
+    has_not(&out, "+view app_-f-bar");
+    has(&t.finger("pointerup", 2, 50.0, 110.0), "+view app_-f-bar");
+    // At the end, there is no word.
+    t.finger("pointerdown", 2, 90.0, 110.0);
+    let out = t.hold(2, 90.0, 110.0);
+    t.hit(&out, 8);
+    assert_eq!(t.selected(), (8, 8));
+    let out = t.finger("pointermove", 2, 20.0, 110.0);
+    t.hit(&out, 2);
+    assert_eq!(t.selected(), (2, 2));
+    // An app that has a menu of its own shows that.
+    let mut t = Test::new("default-value=one menu=none");
+    t.finger("pointerdown", 2, 10.0, 110.0);
+    has(&t.hold(2, 10.0, 110.0), "handled=false");
+}
+
+#[test]
+fn a_finger_moves_the_caret_from_afar() {
+    let mut t = Test::new("default-value=\"one two three\"");
+    t.tap(5);
+    t.rest();
+    t.finger("pointerdown", 2, 200.0, 110.0);
+    let out = t.finger("pointermove", 2, 190.0, 110.0);
+    has(&out, ".capture app_-f-root pointer-id=2");
+    // The caret stays as far away as it is.
+    t.measured(&out, &[SEEN, (50.0, 100.0, 0.0, 20.0)]);
+    let out = t.finger("pointermove", 2, 170.0, 112.0);
+    has(&out, "client-x=30.0 client-y=112.0");
+    t.hit(&out, 3);
+    assert_eq!(t.selected(), (3, 3));
+    // While it does that, a tap with another one begins to select.
+    has(&t.finger("pointerdown", 3, 60.0, 110.0), "capture=true");
+    t.finger("pointerup", 3, 60.0, 110.0);
+    let out = t.finger("pointermove", 2, 200.0, 110.0);
+    t.hit(&out, 6);
+    assert_eq!(t.selected(), (3, 6));
+    // The next one stops that.
+    t.finger("pointerdown", 3, 60.0, 110.0);
+    t.finger("pointerup", 3, 60.0, 110.0);
+    assert_eq!(t.selected(), (6, 6));
+    let out = t.finger("pointermove", 2, 210.0, 110.0);
+    t.hit(&out, 7);
+    assert_eq!(t.selected(), (7, 7));
+    t.finger("pointerdown", 3, 60.0, 110.0);
+    // If it is moved, it takes the other end.
+    let out = t.finger("pointermove", 3, 40.0, 110.0);
+    t.measured(&out, &[SEEN, (70.0, 100.0, 0.0, 20.0)]);
+    let out = t.finger("pointermove", 3, 20.0, 110.0);
+    has(&out, "client-x=50.0");
+    t.hit(&out, 5);
+    assert_eq!(t.selected(), (5, 7));
+    let out = t.finger("pointermove", 2, 240.0, 110.0);
+    t.hit(&out, 10);
+    assert_eq!(t.selected(), (5, 10));
+}
+
+#[test]
+fn both_ends_move_at_once() {
+    let mut t = Test::new("default-value=\"one two three\"");
+    t.tap(5);
+    t.tap(5);
+    assert_eq!(t.selected(), (4, 7));
+    let out = t.grip("pointerdown", "anchor", 2, 35.0, 130.0);
+    has(&out, ".capture app_-f-grip-anchor pointer-id=2");
+    t.measured(&out, &[SEEN, (40.0, 100.0, 0.0, 20.0)]);
+    let out = t.grip("pointerdown", "head", 3, 75.0, 130.0);
+    t.measured(&out, &[SEEN, (70.0, 100.0, 0.0, 20.0)]);
+    let out = t.grip("pointermove", "anchor", 2, 31.0, 130.0);
+    has(&out, "client-x=40.0 client-y=110.0");
+    let out = t.grip("pointermove", "anchor", 2, 11.0, 130.0);
+    has_not(&out, "?text-hit");
+    // The next question only follows the answer.
+    let out = {
+        let seq = t.0.next_hit - 1;
+        t.send(&format!(".text-hit {seq} target=text:app_-f-t0 index=3"))
+    };
+    has(&out, "client-x=20.0");
+    t.hit(&out, 2);
+    let out = t.grip("pointermove", "head", 3, 95.0, 130.0);
+    t.hit(&out, 9);
+    assert_eq!(t.selected(), (2, 9));
+    // They can go past each other, but never meet.
+    let out = t.grip("pointermove", "anchor", 2, 90.0, 130.0);
+    t.hit(&out, 9);
+    assert_eq!(t.selected(), (2, 9));
+    let out = t.grip("pointermove", "anchor", 2, 110.0, 130.0);
+    t.hit(&out, 11);
+    assert_eq!(t.selected(), (11, 9));
+    has_not(&t.grip("pointerup", "anchor", 2, 110.0, 130.0), "-bar");
+    has(
+        &t.grip("pointerup", "head", 3, 95.0, 130.0),
+        "+view app_-f-bar",
+    );
+}
+
+#[test]
+fn grips_are_where_the_letters_are_read_to() {
+    let corner = |out: &str, which: &str| {
+        let (_, rest) = out.split_once(&format!("grip-{which}-knob")).unwrap();
+        let (_, rest) = rest.split_once("rounded-full").unwrap();
+        rest.split('"').next().unwrap().to_owned()
+    };
+    for (text, writing, start, end) in [
+        ("one", "", "tr", "tl"),
+        ("שלום", "", "tl", "tr"),
+        ("one", "writing=vertical-rl", "br", "tr"),
+        ("one", "writing=vertical-lr", "bl", "tl"),
+    ] {
+        let mut t = Test::new(&format!("default-value=\"{text}\""));
+        let props = format!("pointer-type=touch pointer-id=2 {writing}");
+        t.event("pointerdown", &format!("button=0 {props}"));
+        let out = t.event("pointerdown", &format!("button=2 {props}"));
+        let out = t.hit(&out, 1);
+        let [anchor, head] = ["anchor", "head"].map(|which| corner(&out, which));
+        has(&anchor, &format!("rounded-{start}-none"));
+        has(&head, &format!("rounded-{end}-none"));
+    }
+}
+
+#[test]
+fn a_finger_at_the_edge_scrolls() {
+    let mut t = Test::new("multiline default-value=\"one two\"");
+    t.finger("pointerdown", 2, 50.0, 110.0);
+    let out = t.hold(2, 50.0, 110.0);
+    let out = t.hit(&out, 5);
+    t.measured(&out, &[(0.0, 50.0, 300.0, 200.0)]);
+    let out = t.finger("pointermove", 2, 60.0, 240.0);
+    // It asks for what is below that.
+    has(&out, "client-x=60.0 client-y=260.0");
+    has(&out, "+timer app_-f-timer-scroll delay=70");
+    t.hit(&out, 6);
+    let out = t.send("!fire 0 text:app_-f-timer-scroll");
+    has(&out, "client-y=260.0");
+    has(&out, "+timer app_-f-timer-scroll");
+    t.hit(&out, 6);
+    has(
+        &t.finger("pointerup", 2, 60.0, 240.0),
+        "-timer app_-f-timer-scroll",
+    );
+    has_not(&t.send("!fire 1 text:app_-f-timer-scroll"), "?text-hit");
+}
+
+#[test]
+fn a_finger_that_scrolls_leaves_the_caret() {
+    let mut t = Test::new("multiline default-value=\"one two\"");
+    t.finger("pointerdown", 2, 50.0, 110.0);
+    t.finger("pointercancel", 2, 50.0, 125.0);
+    let out = t.finger("pointerup", 2, 50.0, 140.0);
+    has_not(&out, "?text-hit");
+    assert_eq!(t.selected(), (7, 7));
+}
+
+#[test]
+fn a_second_tap_can_be_on_the_grip_of_the_first() {
+    let mut t = Test::new("default-value=\"one two\"");
+    t.tap(5);
+    let out = t.grip("pointerdown", "head", 2, 50.0, 121.0);
+    t.hit(&out, 5);
+    assert_eq!(t.selected(), (4, 7));
+    t.grip("pointerup", "head", 2, 50.0, 121.0);
+    t.rest();
+    // Later, it is for the grip.
+    has(&t.grip("pointerdown", "head", 2, 50.0, 121.0), ".capture");
+}
+
+#[test]
+fn a_finger_scrolls_nothing_before_it_is_clear() {
+    let mut t = Test::new("multiline default-value=\"one two\"");
+    t.event("blur", "");
+    let out = t.finger("pointerdown", 2, 50.0, 110.0) + &t.event("focus", "");
+    has_not(&out, ".reveal");
+    let out = t.finger("pointerup", 2, 50.0, 110.0);
+    has(&t.hit(&out, 5), ".reveal");
+}
+
+#[test]
+fn what_the_bar_does() {
+    let mut t = Test::new("default-value=\"one two\"");
+    t.tap(5);
+    t.tap(5);
+    let out = t.send("!fire 0 text:app_-f-timer-bar");
+    for (name, label) in [("cut", "Cut"), ("copy", "Copy"), ("all", "Select All")] {
+        has(&out, &format!("+view app_-f-bar-{name} "));
+        has(
+            &out,
+            &format!(
+                "aria-label={}",
+                if label.contains(' ') {
+                    format!("\"{label}\"")
+                } else {
+                    label.into()
+                }
+            ),
+        );
+    }
+    // There is nothing to paste yet.
+    has_not(&out, "-bar-paste");
+    let out = t.send("!click 0 text:app_-f-bar-copy seat=c:s");
+    has(&out, "+clipboard");
+    has(&out, "-view app_-f-bar");
+    assert_eq!(t.selected(), (4, 7));
+    let out = t.send("!click 0 text:app_-f-bar-more seat=c:s client-x=5 client-y=6");
+    has(&out, "+popup app_-f-menu x=5.0 y=6.0");
+    t.send("!close 0 text:app_-f-menu");
+    // A mouse needs none of this.
+    let out = t.event("pointerdown", "button=0 client-x=1 client-y=1");
+    has(&out, "-view app_-f-grip-anchor");
+    has(&out, "-view app_-f-grip-head");
+    // What was made for a field goes with it.
+    t.tap(1);
+    has(&t.send("-text-field app:f"), "-view app_-f-grip-head");
+}
+
+#[test]
+fn taps_in_a_toolbar_wait_for_a_click() {
+    let mut t = Test::new("default-value=\"one two\" variant=bubble");
+    t.event("blur", "");
+    has(&t.finger("pointerdown", 2, 10.0, 110.0), "handled=false");
+    t.finger("pointerup", 2, 10.0, 110.0);
+    let out = t.finger("click", 2, 10.0, 110.0);
+    has(&out, ".focus app_-f-root seat=c:s");
+    t.hit(&out, 1);
+    assert_eq!(t.selected(), (1, 1));
 }

@@ -11,6 +11,7 @@ use byo::Prop;
 use crate::folders;
 use crate::form::{card, row, select_as_wide, switch, with_own};
 use crate::localized::Domain;
+use crate::mirror;
 use crate::out::{SharedOut, flag, val};
 use crate::page::{Page, Part, Parts, shorten};
 use crate::props::{get, has};
@@ -24,10 +25,14 @@ const ASK: &str = "preferences-ask";
 /// The view for what an app puts there itself, see [`Settings::with_own`]
 pub const OWN: &str = "preferences-own";
 
+/// How long rows are. If they go from top to bottom, so is the window high, and as wide as there are rows.
 const WIDTH: u32 = 480;
 /// It scrolls if there is more.
 const HIGHEST: u32 = 640;
 const LOWEST: u32 = 160;
+/// The same for its width if rows are next to each other. The title needs some space.
+const WIDEST: u32 = 860;
+const NARROWEST: u32 = 360;
 
 /// Rows that belong together
 pub struct Card {
@@ -125,6 +130,8 @@ pub struct Settings {
     /// Lines with `value=label`, for those that aren't always the same
     offers: BTreeMap<&'static str, String>,
     is_open: bool,
+    /// Whether the window was made for rows that go from top to bottom
+    is_vertical: bool,
     /// The setting that a folder is chosen for
     asks: Option<&'static str>,
     parts: Parts,
@@ -152,6 +159,7 @@ impl Settings {
             known: Vec::new(),
             offers: BTreeMap::new(),
             is_open: false,
+            is_vertical: false,
             asks: None,
             parts: Parts::default(),
         }
@@ -259,6 +267,7 @@ impl Settings {
         let mut page = Page::new(());
         let is_new = !std::mem::replace(&mut self.is_open, true);
         if is_new {
+            self.is_vertical = mirror::is_vertical();
             self.window(&mut page);
             self.draw_in(&mut page);
         } else {
@@ -287,25 +296,45 @@ impl Settings {
         page.send(out);
     }
 
-    fn window(&self, page: &mut Page) {
+    /// How large the window is, and can be. What doesn't count is taken away, as it may have been the other way around.
+    fn size(&self) -> Vec<Prop> {
         let rows = |c: &Card| {
             let count = c.settings.iter().filter(|s| s.is_shown()).count() as u32;
             49 * count + if c.title.is_empty() { 28 } else { 56 }
         };
         let height = 40 + self.own + self.cards.iter().map(rows).sum::<u32>();
-        let width = WIDTH.to_string();
-        let window = [
+        let (long, lowest) = match self.is_vertical {
+            true => (height.clamp(NARROWEST, WIDEST), NARROWEST),
+            false => (height.min(HIGHEST), LOWEST),
+        };
+        let names = |across, along| match self.is_vertical {
+            true => (along, across),
+            false => (across, along),
+        };
+        let (width, height) = names("width", "height");
+        let (min_width, min_height) = names("min-width", "min-height");
+        let (max_width, max_height) = names("max-width", "max-height");
+        vec![
+            val(width, WIDTH.to_string()),
+            val(min_width, WIDTH.to_string()),
+            val(max_width, WIDTH.to_string()),
+            val(height, long.to_string()),
+            val(min_height, lowest.to_string()),
+            Prop::remove(max_height),
+        ]
+    }
+
+    fn window(&self, page: &mut Page) {
+        let mut window = vec![
             val(
                 "title",
                 tr!("{app} Settings", app = self.texts.of(self.name)),
             ),
             val("app-id", self.app_id),
-            val("width", &*width),
-            val("min-width", &*width),
-            val("max-width", &*width),
-            val("height", height.min(HIGHEST).to_string()),
-            val("min-height", LOWEST.to_string()),
         ];
+        // There is nothing to take away yet.
+        let size = self.size().into_iter();
+        window.extend(size.filter(|p| !matches!(p, Prop::Remove { .. })));
         let body = [
             val(
                 "class",
@@ -316,7 +345,8 @@ impl Settings {
         ];
         page.put_with("app-window", WINDOW, &window, |page| {
             page.put_with("view", BODY, &body, |page| {
-                let class = "w-full flex-1 min-h-0 flex flex-col p-page overflow-y-scroll";
+                let class =
+                    "w-full flex-1 min-h-0 flex flex-col p-page overflow-y-scroll flow-auto";
                 page.view("preferences-all", class, |page| {
                     if self.own > 0 {
                         page.view(OWN, "w-full shrink-0 flex flex-col gap-stack pb-4", |_| ());
@@ -444,7 +474,13 @@ impl Settings {
                 page.send(out);
             }
             (WINDOW, "configure") => {
-                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                let is_vertical = get(props, "direction") == Some("vertical");
+                if std::mem::replace(&mut self.is_vertical, is_vertical) != is_vertical {
+                    let size = self.size();
+                    out.batch(|em| em.patch("app-window", WINDOW, &size));
+                } else if let (Some(width), Some(height)) =
+                    (get(props, "width"), get(props, "height"))
+                {
                     let size = [val("width", width), val("height", height)];
                     out.batch(|em| em.patch("app-window", WINDOW, &size));
                 }
@@ -722,6 +758,20 @@ mod tests {
         assert!(!s.is_open());
         s.show("", &out);
         take();
+        // Rows that go from top to bottom are as long, so it is that high.
+        let size = [val("width", "480"), val("height", "300")];
+        let turned = [size.to_vec(), vec![val("direction", "vertical")]].concat();
+        s.event("configure", "preferences", &turned, &out);
+        let said = take();
+        assert!(
+            said.contains("height=480 min-height=480 max-height=480"),
+            "{said}"
+        );
+        assert!(said.contains("min-width=360 ~max-width"), "{said}");
+        s.event("configure", "preferences", &turned, &out);
+        assert!(take().contains("@app-window preferences width=480 height=300"));
+        s.event("configure", "preferences", &size, &out);
+        assert!(take().contains("max-width=480"));
         // It comes to the front.
         s.show("c:s", &out);
         let said = take();

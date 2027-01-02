@@ -516,6 +516,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Ogranicz animacje do minimum."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Pokazuj także kształtami to, co inaczej pokazywałby tylko kolor, na przykład w kontrolkach stanu."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Pokazuj wszystko jak na komputerze lub jak na telefonie. Przy „auto” zależy to od rozmiaru ekranu."
 
@@ -774,6 +778,10 @@ msgstr "Styl przycisków Wstecz i Dalej na paskach narzędzi: takie jak wszystki
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "Położenie przycisków kontrolek krokowych. Jeśli puste, decyduje motyw."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "Skala wokół pokręteł: łuk albo kreski. Jeśli pole jest puste, decyduje motyw."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

@@ -8,10 +8,11 @@ use byo_kit::page::flag_if;
 use byo_kit::props::get;
 
 use crate::color::Color;
+use byo_kit::panels::PANEL;
+
 use crate::cx::{Answer, Cx, Frame, Item, Owner, Step, Told};
 use crate::panel::Panel;
 use crate::tone::Tone;
-use crate::windows;
 
 const KIND: &str = "native-dialog";
 
@@ -53,7 +54,7 @@ impl PlatformPanel {
             client,
             owner: None,
             tone: Color::BLACK.into(),
-            frame: frame(format!("p{number}{}", windows::PANEL)),
+            frame: frame(format!("p{number}{}", PANEL)),
             is_over: false,
         }
     }
@@ -69,7 +70,7 @@ impl PlatformPanel {
 
     fn close(&mut self, cx: &mut Cx) {
         if self.owner.take().is_some() {
-            let id = format!("p{}{}", self.number, windows::PANEL);
+            let id = format!("p{}{}", self.number, PANEL);
             cx.page(|page| page.remove(KIND, &id));
         }
         self.is_over = true;

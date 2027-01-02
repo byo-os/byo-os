@@ -26,6 +26,7 @@ What had it before has it again then.
 | `window`      | The window that the menu is about. `!activate` has it, too          |
 | `app-items`   | Flag: what the [menu of the app](../DESKTOP.md#settings-quit-and-about) has is in these menus, as that isn't shown itself |
 | `stays`, `title`, `closes` | See [below](#menus-that-stay)                         |
+| `passive`, `current` | See [below](#while-someone-types)            |
 | `titles`, `from-y` | See [below](#titles-from-the-top)                             |
 
 The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for those that can't
@@ -137,6 +138,21 @@ doesn't close it. Its submenus open if one presses an item, and have a title, to
 
 The owner makes another popup with `stays` for a submenu, and remembers where they are, if it wants to. The panel does that for
 `menu-bar=vertical`.
+
+## While someone types
+
+A popup with the flag `passive` never has the focus either. It shows what suits something that is being typed, next to the field that `at` says, and never over it or
+below a keyboard on the screen. Its owner has the keys, and says with `current` which item is marked:
+
+```
++popup found at=city match-width passive current=berlin { +menu-item berlin label=Berlin +menu-item bern label=Bern }
+@popup found current=bern
+```
+
+Pressing an item tells its owner with `!activate`, as always, but the popup stays until its owner destroys it. Programs don't have to do this themselves: the
+[`combo-box` and `token-field`](../text/FIELDS.md) do.
+
+## One of several values
 
 For a button that shows one of several values, the controls daemon has `select`:
 
