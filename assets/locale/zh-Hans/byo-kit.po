@@ -546,6 +546,20 @@ msgstr "该项目正在使用中。"
 msgid "The Trash is on another volume."
 msgstr "回收站位于另一个卷上。"
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "卷页"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "滑动"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "褪色"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "没有可撤销的操作。"

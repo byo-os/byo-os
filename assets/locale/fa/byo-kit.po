@@ -558,6 +558,20 @@ msgstr "این مورد در حال استفاده است."
 msgid "The Trash is on another volume."
 msgstr "زباله‌دان روی حجم دیگری است."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "تا شدن صفحه"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "لغزش"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "رنگ‌پریده"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "چیزی برای واگرد وجود ندارد."

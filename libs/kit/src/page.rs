@@ -197,6 +197,12 @@ impl Places {
 }
 
 impl<I> Page<I> {
+    /// What is in another one comes next. Objects that are in both move on purpose, from where the first one has put them.
+    pub fn then(&mut self, next: Page) {
+        self.commands.extend(next.commands);
+        self.made.extend(next.made);
+    }
+
     pub fn new(icons: I) -> Self {
         Self {
             commands: Vec::new(),

@@ -546,6 +546,20 @@ msgstr "Item sedang digunakan."
 msgid "The Trash is on another volume."
 msgstr "Tong Sampah berada di volume lain."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "Lipatan Halaman"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "Geser"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "Pudar"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "Tidak ada yang dapat diurungkan."

@@ -3,10 +3,10 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::settings::Settings;
 use byo_kit::{tr, tr_now};
 
 use super::{BUBBLE, MENUS, Window, name_of};
-use crate::layout::Zoom;
 use crate::{layout, tools};
 
 /// What one can draw with, while one does
@@ -24,7 +24,7 @@ pub(super) fn draw_tools(n: u64, window: &mut Window, page: &mut Page) {
     window.tools.update(&id, bar.into_iter().collect(), page);
 }
 
-pub(super) fn draw_menus(n: u64, checks: bool, page: &mut Page) {
+pub(super) fn draw_menus(n: u64, settings: &Settings, page: &mut Page) {
     let bar = [val("window", format!("w{n}"))];
     page.put_with("menu", &format!("menu{n}"), &bar, |page| {
         for (title, items) in MENUS {
@@ -42,8 +42,8 @@ pub(super) fn draw_menus(n: u64, checks: bool, page: &mut Page) {
                         }
                         let mut props = vec![val("label", tr_now!(label))];
                         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                        if *name == "checks" {
-                            props.push(val("checked", checks.to_string()));
+                        if let Some((kind, is_on)) = checked(name, settings) {
+                            props.extend([val("type", kind), val("checked", is_on.to_string())]);
                         }
                         page.put("menu-item", &format!("do{n}-{name}-m"), &props);
                     }
@@ -51,6 +51,14 @@ pub(super) fn draw_menus(n: u64, checks: bool, page: &mut Page) {
             );
         }
     });
+}
+
+/// What kind of check an item of the menu has, and whether it is on
+pub(super) fn checked(name: &str, settings: &Settings) -> Option<(&'static str, bool)> {
+    match name.strip_prefix("layout-") {
+        Some(layout) => Some(("radio", settings.get("layout") == layout)),
+        None => (name == "checks").then(|| ("checkbox", settings.is("checks"))),
+    }
 }
 
 pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
@@ -66,6 +74,10 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         window.page()
     } else {
         window.at
+    };
+    let can_go = match window.is_paged() {
+        true => window.book.place(count).can_go,
+        false => (at > 0, at + 1 < count),
     };
     page.patch_with("toolbar", &format!("bar{n}"), |page| {
         let group = |name: &str, label: &str, can: bool| {
@@ -83,9 +95,9 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                     "previous",
                     "sf:chevron.left fd:go-previous",
                     tr!("Previous"),
-                    &unless(at > 0),
+                    &unless(can_go.0),
                 );
-                let next = unless(at + 1 < count);
+                let next = unless(can_go.1);
                 button(
                     page,
                     "next",
@@ -161,7 +173,7 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                     &can,
                 );
                 let fit = "sf:arrow.up.left.and.arrow.down.right fd:zoom-fit-best";
-                let can_fit = unless(is_known && window.zoom != Zoom::Fit);
+                let can_fit = unless(is_known && !window.is_fit());
                 button(page, "fit", fit, tr!("Zoom to Fit"), &can_fit);
                 button(
                     page,
@@ -330,38 +342,37 @@ pub(super) fn draw_sidebar(n: u64, window: &mut Window, page: &mut Page) {
     window.items.update_in("list-view", &id, items, page);
 }
 
+/// The picture of a page, or of all that is in the file, with the marks on it if there are any
+pub(super) fn picture(n: u64, window: &Window, index: usize, more: &[Prop], page: &mut Page) {
+    let (round, path) = (window.round, window.path().to_string_lossy());
+    let mut props = vec![val("path", &*path), val("class", "w-full h-full")];
+    props.extend(window.version(window.path()));
+    props.extend_from_slice(more);
+    if !window.has_marks() || window.document.pages.is_empty() {
+        let turn = window.document.turn.to_string();
+        props.extend((!window.document.pages.is_empty()).then(|| val("turn", turn)));
+        props.extend((index == 0).then(|| val("events", "load")));
+        props.extend((!window.checks).then(|| val("checks", "false")));
+        page.put("file-preview", &format!("pic{n}-{round}-{index}"), &props);
+        return;
+    }
+    let (marks, pen) = (&window.marks, &window.pen);
+    let number = index as u32 + 1;
+    props.extend(marks.get(number).map(|data| val("data", data)));
+    props.extend([
+        val("tool", &*pen.tool),
+        val("color", pen.color()),
+        val("width", &*pen.width),
+        val("fill", pen.is_filled.to_string()),
+    ]);
+    flag_if(&mut props, "read-only", !window.can().draw);
+    let id = format!("marks{n}-{round}-{index}");
+    page.put("annotation-view", &id, &props);
+}
+
 pub(super) fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
     let round = window.round;
-    let path = window.path().to_string_lossy().into_owned();
-    let version = window.version(window.path());
-    let has_marks = window.has_marks() && !window.document.pages.is_empty();
-    let can_draw = window.can().draw;
-    let (marks, pen, checks) = (&window.marks, &window.pen, window.checks);
-    let picture = |page: &mut Page, index: usize, more: &[Prop]| {
-        let mut props = vec![val("path", &*path), val("class", "w-full h-full")];
-        props.extend(version.clone());
-        props.extend_from_slice(more);
-        if !has_marks {
-            props.extend((index == 0).then(|| val("events", "load")));
-            props.extend((!checks).then(|| val("checks", "false")));
-            page.put("file-preview", &format!("pic{n}-{round}-{index}"), &props);
-            return;
-        }
-        let number = index as u32 + 1;
-        props.extend(marks.get(number).map(|data| val("data", data)));
-        props.extend([
-            val("tool", &*pen.tool),
-            val("color", pen.color()),
-            val("width", &*pen.width),
-            val("fill", pen.is_filled.to_string()),
-        ]);
-        flag_if(&mut props, "read-only", !can_draw);
-        page.put(
-            "annotation-view",
-            &format!("marks{n}-{round}-{index}"),
-            &props,
-        );
-    };
+    let is_paged = window.is_paged();
     // Both bars at the top are on top of it.
     let safe = format!("{} inherit inherit", window.document.top);
     page.patch("view", &format!("hold{n}"), &[val("safe-area", safe)]);
@@ -373,7 +384,7 @@ pub(super) fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
         let top = window.document.top + 16.0;
         let class = format!("w-full h-full px-4 pb-4 pt-[{top}px]");
         let whole = Part::new("view", format!("page{n}-{round}-0"), |id, page| {
-            page.view(id, &class, |page| picture(page, 0, &[]));
+            page.view(id, &class, |page| picture(n, window, 0, &[], page));
         });
         window.pages.update(&all, vec![whole], page);
         return;
@@ -403,10 +414,11 @@ pub(super) fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
         window.scroll.1 - more * window.space.1,
         window.scroll.1 + 2.0 * more * window.space.1,
     );
-    let turn = window.document.turn;
     let is_paper = window.document.is_paper;
     let shown = pages
         .iter()
+        // Other views have them if they are turned.
+        .filter(|_| !is_paged)
         .filter(|p| p.index == 0 || (p.y < bottom && p.y + p.height > top));
     let shown = shown.map(|place| {
         Part::new(
@@ -429,12 +441,11 @@ pub(super) fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
                     val("height", place.height.to_string()),
                 ];
                 page.put_with("view", id, &props, |page| {
-                    let mut more = vec![
+                    let more = [
                         val("page", (place.index + 1).to_string()),
                         val("detail", layout::detail(place, 6400).to_string()),
                     ];
-                    more.extend((!has_marks).then(|| val("turn", turn.to_string())));
-                    picture(page, place.index, &more);
+                    picture(n, window, place.index, &more, page);
                 });
             },
         )

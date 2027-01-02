@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
 
 #: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr ""
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr ""
+
+#: apps/viewer/src/main.rs
 msgid "Transparency Grid"
 msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠲᠣᠣᠷ"
 
@@ -156,6 +172,18 @@ msgstr "ᠪᠣᠳᠠᠲᠠᠢ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "ᠠᠶᠠᠳᠠᠯ ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr ""
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr ""
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr ""
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

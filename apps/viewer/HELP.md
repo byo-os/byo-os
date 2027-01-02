@@ -13,6 +13,12 @@ Look at pictures and PDFs, mark them up, sign and print them.
 | ⌘B | Show the sidebar |
 | ⌘R | Rotate to the right |
 
+## Turn pages
+
+The pages of a document are below each other. To turn them as in a book, choose *View › Single Page* or *Two Pages*. Then swipe, drag a page to the side, or press the arrow keys or Space. To change what happens when you turn a page, press ⌘, and choose *Page turning*.
+
+## Transparent images
+
 Behind images with transparent parts, there is a grid. To hide it, choose *View › Transparency Grid*.
 
 ## Mark up

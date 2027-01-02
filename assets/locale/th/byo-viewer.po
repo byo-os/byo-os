@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "ลบคำอธิบายประกอบ"
 
 #: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "เลื่อนต่อเนื่อง"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "หน้าเดียว"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "สองหน้า"
+
+#: apps/viewer/src/main.rs
 msgid "Transparency Grid"
 msgstr "ตารางความโปร่งใส"
 
@@ -156,6 +172,18 @@ msgstr "ขนาดจริง"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "การซูมเริ่มต้น"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "แสดงเอกสารเป็น"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "การพลิกหน้า"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "สำหรับเอกสารที่แสดงเป็นหน้าเดียวหรือสองหน้า"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

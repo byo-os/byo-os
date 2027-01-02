@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "注釈を削除"
 
 #: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "連続スクロール"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "単ページ"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "見開き"
+
+#: apps/viewer/src/main.rs
 msgid "Transparency Grid"
 msgstr "透明グリッド"
 
@@ -156,6 +172,18 @@ msgstr "実際のサイズ"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "デフォルトの拡大/縮小率"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "書類の表示方法"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "ページのめくり方"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "単一ページまたは見開きで表示する書類に適用されます"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

@@ -1006,7 +1006,7 @@ the letters where the language has them, never with `to_lowercase`.
 `menus::draw` makes the menus of an app from a table, and `menus::pressed` says
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. A sheet is a `page::Sheet`: a title, what scrolls and buttons, as high as what is in it, so never guess heights. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
-checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
+checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `turning` turns pages like those of a book, and `desk` zooms and moves them. `motion` and `slide` have the springs and distances for whatever fingers swipe.
 
 Text from other programs, files and devices goes through `plain::line` (names and so on), `plain::lines` or `plain::marked` before people see it. `task::Task` is a
 `task` object, which comes once something has taken a while, and only sends what has changed. `pace::Pace` says how fast one of others is, and how long it still takes. `folders::runtime` is a private folder for sockets, and

@@ -570,6 +570,20 @@ msgstr "הפריט נמצא בשימוש."
 msgid "The Trash is on another volume."
 msgstr "הפח נמצא באמצעי אחסון אחר."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "קיפול עמוד"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "החלקה"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "דהייה"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "אין פעולה לבטל."

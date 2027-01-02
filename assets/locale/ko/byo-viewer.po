@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "주석 삭제"
 
 #: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "연속 스크롤"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "한 페이지"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "두 페이지"
+
+#: apps/viewer/src/main.rs
 msgid "Transparency Grid"
 msgstr "투명도 격자"
 
@@ -156,6 +172,18 @@ msgstr "실제 크기"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "기본 확대/축소"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "문서 표시 방식"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "페이지 넘기기"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "한 페이지 또는 두 페이지로 표시되는 문서에 적용됩니다"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

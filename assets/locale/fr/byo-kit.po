@@ -558,6 +558,20 @@ msgstr "L’élément est en cours d’utilisation."
 msgid "The Trash is on another volume."
 msgstr "La corbeille se trouve sur un autre volume."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "Page courbée"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "Glissement"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "Délavé"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "Il n’y a rien à annuler."

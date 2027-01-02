@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "Видалити анотацію"
 
 #: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "Безперервне прокручування"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "Одна сторінка"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "Дві сторінки"
+
+#: apps/viewer/src/main.rs
 msgid "Transparency Grid"
 msgstr "Сітка прозорості"
 
@@ -156,6 +172,18 @@ msgstr "Фактичний розмір"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "Типовий масштаб"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "Показувати документи як"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "Гортання"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "Для документів, які показано по одній або по дві сторінки"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"
