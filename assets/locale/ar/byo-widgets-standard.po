@@ -509,8 +509,16 @@ msgid "Same as in the Menu Bar"
 msgstr "كما في شريط القوائم"
 
 #: services/widgets/standard/src/weather.rs
+msgid "Other Location"
+msgstr "موقع آخر"
+
+#: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "الموقع"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Other location"
+msgstr "موقع آخر"
 
 #~ msgid "Selection"
 #~ msgstr "التحديد"

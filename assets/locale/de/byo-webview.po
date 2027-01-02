@@ -121,6 +121,15 @@ msgstr "Alle Dateien"
 msgid "The web engine quit unexpectedly."
 msgstr "Die Web-Engine wurde unerwartet beendet."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Auswahl aufheben"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Mehr"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Diese Seite kann nicht angezeigt werden"

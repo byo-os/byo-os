@@ -6507,8 +6507,8 @@ msgid "Looking for models…"
 msgstr "Suche nach Modellen …"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Dieser Anbieter listet keine Modelle zur Auswahl auf"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Dieser Anbieter listet keine Modelle auf. Gib den Namen eines Modells ein."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6533,6 +6533,9 @@ msgstr "Text wird nur gesendet, wenn du ein Schreibwerkzeug auswählst"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Darf Text empfangen"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Dieser Anbieter listet keine Modelle zur Auswahl auf"
 
 #~ msgid "Screen recording"
 #~ msgstr "Bildschirmaufnahme"

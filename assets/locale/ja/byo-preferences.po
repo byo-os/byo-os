@@ -6494,8 +6494,8 @@ msgid "Looking for models…"
 msgstr "モデルを探しています…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "このプロバイダーには選択できるモデルがありません"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "このプロバイダーはモデルの一覧を提供していません。モデルの名前を入力してください。"
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6520,6 +6520,9 @@ msgstr "テキストは作文ツールを選択したときだけ送信されま
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "テキストの送信を許可済み"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "このプロバイダーには選択できるモデルがありません"
 
 #~ msgid "Screen recording"
 #~ msgstr "画面収録"

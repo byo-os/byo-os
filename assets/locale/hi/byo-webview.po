@@ -121,6 +121,15 @@ msgstr "सभी फ़ाइलें"
 msgid "The web engine quit unexpectedly."
 msgstr "वेब इंजन अचानक बंद हो गया।"
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "चयन हटाएँ"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "अधिक"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "यह पेज नहीं दिखाया जा सकता"

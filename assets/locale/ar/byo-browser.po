@@ -318,6 +318,10 @@ msgid "Search the Web for “{words}”"
 msgstr "البحث في الويب عن \"{words}\""
 
 #: apps/browser/src/draw.rs
+msgid "Deselect"
+msgstr "إلغاء التحديد"
+
+#: apps/browser/src/draw.rs
 msgid "Look Up Selection"
 msgstr "البحث عن معنى التحديد"
 

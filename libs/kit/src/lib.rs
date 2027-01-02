@@ -32,6 +32,8 @@ pub mod form;
 pub mod formats;
 pub mod found;
 pub mod gestures;
+pub mod grips;
+pub mod help;
 pub mod icons;
 pub mod input;
 pub mod keys;

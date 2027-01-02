@@ -313,6 +313,10 @@ msgid "Search the Web for “{words}”"
 msgstr "웹에서 ‘{words}’ 검색"
 
 #: apps/browser/src/draw.rs
+msgid "Deselect"
+msgstr "선택 해제"
+
+#: apps/browser/src/draw.rs
 msgid "Look Up Selection"
 msgstr "선택 항목 찾아보기"
 

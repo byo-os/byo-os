@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "パスワードが選択されていません"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "このパスワードは簡単に推測されます。ウェブサイトまたはアプリで変更してから、ここで更新してください。"
 
@@ -114,10 +118,6 @@ msgstr "このパスワードはほかでも使われています。誰かに知
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "ユーザー名"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "ウェブサイト"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

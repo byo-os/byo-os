@@ -315,6 +315,10 @@ msgid "Search the Web for “{words}”"
 msgstr "חיפוש ״{words}״ באינטרנט"
 
 #: apps/browser/src/draw.rs
+msgid "Deselect"
+msgstr "ביטול הבחירה"
+
+#: apps/browser/src/draw.rs
 msgid "Look Up Selection"
 msgstr "חיפוש הבחירה במילון"
 

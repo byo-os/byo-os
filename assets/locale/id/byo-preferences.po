@@ -6494,8 +6494,8 @@ msgid "Looking for models…"
 msgstr "Mencari model…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Penyedia ini tidak memiliki daftar model untuk dipilih"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Penyedia ini tidak memiliki daftar model. Masukkan nama model."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6520,6 +6520,9 @@ msgstr "Teks hanya dikirim saat Anda memilih alat penulisan"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Diizinkan menerima teks"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Penyedia ini tidak memiliki daftar model untuk dipilih"
 
 #~ msgid "Screen recording"
 #~ msgstr "Rekaman layar"

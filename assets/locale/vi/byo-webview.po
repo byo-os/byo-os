@@ -121,6 +121,15 @@ msgstr "Tất cả tệp"
 msgid "The web engine quit unexpectedly."
 msgstr "Công cụ web đã thoát đột ngột."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Bỏ chọn"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Thêm"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Không thể hiển thị trang này"

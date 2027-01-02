@@ -1764,6 +1764,13 @@ masks = ["0{1,5}"]
 check = "port"
 
 [[format]]
+id = "port-forward"
+name = "Forwarded port"
+kind = "network"
+masks = ["0{1,5}:0{1,5}", "0{1,5}:0{1,5}/udp", "0{1,5}:0{1,5}/tcp"]
+check = "port-forward"
+
+[[format]]
 id = "hostname"
 name = "Host name"
 kind = "network"

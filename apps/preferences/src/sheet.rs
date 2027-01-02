@@ -16,6 +16,7 @@ use byo_kit::{tr, trc};
 use jiff::civil;
 
 use crate::hardware::{Hardware, explain};
+use crate::networks::HELP_ADDRESSES;
 use crate::parts::{button, card, row, select, switch, wide_row};
 use crate::zones;
 
@@ -488,6 +489,10 @@ impl Hardware {
         // Another question comes after it, so it looks like the others.
         let actions = Actions::new().when(!forget.is_empty(), |all| {
             all.danger("sheet-forget", forget).variant("default")
+        });
+        let has_addresses = matches!(sheet.about, Some(About::Network(_))) && sheet.old.is_some();
+        let actions = actions.when(self.has_help && has_addresses, |all| {
+            all.help("sheet-help", HELP_ADDRESSES)
         });
         let apply = match sheet.about {
             Some(About::Join(_)) => trc!("network", "Join"),

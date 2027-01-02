@@ -6520,8 +6520,8 @@ msgid "Looking for models…"
 msgstr "Пошук моделей…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Цей постачальник не пропонує моделей на вибір"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Цей постачальник не надає списку моделей. Введіть назву моделі."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6546,6 +6546,9 @@ msgstr "Текст надсилається лише тоді, коли ви в�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Дозволено отримувати текст"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Цей постачальник не пропонує моделей на вибір"
 
 #~ msgid "Screen recording"
 #~ msgstr "Запис екрана"

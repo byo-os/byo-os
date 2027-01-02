@@ -302,3 +302,38 @@ fn places() {
         "{text}"
     );
 }
+
+#[test]
+fn places_that_nobody_has_added() {
+    let mut t = Test::new("others");
+    t.allow();
+    t.asked();
+    // A widget shows one of its own.
+    let out = t.send("?forecast 0 all lat=59.9139 lon=10.7522 label=Oslo");
+    assert!(
+        out.contains("label=Oslo") && out.contains("state=loading"),
+        "{out}"
+    );
+    assert!(out.contains("zone=Europe/Oslo"), "{out}");
+    assert!(t.asked().is_empty());
+    t.send("+weather-viewer widgets:viewer-w1 lat=59.9139 lon=10.7522 label=Oslo");
+    let mut asked = t.asked();
+    assert_eq!(asked.len(), 1);
+    assert!(
+        asked[0].url.contains("lat=59.91&lon=10.75"),
+        "{}",
+        asked[0].url
+    );
+    let out = t.reply(asked.remove(0), example());
+    assert!(out.contains("+weather "), "others are told: {out}");
+    assert!(!out.contains("weather-place"), "{out}");
+    let out = t.send("?forecast 1 all lat=59.9139 lon=10.7522 label=Oslo");
+    assert!(out.contains("state=ok"), "{out}");
+    // Nobody looks any more, but it is kept for a while.
+    t.send("-weather-viewer widgets:viewer-w1");
+    t.add();
+    let out = t.send("?forecast 2 all lat=59.9139 lon=10.7522 label=Oslo");
+    assert!(out.contains("state=ok"), "{out}");
+    let out = t.send("?forecast 3 all lat=100 lon=0 label=X");
+    assert!(out.contains("error="), "{out}");
+}

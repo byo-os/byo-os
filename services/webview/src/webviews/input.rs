@@ -12,8 +12,7 @@ use byo_kit::props::{get, has, number};
 use super::{SEARCH, WISH, WebViews, handled, of_hub, split};
 use crate::asks::Ask;
 use crate::exchange::{self};
-use crate::fingers::Outcome;
-use crate::{address, keys, platform, record};
+use crate::{address, keys, over, platform, record};
 
 impl WebViews {
     /// A key while a page has the focus. What the page doesn't get goes on to what the app has around it.
@@ -80,26 +79,23 @@ impl WebViews {
             "click" | "dblclick" => return handled(!view.is_for_window_at(props)),
             _ => {}
         }
-        if let Some(outcome) = view.fingers.follow(kind, props) {
-            return self.follow_finger(n, outcome);
+        let (mut wants, answer) = view.over.follow(&mut view.fingers, kind, props);
+        if matches!(kind, "keydown" | "textinput" | "composition" | "blur") {
+            wants.extend(view.over.end());
+        }
+        if !wants.is_empty() || answer.is_some() {
+            self.carry(n, wants);
+        }
+        if let Some((answer, shows_menu)) = answer {
+            if shows_menu {
+                self.show_context(n);
+            }
+            return answer;
         }
         match kind {
             "pointercancel" => self.mouse_event(n, "pointerup", &keys::cancelled(props), None),
             _ => self.mouse_event(n, kind, props, None),
         }
-    }
-
-    /// A finger is made into a mouse for the page.
-    pub(super) fn follow_finger(&mut self, n: u64, outcome: Outcome) -> Vec<Prop> {
-        for step in outcome.steps {
-            self.mouse_event(n, step.kind, &step.props, step.count);
-        }
-        if outcome.shows_menu {
-            self.show_context(n);
-        }
-        let mut answer = handled(true);
-        answer.extend(outcome.captures.then(|| flag("capture")));
-        answer
     }
 
     /// What someone does in a page, besides what fingers mean. `clicks` is how many presses in a row this is, if that is
@@ -298,6 +294,14 @@ impl WebViews {
             self.installer_changed();
             return handled(true);
         }
+        if let Some((n, part)) = over::part(id) {
+            let Some(view) = self.views.get_mut(&n) else {
+                return handled(false);
+            };
+            let (wants, answer) = view.over.event(part, kind, props);
+            self.carry(n, wants);
+            return answer;
+        }
         if id == WISH {
             self.look.wish(props);
             return handled(true);
@@ -330,6 +334,7 @@ impl WebViews {
                     && let Some(view) = self.views.get_mut(&n)
                 {
                     (view.space, view.ratio) = (space, side("scale").max(0.1));
+                    view.over.fit(space, view.times());
                     self.fit(n);
                 }
                 true

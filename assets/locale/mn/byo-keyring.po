@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "Нууц үг сонгоогүй"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "Энэ нууц үгийг таахад амархан. Вебсайт эсвэл апп дээр солиод, дараа нь энд шинэчилнэ үү."
 
@@ -114,10 +118,6 @@ msgstr "Та энэ нууц үгийг өөр газар ч ашигладаг.
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "Хэрэглэгчийн нэр"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "Вебсайт"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

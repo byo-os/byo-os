@@ -6520,8 +6520,8 @@ msgid "Looking for models…"
 msgstr "בחיפוש מודלים…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "הספק הזה לא מציג מודלים לבחירה"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "הספק הזה לא מציג מודלים. יש להזין שם של מודל."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6546,6 +6546,9 @@ msgstr "טקסט נשלח רק כשאתם בוחרים בכלי כתיבה"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "מורשה לקבל טקסט"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "הספק הזה לא מציג מודלים לבחירה"
 
 #~ msgid "Screen recording"
 #~ msgstr "הקלטת מסך"

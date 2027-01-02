@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠭᠠᠮᠠᠬᠤ᠎ᠳᠤ ᠬᠢᠯᠪᠠᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠪᠤᠶᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡᠳ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠡᠨᠳᠡ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠡᠷᠡᠢ᠃"
 
@@ -114,10 +118,6 @@ msgstr "ᠲᠠ ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠥᠭᠡᠷ᠎�
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

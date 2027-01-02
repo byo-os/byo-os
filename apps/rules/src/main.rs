@@ -23,7 +23,7 @@ use byo_kit::objects::Object;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
-use byo_kit::routes;
+use byo_kit::{help, routes};
 use byo_kit::{tr, tr_later, tr_now, trc};
 use byo_network_firewall::KIND;
 use byo_orchestrator::firewall::Firewall;
@@ -104,6 +104,8 @@ struct Trial {
 struct App {
     out: SharedOut,
     is_open: bool,
+    /// Who opens pages of help
+    opener: Option<String>,
     width: f64,
     /// Those of type `process`, `application` and `network-firewall`
     objects: ObjectTree,
@@ -164,7 +166,7 @@ fn is_same(a: &Entry, b: &Entry) -> bool {
 impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
-            em.observe_many(&["process", "application", KIND])?;
+            em.observe_many(&["process", "application", help::OPENER, KIND])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         byo_kit::formats::observe(&out);
@@ -173,6 +175,7 @@ impl App {
         Self {
             out,
             is_open: false,
+            opener: None,
             width: 0.0,
             objects: ObjectTree::new(),
             report: None,
@@ -358,6 +361,17 @@ impl App {
         self.asked.insert(seq, asked);
         self.out.batch(|em| em.request(kind, seq, SESSION, props));
         seq
+    }
+
+    /// Show a page of help. Returns whether that was wanted.
+    fn open_help(&mut self, props: &[Prop]) -> bool {
+        let Some((opener, wish)) = self.opener.clone().zip(help::wanted(props)) else {
+            return false;
+        };
+        self.next += 1;
+        self.out
+            .batch(|em| em.request("open", self.next, &opener, &wish));
+        true
     }
 
     fn is_asking(&self, what: Asked) -> bool {
@@ -851,6 +865,9 @@ impl App {
         if let Some(handled) = self.network_event(kind, id, props) {
             return handled;
         }
+        if kind == "press" && self.open_help(props) {
+            return true;
+        }
         match (id, kind) {
             ("main", "open" | "activate") => self.open(),
             ("main", "quit") | ("w", "close") => self.want_to_close(),
@@ -1089,7 +1106,11 @@ impl App {
                 self.restored = Some(people::read(rules).0);
             }
 
-            _ => {}
+            other => {
+                if help::hear(&mut self.opener, &other) && self.is_open {
+                    self.draw();
+                }
+            }
         }
         self.is_open
     }

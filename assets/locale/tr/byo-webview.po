@@ -121,6 +121,15 @@ msgstr "Tüm dosyalar"
 msgid "The web engine quit unexpectedly."
 msgstr "Web motoru beklenmedik şekilde kapandı."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Seçimi Kaldır"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Daha Fazla"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Bu sayfa görüntülenemiyor"

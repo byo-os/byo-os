@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "サーバーがエラーを報告しました。"
 
 #: services/weather/src/lib.rs
+msgid "The coordinates aren’t valid."
+msgstr "座標が正しくありません。"
+
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "場所がありません。"
 
@@ -41,10 +45,6 @@ msgstr "場所が存在しません。"
 #: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "取り消せる操作はありません。"
-
-#: services/weather/src/lib.rs
-msgid "The coordinates aren’t valid."
-msgstr "座標が正しくありません。"
 
 #: services/weather/src/lib.rs
 msgid "The name is missing."

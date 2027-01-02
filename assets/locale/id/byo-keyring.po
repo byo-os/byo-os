@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "Tidak Ada Kata Sandi yang Dipilih"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Situs web"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "Kata sandi ini mudah ditebak. Ubah di situs web atau di aplikasi, lalu perbarui di sini."
 
@@ -114,10 +118,6 @@ msgstr "Anda juga menggunakan kata sandi ini di tempat lain. Jika seseorang meng
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "Nama pengguna"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "Situs web"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

@@ -6494,8 +6494,8 @@ msgid "Looking for models…"
 msgstr "正在查找模型…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "此提供商未列出可供选择的模型"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "此提供商未列出模型。请输入模型名称。"
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6520,6 +6520,9 @@ msgstr "仅在你选择写作工具时才会发送文本"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "已允许接收文本"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "此提供商未列出可供选择的模型"
 
 #~ msgid "Screen recording"
 #~ msgstr "录屏"

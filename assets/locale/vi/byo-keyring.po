@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "Chưa chọn mật khẩu"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Trang web"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "Mật khẩu này dễ đoán. Hãy thay đổi trên trang web hoặc trong ứng dụng, sau đó cập nhật ở đây."
 
@@ -114,10 +118,6 @@ msgstr "Bạn cũng dùng mật khẩu này ở nơi khác. Nếu có người b
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "Tên người dùng"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "Trang web"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

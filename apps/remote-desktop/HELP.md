@@ -5,7 +5,7 @@ See and control the screen of another computer.
 
 ## Add a computer
 
-Press ⌘N, enter the address, and choose a type:
+Press ⌘N, enter the address, and choose a type. The computers that you already have here, in Remote Apps or in your SSH configuration are suggested:
 
 | Type | What you see | What the other computer requires |
 |---|---|---|

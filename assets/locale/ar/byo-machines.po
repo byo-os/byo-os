@@ -653,10 +653,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "لا يمكن استخدام كل منفذ على هذا الكمبيوتر إلا مرة واحدة."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "\"{text}\" غير صالح. أدخل المنافذ بالشكل \"2222:22\" أو \"5353:53/udp\"."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "تعذر إظهار المجلد: {error}"
 
@@ -733,6 +729,9 @@ msgstr "ليس لديك إذن باستخدام KVM. أضف حسابك إلى ا
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM غير متوفر. قد تكون المحاكاة الافتراضية بالعتاد متوقفة في إعدادات البرنامج الثابت لهذا الكمبيوتر."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "\"{text}\" غير صالح. أدخل المنافذ بالشكل \"2222:22\" أو \"5353:53/udp\"."
 
 #~ msgid "Restart"
 #~ msgstr "إعادة التشغيل"

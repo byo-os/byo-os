@@ -200,6 +200,10 @@ msgid "About {name}"
 msgstr "關於 {name}"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "原始碼"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "開放原始碼致謝"
 

@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "Sunucu bir hata bildirdi."
 
 #: services/weather/src/lib.rs
+msgid "The coordinates aren’t valid."
+msgstr "Koordinatlar geçerli değil."
+
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "Hiç yer yok."
 
@@ -41,10 +45,6 @@ msgstr "Böyle bir yer yok."
 #: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "Geri alınacak bir şey yok."
-
-#: services/weather/src/lib.rs
-msgid "The coordinates aren’t valid."
-msgstr "Koordinatlar geçerli değil."
 
 #: services/weather/src/lib.rs
 msgid "The name is missing."

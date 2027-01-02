@@ -1842,6 +1842,15 @@ read = "ok"
 note = "1–1023 are system ports, 1024–49151 user ports, 49152–65535 dynamic ones. 0 is reserved."
 
 [[format]]
+id = "port-forward"
+what = "Port of this computer that leads to one somewhere else, such as in a container or a virtual machine"
+valid = ["2222:22", "5353:53/udp", "8080:80/tcp"]
+invalid = ["70000:22", "2222:0"]
+source = "https://docs.docker.com/engine/network/port-publishing/"
+read = "unread"
+note = "How programs for containers write it, without the address that can be before it. TCP if it doesn’t say."
+
+[[format]]
 id = "hostname"
 what = "Name of a computer or domain"
 valid = ["www.example.com", "bücher.example", "xn--bcher-kva.example", "localhost", "3com.example"]
@@ -2648,6 +2657,11 @@ source = "https://www.rfc-editor.org/rfc/rfc4007.html"
 name = "port"
 text = "A number from 1 to 65535 without leading zeros."
 source = "https://www.rfc-editor.org/rfc/rfc6335.html"
+
+[[check]]
+name = "port-forward"
+text = "Two numbers that fit port, with a colon in between. What is after a slash doesn’t matter here."
+source = "https://docs.docker.com/engine/network/port-publishing/"
 
 [[check]]
 name = "hostname"

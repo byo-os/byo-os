@@ -845,6 +845,19 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
     page.put_with("view", &id, &props, |page| {
         let class = "text-xs text-fg-muted w-20 shrink-0 text-end truncate";
         page.text(&format!("{id}-label"), &label_of(label), class);
+        let url = card::url_of(name, value);
+        if name == "urls" && url.is_some() {
+            page.view(&format!("{id}-lines"), "flex-1 min-w-0 flex-row", |page| {
+                let props = [
+                    val("label", value),
+                    val("size", "sm"),
+                    val("class", "max-w-full"),
+                    val("url", url.unwrap_or_default()),
+                ];
+                page.put("hyperlink", &format!("pop-reach-{kind}-{i}"), &props);
+            });
+            return;
+        }
         page.view(&format!("{id}-lines"), "flex-1 min-w-0 flex-col", |page| {
             for (n, line) in lines.iter().enumerate() {
                 page.text(
@@ -854,7 +867,7 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
                 );
             }
         });
-        if card::url_of(name, value).is_some() {
+        if url.is_some() {
             // Translators: The verb, on a button: call this phone number
             let label = [
                 tr!("Call"),

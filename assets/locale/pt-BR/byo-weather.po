@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "O servidor informou um erro."
 
 #: services/weather/src/lib.rs
+msgid "The coordinates aren’t valid."
+msgstr "As coordenadas não são válidas."
+
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "Não há lugares."
 
@@ -41,10 +45,6 @@ msgstr "O lugar não existe."
 #: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "Não há nada para desfazer."
-
-#: services/weather/src/lib.rs
-msgid "The coordinates aren’t valid."
-msgstr "As coordenadas não são válidas."
 
 #: services/weather/src/lib.rs
 msgid "The name is missing."

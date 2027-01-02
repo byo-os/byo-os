@@ -649,10 +649,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "Bu bilgisayarın her portu yalnızca bir kez kullanılabilir."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "“{text}” geçerli değil. Portları “2222:22” veya “5353:53/udp” biçiminde girin."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "Klasör gösterilemedi: {error}"
 
@@ -729,6 +725,9 @@ msgstr "KVM’yi kullanma izniniz yok. Hesabınızı “kvm” grubuna ekleyin, 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM kullanılamıyor. Donanımsal sanallaştırma bu bilgisayarın ürün yazılımı ayarlarında kapalı olabilir."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "“{text}” geçerli değil. Portları “2222:22” veya “5353:53/udp” biçiminde girin."
 
 #~ msgid "Restart"
 #~ msgstr "Yeniden Başlat"

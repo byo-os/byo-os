@@ -12,6 +12,6 @@ arguments = "%u"
 types = ["application/x-troff-man", "application/x-troff-man-compressed"]
 schemes = ["help", "man"]
 
-services = []
+services = ["webview"]
 needs = []
 data = ["help"]
