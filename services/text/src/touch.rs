@@ -927,7 +927,8 @@ impl Daemon {
             return Ok(());
         };
         let touch = field.touch.as_ref();
-        let (writing, seen) = touch.map_or_default(|t| (t.writing, t.seen));
+        // `map_or_default` is too new for the compiler of the web build.
+        let (writing, seen) = touch.map(|t| (t.writing, t.seen)).unwrap_or_default();
         let Some(finger) = field.finger(pointer).filter(|f| f.is_moving()) else {
             return Ok(());
         };
