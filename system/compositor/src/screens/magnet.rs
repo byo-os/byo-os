@@ -7,7 +7,6 @@ use bevy::prelude::*;
 use bevy::ui::UiGlobalTransform;
 use byo::EventKind;
 
-use super::Screens;
 use crate::events::config::EventSubscriptions;
 use crate::events::gesture::front;
 use crate::props::types::Focusable;
@@ -52,16 +51,16 @@ fn target(world: &World, entity: Entity) -> Option<Rect> {
     bounds(world, entity).filter(|at| at.height() <= HIGH)
 }
 
-/// What is below the mouse, from the inside out
-fn below(world: &World) -> impl Iterator<Item = Entity> + '_ {
+/// What is below a pointer, from the inside out
+fn below<'w>(world: &'w World, pointer: &PointerId) -> impl Iterator<Item = Entity> + use<'w> {
     let hover = world.get_resource::<HoverMap>();
-    let front = hover.and_then(|h| front(h, &PointerId::Mouse));
+    let front = hover.and_then(|h| front(h, pointer));
     std::iter::successors(front, |e| parent(world, *e))
 }
 
 /// How much of a movement counts there
-pub fn speed(world: &World) -> f32 {
-    let is_on_it = below(world).any(|e| target(world, e).is_some());
+pub fn speed(world: &World, pointer: &PointerId) -> f32 {
+    let is_on_it = below(world, pointer).any(|e| target(world, e).is_some());
     if is_on_it { SLOW } else { 1.0 }
 }
 
@@ -81,10 +80,9 @@ fn into(at: Rect, from: Vec2) -> Vec2 {
     )
 }
 
-/// Where the mouse should go to now that the stick is let go
-pub fn closest(world: &World) -> Option<Vec2> {
-    let from = world.get_resource::<Screens>()?.mouse?;
-    let found = below(world).find_map(|around| {
+/// Where a pointer that is at `from` should go to now that the stick is let go
+pub fn closest(world: &World, pointer: &PointerId, from: Vec2) -> Option<Vec2> {
+    let found = below(world, pointer).find_map(|around| {
         if let Some(at) = target(world, around) {
             return Some(into(at, from));
         }

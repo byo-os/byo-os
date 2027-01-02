@@ -641,10 +641,12 @@ It takes the same messages as `compositor:pointer`, but only from its client. It
 `pointer-id`, which is from 2 to 99.
 
 - `seat` has to be one of the same client, or `compositor:seat`. Without one, there is no pointer.
-- With `seat=compositor:seat`, it is one more pointer of whoever is here. What it presses gets their focus. A trackpad on the screen of a phone has one,
-  so that it can be moved with a mouse, too, if that is the finger.
+- With `seat=compositor:seat`, it is one more pointer of whoever is here. What it presses gets their focus. The trackpad and the
+  [controller](../../services/controllers/CONTROLLERS.md) on the screen have one, so that a mouse can also be the finger there, and doesn't move itself. In Rust, `byo_kit::own_pointer` makes it, and
+  knows its events (`is_made`), which must not count as fingers on what moves it.
+- `snap` works as for the mouse, for each on its own.
 - Shift, Ctrl, Alt and Meta are those that are held on the keyboards of that seat, not on the one here. Escape there cancels what it drags.
-- It is gone with its object, its seat or its client, and with `disabled`. What it has pressed gets `!pointercancel`, and what it drags is cancelled, not dropped.
+- It is gone with its object, its seat or its client, and with `disabled`. After that, `dx` and `dy` go on from where it was. What it has pressed gets `!pointercancel`, and what it drags is cancelled, not dropped.
 - While the screen is locked, there are none.
 - `pointer-lock` and the shape of the pointer (`cursor`) are only for the mouse here.
 

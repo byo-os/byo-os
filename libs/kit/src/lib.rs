@@ -52,6 +52,7 @@ pub mod objects;
 pub mod opening;
 pub mod order;
 pub mod out;
+pub mod own_pointer;
 pub mod pace;
 pub mod page;
 pub mod panels;

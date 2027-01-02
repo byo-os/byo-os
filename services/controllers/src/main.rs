@@ -5,6 +5,7 @@ mod games;
 #[cfg(target_os = "linux")]
 mod input_event;
 mod navigate;
+mod pointer;
 mod real;
 mod screen;
 mod service;
