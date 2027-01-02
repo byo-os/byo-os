@@ -254,30 +254,38 @@ jobs:
           adb shell dumpsys power | grep -E "mWakefulness=|Display Power"
           picture() { adb exec-out screencap -p > "shots/$1.png"; }
           picture home
-          for apk in target/native/android/*/*.apk; do adb install -r "$apk"; done
+          aapt=$ANDROID_HOME/build-tools/36.0.0/aapt2
+          show() {
+            name=$1-${2/\//-} app=${2%%/*} page=${2#"${2%%/*}"}
+            id=$("$aapt" dump packagename target/native/android/$app/*.apk)
+            adb shell cmd uimode night $([ $1 = dark ] && echo yes || echo no)
+            adb logcat -c || true
+            adb shell am start -W -n "$id/org.byo.host.MainActivity" ${page:+--esa args $page}
+            for i in $(seq 60); do adb logcat -d -s byo > shots/log; grep -q drawn shots/log && break; sleep 1; done
+            # What the picture has to have can come after that, above all the first time.
+            sleep $([ -e shots/light-gallery.png ] && echo 6 || echo 30)
+            picture $name
+            pid=$(adb shell pidof -s "$id" || true)
+            # If it has ended, everything says more.
+            adb logcat -d ${pid:+--pid=$pid} > shots/$name.log
+            if [ -z "$pid" ] || ! grep -q drawn shots/log; then
+              is_bad=$((${is_bad:-0} + 1)); echo "== $name"
+              adb logcat -d -b main,crash > shots/$name-all.log || true
+              tail -n 60 shots/$name-all.log | cut -c1-500
+            fi
+            adb shell am force-stop "$id"
+            # If it is about all of them, more of these don't say more.
+            [ "${is_bad:-0}" -lt 3 ] || exit 1
+          }
+          for app in $APPS; do adb install -r target/native/android/$app/*.apk; done
           for mode in light dark; do
-            adb shell cmd uimode night $([ $mode = dark ] && echo yes || echo no)
-            for shown in $SHOWN $PHONE; do
-              name=$mode-${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
-              id=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump packagename target/native/android/$app/*.apk)
-              adb logcat -c || true
-              adb shell am start -W -n "$id/org.byo.host.MainActivity" ${page:+--esa args $page}
-              for i in $(seq 60); do adb logcat -d -s byo > shots/log; grep -q drawn shots/log && break; sleep 1; done
-              # What the picture has to have can come after that, above all the first time.
-              sleep $([ -e shots/light-gallery.png ] && echo 6 || echo 30)
-              picture $name
-              pid=$(adb shell pidof -s "$id" || true)
-              # If it has ended, everything says more.
-              adb logcat -d ${pid:+--pid=$pid} > shots/$name.log
-              if [ -z "$pid" ] || ! grep -q drawn shots/log; then
-                is_bad=$((${is_bad:-0} + 1)); echo "== $name"
-                adb logcat -d -b main,crash > shots/$name-all.log || true
-                tail -n 60 shots/$name-all.log | cut -c1-500
-              fi
-              adb shell am force-stop "$id"
-              # If it is about all of them, more of these don't say more.
-              [ "${is_bad:-0}" -lt 3 ] || break 2
-            done
+            for shown in $SHOWN; do show $mode $shown; done
+          done
+          # The phone has no space for all of them at once.
+          for app in $PHONE; do
+            adb install -r target/native/android/$app/*.apk
+            for mode in light dark; do show $mode $app; done
+            adb uninstall "$id"
           done
           rm -f shots/log
           [ -z "${is_bad:-}" ]
