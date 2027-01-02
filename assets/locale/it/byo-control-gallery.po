@@ -96,7 +96,47 @@ msgstr "Ancora nessuna scelta"
 msgid "Choose a fruit"
 msgstr "Scegli un frutto"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Spie, link e aiuto"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Spie di stato"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Lento"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Non riuscito"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Link"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Sito web"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Visitato"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Termine"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Pulsante Aiuto"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "Numeri"
 
@@ -136,45 +176,6 @@ msgstr "Volume"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "Bilanciamento"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "Spie, link e aiuto"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "Spie di stato"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "Lento"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "Non riuscito"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "Link"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "Sito web"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "Visitato"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "Termine"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "Pulsante Aiuto"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

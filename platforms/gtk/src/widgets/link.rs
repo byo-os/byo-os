@@ -34,5 +34,10 @@ impl Kind for Link {
         self.0.set_uri(url);
         self.0.set_label(props.get("label").unwrap_or(url));
         self.0.set_visited(props.has("visited"));
+        // A word that is explained
+        match props.text("variant") {
+            "term" => self.0.add_css_class("term"),
+            _ => self.0.remove_css_class("term"),
+        }
     }
 }

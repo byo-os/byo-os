@@ -96,7 +96,47 @@ msgstr "עדיין לא נבחר דבר"
 msgid "Choose a fruit"
 msgstr "בחרו פרי"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "נורות, קישורים ועזרה"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "נורות מצב"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "איטי"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "נכשל"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "קישורים"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "נצפה"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "מונח"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "כפתור עזרה"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "מספרים"
 
@@ -136,45 +176,6 @@ msgstr "עוצמת השמע"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "איזון"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "נורות, קישורים ועזרה"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "נורות מצב"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "איטי"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "נכשל"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "קישורים"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "אתר אינטרנט"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "נצפה"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "מונח"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "כפתור עזרה"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

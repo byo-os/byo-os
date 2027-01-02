@@ -81,7 +81,7 @@ dark() {
   (cd target/native/winui/gallery && cmd //c gallery.cmd) > shots/dark.log 2>&1 < /dev/null
   sleep 15
   screen dark
-  hands 'press 25 52' 'picture dark-1' 'keys {ESC}' 'press 60 212' 'wait 500' 'picture dark-2' 'press 840 609' 'picture dark-3' 'keys {ESC}' 'wait 500' 'press 60 278' 'wait 500' 'press 823 238' 'picture dark-4' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dark-5'
+  hands 'press 25 52' 'picture dark-1' 'keys {ESC}' 'press 60 245' 'wait 500' 'picture dark-2' 'press 840 609' 'picture dark-3' 'keys {ESC}' 'wait 500' 'press 60 344' 'wait 500' 'press 823 238' 'picture dark-4' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dark-5'
   taskkill //F //IM byo-orchestrator.exe || true
   reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 1 //f
 }
@@ -92,7 +92,7 @@ large() {
   powershell -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force" || true
   (cd target/native/winui/gallery && start gallery.cmd) > shots/larger.log 2>&1 < /dev/null
   sleep 15
-  hands 'press 60 278' 'scale 1' 'picture large-1' 'scale 2' 'picture large-2' 'press 90 318' 'wait 500' 'picture large-3' 'scale 0' 'picture large-4'
+  hands 'press 60 344' 'scale 1' 'picture large-1' 'scale 2' 'picture large-2' 'press 90 367' 'wait 500' 'picture large-3' 'scale 0' 'picture large-4'
   taskkill //F //IM byo-orchestrator.exe || true
   hands 'scale 2'
   (cd target/native/winui/notes && start notes.cmd) > shots/large.log 2>&1 < /dev/null
