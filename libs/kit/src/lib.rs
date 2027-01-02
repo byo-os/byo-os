@@ -77,6 +77,7 @@ pub mod split;
 pub mod task;
 pub mod text_tools;
 pub mod titles;
+pub mod tokens;
 pub mod trash;
 pub mod types;
 pub mod undo;
