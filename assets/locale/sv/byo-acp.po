@@ -281,6 +281,100 @@ msgstr "Läge"
 msgid "Image"
 msgstr "Bild"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "Se och använda {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "Se {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Se och använda hela skrivbordet"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Se hela skrivbordet"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Ordna fönster"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Se vilka fönster som är öppna"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Öppna appar"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Läsa inställningar"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "Ändra inställningarna i ”{domain}”"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Rita på skärmen"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "Lägga ”{window}” överst"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "Maximera ”{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "Återställa storleken på ”{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "Lägga ”{window}” sida vid sida ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "Visa ”{window}” i helskärm"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "Minimera ”{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "Flytta ”{window}” till ett annat skrivbord ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "Flytta ”{window}” till en annan skärm ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "Stänga ”{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "Öppna {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "Ändra inställningen ”{key}” i ”{domain}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Förval"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Det gick inte att ångra ändringen"
+
 #~ msgid "Input"
 #~ msgstr "Inmatning"
 

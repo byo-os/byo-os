@@ -281,6 +281,100 @@ msgstr "模式"
 msgid "Image"
 msgstr "图像"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "查看和使用 {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "查看 {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "查看和使用整个桌面"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "查看整个桌面"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "排列窗口"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "查看哪些窗口已打开"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "已打开的应用"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "读取设置"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "更改“{domain}”中的设置"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "在屏幕上绘图"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "将“{window}”移到最前面"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "最大化“{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "恢复“{window}”的大小"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "平铺“{window}”（{place}）"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "全屏显示“{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "最小化“{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "将“{window}”移到其他桌面（{desktop}）"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "将“{window}”移到其他屏幕（{screen}）"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "关闭“{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "打开 {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "更改“{domain}”中的设置“{key}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "默认"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "无法撤销此更改"
+
 #~ msgid "Input"
 #~ msgstr "输入"
 

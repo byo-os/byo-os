@@ -281,6 +281,100 @@ msgstr "Mode"
 msgid "Image"
 msgstr "Gambar"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "Melihat dan menggunakan {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "Melihat {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Melihat dan menggunakan seluruh desktop"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Melihat seluruh desktop"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Mengatur jendela"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Melihat jendela yang terbuka"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Aplikasi yang terbuka"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Membaca pengaturan"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "Mengubah pengaturan di “{domain}”"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Menggambar di layar"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "Membawa “{window}” ke depan"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "Memaksimalkan “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "Memulihkan ukuran “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "Menyusun “{window}” sebagai ubin ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "Menampilkan “{window}” dalam layar penuh"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "Meminimalkan “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "Memindahkan “{window}” ke desktop lain ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "Memindahkan “{window}” ke layar lain ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "Menutup “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "Membuka {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "Mengubah pengaturan “{key}” di “{domain}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Default"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Tidak dapat mengurungkan perubahan"
+
 #~ msgid "Input"
 #~ msgstr "Input"
 

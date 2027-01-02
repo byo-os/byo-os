@@ -1,5 +1,7 @@
 //! Colors, and a sheet of pixels to draw on. Everything is in sRGB, from 0 to 1.
 
+use std::sync::Mutex;
+
 use tiny_skia::{
     BlendMode, FillRule, GradientStop, LinearGradient, Paint, PathBuilder, Pixmap, Point,
     RadialGradient, Rect, Shader, SpreadMode, Stroke, Transform,
@@ -69,22 +71,30 @@ pub fn rows<T: Send>(all: &mut [T], width: usize, f: impl Fn(usize, &mut [T]) + 
         return;
     }
     let count = all.len() / width;
-    let parts = threads().min(count.div_ceil(16)).max(1);
+    // Starting a thread takes longer than a small picture.
+    let most = count.div_ceil(16).min(all.len().div_ceil(8000));
+    let parts = threads().min(most).max(1);
     if parts == 1 {
         return all
             .chunks_exact_mut(width)
             .enumerate()
             .for_each(|(y, row)| f(y, row));
     }
-    let share = count.div_ceil(parts);
-    std::thread::scope(|scope| {
-        for (i, part) in all.chunks_mut(share * width).enumerate() {
-            let f = &f;
-            scope.spawn(move || {
-                let part = part.chunks_exact_mut(width).enumerate();
-                part.for_each(|(y, row)| f(i * share + y, row));
-            });
+    // Some rows take longer than others, so whoever is done gets the next few.
+    const FEW: usize = 8;
+    let left = Mutex::new(all.chunks_mut(FEW * width).enumerate());
+    let next = || left.lock().ok()?.next();
+    let work = || {
+        while let Some((i, part)) = next() {
+            let part = part.chunks_exact_mut(width).enumerate();
+            part.for_each(|(y, row)| f(i * FEW + y, row));
         }
+    };
+    std::thread::scope(|scope| {
+        for _ in 1..parts {
+            scope.spawn(work);
+        }
+        work();
     });
 }
 

@@ -51,6 +51,11 @@ msgstr "Phiên"
 msgid "Go to Waiting Session"
 msgstr "Đi tới phiên đang chờ"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "Quyền truy cập máy tính…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "Phiên tiếp theo"
@@ -97,6 +102,10 @@ msgstr "Phiên mới"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} trong {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "Quyền truy cập máy tính"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -276,6 +285,34 @@ msgid "Not installed"
 msgstr "Chưa cài đặt"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "Được phép trong phiên này"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "Tác nhân không được phép sử dụng ứng dụng khác."
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "Thay đổi của tác nhân"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "Đã hoàn tác"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "Không thể hoàn tác"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "Xóa hình vẽ"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "Liên kết này do tác nhân viết. Liên kết dẫn đến:"
 
@@ -330,6 +367,42 @@ msgstr "Thông báo khi tác nhân đã xong hoặc đang chờ"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "Chỉ khi phiên của tác nhân không hiển thị"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "Công cụ cho tác nhân"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "Xem và sử dụng ứng dụng"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "Bạn được hỏi trước về từng ứng dụng. Thay đổi áp dụng cho các phiên mới."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "Vẽ trên màn hình"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "Sắp xếp cửa sổ và thay đổi cài đặt"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "Bạn được hỏi trước mỗi thay đổi và có thể hoàn tác."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "Hiển thị cửa sổ riêng"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "Ứng dụng mà tác nhân không bao giờ thấy"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "ID ứng dụng, phân cách bằng dấu cách"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -433,10 +506,6 @@ msgid "Stopping {name}…"
 msgstr "Đang dừng {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} đang chờ câu trả lời của bạn"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} đang làm việc…"
 
@@ -518,8 +587,88 @@ msgid "Allow {name} to open a website?"
 msgstr "Cho phép {name} mở một trang web?"
 
 #: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "Lệnh"
+msgid "Allow {name} to change a window?"
+msgstr "Cho phép {name} thay đổi một cửa sổ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "Cho phép {name} mở một ứng dụng?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "Cho phép {name} thay đổi một cài đặt?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "Cho phép {name} xem và sử dụng {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "Cho phép {name} xem {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "Cho phép {name} xem và sử dụng toàn bộ màn hình nền?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "Cho phép {name} xem toàn bộ màn hình nền?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "Cho phép {name} sắp xếp cửa sổ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "Cho phép {name} xem những cửa sổ nào đang mở?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "Cho phép {name} mở ứng dụng?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "Cho phép {name} đọc cài đặt của bạn?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "Cho phép {name} thay đổi cài đặt?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "Cho phép {name} vẽ trên màn hình?"
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "Cho đến khi phiên kết thúc, tác nhân có thể làm mọi việc bạn làm được ở đó, chẳng hạn như gửi hoặc xóa gì đó."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "Tác nhân thấy mọi thứ trong cửa sổ của ứng dụng này cho đến khi phiên kết thúc."
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Cho đến khi phiên kết thúc, tác nhân có thể bấm và nhập ở bất kỳ đâu, sắp xếp cửa sổ và mở ứng dụng. Chỉ các ứng dụng có mật khẩu và những câu hỏi như thế này là nằm ngoài tầm với."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "Tác nhân thấy mọi thứ trên màn hình của bạn cho đến khi phiên kết thúc, trừ các ứng dụng có mật khẩu và những câu hỏi như thế này."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "Tác nhân thấy tiêu đề của mọi cửa sổ, có thể chứa tên tệp và trang web."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "Tác nhân thấy cài đặt của màn hình nền và ứng dụng."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "Tác nhân có thể hiển thị mũi tên, văn bản và hình dạng bên trên mọi cửa sổ. Bạn có thể xóa chúng bất cứ lúc nào."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "Lý do tác nhân đưa ra"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -542,6 +691,19 @@ msgstr "Dòng"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Biến"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "ID ứng dụng"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "Giá trị hiện tại"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "Giá trị mới"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -571,11 +733,57 @@ msgstr "Mở trong trình duyệt"
 msgid "Don’t Open"
 msgstr "Không mở"
 
+#: apps/agents/src/stage.rs
+msgid "Allow Whole Desktop"
+msgstr "Cho phép toàn bộ màn hình nền"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "Cho phép mọi thay đổi cửa sổ trong phiên này"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "Cho phép mở ứng dụng trong phiên này"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "Cho phép mọi thay đổi trong “{domain}” trong phiên này"
+
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} mục khác"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "Cho đến khi tác nhân xong"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} đang chờ câu trả lời của bạn"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "Tác nhân thấy mọi cửa sổ của ứng dụng này, có thể bấm và nhập trong đó. Tác nhân có thể làm mọi việc bạn làm được ở đó, chẳng hạn như gửi, xóa hoặc chạy gì đó."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "Tác nhân thấy mọi cửa sổ của ứng dụng này và mọi thứ trong đó."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "Tác nhân thấy mọi thứ trên màn hình của bạn, có thể bấm và nhập ở bất kỳ đâu. Chỉ các ứng dụng có mật khẩu và những câu hỏi như thế này là nằm ngoài tầm với."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "Tác nhân thấy mọi thứ trên màn hình của bạn, trừ các ứng dụng có mật khẩu và những câu hỏi như thế này."
+
+#~ msgid "Command"
+#~ msgstr "Lệnh"
+
+#~ msgid "Change"
+#~ msgstr "Thay đổi"
+
+#~ msgid "Allow This Time"
+#~ msgstr "Cho phép lần này"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "Cho phép trong phiên này"
 
 #~ msgid "Queue"
 #~ msgstr "Xếp hàng"

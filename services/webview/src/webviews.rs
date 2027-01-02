@@ -31,7 +31,7 @@ use crate::theme::Look;
 use crate::view::{Settings, Trouble, View};
 use crate::wire::Value;
 use crate::words::{Do, Here, Words};
-use crate::{address, extension, frames, html, record, theme};
+use crate::{address, contents, extension, frames, html, record, theme};
 
 /// How long an engine stays that nobody needs any more
 const REST: Duration = Duration::from_secs(20);
@@ -1282,6 +1282,9 @@ impl WebViews {
                 if let ("text-context", Some(("page", n))) = (kind.as_str(), split(own)) {
                     return self.text_context(n, seq, get(&props, "seat").unwrap_or_default());
                 }
+                if let ("page-contents", Some(("page", n))) = (kind.as_str(), split(own)) {
+                    return self.page_contents(n, seq, &props);
+                }
                 let answer = match (kind.as_str(), split(own)) {
                     ("forget", _) => self.forget(&target),
                     ("launch", _) => self.launch(&target, &props),
@@ -1678,6 +1681,27 @@ impl WebViews {
                 true
             }
             _ => false,
+        }
+    }
+
+    /// The engine is asked for all that is on a page, also if someone only wants one thing of it. With `reveal`, the page
+    /// scrolls to that before.
+    fn page_contents(&mut self, n: u64, seq: u64, props: &[Prop]) {
+        let node = get(props, "node").and_then(|n| n.parse::<i64>().ok());
+        let is_there = self.hub_of(n).is_some();
+        let Some(view) = self
+            .views
+            .get_mut(&n)
+            .filter(|v| is_there && v.view.is_some())
+        else {
+            let error = [val("error", "unhandled")];
+            return self
+                .out
+                .batch(|em| em.response("page-contents", seq, &error));
+        };
+        view.readers.push((seq, node));
+        for (name, values) in contents::questions(node, has(props, "reveal")) {
+            self.view(n, name, values);
         }
     }
 

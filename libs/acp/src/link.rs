@@ -15,6 +15,7 @@ use crate::pty::{self, Exit, Output, Pty, Tail};
 use crate::rpc::{self, Connection, Event, Failure, Launch};
 use crate::session::{Setting, Tool};
 use crate::store::Known;
+use crate::tools::{Grant, Order, TOOLS};
 use crate::words;
 use byo_kit::{tr, trc};
 
@@ -316,12 +317,16 @@ impl Engine {
             return self.pump(key);
         }
         let folder = chat.folder.to_string_lossy().into_owned();
+        let can = link.can;
+        let servers = self.servers_for(key);
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
         let Some(session) = chat.session.clone() else {
-            let params = json!({"cwd": folder, "mcpServers": []});
+            let params = json!({"cwd": folder, "mcpServers": servers});
             return self.request(number, "session/new", params, Wanted::New(key));
         };
-        let can = link.can;
-        let params = json!({"sessionId": session, "cwd": folder, "mcpServers": []});
+        let params = json!({"sessionId": session, "cwd": folder, "mcpServers": servers});
         // If all of it is here, it only has to go on.
         if can.resumes && (!chat.talk.items.is_empty() || !can.loads) {
             if chat.talk.items.is_empty() {
@@ -492,6 +497,9 @@ impl Engine {
             self.say(tr!("Earlier sessions can’t be listed"), why);
         }
         self.asks.retain(|a| a.connection != link);
+        let chats = self.chats.iter().filter(|(_, c)| c.link == Some(link));
+        let its: Vec<u64> = chats.map(|(key, _)| *key).collect();
+        self.cancel_asks(|a| a.session.is_some_and(|key| its.contains(&key)));
         self.terminals
             .retain(|_, t| t.link != link || t.exit.is_some());
         let why = words::reveal(why);
@@ -713,7 +721,7 @@ impl Engine {
         }
     }
 
-    fn finished(&mut self, key: u64, result: Result<Value, Failure>) {
+    pub(crate) fn finished(&mut self, key: u64, result: Result<Value, Failure>) {
         self.cancel_asks(|ask| ask.session == Some(key));
         let is_seen = self.is_seen(key);
         let Some(chat) = self.chats.get_mut(&key) else {
@@ -1053,9 +1061,17 @@ impl Engine {
         }
     }
 
-    fn put_ask(&mut self, connection: u64, session: Option<u64>, request: &Value, about: About) {
+    /// Returns its number.
+    pub(crate) fn put_ask(
+        &mut self,
+        connection: u64,
+        session: Option<u64>,
+        request: &Value,
+        about: About,
+    ) -> u64 {
+        let id = self.number();
         let ask = Ask {
-            id: self.number(),
+            id,
             connection,
             session,
             request: request.clone(),
@@ -1073,6 +1089,7 @@ impl Engine {
             None if self.login.is_none() => self.sign_in(connection),
             None => {}
         }
+        id
     }
 
     fn may_it(&mut self, link: u64, key: u64, id: &Value, params: &Value) -> Answer {
@@ -1097,6 +1114,12 @@ impl Engine {
             .as_str()
             .and_then(|id| chat.talk.tool(id));
         let tool = known.cloned().unwrap_or_else(|| Tool::read(call));
+        // It asks by itself before it does something, so nobody has to answer twice.
+        let once = choices.iter().find(|c| c.kind == asks::Kind::Allow);
+        if let Some(once) = once.filter(|_| self.is_own_tool(key, &tool.name)) {
+            let outcome = json!({"outcome": "selected", "optionId": once.id});
+            return Ok(Some(json!({ "outcome": outcome })));
+        }
         let about = About::Tool {
             tool: Box::new(tool),
             choices,
@@ -1106,7 +1129,14 @@ impl Engine {
     }
 
     /// Whether someone has said "always" for something like that
-    fn is_allowed(&self, key: u64, about: &About) -> bool {
+    pub(crate) fn is_allowed(&self, key: u64, about: &About) -> bool {
+        match about {
+            About::Access { access, .. } => return self.has_access(key, access),
+            About::Change { deed, .. } => {
+                return deed.access().is_some_and(|a| self.has_access(key, &a));
+            }
+            _ => {}
+        }
         let rule = asks::rule(about);
         let chat = self.chats.get(&key);
         chat.zip(rule)
@@ -1362,7 +1392,15 @@ impl Engine {
         let (gone, left): (Vec<Ask>, Vec<Ask>) = all.partition(is_it);
         self.asks = left;
         for ask in gone {
-            self.reply(ask.connection, &ask.request, ask.cancelled());
+            self.settle(&ask, ask.cancelled());
+        }
+    }
+
+    /// Give an answer to whoever has asked.
+    fn settle(&mut self, ask: &Ask, result: Result<Value, Failure>) {
+        match ask.connection {
+            TOOLS => self.orders.push(Order::Decided(ask.id, result.is_ok())),
+            link => self.reply(link, &ask.request, result),
         }
     }
 
@@ -1398,6 +1436,29 @@ impl Engine {
             // Whoever shows it opens it.
             (About::Website { .. }, 0) => Ok(json!({"action": "accept"})),
             (About::Form { .. } | About::Website { .. }, _) => Ok(json!({"action": "decline"})),
+            (About::Access { access, .. }, 0 | 1) => match (choice, access.wider()) {
+                (1, None) => Err(refused()),
+                (_, wider) => {
+                    if let Some(chat) = chat {
+                        let wider = wider.filter(|_| choice == 1);
+                        let access = wider.unwrap_or_else(|| access.clone());
+                        chat.grants.push(Grant { access });
+                    }
+                    Ok(Value::Null)
+                }
+            },
+            (About::Change { deed, .. }, 0 | 1) => {
+                let always = deed.access().filter(|_| choice == 1);
+                match (choice, always) {
+                    (1, None) => Err(refused()),
+                    (_, always) => {
+                        if let (Some(chat), Some(access)) = (chat, always) {
+                            chat.grants.push(Grant { access });
+                        }
+                        Ok(Value::Null)
+                    }
+                }
+            }
             (about, 0 | 1) => {
                 if let (1, Some(chat), Some(rule)) = (choice, chat, ask.rule()) {
                     chat.rules.insert(rule);
@@ -1410,7 +1471,7 @@ impl Engine {
             _ => Err(refused()),
         };
         self.asks.remove(at);
-        self.reply(ask.connection, &ask.request, result);
+        self.settle(&ask, result);
         self.allow_others();
     }
 
@@ -1420,10 +1481,12 @@ impl Engine {
         let fine: Vec<Ask> = self.asks.iter().filter(|a| is_fine(a)).cloned().collect();
         for ask in fine {
             self.asks.retain(|a| a.id != ask.id);
-            if let Some(key) = ask.session {
-                let result = self.perform(ask.connection, key, &ask.about);
-                self.reply(ask.connection, &ask.request, result);
-            }
+            let result = match (ask.connection, ask.session) {
+                (TOOLS, _) => Ok(Value::Null),
+                (link, Some(key)) => self.perform(link, key, &ask.about),
+                (_, None) => continue,
+            };
+            self.settle(&ask, result);
         }
     }
 }

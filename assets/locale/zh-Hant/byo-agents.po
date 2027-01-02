@@ -51,6 +51,11 @@ msgstr "工作階段"
 msgid "Go to Waiting Session"
 msgstr "前往等待中的工作階段"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "電腦取用權限…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "下一個工作階段"
@@ -97,6 +102,10 @@ msgstr "新增工作階段"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent}，位於「{folder}」"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "電腦取用權限"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -276,6 +285,34 @@ msgid "Not installed"
 msgstr "未安裝"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "此工作階段中已允許"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "代理程式未獲准使用其他 App。"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "代理程式所做的更動"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "已復原"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "無法復原"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "清除繪圖"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "此連結由代理程式撰寫，通往："
 
@@ -330,6 +367,42 @@ msgstr "代理程式完成或等待時通知"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "僅在看不到其工作階段時"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "代理程式的工具"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "查看並使用 App"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "使用每個 App 前都會先詢問你。更動會套用到新的工作階段。"
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "在螢幕上繪圖"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "排列視窗並更改設定"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "每次更動前都會詢問你，你也可以復原。"
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "顯示自己的視窗"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "代理程式永遠看不到的 App"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "App ID，以空格分隔"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -433,10 +506,6 @@ msgid "Stopping {name}…"
 msgstr "正在停止 {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} 正在等待你的回覆"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} 正在工作…"
 
@@ -518,8 +587,88 @@ msgid "Allow {name} to open a website?"
 msgstr "要允許 {name} 打開網站嗎？"
 
 #: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "指令"
+msgid "Allow {name} to change a window?"
+msgstr "要允許 {name} 更改視窗嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "要允許 {name} 開啟 App 嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "要允許 {name} 更改設定嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "要允許 {name} 查看並使用 {app} 嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "要允許 {name} 查看 {app} 嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "要允許 {name} 查看並使用整個桌面嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "要允許 {name} 查看整個桌面嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "要允許 {name} 排列視窗嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "要允許 {name} 查看哪些視窗已開啟嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "要允許 {name} 開啟各個 App 嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "要允許 {name} 讀取你的設定嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "要允許 {name} 更改各項設定嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "要允許 {name} 在螢幕上繪圖嗎？"
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "在工作階段結束前，你在其中能做的事它都能做，例如傳送或刪除項目。"
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "在工作階段結束前，它會看到此 App 視窗中的所有內容。"
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "在工作階段結束前，它可以在任何位置按一下和輸入、排列視窗以及開啟 App。只有含密碼的 App 和這類詢問不在其範圍內。"
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "在工作階段結束前，它會看到螢幕上的所有內容，但含密碼的 App 和這類詢問除外。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "代理程式會看到所有視窗的標題，其中可能包含檔案和網站的名稱。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "代理程式會看到桌面和 App 的設定。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "代理程式可以在所有視窗上方顯示箭頭、文字和形狀。你可以隨時清除。"
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "代理程式提供的理由"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -542,6 +691,19 @@ msgstr "行"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "變數"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "App ID"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "目前的值"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "新的值"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -571,11 +733,57 @@ msgstr "在瀏覽器中打開"
 msgid "Don’t Open"
 msgstr "不打開"
 
+#: apps/agents/src/stage.rs
+msgid "Allow Whole Desktop"
+msgstr "允許整個桌面"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "在此工作階段允許所有視窗更動"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "在此工作階段允許開啟 App"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "在此工作階段允許「{domain}」中的所有更動"
+
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "還有 {count} 個"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "直到代理程式完成"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} 正在等待你的回覆"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "代理程式會看到此 App 的所有視窗，並可在其中按一下和輸入。你在其中能做的事它都能做，例如傳送、刪除或執行項目。"
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "代理程式會看到此 App 的所有視窗及其中的所有內容。"
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "代理程式會看到螢幕上的所有內容，並可在任何位置按一下和輸入。只有含密碼的 App 和這類詢問不在其範圍內。"
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "代理程式會看到螢幕上的所有內容，但含密碼的 App 和這類詢問除外。"
+
+#~ msgid "Command"
+#~ msgstr "指令"
+
+#~ msgid "Change"
+#~ msgstr "更改"
+
+#~ msgid "Allow This Time"
+#~ msgstr "允許這一次"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "在此工作階段允許"
 
 #~ msgid "Queue"
 #~ msgstr "加入佇列"

@@ -151,6 +151,30 @@ msgstr ""
 msgid "Text is sent to {name}."
 msgstr ""
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr ""
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr ""
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr ""
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr ""
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr ""
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr ""
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr ""

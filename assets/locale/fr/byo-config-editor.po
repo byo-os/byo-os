@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Afficher une notification quand un agent a terminé ou attend une réponse et que sa session n’est pas visible."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Permettre aux agents de demander à voir et utiliser des apps."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Permettre aux agents de demander à dessiner sur l’écran."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Permettre aux agents de demander à organiser les fenêtres, ouvrir des apps et modifier des réglages."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Permettre aux agents d’afficher leurs propres fenêtres."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "Les identifiants des apps que les agents ne voient jamais, séparés par des espaces."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Apparence sombre ou claire."
 
@@ -1902,6 +1922,10 @@ msgstr "Ce qu’affiche l’économiseur d’écran « Message »."
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "Le dossier contenant les images de l’économiseur d’écran « Images ». Si vide, votre dossier d’images."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Ce que vous avez modifié dans les économiseurs d’écran, par exemple « pipes.speed=1.5 »."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

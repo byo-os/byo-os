@@ -484,6 +484,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "에이전트가 작업을 완료하거나 응답이 필요하고 해당 세션이 보이지 않을 때 알림을 표시합니다."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "에이전트가 앱을 보고 사용하도록 요청할 수 있습니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "에이전트가 화면에 그리도록 요청할 수 있습니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "에이전트가 창을 정렬하고, 앱을 열고, 설정을 변경하도록 요청할 수 있습니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "에이전트가 자체 창을 표시할 수 있습니다."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "에이전트가 절대 볼 수 없는 앱의 ID이며, 공백으로 구분합니다."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "다크 또는 라이트 화면 모드입니다."
 
@@ -1898,6 +1918,10 @@ msgstr "‘메시지’ 화면 보호기에 표시되는 내용입니다."
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "‘그림’ 화면 보호기에 사용할 이미지가 있는 폴더입니다. 비어 있으면 그림 폴더를 사용합니다."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "화면 보호기에서 변경한 내용입니다(예: “pipes.speed=1.5”)."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

@@ -26,6 +26,7 @@ use crate::screens::guests::Guest;
 use crate::scroll::FingerPhase;
 use crate::style::FromRight;
 use crate::style::breakpoint::Lines;
+use crate::tree::ByoNode;
 
 /// Query filter matching any BYO entity type.
 type ByoEntityFilter = Or<(
@@ -37,7 +38,7 @@ type ByoEntityFilter = Or<(
 
 use super::gesture::{self, Fingers, Gestures, Pinch};
 use super::lock::PointerLock;
-use super::seat::SeatInput;
+use super::seat::{Limits, SeatInput, SeatMember};
 use super::touch::HeldBack;
 
 use super::engine::{
@@ -1491,6 +1492,32 @@ pub fn apply_pointer_captures(
         let pointer = pointer_id_from_i64(*id);
         below.extend(gesture::front(&hover_map, &pointer).map(|entity| (*id, entity)));
         only_over(&mut hover_map, pointer, entity);
+    }
+}
+
+/// First of these systems: what isn't there for the pointer of a guest is nothing that it is over, see `within` of
+/// [`SeatMember`]. What is behind that isn't, either, as nobody sees it there.
+pub fn limit_guests(
+    guests: Query<&crate::screens::guests::Guest>,
+    members: Query<(&ByoNode, &SeatMember)>,
+    parents: Query<&ChildOf>,
+    ids: Res<IdMap>,
+    mut hover_map: ResMut<HoverMap>,
+) {
+    for guest in &guests {
+        let Ok((node, member)) = members.get(guest.object()) else {
+            continue;
+        };
+        let limits = Limits::of(node.id.as_deref().unwrap_or_default(), member, &ids);
+        if limits.is_none() {
+            continue;
+        }
+        let pointer = guest_pointer(guest.number);
+        let allows = |e: Entity| limits.allow(std::iter::once(e).chain(parents.iter_ancestors(e)));
+        let is_fine = gesture::front(&hover_map, &pointer).is_some_and(allows);
+        if let Some(hovered) = hover_map.get_mut(&pointer) {
+            hovered.retain(|entity, _| is_fine && allows(*entity));
+        }
     }
 }
 

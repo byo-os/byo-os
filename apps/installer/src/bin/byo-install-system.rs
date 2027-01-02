@@ -1,5 +1,5 @@
 //! `byo-install-system` puts the system on a disk, as root. The installer starts it with `pkexec`, and gives it a plan in JSON as its
-//! input. It writes `==> …` for each step and `percent 40`, and at the end an error to stderr. See `INSTALLER.md`.
+//! input. It writes `==> …` for each step and `percent 40` or `percent unknown`, and at the end an error to stderr. See `INSTALLER.md`.
 //!
 //! ```text
 //! byo-install-system --install             the plan is the input
@@ -195,12 +195,13 @@ fn read_plan() -> Result<Plan, String> {
 fn install() -> Result<(), String> {
     let flavor = flavor::find()?;
     let plan = read_plan()?;
-    // `pkexec` doesn't pass on in which language the window is.
+    // The window translates the names of the steps, but can't do that for errors with names in them. `pkexec` doesn't pass on its language.
     byo_kit::localized::set(&byo_kit::language::wanted(&plan.language));
     let mut here = Here::new().map_err(|e| format!("{LOG} can’t be written: {e}"))?;
     let mut say = |say: Say| match say {
         Say::Step(name) => println!("==> {name}"),
         Say::Percent(percent) => println!("percent {percent}"),
+        Say::Unknown => println!("percent unknown"),
     };
     Engine::new(&mut here, &plan, &flavor, &mut say).install()?;
     println!("percent 100");

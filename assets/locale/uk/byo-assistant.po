@@ -153,6 +153,30 @@ msgstr "Текст надсилається постачальнику, яког
 msgid "Text is sent to {name}."
 msgstr "Текст надсилається до {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} використовує цей комп’ютер"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} малює на екрані"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Стерти малюнки"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "Створено агентом {agent}. Усе, що ви тут введете, буде надіслано йому."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "Натиснуто «{name}» у «{title}»."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "Змінено «{name}» у «{title}»."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "Сервер потребує ключа, що ще не підтримується."

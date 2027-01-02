@@ -46,6 +46,10 @@ msgid "Making the disk start up"
 msgstr "디스크로 시동할 수 있도록 설정 중"
 
 #: apps/installer/src/engine.rs
+msgid "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk."
+msgstr "이 컴퓨터가 시동되는 파티션 ‘{path}’이(가) 거의 가득 찼습니다. {needed}가 필요하지만 {free}만 사용할 수 있습니다. 다른 시스템에서 공간을 확보한 다음 다시 시도하십시오. 디스크에서 아무것도 변경되지 않았습니다."
+
+#: apps/installer/src/engine.rs
 msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
 msgstr "시스템은 ‘{server}’에서 다운로드되는데, 응답이 없습니다. 인터넷에 연결한 다음 다시 시도하십시오. 디스크에서 아무것도 변경되지 않았습니다."
 

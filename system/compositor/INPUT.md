@@ -31,9 +31,9 @@ The compositor makes these objects, and other clients can make more of them:
 
 | Type       | Meaning               | Props                                             |
 |------------|-----------------------|---------------------------------------------------|
-| `seat`     | A person              |                                                   |
-| `keyboard` | A keyboard            | `seat`, `disabled`                                |
-| `pointer`  | A mouse or so, see [Several people](#several-people) | `seat`, `disabled`, `name`, `color` |
+| `seat`     | A person              | `no-ime`                                          |
+| `keyboard` | A keyboard            | `seat`, `disabled`, `within`, `without`           |
+| `pointer`  | A mouse or so, see [Several people](#several-people) | `seat`, `disabled`, `name`, `color`, `within`, `without` |
 | `ime`      | An input method       | `seat` (all seats without it), `disabled`         |
 
 ```
@@ -368,6 +368,7 @@ the apps. It makes an `ime`, and gets the events for it:
   several lines, and `enter`, `capitals` and `spelling` are those of the field. If nothing can be typed there, the answer has `error`. It can still have
   `selected` and `caret`, which dictionaries use.
 
+- A `seat` with the flag `no-ime` has none, as what is typed there is meant as it is. The tools for agents use that.
 - It draws its own candidates. `?measure` of the caret says where, with `index` if there is a
   `caret-index` in the answer: `x` and `y` are in the
   window.
@@ -619,6 +620,9 @@ With the flag `remote`, in these messages or on a `keyboard`, it is a hand at an
 [trackpad](../../services/reach/REACH.md): it does nothing while the screen is locked, and its events have the flag, too. The orchestrator doesn't pass those on to
 anything with `only-people`.
 
+`?typed` of a `keyboard` is answered once everything that was typed on it has got to what it was for, so a program that types and then presses something
+else doesn't lose the end.
+
 ## Several people
 
 Someone who isn't at this computer can have a pointer of their own here, next to that of whoever is. A client with the profile `input` makes one, with a
@@ -646,6 +650,10 @@ It takes the same messages as `compositor:pointer`, but only from its client. It
 
 An app that wants to do it right keeps what someone is doing by `pointer-id`, passes `seat` or `pointer-id` on to `+drag`, and says `pointer-id` in `.capture`. Without that,
 it is the one here that is meant, if both would fit.
+
+Both can be kept to a part of the screen: with `within`, a list of IDs separated by spaces, they only reach what is in one of those, and with `without` nothing that is in one of
+these. A pointer doesn't go through what it may not use to what is behind, and keys do nothing while the focus of the seat is somewhere else. The
+[tools for agents](../../services/assistant/ASSISTANT.md#tools-for-agents) use that.
 
 ## How it works
 
