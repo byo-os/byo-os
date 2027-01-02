@@ -521,9 +521,15 @@ impl List {
         }
     }
 
-    /// Whether its items should be in bands, and it is `size` on the screen
+    /// Whether its items should be in bands, and it is `size` on the screen. A grid that says how high it is has all in it, as
+    /// with a few pictures to choose from, so it isn't at the side of something.
     fn wants_bands(&self, size: (f64, f64)) -> bool {
-        self.is_vertical && !self.is_kept && self.columns.is_empty() && size.1 > size.0 * HIGH
+        let is_whole = self.is_grid() && self.props.contains_key("height");
+        self.is_vertical
+            && !self.is_kept
+            && !is_whole
+            && self.columns.is_empty()
+            && size.1 > size.0 * HIGH
     }
 
     /// How high an item is if lines are horizontal

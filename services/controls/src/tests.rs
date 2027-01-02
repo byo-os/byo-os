@@ -1170,6 +1170,12 @@ fn lists_in_bands() {
     let out = t.send("!resize 3 controls_-app_-k-scroll-viewport width=200 height=600");
     has_not(&out, "flow-normal");
     has(&out, "!range");
+    // All of a grid that says its height can be seen, so it isn't at the side.
+    t.send("?expand 4 app:g kind=grid-view count=12 item-height=118 height=122");
+    t.send("?expand 5 controls:app_-g-scroll kind=scroll-view");
+    let out = t.send("!resize 5 controls_-app_-g-scroll-viewport width=122 height=440 writing=vertical-lr turned");
+    has_not(&out, "flow-normal");
+    has(&out, "!range");
     // Nothing of that is left if the language changes.
     t.send("!resize 4 controls_-app_-l-scroll-viewport width=200 height=600 writing=vertical-lr turned");
     let out = t.send("@appearance settings:a ~direction");
