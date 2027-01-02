@@ -22,64 +22,6 @@ msgstr "בקבלת הוראות הגעה…"
 msgid "Nothing was sent"
 msgstr "דבר לא נשלח"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}, שרת שמופעל על ידי OpenStreetMap Foundation"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}, שרת שמופעל על ידי FOSSGIS, עמותת OpenStreetMap גרמנית. השרת מתעד בקשות"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "לחפש באינטרנט?"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "לקבל הוראות הגעה מהאינטרנט?"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "הטקסט ״{text}״ נשלח אל {server}. דבר לא יישלח עד שתסכימו."
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "הטקסט ״{text}״ והאזור המשוער במפה שאתם צופים בו נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "המיקום המדויק הזה נשלח אל {server}. דבר לא יישלח עד שתסכימו."
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "נקודת המוצא והיעד המדויקים נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "המיקום המדויק של מקום אחד נשלח אל {server}. דבר לא יישלח עד שתסכימו."
-msgstr[1] "המיקומים המדויקים של שני המקומות נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
-msgstr[2] "המיקומים המדויקים של כל {count} המקומות נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "אם תסכימו, גם חיפושים הבאים יישלחו לשרת הזה, וכן המיקום המדויק עבור ״מה יש כאן?״. כל בקשה כוללת את השפות שלכם, האזור במפה במעלות שלמות, שם היישום הזה וכתובת ה-IP של המחשב שלכם. דבר לא נשלח בזמן ההקלדה."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "אם תסכימו, גם המקומות של הוראות הגעה הבאות יישלחו לשרת הזה. כל בקשה כוללת את אופן הנסיעה שלכם, שם היישום הזה וכתובת ה-IP של המחשב שלכם. שמות המקומות לא נשלחים."
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "חיפוש"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "קבלת הוראות הגעה"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "הוספה למועדפים"
@@ -134,6 +76,10 @@ msgstr "מבנים"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "תוויות"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "קבלת הוראות הגעה"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -297,10 +243,6 @@ msgid "End Navigation"
 msgstr "סיום הניווט"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "מצפן"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "מה יש כאן?"
 
@@ -336,66 +278,6 @@ msgstr "השרת שלח תגובה לא תקינה"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "לא ניתן לשמור את המקומות שלכם"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} רגל"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} מ׳"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} מייל"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} ק״מ"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} דק׳"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} שע׳"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} שע׳ ו-{minutes} דק׳"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "לא ניתן ליצור קשר עם שרת המפות"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "שרת המפות עמוס"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "שרת המפות סירב לתת גישה ליישום הזה"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "המיקום שלכם לא זמין ליישום הזה במערכת הזו"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "לא ניתן לקבוע את המיקום שלכם"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "היישום הזה אינו מורשה להשתמש במיקום שלכם"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "לאיתור המיקום שלכם נדרש GeoClue, שאינו מותקן או אינו פועל"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "המפה הרגילה לא זמינה, ולכן מוצגת המפה הקלאסית"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -498,171 +380,6 @@ msgstr "הוראות הגעה מקוונות"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "שולח מיקומים מדויקים לשרת"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "נמל תעופה"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "מנחת"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "תחנה"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "תחנת אוטובוס מרכזית"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "מעבורת"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "בית חולים"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "מוזיאון"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "טירה"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "אנדרטה"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "אתר תיירות"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "נקודת תצפית"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "אצטדיון"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "תיאטרון"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "הר"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "תחנת אוטובוס"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "תחנת רכבת קלה"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "ספרייה"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "מבנה ממשלתי"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "בית תפילה"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "בית ספר"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "משטרה"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "תחנת כיבוי אש"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "בית מרקחת"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "רופא"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "בית קולנוע"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "גלריה לאומנות"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "מלון"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "מסעדה"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "בית קפה"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "בר"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "מכולת"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "חנות"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "סניף דואר"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "בנק"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "תחנת דלק"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "חניה"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "ספורט"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "שחייה"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "גן שעשועים"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -937,29 +654,229 @@ msgstr "לא נמצא מסלול"
 msgid "The route is too long for the server"
 msgstr "המסלול ארוך מדי עבור השרת"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "כתובת השרת אינה מוצפנת"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}, שרת שמופעל על ידי OpenStreetMap Foundation"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "לא ניתן ליצור קשר עם השרת"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}, שרת שמופעל על ידי FOSSGIS, עמותת OpenStreetMap גרמנית. השרת מתעד בקשות"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "השרת כבר לא נמצא בכתובת הזו"
+#~ msgid "Search online?"
+#~ msgstr "לחפש באינטרנט?"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "השרת סירב לתת גישה ליישום הזה"
+#~ msgid "Get directions online?"
+#~ msgstr "לקבל הוראות הגעה מהאינטרנט?"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "השרת עמוס. נסו שוב מאוחר יותר."
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "הטקסט ״{text}״ נשלח אל {server}. דבר לא יישלח עד שתסכימו."
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "השרת דיווח על שגיאה ({status})"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "הטקסט ״{text}״ והאזור המשוער במפה שאתם צופים בו נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "המיקום המדויק הזה נשלח אל {server}. דבר לא יישלח עד שתסכימו."
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "נקודת המוצא והיעד המדויקים נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "המיקום המדויק של מקום אחד נשלח אל {server}. דבר לא יישלח עד שתסכימו."
+#~ msgstr[1] "המיקומים המדויקים של שני המקומות נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+#~ msgstr[2] "המיקומים המדויקים של כל {count} המקומות נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "אם תסכימו, גם חיפושים הבאים יישלחו לשרת הזה, וכן המיקום המדויק עבור ״מה יש כאן?״. כל בקשה כוללת את השפות שלכם, האזור במפה במעלות שלמות, שם היישום הזה וכתובת ה-IP של המחשב שלכם. דבר לא נשלח בזמן ההקלדה."
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "אם תסכימו, גם המקומות של הוראות הגעה הבאות יישלחו לשרת הזה. כל בקשה כוללת את אופן הנסיעה שלכם, שם היישום הזה וכתובת ה-IP של המחשב שלכם. שמות המקומות לא נשלחים."
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "חיפוש"
+
+#~ msgid "Compass"
+#~ msgstr "מצפן"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} רגל"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} מ׳"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} מייל"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} ק״מ"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} דק׳"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} שע׳"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} שע׳ ו-{minutes} דק׳"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "לא ניתן ליצור קשר עם שרת המפות"
+
+#~ msgid "The map server is busy"
+#~ msgstr "שרת המפות עמוס"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "שרת המפות סירב לתת גישה ליישום הזה"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "המיקום שלכם לא זמין ליישום הזה במערכת הזו"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "לא ניתן לקבוע את המיקום שלכם"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "היישום הזה אינו מורשה להשתמש במיקום שלכם"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "לאיתור המיקום שלכם נדרש GeoClue, שאינו מותקן או אינו פועל"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "המפה הרגילה לא זמינה, ולכן מוצגת המפה הקלאסית"
+
+#~ msgid "Airport"
+#~ msgstr "נמל תעופה"
+
+#~ msgid "Airfield"
+#~ msgstr "מנחת"
+
+#~ msgid "Station"
+#~ msgstr "תחנה"
+
+#~ msgid "Bus station"
+#~ msgstr "תחנת אוטובוס מרכזית"
+
+#~ msgid "Ferry"
+#~ msgstr "מעבורת"
+
+#~ msgid "Hospital"
+#~ msgstr "בית חולים"
+
+#~ msgid "Museum"
+#~ msgstr "מוזיאון"
+
+#~ msgid "Castle"
+#~ msgstr "טירה"
+
+#~ msgid "Monument"
+#~ msgstr "אנדרטה"
+
+#~ msgid "Attraction"
+#~ msgstr "אתר תיירות"
+
+#~ msgid "Viewpoint"
+#~ msgstr "נקודת תצפית"
+
+#~ msgid "Stadium"
+#~ msgstr "אצטדיון"
+
+#~ msgid "Theater"
+#~ msgstr "תיאטרון"
+
+#~ msgid "Mountain"
+#~ msgstr "הר"
+
+#~ msgid "Bus stop"
+#~ msgstr "תחנת אוטובוס"
+
+#~ msgid "Tram stop"
+#~ msgstr "תחנת רכבת קלה"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "ספרייה"
+
+#~ msgid "Government building"
+#~ msgstr "מבנה ממשלתי"
+
+#~ msgid "Place of worship"
+#~ msgstr "בית תפילה"
+
+#~ msgid "School"
+#~ msgstr "בית ספר"
+
+#~ msgid "Police"
+#~ msgstr "משטרה"
+
+#~ msgid "Fire station"
+#~ msgstr "תחנת כיבוי אש"
+
+#~ msgid "Pharmacy"
+#~ msgstr "בית מרקחת"
+
+#~ msgid "Doctor"
+#~ msgstr "רופא"
+
+#~ msgid "Movie theater"
+#~ msgstr "בית קולנוע"
+
+#~ msgid "Art gallery"
+#~ msgstr "גלריה לאומנות"
+
+#~ msgid "Hotel"
+#~ msgstr "מלון"
+
+#~ msgid "Restaurant"
+#~ msgstr "מסעדה"
+
+#~ msgid "Café"
+#~ msgstr "בית קפה"
+
+#~ msgid "Bar"
+#~ msgstr "בר"
+
+#~ msgid "Groceries"
+#~ msgstr "מכולת"
+
+#~ msgid "Shop"
+#~ msgstr "חנות"
+
+#~ msgid "Post office"
+#~ msgstr "סניף דואר"
+
+#~ msgid "Bank"
+#~ msgstr "בנק"
+
+#~ msgid "Gas station"
+#~ msgstr "תחנת דלק"
+
+#~ msgid "Parking"
+#~ msgstr "חניה"
+
+#~ msgid "Sports"
+#~ msgstr "ספורט"
+
+#~ msgid "Swimming"
+#~ msgstr "שחייה"
+
+#~ msgid "Playground"
+#~ msgstr "גן שעשועים"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "כתובת השרת אינה מוצפנת"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "לא ניתן ליצור קשר עם השרת"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "השרת כבר לא נמצא בכתובת הזו"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "השרת סירב לתת גישה ליישום הזה"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "השרת עמוס. נסו שוב מאוחר יותר."
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "השרת דיווח על שגיאה ({status})"
 
 #~ msgid "Standard"
 #~ msgstr "רגיל"

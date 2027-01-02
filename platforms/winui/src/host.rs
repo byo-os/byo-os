@@ -136,6 +136,7 @@ impl Host {
             theme,
             pictures: Rc::default(),
             is_dark: false,
+            is_rtl: false,
             accent: surroundings::accent(&settings, false),
             arrows: Rc::default(),
         };
@@ -408,6 +409,9 @@ impl Host {
     fn take(&self, news: News) -> Vec<Deed> {
         if let Some(is_dark) = news.is_dark {
             self.recolor(is_dark);
+        }
+        if let Some(is_rtl) = news.is_rtl {
+            self.env.borrow_mut().is_rtl = is_rtl;
         }
         let mut scene = self.scene.borrow_mut();
         let scene = &mut *scene;

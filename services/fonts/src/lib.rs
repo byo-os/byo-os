@@ -11,7 +11,6 @@ mod pickers;
 mod saved;
 #[cfg(test)]
 mod tests;
-mod windows;
 
 use std::collections::{HashMap, VecDeque};
 use std::fs::File;

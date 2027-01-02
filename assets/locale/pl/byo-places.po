@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "W ustawieniach nie podano serwera, który to umożliwia"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Niczego nie wysłano"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "Serwer wysłał nieprawidłową odpowiedź"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "Bieżące położenie"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "Szukaj miejsca lub adresu"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "Miejsca"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "Kliknij mapę, aby umieścić pinezkę"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "Znajdź adres"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "Promień"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "Położenie"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "Wybierz położenie"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "Wybierz"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "Mapa"

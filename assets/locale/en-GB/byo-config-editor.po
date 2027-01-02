@@ -31,6 +31,10 @@ msgid "Whether icons in toolbars have their own colors or the accent color. With
 msgstr "Whether icons in toolbars have their own colours or the accent colour. With “auto”, they have the accent colour if you choose one."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Show by shapes, too, what would only be shown by a colour, such as in status lights."
+
+#: apps/config-editor/src/known.rs
 msgid "The color of these tiles, as #rrggbb. With “auto”, it fits the icon."
 msgstr "The colour of these tiles, as #rrggbb. With “auto”, it fits the icon."
 

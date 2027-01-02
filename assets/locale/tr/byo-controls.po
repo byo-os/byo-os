@@ -54,6 +54,19 @@ msgstr "Bölüm dizini"
 msgid "Reorder {name}"
 msgstr "Yeniden sırala: {name}"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "Sürüyor"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "Bilgi"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "Etkin değil"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "Sekmelerde ara"

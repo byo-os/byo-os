@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "設定でサーバーが指定されていません"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "何も送信されませんでした"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "サーバーから正しくない応答がありました"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "現在地"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "場所や住所を検索"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "撮影地"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "地図をクリックしてピンを置く"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "住所を検索"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "半径"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "場所"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "場所を選択"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "選択"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "地図"

@@ -16,7 +16,7 @@ interface NativeHost {
 }
 
 /** What the browser has. All others are drawn by the daemons. */
-const nativeWidgets = ["button", "checkbox", "switch", "slider", "progress-bar", "select", "radio-group"];
+const nativeWidgets = ["button", "checkbox", "switch", "slider", "progress-bar", "select", "radio-group", "hyperlink"];
 /** How long an answer can take after the `!ack`, before a widget shows again what its props say */
 const answerTime = 1000;
 
@@ -249,6 +249,40 @@ function nativeProgress(): Made {
     };
 }
 
+function nativeLink(say: Say): Made {
+    const el = create("a", "byo-native-link");
+    let isOff = false;
+    const press = () => {
+        if (!isOff) say("press");
+    };
+    el.addEventListener("click", (e) => {
+        // The app opens it, or does something else.
+        e.preventDefault();
+        press();
+    });
+    return {
+        el,
+        show(props) {
+            const url = words(props.url);
+            isOff = flag(props.disabled);
+            // So the browser can show and copy it. Never one that does something by itself, such as `javascript:`.
+            if (!isOff && /^(https?|mailto|tel):/i.test(url)) el.href = url;
+            else el.removeAttribute("href");
+            el.setAttribute("role", "link");
+            if (isOff) el.setAttribute("aria-disabled", "true");
+            else el.removeAttribute("aria-disabled");
+            el.textContent = words(props.label) || url;
+            el.toggleAttribute("data-visited", flag(props.visited));
+            el.dataset.variant = words(props.variant);
+        },
+        key(e) {
+            if (e.key !== "Enter" || e.repeat) return false;
+            press();
+            return true;
+        },
+    };
+}
+
 function nativeWidget(item: Item, host: NativeHost): Native {
     const { id } = item;
     let kind = "", made: Made | undefined;
@@ -275,6 +309,7 @@ function nativeWidget(item: Item, host: NativeHost): Native {
         if (widget === "select") return nativeSelect(say);
         if (widget === "slider") return nativeSlider(say);
         if (widget === "progress-bar") return nativeProgress();
+        if (widget === "hyperlink") return nativeLink(say);
         console.warn(`There is no widget ${widget}, which ${id} wants to be`);
         return undefined;
     }

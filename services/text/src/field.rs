@@ -16,9 +16,12 @@ use byo::protocol::{EventKind, Prop};
 use byo_kit::mirror;
 use byo_kit::spelling::Spelling;
 
+use crate::choices::{Kind, List, Tokens};
 use crate::edit::{Editor, SpanKind};
+use crate::form::Form;
 use crate::native::Shown;
 use crate::rich::{BOLD, Block, CODE, ITALIC, Look, STRIKE, UNDERLINE};
+use crate::touch::Touch;
 use crate::verb::{Habit, Keys, Side};
 use crate::vim::Vim;
 use crate::{flag, prop};
@@ -128,6 +131,15 @@ impl SearchSign {
 }
 
 pub struct Field {
+    pub kind: Kind,
+    /// What can be in it, if that isn't any text. Its text has it, too, except for tokens.
+    pub form: Option<Rc<Form>>,
+    pub list: List,
+    pub tokens: Tokens,
+    /// What is wrong is also shown with a sign, for those who can't tell colors apart.
+    pub has_shapes: bool,
+    /// What is drawn besides the text
+    signs: Vec<&'static str>,
     /// The sign that it has if it is for that, and whether it is there
     pub search: Option<SearchSign>,
     has_sign: bool,
@@ -159,6 +171,10 @@ pub struct Field {
     echoes: VecDeque<String>,
     /// Seats in the order they came, which decides on colors.
     seats: Vec<String>,
+    /// What fingers do with it
+    pub touch: Option<Touch>,
+    /// The focus has only come now, so what someone taps isn't about the caret that was there before.
+    pub is_entered: bool,
     /// What is shown
     paragraphs: Vec<Paragraph>,
     next: u64,
@@ -187,7 +203,13 @@ pub fn id_prefix(id: &str) -> String {
 
 impl Field {
     pub fn new(id: &str, props: &[Prop]) -> Self {
+        let kind = Kind::new(prop(props, "kind").unwrap_or_default());
+        let form = Form::new(props)
+            .filter(|_| kind != Kind::Tokens)
+            .map(Rc::new);
         let text = prop(props, "value").or(prop(props, "default-value"));
+        let shown = form.as_ref().zip(text).map(|(f, t)| f.show(t));
+        let text = shown.as_deref().or(text);
         let mut editor = Editor::new("", flag(props, "multiline"));
         editor.is_rich = is_rich(props);
         editor.set_rich_text(
@@ -195,7 +217,13 @@ impl Field {
             prop(props, "spans").unwrap_or_default(),
             prop(props, "paragraphs").unwrap_or_default(),
         );
-        Self {
+        let mut field = Self {
+            kind,
+            form: None,
+            list: List::default(),
+            tokens: Tokens::default(),
+            has_shapes: false,
+            signs: Vec::new(),
             search: None,
             has_sign: false,
             hangs: false,
@@ -214,6 +242,8 @@ impl Field {
             saved: Vec::new(),
             echoes: VecDeque::new(),
             seats: Vec::new(),
+            touch: None,
+            is_entered: false,
             paragraphs: Vec::new(),
             next: 0,
             has_status: false,
@@ -224,6 +254,166 @@ impl Field {
             told: HashMap::new(),
             marked: Vec::new(),
             spoken: None,
+        };
+        // Its text may be that of one of the options.
+        if kind == Kind::Combo {
+            field.props = props.to_vec();
+            field.set_choices();
+            if let Some(label) = field.label_of(field.editor.text()).map(str::to_owned) {
+                field.editor.set_text(&label);
+                field.committed = label;
+            }
+        }
+        field
+    }
+
+    /// Whether someone has been in it
+    pub fn is_touched(&self) -> bool {
+        self.touched
+    }
+
+    /// Whether anything is known about what it can have in it
+    pub fn has_form(&self) -> bool {
+        self.form.is_some() || self.kind != Kind::Field
+    }
+
+    /// What an app gets as the value for a text in it
+    pub fn said_for(&self, text: &str) -> String {
+        match &self.form {
+            Some(form) if form.amount().is_some() => form.plain(text),
+            _ => self.value_of(text).unwrap_or(text).to_owned(),
+        }
+    }
+
+    /// What it shows for a value
+    fn shown_for(&self, value: &str) -> String {
+        match &self.form {
+            Some(form) => form.show(value),
+            None => self.label_of(value).unwrap_or(value).to_owned(),
+        }
+    }
+
+    /// Whether it says what can be in it, even if nobody knows what that means here
+    pub fn wants_form(&self) -> bool {
+        ["format", "mask"]
+            .iter()
+            .any(|n| prop(&self.props, n).is_some())
+    }
+
+    /// Numbers are written in another way now, or the country is another one.
+    pub fn follow_region(&mut self) {
+        let old = self.form.take();
+        self.set_form();
+        // Those of tokens, too
+        self.set_choices();
+        let text = self.editor.text();
+        let new = match (old, &self.form) {
+            (Some(old), Some(form)) if old.amount().is_some() => form.show(&old.plain(text)),
+            // There was no form for it before someone said which country it is.
+            (None, Some(form)) => form.show(text),
+            _ => return,
+        };
+        if new != text {
+            self.editor.set_text(&new);
+            self.committed = new;
+        }
+    }
+
+    fn set_form(&mut self) {
+        let form =
+            Form::new(&self.props).filter(|_| self.kind != Kind::Tokens && !self.editor.is_rich);
+        self.form = form.map(Rc::new);
+        self.editor.form.clone_from(&self.form);
+        let first = self.separators().chars().next().unwrap_or(',');
+        self.editor.line_break = (self.kind == Kind::Tokens).then_some(first);
+    }
+
+    /// Someone is done with it, so what was typed gets its last form.
+    pub fn settle(&mut self, seat: &str) {
+        if let Some(form) = &self.form {
+            let text = form.finish(self.editor.text());
+            self.editor.settle(seat, &text);
+        }
+        if self.kind == Kind::Combo && self.has_flag("strict") {
+            let text = self.editor.text().to_owned();
+            let known = match text.is_empty() {
+                true => Some(text.clone()),
+                false => self.known_label(&text),
+            };
+            let new = known.unwrap_or_else(|| self.committed.clone());
+            self.editor.settle(seat, &new);
+        }
+        self.take_tokens(seat, true);
+    }
+
+    /// Why what is in it isn't right, if it isn't
+    pub fn problem(&self) -> Option<&'static str> {
+        let text = self.editor.text();
+        let is_empty = text.is_empty() && self.tokens.is_empty();
+        if is_empty && self.has_flag("required") {
+            return Some("missing");
+        }
+        self.form.as_ref().and_then(|f| f.problem(text))
+    }
+
+    /// Whether it looks like that. Nobody is told while they are typing, or before they have been there.
+    pub fn looks_wrong(&self) -> bool {
+        let is_done = self.seats.is_empty() && (self.touched || !self.editor.text().is_empty());
+        self.has_flag("invalid") || is_done && self.problem().is_some()
+    }
+
+    /// What is shown while it is empty
+    pub fn placeholder(&self) -> Option<String> {
+        let own = prop(&self.props, "placeholder").map(str::to_owned);
+        let hint = || self.form.as_ref().and_then(|f| f.hint());
+        let is_free = self.tokens.is_empty();
+        own.or_else(hint).filter(|_| is_free)
+    }
+
+    /// Which keys someone needs for it
+    pub fn purpose(&self) -> Option<&str> {
+        let own = prop(&self.props, "purpose");
+        own.or_else(|| self.form.as_ref().map(|f| f.purpose()))
+    }
+
+    /// What is next to the text, such as the sign of a currency, and what says that something is wrong
+    fn draw_signs<W: Write>(&mut self, em: &mut Emitter<W>, is_end: bool) -> io::Result<()> {
+        let amount = self.form.as_ref().and_then(|f| f.amount());
+        let has_sign = self.looks_wrong() && self.has_shapes;
+        let own = match is_end {
+            false => amount.map_or("", |a| &a.before),
+            true => amount.map_or("", |a| &a.after),
+        };
+        let name = if is_end { "after" } else { "before" };
+        let id = format!("{}-{name}", self.prefix);
+        let had = |signs: &mut Vec<&str>, name: &str| {
+            let old = signs.len();
+            signs.retain(|s| *s != name);
+            signs.len() < old
+        };
+        if !own.is_empty() {
+            had(&mut self.signs, name);
+            self.signs.push(name);
+            let space = if is_end { "ms-1" } else { "me-1" };
+            let class = format!(
+                "text-sm text-fg-muted shrink-0 whitespace-nowrap select-none pointer-events-none {space}"
+            );
+            byo_write!(em, +text {id.as_str()} content={own} class={class})?;
+        } else if had(&mut self.signs, name) {
+            em.destroy("text", &id)?;
+        }
+        if !is_end {
+            return Ok(());
+        }
+        let id = format!("{}-wrong", self.prefix);
+        if has_sign {
+            had(&mut self.signs, "wrong");
+            self.signs.push("wrong");
+            return wrong_sign(em, &id, "ms-1");
+        }
+        match had(&mut self.signs, "wrong") {
+            true => em.destroy("view", &id),
+            false => Ok(()),
         }
     }
 
@@ -239,6 +429,9 @@ impl Field {
         );
         field.committed = prop(saved, "committed").unwrap_or_default().to_owned();
         field.value = prop(saved, "value").map(str::to_owned);
+        field.kind = Kind::new(prop(saved, "kind").unwrap_or_default());
+        let values = prop(saved, "values").unwrap_or_default();
+        field.tokens.restore(values, prop(saved, "said-values"));
         for seat in prop(saved, "seats").unwrap_or_default().split(", ") {
             let mut words = seat.split(' ');
             let name = words.next().unwrap_or_default();
@@ -282,6 +475,12 @@ impl Field {
             Prop::val("seats", seats.collect::<Vec<_>>().join(", ")),
         ];
         props.extend(self.value.as_deref().map(|v| Prop::val("value", v)));
+        if self.kind != Kind::Field {
+            props.push(Prop::val("kind", self.kind.name()));
+            props.push(Prop::val("values", self.tokens.values()));
+            let said = self.tokens.said();
+            props.extend(said.map(|s| Prop::val("said-values", s)));
+        }
         props.extend(self.editor.is_multiline.then(|| Prop::flag("multiline")));
         if self.editor.is_rich {
             let (spans, paragraphs) = self.editor.styles();
@@ -360,6 +559,8 @@ impl Field {
         self.events = EventSubscriptionSet::parse(prop(props, "events").unwrap_or("input, change"));
         self.editor.is_rich = is_rich(props);
         self.editor.is_read_only = flag(props, "read-only");
+        self.set_form();
+        self.set_choices();
         let of = |name| prop(props, name).unwrap_or_default();
         let (spans, paragraphs) = (of("spans"), of("paragraphs"));
         // The same as [`Editor::snapshot`]
@@ -376,6 +577,15 @@ impl Field {
         // mustn't undo what was typed since.
         if let Some(index) = self.echoes.iter().position(|e| *e == value) {
             self.echoes.drain(..=index);
+            return;
+        }
+        if self.has_form() {
+            let (shown, text) = (self.shown_for(&value), self.editor.text());
+            // It may be the same number, as it looks while someone types it.
+            if shown != text && self.said_for(&shown) != self.said_for(text) {
+                self.editor.set_text(&shown);
+                self.committed = shown;
+            }
             return;
         }
         if value != self.editor.snapshot() {
@@ -411,7 +621,7 @@ impl Field {
     }
 
     /// Lines go on to the right, instead of wrapping.
-    fn is_unwrapped(&self) -> bool {
+    pub fn is_unwrapped(&self) -> bool {
         self.editor.is_multiline && prop(&self.props, "wrap") == Some("off")
     }
 
@@ -444,7 +654,7 @@ impl Field {
 
     /// The pointer or a message has moved the caret of a seat.
     /// Whether the caret of someone is at the character before it
-    fn is_upstream(&self, seat: &str, at: usize) -> bool {
+    pub fn is_upstream(&self, seat: &str, at: usize) -> bool {
         self.people
             .get(seat)
             .is_some_and(|p| p.upstream == Some(at))
@@ -595,6 +805,7 @@ impl Field {
         let purpose = prop(&self.props, "purpose").unwrap_or("text");
         self.touched
             && !self.is_secret()
+            && !self.has_form()
             && purpose == "text"
             && prop(&self.props, "variant") != Some("inline")
             && !matches!(prop(&self.props, "spelling"), Some("off" | "false"))
@@ -765,8 +976,7 @@ impl Field {
             && only.content.is_empty()
             && only.marker.is_empty()
         {
-            let placeholder = prop(&self.props, "placeholder").unwrap_or_default();
-            placeholder.clone_into(&mut only.content);
+            only.content = self.placeholder().unwrap_or_default();
             only.class = PLACEHOLDER;
         }
         for paragraph in &mut all {
@@ -778,10 +988,49 @@ impl Field {
         all
     }
 
+    /// What the `text` of a paragraph is like
+    fn text_props(&self, paragraph: &Paragraph, lang: &str) -> Vec<Prop> {
+        let shape = match self.editor.is_multiline {
+            true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
+            // Arabic and Hebrew begin at the right, whatever the language of everything else is.
+            true => "break-words inline-full text-auto",
+            false if self.is_at_end() => "whitespace-nowrap shrink-0 ms-auto",
+            false => "whitespace-nowrap shrink-0",
+        };
+        let more = prop(&self.props, "text-class").unwrap_or_default();
+        let class = format!("{shape} {TEXT} {more} {}", paragraph.class);
+        let mut props = vec![
+            Prop::val("content", paragraph.content.as_str()),
+            Prop::val("class", class),
+        ];
+        // Code stays in the font for that.
+        let is_code = paragraph.class.contains("font-mono");
+        let family = prop(&self.props, "font-family").filter(|_| !is_code);
+        let family = family.unwrap_or_default();
+        let more = [
+            ("font-family", family),
+            ("lang", lang),
+            ("marks", paragraph.marks.as_str()),
+            ("spans", paragraph.spans.as_str()),
+        ];
+        let more = more.into_iter().filter(|(_, v)| !v.is_empty());
+        props.extend(more.map(|(k, v)| Prop::val(k, v)));
+        // Screen readers say it as the name of the field, not as what someone has written.
+        if paragraph.class == PLACEHOLDER {
+            props.push(Prop::val("aria-hidden", "true"));
+        }
+        props
+    }
+
+    /// The same for a copy of it
+    pub fn copy_of(&self, id: &str) -> Option<Vec<Prop>> {
+        let mut all = self.paragraphs.iter();
+        let paragraph = all.find(|p| self.text_id(p.number) == id)?;
+        Some(self.text_props(paragraph, &self.lang()))
+    }
+
     /// Show the paragraphs, those that are new, or have changed. With `is_new`, that is all of them.
     fn lines<W: Write>(&mut self, em: &mut Emitter<W>, is_new: bool) -> io::Result<()> {
-        // Parts don't know what is around them, which can tell the language.
-        let lang = self.lang();
         let mut wanted = self.wanted();
         let old = std::mem::take(&mut self.paragraphs);
         // What is the same at the start and at the end stays what it is.
@@ -818,12 +1067,8 @@ impl Field {
                 em.destroy(kind, &outer(paragraph.number))?;
             }
         }
-        let shape = match self.editor.is_multiline {
-            true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
-            // Arabic and Hebrew begin at the right, whatever the language of everything else is.
-            true => "break-words inline-full text-auto",
-            false => "whitespace-nowrap shrink-0",
-        };
+        // Parts don't know what is around them, which can tell the language.
+        let lang = self.lang();
         for (i, paragraph) in wanted.iter().enumerate() {
             let id = self.text_id(paragraph.number);
             let known = by_number.get(&paragraph.number).copied();
@@ -837,28 +1082,7 @@ impl Field {
                 }
                 continue;
             }
-            let more = prop(&self.props, "text-class").unwrap_or_default();
-            let class = format!("{shape} {TEXT} {more} {}", paragraph.class);
-            let mut props = vec![
-                Prop::val("content", paragraph.content.as_str()),
-                Prop::val("class", class),
-            ];
-            // Code stays in the font for that.
-            let is_code = paragraph.class.contains("font-mono");
-            let family = prop(&self.props, "font-family").filter(|_| !is_code);
-            let family = family.unwrap_or_default().to_owned();
-            let more = [
-                ("font-family", &family),
-                ("lang", &lang),
-                ("marks", &paragraph.marks),
-                ("spans", &paragraph.spans),
-            ];
-            let more = more.into_iter().filter(|(_, v)| !v.is_empty());
-            props.extend(more.map(|(k, v)| Prop::val(k, v.as_str())));
-            // Screen readers say it as the name of the field, not as what someone has written.
-            if paragraph.class == PLACEHOLDER {
-                props.push(Prop::val("aria-hidden", "true"));
-            }
+            let props = self.text_props(paragraph, &lang);
             if !is_rich {
                 em.upsert("text", &id, &props)?;
                 continue;
@@ -952,7 +1176,12 @@ impl Field {
         if self.is_framed() {
             return self.framed_class(class);
         }
-        let focus = if has_focus { "skin-field-focus" } else { "" };
+        let focus = match (self.looks_wrong(), has_focus) {
+            (true, true) => "skin-field-focus skin-field-wrong",
+            (true, false) => "skin-field-wrong",
+            (false, true) => "skin-field-focus",
+            (false, false) => "",
+        };
         let (search, faint) = (self.search_class(), self.faint_class());
         if self.editor.is_multiline {
             // For one that is all that there is in a window, or a part of it
@@ -967,6 +1196,12 @@ impl Field {
                      {class}"
                 ),
             };
+        }
+        if self.kind == Kind::Tokens {
+            return format!(
+                "relative flex-row flex-wrap items-center content-center w-full min-h-control px-1 py-0.5 gap-1 \
+                 skin-field {focus} {faint} {class}"
+            );
         }
         // One that takes the place of a name while someone changes it
         if variant == Some("inline") {
@@ -1015,6 +1250,19 @@ impl Field {
             true => "skin-field-disabled",
             false => "",
         };
+        if self.kind == Kind::Tokens {
+            return format!(
+                "flex items-center flex-1 min-w-15 h-token px-1 overflow-x-scroll {faint}"
+            );
+        }
+        if let Some(amount) = self.form.as_ref().and_then(|f| f.amount()) {
+            // What is after a number is right next to it, unless the number is at the end.
+            let width = match self.is_at_end() || amount.after.is_empty() {
+                true => "flex-1",
+                false => "shrink",
+            };
+            return format!("flex items-center {width} min-w-1 h-full overflow-x-scroll {faint}");
+        }
         if !self.editor.is_multiline {
             return format!("flex items-center w-full h-full overflow-x-scroll {faint}");
         }
@@ -1030,6 +1278,15 @@ impl Field {
             false => "inline-full",
         };
         format!("flex-col self-start shrink-0 min-block-full {shape} {around} {faint}")
+    }
+
+    /// Whether its text is at the end, as numbers that are below each other
+    pub fn is_at_end(&self) -> bool {
+        let is_apart = self.form.as_ref().and_then(|f| f.amount());
+        match prop(&self.props, "align") {
+            Some(align) => align == "end",
+            None => is_apart.is_some_and(|a| a.is_apart()),
+        }
     }
 
     /// What several lines are in, which scrolls them, with the scroll bars that people have
@@ -1090,7 +1347,13 @@ impl Field {
         let root = format!("{}-root", self.prefix);
         self.hangs = self.can_hang();
         let class = self.root_class();
-        let purpose = prop(&self.props, "purpose").map(str::to_owned);
+        let purpose = self.purpose().map(str::to_owned);
+        let role = match self.kind {
+            Kind::Combo => "combobox",
+            _ => "textbox",
+        };
+        let label = prop(&self.props, "aria-label").map(str::to_owned);
+        let label = label.or_else(|| self.placeholder());
         let enabled = !self.is_disabled();
         let is_native = self.is_native();
         em.upsert_with(
@@ -1108,15 +1371,23 @@ impl Field {
                 self.autofocus().filter(|_| !is_native),
                 (enabled && is_native).then(|| Prop::val("events", self.native_events())),
                 (enabled && !is_native).then(|| {
-                    let events = "focus,blur,keydown,textinput,composition,pointerdown,\
-                                  pointermove,pointerup,lostpointercapture,dblclick,dragover";
+                    let events = "focus,blur,keydown,textinput,composition,\
+                                  pointerdown verbose,pointermove verbose,pointerup verbose,\
+                                  pointercancel verbose,lostpointercapture verbose,dblclick,dragover";
                     let click = if self.waits_for_click() { ",click" } else { "" };
                     Prop::val("events", format!("{events}{click}"))
                 }),
                 purpose.map(|p| Prop::val("input-purpose", p)),
                 // A native one says all of that itself.
-                (!is_native).then(|| Prop::val("role", "textbox")),
-                prop(&self.props, "placeholder")
+                (!is_native).then(|| Prop::val("role", role)),
+                (self.kind == Kind::Combo && !is_native).then(|| {
+                    Prop::val(
+                        "aria-expanded",
+                        if self.list.is_open { "true" } else { "false" },
+                    )
+                }),
+                (self.looks_wrong() && !is_native).then(|| Prop::val("aria-invalid", "true")),
+                label
                     .filter(|_| !is_native)
                     .map(|name| Prop::val("aria-label", name)),
                 (!is_native && !enabled).then(|| Prop::val("aria-disabled", "true")),
@@ -1141,8 +1412,11 @@ impl Field {
     /// What is in it, all of which is new
     fn inside<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
         self.has_sign = false;
+        self.signs.clear();
         let line = format!("{}-line", self.prefix);
         self.draw_frame(em)?;
+        self.draw_signs(em, false)?;
+        self.draw_tokens(em, true)?;
         let class = [Prop::val("class", self.line_class())];
         if self.is_native() {
             self.draw_native(em, true)?;
@@ -1155,6 +1429,8 @@ impl Field {
         } else {
             em.upsert_with("view", &line, &class, |em| self.lines(em, true))?;
         }
+        self.draw_signs(em, true)?;
+        self.draw_opener(em)?;
         self.draw_search_sign(em)?;
         self.status(em)
     }
@@ -1192,8 +1468,11 @@ impl Field {
         if self.is_native() {
             return em.patch_with("view", &root, &[class], |em| {
                 self.draw_frame(em)?;
-                self.draw_search_sign(em)?;
-                self.draw_native(em, false)
+                self.draw_tokens(em, false)?;
+                self.draw_native(em, false)?;
+                self.draw_signs(em, true)?;
+                self.draw_opener(em)?;
+                self.draw_search_sign(em)
             });
         }
         let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
@@ -1205,8 +1484,22 @@ impl Field {
             })?;
             return em.patch_with("view", &line, &[] as &[Prop], |em| self.lines(em, false));
         }
-        em.patch_with("view", &root, &[class, autofocus], |em| {
+        let mut props = vec![class, autofocus];
+        if self.form.is_some() || self.has_flag("required") {
+            props.push(match self.looks_wrong() {
+                true => Prop::val("aria-invalid", "true"),
+                false => Prop::remove("aria-invalid"),
+            });
+        }
+        em.patch_with("view", &root, &props, |em| {
             self.draw_frame(em)?;
+            self.draw_tokens(em, false)?;
+            if self.has_form() || self.has_flag("required") {
+                // They have to stay in this order.
+                em.patch("view", &line, &[] as &[Prop])?;
+                self.draw_signs(em, true)?;
+                self.draw_opener(em)?;
+            }
             self.draw_search_sign(em)?;
             self.status(em)
         })?;
@@ -1286,4 +1579,14 @@ fn compose(
         }
         from = end;
     }
+}
+
+/// A red “!”, for whoever can't see that something is red. It isn't an icon, as those of a theme may have no colors.
+pub fn wrong_sign<W: Write>(em: &mut Emitter<W>, id: &str, class: &str) -> io::Result<()> {
+    let class = format!(
+        "w-3.5 h-3.5 shrink-0 flex items-center justify-center rounded-full rounded-always bg-danger pointer-events-none {class}"
+    );
+    byo_write!(em, +view {id} class={class} {
+        +text {format!("{id}-letter")} content="!" class="text-[10px] leading-none font-bold text-on-danger"
+    })
 }

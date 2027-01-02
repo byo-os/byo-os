@@ -1661,6 +1661,15 @@ msgstr "대비 증가"
 msgid "Reduce motion"
 msgstr "동작 줄이기"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "색상 없이 구별"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "상태 표시등의 모양이 서로 다릅니다."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "byo-settings가 실행 중이 아니어서 설정을 사용할 수 없습니다"
@@ -2789,6 +2798,11 @@ msgstr "더 높게 고대비 접근성"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "적게 애니메이션 접근성"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "색맹 색약 색상 모양 상태 표시등 손쉬운 사용"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5797,6 +5811,10 @@ msgstr "대비"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "동작 줄이기"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "색상 없이 구별"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

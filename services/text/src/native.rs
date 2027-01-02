@@ -21,6 +21,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::choices::Kind;
 use crate::field::Field;
 use crate::{flag, prop};
 
@@ -74,6 +75,9 @@ impl Field {
     pub fn framed_class(&self, class: &str) -> String {
         let space = self.space();
         let own = match prop(&self.props, "variant") {
+            _ if self.kind == Kind::Tokens => {
+                "flex-row flex-wrap items-center w-full min-h-control px-1 py-0.5 gap-1".to_owned()
+            }
             _ if self.editor.is_multiline => {
                 "flex-col shrink-0 w-full overflow-clip flow-auto".to_owned()
             }
@@ -90,6 +94,7 @@ impl Field {
         }
         let flags = [
             ("focused", !self.seats().is_empty()),
+            ("invalid", self.looks_wrong()),
             ("disabled", self.is_disabled()),
             ("read-only", flag(&self.props, "read-only")),
             ("multiline", self.editor.is_multiline),
@@ -115,15 +120,38 @@ impl Field {
     }
 
     /// Someone has typed.
-    pub fn typed(&mut self, text: &str) {
-        self.editor.set_text(text);
-        if let Some(shown) = &mut self.native {
-            shown.text = self.editor.text().to_owned();
-            // It may have something in it that a field can't have, such as line breaks in a single line.
-            if shown.text != text {
-                shown.revision += 1;
+    ///
+    /// Returns where the caret has to go if the text is another one than that.
+    pub fn typed(&mut self, text: &str) -> Option<usize> {
+        let old = self.editor.text().to_owned();
+        let mut caret = None;
+        let new = match &self.form {
+            Some(form) if old != text => {
+                // Only the element knows what was done. What is the same at both ends wasn't changed.
+                let same = old.char_indices().zip(text.chars());
+                let same = same.take_while(|((_, a), b)| a == b);
+                let start = same.map(|((i, a), _)| i + a.len_utf8()).last().unwrap_or(0);
+                let same = old[start..].chars().rev().zip(text[start..].chars().rev());
+                let same = same.take_while(|(a, b)| a == b);
+                let end: usize = same.map(|(a, _)| a.len_utf8()).sum();
+                let inserted = &text[start..text.len() - end];
+                let shaped = form.edit(&old, start..old.len() - end, inserted);
+                let shaped = shaped.unwrap_or(byo_masks::Shaped {
+                    caret: start,
+                    text: old,
+                });
+                caret = Some(shaped.text[..shaped.caret].chars().count());
+                shaped.text
             }
+            _ => text.to_owned(),
+        };
+        self.editor.set_text(&new);
+        if let Some(shown) = &mut self.native {
+            // It may have something in it that a field can't have, such as line breaks in a single line. Then it gets the right
+            // text when it is drawn.
+            text.clone_into(&mut shown.text);
         }
+        caret.filter(|_| self.editor.text() != text)
     }
 
     pub fn native_events(&self) -> &'static str {
@@ -134,6 +162,7 @@ impl Field {
         let said = |name: &str| prop(&self.props, name).unwrap_or_default().to_owned();
         let is_multiline = self.editor.is_multiline;
         let space = match (is_multiline, said("variant") == "plain") {
+            (false, _) if self.is_at_end() => "text-end",
             (false, _) => "",
             (_, true) => "px-4 py-3",
             _ => "px-field py-1.5",
@@ -144,14 +173,17 @@ impl Field {
             said("text-class")
         );
         let mut props = vec![Prop::val("class", look)];
-        for name in [
-            "placeholder",
-            "purpose",
-            "lang",
-            "enter",
-            "capitals",
-            "font-family",
-        ] {
+        let own = [
+            ("placeholder", self.placeholder()),
+            ("purpose", self.purpose().map(str::to_owned)),
+        ];
+        let own = own.into_iter().filter_map(|(k, v)| Some((k, v?)));
+        props.extend(
+            own.filter(|(_, v)| !v.is_empty())
+                .map(|(k, v)| Prop::val(k, v)),
+        );
+        props.extend(self.looks_wrong().then(|| Prop::flag("invalid")));
+        for name in ["lang", "enter", "capitals", "font-family"] {
             let value = said(name);
             props.extend((!value.is_empty()).then(|| Prop::val(name, value)));
         }
@@ -166,6 +198,7 @@ impl Field {
         if !flag(&self.props, "disabled") {
             props.push(Prop::flag("focusable"));
             props.push(Prop::val("events", "focus,blur,input,keydown"));
+            props.extend(self.keys_at_start().map(|k| Prop::val("keys-at-start", k)));
         }
         props.extend(self.autofocus());
         props

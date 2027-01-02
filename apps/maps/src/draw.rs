@@ -6,13 +6,14 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{share, split};
 use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
+use byo_map::chrome::{self, beside};
+use byo_map::ids::Ids;
+use byo_map::map::Map;
 
 use super::{APP, Maps, STOPS, Shelf, panel};
-use crate::canvas::Canvas;
 use crate::geo;
-use crate::labels::Labels;
-use crate::stage;
-use crate::web::{Mode, Route, Spot};
+use crate::search::Spot;
+use crate::web::{Mode, Route};
 
 /// Narrower windows have what is at the side at the bottom.
 pub const NARROW: f64 = 640.0;
@@ -111,13 +112,9 @@ fn choices(name: &str) -> &'static [(&'static str, &'static str)] {
     }
 }
 
-/// How large the compass and the button below it are, and how far from each other and the edges
-pub const COMPASS: f64 = 32.0;
-const SPACE: f64 = 8.0;
-
 const ABSOLUTE: &str = "absolute flex-row items-center justify-center rounded-full";
 
-pub fn window(page: &mut Page) {
+pub fn window(shown: &Map, page: &mut Page) {
     let window = [
         val("title", tr!("Maps")),
         val("app-id", APP),
@@ -179,9 +176,7 @@ pub fn window(page: &mut Page) {
             });
         });
         page.put_with("view", "map", &map, |page| {
-            page.view(stage::VIEW, "absolute left-0 top-0 w-0 h-0", |_| ());
-            Canvas::window(page);
-            Labels::window(page);
+            shown.window(page);
             page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
             page.view("over", "hidden", |_| ());
             page.view("compass", "absolute left-0 top-0 w-0 h-0", |_| ());
@@ -304,7 +299,7 @@ pub fn all(maps: &mut Maps, page: &mut Page) {
     let menus = menus(maps);
     maps.titles.update_in("menu", "bar", menus, page);
     let doing = maps.chosen.as_ref().map(|spot| {
-        let link = spot.place.link(maps.mover.camera.zoom);
+        let link = spot.place.link(maps.map.mover.camera.zoom);
         vec![val("url", link), val("title", &*spot.name)]
     });
     maps.doing.show("w", doing.unwrap_or_default(), page);
@@ -411,7 +406,7 @@ pub fn top(maps: &Maps) -> Vec<Part> {
             }
         }
     }
-    let note = match (&*maps.note, &*maps.trouble) {
+    let note = match (&*maps.note, &*maps.map.trouble) {
         ("", trouble) => trouble,
         (note, _) => note,
     };
@@ -918,31 +913,12 @@ pub fn pins(pins: &[Pin]) -> Vec<Part> {
 
 /// The scale, and who has made the map, which always has to be there
 pub fn over(maps: &Maps) -> Vec<Part> {
-    let meters = maps.view().0.meters();
-    let (label, width) = geo::scale_bar(meters, 100.0, maps.is_imperial);
-    let scale = Part::new("view", "scale", |id, page| {
-        let class = "shrink-0 px-1.5 py-1 flex-col gap-0.5 rounded-md bg-raised/80";
-        page.view(id, class, |page| {
-            page.text("scale-text", &label, "text-xs text-fg");
-            let props = [
-                val("class", "h-1 rounded-full bg-fg-muted"),
-                val("width", format!("{width:.0}")),
-            ];
-            page.put("view", "scale-line", &props);
-        });
-    });
-    let credit = Part::new("view", "link-credit", |id, page| {
-        // All of it has to be there, so it has several lines if there is little space.
-        let class = match maps.is_narrow() {
-            true => "min-w-0 px-1.5 py-0.5 flex-row rounded-md bg-raised/80",
-            false => "shrink-0 px-1.5 py-0.5 flex-row rounded-md bg-raised/80",
-        };
-        page.press(id, class, |page| {
-            page.text("credit-text", maps.credit(), "text-xs text-fg");
-        });
-    });
+    let ids = Ids::default();
+    let meters = maps.map.view().0.meters();
+    let scale = chrome::scale(&ids, meters, maps.is_imperial);
+    let credit = chrome::credit(&ids, &maps.map.credit(), maps.is_narrow());
     let note = match maps.note.is_empty() {
-        true => &maps.trouble,
+        true => &maps.map.trouble,
         false => &maps.note,
     };
     // Usually it is in the panel.
@@ -964,70 +940,17 @@ pub fn over(maps: &Maps) -> Vec<Part> {
 /// Where the north is, which also turns the map, and a button that tilts it. They are at the right, below the toolbar,
 /// and only there if the map can do that.
 pub fn compass(maps: &Maps) -> Vec<Part> {
-    if !maps.mover.can_turn {
+    if !maps.map.mover.can_turn {
         return Vec::new();
     }
-    let (camera, size) = maps.view();
-    let left = val("left", format!("{:.0}", size.0 - COMPASS - SPACE));
-    let top = |row: f64| {
-        let top = maps.bar_height + SPACE + row * (COMPASS + SPACE);
-        val("top", format!("{top:.0}"))
-    };
-    let props = [
-        val(
-            "class",
-            "absolute flex-row items-center justify-center skin-bubble skin-bubble-solid",
-        ),
-        left.clone(),
-        top(0.0),
-        val("width", COMPASS.to_string()),
-        val("height", COMPASS.to_string()),
-        val("events", "pointerdown,pointermove,pointerup,pointercancel"),
-        val("cursor", "pointer"),
-        val("aria-label", tr!("Compass")),
-    ];
-    // Not the negative number, as that would make -0 of 0.
-    let turn = val("rotate", format!("{:.1}", 0.0 - camera.bearing));
-    let compass = Part::new("view", "do-compass", |id, page| {
-        page.put_with("view", id, &props, |page| {
-            let class = "flex-row items-center justify-center pointer-events-none";
-            page.put_with(
-                "view",
-                "compass-needle",
-                &[val("class", class), turn],
-                |page| {
-                    let icon = [
-                        val("name", "sf:location.north.fill fd:compass"),
-                        val("size", "20"),
-                        flag("accent"),
-                    ];
-                    page.put("icon", "compass-icon", &icon);
-                },
-            );
-        });
-    });
-    // It says what one gets, as the map shows what there is.
-    let label = match maps.mover.goal().pitch > 0.0 {
-        true => "2D",
-        false => "3D",
-    };
-    let tilt = Part::new("view", "tilt-place", |id, page| {
-        page.put_with(
-            "view",
-            id,
-            &[val("class", "absolute"), left, top(1.0)],
-            |page| {
-                let props = [
-                    val("label", label),
-                    val("variant", "bubble"),
-                    val("class", "w-8 px-0"),
-                    flag("solid"),
-                ];
-                page.put("button", "do-tilt", &props);
-            },
-        );
-    });
-    vec![compass, tilt]
+    let ids = Ids::default();
+    let (camera, size) = maps.map.view();
+    let place = |row| beside(size, maps.bar_height, row);
+    let pitch = maps.map.mover.goal().pitch;
+    vec![
+        chrome::compass(&ids, camera.bearing, &place(0.0)),
+        chrome::tilt(&ids, pitch, &place(1.0)),
+    ]
 }
 
 /// What can be done with a point of the map
@@ -1064,9 +987,9 @@ fn menus(maps: &Maps) -> Vec<Part> {
         "next" | "previous" => maps.is_following,
         "here" => !maps.is_locating,
         // The classic map has all of that in its pictures.
-        "points" | "buildings" | "labels" => !maps.is_classic(),
-        "tilt-more" | "tilt-less" | "turn-left" | "turn-right" | "north" => maps.mover.can_turn,
-        "buildings-3d" => !maps.is_classic() && maps.settings.is("buildings"),
+        "points" | "buildings" | "labels" => !maps.map.is_classic(),
+        "tilt-more" | "tilt-less" | "turn-left" | "turn-right" | "north" => maps.map.mover.can_turn,
+        "buildings-3d" => !maps.map.is_classic() && maps.settings.is("buildings"),
         _ => true,
     };
     byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {

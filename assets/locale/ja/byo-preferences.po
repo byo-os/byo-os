@@ -1661,6 +1661,15 @@ msgstr "コントラストを上げる"
 msgid "Reduce motion"
 msgstr "動きを減らす"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "カラー以外で区別"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "ステータスランプの形がそれぞれ異なります。"
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "byo-settingsが動作していないため、設定を利用できません"
@@ -2789,6 +2798,11 @@ msgstr "高 見やすく アクセシビリティ"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "減らす アニメーション アクセシビリティ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "色覚 色盲 色弱 カラー 形 ステータスランプ アクセシビリティ"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5797,6 +5811,10 @@ msgstr "コントラスト"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "動きを減らす"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "カラー以外で区別"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

@@ -4,12 +4,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr ""
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr ""
 
 #: services/text/src/menu.rs
 msgid "Learn Spelling"
+msgstr ""
+
+#: services/text/src/touch.rs
+msgid "More"
 msgstr ""
 
 #. These are the modes of the editor Vim.

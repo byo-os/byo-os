@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "ไม่ได้ตั้งค่าเซิร์ฟเวอร์สำหรับสิ่งนี้ไว้ในการตั้งค่า"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "ไม่มีการส่งข้อมูลใดๆ"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "เซิร์ฟเวอร์ส่งคำตอบที่ไม่ถูกต้อง"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "ตำแหน่งปัจจุบัน"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "ค้นหาสถานที่หรือที่อยู่"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "สถานที่"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "คลิกแผนที่เพื่อปักหมุด"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "ค้นหาที่อยู่"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "รัศมี"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "สถานที่"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "เลือกสถานที่"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "เลือก"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "แผนที่"

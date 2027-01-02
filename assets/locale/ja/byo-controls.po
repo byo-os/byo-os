@@ -54,6 +54,19 @@ msgstr "セクション索引"
 msgid "Reorder {name}"
 msgstr "{name}を並べ替え"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "進行中"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "情報"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "非アクティブ"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "タブを検索"

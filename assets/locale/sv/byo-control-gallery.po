@@ -117,6 +117,119 @@ msgstr "Förlopp"
 msgid "Nobody knows how long"
 msgstr "Okänd tid kvar"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Aktivitetshjul"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Vred"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Volym"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Balans"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Lampor, länkar och hjälp"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Statuslampor"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Långsam"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Misslyckades"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Länkar"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Webbplats"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Besökt"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Term"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Hjälpknapp"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Tal"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Valuta"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Bokföring"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Procent"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Med ett format"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Kortnummer"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP-adress"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC-adress"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Serienummer"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Med val"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Kombinationsruta"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Tokenfält"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Vanlig"
@@ -263,6 +376,32 @@ msgid "Show…"
 msgstr "Visa …"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Karta"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Plan"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Fast"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Ljudet är av"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3D-byggnader"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Plats"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Lunch"
 
@@ -282,6 +421,10 @@ msgstr "Knappar"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Listor"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Kartor"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

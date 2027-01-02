@@ -27,23 +27,6 @@ msgstr "Remove from Favourites"
 msgid "Kilometers"
 msgstr "Kilometres"
 
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "Theatre"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "Cinema"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "Petrol station"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "Car park"
-
 #. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
 #: apps/maps/src/web.rs
 msgid "{instruction} toward {places}"
@@ -56,3 +39,15 @@ msgstr "Take the slip road"
 #: apps/maps/src/web.rs
 msgid "Take the ramp onto {road}"
 msgstr "Take the slip road onto {road}"
+
+#~ msgid "Theater"
+#~ msgstr "Theatre"
+
+#~ msgid "Movie theater"
+#~ msgstr "Cinema"
+
+#~ msgid "Gas station"
+#~ msgstr "Petrol station"
+
+#~ msgid "Parking"
+#~ msgstr "Car park"

@@ -45,6 +45,10 @@ msgstr "आपका खाता सेटअप हो रहा है"
 msgid "Making the disk start up"
 msgstr "डिस्क को स्टार्ट होने लायक़ बनाया जा रहा है"
 
+#: apps/installer/src/engine.rs
+msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
+msgstr "सिस्टम “{server}” से डाउनलोड होता है, जो जवाब नहीं दे रहा है। इंटरनेट से कनेक्ट करें और फिर से कोशिश करें। डिस्क पर कुछ नहीं बदला गया है।"
+
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
 msgstr "खाते का नाम डालें"

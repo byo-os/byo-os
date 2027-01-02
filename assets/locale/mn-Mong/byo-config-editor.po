@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ᠎ᠦ ᠦᠷ᠎ᠡ ᠳᠦᠩ᠎ᠢ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ ᠪᠣᠯᠭᠠᠬᠤ᠃"
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠰᠢᠷᠡᠭᠡᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠡᠰᠡᠪᠡᠯ ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠮᠡᠲᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃ 《auto》 ᠪᠣᠯ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠭᠠᠨ᠎ᠠ᠃"
 
@@ -770,6 +774,10 @@ msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ 《ᠪᠤᠴᠠ�
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "ᠨᠡᠮᠡᠬᠦ ᠬᠠᠰᠤᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠪᠠᠢᠷᠢ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠣᠯ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

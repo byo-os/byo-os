@@ -6,6 +6,10 @@ msgstr ""
 "Language: es_419\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "Mostrar opciones"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "No hay sugerencias"
@@ -13,6 +17,10 @@ msgstr "No hay sugerencias"
 #: services/text/src/menu.rs
 msgid "Learn Spelling"
 msgstr "Aprender ortografía"
+
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "Más"
 
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs

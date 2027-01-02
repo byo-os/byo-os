@@ -130,6 +130,11 @@ Apps are in the languages that people have chosen in the settings of the system,
 elsewhere, it is in the environment (`byo_kit::language`). To try another one, set `LC_ALL`, such as `LC_ALL=ar_EG.UTF-8`. In Arabic and Hebrew, all is turned
 around, also what the platform draws: the engine says `rtl` for a widget and `is_rtl` for the whole app.
 
+- macOS and iOS read what an app is called, and which languages it has, from `<language>.lproj/InfoPlist.strings`, which `byo-native` writes. The host for a Mac has to say
+  itself that its windows are turned around, see `turnAround` in [`Host.swift`](apple/Mac/Host.swift).
+- The title bars on Windows still begin at the left, and so do the menu bars with Win32. Windows only turns them around together with all coordinates of the window
+  (`WS_EX_LAYOUTRTL`).
+
 ## Building them
 
 ```sh

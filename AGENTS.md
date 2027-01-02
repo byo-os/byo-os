@@ -679,6 +679,13 @@ Expansion response (daemon → orchestrator, grammar-scoped body):
 sidebar or one page after the other, depending on how much space there is. Classes such as `md:flex-row`
 and `@md:flex-row` depend on that, too.
 
+There are also `dial`, `spinner`, `status-light`, `help-button` and `hyperlink` (not `link`, which connected devices have). What says something only with a color has to say
+it with a shape or word, too, if `appearance` has `differentiate-without-color`.
+
+Numbers, money, phone numbers, card numbers, IP addresses and so on are a `text-field` with a `format`, such as `format=currency`, `format=br.cpf` or a mask of your own, which
+also says what is wrong in `problem`. Never write such checks again: they are in `libs/masks`. A `combo-box` suggests what one can also write, and a
+`token-field` has several things, such as people. See [`services/text/FIELDS.md`](services/text/FIELDS.md) and [`MASKS.md`](libs/masks/MASKS.md).
+
 The documents of a window are tabs of a `tab-view`, which can also be at the side, and has an overview of them. See
 [`services/controls/TABS.md`](services/controls/TABS.md).
 
@@ -1044,6 +1051,11 @@ into `apps/licenses/also.toml`. See [`apps/licenses/LICENSES.md`](apps/licenses/
 ### Maps
 
 `byo-maps` draws a map of its own from the vector tiles of OpenFreeMap (OpenStreetMap data), in a calm style, with labels as `text`. What it sends to whom is in [`apps/maps/MAPS.md`](apps/maps/MAPS.md).
+
+Any app can have such a map: a `map-view` of `byo-places`, with `map-pin`, `map-line`, `map-area` and `map-item` in it. People choose a place with a `location-well`, which
+opens the `location-dialog`: one panel for each app, or a sheet with `modal`. The app only gets what they have chosen, and never where the computer is otherwise. See
+[`services/places/PLACES.md`](services/places/PLACES.md). What draws and loads maps is in `libs/map` (`byo-map`). Showing a map loads tiles from a server, so never
+put one where people don't expect that.
 
 ### Photos
 

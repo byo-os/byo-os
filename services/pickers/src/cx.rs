@@ -11,14 +11,15 @@ use byo_cameras::source::{self, Backend};
 use byo_kit::icons::Picture;
 use byo_kit::native::Native;
 use byo_kit::out::{Image, SharedOut, val};
-use byo_kit::page::{Page, Part, Parts};
+use byo_kit::page::Page;
 use byo_kit::props::number;
 
 use crate::panel::Panel;
 use crate::platform::{self, PlatformPanel};
 use crate::saved::Saved;
 use crate::tone::Tone;
-use crate::windows::Windows;
+pub use byo_kit::panels::Frame;
+use byo_kit::panels::Windows;
 
 pub enum Input {
     Commands(Vec<Command>),
@@ -316,47 +317,6 @@ impl Cx {
     pub fn save_colors(&mut self) {
         self.saved.store();
         self.have_colors_changed = true;
-    }
-}
-
-/// An object with parts, of which only those are sent that have changed.
-pub struct Frame {
-    kind: &'static str,
-    id: String,
-    props: Vec<Prop>,
-    parts: Parts,
-}
-
-impl Frame {
-    pub fn new(kind: &'static str, id: String) -> Self {
-        Self {
-            kind,
-            id,
-            props: Vec::new(),
-            parts: Parts::default(),
-        }
-    }
-
-    /// All of it, for those who haven't seen anything of it
-    pub fn whole(&mut self, props: Vec<Prop>, parts: Vec<Part>) -> Vec<u8> {
-        self.parts.clear();
-        // Remember what was sent.
-        self.parts
-            .update_in(self.kind, &self.id, parts.clone(), &mut Page::new(()));
-        let mut page = Page::new(());
-        page.put_with(self.kind, &self.id, &props, |page| {
-            parts.into_iter().for_each(|part| part.draw(page));
-        });
-        self.props = props;
-        page.commands
-    }
-
-    pub fn update(&mut self, props: Vec<Prop>, parts: Vec<Part>, page: &mut Page) {
-        if props != self.props {
-            page.put(self.kind, &self.id, &props);
-            self.props = props;
-        }
-        self.parts.update_in(self.kind, &self.id, parts, page);
     }
 }
 

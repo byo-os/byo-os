@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "सेटिंग्ज़ में इसके लिए कोई सर्वर सेट नहीं है"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "कुछ भी नहीं भेजा गया"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "सर्वर ने अमान्य जवाब भेजा"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "मौजूदा स्थान"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "जगह या पता खोजें"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "जगहें"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "पिन लगाने के लिए मानचित्र पर क्लिक करें"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "पता खोजें"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "त्रिज्या"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "स्थान"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "कोई स्थान चुनें"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "चुनें"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "मानचित्र"

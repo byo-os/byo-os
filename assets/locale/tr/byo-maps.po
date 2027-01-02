@@ -22,63 +22,6 @@ msgstr "Yol tarifi alınıyor…"
 msgid "Nothing was sent"
 msgstr "Hiçbir şey gönderilmedi"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host} (OpenStreetMap Vakfı’nın işlettiği sunucu)"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host} (Alman OpenStreetMap derneği FOSSGIS’in işlettiği sunucu, istekleri günlüğe kaydeder)"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "Çevrimiçi arama yapılsın mı?"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "Yol tarifi çevrimiçi alınsın mı?"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "“{text}” şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "“{text}” ve haritanın yaklaşık olarak hangi bölümüne baktığınız şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "Bu tam konum şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "Tam başlangıç ve varış noktası şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "{count} yerin tam konumu şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
-msgstr[1] "{count} yerin tam konumları şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "Kabul ederseniz sonraki aramalarınız ve “Burada Ne Var?” için tam konum da bu sunucuya gönderilir. Her istek; dillerinizi, haritanın tam derece cinsinden bölümünü, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Siz yazarken hiçbir şey gönderilmez."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "Kabul ederseniz sonraki yol tariflerinin yerleri de bu sunucuya gönderilir. Her istek; nasıl yolculuk ettiğinizi, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Yerlerin adları gönderilmez."
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "Ara"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "Yol Tarifi Al"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "Favorilere Ekle"
@@ -133,6 +76,10 @@ msgstr "Binalar"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "Etiketler"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Yol Tarifi Al"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -296,10 +243,6 @@ msgid "End Navigation"
 msgstr "Navigasyonu Bitir"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "Pusula"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "Burada Ne Var?"
 
@@ -335,66 +278,6 @@ msgstr "Sunucu geçersiz bir yanıt gönderdi"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "Yerleriniz kaydedilemiyor"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} ft"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} m"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} mil"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} km"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} dk"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} sa"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} sa {minutes} dk"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "Harita sunucusuna ulaşılamıyor"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "Harita sunucusu meşgul"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "Harita sunucusu bu uygulamanın erişimini reddetti"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "Konumunuz bu sistemde bu uygulama tarafından kullanılamıyor"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "Konumunuz belirlenemiyor"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "Bu uygulamanın konumunuzu kullanma izni yok"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "Konumunuzu bulmak için GeoClue gerekiyor ama yüklü değil veya çalışmıyor"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "Standart harita kullanılamadığı için klasik harita gösteriliyor"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -497,171 +380,6 @@ msgstr "Çevrimiçi yol tarifi"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "Tam konumları bir sunucuya gönderir"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "Havalimanı"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "Hava meydanı"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "İstasyon"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "Otogar"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "Feribot"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "Hastane"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "Müze"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "Kale"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "Anıt"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "Gezilecek yer"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "Seyir noktası"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "Stadyum"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "Tiyatro"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "Dağ"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "Otobüs durağı"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "Tramvay durağı"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "Kütüphane"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "Resmî kurum"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "İbadethane"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "Okul"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "Polis"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "İtfaiye"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "Eczane"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "Doktor"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "Sinema"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "Sanat galerisi"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "Otel"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "Restoran"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "Kafe"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "Bar"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "Market"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "Mağaza"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "Postane"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "Banka"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "Benzin istasyonu"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "Otopark"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "Spor"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "Yüzme"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "Oyun alanı"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -936,29 +654,228 @@ msgstr "Rota bulunamadı"
 msgid "The route is too long for the server"
 msgstr "Rota, sunucu için çok uzun"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "Sunucu adresi şifreli değil"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host} (OpenStreetMap Vakfı’nın işlettiği sunucu)"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "Sunucuya ulaşılamıyor"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host} (Alman OpenStreetMap derneği FOSSGIS’in işlettiği sunucu, istekleri günlüğe kaydeder)"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "Sunucu artık bu adreste değil"
+#~ msgid "Search online?"
+#~ msgstr "Çevrimiçi arama yapılsın mı?"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "Sunucu bu uygulamanın erişimini reddetti"
+#~ msgid "Get directions online?"
+#~ msgstr "Yol tarifi çevrimiçi alınsın mı?"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "Sunucu meşgul. Daha sonra yeniden deneyin."
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "“{text}” şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "Sunucu bir hata bildirdi ({status})"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "“{text}” ve haritanın yaklaşık olarak hangi bölümüne baktığınız şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Bu tam konum şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Tam başlangıç ve varış noktası şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "{count} yerin tam konumu şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+#~ msgstr[1] "{count} yerin tam konumları şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "Kabul ederseniz sonraki aramalarınız ve “Burada Ne Var?” için tam konum da bu sunucuya gönderilir. Her istek; dillerinizi, haritanın tam derece cinsinden bölümünü, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Siz yazarken hiçbir şey gönderilmez."
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "Kabul ederseniz sonraki yol tariflerinin yerleri de bu sunucuya gönderilir. Her istek; nasıl yolculuk ettiğinizi, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Yerlerin adları gönderilmez."
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "Ara"
+
+#~ msgid "Compass"
+#~ msgstr "Pusula"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} ft"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} m"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} mil"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} km"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} dk"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} sa"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} sa {minutes} dk"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "Harita sunucusuna ulaşılamıyor"
+
+#~ msgid "The map server is busy"
+#~ msgstr "Harita sunucusu meşgul"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "Harita sunucusu bu uygulamanın erişimini reddetti"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "Konumunuz bu sistemde bu uygulama tarafından kullanılamıyor"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "Konumunuz belirlenemiyor"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "Bu uygulamanın konumunuzu kullanma izni yok"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "Konumunuzu bulmak için GeoClue gerekiyor ama yüklü değil veya çalışmıyor"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "Standart harita kullanılamadığı için klasik harita gösteriliyor"
+
+#~ msgid "Airport"
+#~ msgstr "Havalimanı"
+
+#~ msgid "Airfield"
+#~ msgstr "Hava meydanı"
+
+#~ msgid "Station"
+#~ msgstr "İstasyon"
+
+#~ msgid "Bus station"
+#~ msgstr "Otogar"
+
+#~ msgid "Ferry"
+#~ msgstr "Feribot"
+
+#~ msgid "Hospital"
+#~ msgstr "Hastane"
+
+#~ msgid "Museum"
+#~ msgstr "Müze"
+
+#~ msgid "Castle"
+#~ msgstr "Kale"
+
+#~ msgid "Monument"
+#~ msgstr "Anıt"
+
+#~ msgid "Attraction"
+#~ msgstr "Gezilecek yer"
+
+#~ msgid "Viewpoint"
+#~ msgstr "Seyir noktası"
+
+#~ msgid "Stadium"
+#~ msgstr "Stadyum"
+
+#~ msgid "Theater"
+#~ msgstr "Tiyatro"
+
+#~ msgid "Mountain"
+#~ msgstr "Dağ"
+
+#~ msgid "Bus stop"
+#~ msgstr "Otobüs durağı"
+
+#~ msgid "Tram stop"
+#~ msgstr "Tramvay durağı"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "Kütüphane"
+
+#~ msgid "Government building"
+#~ msgstr "Resmî kurum"
+
+#~ msgid "Place of worship"
+#~ msgstr "İbadethane"
+
+#~ msgid "School"
+#~ msgstr "Okul"
+
+#~ msgid "Police"
+#~ msgstr "Polis"
+
+#~ msgid "Fire station"
+#~ msgstr "İtfaiye"
+
+#~ msgid "Pharmacy"
+#~ msgstr "Eczane"
+
+#~ msgid "Doctor"
+#~ msgstr "Doktor"
+
+#~ msgid "Movie theater"
+#~ msgstr "Sinema"
+
+#~ msgid "Art gallery"
+#~ msgstr "Sanat galerisi"
+
+#~ msgid "Hotel"
+#~ msgstr "Otel"
+
+#~ msgid "Restaurant"
+#~ msgstr "Restoran"
+
+#~ msgid "Café"
+#~ msgstr "Kafe"
+
+#~ msgid "Bar"
+#~ msgstr "Bar"
+
+#~ msgid "Groceries"
+#~ msgstr "Market"
+
+#~ msgid "Shop"
+#~ msgstr "Mağaza"
+
+#~ msgid "Post office"
+#~ msgstr "Postane"
+
+#~ msgid "Bank"
+#~ msgstr "Banka"
+
+#~ msgid "Gas station"
+#~ msgstr "Benzin istasyonu"
+
+#~ msgid "Parking"
+#~ msgstr "Otopark"
+
+#~ msgid "Sports"
+#~ msgstr "Spor"
+
+#~ msgid "Swimming"
+#~ msgstr "Yüzme"
+
+#~ msgid "Playground"
+#~ msgstr "Oyun alanı"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "Sunucu adresi şifreli değil"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "Sunucuya ulaşılamıyor"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "Sunucu artık bu adreste değil"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "Sunucu bu uygulamanın erişimini reddetti"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "Sunucu meşgul. Daha sonra yeniden deneyin."
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "Sunucu bir hata bildirdi ({status})"
 
 #~ msgid "Standard"
 #~ msgstr "Standart"

@@ -1665,6 +1665,15 @@ msgstr "Ялгарлыг нэмэгдүүлэх"
 msgid "Reduce motion"
 msgstr "Хөдөлгөөнийг багасгах"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "Өнгөгүйгээр ялгах"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "Төлөвийн гэрлүүд өөр өөр дүрстэй."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "byo-settings ажиллаагүй тул тохиргоог ашиглах боломжгүй байна"
@@ -2796,6 +2805,11 @@ msgstr "илүү өндөр хүртээмж more high accessibility"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "бага цөөн хөдөлгөөн анимац хүртээмж less animations accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "өнгөний сохор өнгө дүрс төлөвийн гэрэл хүртээмж"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5810,6 +5824,10 @@ msgstr "Ялгарал"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "Багасгасан хөдөлгөөн"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "Өнгөгүйгээр ялгах"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

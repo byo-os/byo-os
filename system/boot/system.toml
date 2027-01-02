@@ -28,13 +28,13 @@ rules = [
 [[process]]
 name = "controls"
 command = "byo-controls"
-rules = ["allow claim alert,dialog,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator", "allow ask window-manager?opens"]
+rules = ["allow claim alert,dialog,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,dial,spinner,status-light,help-button,hyperlink,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator", "allow ask window-manager?opens"]
 
 [[process]]
 name = "text"
 command = "byo-text"
 profile = "writing-tools"
-rules = ["allow claim text-field", "allow ask dictation?start,stop"]
+rules = ["allow claim text-field,combo-box,token-field", "allow ask dictation?start,stop"]
 
 # Keeps what was copied if the app that has it ends
 [[process]]
@@ -176,6 +176,12 @@ profile = "search-source"
 name = "pickers"
 command = "byo-pickers"
 rules = ["allow claim color-*,image-picker,annotation-view,print-dialog,code-scanner", "allow ask capture-tool?color", "allow observe shared-printer", "allow ask together?print"]
+
+# Maps in the windows of apps, and choosing a place. It asks nobody before a map can be seen.
+[[process]]
+name = "places"
+command = "byo-places"
+rules = ["allow claim map-view,map-pin,map-line,map-area,map-item,location-well,location-dialog"]
 
 # Gets, keeps and sends mail. The passwords for that are with the others.
 [[process]]

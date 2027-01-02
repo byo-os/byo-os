@@ -110,8 +110,13 @@ msgid "All"
 msgstr "모두"
 
 #: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
 msgid "Location"
 msgstr "위치"
+
+#: apps/agenda/src/draw.rs
+msgid "Choose on Map"
+msgstr "지도에서 선택"
 
 #: apps/agenda/src/draw.rs
 msgid "All day"
