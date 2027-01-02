@@ -10,6 +10,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 
+use crate::captions::Captions;
 use crate::cues::Motion;
 use crate::draw::{Made, Mark, Overlay};
 use crate::dwell::Dwelling;
@@ -23,7 +24,7 @@ use crate::scanning::Scanning;
 use crate::voice::Voice;
 use crate::{Input, look, settings};
 
-const SEAT: &str = "compositor:seat";
+pub const SEAT: &str = "compositor:seat";
 /// A field knows what was typed by then.
 const TYPED: Duration = Duration::from_millis(50);
 
@@ -35,6 +36,7 @@ pub struct Service {
     say: Say,
     reader: Reader,
     voice: Voice,
+    captions: Captions,
     scanning: Scanning,
     dwell: Dwelling,
     hover: Hover,
@@ -62,6 +64,7 @@ impl Service {
             say: Say::default(),
             reader: Reader::new(),
             voice: Voice::default(),
+            captions: Captions::default(),
             scanning: Scanning::default(),
             dwell: Dwelling::default(),
             hover: Hover::default(),
@@ -114,6 +117,13 @@ impl Service {
         if hub.is("reader") && hub.is("reader-notifications") {
             extra.push("notification");
         }
+        if hub.is("live-captions") {
+            extra.push("lock");
+        }
+        if hub.is("reader") {
+            // Whether images can be described
+            extra.push("writing-tools");
+        }
         hub.observe(windows, shown, &extra);
         #[cfg(target_os = "linux")]
         {
@@ -154,6 +164,7 @@ impl Service {
         }
         self.reader.objects(hub, &mut self.say, made);
         self.voice.objects(hub, made);
+        self.captions.objects(hub, made);
         self.scanning.objects(hub, made);
         self.dwell.objects(hub, made);
         self.motion.objects(hub, &self.sender);
@@ -177,6 +188,7 @@ impl Service {
         let (hub, overlay) = (&self.hub, &mut self.overlay);
         self.reader.draw(hub, &self.say, overlay);
         self.voice.draw(hub, overlay);
+        self.captions.draw(hub, overlay);
         self.scanning.draw(hub, overlay);
         self.dwell.draw(hub, overlay);
         self.hover.draw(hub, overlay);
@@ -204,6 +216,7 @@ impl Service {
         let all = [
             self.reader.next(),
             self.voice.next(),
+            self.captions.next(),
             self.scanning.next(),
             self.dwell.next(&self.hub),
             self.hover.next(),
@@ -218,6 +231,7 @@ impl Service {
         let hub = &mut self.hub;
         self.reader.wait(hub, &mut self.say, now);
         self.voice.wait(hub, now);
+        self.captions.wait(now);
         self.scanning.wait(hub, now);
         self.dwell.wait(hub, now);
         self.hover.wait(hub, now);
@@ -237,7 +251,9 @@ impl Service {
                 if byo_kit::formats::is_new(&commands) {
                     self.is_changed = true;
                 }
+                let was_locked = self.hub.is_locked;
                 self.hub.apply(&commands);
+                self.is_changed |= self.hub.is_locked != was_locked;
                 commands.iter().for_each(|c| self.command(c));
             }
             #[cfg(target_os = "linux")]
@@ -349,6 +365,10 @@ impl Service {
                 // The magnifier follows the pointer again.
                 self.caret = None;
             }
+            ("heard", "captions") => {
+                let text = get(props, "text").unwrap_or_default();
+                self.captions.heard(text, has(props, "partial"));
+            }
             ("heard", _) => {
                 let text = get(props, "text").unwrap_or_default();
                 self.voice.heard(hub, text, has(props, "partial"));
@@ -428,6 +448,8 @@ impl Service {
             Ask::Mark => self.reader.place_came(hub, kind, props),
             Ask::MarkedPage => self.reader.page_place_came(props),
             Ask::Nothing => {}
+            Ask::Picture(view) => self.reader.picture_came(hub, &mut self.say, &view, props),
+            Ask::Description => self.reader.description_came(hub, &mut self.say, props),
             Ask::Touched => self.reader.touched_came(hub, &mut self.say, props),
             Ask::Hovered => {
                 let places = places_of(props);
@@ -729,5 +751,54 @@ mod tests {
             out.contains("captions") && out.contains("Caps Lock"),
             "{out}"
         );
+    }
+
+    #[test]
+    fn images_are_described() {
+        let mut t = start();
+        t.send("!change 0 set-reader value=true !change 1 set-reader-detail value=normal");
+        t.send(
+            "+writing-tools assistant:writing available
+            +window-info windows:i window=a:win view=root title=Cats active app-id=org.cats order=1
+            +view windows:root { +view a:pic role=img }",
+        );
+        let key = |n, code| format!("!keydown {n} reader-keys key=x code={code} taken");
+        let out = t.send(&key(0, "Home"));
+        assert!(out.contains("image without a description"), "{out}");
+        let out = t.send(&key(1, "KeyV"));
+        assert!(
+            out.contains("?describe 0 assistant:writing view=a:pic window=a:win app=org.cats"),
+            "{out}"
+        );
+        // That one is there by itself is nobody else's business.
+        assert!(!out.contains("?screenshot"), "{out}");
+        let out = t.send(".describe 0 text='A cat on a sofa.' who=Ada !spoken 0 said !spoken 1 said !spoken 2 said !spoken 3 said !spoken 4 said");
+        assert!(
+            out.contains("Generated description: A cat on a sofa."),
+            "{out}"
+        );
+        t.send("@writing-tools assistant:writing ~available");
+        let out = t.send(&key(2, "KeyV"));
+        assert!(!out.contains("?describe"), "{out}");
+    }
+
+    #[test]
+    fn live_captions() {
+        let mut t = start();
+        t.send("+screen c:s width=1000 height=800 main");
+        let out = t.send("!change 0 set-live-captions value=true");
+        assert!(
+            out.contains("+voice-listener captions source=computer"),
+            "{out}"
+        );
+        // Nobody has to know what is on the screen for that.
+        assert!(!out.contains("view,text") && !out.contains("#tap"), "{out}");
+        let out = t.send("!heard 0 captions text='To be or' partial");
+        assert!(out.contains("content=\"To be or\""), "{out}");
+        let out = t.send("+lock locker:l");
+        assert!(out.contains("-voice-listener captions"), "{out}");
+        assert!(out.contains("-view live-captions"), "{out}");
+        let out = t.send("@lock locker:l open");
+        assert!(out.contains("+voice-listener captions"), "{out}");
     }
 }

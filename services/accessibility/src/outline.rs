@@ -320,7 +320,8 @@ pub fn of_page(view: &str, nodes: &str) -> Vec<Element> {
             element.state.retain(|(name, _)| name != "level");
         }
         let is_empty = element.name.is_empty() && element.value.is_empty();
-        (!is_empty || role.is_control()).then_some(element)
+        // Whoever can’t see an image has to hear at least that it is there, and can have it described.
+        (!is_empty || role.is_control() || role == Role::Image).then_some(element)
     });
     all.collect()
 }

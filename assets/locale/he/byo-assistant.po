@@ -15,6 +15,10 @@ msgid "{name} uses another version of the protocol."
 msgstr "{name} משתמש בגרסה אחרת של הפרוטוקול."
 
 #: services/assistant/src/agent.rs
+msgid "{name} can’t see images."
+msgstr "{name} לא יכול לראות תמונות."
+
+#: services/assistant/src/agent.rs
 msgid "{name} declined to do this."
 msgstr "{name} סירב לעשות זאת."
 
@@ -134,6 +138,10 @@ msgid "The model “{wanted}” isn’t available in {name}. Choose another one 
 msgstr "המודל ״{wanted}״ לא זמין ב-{name}. בחרו מודל אחר בהגדרות."
 
 #: services/assistant/src/provider.rs
+msgid "The model “{model}” can’t see images. Choose another one in Settings."
+msgstr "המודל ”{model}“ לא יכול לראות תמונות. יש לבחור מודל אחר בהגדרות."
+
+#: services/assistant/src/provider.rs
 msgid "It can send text to other companies, depending on its settings."
 msgstr "הוא יכול לשלוח טקסט לחברות אחרות, בהתאם להגדרות שלו."
 
@@ -189,6 +197,27 @@ msgstr "השרת השיב עם הקוד {status}."
 msgid "This requires curl, which isn’t installed."
 msgstr "לשם כך נדרש curl, שאינו מותקן."
 
+#: services/assistant/src/writing/describe.rs
+msgid "To describe an image, the part of the screen where it is will be sent to {name}."
+msgstr "כדי לתאר תמונה, החלק במסך שבו היא נמצאת יישלח אל {name}."
+
+#: services/assistant/src/writing/describe.rs
+msgid "It’s only sent when you ask for a description."
+msgstr "הוא נשלח רק כשמבקשים תיאור."
+
+#: services/assistant/src/writing/describe.rs
+msgid "To keep images on this computer, choose a model that can see images in an app such as Ollama or LM Studio."
+msgstr "כדי שהתמונות יישארו במחשב הזה, יש לבחור מודל שיכול לראות תמונות באפליקציה כמו Ollama או LM Studio."
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send images to {name}?"
+msgstr "לשלוח תמונות אל {name}?"
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send Images"
+msgstr "שליחת התמונות"
+
+#: services/assistant/src/writing/describe.rs
 #: services/assistant/src/writing/translate.rs
 #: services/assistant/src/writing.rs
 msgid "The answer was empty."

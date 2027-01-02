@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "แสดงกรอบรอบสิ่งที่อ่าน"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "แสดงคำบรรยาย"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "สิ่งที่อ่านและปุ่มที่สำคัญที่สุด มีประโยชน์สำหรับลองดูว่าแอปทำงานกับโปรแกรมอ่านหน้าจออย่างไร"
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "ข้อความ"
@@ -597,6 +606,19 @@ msgstr "ท่าทางใบหน้า"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "ยิ้มเพื่อคลิก เอียงศีรษะไปทางซ้ายเพื่อคลิกสองครั้ง หรือไปทางขวาเพื่อคลิกขวา"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "สร้างบนคอมพิวเตอร์เครื่องนี้ด้วยโมเดลสำหรับการป้อนตามคำบอก ซึ่งอาจต้องดาวน์โหลดก่อน คำบรรยายอาจผิดพลาด และจะหยุดชั่วคราวขณะที่คุณป้อนตามคำบอกหรือใช้การสั่งการด้วยเสียง"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "คำบรรยายสด"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "แสดงสิ่งที่ผู้คนพูดในวิดีโอ สายสนทนา และแอปอื่นเป็นข้อความที่ด้านล่างของหน้าจอ"
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3540,6 +3562,11 @@ msgstr "กลับสี อัจฉริยะ invert ตาบอดสี
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "คำบรรยาย หูหนวก หูตึง ถอดเสียง วิดีโอ สายสนทนา เสียงเป็นข้อความ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "พูด สั่งงาน คำสั่งเสียง แฮนด์ฟรี ตัวเลข ตาราง"
 
@@ -4430,6 +4457,11 @@ msgstr "คลิกโดยไม่ต้องกด ชี้ค้าง �
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "ศีรษะ ใบหน้า ดวงตา ติดตาม กล้อง สายตา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "โปรแกรมอ่านหน้าจอ นักพัฒนา ทดสอบ"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7468,6 +7500,10 @@ msgstr "สูง"
 msgctxt "effort"
 msgid "Max"
 msgstr "สูงสุด"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: รูปภาพ"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

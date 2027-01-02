@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "نمی‌توان کلید را برداشت: {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "زیرنویس زنده در دسترس نیست"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "دیکته در دسترس نیست"
 

@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "Lo screen reader è attivo."
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "Lo screen reader è attivo. Per disattivarlo, premi {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "Lo screen reader è attivo"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "Legge ad alta voce ciò che è sullo schermo. Su un touchscreen, tocca un elemento per sentire cos’è e toccalo due volte per premerlo."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "Per disattivarlo, premi {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "Lascia attivo"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Bloc Maiusc"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "Tieni premuto {modifier}: → successivo, ← precedente, Spazio preme, / aiuto. Disattiva: {keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "selezionato"
@@ -130,6 +158,14 @@ msgstr "selezionato"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "non selezionato"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "immagine senza descrizione. Per farla descrivere, premi V con Blocco maiuscole."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "immagine senza descrizione"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -168,6 +204,22 @@ msgstr "niente"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "in parte"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "Impossibile descrivere questo elemento."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "Per far descrivere le immagini, scegli chi lo fa in Impostazioni, Strumenti di scrittura."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "Descrizione in corso…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "Descrizione generata: {text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

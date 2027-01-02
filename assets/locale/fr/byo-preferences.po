@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "Afficher un cadre autour de ce qui est lu"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Afficher les sous-titres"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Ce qui est lu et les touches les plus importantes. Utile pour essayer une app avec le lecteur d’écran."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "Texte"
@@ -597,6 +606,19 @@ msgstr "Gestes du visage"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "Souriez pour cliquer. Inclinez la tête vers la gauche pour un double-clic ou vers la droite pour un clic droit."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Ils sont créés sur cet ordinateur avec les modèles de la dictée, qu’il faut peut-être d’abord télécharger. Les sous-titres peuvent contenir des erreurs et sont suspendus pendant que vous dictez ou utilisez le contrôle vocal."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Sous-titres en direct"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Affiche sous forme de texte, en bas de l’écran, ce qui est dit dans les vidéos, les appels et d’autres apps."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3547,6 +3569,11 @@ msgstr "inverser intelligente inversé couleur daltonisme daltonien niveaux de g
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "sous-titres sourd malentendant transcription vidéo appels parole en texte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "parler voix commandes mains libres numéros grille"
 
@@ -4437,6 +4464,11 @@ msgstr "cliquer sans appuyer survol attente mains libres"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "tête visage yeux suivi caméra regard"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "lecteur d’écran développeur tester"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7481,6 +7513,10 @@ msgstr "Élevé"
 msgctxt "effort"
 msgid "Max"
 msgstr "Maximal"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name} : images"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

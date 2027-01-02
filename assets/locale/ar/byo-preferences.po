@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "إظهار إطار حول ما يُقرأ"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "عرض التسميات التوضيحية"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "ما يُقرأ وأهم المفاتيح. مفيد لتجربة كيفية عمل تطبيق مع قارئ الشاشة."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "نص"
@@ -597,6 +606,19 @@ msgstr "إيماءات الوجه"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "ابتسم للنقر. أمِل رأسك إلى اليسار للنقر المزدوج، أو إلى اليمين للنقر باليمين."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "تُنشأ على هذا الكمبيوتر بنماذج الإملاء، التي قد يلزم تنزيلها أولًا. قد تكون التسميات التوضيحية خاطئة، وتتوقف مؤقتًا أثناء الإملاء أو استخدام التحكم بالصوت."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "التسميات التوضيحية المباشرة"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "يعرض ما يقوله الناس في الفيديوهات والمكالمات والتطبيقات الأخرى كنص أسفل الشاشة."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3575,6 +3597,11 @@ msgstr "عكس ذكي معكوس لون عمى الألوان تدرج الرم�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "ترجمة تسميات توضيحية صم ضعف السمع نص فيديو مكالمات تحويل الكلام إلى نص"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "التحدث أوامر كلام بدون استخدام اليدين أرقام شبكة"
 
@@ -4465,6 +4492,11 @@ msgstr "نقر بدون ضغط تحويم بدون استخدام اليدين"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "رأس وجه عين تتبع كاميرا نظر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "قارئ الشاشة مطور اختبار"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7533,6 +7565,10 @@ msgstr "مرتفع"
 msgctxt "effort"
 msgid "Max"
 msgstr "الأقصى"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: الصور"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

@@ -13,6 +13,10 @@ msgid "{name} uses another version of the protocol."
 msgstr ""
 
 #: services/assistant/src/agent.rs
+msgid "{name} can’t see images."
+msgstr ""
+
+#: services/assistant/src/agent.rs
 msgid "{name} declined to do this."
 msgstr ""
 
@@ -132,6 +136,10 @@ msgid "The model “{wanted}” isn’t available in {name}. Choose another one 
 msgstr ""
 
 #: services/assistant/src/provider.rs
+msgid "The model “{model}” can’t see images. Choose another one in Settings."
+msgstr ""
+
+#: services/assistant/src/provider.rs
 msgid "It can send text to other companies, depending on its settings."
 msgstr ""
 
@@ -187,6 +195,27 @@ msgstr ""
 msgid "This requires curl, which isn’t installed."
 msgstr ""
 
+#: services/assistant/src/writing/describe.rs
+msgid "To describe an image, the part of the screen where it is will be sent to {name}."
+msgstr ""
+
+#: services/assistant/src/writing/describe.rs
+msgid "It’s only sent when you ask for a description."
+msgstr ""
+
+#: services/assistant/src/writing/describe.rs
+msgid "To keep images on this computer, choose a model that can see images in an app such as Ollama or LM Studio."
+msgstr ""
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send images to {name}?"
+msgstr ""
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send Images"
+msgstr ""
+
+#: services/assistant/src/writing/describe.rs
 #: services/assistant/src/writing/translate.rs
 #: services/assistant/src/writing.rs
 msgid "The answer was empty."

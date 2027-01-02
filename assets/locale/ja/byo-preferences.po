@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "読み上げている項目を枠で囲む"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "字幕を表示"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "読み上げ内容と主なキーです。アプリがスクリーンリーダーでどう動くかを試すときに便利です。"
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "テキスト"
@@ -597,6 +606,19 @@ msgstr "顔のジェスチャー"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "笑顔でクリックします。頭を左に傾けるとダブルクリック、右に傾けると右クリックします。"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "音声入力のモデルを使ってこのコンピュータで作成されます。先にダウンロードが必要な場合があります。字幕は間違っていることがあり、音声入力中や音声コントロールの使用中は一時停止します。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "ライブキャプション"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "ビデオ、通話、その他のアプリで話されている内容を画面下部にテキストで表示します。"
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3540,6 +3562,11 @@ msgstr "反転 スマート 色 色覚 色覚異常 色弱 色盲 グレース�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "字幕 聴覚障害 難聴 文字起こし ビデオ 通話 音声 テキスト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "話す 声 音声操作 コマンド ハンズフリー 番号 グリッド"
 
@@ -4430,6 +4457,11 @@ msgstr "クリック 押さない ホバー ハンズフリー"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "頭 顔 目 視線 トラッキング カメラ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "スクリーンリーダー 開発者 テスト"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7468,6 +7500,10 @@ msgstr "高"
 msgctxt "effort"
 msgid "Max"
 msgstr "最大"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: 画像"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr ""
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠬᠦ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
 

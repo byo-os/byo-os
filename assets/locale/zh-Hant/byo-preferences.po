@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "在朗讀的內容周圍顯示外框"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "顯示字幕"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "朗讀的內容和最重要的按鍵。適合用來試用 App 與螢幕閱讀器的搭配情況。"
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "文字"
@@ -597,6 +606,19 @@ msgstr "臉部手勢"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "微笑可按一下。頭向左傾斜可按兩下，向右傾斜可按右鍵。"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "使用聽寫模型在這部電腦上製作，可能需要先下載模型。字幕可能有誤，並會在你聽寫或使用語音控制時暫停。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "即時字幕"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "在螢幕底部以文字顯示影片、通話和其他 App 中所說的內容。"
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3540,6 +3562,11 @@ msgstr "反轉 智慧型 反相 顏色 色盲 色弱 灰階 黑白 白點 色調
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "字幕 失聰 聽障 重聽 逐字稿 影片 通話 語音轉文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "說話 聲控 語音 指令 免持 編號 數字 格線 網格"
 
@@ -4430,6 +4457,11 @@ msgstr "不按鍵 點按 懸停 免持"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "頭部 臉部 眼睛 追蹤 相機 攝影機 視線 眼球"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "螢幕閱讀器 開發者 測試"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7468,6 +7500,10 @@ msgstr "高"
 msgctxt "effort"
 msgid "Max"
 msgstr "最高"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}：影像"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

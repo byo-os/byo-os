@@ -100,7 +100,7 @@ pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
 }
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 56] = [
+pub static PAGES: [Info; 57] = [
     // Without an account, the first of them is the only one, so it can be found with the words of all.
     page(ACCOUNT, account::NAME, tr_later!("Account"), "sf:person.crop.circle.fill fd:avatar-default",
         trc_later!("search", "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect")),
@@ -183,6 +183,8 @@ pub static PAGES: [Info; 56] = [
         trc_later!("search", "magnifier magnify lens larger hover typing color low vision")),
     inside(ACCESSIBILITY, access::FILTERS, tr_later!("Color Filters"), "sf:circle.lefthalf.filled fd:preferences-desktop-color",
         trc_later!("search", "invert smart inverted color blind blindness grayscale daltonize white point tint")),
+    inside(ACCESSIBILITY, access::CAPTIONS, tr_later!("Live Captions"), "sf:captions.bubble.fill fd:media-view-subtitles-symbolic",
+        trc_later!("search", "subtitles deaf hard of hearing transcript video calls speech to text")),
     inside(ACCESSIBILITY, access::VOICE, tr_later!("Voice Control"), "sf:mic.fill fd:audio-input-microphone",
         trc_later!("search", "speak commands hands free numbers grid")),
     inside(ACCESSIBILITY, access::KEYS, tr_later!("Sticky Keys and Slow Keys"), "sf:keyboard.fill fd:preferences-desktop-keyboard",
@@ -338,7 +340,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 217] = [
+pub static SETTINGS: [Setting; 219] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -457,6 +459,8 @@ pub static SETTINGS: [Setting; 217] = [
     (access::POINTER, "accessibility-steady-r", tr_later!("Reduce shaking"), trc_later!("search", "tremor stabilization smooth mouse")),
     (access::POINTER, "accessibility-dwell-r", tr_later!("Dwell Control"), trc_later!("search", "click without pressing hover hands free")),
     (access::POINTER, "accessibility-head-pointer-r", tr_later!("Move the pointer with"), trc_later!("search", "head face eye tracking camera gaze")),
+    (access::CAPTIONS, "accessibility-live-captions-r", tr_later!("Live Captions"), trc_later!("search", "subtitles deaf hard of hearing transcript video calls speech to text")),
+    (access::READER, "accessibility-reader-captions-r", tr_later!("Show captions"), trc_later!("search", "screen reader developer test")),
     (access::VOICE, "accessibility-voice-control-r", tr_later!("Voice Control"), trc_later!("search", "speak commands hands free")),
     (access::SWITCHES, "accessibility-switch-control-r", tr_later!("Switch Control"), trc_later!("search", "switch access scanning")),
     (access::FOCUS, "accessibility-focus-mode-r", tr_later!("Dim everything except"), trc_later!("search", "focus mode window distraction adhd")),

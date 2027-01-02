@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "जो पढ़ा जा रहा है उसके चारों ओर फ़्रेम दिखाएँ"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "कैप्शन दिखाएँ"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "जो पढ़ा जाता है और सबसे ज़रूरी कुंजियाँ। यह आज़माने के लिए उपयोगी कि कोई ऐप स्क्रीन रीडर के साथ कैसे काम करता है।"
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "टेक्स्ट"
@@ -597,6 +606,19 @@ msgstr "चेहरे के जेस्चर"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "क्लिक करने के लिए मुस्कुराएँ। डबल-क्लिक के लिए सिर बाईं ओर, या राइट-क्लिक के लिए दाईं ओर झुकाएँ।"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "ये इसी कंप्यूटर पर डिक्टेशन के मॉडल से बनते हैं, जिन्हें पहले डाउनलोड करना पड़ सकता है। कैप्शन ग़लत हो सकते हैं, और जब आप डिक्टेशन या वॉइस कंट्रोल का उपयोग करते हैं तब रुक जाते हैं।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "लाइव कैप्शन"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "वीडियो, कॉल और दूसरे ऐप में लोग जो बोलते हैं, उसे स्क्रीन के नीचे टेक्स्ट के रूप में दिखाता है।"
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3547,6 +3569,11 @@ msgstr "उलटा स्मार्ट इनवर्ट रंग वर�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "सबटाइटल कैप्शन बधिर कम सुनाई देना ट्रांसक्रिप्ट वीडियो कॉल बोली से टेक्स्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "बोलना कमांड हैंड्स फ़्री नंबर ग्रिड voice control"
 
@@ -4437,6 +4464,11 @@ msgstr "बिना दबाए क्लिक होवर हैंड्�
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "सिर चेहरा आँख ट्रैकिंग कैमरा नज़र"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "स्क्रीन रीडर डेवलपर जाँच"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7481,6 +7513,10 @@ msgstr "ज़्यादा"
 msgctxt "effort"
 msgid "Max"
 msgstr "अधिकतम"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: इमेज"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "نمایش قاب دور آنچه خوانده می‌شود"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "نمایش زیرنویس"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "آنچه خوانده می‌شود و مهم‌ترین کلیدها. برای آزمودن اینکه یک برنامه با صفحه‌خوان چگونه کار می‌کند مفید است."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "متن"
@@ -597,6 +606,19 @@ msgstr "حرکت‌های چهره"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "برای کلیک لبخند بزنید. برای دوبار کلیک سرتان را به چپ، و برای کلیک راست به راست کج کنید."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "در این رایانه با مدل‌های دیکته ساخته می‌شود که شاید لازم باشد ابتدا بارگیری شوند. زیرنویس ممکن است اشتباه باشد و هنگام دیکته یا استفاده از کنترل صوتی مکث می‌کند."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "زیرنویس زنده"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "آنچه در ویدیوها، تماس‌ها و برنامه‌های دیگر گفته می‌شود را به‌صورت متن در پایین صفحه نشان می‌دهد."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3547,6 +3569,11 @@ msgstr "وارونه معکوس هوشمند رنگ کوررنگی خاکستر�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "زیرنویس ناشنوا کم‌شنوا رونوشت ویدیو تماس گفتار به متن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "حرف زدن گفتار فرمان بدون دست شماره شبکه"
 
@@ -4437,6 +4464,11 @@ msgstr "کلیک بدون فشردن شناور بدون دست"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "سر چهره چشم ردیابی دوربین نگاه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "صفحه‌خوان توسعه‌دهنده آزمایش"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7481,6 +7513,10 @@ msgstr "زیاد"
 msgctxt "effort"
 msgid "Max"
 msgstr "حداکثر"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: تصویرها"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

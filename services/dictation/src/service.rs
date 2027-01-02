@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
-use byo_capture::sound;
+use byo_capture::sound::{self, Choice};
 use byo_kit::address::Address;
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::component::list::{self, Entry};
@@ -79,8 +79,8 @@ const OFTEN: Duration = Duration::from_millis(60);
 
 /// What takes long, and happens elsewhere. The answers come as [`Input`](crate::Input).
 pub trait Work {
-    /// Turn the microphone on.
-    fn listen(&mut self, run: u64);
+    /// Turn the microphone on, or hear what the computer plays.
+    fn listen(&mut self, run: u64, from: Choice);
     /// Turn it off.
     fn deafen(&mut self);
     /// Someone will soon say something.
@@ -192,6 +192,8 @@ struct Session {
     is_ending: bool,
     /// It is for a `voice-listener`, which is the target all the time, and hears what was said instead of getting text.
     is_listener: bool,
+    /// It hears what the computer plays, for captions, and no microphone is on.
+    is_computer: bool,
 }
 
 pub struct Service {
@@ -200,7 +202,10 @@ pub struct Service {
     settings: HashMap<String, String>,
     session: Option<Session>,
     /// Programs that are told everything that someone says, such as for voice control. The last one counts.
-    listeners: Vec<String>,
+    /// Whether it is about what the computer plays is the second one.
+    listeners: Vec<(String, bool)>,
+    /// What was begun last is for captions.
+    is_captions: bool,
     /// It was asked for, or didn't work, so it isn't tried again by itself.
     gave_up: bool,
     heard: u64,
@@ -312,6 +317,7 @@ impl Session {
             question: None,
             is_ending: false,
             is_listener: false,
+            is_computer: false,
         }
     }
 
@@ -328,6 +334,7 @@ impl Service {
             settings: HashMap::new(),
             session: None,
             listeners: Vec::new(),
+            is_captions: false,
             gave_up: false,
             heard: 0,
             run: 0,
@@ -392,8 +399,22 @@ impl Service {
 
     /// What recognizes the next sentence. It is never another engine than the one that someone has chosen.
     fn with(&self) -> Result<With, Missing> {
-        let language = recognizer_language(self.setting("language"));
-        match self.setting("engine") {
+        self.with_for(self.session.as_ref().is_some_and(|s| s.is_computer))
+    }
+
+    /// Who agreed that a server hears what they say has not agreed that it hears what they watch, or those who they talk to. So
+    /// captions are always made on this computer.
+    fn with_for(&self, is_computer: bool) -> Result<With, Missing> {
+        let engine = match self.setting("engine") {
+            "online" if is_computer => "whisper",
+            engine => engine,
+        };
+        let language = match is_computer && engine != "live" {
+            // Videos are in any language.
+            true => "auto".to_owned(),
+            false => recognizer_language(self.setting("language")),
+        };
+        match engine {
             "online" => {
                 let address = self.address().filter(|a| self.may_hear(a));
                 let address = address.ok_or(Missing::Consent)?;
@@ -449,7 +470,12 @@ impl Service {
             .iter()
             .map(|(code, _)| format!("{code}={}", language::shown(code)));
         let mut props = vec![val("languages", languages.collect::<Vec<_>>().join("\n"))];
-        flag_if(&mut props, "listening", self.is_listening());
+        let has_microphone = self.session.as_ref().is_some_and(|s| !s.is_computer);
+        flag_if(
+            &mut props,
+            "listening",
+            has_microphone && self.is_listening(),
+        );
         props.extend(self.who_hears().map(|who| val("who", who)));
         if self.told.as_ref() != Some(&props) {
             self.out.batch(|em| em.upsert("dictation", ID, &props));
@@ -487,6 +513,7 @@ impl Service {
         if self.is_listening() {
             return;
         }
+        self.is_captions = false;
         if !self.is_enabled() {
             self.waiting = Some(seat.to_owned());
             let mut page = Page::new(());
@@ -518,7 +545,7 @@ impl Service {
             session.is_opening = session.target.is_some();
             session.without_since = now;
             if session.is_opening {
-                self.work.listen(session.run);
+                self.work.listen(session.run, Choice::Default);
             }
             return self.tell();
         }
@@ -535,9 +562,20 @@ impl Service {
         self.tell();
     }
 
+    /// The one that hears something. Whoever uses the computer with their voice needs that more than captions.
+    fn listener(&self) -> Option<&(String, bool)> {
+        let mut all = self.listeners.iter().rev();
+        let voice = all.clone().find(|(_, is_computer)| !is_computer);
+        voice.or_else(|| all.next())
+    }
+
     /// Hear everything for a `voice-listener`, unless someone dictates now.
     pub fn listen(&mut self) {
-        let wanted = self.listeners.last().cloned();
+        let wanted = self.listener().cloned();
+        let (wanted, is_computer) = match wanted {
+            Some((target, is_computer)) => (Some(target), is_computer),
+            None => (None, false),
+        };
         let now = self.session.as_ref();
         if now.is_some_and(|s| s.is_listener && s.target != wanted) {
             self.stop();
@@ -549,12 +587,13 @@ impl Service {
         if self.session.is_some() || self.gave_up || self.settings.is_empty() {
             return;
         }
-        if !self.is_enabled() {
+        self.is_captions = is_computer;
+        if !self.is_enabled() && !is_computer {
             // It asks, and if someone agrees, this is tried again.
             self.gave_up = true;
             return self.begin("");
         }
-        let with = match self.with() {
+        let with = match self.with_for(is_computer) {
             Ok(with) => with,
             Err(missing) => {
                 self.gave_up = true;
@@ -567,20 +606,25 @@ impl Service {
         session.target = Some(target);
         session.is_opening = true;
         session.is_listener = true;
+        session.is_computer = is_computer;
         self.session = Some(session);
-        self.work.listen(self.run);
+        let from = match is_computer {
+            true => Choice::Computer,
+            false => Choice::Default,
+        };
+        self.work.listen(self.run, from);
         self.tell();
     }
 
     fn tell_listener(&mut self, text: &str, is_partial: bool) {
-        let Some(target) = self.listeners.last() else {
+        let Some((target, _)) = self.listener().cloned() else {
             return;
         };
         let mut props = vec![val("text", text)];
         flag_if(&mut props, "partial", is_partial);
         let seq = self.heard;
         self.heard += 1;
-        self.out.batch(|em| em.event("heard", seq, target, &props));
+        self.out.batch(|em| em.event("heard", seq, &target, &props));
     }
 
     /// Open a window for what is missing. `begins` if someone wants to dictate right after.
@@ -720,8 +764,10 @@ impl Service {
             Outcome::Other | Outcome::GoesOn => {}
             Outcome::Done => {
                 self.setup = None;
-                if let Some(seat) = self.waiting.take() {
-                    self.begin(&seat);
+                self.gave_up = false;
+                match self.waiting.take() {
+                    Some(seat) => self.begin(&seat),
+                    None => self.listen(),
                 }
             }
             Outcome::Closed => (self.setup, self.waiting) = (None, None),
@@ -731,7 +777,11 @@ impl Service {
     fn fail(&mut self, why: &str) {
         self.gave_up = true;
         let mut page = Page::new(());
-        let alert = Alert::new(tr!("Dictation isn’t available")).text(why);
+        let title = match self.is_captions {
+            true => tr!("Live Captions aren’t available"),
+            false => tr!("Dictation isn’t available"),
+        };
+        let alert = Alert::new(title).text(why);
         alert.put("problem", &mut page);
         page.send(&self.out);
     }
@@ -755,7 +805,7 @@ impl Service {
         session.target = Some(target.to_owned());
         if session.listener.is_none() && !session.is_opening {
             session.is_opening = true;
-            self.work.listen(session.run);
+            self.work.listen(session.run, Choice::Default);
         }
     }
 
@@ -790,7 +840,10 @@ impl Service {
         match result {
             Ok(format) => {
                 let now = Instant::now();
-                session.listener = Some(Listener::new(format.rate, format.channels));
+                session.listener = Some(match session.is_computer {
+                    true => Listener::of_computer(format.rate, format.channels),
+                    false => Listener::new(format.rate, format.channels),
+                });
                 (session.opened, session.last_said) = (now, now);
             }
             Err(why) => {
@@ -1178,6 +1231,8 @@ impl Service {
         let end = match (&session.target, &session.listener) {
             (None, Some(_)) => session.without_since + LOST,
             (None, None) => session.without_since + CHOOSING,
+            // Often, nothing plays.
+            (Some(_), Some(_)) if session.is_computer => return question,
             (Some(_), Some(listener)) if !listener.has_sound() => session.opened + DEAD,
             (Some(_), Some(_)) if session.is_listener => return question,
             (Some(_), Some(_)) => session.last_said + SILENCE,
@@ -1361,14 +1416,15 @@ impl Service {
                 }
                 Command::Message { kind, props, .. } => self.message(kind.as_str(), &props),
                 Command::Upsert { kind, id, props } if &*kind == "voice-listener" => {
-                    self.listeners.retain(|l| *l != *id);
+                    self.listeners.retain(|(l, _)| *l != *id);
                     self.gave_up = false;
                     if !has(&props, "disabled") {
-                        self.listeners.push(id.to_string());
+                        let is_computer = get(&props, "source") == Some("computer");
+                        self.listeners.push((id.to_string(), is_computer));
                     }
                 }
                 Command::Destroy { kind, id } if &*kind == "voice-listener" => {
-                    self.listeners.retain(|l| *l != *id);
+                    self.listeners.retain(|(l, _)| *l != *id);
                 }
                 Command::Request { kind, seq, .. } => {
                     let error = [val("error", "unhandled")];
@@ -1466,8 +1522,11 @@ mod tests {
     }
 
     impl Work for Fake {
-        fn listen(&mut self, run: u64) {
-            self.did(format!("listen {run}"));
+        fn listen(&mut self, run: u64, from: Choice) {
+            self.did(match from {
+                Choice::Computer => format!("captions {run}"),
+                _ => format!("listen {run}"),
+            });
         }
         fn deafen(&mut self) {
             self.did("deafen".into());
@@ -1568,6 +1627,47 @@ mod tests {
             assert_eq!(test.did(), ["listen 1"]);
             test
         }
+    }
+
+    #[test]
+    fn captions_need_no_microphone() {
+        let mut t = Test::new();
+        t.send("!change 0 set-enabled value=false !change 1 set-engine value=online");
+        t.did();
+        let out = t.send("+voice-listener access:captions source=computer");
+        assert!(
+            !out.contains("+alert") && !out.contains("listening"),
+            "{out}"
+        );
+        assert_eq!(t.did(), ["captions 1"]);
+        let format = sound::Format {
+            rate: 16_000,
+            channels: 1,
+        };
+        t.0.opened(1, Ok(format));
+        // Nothing plays, which is as usual.
+        assert!(t.0.next().is_none());
+        t.talk(1000);
+        {
+            let all = t.1.0.borrow();
+            let (with, _) = all.begun.values().next().unwrap();
+            // What plays never goes to a server.
+            assert!(matches!(with, With::Whisper { language, .. } if language == "auto"));
+        }
+        let out = t.partly(0, "To be or");
+        assert!(
+            out.contains("!heard 0 access:captions text=\"To be or\" partial"),
+            "{out}"
+        );
+        // Whoever speaks to the computer comes first.
+        t.send("-voice-listener access:captions");
+        t.send("!change 2 set-engine value=whisper !change 3 set-enabled value=true");
+        t.send("+voice-listener access:captions source=computer");
+        assert!(t.did().contains(&"captions 2".to_owned()));
+        t.send("+voice-listener access:voice");
+        assert!(t.did().contains(&"listen 3".to_owned()));
+        t.send("-voice-listener access:voice");
+        assert!(t.did().contains(&"captions 4".to_owned()));
     }
 
     #[test]

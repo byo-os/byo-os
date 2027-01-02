@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "屏幕阅读器已打开。"
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "屏幕阅读器已打开。若要关闭，请按 {keys}。"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "屏幕阅读器已打开"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "它会朗读屏幕上的内容。在触摸屏上，轻点某项可听到它是什么，轻点两下可按下它。"
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "若要关闭，请按 {keys}。"
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "保持打开"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "按住 {modifier}：→ 下一项，← 上一项，空格键按下，/ 帮助。关闭：{keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "已选择"
@@ -130,6 +158,14 @@ msgstr "已选择"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "未选择"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "没有描述的图像。若要获取描述，请按住大写锁定键并按 V。"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "没有描述的图像"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -167,6 +203,22 @@ msgstr "无"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "部分"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "无法描述此项。"
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "若要描述图像，请在“设置”的“写作工具”中选择由谁来描述。"
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "正在描述…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "生成的描述：{text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

@@ -64,6 +64,10 @@ pub enum Ask {
     HoverTyped,
     Caret,
     CaretPlace,
+    /// Where a picture is on the page of this view
+    Picture(String),
+    /// What is in a picture
+    Description,
     /// Nobody needs to know.
     Nothing,
 }

@@ -15,6 +15,10 @@ msgid "{name} uses another version of the protocol."
 msgstr "{name} dùng một phiên bản khác của giao thức."
 
 #: services/assistant/src/agent.rs
+msgid "{name} can’t see images."
+msgstr "{name} không thể xem hình ảnh."
+
+#: services/assistant/src/agent.rs
 msgid "{name} declined to do this."
 msgstr "{name} đã từ chối làm việc này."
 
@@ -134,6 +138,10 @@ msgid "The model “{wanted}” isn’t available in {name}. Choose another one 
 msgstr "Mô hình “{wanted}” không khả dụng trong {name}. Hãy chọn mô hình khác trong Cài đặt."
 
 #: services/assistant/src/provider.rs
+msgid "The model “{model}” can’t see images. Choose another one in Settings."
+msgstr "Mô hình “{model}” không thể xem hình ảnh. Hãy chọn mô hình khác trong Cài đặt."
+
+#: services/assistant/src/provider.rs
 msgid "It can send text to other companies, depending on its settings."
 msgstr "Ứng dụng này có thể gửi văn bản đến các công ty khác, tùy theo cài đặt."
 
@@ -189,6 +197,27 @@ msgstr "Máy chủ đã trả lời với trạng thái {status}."
 msgid "This requires curl, which isn’t installed."
 msgstr "Cần có curl, hiện chưa được cài đặt."
 
+#: services/assistant/src/writing/describe.rs
+msgid "To describe an image, the part of the screen where it is will be sent to {name}."
+msgstr "Để mô tả hình ảnh, phần màn hình có hình ảnh đó sẽ được gửi đến {name}."
+
+#: services/assistant/src/writing/describe.rs
+msgid "It’s only sent when you ask for a description."
+msgstr "Phần này chỉ được gửi khi bạn yêu cầu mô tả."
+
+#: services/assistant/src/writing/describe.rs
+msgid "To keep images on this computer, choose a model that can see images in an app such as Ollama or LM Studio."
+msgstr "Để giữ hình ảnh trên máy tính này, hãy chọn một mô hình có thể xem hình ảnh trong ứng dụng như Ollama hoặc LM Studio."
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send images to {name}?"
+msgstr "Gửi hình ảnh đến {name}?"
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send Images"
+msgstr "Gửi hình ảnh"
+
+#: services/assistant/src/writing/describe.rs
 #: services/assistant/src/writing/translate.rs
 #: services/assistant/src/writing.rs
 msgid "The answer was empty."

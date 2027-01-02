@@ -267,6 +267,9 @@ impl Writing {
 
     /// What to call someone who may get text
     fn name_of(&self, id: &str) -> String {
+        if let Some(id) = id.strip_prefix("pictures:") {
+            return tr!("{name}: images", name = self.name_of(id));
+        }
         if id == "ollama-cloud" {
             return tr!("Ollama Cloud").to_owned();
         }

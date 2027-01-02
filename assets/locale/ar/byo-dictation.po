@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "تعذرت إزالة المفتاح: {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "التسميات التوضيحية المباشرة غير متاحة"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "الإملاء غير متوفر"
 

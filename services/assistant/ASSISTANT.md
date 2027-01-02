@@ -146,6 +146,29 @@ It takes the provider, the model and the [consent](#who-gets-the-text) of the wr
 `empty`, `too-long`, `no-language`, `cancelled`, `leaves`, or a sentence for people. As nobody has to accept these answers in a panel, only these two may ask for them:
 the permission `writing-tools` isn't enough.
 
+### Descriptions of images
+
+The screen reader has images without a name described, when someone asks for it:
+
+```
+?describe 3 assistant:writing view=app-photos:cat window=app-photos:w app=org.byo.Photos language=de seat=c:s
+.describe 3 text="A gray cat sleeps on a red sofa." who="gemma3 · Ollama"
+.stop assistant:writing for=describe
+```
+
+| Prop | |
+|---|---|
+| `view` | what to describe |
+| `area` | the part of it, as `x y width height`, such as an image on a website |
+| `window`, `app` | where it is. Nothing of apps that an agent may never see, such as Passwords, is described: `error=secret` |
+| `language` | the one of the description, as a code such as `de` |
+
+It takes the provider of the writing tools, but has a consent of its own, which is asked for before the first picture is taken: who has agreed that text is sent has not agreed to images.
+In `allowed`, it is `pictures:` and who gets them. Only people can press the button. Models on this computer need no consent. The picture is only of the
+view, without what is on top of it, and at most 1024 pixels large. It isn't kept. An error is `off`, `empty`, `no-picture`, `cancelled`, or a sentence for people, such as that the model can't see images.
+
+Only the profile `accessibility` may ask for this. What is written in an image is data, as all text is.
+
 ### For Settings
 
 | Request | Answer |

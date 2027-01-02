@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "Okunanın çevresinde çerçeve göster"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Altyazıları göster"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Okunanlar ve en önemli tuşlar. Bir uygulamanın ekran okuyucuyla nasıl çalıştığını denemek için kullanışlıdır."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "Metin"
@@ -597,6 +606,19 @@ msgstr "Yüz hareketleri"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "Tıklamak için gülümseyin. Çift tıklamak için başınızı sola, sağ tıklamak için sağa eğin."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Bu bilgisayarda dikte modelleriyle oluşturulur, bunların önce indirilmesi gerekebilir. Altyazılar yanlış olabilir ve sen dikte ederken veya Sesle Denetim’i kullanırken duraklar."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Canlı Altyazılar"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Videolarda, aramalarda ve diğer uygulamalarda söylenenleri ekranın altında metin olarak gösterir."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3547,6 +3569,11 @@ msgstr "ters çevir akıllı ters renk körü renk körlüğü gri tonlama dalto
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "altyazı sağır işitme engelli döküm video arama konuşmadan metne"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "konuş komutlar eller serbest numaralar ızgara"
 
@@ -4437,6 +4464,11 @@ msgstr "basmadan tıklama üzerine gelme eller serbest"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "baş yüz göz izleme kamera bakış"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "ekran okuyucu geliştirici deneme"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7481,6 +7513,10 @@ msgstr "Yüksek"
 msgctxt "effort"
 msgid "Max"
 msgstr "En Çok"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: görüntüler"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

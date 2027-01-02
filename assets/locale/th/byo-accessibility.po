@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "โปรแกรมอ่านหน้าจอเปิดอยู่"
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "โปรแกรมอ่านหน้าจอเปิดอยู่ หากต้องการปิด ให้กด {keys}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "โปรแกรมอ่านหน้าจอเปิดอยู่"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "โปรแกรมจะอ่านออกเสียงสิ่งที่อยู่บนหน้าจอ บนหน้าจอสัมผัส ให้แตะเพื่อฟังว่าคืออะไร และแตะสองครั้งเพื่อกด"
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "หากต้องการปิด ให้กด {keys}"
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "เปิดไว้"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "กด {modifier} ค้าง: → ถัดไป ← ก่อนหน้า เคาะวรรคเพื่อกด / วิธีใช้ ปิด: {keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "เลือกอยู่"
@@ -130,6 +158,14 @@ msgstr "เลือกอยู่"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "ไม่ได้เลือก"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "รูปภาพที่ไม่มีคำอธิบาย หากต้องการฟังคำอธิบาย ให้กด V พร้อม Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "รูปภาพที่ไม่มีคำอธิบาย"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -167,6 +203,22 @@ msgstr "ไม่มี"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "บางส่วน"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "ไม่สามารถอธิบายรายการนี้ได้"
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "หากต้องการให้อธิบายรูปภาพ ให้เลือกผู้ให้บริการในการตั้งค่า เครื่องมือการเขียน"
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "กำลังอธิบาย…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "คำอธิบายที่สร้างขึ้น: {text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

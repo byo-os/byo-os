@@ -10,6 +10,8 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_acp::agents::Agent;
 use byo_acp::rpc::{self, Connection, Event, Failure, Message};
 use byo_acp::session::{Knob, Setting, Talk};
@@ -193,7 +195,11 @@ impl Errand {
             return Act::Models(self.models());
         };
         self.step = Step::Prompt;
-        let text = json!([{"type": "text", "text": prompt.as_one()}]);
+        let mut text = json!([{"type": "text", "text": prompt.as_one()}]);
+        if let (false, Some(all)) = (prompt.picture.is_empty(), text.as_array_mut()) {
+            let data = BASE64.encode(&prompt.picture);
+            all.push(json!({"type": "image", "mimeType": "image/png", "data": data}));
+        }
         Act::Ask(
             "session/prompt",
             json!({"sessionId": self.session, "prompt": text}),
@@ -256,6 +262,13 @@ impl Errand {
                         "{name} uses another version of the protocol.",
                         name = self.name
                     );
+                    return vec![Act::Failed(why)];
+                }
+                let pictures = &result["agentCapabilities"]["promptCapabilities"]["image"];
+                let has_picture =
+                    matches!(&self.what, What::Write { prompt, .. } if !prompt.picture.is_empty());
+                if has_picture && *pictures != true {
+                    let why = tr!("{name} can’t see images.", name = self.name);
                     return vec![Act::Failed(why)];
                 }
                 self.step = Step::New;
@@ -417,6 +430,7 @@ mod tests {
         let prompt = Prompt {
             system: "Do it".into(),
             text: "abc".into(),
+            picture: Vec::new(),
         };
         What::Write {
             model: model.into(),

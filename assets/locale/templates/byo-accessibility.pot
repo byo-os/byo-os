@@ -121,12 +121,48 @@ msgid "Screen Reader is on."
 msgstr ""
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr ""
 
 #: services/accessibility/src/reader.rs
 msgid "not selected"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
 msgstr ""
 
 #: services/accessibility/src/reader.rs
@@ -165,6 +201,22 @@ msgstr ""
 
 #: services/accessibility/src/reader.rs
 msgid "some"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
 msgstr ""
 
 #: services/accessibility/src/reader.rs

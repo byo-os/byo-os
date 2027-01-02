@@ -1,4 +1,4 @@
-<!-- 5 | sf:accessibility fd:preferences-desktop-accessibility | screen reader, voiceover, blind, low vision, zoom, magnifier, sticky keys, slow keys, color blind, color filters, invert, voice control, switch control, dwell, head tracking, eye tracking, motion sickness, phobia, focus mode, single app -->
+<!-- 5 | sf:accessibility fd:preferences-desktop-accessibility | screen reader, voiceover, blind, low vision, zoom, magnifier, sticky keys, slow keys, color blind, color filters, invert, voice control, switch control, dwell, head tracking, eye tracking, motion sickness, phobia, deaf, hard of hearing, subtitles, live captions, describe images, focus mode, single app -->
 # Accessibility
 
 Hear what is on the screen, make it larger, or use your computer without a mouse or keyboard. Everything here is in [Accessibility](byo-settings:accessibility) settings.
@@ -23,9 +23,14 @@ Hold Caps Lock or Insert, and press:
 | W | Say the title of the window |
 | I | Say more about the item |
 | C | Copy what was read last |
+| V | Describe an image |
 | / | Hear these keys |
 
 Press Control to stop speaking. On websites, the letters and numbers also work by themselves while you aren’t typing.
+
+### Have images described
+
+If an image has no description, press V with Caps Lock, or double-tap with four fingers, to have a language model describe it. Choose which one in [Writing Tools](byo-settings:writing) settings. With an app such as Ollama, images stay on your computer. Otherwise, you’re asked before the first image is sent, and only the part of the screen with the image is. Descriptions can be wrong.
 
 ### Try out an app
 
@@ -78,6 +83,10 @@ Turn it on in [Voice Control](byo-settings:voice-control) settings. Set up [Dict
 | “Go to sleep”, “Wake up” | Pause Voice Control |
 
 If a text field is selected, everything else that you say is typed.
+
+## Live Captions
+
+Turn on [Live Captions](byo-settings:live-captions) to see what people say in videos, calls and other apps at the bottom of the screen. They’re made on your computer, and nothing is sent or kept. The first time, you may have to download a model. Captions can be wrong, and pause while you dictate or use Voice Control.
 
 ## Use one or two switches
 

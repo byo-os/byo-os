@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "Показывать рамку вокруг читаемого"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Показывать субтитры"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "То, что читается, и важнейшие клавиши. Удобно, чтобы проверить, как приложение работает с программой чтения с экрана."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "Текст"
@@ -597,6 +606,19 @@ msgstr "Жесты лицом"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "Улыбнитесь, чтобы нажать. Наклоните голову влево для двойного нажатия или вправо для нажатия правой кнопкой."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Создаются на этом компьютере моделями для диктовки, которые, возможно, нужно сначала загрузить. Субтитры могут содержать ошибки и приостанавливаются, пока вы диктуете или используете управление голосом."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Живые субтитры"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Показывает внизу экрана текстом то, что говорят в видео, звонках и других приложениях."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3554,6 +3576,11 @@ msgstr "инвертировать инверсия умная дальтони�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "субтитры глухой слабослышащий расшифровка видео звонки речь в текст"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "говорить голос команды без рук номера сетка"
 
@@ -4444,6 +4471,11 @@ msgstr "нажатие без кнопки наведение без рук"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "голова лицо глаза отслеживание камера взгляд"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "программа чтения с экрана разработчик проверка"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7494,6 +7526,10 @@ msgstr "Высокий"
 msgctxt "effort"
 msgid "Max"
 msgstr "Максимальный"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: изображения"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

@@ -49,6 +49,12 @@ fast as others hear it, with roles, states and positions, but no hints.
 
 `byo-speech` speaks. It needs a voice, see [`SPEECH.md`](../speech/SPEECH.md).
 
+### Images without a description
+
+They are “image without a description”. Nothing is sent by itself: with V and the modifier, or a double tap with four fingers, the reader asks `byo-assistant` with
+[`?describe`](../assistant/ASSISTANT.md#descriptions-of-images). That has someone agree first if the image leaves the computer, and takes the picture itself, so this program never has one. On websites, where
+images aren't objects, it says where the image is in the page. What comes back is read as “Generated description”, as it can be wrong.
+
 ### For apps
 
 Nothing has to be done for texts and the controls of the daemons. Otherwise:
@@ -84,6 +90,12 @@ at most.
 of a menu or of `commands` (as in the command palette), or else text for the field that has the focus. Names don't have to be complete or exact. If several fit, all of
 them get numbers. Speech recognition has to be set up first, see [`DICTATION.md`](../dictation/DICTATION.md).
 
+## Live Captions
+
+With `live-captions`, `byo-dictation` turns what the computer plays into text, always on this computer (`source=computer` of a `voice-listener`, see
+[`DICTATION.md`](../dictation/DICTATION.md#what-the-computer-plays)). `captions.rs` shows the last two lines above the bottom of the screen until nobody has said anything for five seconds. They
+aren't kept anywhere, and there are none while the screen is locked.
+
 ## The head and the eyes
 
 Faces are found with the models for unlocking the screen with a face (`libs/faces`), which are a component. Pictures are looked at in a thread and never leave it. There is a
@@ -100,7 +112,8 @@ They need an accelerometer that the kernel knows (`iio`), which laptops with a h
 ## Open
 
 - Braille displays. What is said is known in `say.rs`, so BRLTTY could get the same.
-- Descriptions of pictures without a name, which 60% of those asked by WebAIM would want. `byo-assistant` could make them, once someone has agreed.
+- An inspector for developers, with the outline of a window, what the reader says about each object, and what has no name. Until then, there is `reader-captions`.
+- Live Captions don't know who speaks, and also have what the screen reader says, as that is played, too.
 - Names of emoji are only in English, and so are those of keys and numbers as words for Voice Control (“press key page down”). Digits, letters and the other commands work in all languages.
 - Signals of AT-SPI, for changes as soon as they happen.
 - On a Mac and on Windows, apps on their own have no objects of AppKit or UIA for the screen readers there. This one only reads our desktop.

@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "스크린 리더가 켜져 있습니다."
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "스크린 리더가 켜져 있습니다. 끄려면 {keys}을(를) 누르십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "스크린 리더가 켜져 있음"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "화면에 있는 내용을 소리 내어 읽습니다. 터치스크린에서는 항목을 탭하면 무엇인지 들을 수 있고, 이중 탭하면 누를 수 있습니다."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "끄려면 {keys}을(를) 누르십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "계속 켜 두기"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "{modifier} 누른 채: → 다음, ← 이전, 스페이스 누르기, / 도움말. 끄기: {keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "선택됨"
@@ -130,6 +158,14 @@ msgstr "선택됨"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "선택 안 됨"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "설명이 없는 이미지. 설명을 들으려면 Caps Lock과 함께 V를 누르십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "설명이 없는 이미지"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -167,6 +203,22 @@ msgstr "없음"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "일부"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "이 항목은 설명할 수 없습니다."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "이미지 설명을 들으려면 설정의 글쓰기 도구에서 제공자를 선택하십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "설명하는 중…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "생성된 설명: {text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

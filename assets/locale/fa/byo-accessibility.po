@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "صفحه‌خوان روشن است."
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "صفحه‌خوان روشن است. برای خاموش کردن آن، {keys} را فشار دهید."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "صفحه‌خوان روشن است"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "آنچه روی صفحه است را بلند می‌خواند. در صفحهٔ لمسی، روی چیزی ضربه بزنید تا بشنوید چیست، و دو بار ضربه بزنید تا فشرده شود."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "برای خاموش کردن آن، {keys} را فشار دهید."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "روشن بماند"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "{modifier} را نگه دارید: → بعدی، ← قبلی، فاصله برای فشردن، / راهنما. خاموش: {keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "انتخاب‌شده"
@@ -130,6 +158,14 @@ msgstr "انتخاب‌شده"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "انتخاب‌نشده"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "تصویر بدون توضیح. برای شنیدن توضیح، V را با Caps Lock فشار دهید."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "تصویر بدون توضیح"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -168,6 +204,22 @@ msgstr "هیچ‌کدام"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "برخی"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "این را نمی‌توان توضیح داد."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "برای توضیح تصویرها، در تنظیمات، ابزارهای نگارش انتخاب کنید چه کسی این کار را انجام دهد."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "در حال توضیح دادن…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "توضیح ساخته‌شده: {text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

@@ -9,6 +9,7 @@ use byo_access::speech::phonetic;
 use byo_kit::find;
 use byo_kit::floating::{CONTENT, Floating, KIND};
 use byo_kit::keys::KeyStyle;
+use byo_kit::objects::is;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has, number};
 use byo_kit::{tr, trn};
@@ -58,6 +59,8 @@ pub enum Do {
     Scroll(f64, f64),
     Play,
     Help,
+    /// Have a model say what is in an image
+    Describe,
 }
 
 /// What a key does together with the modifier, or alone on a website
@@ -76,6 +79,7 @@ pub fn of_key(code: &str, shift: bool, is_quick: bool) -> Option<Do> {
             "w" => Some(Do::Title),
             "c" => Some(Do::Copy),
             "m" => Some(Do::Menu),
+            "v" => Some(Do::Describe),
             _ => None,
         };
     }
@@ -129,6 +133,7 @@ pub fn of_gesture(gesture: Gesture) -> Option<Do> {
         Gesture::Tap(3, 1) => Do::Title,
         Gesture::Tap(3, 2) => Do::Details,
         Gesture::Tap(4, 1) => Do::First,
+        Gesture::Tap(4, 2) => Do::Describe,
         Gesture::Scrub => Do::Back,
         _ => return None,
     })
@@ -607,6 +612,16 @@ impl Reader {
             return String::new();
         };
         let text = say.element(hub, &self.all[at], rotor::position(&self.all, at));
+        let e = &self.all[at];
+        if e.role == Role::Image && e.name.is_empty() {
+            return match Self::can_describe(hub) && hub.get("reader-detail") != "low" {
+                true => tr!(
+                    "image without a description. To have it described, press V with Caps Lock."
+                )
+                .to_owned(),
+                false => tr!("image without a description").to_owned(),
+            };
+        }
         match text.is_empty() {
             true => tr!("unnamed").to_owned(),
             false => text,
@@ -786,6 +801,7 @@ impl Reader {
             Do::Find => self.open_find(hub),
             Do::FindNext(back) => self.find_next(hub, say, back),
             Do::Help => say.now(hub, &help()),
+            Do::Describe => self.ask_description(hub, say),
         }
     }
 
@@ -873,6 +889,79 @@ impl Reader {
                 .pages_at
                 .map(|_| Instant::now() + Duration::from_millis(400));
         }
+    }
+
+    /// Whether there is someone who could say what is in an image
+    fn can_describe(hub: &Hub) -> bool {
+        let all = hub.tree.objects_of_type("writing-tools");
+        all.iter().any(|o| is(o, "available"))
+    }
+
+    /// The picture is taken by `byo-assistant`, which asks first who may get it, so there is never one here.
+    fn ask_description(&mut self, hub: &mut Hub, say: &mut Say) {
+        let Some(e) = self.now() else {
+            return;
+        };
+        if hub.is_locked || e.role == Role::Password {
+            return say.now(hub, tr!("This can’t be described."));
+        }
+        if !Self::can_describe(hub) {
+            return say.now(
+                hub,
+                tr!("To have images described, choose who does it in Settings, Writing Tools."),
+            );
+        }
+        let id = e.id.clone();
+        match id.split_once('#') {
+            Some((view, node)) => {
+                let props = [val("node", node), flag("reveal")];
+                hub.ask("page-contents", view, &props, Ask::Picture(view.to_owned()));
+            }
+            None => self.send_picture(hub, say, &id, None),
+        }
+    }
+
+    /// Where it is on a page
+    pub fn picture_came(&mut self, hub: &mut Hub, say: &mut Say, view: &str, props: &[Prop]) {
+        match crate::hub::place_of(props) {
+            Some(place) => self.send_picture(hub, say, view, Some(place)),
+            None => say.now(hub, tr!("This can’t be described.")),
+        }
+    }
+
+    fn send_picture(&mut self, hub: &mut Hub, say: &mut Say, view: &str, area: Option<Place>) {
+        let window = hub.active();
+        let window = window.as_ref();
+        let mut props = vec![
+            val("view", view),
+            val("window", window.map_or("", |w| w.id.as_str())),
+            val("app", window.map_or("", |w| w.app.as_str())),
+            val("seat", crate::service::SEAT),
+            val("language", byo_kit::localized::code()),
+        ];
+        props.extend(area.map(|[x, y, w, h]| val("area", format!("{x:.1} {y:.1} {w:.1} {h:.1}"))));
+        hub.ask("describe", "assistant:writing", &props, Ask::Description);
+        say.now(hub, tr!("Describing…"));
+    }
+
+    pub fn description_came(&mut self, hub: &Hub, say: &mut Say, props: &[Prop]) {
+        if !self.is_on || hub.is_locked {
+            return;
+        }
+        let text = match (get(props, "text"), get(props, "error")) {
+            (Some(text), _) => {
+                let text = say.readable(hub, &byo_kit::plain::lines(text, 4000));
+                // It can be wrong, so nobody should take it for what the author of the image has written.
+                tr!("Generated description: {text}", text)
+            }
+            (_, Some("cancelled")) => return,
+            (_, Some("off" | "empty" | "secret" | "no-picture" | "unhandled") | None) => {
+                tr!("This can’t be described.").to_owned()
+            }
+            (_, Some(why)) => byo_kit::plain::line(why, 300),
+        };
+        // What is read now can be the window that had the question.
+        say.then(hub, &text);
     }
 
     /// Everything about it, with letters that are hard to hear

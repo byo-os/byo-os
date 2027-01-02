@@ -536,6 +536,14 @@ msgid "Show a frame around what is being read."
 msgstr "읽고 있는 항목 주위에 테두리를 표시합니다."
 
 #: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "스크린 리더가 말하는 내용과 가장 중요한 키를 화면 아래에 표시합니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "비디오와 통화에서 말하는 내용을 화면 아래에 텍스트로 표시합니다."
+
+#: apps/config-editor/src/known.rs
 msgid "Zoom the screen."
 msgstr "화면을 확대합니다."
 

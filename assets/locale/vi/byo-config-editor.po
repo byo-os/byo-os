@@ -536,6 +536,14 @@ msgid "Show a frame around what is being read."
 msgstr "Hiển thị khung quanh nội dung đang được đọc."
 
 #: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "Hiển thị nội dung trình đọc màn hình nói và các phím quan trọng nhất ở cuối màn hình."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "Hiển thị lời nói trong video và cuộc gọi dưới dạng văn bản ở cuối màn hình."
+
+#: apps/config-editor/src/known.rs
 msgid "Zoom the screen."
 msgstr "Thu phóng màn hình."
 

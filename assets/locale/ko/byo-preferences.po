@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "읽고 있는 항목에 테두리 표시"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "자막 표시"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "읽는 내용과 가장 중요한 키입니다. 앱이 스크린 리더와 어떻게 작동하는지 시험할 때 유용합니다."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "텍스트"
@@ -597,6 +606,19 @@ msgstr "얼굴 제스처"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "미소를 지으면 클릭합니다. 머리를 왼쪽으로 기울이면 더블 클릭, 오른쪽으로 기울이면 오른쪽 클릭합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "받아쓰기 모델로 이 컴퓨터에서 만들며, 먼저 다운로드해야 할 수 있습니다. 자막은 틀릴 수 있고, 받아쓰기나 음성 명령을 사용하는 동안에는 일시 정지됩니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "실시간 자막"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "비디오, 통화 및 다른 앱에서 말하는 내용을 화면 아래에 텍스트로 표시합니다."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3540,6 +3562,11 @@ msgstr "반전 스마트 색상 색맹 색약 회색 흑백 화이트 포인트 
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "자막 청각 장애 난청 전사 비디오 통화 음성 텍스트"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "말하기 음성 제어 명령 핸즈프리 번호 격자"
 
@@ -4430,6 +4457,11 @@ msgstr "누르지 않고 클릭 호버 핸즈프리"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "머리 얼굴 눈 추적 카메라 시선"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "스크린 리더 개발자 시험"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7468,6 +7500,10 @@ msgstr "높음"
 msgctxt "effort"
 msgid "Max"
 msgstr "최대"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: 이미지"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

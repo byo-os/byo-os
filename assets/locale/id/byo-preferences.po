@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "Tampilkan bingkai di sekeliling apa yang dibacakan"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Tampilkan takarir"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Apa yang dibacakan dan tombol terpenting. Berguna untuk mencoba cara kerja app dengan pembaca layar."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "Teks"
@@ -597,6 +606,19 @@ msgstr "Gerakan wajah"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "Tersenyum untuk mengeklik. Miringkan kepala ke kiri untuk klik dua kali, atau ke kanan untuk klik kanan."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Dibuat di komputer ini dengan model untuk dikte, yang mungkin harus diunduh dahulu. Takarir bisa salah, dan dijeda saat Anda mendikte atau menggunakan Kontrol Suara."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Takarir Langsung"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Menampilkan apa yang dikatakan orang di video, panggilan, dan app lain sebagai teks di bagian bawah layar."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3540,6 +3562,11 @@ msgstr "balik cerdas dibalik invert buta warna skala abu-abu grayscale daltonize
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "subtitel takarir tuli gangguan pendengaran transkrip video panggilan ucapan ke teks"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "bicara ucapkan perintah bebas tangan hands free nomor kisi"
 
@@ -4430,6 +4457,11 @@ msgstr "klik tanpa menekan arahkan bebas tangan hands free dwell"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "kepala wajah mata pelacakan kamera tatapan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "pembaca layar pengembang uji"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7468,6 +7500,10 @@ msgstr "Tinggi"
 msgctxt "effort"
 msgid "Max"
 msgstr "Maksimal"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: gambar"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "Pembaca Layar menyala."
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "Pembaca Layar menyala. Untuk mematikannya, tekan {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "Pembaca Layar Menyala"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "Ini membacakan apa yang ada di layar. Di layar sentuh, ketuk sesuatu untuk mendengar apa itu, dan ketuk dua kali untuk menekannya."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "Untuk mematikannya, tekan {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "Biarkan Menyala"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "Tahan {modifier}: → berikutnya, ← sebelumnya, Spasi menekan, / bantuan. Matikan: {keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "dipilih"
@@ -130,6 +158,14 @@ msgstr "dipilih"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "tidak dipilih"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "gambar tanpa deskripsi. Agar dideskripsikan, tekan V dengan Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "gambar tanpa deskripsi"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -167,6 +203,22 @@ msgstr "tidak ada"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "sebagian"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "Ini tidak dapat dideskripsikan."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "Agar gambar dideskripsikan, pilih siapa yang melakukannya di Pengaturan, Alat Penulisan."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "Mendeskripsikan…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "Deskripsi yang dibuat: {text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

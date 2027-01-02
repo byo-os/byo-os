@@ -1,6 +1,6 @@
 //! Everything that people can choose, in the domain `accessibility`, and what counts without them
 
-pub const ALL: [(&str, &str); 73] = [
+pub const ALL: [(&str, &str); 74] = [
     // The screen reader
     ("reader", "false"),
     ("reader-rate", "1.25"),
@@ -22,6 +22,7 @@ pub const ALL: [(&str, &str); 73] = [
     ("reader-touch", "true"),
     ("reader-ring", "true"),
     ("reader-captions", "false"),
+    ("live-captions", "false"),
     // Larger
     ("zoom", "false"),
     ("zoom-scale", "2"),

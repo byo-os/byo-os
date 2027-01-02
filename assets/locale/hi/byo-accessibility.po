@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "स्क्रीन रीडर चालू है।"
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "स्क्रीन रीडर चालू है। इसे बंद करने के लिए {keys} दबाएँ।"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "स्क्रीन रीडर चालू है"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "यह स्क्रीन पर मौजूद चीज़ें बोलकर पढ़ता है। टचस्क्रीन पर किसी चीज़ पर टैप करके सुनें कि वह क्या है, और दबाने के लिए दो बार टैप करें।"
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "इसे बंद करने के लिए {keys} दबाएँ।"
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "चालू रखें"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "{modifier} दबाए रखें: → अगला, ← पिछला, स्पेस दबाता है, / मदद। बंद करें: {keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "चुना गया"
@@ -130,6 +158,14 @@ msgstr "चुना गया"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "नहीं चुना गया"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "बिना विवरण की इमेज। विवरण सुनने के लिए Caps Lock के साथ V दबाएँ।"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "बिना विवरण की इमेज"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -168,6 +204,22 @@ msgstr "कोई नहीं"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "कुछ"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "इसका विवरण नहीं दिया जा सकता।"
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "इमेज का विवरण पाने के लिए सेटिंग्ज़ के लेखन टूल में चुनें कि यह कौन करे।"
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "विवरण तैयार हो रहा है…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "जनरेट किया गया विवरण: {text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

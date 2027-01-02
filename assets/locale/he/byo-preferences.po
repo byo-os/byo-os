@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "הצגת מסגרת סביב מה שמוקרא"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "הצגת כתוביות"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "מה שמוקרא והמקשים החשובים ביותר. שימושי כדי לנסות איך אפליקציה עובדת עם קורא המסך."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "טקסט"
@@ -597,6 +606,19 @@ msgstr "מחוות פנים"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "חייכו כדי ללחוץ. הטו את הראש שמאלה ללחיצה כפולה, או ימינה ללחיצה ימנית."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "הן נוצרות במחשב הזה עם המודלים של ההכתבה, שייתכן שצריך להוריד קודם. הכתוביות עלולות להיות שגויות, והן מושהות בזמן הכתבה או שימוש בשליטה קולית."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "כתוביות חיות"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "מציג את מה שאנשים אומרים בסרטונים, בשיחות ובאפליקציות אחרות כטקסט בתחתית המסך."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3554,6 +3576,11 @@ msgstr "היפוך חכם הפוך צבע עיוור צבעים עיוורון �
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "כתוביות חירש כבד שמיעה תמלול סרטון שיחות דיבור לטקסט"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "דיבור פקודות קוליות ללא ידיים מספרים רשת"
 
@@ -4444,6 +4471,11 @@ msgstr "לחיצה ללא לחיצה ריחוף ללא ידיים"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "ראש פנים עין עיניים מעקב מצלמה מבט"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "קורא מסך מפתח בדיקה"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7494,6 +7526,10 @@ msgstr "גבוה"
 msgctxt "effort"
 msgid "Max"
 msgstr "מרבי"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: תמונות"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

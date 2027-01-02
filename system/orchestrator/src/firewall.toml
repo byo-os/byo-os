@@ -314,6 +314,8 @@ rules = [
   "allow ask     pointer,keyboard?* to compositor",
   "allow ask     capture-tool?pixels",
   "allow ask     application?launch",
+  # It has an image described that has no text. The screen reader gets the words, and never the picture.
+  "allow ask     writing-tools?describe,stop",
   # Someone says what a menu or the command palette has.
   "allow event   menu-item!activate",
 ]
@@ -440,7 +442,7 @@ rules = ["allow ask components?*"]
 [profile.writing-tools]
 rules = [
   "allow ask writing-tools?*",
-  "deny  ask writing-tools?translate",
+  "deny  ask writing-tools?translate,describe",
   "allow ask application?share",
 ]
 

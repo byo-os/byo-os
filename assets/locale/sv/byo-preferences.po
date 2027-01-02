@@ -88,6 +88,15 @@ msgid "Show a frame around what is read"
 msgstr "Visa en ram runt det som läses upp"
 
 #: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Visa text"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Det som läses upp och de viktigaste tangenterna. Användbart för att prova hur en app fungerar med skärmläsaren."
+
+#: apps/preferences/src/access.rs
 #: apps/preferences/src/colors.rs
 msgid "Text"
 msgstr "Text"
@@ -597,6 +606,19 @@ msgstr "Ansiktsgester"
 #: apps/preferences/src/access.rs
 msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
 msgstr "Le för att klicka. Luta huvudet åt vänster för att dubbelklicka eller åt höger för att högerklicka."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Skapas på den här datorn med modellerna för diktering, som kan behöva hämtas först. Texten kan innehålla fel och pausas medan du dikterar eller använder Röststyrning."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Direkttextning"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Visar det som sägs i videor, samtal och andra appar som text längst ned på skärmen."
 
 #: apps/preferences/src/access.rs
 #: apps/preferences/src/pages.rs
@@ -3547,6 +3569,11 @@ msgstr "invertera smart inverterad färg färgblind färgblindhet gråskala dalt
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "undertexter döv hörselnedsättning transkription video samtal tal till text"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak commands hands free numbers grid"
 msgstr "tala kommandon handsfree nummer rutnät"
 
@@ -4437,6 +4464,11 @@ msgstr "klicka utan att trycka hovra handsfree"
 msgctxt "search"
 msgid "head face eye tracking camera gaze"
 msgstr "huvud ansikte ögon spårning kamera blick"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "skärmläsare utvecklare testa"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -7481,6 +7513,10 @@ msgstr "Hög"
 msgctxt "effort"
 msgid "Max"
 msgstr "Max"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: bilder"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

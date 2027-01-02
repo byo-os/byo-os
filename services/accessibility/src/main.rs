@@ -3,6 +3,7 @@
 
 #[cfg(target_os = "linux")]
 mod bus;
+mod captions;
 mod cues;
 mod draw;
 mod dwell;

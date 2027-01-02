@@ -15,7 +15,7 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 281] = [
+const KEYS: [(&str, &str, &str); 282] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -285,6 +285,7 @@ const KEYS: [(&str, &str, &str); 281] = [
     ("accessibility", "bridge", "true"),
     ("accessibility", "shortcut-reader", "Meta+F5"),
     ("accessibility", "reader-captions", "false"),
+    ("accessibility", "live-captions", "false"),
     ("accessibility", "shortcut-zoom", "Alt+Meta+Digit8"),
     ("accessibility", "shortcut-zoom-in", "Alt+Meta+Equal"),
     ("accessibility", "shortcut-zoom-out", "Alt+Meta+Minus"),

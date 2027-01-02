@@ -16,6 +16,7 @@ pub const ZOOM: &str = "zoom";
 pub const FILTERS: &str = "color-filters";
 pub const KEYS: &str = "sticky-keys";
 pub const POINTER: &str = "pointer-control";
+pub const CAPTIONS: &str = "live-captions";
 pub const VOICE: &str = "voice-control";
 pub const SWITCHES: &str = "switch-control";
 pub const FOCUS: &str = "distractions";
@@ -56,7 +57,7 @@ struct Card {
 /// How long something may take, from fast to slow
 const TIMES: (f64, f64, f64) = (0.3, 5.0, 0.1);
 
-static CARDS: [Card; 19] = [
+static CARDS: [Card; 20] = [
     Card {
         page: READER,
         id: "reader",
@@ -546,6 +547,22 @@ static CARDS: [Card; 19] = [
         ],
     },
     Card {
+        page: CAPTIONS,
+        id: "captions",
+        title: "",
+        note: tr_later!(
+            "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+        ),
+        rows: &[(
+            "live-captions",
+            tr_later!("Live Captions"),
+            tr_later!(
+                "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+            ),
+            Switch,
+        )],
+    },
+    Card {
         page: VOICE,
         id: "voice",
         title: "",
@@ -753,6 +770,7 @@ pub fn is_on(page: &str, settings: &Settings) -> Option<bool> {
         FILTERS => &["invert", "color-filter"],
         KEYS => &["sticky-keys", "slow-keys", "bounce-keys", "mouse-keys"],
         POINTER => &["dwell", "head-pointer"],
+        CAPTIONS => &["live-captions"],
         VOICE => &["voice-control"],
         SWITCHES => &["switch-control"],
         FOCUS => &["focus-mode", "single-app", "motion-cues"],

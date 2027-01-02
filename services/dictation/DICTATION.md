@@ -99,3 +99,18 @@ A program with a `voice-listener` object hears everything that someone says, wit
 
 `byo-accessibility` uses it for Voice Control, and nobody else may make one. It uses the same engine, model and language, and the same consent. While someone dictates as
 always, the listener hears nothing. If the microphone or the recognizer doesn't work, it is only tried again once the object or a setting changes.
+
+### What the computer plays
+
+With `source=computer`, it hears what the computer plays instead, such as a video or a call, and no microphone is on. `byo-accessibility` uses that for Live Captions:
+
+```
++voice-listener captions source=computer
+!heard 6 captions text="To be or not" partial
+```
+
+This is always done on this computer, with `whisper` if someone has chosen an online service: who has agreed that a server hears what they say has not agreed that it hears
+what they watch, or whoever they talk to. So it also works without `enabled`, which is about the microphone. Whisper finds out the language of each sentence, and `live` uses the one
+of its model. Sentences end after shorter pauses, and after 8 seconds, as captions have to come while something is said.
+
+Only one thing is heard at a time. Dictating comes first, then a listener for the microphone, then this one.

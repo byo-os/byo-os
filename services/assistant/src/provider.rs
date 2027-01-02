@@ -209,7 +209,8 @@ pub fn run(job: &Job, web: &dyn Web, tell: &mut dyn FnMut(Progress)) {
             may_leave,
             prompt,
         } => {
-            let (server, model) = match ready(provider, model, *may_leave, web, stop) {
+            let sees = !prompt.picture.is_empty();
+            let (server, model) = match ready(provider, model, (*may_leave, sees), web, stop) {
                 Ok(found) => found,
                 Err(progress) => return tell(progress),
             };
@@ -255,7 +256,7 @@ fn look(provider: &Provider, web: &dyn Web, stop: &Stop) -> Result<(Server, Vec<
 fn ready(
     provider: &Provider,
     wanted: &str,
-    may_leave: bool,
+    (may_leave, sees): (bool, bool),
     web: &dyn Web,
     stop: &Stop,
 ) -> Result<(Server, Model), Progress> {
@@ -274,6 +275,18 @@ fn ready(
             ),
         }));
     };
+    let mut model = model;
+    if sees && local::can_see(&server, model, web, stop) == Some(false) {
+        // If nobody has chosen one, another one here may do.
+        let others = models.iter().filter(|m| !m.is_remote && wanted.is_empty());
+        let mut others = others.filter(|m| local::can_see(&server, m, web, stop) == Some(true));
+        model = others.next().ok_or_else(|| {
+            Progress::Failed(tr!(
+                "The model “{model}” can’t see images. Choose another one in Settings.",
+                model = model.name
+            ))
+        })?;
+    }
     if model.is_remote && !may_leave {
         return Err(Progress::Leaves);
     }
@@ -356,6 +369,7 @@ mod tests {
             prompt: Prompt {
                 system: "Do it".into(),
                 text: "Secret".into(),
+                picture: Vec::new(),
             },
         }
     }

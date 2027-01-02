@@ -540,6 +540,14 @@ msgid "Show a frame around what is being read."
 msgstr "Mostra un riquadro attorno a ciò che viene letto."
 
 #: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "Mostra nella parte inferiore dello schermo ciò che dice lo screen reader e i suoi tasti più importanti."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "Mostra come testo nella parte inferiore dello schermo ciò che viene detto nei video e nelle chiamate."
+
+#: apps/config-editor/src/known.rs
 msgid "Zoom the screen."
 msgstr "Ingrandisce lo schermo."
 

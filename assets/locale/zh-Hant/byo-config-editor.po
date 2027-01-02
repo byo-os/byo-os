@@ -536,6 +536,14 @@ msgid "Show a frame around what is being read."
 msgstr "在正在朗讀的內容周圍顯示外框。"
 
 #: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "在螢幕底部顯示螢幕閱讀器所說的內容和最重要的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "在螢幕底部以文字顯示影片和通話中所說的內容。"
+
+#: apps/config-editor/src/known.rs
 msgid "Zoom the screen."
 msgstr "縮放螢幕。"
 

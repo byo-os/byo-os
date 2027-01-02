@@ -123,6 +123,34 @@ msgid "Screen Reader is on."
 msgstr "Trình đọc màn hình đang bật."
 
 #: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "Trình đọc màn hình đang bật. Để tắt, hãy nhấn {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "Trình đọc màn hình đang bật"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "Trình này đọc to những gì có trên màn hình. Trên màn hình cảm ứng, chạm vào một mục để nghe đó là gì và chạm hai lần để nhấn."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "Để tắt, hãy nhấn {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "Giữ bật"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "Giữ {modifier}: → tiếp theo, ← trước đó, phím cách để nhấn, / trợ giúp. Tắt: {keys}"
+
+#: services/accessibility/src/reader.rs
 #: services/accessibility/src/say.rs
 msgid "selected"
 msgstr "đã chọn"
@@ -130,6 +158,14 @@ msgstr "đã chọn"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "chưa chọn"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "hình ảnh không có mô tả. Để nghe mô tả, hãy nhấn V cùng Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "hình ảnh không có mô tả"
 
 #: services/accessibility/src/reader.rs
 msgid "unnamed"
@@ -167,6 +203,22 @@ msgstr "không có"
 #: services/accessibility/src/reader.rs
 msgid "some"
 msgstr "một số"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "Không thể mô tả mục này."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "Để hình ảnh được mô tả, hãy chọn bên thực hiện trong Cài đặt, Công cụ viết."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "Đang mô tả…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "Mô tả được tạo: {text}"
 
 #: services/accessibility/src/reader.rs
 msgid "in {place}"

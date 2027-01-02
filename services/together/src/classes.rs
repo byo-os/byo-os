@@ -52,7 +52,7 @@ static DOMAINS: [Domain; 68] = [
          voice-control voice-labels voice-dictation focus-dim motion-cues-more bridge shortcut-reader \
          shortcut-zoom shortcut-zoom-in shortcut-zoom-out shortcut-invert shortcut-focus",
         "",
-        "zoom zoom-scale reader-touch switch-choose switch-next steady hold-still click-distance \
+        "zoom zoom-scale live-captions reader-touch switch-choose switch-next steady hold-still click-distance \
          key-repeat-delay head-pointer head-speed head-camera gaze single-app focus-mode motion-cues"),
     domain("agents", "thoughts notify", "", "agent folder computer-use drawing desktop-control custom-ui blocked-apps"),
     domain("appearance",
