@@ -448,6 +448,31 @@ fn row(id: String, label: &str, value: &str, spans: &str, buttons: &[(String, &s
     })
 }
 
+/// The same with a link, if it is an address that a browser can open
+fn website_row(url: String, (copy, label): (String, &'static str)) -> Part {
+    Part::new("view", "row-url", |id, page| {
+        page.view(id, ROW, |page| {
+            let class = "flex-1 min-w-0 flex-col items-start gap-0.5";
+            page.view("row-url-box", class, |page| {
+                page.text("row-url-label", tr!("Website"), LABEL);
+                let props = [
+                    val("label", &*url),
+                    val("url", &*url),
+                    val("size", "sm"),
+                    val("class", "max-w-full"),
+                ];
+                page.put("hyperlink", "do-open", &props);
+            });
+            let props = [
+                val("label", label),
+                val("size", "sm"),
+                val("variant", "ghost"),
+            ];
+            page.put("button", &copy, &props);
+        });
+    })
+}
+
 fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     let entry = &details.entry;
     let head = Part::new("view", "head", |id, page| {
@@ -538,14 +563,11 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
         rows.push(code_row(keyring, copy("code", "code")));
     }
     if !entry.url.is_empty() {
-        let buttons = [("do-open".to_owned(), tr!("Open")), copy("url", "url")];
-        rows.push(row(
-            "row-url".into(),
-            tr!("Website"),
-            &entry.url,
-            "",
-            &buttons,
-        ));
+        let (url, copy) = (entry.url.clone(), copy("url", "url"));
+        rows.push(match keyring.website().is_some() {
+            true => website_row(url, copy),
+            false => row("row-url".into(), tr!("Website"), &url, "", &[copy]),
+        });
     }
     for (i, (name, value)) in details.fields.iter().enumerate() {
         rows.push(match value {
