@@ -18,6 +18,10 @@ msgstr "The installation can’t be stopped any more."
 msgid "Names can’t end with a period or a space"
 msgstr "Names can’t end with a full stop or a space"
 
+#: libs/kit/src/permissions.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "It can have text rewritten, translated and summarised by the provider you’ve chosen in Settings."
+
 #: libs/kit/src/text_tools.rs
 msgid "Summarize"
 msgstr "Summarise"

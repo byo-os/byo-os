@@ -291,6 +291,18 @@ fn what_fields_are_for() {
 }
 
 #[test]
+fn what_is_on_a_page() {
+    let (mut test, run) = Test::with("url=\"https://a.org/\"");
+    test.send("?page-contents 7 webview:page-1");
+    test.got("view_request_accessibility_tree");
+    let tree = || record! { view_id: PAGE, sequence: 1u64 };
+    let shown = test.hear(run, "view_accessibility_tree_received", tree());
+    assert!(shown.contains(".page-contents 7 error=failed"), "{shown}");
+    let shown = test.hear(run, "view_accessibility_tree_received", tree());
+    assert!(!shown.contains("page-contents"), "{shown}");
+}
+
+#[test]
 fn what_is_selected() {
     let (mut test, run) = Test::with("url=\"https://a.org/\"");
     test.send(TOOLS);
@@ -565,6 +577,29 @@ fn other_websites_are_for_the_browser() {
     let out = test.hear(run, "view_state_changed", says("https://b.org/", "B", true));
     assert!(test.has("view_traverse_the_history_by_delta"));
     assert!(!out.contains("!link"), "{out}");
+}
+
+#[test]
+fn a_page_of_an_app_has_a_host_of_its_own() {
+    let mut test = Test::new();
+    test.send("?expand 0 help:v kind=web-view html=\"<p>Hi</p>\"");
+    test.run();
+    let hosts = |test: &Test| -> Vec<String> {
+        let sent = test.sent();
+        let loads = sent.iter().filter(|(n, _)| n == "view_load_navigation");
+        loads
+            .map(|(_, value)| {
+                let page = value.get("navigation");
+                assert_eq!(page.get("url").text(), "about:srcdoc");
+                assert_eq!(page.get("document_resource").text(), "<p>Hi</p>");
+                let from = page.get("initiator_origin_snapshot");
+                from.get("host").text()
+            })
+            .collect()
+    };
+    let first = hosts(&test);
+    assert_eq!(first.len(), 1);
+    assert!(first[0].ends_with(".invalid") && first[0].len() > 30);
 }
 
 #[test]
@@ -987,5 +1022,398 @@ mod of_installed_apps {
         assert!(!test.has("view_load") && lock(&test.told).len() == 3);
         let out = test.send("?launch 7 app:v about=x");
         assert!(out.contains(".launch 7 error=invalid"), "{out}");
+    }
+}
+
+/// What is on top of a page, from what `sight.js` says
+mod over_a_page {
+    use serde_json::json;
+
+    use super::*;
+    use crate::bridge::{News, Seen};
+    use crate::sight::{Mark, Marks, Scroll, Sight};
+
+    const PHONE: &str = "url=\"https://a.org/\" device=phone events=scroll";
+
+    struct Page {
+        test: Test,
+        run: u64,
+    }
+
+    impl Page {
+        /// One that is 300 high, and has 1000 to scroll
+        fn new(props: &str) -> Self {
+            let (test, run) = Test::with(props);
+            let mut page = Self { test, run };
+            page.says(Sight::Opened);
+            page.says(scrolled(0.0));
+            page.told();
+            page.test.sent();
+            page
+        }
+
+        fn says(&mut self, what: Sight) -> String {
+            let seen = Seen {
+                port: 7,
+                view: PAGE,
+                what,
+            };
+            self.test.views.script_says(self.run, News::Seen(seen));
+            (self.test.take)()
+        }
+
+        /// What the page was told, without the numbers of questions
+        fn told(&self) -> Vec<serde_json::Value> {
+            lock(&self.test.told).drain(..).map(|(_, m)| m).collect()
+        }
+
+        fn touch(&mut self, kind: &str, at: (f64, f64), button: u8) -> String {
+            let (x, y) = at;
+            self.test.send(&format!(
+                "!{kind} 0 page-1 x={x} y={y} client-x={} client-y={} button={button} pointer-type=touch seat=c:s",
+                x + 50.0,
+                y + 100.0
+            ))
+        }
+
+        /// A finger that stays, which selects the word there
+        fn hold(&mut self, at: (f64, f64)) -> u64 {
+            self.touch("pointerdown", at, 0);
+            self.touch("pointerdown", at, 2);
+            self.touch("pointerup", at, 2);
+            let run = self.run;
+            let request = record! { is_editable: false, selected_text: None::<String> };
+            self.test.hear(
+                run,
+                "view_request_context_menu",
+                record! { view_id: PAGE, request: request },
+            );
+            let told = self.told();
+            let unit = told.iter().find(|m| m["kind"] == "unit");
+            unit.unwrap_or_else(|| panic!("{told:?}"))["n"]
+                .as_u64()
+                .unwrap()
+        }
+    }
+
+    fn scrolled(y: f64) -> Sight {
+        Sight::Scroll(Scroll {
+            at: (0.0, y),
+            content: (400.0, 1000.0),
+            view: (400.0, 300.0),
+            is_bare: true,
+        })
+    }
+
+    fn marks(from: f64, to: f64, is_held: bool) -> Marks {
+        let end = |x| Mark {
+            x,
+            y: 90.0,
+            height: 20.0,
+            is_rtl: false,
+            is_seen: true,
+        };
+        Marks {
+            ends: [end(from), end(to)],
+            has_some: from != to,
+            is_back: false,
+            can_edit: false,
+            is_secret: false,
+            is_all: false,
+            is_held,
+        }
+    }
+
+    #[test]
+    fn the_bar_is_ours() {
+        let (test, run) = Test::with("url=\"https://a.org/\" events=scroll");
+        let mut page = Page { test, run };
+        page.says(Sight::Opened);
+        let out = page.says(scrolled(0.0));
+        assert!(out.contains("+scrollbar top-1-down"), "{out}");
+        assert!(!out.contains("top-1-across"), "{out}");
+        let out = page.says(scrolled(200.0));
+        assert!(out.contains(".scrolled top-1-down position=200"), "{out}");
+        assert!(
+            out.contains("!scroll") && out.contains("scroll-y=200"),
+            "{out}"
+        );
+        page.told();
+        // Someone uses it.
+        page.test.send("!scroll 0 top-1-down position=350");
+        assert_eq!(page.told(), [json!({ "kind": "go", "y": 350.0 })]);
+
+        // If the engine has one, there aren't two.
+        let Sight::Scroll(scroll) = scrolled(0.0) else {
+            unreachable!();
+        };
+        let out = page.says(Sight::Scroll(Scroll {
+            is_bare: false,
+            ..scroll
+        }));
+        assert!(out.contains("-view top-1-down-place"), "{out}");
+    }
+
+    /// A finger on a grip, which is at the left of the page with its corner at (80, 80)
+    fn on_grip(page: &mut Page, kind: &str, which: &str, at: (f64, f64), button: u8) -> String {
+        page.test.send(&format!(
+            "!{kind} 0 top-1-{which} client-x={} client-y={} button={button} pointer-type=touch seat=c:s",
+            at.0 + 50.0,
+            at.1 + 100.0
+        ))
+    }
+
+    /// The caret is at 100, in something that one can type into.
+    fn with_caret() -> Page {
+        let mut page = Page::new(PHONE);
+        page.touch("pointerdown", (100.0, 100.0), 0);
+        page.touch("pointerup", (100.0, 100.0), 0);
+        let caret = Marks {
+            can_edit: true,
+            ..marks(100.0, 100.0, false)
+        };
+        let out = page.says(Sight::Marks(0, Some(caret)));
+        assert!(out.contains("+view top-1-head"), "{out}");
+        // Otherwise, a finger on it would scroll the page.
+        assert!(out.contains("touch-action=none"), "{out}");
+        // The page shows it itself.
+        assert!(
+            !out.contains("top-1-head-knob") && !out.contains("top-1-head-line"),
+            "{out}"
+        );
+        page.told();
+        page
+    }
+
+    #[test]
+    fn each_end_has_a_line_and_a_dot() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((120.0, 100.0));
+        let out = page.says(Sight::Marks(n, Some(marks(100.0, 140.0, true))));
+        // The first one is above the line of text, and the second one below.
+        for (which, top, line, dot) in [
+            ("anchor", "top=57.0", "top=33.0", "top=22.0"),
+            ("head", "top=99.0", "top=-9.0", "top=10.0"),
+        ] {
+            let of = |part: &str| {
+                let start = format!("+view top-1-{which}{part} ");
+                let found = out
+                    .split_once(&start)
+                    .unwrap_or_else(|| panic!("{start}: {out}"))
+                    .1;
+                found.split(['{', '}', '\n']).next().unwrap().to_owned()
+            };
+            assert!(of("").contains(top), "{out}");
+            assert!(
+                of("-line").contains(line) && of("-line").contains("height=20.0"),
+                "{out}"
+            );
+            assert!(of("-knob").contains(dot), "{out}");
+        }
+    }
+
+    #[test]
+    fn nothing_is_selected_any_more() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((120.0, 100.0));
+        page.says(Sight::Marks(n, Some(marks(100.0, 140.0, true))));
+        let out = page.touch("pointerup", (120.0, 100.0), 0);
+        assert!(out.contains("+view top-1-bar-deselect"), "{out}");
+        page.told();
+        let out = page.test.send("!click 0 top-1-bar-deselect seat=c:s");
+        assert!(out.contains("-view top-1-bar"), "{out}");
+        assert_eq!(page.told()[0]["kind"], "deselect");
+        let out = page.says(Sight::Marks(0, Some(marks(140.0, 140.0, false))));
+        assert!(
+            out.contains("-view top-1-anchor") && out.contains("-view top-1-head"),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn a_narrow_screen_has_less_in_the_bar() {
+        let mut page = Page::new(PHONE);
+        page.test.send("+screen c:one x=0 y=0 width=300 height=700");
+        let n = page.hold((120.0, 100.0));
+        page.says(Sight::Marks(n, Some(marks(100.0, 140.0, true))));
+        let out = page.touch("pointerup", (120.0, 100.0), 0);
+        assert!(out.contains("+view top-1-bar-select-all"), "{out}");
+        let out = page.test.send("!resize 0 top-1-bar width=310 height=40");
+        assert!(out.contains("-view top-1-bar-select-all"), "{out}");
+        assert!(out.contains("top-1-bar-deselect"), "{out}");
+        let out = page.test.send("!resize 1 top-1-bar width=200 height=40");
+        assert!(out.contains("left="), "{out}");
+    }
+
+    #[test]
+    fn taps_on_the_caret_are_for_the_page() {
+        let mut page = with_caret();
+        page.test.sent();
+        // The second one in a row selects the word.
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        let told = page.told();
+        assert!(
+            told.iter().any(|m| m["kind"] == "unit" && m["size"] == 1),
+            "{told:?}"
+        );
+
+        // A single one is a click, and moving it takes the caret along.
+        let mut page = with_caret();
+        page.test.sent();
+        std::thread::sleep(std::time::Duration::from_millis(450));
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        on_grip(&mut page, "pointerup", "head", (102.0, 100.0), 0);
+        let sent = page.test.sent();
+        assert_eq!(
+            sent.iter().filter(|s| s.0.contains("mouse")).count(),
+            2,
+            "{sent:?}"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(450));
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        on_grip(&mut page, "pointermove", "head", (122.0, 100.0), 0);
+        on_grip(&mut page, "pointerup", "head", (122.0, 100.0), 0);
+        let told = page.told();
+        assert!(
+            told.iter()
+                .any(|m| m["kind"] == "take" && m["end"] == "caret"),
+            "{told:?}"
+        );
+        assert!(page.test.sent().is_empty());
+    }
+
+    #[test]
+    fn the_caret_can_be_held() {
+        let mut page = with_caret();
+        std::thread::sleep(std::time::Duration::from_millis(450));
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        page.test.send("!fire 0 top-1-hold");
+        let told = page.told();
+        assert!(
+            told.iter().any(|m| m["kind"] == "unit" && m["size"] == 1),
+            "{told:?}"
+        );
+    }
+
+    #[test]
+    fn an_app_can_scroll_it() {
+        let test = Test::new();
+        let out = (test.take)();
+        // Without that, nobody would get the message.
+        assert!(out.contains("web-view?scroll-to"), "{out}");
+
+        let mut page = Page::new("url=\"https://a.org/\"");
+        page.test.send(".scroll-to app:v y=120");
+        page.test.send(".scroll-to app:v to=piece-3");
+        let told = page.told();
+        assert_eq!(told[0]["y"], 120.0);
+        assert_eq!(told[1], json!({ "kind": "go", "to": "piece-3" }));
+    }
+
+    #[test]
+    fn a_place_waits_for_the_page() {
+        let (mut test, run) = Test::with("html=\"<p>Hi\"");
+        test.send(".scroll-to app:v y=120");
+        assert!(lock(&test.told).is_empty());
+        let mut page = Page { test, run };
+        page.says(Sight::Opened);
+        assert_eq!(page.told()[0]["y"], 120.0);
+    }
+
+    #[test]
+    fn holding_a_word_selects_it() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((100.0, 100.0));
+        let out = page.says(Sight::Marks(n, Some(marks(80.0, 120.0, true))));
+        assert!(
+            out.contains("top-1-anchor") && out.contains("top-1-head"),
+            "{out}"
+        );
+        // The bar comes once the finger is gone.
+        assert!(!out.contains("top-1-bar"), "{out}");
+        let out = page.touch("pointerup", (100.0, 100.0), 0);
+        assert!(
+            out.contains("top-1-bar-copy") && !out.contains("top-1-bar-paste"),
+            "{out}"
+        );
+        page.test.sent();
+        page.test.send("!click 0 top-1-bar-copy seat=c:s");
+        assert!(page.test.has("view_copy_selection"));
+    }
+
+    #[test]
+    fn what_was_scrolled_away_has_no_bar() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((100.0, 100.0));
+        page.says(Sight::Marks(n, Some(marks(80.0, 120.0, true))));
+        page.touch("pointerup", (100.0, 100.0), 0);
+        let away = |from: f64, to: f64| {
+            let mut marks = marks(80.0, 120.0, false);
+            (marks.ends[0].y, marks.ends[1].y) = (from, to);
+            marks.ends.iter_mut().for_each(|end| end.is_seen = false);
+            Sight::Marks(0, Some(marks))
+        };
+        page.says(away(-200.0, -200.0));
+        let out = page.test.send("!fire 0 top-1-timer");
+        assert!(!out.contains("top-1-bar-copy"), "{out}");
+        // Unless all that one sees is selected
+        page.says(away(-200.0, 900.0));
+        let out = page.test.send("!fire 1 top-1-timer");
+        assert!(out.contains("top-1-bar-copy"), "{out}");
+    }
+
+    #[test]
+    fn a_grip_moves_one_end() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((100.0, 100.0));
+        page.says(Sight::Marks(n, Some(marks(80.0, 120.0, true))));
+        page.touch("pointerup", (100.0, 100.0), 0);
+        page.told();
+        page.test
+            .send("!pointerdown 0 top-1-head x=5 y=5 client-x=175 client-y=215 button=0 seat=c:s");
+        let told = page.told();
+        assert_eq!(
+            (&told[0]["kind"], &told[0]["end"]),
+            (&json!("take"), &json!("head"))
+        );
+        // Nobody else can take it away.
+        let out = page.test.send(
+            "!pointermove 0 top-1-head x=5 y=5 client-x=300 client-y=215 button=0 seat=c:other",
+        );
+        assert!(out.contains("handled=false"), "{out}");
+        let n = told[0]["n"].as_u64().unwrap();
+        page.says(Sight::Marks(n, Some(marks(80.0, 120.0, true))));
+        page.test
+            .send("!pointermove 0 top-1-head x=45 y=5 client-x=215 client-y=215 button=0 seat=c:s");
+        let told = page.told();
+        assert_eq!(told[0]["kind"], "move", "{told:?}");
+    }
+
+    #[test]
+    fn without_text_there_is_a_menu() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((300.0, 250.0));
+        let out = page.says(Sight::Marks(n, None));
+        assert!(
+            out.contains("+popup context-1") && !out.contains("top-1-head"),
+            "{out}"
+        );
+        // That finger does nothing else, such as a click.
+        page.test.sent();
+        page.touch("pointerup", (300.0, 250.0), 0);
+        assert_eq!(mouse(&page.test), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_mouse_has_no_grips() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((100.0, 100.0));
+        page.says(Sight::Marks(n, Some(marks(80.0, 120.0, true))));
+        page.touch("pointerup", (100.0, 100.0), 0);
+        let out = page
+            .test
+            .send("!keydown 0 page-1 key=a code=KeyA text=a seat=c:s");
+        assert!(out.contains("-view top-1-bar"), "{out}");
+        assert_eq!(page.told().last().unwrap()["on"], false);
     }
 }

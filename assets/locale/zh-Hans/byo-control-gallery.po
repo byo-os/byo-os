@@ -96,7 +96,47 @@ msgstr "尚未选择"
 msgid "Choose a fruit"
 msgstr "选择一种水果"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "指示灯、链接和帮助"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "状态指示灯"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "缓慢"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "失败"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "链接"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "网站"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "已访问"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "术语"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "帮助按钮"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "数字"
 
@@ -136,45 +176,6 @@ msgstr "音量"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "平衡"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "指示灯、链接和帮助"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "状态指示灯"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "缓慢"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "失败"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "链接"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "网站"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "已访问"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "术语"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "帮助按钮"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

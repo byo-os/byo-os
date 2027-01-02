@@ -314,6 +314,10 @@ msgid "Search the Web for “{words}”"
 msgstr "“{words}” को वेब पर खोजें"
 
 #: apps/browser/src/draw.rs
+msgid "Deselect"
+msgstr "चयन हटाएँ"
+
+#: apps/browser/src/draw.rs
 msgid "Look Up Selection"
 msgstr "चुने गए टेक्स्ट का अर्थ देखें"
 

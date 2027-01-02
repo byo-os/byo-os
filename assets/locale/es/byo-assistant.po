@@ -153,6 +153,30 @@ msgstr "El texto se envía al proveedor configurado en {name}."
 msgid "Text is sent to {name}."
 msgstr "El texto se envía a {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} está usando este ordenador"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} ha dibujado en la pantalla"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Borrar dibujos"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "Creado por {agent}. Lo que introduzcas aquí se le envía."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "He pulsado «{name}» en «{title}»."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "He cambiado «{name}» en «{title}»."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "El servidor requiere una clave, algo que todavía no es compatible."

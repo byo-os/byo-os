@@ -45,7 +45,7 @@ msgstr "Di chuyển mã xuống"
 
 #. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Stocks"
 msgstr "Chứng khoán"
 
@@ -205,60 +205,60 @@ msgstr "1 năm"
 msgid "5Y"
 msgstr "5 năm"
 
-#. Shares and funds that someone follows
-#: apps/stocks/src/lists.rs
-msgid "Watchlist"
-msgstr "Danh sách theo dõi"
-
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 #: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Được cho phép"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Không thể hoàn tất tác vụ"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Your changes couldn’t be saved to the disk."
 msgstr "Không thể lưu các thay đổi của bạn vào đĩa."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Next attempt at {time}."
 msgstr "Lần thử tiếp theo lúc {time}."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Prices are up to date."
 msgstr "Giá đã được cập nhật."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "Không có kết quả cho “{text}”"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Enter the letters and digits of the key you received."
 msgstr "Nhập các chữ cái và chữ số của khóa bạn đã nhận."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Nothing was sent."
 msgstr "Không có gì được gửi."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Delete “{name}”?"
 msgstr "Xóa “{name}”?"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "This list has {count} symbol."
 msgid_plural "This list has {count} symbols."
 msgstr[0] "Danh sách này có {count} mã."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "New list"
 msgstr "Danh sách mới"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Rename list"
 msgstr "Đổi tên danh sách"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "Danh sách theo dõi"
 
 #: apps/stocks/src/settings.rs
 #: apps/stocks/src/sources/ecb.rs

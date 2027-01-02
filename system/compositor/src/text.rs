@@ -6,7 +6,7 @@ use std::ops::Range;
 
 use bevy::math::Affine2;
 use bevy::prelude::*;
-use bevy::text::{ComputedTextBlock, PositionedGlyph, TextBrush, TextLayoutInfo};
+use bevy::text::{ComputedTextBlock, PositionedGlyph, RunGeometry, TextBrush, TextLayoutInfo};
 use bevy::ui::{UiGlobalTransform, UiSystems};
 #[cfg(feature = "gpu")]
 use bevy::{
@@ -452,6 +452,20 @@ fn shorten(
         let mut new = Vec::new();
         for (i, line) in block.buffer().lines().enumerate() {
             let metrics = line.metrics();
+            // The lines below or through these letters
+            let place = block.line_box(i).map(|l| {
+                let line = Rect::new(0.0, l.min, 1.0, l.max);
+                match is_vertical {
+                    true => block.to_page(i, line),
+                    false => line,
+                }
+            });
+            let is_here = |run: &RunGeometry| {
+                place.is_none_or(|p| match is_vertical {
+                    true => (p.min.x..=p.max.x).contains(&run.strikethrough_y),
+                    false => (p.min.y..=p.max.y).contains(&run.strikethrough_y),
+                })
+            };
             let long = metrics.advance - metrics.trailing_whitespace;
             let letters = info
                 .glyphs
@@ -469,6 +483,10 @@ fn shorten(
                         false => Vec2::X * shift.round(),
                     };
                     letters.for_each(|g| g.position += shift);
+                    for run in info.run_geometry.iter_mut().filter(|r| is_here(r)) {
+                        run.bounds.min += shift;
+                        run.bounds.max += shift;
+                    }
                 }
                 continue;
             }
@@ -477,7 +495,12 @@ fn shorten(
             let is_rtl = block.buffer().is_rtl();
             if is_rtl && is_new {
                 // Its start is at the right.
-                letters.for_each(|g| g.position.x += (width - long).round());
+                let shift = (width - long).round();
+                letters.for_each(|g| g.position.x += shift);
+                for run in info.run_geometry.iter_mut().filter(|r| is_here(r)) {
+                    run.bounds.min.x += shift;
+                    run.bounds.max.x += shift;
+                }
             }
             if !is_cut {
                 continue;
@@ -496,6 +519,16 @@ fn shorten(
                 .retain(|g| g.line_index as usize != i || end_of(g) <= most);
             let left = info.glyphs.iter().filter(|g| g.line_index as usize == i);
             let end = left.map(end_of).fold(0.0, f32::max);
+            // They end with the dots.
+            let whole = end + 3.0 * step;
+            for run in info.run_geometry.iter_mut().filter(|r| is_here(r)) {
+                let bounds = &mut run.bounds;
+                match (is_vertical, is_rtl) {
+                    (true, _) => bounds.max.y = bounds.max.y.min(whole).max(bounds.min.y),
+                    (_, true) => bounds.min.x = bounds.min.x.max(width - whole).min(bounds.max.x),
+                    _ => bounds.max.x = bounds.max.x.min(whole).max(bounds.min.x),
+                }
+            }
             for n in 0..3 {
                 let at = end + step * n as f32 + (step - dot) / 2.0 + 1.0;
                 let min = Vec2::new(

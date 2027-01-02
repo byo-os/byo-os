@@ -1,32 +1,9 @@
 //! What the orchestrator and others say, in the language of whoever reads it. The orchestrator has no translations itself.
 
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{permissions, tr, tr_later, tr_now};
 
-/// What it says about permissions, and what can happen with other rules
-const KNOWN: [&str; 26] = [
-    tr_later!("It can see everything on your screen, including other apps."),
-    tr_later!("It can type and click in other apps as if it were you."),
-    tr_later!(
-        "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-    ),
-    tr_later!("It can read and change everyone in your address books."),
-    tr_later!("It can read all of your mail and send mail in your name."),
-    tr_later!("It can read all of your messages and send messages in your name."),
-    tr_later!("It can read and change all of your reminders."),
-    tr_later!("It can read and change all of your events."),
-    tr_later!(
-        "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-    ),
-    tr_later!("It can read all of your passwords while they’re unlocked."),
-    tr_later!("It can show notifications while you use other apps."),
-    tr_later!("It can respond to certain keys while you use other apps."),
-    tr_later!("It can read what you’ve copied, even if you don’t paste it."),
-    tr_later!("It can see their names, which can reveal your location."),
-    tr_later!(
-        "Its widgets can update as soon as you see them. It gets to know when you look at them."
-    ),
-    tr_later!("It can read and change everything in your home folder and on other disks."),
-    tr_later!("It can send any data it has access to over the network."),
+/// What can happen with rules
+const KNOWN: [&str; 9] = [
     tr_later!("Allows everything, including typing in other apps and seeing your screen."),
     tr_later!("Allows reading your passwords while they’re unlocked."),
     tr_later!("Allows reading or simulating what you type and click."),
@@ -41,7 +18,7 @@ const KNOWN: [&str; 26] = [
 /// Something that the orchestrator may have said. Devices, for example, say it in the right language already.
 pub fn known(text: &str) -> &str {
     let known = KNOWN.iter().find(|k| **k == text);
-    known.map_or(text, |k| tr_now!(k))
+    known.map_or_else(|| permissions::said(text), |k| tr_now!(k))
 }
 
 /// The title of a question
@@ -99,9 +76,6 @@ mod tests {
                 let usual = format!("Allow “Notes” to {question}?");
                 assert_eq!(whole("Notes", question), Some(usual), "{question}");
                 count += 1;
-            }
-            if let Some(note) = text("note = \"") {
-                assert!(KNOWN.contains(&note), "{note}");
             }
         }
         assert!(count > 10);

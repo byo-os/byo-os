@@ -532,7 +532,7 @@ impl Keyring {
     }
 
     /// The website that what is chosen is for, if it is one. It is never a file or a program.
-    fn website(&self) -> Option<String> {
+    pub fn website(&self) -> Option<String> {
         let details = self.details.as_ref().map(|d| &d.entry);
         let entry = details.or_else(|| {
             let mut all = self.entries.iter();

@@ -9,7 +9,8 @@ use bevy::input::mouse::{MouseButton, MouseScrollUnit};
 use bevy::input::touch::TouchPhase;
 use bevy::picking::hover::HoverMap;
 use bevy::picking::pointer::{
-    Location, PointerAction, PointerButton, PointerInput, PointerLocation, PointerPressState,
+    Location, PointerAction, PointerButton, PointerId, PointerInput, PointerLocation,
+    PointerPressState,
 };
 use bevy::prelude::*;
 use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
@@ -58,6 +59,12 @@ pub struct Guest {
     look: Look,
 }
 
+impl Guest {
+    pub fn object(&self) -> Entity {
+        self.object
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq)]
 struct Look {
     name: String,
@@ -72,6 +79,8 @@ pub struct GuestInput {
     steps: Vec<(Entity, RemoteStep)>,
     /// The last number that one has got
     last: i64,
+    /// Where those were that are `disabled` now, or hidden by a lock. They go on from there.
+    rested: Vec<(Entity, Vec2)>,
 }
 
 impl GuestInput {
@@ -86,6 +95,11 @@ impl GuestInput {
             return;
         }
         self.steps.push((object, step));
+    }
+
+    /// Whether there is something that it will do
+    pub fn is_for(&self, object: Entity) -> bool {
+        self.steps.iter().any(|(o, _)| *o == object)
     }
 
     /// One that nobody has now. The next one is another, as something may still be going on with the last.
@@ -193,6 +207,21 @@ fn shown_name(name: &str) -> String {
 /// Whether an object is one that `.point` and so on are for
 pub fn is_one(world: &World, entity: Entity) -> bool {
     world.get::<GuestProps>(entity).is_some()
+}
+
+/// Where one is, and what Bevy calls it. `None` if it isn't anywhere yet
+pub fn whereabouts(world: &mut World, object: Entity) -> Option<(PointerId, Vec2)> {
+    let mut all = world.query::<(&Guest, &PointerLocation)>();
+    let (guest, location) = all.iter(world).find(|(guest, _)| guest.object == object)?;
+    let at = location.location.as_ref()?.position;
+    Some((guest_pointer(guest.number), at))
+}
+
+/// The name of the seat that one says
+pub fn seat(world: &World, object: Entity) -> Option<String> {
+    let id = world.get::<ByoNode>(object)?.id.as_deref()?;
+    let seat = world.get::<SeatMember>(object)?.seat.as_deref()?;
+    Some(relative_to(id, seat))
 }
 
 /// Which seat a pointer is for. It has to be one of the same client, or the one of whoever is here, who can have another one
@@ -320,6 +349,10 @@ pub fn update(
         let pointer = guest_pointer(guest.number);
         if let Some(location) = &location.location {
             let at = location.position;
+            input.rested.retain(|(o, _)| nodes.contains(*o));
+            if nodes.contains(guest.object) {
+                input.rested.push((guest.object, at));
+            }
             if held.contains(&true) {
                 let below = gesture::front(&hover, &pointer).unwrap_or(entity);
                 dispatcher.cancel(below, &pointer, at);
@@ -385,7 +418,9 @@ pub fn update(
         if let Some(idle) = &mut idle {
             idle.note(&present.guest.seat);
         }
-        let from = present.hand.at;
+        let rested = input.rested.iter().position(|(o, _)| *o == object);
+        let rested = rested.map(|index| input.rested.swap_remove(index).1);
+        let from = present.hand.at.or(rested);
         let place = |step: &RemoteStep| place(&screens, step, from);
         let does = present.hand.step(&step, place);
         let Some(at) = present.hand.at else {

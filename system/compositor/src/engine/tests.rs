@@ -755,3 +755,18 @@ fn pages_have_two_sides() {
     host.send("@view a:leaf curl=0.8");
     assert!(has(&host, "a:left") && !has(&host, "a:right"));
 }
+
+#[test]
+fn programs_are_told_about_frames() {
+    let mut host = Host::new();
+    host.window("+view a:v class=\"w-10 h-10\" +view a:w class=\"w-10 h-10 hidden\"");
+    host.said();
+    host.send("?frame 3 a:v ?frame 4 a:w ?frame 5 a:nothing");
+    let said = host.said();
+    assert!(said.contains(".frame 3 time="), "{said}");
+    // Nobody can see it yet.
+    assert!(!said.contains(".frame 4"), "{said}");
+    assert!(said.contains(".frame 5 error=not-found"), "{said}");
+    host.send("@view a:w class=\"w-10 h-10\"");
+    assert!(host.said().contains(".frame 4 time="));
+}

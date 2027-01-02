@@ -1,4 +1,4 @@
-//! What pages of installed apps and of the browser say to us, and we to them.
+//! What pages of installed apps and of the browser say to us, and we to them, and what `sight.js` says about all pages.
 //!
 //! The engine has no message for this, but it can start a program for an extension, and pass on messages between both. That
 //! program is this one again: it only copies between the engine and a socket, which the daemon or the browser that has
@@ -24,6 +24,7 @@ use std::time::{Duration, Instant};
 use byo_kit::folders::{self, Temporary};
 use serde_json::{Value, json};
 
+use crate::sight::Sight;
 use crate::{place, platform};
 
 /// What the engine calls our extension
@@ -38,6 +39,8 @@ const LONGEST: u32 = 64 * 1024;
 /// How many messages a view can send at once, and in a second. `bridge.js` never sends that many.
 const BURST: f64 = 30.0;
 const PACE: f64 = 10.0;
+/// The same for `sight.js`, which says where a page is scrolled to for each picture, and where a finger has selected to
+const SIGHTS: f64 = 200.0;
 /// How many places to drag a window there can be in a page, and how far from its left edge they can end
 const PLACES: usize = 16;
 const WIDEST: u32 = 100_000;
@@ -117,9 +120,18 @@ pub struct Said {
     pub what: What,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// What `sight.js` has measured in the page at the top of a view
+#[derive(Debug, Clone, PartialEq)]
+pub struct Seen {
+    pub port: u64,
+    pub view: u64,
+    pub what: Sight,
+}
+
+#[derive(Debug, Clone, PartialEq)]
 pub enum News {
     Said(Said),
+    Seen(Seen),
     /// None of the pages can be reached any more, until they say something again.
     Gone,
 }
@@ -137,9 +149,28 @@ fn places(at: &Value) -> Option<Vec<(u32, u32)>> {
     pairs.iter().all(is_fine).then(|| places.collect())
 }
 
-impl Said {
+impl News {
     fn parse(data: &[u8]) -> Option<Self> {
         let all: Value = serde_json::from_slice(data).ok()?;
+        if all["by"] != "sight" {
+            return Said::parse(&all).map(Self::Said);
+        }
+        let what = match (all["is"].as_str(), all["says"].as_str()) {
+            (Some("opened"), _) => Sight::Opened,
+            (Some("closed"), _) => Sight::Closed,
+            (None, Some(says)) => Sight::parse(&serde_json::from_str(says).ok()?)?,
+            _ => return None,
+        };
+        Some(Self::Seen(Seen {
+            port: all["port"].as_u64()?,
+            view: all["tab"].as_u64()?,
+            what,
+        }))
+    }
+}
+
+impl Said {
+    fn parse(all: &Value) -> Option<Self> {
         let what = match (all["is"].as_str(), all["says"].as_str()) {
             (Some("opened"), _) => What::Opened,
             (Some("closed"), _) => What::Closed,
@@ -169,20 +200,25 @@ impl Said {
 
 /// How much each view may still say
 #[derive(Default)]
-struct Limits(HashMap<u64, (f64, Instant)>);
+struct Limits(HashMap<(u64, bool), (f64, Instant)>);
 
 impl Limits {
-    fn allow(&mut self, said: &Said, now: Instant) -> bool {
+    fn allow(&mut self, news: &News, now: Instant) -> bool {
         // It is only told once that a page is gone, and has to be known.
-        if said.what == What::Closed {
+        let (view, is_over, burst, pace) = match news {
+            News::Said(said) => (said.view, said.what == What::Closed, BURST, PACE),
+            News::Seen(seen) => (seen.view, seen.what == Sight::Closed, SIGHTS, SIGHTS),
+            News::Gone => return true,
+        };
+        if is_over {
             return true;
         }
         if self.0.len() > 1000 {
             self.0.clear();
         }
-        let (left, then) = self.0.entry(said.view).or_insert((BURST, now));
+        let (left, then) = self.0.entry((view, pace > PACE)).or_insert((burst, now));
         let passed = now.saturating_duration_since(*then).as_secs_f64();
-        (*left, *then) = ((*left + passed * PACE).min(BURST), now);
+        (*left, *then) = ((*left + passed * pace).min(burst), now);
         let is_fine = *left >= 1.0;
         if is_fine {
             *left -= 1.0;
@@ -296,9 +332,9 @@ fn hear(
         // There is one engine, so there is one of these at a time.
         let mut limits = Limits::default();
         while let Ok(data) = next(&mut stream) {
-            let said = data.and_then(|data| Said::parse(&data));
-            if let Some(said) = said.filter(|s| limits.allow(s, Instant::now())) {
-                tell(News::Said(said));
+            let news = data.and_then(|data| News::parse(&data));
+            if let Some(news) = news.filter(|n| limits.allow(n, Instant::now())) {
+                tell(news);
             }
         }
         *lock(link) = None;
@@ -350,7 +386,14 @@ mod tests {
 
     fn says(says: &str) -> Option<What> {
         let all = json!({ "port": 1, "tab": 2, "url": "https://a.org/", "says": says });
-        Said::parse(all.to_string().as_bytes()).map(|s| s.what)
+        said(&all.to_string()).map(|s| s.what)
+    }
+
+    fn said(text: &str) -> Option<Said> {
+        match News::parse(text.as_bytes())? {
+            News::Said(said) => Some(said),
+            _ => None,
+        }
     }
 
     #[test]
@@ -391,22 +434,24 @@ mod tests {
             "port": 7, "tab": 2, "url": "https://a.org/",
             "says": r#"{"kind":"badge","tab":9,"url":"https://b.org/","port":1}"#,
         });
-        let said = Said::parse(text.to_string().as_bytes()).unwrap();
+        let said = said(&text.to_string()).unwrap();
         assert_eq!((said.port, said.view, &*said.url), (7, 2, "https://a.org/"));
         let opened = r#"{"port":1,"tab":2,"url":"https://a.org/","is":"opened"}"#;
-        assert_eq!(Said::parse(opened.as_bytes()).unwrap().what, What::Opened);
-        assert_eq!(Said::parse(br#"{"is":"opened","tab":-1}"#), None);
+        assert_eq!(super::tests::said(opened).unwrap().what, What::Opened);
+        assert_eq!(super::tests::said(r#"{"is":"opened","tab":-1}"#), None);
     }
 
     #[test]
     fn a_page_cant_say_too_much() {
         let mut limits = Limits::default();
         let start = Instant::now();
-        let said = |view, what| Said {
-            port: 1,
-            view,
-            url: String::new(),
-            what,
+        let said = |view, what| {
+            News::Said(Said {
+                port: 1,
+                view,
+                url: String::new(),
+                what,
+            })
         };
         let badge = said(1, What::Badge(Badge::Dot));
         let count = (0..100).filter(|_| limits.allow(&badge, start)).count();
@@ -415,6 +460,14 @@ mod tests {
         assert!(limits.allow(&said(2, What::Install), start));
         assert!(limits.allow(&said(1, What::Closed), start));
         assert!(limits.allow(&badge, start + Duration::from_secs(1)));
+        // What is measured is counted on its own.
+        let seen = News::Seen(Seen {
+            port: 2,
+            view: 1,
+            what: Sight::Opened,
+        });
+        let count = (0..1000).filter(|_| limits.allow(&seen, start)).count();
+        assert_eq!(count, SIGHTS as usize);
 
         let long = "x".repeat(LONGEST as usize + 1);
         let data = [framed(&long), framed("y")].concat();
@@ -434,7 +487,7 @@ mod tests {
         engine.write_all(&framed(text)).unwrap();
         let wait = Duration::from_secs(10);
         let News::Said(said) = news.recv_timeout(wait).unwrap() else {
-            panic!("it is gone");
+            panic!("it is something else");
         };
         assert_eq!((said.view, said.what), (2, What::Opened));
         bridge.tell(said.port, &json!({ "kind": "end" }));

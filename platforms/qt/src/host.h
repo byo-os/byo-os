@@ -65,7 +65,7 @@ private:
     Menus m_menus{*this};
     Dialogs m_dialogs{*this};
     QTimer m_timer, m_pictureTimer;
-    QElapsedTimer m_last;
+    QElapsedTimer m_last, m_sinceFirst;
     std::atomic<bool> m_isWoken = false;
     bool m_isUpdating = false;
     /// Something has happened during an update.

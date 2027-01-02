@@ -31,9 +31,9 @@ The compositor makes these objects, and other clients can make more of them:
 
 | Type       | Meaning               | Props                                             |
 |------------|-----------------------|---------------------------------------------------|
-| `seat`     | A person              |                                                   |
-| `keyboard` | A keyboard            | `seat`, `disabled`                                |
-| `pointer`  | A mouse or so, see [Several people](#several-people) | `seat`, `disabled`, `name`, `color` |
+| `seat`     | A person              | `no-ime`                                          |
+| `keyboard` | A keyboard            | `seat`, `disabled`, `within`, `without`           |
+| `pointer`  | A mouse or so, see [Several people](#several-people) | `seat`, `disabled`, `name`, `color`, `within`, `without` |
 | `ime`      | An input method       | `seat` (all seats without it), `disabled`         |
 
 ```
@@ -368,6 +368,7 @@ the apps. It makes an `ime`, and gets the events for it:
   several lines, and `enter`, `capitals` and `spelling` are those of the field. If nothing can be typed there, the answer has `error`. It can still have
   `selected` and `caret`, which dictionaries use.
 
+- A `seat` with the flag `no-ime` has none, as what is typed there is meant as it is. The tools for agents use that.
 - It draws its own candidates. `?measure` of the caret says where, with `index` if there is a
   `caret-index` in the answer: `x` and `y` are in the
   window.
@@ -460,14 +461,15 @@ Every event with `pointer-type=touch` counts, on any device. Apps do nothing for
 | The last of them, moved | Selects whole words on the way |
 | Hold | Selects the word, and more words when the finger moves. Where there is none, it takes the caret along. On what is selected, it is for the bar |
 | Move to the side | Takes the caret along from wherever the finger is, without covering it. Up and down scrolls, if there is something to scroll |
-| Move a grip | There is one at the caret, and one at each end of a selection. Each can go past the other one |
+| Move an end of the selection | Each has a line with a dot, as on iOS: above the line of text at the start, and below it at the end. Each can go past the other one |
+| Move the caret itself | Takes it along in all directions |
 | Another finger taps while one moves the caret | Begins to select there. The next tap stops that, with the caret at the finger that moves it |
 | Another finger moves as well | It takes the other end of the selection |
 
 - While something is moved, a magnifying glass shows the text there. Close to an edge behind which there is more, the field scrolls.
-- The bar has Cut, Copy, Paste and Select All, as far as they can be used, and “More” for the [menu](#text-fields) with everything. With `menu=none`, neither comes.
-- Grips are at the side where one begins or ends to read: for Hebrew and Arabic the other way around, and next to the column in
-  [vertical text](VERTICAL.md).
+- The bar has Cut, Copy, Paste, Select All and Deselect, as far as they can be used, and “More” for the [menu](#text-fields) with everything. What doesn't
+  fit on a narrow screen is only in the menu. With `menu=none`, neither comes.
+- In [vertical text](VERTICAL.md), the dots are next to the column: where the one before is at the start, and where the next one is at the end.
 - Themes can change `skin-text-grip` and `skin-text-loupe`. The bar looks like a menu.
 
 A first `pointerdown` isn't captured, as the finger may still scroll. The field sends `.capture` once it knows better. How it works is in
@@ -619,6 +621,9 @@ With the flag `remote`, in these messages or on a `keyboard`, it is a hand at an
 [trackpad](../../services/reach/REACH.md): it does nothing while the screen is locked, and its events have the flag, too. The orchestrator doesn't pass those on to
 anything with `only-people`.
 
+`?typed` of a `keyboard` is answered once everything that was typed on it has got to what it was for, so a program that types and then presses something
+else doesn't lose the end.
+
 ## Several people
 
 Someone who isn't at this computer can have a pointer of their own here, next to that of whoever is. A client with the profile `input` makes one, with a
@@ -637,15 +642,21 @@ It takes the same messages as `compositor:pointer`, but only from its client. It
 `pointer-id`, which is from 2 to 99.
 
 - `seat` has to be one of the same client, or `compositor:seat`. Without one, there is no pointer.
-- With `seat=compositor:seat`, it is one more pointer of whoever is here. What it presses gets their focus. A trackpad on the screen of a phone has one,
-  so that it can be moved with a mouse, too, if that is the finger.
+- With `seat=compositor:seat`, it is one more pointer of whoever is here. What it presses gets their focus. The trackpad and the
+  [controller](../../services/controllers/CONTROLLERS.md) on the screen have one, so that a mouse can also be the finger there, and doesn't move itself. In Rust, `byo_kit::own_pointer` makes it, and
+  knows its events (`is_made`), which must not count as fingers on what moves it.
+- `snap` works as for the mouse, for each on its own.
 - Shift, Ctrl, Alt and Meta are those that are held on the keyboards of that seat, not on the one here. Escape there cancels what it drags.
-- It is gone with its object, its seat or its client, and with `disabled`. What it has pressed gets `!pointercancel`, and what it drags is cancelled, not dropped.
+- It is gone with its object, its seat or its client, and with `disabled`. After that, `dx` and `dy` go on from where it was. What it has pressed gets `!pointercancel`, and what it drags is cancelled, not dropped.
 - While the screen is locked, there are none.
 - `pointer-lock` and the shape of the pointer (`cursor`) are only for the mouse here.
 
 An app that wants to do it right keeps what someone is doing by `pointer-id`, passes `seat` or `pointer-id` on to `+drag`, and says `pointer-id` in `.capture`. Without that,
 it is the one here that is meant, if both would fit.
+
+Both can be kept to a part of the screen: with `within`, a list of IDs separated by spaces, they only reach what is in one of those, and with `without` nothing that is in one of
+these. A pointer doesn't go through what it may not use to what is behind, and keys do nothing while the focus of the seat is somewhere else. The
+[tools for agents](../../services/assistant/ASSISTANT.md#tools-for-agents) use that.
 
 ## How it works
 

@@ -141,12 +141,12 @@ impl Adding {
                     "text-sm text-fg w-full",
                 );
                 page.put("text-field", FIELD, &field);
-                let (note, class) = match (self.asked, self.note) {
-                    (Some(_), _) => (tr!("Looking for feeds…"), "text-fg-muted"),
-                    (None, "") => (tr_now!(AGREE), "text-fg-muted"),
-                    (None, note) => (note, "text-danger"),
-                };
-                page.text("add-note", note, &format!("text-xs w-full {class}"));
+                let (faint, red) = ("text-xs w-full text-fg-muted", "text-xs w-full text-danger");
+                match (self.asked, self.note) {
+                    (Some(_), _) => page.busy("add-note", tr!("Looking for feeds…"), faint),
+                    (None, "") => page.text("add-note", tr_now!(AGREE), faint),
+                    (None, note) => page.text("add-note", note, red),
+                }
                 let class = "flex-1 min-h-0 -mx-dialog";
                 let inside = "flex-col px-dialog pt-1";
                 page.scroll_fit("add-list", class, inside, |page| self.rows(page));

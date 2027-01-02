@@ -497,8 +497,16 @@ msgid "Same as in the Menu Bar"
 msgstr "Zoals in de menubalk"
 
 #: services/widgets/standard/src/weather.rs
+msgid "Other Location"
+msgstr "Andere locatie"
+
+#: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "Locatie"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Other location"
+msgstr "Andere locatie"
 
 #~ msgid "Selection"
 #~ msgstr "Selectie"

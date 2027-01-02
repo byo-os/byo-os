@@ -132,6 +132,20 @@ the `overflow-` class:
 - How far one can scroll over the ends is up to `overscroll` in the `appearance` object.
 - `scrollbar` is `modern`, `classic`, or `none` for no bars. Leave it out, so that the theme decides.
 
+### Scroll bars by themselves
+
+What scrolls something that isn't a view, such as the engine of the browser, can have a `scrollbar` of its own. It is an ordinary one of the theme, and lies at the edge of the
+view that it is in:
+
+```
++scrollbar down direction=vertical covered
+.scrolled down position=120 content=4000 viewport=600       it is there now
+!scroll 0 down position=340                                 someone wants it there
+```
+
+`.scrolled` is for each step, as it isn't an expansion like changing props. It makes the bar appear for a moment, if the theme has such bars. `!scroll` only
+says what someone wants: whoever scrolls answers with `.scrolled`. With `corner`, there is another bar that it has to leave space for.
+
 ### Pull to refresh
 
 With `refreshes`, people can pull the content down at its top, with a finger or a touchpad, to have the app look for something new:

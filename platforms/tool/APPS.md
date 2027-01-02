@@ -52,6 +52,8 @@ An app needs a service if it makes objects of its types, observes its objects, o
 that a daemon claims. It can't find what helpers of the kit make, such as `byo_kit::share` or `byo_kit::spelling`, or requests, so think of those yourself. If a service is missing, nothing
 crashes: what it would have drawn isn't there, and requests get `error=unhandled`.
 
+A platform can be `without` some of them, such as `webview` outside Linux and macOS. An app has to work without the answer of those, as Help does.
+
 `clipboard` isn't one that every app has. Copying works without it. It only keeps what was copied, and would write to the same history as the desktop.
 
 ## Needs
@@ -63,7 +65,8 @@ An app is only there if nothing is missing:
 byo-native apps ios
 ```
 
-Only say what the app is useless without. If one thing in it doesn't work somewhere, that isn't a need.
+Only say what the app is useless without. If one thing in it doesn't work somewhere, that isn't a need. What a service makes use of if it can, such as `places` of the web, is in
+`[uses]` of `platforms.toml`, so an app with a map gets the permission for that on Android without saying anything.
 
 On Android, needs also become permissions of the app, and `types`, `schemes` and `shares` what it can be chosen for (`text/uri-list` is `text/plain` there, as links have no type of
 their own). `icon` becomes an adaptive one with `accent`, or a color of the picture, behind it, and the `-symbolic` one is for icons in one color.

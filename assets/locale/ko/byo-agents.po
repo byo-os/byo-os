@@ -51,6 +51,11 @@ msgstr "세션"
 msgid "Go to Waiting Session"
 msgstr "대기 중인 세션으로 이동"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "컴퓨터 접근…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "다음 세션"
@@ -97,6 +102,10 @@ msgstr "새 세션"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{folder}의 {agent}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "컴퓨터 접근"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -276,6 +285,34 @@ msgid "Not installed"
 msgstr "설치되지 않음"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "이 세션에서 허용됨"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "에이전트가 다른 앱을 사용할 수 없습니다."
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "에이전트의 변경 사항"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "실행 취소됨"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "실행 취소할 수 없음"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "그림 지우기"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "에이전트가 작성한 링크입니다. 연결되는 주소:"
 
@@ -330,6 +367,42 @@ msgstr "에이전트가 작업을 완료하거나 대기 중일 때 알림"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "해당 세션이 보이지 않을 때만"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "에이전트용 도구"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "앱 보기 및 사용"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "앱마다 먼저 묻습니다. 변경 사항은 새 세션에 적용됩니다."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "화면에 그리기"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "창 정렬 및 설정 변경"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "변경할 때마다 먼저 묻고, 변경을 실행 취소할 수 있습니다."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "자체 창 표시"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "에이전트가 절대 볼 수 없는 앱"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "공백으로 구분한 앱 ID"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -433,10 +506,6 @@ msgid "Stopping {name}…"
 msgstr "{name} 중단하는 중…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} 에이전트가 응답을 기다리고 있습니다"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} 작업 중…"
 
@@ -518,8 +587,88 @@ msgid "Allow {name} to open a website?"
 msgstr "{name} 에이전트가 웹 사이트를 열도록 허용하겠습니까?"
 
 #: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "명령"
+msgid "Allow {name} to change a window?"
+msgstr "{name} 에이전트가 창을 변경하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "{name} 에이전트가 앱을 열도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "{name} 에이전트가 설정을 변경하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "{name} 에이전트가 {app} 앱을 보고 사용하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "{name} 에이전트가 {app} 앱을 보도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "{name} 에이전트가 바탕 화면 전체를 보고 사용하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "{name} 에이전트가 바탕 화면 전체를 보도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "{name} 에이전트가 창을 정렬하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "{name} 에이전트가 열려 있는 창을 확인하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "{name} 에이전트가 여러 앱을 열도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "{name} 에이전트가 설정을 읽도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "{name} 에이전트가 여러 설정을 변경하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "{name} 에이전트가 화면에 그리도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "세션이 끝날 때까지 보내기, 삭제 등 사용자가 할 수 있는 모든 작업을 할 수 있습니다."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "세션이 끝날 때까지 이 앱의 창에 있는 모든 내용을 봅니다."
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "세션이 끝날 때까지 어디서나 클릭하고 입력하고, 창을 정렬하고, 앱을 열 수 있습니다. 암호가 있는 앱과 이와 같은 질문에만 접근할 수 없습니다."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "세션이 끝날 때까지 암호가 있는 앱과 이와 같은 질문을 제외한 화면의 모든 내용을 봅니다."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "에이전트가 모든 창의 제목을 봅니다. 제목에는 파일 및 웹사이트 이름이 포함될 수 있습니다."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "에이전트가 바탕 화면과 앱의 설정을 봅니다."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "에이전트가 모든 창 위에 화살표, 텍스트 및 도형을 표시할 수 있습니다. 언제든지 지울 수 있습니다."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "에이전트가 제시한 이유"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -542,6 +691,19 @@ msgstr "행"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "변수"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "앱 ID"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "현재 값"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "새로운 값"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -571,11 +733,57 @@ msgstr "브라우저에서 열기"
 msgid "Don’t Open"
 msgstr "열지 않음"
 
+#: apps/agents/src/stage.rs
+msgid "Allow Whole Desktop"
+msgstr "바탕 화면 전체 허용"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "이 세션에서 모든 창 변경 허용"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "이 세션에서 앱 열기 허용"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "이 세션에서 ‘{domain}’의 모든 변경 허용"
+
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count}개 더 보기"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "에이전트가 완료할 때까지"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} 에이전트가 응답을 기다리고 있습니다"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "에이전트가 이 앱의 모든 창을 보고 그 안에서 클릭하고 입력할 수 있습니다. 보내기, 삭제, 실행 등 사용자가 할 수 있는 모든 작업을 할 수 있습니다."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "에이전트가 이 앱의 모든 창과 그 안의 모든 내용을 봅니다."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "에이전트가 화면의 모든 내용을 보고 어디서나 클릭하고 입력할 수 있습니다. 암호가 있는 앱과 이와 같은 질문에만 접근할 수 없습니다."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "에이전트가 암호가 있는 앱과 이와 같은 질문을 제외한 화면의 모든 내용을 봅니다."
+
+#~ msgid "Command"
+#~ msgstr "명령"
+
+#~ msgid "Change"
+#~ msgstr "변경"
+
+#~ msgid "Allow This Time"
+#~ msgstr "이번만 허용"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "이 세션에서 허용"
 
 #~ msgid "Queue"
 #~ msgstr "대기열"

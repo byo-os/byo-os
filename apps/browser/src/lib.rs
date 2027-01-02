@@ -11,7 +11,7 @@ mod tab;
 
 // What the browser and the daemon for `web-view` have in common
 use byo_webview::{
-    address, asks, bridge, cards, downloads, exchange, extension, fingers, frames, hub, keys,
+    address, asks, bridge, cards, downloads, exchange, extension, fingers, frames, hub, keys, over,
     platform, record, theme, wire,
 };
 

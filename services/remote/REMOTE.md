@@ -168,6 +168,7 @@ memory of one mean nothing on the other, so `byo-remote-run` changes what goes t
 |---|---|
 | Paths in `file-view`, `file-browser`, `file-dialog`, `file-icon`, `thumbnail` | Places, such as `remote://office/home/ana`. Views begin in the home folder there, and `within` keeps people from leaving that computer |
 | Paths in anything else | Gone, as someone here would open a file of this computer |
+| The folder of a `catalog` | Gone, but the translations in it are read and added as text, see [`LOCALIZATION.md`](../localization/LOCALIZATION.md#apps-on-other-computers) |
 | `?open` and `?launch` with files | The app for them on the other computer, which the helper finds |
 | `?open` with a website or `mailto:` | People are asked, and then it opens here |
 | Its answer to `?paste` | Only the data itself, never a `path`. Lists of files become places |

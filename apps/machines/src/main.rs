@@ -29,7 +29,7 @@ use byo_kit::page::{Page, Parts, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::tr;
-use byo_kit::{context, folders, routes, uri};
+use byo_kit::{context, folders, help, routes, uri};
 use serde_json::{Value, json};
 
 use crate::disk::Info;
@@ -242,6 +242,8 @@ struct App {
     peek: Option<Instant>,
     /// Someone else has copied text, with the clipboard that has it.
     text_here: Option<String>,
+    /// Who opens pages of help
+    opener: Option<String>,
     /// Text that we have copied
     copied: Copied,
     /// A machine has copied text, with our clipboard for it.
@@ -301,7 +303,7 @@ fn usual_place() -> PathBuf {
 impl App {
     fn new(out: SharedOut, wishes: Sender<Wish>) -> Self {
         out.batch(|em| {
-            em.observe("clipboard")?;
+            em.observe_many(&["clipboard", help::OPENER])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         byo_kit::formats::observe(&out);
@@ -350,6 +352,7 @@ impl App {
             next_peek: now + PEEK,
             peek: None,
             text_here: None,
+            opener: None,
             copied: Copied::default(),
             text_there: None,
             waiting: Vec::new(),
@@ -377,6 +380,17 @@ impl App {
         self.out
             .batch(|em| em.request(kind, self.next, target, props));
         self.next
+    }
+
+    /// Show a page of help. Returns whether that was wanted.
+    fn open_help(&mut self, props: &[Prop]) -> bool {
+        let Some((opener, wish)) = self.opener.clone().zip(help::wanted(props)) else {
+            return false;
+        };
+        self.next += 1;
+        self.out
+            .batch(|em| em.request("open", self.next, &opener, &wish));
+        true
     }
 
     fn complain(&mut self, problem: String) {
@@ -1652,10 +1666,15 @@ impl App {
                     };
                     self.ask_for_file("open-new", tr!("Choose Disc Image"), &filters, "sheet");
                 }
-                _ => return false,
+                _ => return self.open_help(props),
             },
             ("new", "change" | "input") => self.set_draft(name, value),
+            ("set", "change") if name == "ports" => {
+                let ports = get(props, "values").unwrap_or_default();
+                self.set_ports(ports, has(props, "wrong"));
+            }
             ("set", "change") => self.set(name, value, is_on),
+            (_, "press") => return self.open_help(props),
             _ => return false,
         }
         true
@@ -1713,18 +1732,20 @@ impl App {
                 self.edit(|m| m.is_sharp = is_on);
                 self.ask_size();
             }
-            "ports" => {
-                let words = value.split([',', ' ']).filter(|w| !w.is_empty());
-                match words.map(Port::parse).collect::<Option<Vec<_>>>() {
-                    Some(ports) if is_each_once(&ports) => self.edit(|m| m.ports = ports),
-                    Some(_) => self.complain(
-                        tr!("Each port of this computer can only be used once.").to_owned(),
-                    ),
-                    None => self.complain(tr!(
-                        "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”.",
-                        text = cut(value, 100)
-                    )),
-                }
+            _ => {}
+        }
+    }
+
+    /// A line for each. Those that are wrong are red in the field, and nothing is saved until they are right.
+    fn set_ports(&mut self, lines: &str, is_wrong: bool) {
+        let ports: Option<Vec<_>> = lines.lines().map(Port::parse).collect();
+        match ports {
+            Some(ports) if !is_wrong && is_each_once(&ports) => {
+                self.problem.clear();
+                self.edit(|m| m.ports = ports);
+            }
+            Some(_) if !is_wrong => {
+                self.complain(tr!("Each port of this computer can only be used once.").to_owned());
             }
             _ => {}
         }
@@ -1760,6 +1781,12 @@ impl App {
             } if kind.as_str() == "release" => {
                 let frame = number(&props, "frame").unwrap_or(0.0) as u64;
                 self.released(local(&target), frame);
+            }
+            Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
+                if kind == help::OPENER =>
+            {
+                help::hear(&mut self.opener, &command);
+                self.draw();
             }
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.someone_copied(&id, &props);

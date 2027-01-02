@@ -24,6 +24,7 @@ use crate::pty::Output;
 use crate::rpc;
 use crate::session::{Setting, Talk};
 use crate::store::{Chosen, Known, Store};
+use crate::tools::{Change, Grant, Order, Servers};
 use crate::words;
 
 const APP: &str = "org.byo.Agents";
@@ -85,6 +86,13 @@ pub(crate) struct Chat {
     pub rules: BTreeSet<String>,
     /// A command that someone has just allowed
     pub approved: Option<String>,
+    /// What our tools know it by, and may do for it, have changed and drawn
+    pub token: String,
+    /// The end of the names of our servers in it, see `Engine::servers_for`
+    pub mark: String,
+    pub grants: Vec<Grant>,
+    pub changes: Vec<Change>,
+    pub has_drawings: bool,
 }
 
 fn milliseconds() -> i64 {
@@ -96,7 +104,7 @@ pub(crate) fn seconds() -> i64 {
 }
 
 impl Chat {
-    fn new(agent: String, folder: PathBuf, session: Option<String>) -> Self {
+    pub(crate) fn new(agent: String, folder: PathBuf, session: Option<String>) -> Self {
         Self {
             agent,
             folder,
@@ -116,6 +124,11 @@ impl Chat {
             sent: None,
             rules: BTreeSet::new(),
             approved: None,
+            token: String::new(),
+            mark: String::new(),
+            grants: Vec::new(),
+            changes: Vec::new(),
+            has_drawings: false,
         }
     }
 
@@ -151,6 +164,9 @@ impl Chat {
             offers: self.talk.offers.clone(),
             knobs: self.talk.knobs.clone(),
             usage: self.talk.usage.clone(),
+            grants: self.grants.clone(),
+            changes: self.changes.clone(),
+            has_drawings: self.has_drawings,
         }
     }
 }
@@ -209,6 +225,9 @@ pub struct Engine {
     notes: BTreeSet<(&'static str, u64)>,
     is_unsaved: bool,
     saved: Instant,
+    /// What agents get to do something on this computer, and what people want of that
+    pub(crate) servers: Option<Servers>,
+    pub(crate) orders: Vec<Order>,
 }
 
 impl Engine {
@@ -240,6 +259,8 @@ impl Engine {
             notes: BTreeSet::new(),
             is_unsaved: false,
             saved: Instant::now(),
+            servers: None,
+            orders: Vec::new(),
         };
         let mut stopped = Vec::new();
         for known in known {
@@ -408,6 +429,13 @@ impl Engine {
             Wish::Resize(number, cols, rows) => self.resize(number, cols, rows),
             Wish::SignOut(link) => self.sign_out(link),
             Wish::Agents(own) => self.set_agents(own),
+            Wish::Revoke(key, access) => {
+                if let Some(chat) = self.chats.get_mut(&key) {
+                    chat.grants.retain(|g| g.access != access);
+                }
+            }
+            Wish::Undo(key, change) => self.orders.push(Order::Undo(key, change)),
+            Wish::ClearDrawings(key) => self.orders.push(Order::Clear(key)),
         }
         self.show();
     }
@@ -603,6 +631,7 @@ impl Engine {
         if !self.is_watched {
             self.rest();
         }
+        self.tidy_tools();
         let ended = self.terminals.iter().filter(|(_, t)| t.is_over());
         let ended: Vec<u64> = ended.map(|(number, _)| *number).collect();
         for number in &ended[..ended.len().saturating_sub(MOST_TERMINALS)] {

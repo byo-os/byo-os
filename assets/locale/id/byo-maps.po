@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Langkah Sebelumnya"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Lokasi Saat Ini"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Otomatis"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Peta"
 
@@ -279,11 +279,11 @@ msgstr "Server mengirim respons yang tidak valid"
 msgid "Your places can’t be saved"
 msgstr "Tempat Anda tidak dapat disimpan"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Lalu {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Mencari lokasi Anda…"
 

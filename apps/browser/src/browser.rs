@@ -23,6 +23,7 @@ use byo_kit::share;
 use byo_kit::tr;
 use byo_web_app::fetch::Found;
 use byo_web_app::store::Store;
+use byo_webview::contents;
 use byo_webview::url::Url;
 use byo_webview::words::{Do, Here, Words};
 
@@ -31,6 +32,7 @@ use crate::bridge::{News, Said, What};
 use crate::downloads::{Downloads, Wish};
 use crate::exchange::{self, Item};
 use crate::hub::Engine;
+use crate::over::{self, Want};
 use crate::places::{Mark, Open, Places, Tabs, Visited};
 use crate::swipe::{self, Side, Style};
 use crate::tab::{HISTORY, Installing, Tab};
@@ -228,6 +230,7 @@ impl Browser {
         byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&[
+                "screen",
                 "appearance",
                 "theme",
                 "skin",
@@ -416,6 +419,7 @@ impl Browser {
         self.crashes.push(now);
         for tab in self.tabs.values_mut() {
             tab.view = None;
+            tab.over.leave();
             (tab.past, tab.feel) = Default::default();
             tab.asks.clear();
             tab.is_loading = false;
@@ -435,8 +439,9 @@ impl Browser {
         for id in std::mem::take(&mut self.notes).into_keys() {
             page.remove("notification", &format!("note-{id}"));
         }
-        for t in self.tabs.keys() {
+        for (t, tab) in &mut self.tabs {
             page.patch("view", &format!("page-{t}"), &[Prop::remove("keep-awake")]);
+            tab.draw_over(*t, &mut page);
         }
         page.send(&self.out);
         let fronts: Vec<u64> = self.windows.iter().map(|(_, w)| w.active).collect();
@@ -734,14 +739,19 @@ impl Browser {
         );
     }
 
-    fn fit(&self, t: u64) {
+    fn fit(&mut self, t: u64) {
         let Some(window) = self.tabs.get(&t).and_then(|tab| self.at(tab.window)) else {
             return;
         };
-        let own = self.tabs.get(&t).and_then(|tab| tab.space);
-        let (space, ratio) = own.unwrap_or((window.space, window.ratio));
+        let usual = (window.space, window.ratio);
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        let (space, ratio) = tab.space.unwrap_or(usual);
+        tab.over.fit(space, tab.times());
+        let bars = tab.over.taken();
         let side = |side: f64| (side * ratio).round() as i32;
-        let (width, height) = (side(space.0), side(space.1));
+        let (width, height) = (side(space.0 - bars.0), side(space.1 - bars.1));
         if width > 0 && height > 0 {
             self.view(t, "view_set_viewport", record! { size: record! { width: width, height: height }, device_pixel_ratio: ratio });
         }
@@ -784,6 +794,7 @@ impl Browser {
         if let Some(state) = state {
             tab.learn(state);
         }
+        tab.over.wear(&self.look);
         self.view(
             t,
             "view_set_presents_from_cpu_memory",
@@ -862,9 +873,10 @@ impl Browser {
     }
 
     fn drop_tab(&mut self, t: u64) {
-        let Some(tab) = self.tabs.remove(&t) else {
+        let Some(mut tab) = self.tabs.remove(&t) else {
             return;
         };
+        self.page(|page| tab.over.remove(page));
         self.words.close(t);
         if let Some(view) = tab.view {
             self.tell("destroy_view", record! { view_id: view });
@@ -1369,6 +1381,11 @@ impl Browser {
             self.focus_page(t, seat);
             return true;
         }
+        if name == "deselect" {
+            let want = self.tabs.get_mut(&t).and_then(|tab| tab.over.deselect());
+            self.carry(t, want.into_iter().collect());
+            return true;
+        }
         let (message, values) = match name {
             "back" => ("view_traverse_the_history_by_delta", record! { delta: -1 }),
             "forward" => ("view_traverse_the_history_by_delta", record! { delta: 1 }),
@@ -1514,7 +1531,24 @@ impl Browser {
     }
 
     /// A script of ours in a page says something, see `bridge.rs`. Here, that is only that it wants to be installed.
+    /// Or `sight.js` says where something is in a page.
     pub fn script_says(&mut self, news: News) {
+        if let News::Seen(seen) = news {
+            let tab = self.tab_of(seen.view);
+            if let Some((t, tab)) = tab.and_then(|t| Some((t, self.tabs.get_mut(&t)?))) {
+                let wants = tab.over.hear(seen.port, seen.what);
+                self.carry(t, wants);
+            }
+            return;
+        }
+        if news == News::Gone {
+            for t in self.tabs.keys().copied().collect::<Vec<_>>() {
+                if let Some(tab) = self.tabs.get_mut(&t) {
+                    tab.over.leave();
+                }
+                self.carry(t, vec![Want::Fit]);
+            }
+        }
         let installing = self.tabs.values_mut();
         let mut installing = installing.filter_map(|tab| tab.installing.as_mut());
         match news {
@@ -1536,7 +1570,7 @@ impl Browser {
                     installing.port = Some(said.port);
                 }
             }
-            News::Said(_) => {}
+            News::Said(_) | News::Seen(_) => {}
         }
     }
 
@@ -1977,6 +2011,14 @@ impl Browser {
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let seat = seat.as_str();
         let value = get(props, "value").unwrap_or_default();
+        if let Some((t, part)) = over::part(id) {
+            let Some(tab) = self.tabs.get_mut(&t) else {
+                return handled(false);
+            };
+            let (wants, answer) = tab.over.event(part, kind, props);
+            self.carry(t, wants);
+            return answer;
+        }
         match self.settings.event(kind, id, props, &self.out) {
             Heard::Nothing => {}
             Heard::Window => return handled(true),
@@ -2059,7 +2101,13 @@ impl Browser {
                 false
             }
             ("address", "input") => {
+                let shown = self.front(n).and_then(|t| self.tabs.get(&t));
+                let shown = shown.map(draw::shown_address).unwrap_or_default();
                 if let Some(window) = self.window(n) {
+                    // The field takes another value for a new text, and would lose what was typed.
+                    if window.typed.is_none() {
+                        window.address = shown;
+                    }
                     window.typed = Some(value.to_owned());
                     window.is_addressing = true;
                 }
@@ -2484,6 +2532,11 @@ impl Browser {
         }
         let before = std::mem::replace(&mut self.worn, self.look.clone());
         self.show_look();
+        for t in self.tabs.keys().copied().collect::<Vec<_>>() {
+            let tab = self.tabs.get_mut(&t);
+            let wants = tab.map(|tab| tab.over.wear(&self.look)).unwrap_or_default();
+            self.carry(t, wants);
+        }
         let sheet = self.look.sheet();
         let engine = self.engine.as_ref();
         if sheet == before.sheet() || !engine.is_some_and(|engine| engine.set_sheet(&sheet)) {
@@ -2548,6 +2601,9 @@ impl Browser {
     }
 
     pub fn command(&mut self, command: Command) {
+        if byo_kit::device::learn_screen(&command) {
+            return;
+        }
         match command {
             Command::Message {
                 kind,
@@ -2586,6 +2642,9 @@ impl Browser {
                 if let ("text-context", Some(("page", t))) = (kind.as_str(), split(&target)) {
                     return self.text_context(t, seq, get(&props, "seat").unwrap_or_default());
                 }
+                if let ("page-contents", Some(("page", t))) = (kind.as_str(), split(&target)) {
+                    return self.page_contents(t, seq, &props);
+                }
                 let answer = match (kind.as_str(), split(&target)) {
                     ("paste", _) => match self.copies.iter().find(|c| c.id == target) {
                         Some(copy) => exchange::paste(&copy.items, &props),
@@ -2616,6 +2675,21 @@ impl Browser {
                 _ => {}
             },
             _ => {}
+        }
+    }
+
+    /// What is written on a page, for those that can't see it. The engine answers, see `contents.rs` of `byo-webview`.
+    fn page_contents(&mut self, t: u64, seq: u64, props: &[Prop]) {
+        let node = get(props, "node").and_then(|n| n.parse().ok());
+        let Some(tab) = self.tabs.get_mut(&t).filter(|t| t.view.is_some()) else {
+            let error = [val("error", "unhandled")];
+            return self
+                .out
+                .batch(|em| em.response("page-contents", seq, &error));
+        };
+        tab.readers.push((seq, node));
+        for (name, values) in contents::questions(node, has(props, "reveal")) {
+            self.view(t, name, values);
         }
     }
 

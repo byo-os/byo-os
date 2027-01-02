@@ -330,6 +330,7 @@ msgstr[0] "{count} روز باقی مانده"
 msgstr[1] "{count} روز باقی مانده"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Contacts"
 msgstr "مخاطبان"
 
@@ -339,14 +340,17 @@ msgid "Events"
 msgstr "رویدادها"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Reminders"
 msgstr "یادآورها"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Mail"
 msgstr "ایمیل"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Messages"
 msgstr "پیام‌ها"
 
@@ -422,6 +426,126 @@ msgstr "نسخهٔ {version}، بر پایهٔ {base}"
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
 msgstr "بر پایهٔ {base}"
+
+#: libs/kit/src/permissions.rs
+msgid "Screen recording"
+msgstr "ضبط صفحه"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "می‌تواند همهٔ صفحهٔ شما، از جمله برنامه‌های دیگر را ببیند."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Control other apps"
+msgstr "کنترل برنامه‌های دیگر"
+
+#: libs/kit/src/permissions.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "می‌تواند به جای شما در برنامه‌های دیگر تایپ و کلیک کند."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Scanning codes"
+msgstr "پویش کدها"
+
+#: libs/kit/src/permissions.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "می‌تواند دوربین را برای خواندن کدهای QR روشن کند. متن کدها را دریافت می‌کند، اما تصویری دریافت نمی‌کند."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everyone in your address books."
+msgstr "می‌تواند همهٔ افراد دفترهای نشانی شما را بخواند و تغییر دهد."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "می‌تواند همهٔ ایمیل‌های شما را بخواند و به نام شما ایمیل بفرستد."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "می‌تواند همهٔ پیام‌های شما را بخواند و به نام شما پیام بفرستد."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your reminders."
+msgstr "می‌تواند همهٔ یادآورهای شما را بخواند و تغییر دهد."
+
+#: libs/kit/src/permissions.rs
+msgid "Calendars"
+msgstr "تقویم‌ها"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your events."
+msgstr "می‌تواند همهٔ رویدادهای شما را بخواند و تغییر دهد."
+
+#: libs/kit/src/permissions.rs
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "ابزارهای نگارش"
+
+#: libs/kit/src/permissions.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "می‌تواند بازنویسی، ترجمه و خلاصه کردن متن را به ارائه‌دهنده‌ای که در تنظیمات انتخاب کرده‌اید بسپارد."
+
+#: libs/kit/src/permissions.rs
+msgid "Passwords"
+msgstr "گذرواژه‌ها"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "می‌تواند همهٔ گذرواژه‌های شما را تا وقتی قفلشان باز است بخواند."
+
+#: libs/kit/src/permissions.rs
+msgid "It can show notifications while you use other apps."
+msgstr "می‌تواند هنگام استفادهٔ شما از برنامه‌های دیگر اعلان نمایش دهد."
+
+#: libs/kit/src/permissions.rs
+msgid "Global keyboard shortcuts"
+msgstr "میان‌برهای سراسری صفحه‌کلید"
+
+#: libs/kit/src/permissions.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "می‌تواند هنگام استفادهٔ شما از برنامه‌های دیگر به کلیدهای معینی واکنش نشان دهد."
+
+#: libs/kit/src/permissions.rs
+msgid "Clipboard"
+msgstr "بریده‌دان"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "می‌تواند آنچه را رونوشت گرفته‌اید بخواند، حتی اگر آن را نچسبانید."
+
+#: libs/kit/src/permissions.rs
+msgid "Nearby networks and devices"
+msgstr "شبکه‌ها و دستگاه‌های نزدیک"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "می‌تواند نام آن‌ها را ببیند، که ممکن است مکان شما را آشکار کند."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "When widgets are visible"
+msgstr "زمان دیده شدن ابزارک‌ها"
+
+#: libs/kit/src/permissions.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "ابزارک‌های آن به‌محض اینکه آن‌ها را ببینید به‌روز می‌شوند. برنامه متوجه می‌شود چه زمانی به آن‌ها نگاه می‌کنید."
+
+#: libs/kit/src/permissions.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "می‌تواند همه‌چیز را در پوشهٔ خانهٔ شما و روی دیسک‌های دیگر بخواند و تغییر دهد."
+
+#: libs/kit/src/permissions.rs
+msgid "Internet and local network"
+msgstr "اینترنت و شبکهٔ محلی"
+
+#: libs/kit/src/permissions.rs
+msgid "It can send any data it has access to over the network."
+msgstr "می‌تواند هر داده‌ای را که به آن دسترسی دارد از طریق شبکه بفرستد."
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"
@@ -501,10 +625,6 @@ msgstr "باز کردن در ترجمه"
 msgctxt "button"
 msgid "Translate"
 msgstr "ترجمه"
-
-#: libs/kit/src/text_tools.rs
-msgid "Writing Tools"
-msgstr "ابزارهای نگارش"
 
 #: libs/kit/src/text_tools.rs
 msgid "Stop Speaking"

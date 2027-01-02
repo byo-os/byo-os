@@ -11,6 +11,7 @@ use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use bevy::camera::RenderTarget;
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
 use bevy::ui::{CalculatedClip, ComputedStackIndex, UiGlobalTransform};
@@ -52,6 +53,8 @@ pub struct AloneRequest {
     pub seq: u64,
     /// Without the shadow
     pub is_bare: bool,
+    /// Views that are black in it
+    pub without: Vec<String>,
     pub step: Step,
 }
 
@@ -100,7 +103,7 @@ pub fn take_alone(
     mut requests: ResMut<AloneRequests>,
     ids: Res<IdMap>,
     nodes: Query<AloneNode>,
-    origins: Query<&GroupOrigin>,
+    cameras: Query<(&GroupOrigin, &RenderTarget)>,
     display: Res<Scale>,
     secrets: Secrets,
     drawn: Res<Drawn>,
@@ -149,7 +152,10 @@ pub fn take_alone(
         (Step::HasTexture(since), Some(_)) if drawn.last <= since => return,
         (Step::HasTexture(_), Some(group)) => group,
     };
-    let origin = origins.get(group.camera).map_or(Vec2::ZERO, |o| o.0);
+    let Ok((origin, target)) = cameras.get(group.camera) else {
+        request.step = Step::New;
+        return;
+    };
     let radius = node.border_radius;
     let frame = Frame {
         node: aabb(transform, node.size() / 2.0),
@@ -162,17 +168,21 @@ pub fn take_alone(
         shadow: effects.drop_shadow,
         is_bare: request.is_bare,
     };
+    let hidden: Vec<Entity> = { request.without.iter() }
+        .filter_map(|id| ids.get_entity(id))
+        .collect();
     let part = Part {
         seq: request.seq,
         area: Rect::new(0.0, 0.0, 1e6, 1e6),
         has_pointer: false,
-        secrets: secrets.rects(Some(entity)),
+        secrets: secrets.rects_with(Some(entity), &hidden),
         alone: Some(frame),
         spot: None,
     };
-    let parts = Parts::new(vec![part], None, origin, display.drawn);
+    let parts = Parts::new(vec![part], None, origin.0, display.drawn);
     commands
-        .spawn((Screenshot::image(group.image.clone()), parts))
+        // That of the camera, as Bevy only takes a picture of what has the same handle and scale. Otherwise, it is empty.
+        .spawn((Screenshot(target.clone()), parts))
         .observe(crate::screenshot::answer);
     // It has its texture until the next frame.
     commands.entity(entity).remove::<Alone>();
@@ -207,10 +217,17 @@ impl Secrets<'_, '_> {
     /// Where such fields can be seen, in the pixels that are drawn. If the picture is only of
     /// what is `inside` something, others aren't in front of them.
     pub fn rects(&self, inside: Option<Entity>) -> Vec<Rect> {
+        self.rects_with(inside, &[])
+    }
+
+    /// The same, with more that the picture shouldn't show
+    pub fn rects_with(&self, inside: Option<Entity>, hidden: &[Entity]) -> Vec<Rect> {
         let mut found = Vec::new();
         for (entity, props) in &self.fields {
             let is_secret = props.input_purpose.as_deref() == Some("password");
-            if !is_secret || inside.is_some_and(|i| !self.is_in(entity, i)) {
+            if !(is_secret || hidden.contains(&entity))
+                || inside.is_some_and(|i| !self.is_in(entity, i))
+            {
                 continue;
             }
             let Ok((_, node, transform, visible, index, clip, _)) = self.nodes.get(entity) else {

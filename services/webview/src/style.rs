@@ -28,6 +28,7 @@ pub struct Theme {
     /// The classes of each skin
     skins: Props,
     has_bars: bool,
+    has_left_bars: bool,
     /// Pages stop at their ends.
     stops: bool,
     is_calm: bool,
@@ -69,6 +70,7 @@ impl Theme {
                     _ => Some(false),
                 };
                 self.has_bars = is("scroll-bars", "always").unwrap_or(self.has_bars);
+                self.has_left_bars = is("scroll-bar-side", "left").unwrap_or(self.has_left_bars);
                 // The engine can only bounce, or stop. A light isn't something that moves.
                 let stops = is("overscroll", "off")
                     .zip(is("overscroll", "glow"))
@@ -96,6 +98,11 @@ impl Theme {
     /// Scroll bars are always there, not only while something moves.
     pub fn has_bars(&self) -> bool {
         self.has_bars
+    }
+
+    /// Those that go up and down are at the left.
+    pub fn has_left_bars(&self) -> bool {
+        self.has_left_bars
     }
 
     /// Nothing goes further than its ends, and springs back.

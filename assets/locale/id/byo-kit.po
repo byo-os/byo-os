@@ -318,6 +318,7 @@ msgid_plural "{count} days remaining"
 msgstr[0] "{count} hari lagi"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Contacts"
 msgstr "Kontak"
 
@@ -327,14 +328,17 @@ msgid "Events"
 msgstr "Acara"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Reminders"
 msgstr "Pengingat"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Mail"
 msgstr "Email"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Messages"
 msgstr "Pesan"
 
@@ -410,6 +414,126 @@ msgstr "Versi {version}, berbasis {base}"
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
 msgstr "Berbasis {base}"
+
+#: libs/kit/src/permissions.rs
+msgid "Screen recording"
+msgstr "Rekaman layar"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "Aplikasi ini dapat melihat semua yang ada di layar Anda, termasuk aplikasi lain."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Control other apps"
+msgstr "Mengendalikan aplikasi lain"
+
+#: libs/kit/src/permissions.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "Aplikasi ini dapat mengetik dan mengklik di aplikasi lain seolah-olah itu Anda."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Scanning codes"
+msgstr "Pemindaian kode"
+
+#: libs/kit/src/permissions.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "Aplikasi ini dapat menyalakan kamera untuk membaca kode QR. Yang diterimanya hanya teks kode, bukan gambar."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everyone in your address books."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua orang di buku alamat Anda."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "Aplikasi ini dapat membaca semua email Anda dan mengirim email atas nama Anda."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "Aplikasi ini dapat membaca semua pesan Anda dan mengirim pesan atas nama Anda."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your reminders."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua pengingat Anda."
+
+#: libs/kit/src/permissions.rs
+msgid "Calendars"
+msgstr "Kalender"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your events."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua acara Anda."
+
+#: libs/kit/src/permissions.rs
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Alat Penulisan"
+
+#: libs/kit/src/permissions.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "Aplikasi ini dapat meminta teks ditulis ulang, diterjemahkan, dan diringkas oleh penyedia yang Anda pilih di Pengaturan."
+
+#: libs/kit/src/permissions.rs
+msgid "Passwords"
+msgstr "Kata Sandi"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "Aplikasi ini dapat membaca semua kata sandi Anda selama tidak terkunci."
+
+#: libs/kit/src/permissions.rs
+msgid "It can show notifications while you use other apps."
+msgstr "Aplikasi ini dapat menampilkan pemberitahuan saat Anda menggunakan aplikasi lain."
+
+#: libs/kit/src/permissions.rs
+msgid "Global keyboard shortcuts"
+msgstr "Pintasan papan ketik global"
+
+#: libs/kit/src/permissions.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "Aplikasi ini dapat merespons tombol tertentu saat Anda menggunakan aplikasi lain."
+
+#: libs/kit/src/permissions.rs
+msgid "Clipboard"
+msgstr "Papan Klip"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "Aplikasi ini dapat membaca apa yang telah Anda salin, meskipun Anda tidak menempelkannya."
+
+#: libs/kit/src/permissions.rs
+msgid "Nearby networks and devices"
+msgstr "Jaringan dan perangkat di sekitar"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "Aplikasi ini dapat melihat namanya, yang dapat mengungkapkan lokasi Anda."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "When widgets are visible"
+msgstr "Saat widget terlihat"
+
+#: libs/kit/src/permissions.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Widgetnya dapat diperbarui begitu Anda melihatnya. Aplikasi ini akan tahu kapan Anda melihatnya."
+
+#: libs/kit/src/permissions.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua yang ada di folder rumah Anda dan di disk lain."
+
+#: libs/kit/src/permissions.rs
+msgid "Internet and local network"
+msgstr "Internet dan jaringan lokal"
+
+#: libs/kit/src/permissions.rs
+msgid "It can send any data it has access to over the network."
+msgstr "Aplikasi ini dapat mengirim data apa pun yang dapat diaksesnya melalui jaringan."
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"
@@ -489,10 +613,6 @@ msgstr "Buka di Terjemahkan"
 msgctxt "button"
 msgid "Translate"
 msgstr "Terjemahkan"
-
-#: libs/kit/src/text_tools.rs
-msgid "Writing Tools"
-msgstr "Alat Penulisan"
 
 #: libs/kit/src/text_tools.rs
 msgid "Stop Speaking"

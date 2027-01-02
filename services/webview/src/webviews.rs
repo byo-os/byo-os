@@ -18,6 +18,7 @@ use byo_kit::objects::local;
 use byo_kit::out::{Image, SharedOut, clean, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::random;
 use byo_kit::tr;
 
 use crate::bridge::{Badge, News, What};
@@ -26,12 +27,14 @@ use crate::exchange::{self, Item};
 use crate::extension::Role;
 use crate::hub::Engine;
 use crate::launch::Launch;
+use crate::over::Want;
 use crate::place::Place;
+use crate::sight::Sight;
 use crate::theme::Look;
 use crate::view::{Settings, Trouble, View};
 use crate::wire::Value;
 use crate::words::{Do, Here, Words};
-use crate::{address, extension, frames, html, record, theme};
+use crate::{address, contents, extension, frames, html, record, theme};
 
 /// How long an engine stays that nobody needs any more
 const REST: Duration = Duration::from_secs(20);
@@ -42,14 +45,38 @@ const LIKELY: (f64, f64) = (1000.0, 700.0);
 /// How large the icon of a page is at most, in pixels
 const ICON: u32 = 64;
 
-const MESSAGES: [&str; 23] = [
-    "load", "reload", "stop", "back", "forward", "zoom", "find", "undo", "redo", "cut", "copy",
-    "paste", "select", "mute", "download", "close", "focus", "forget", "again", "previous", "next",
-    "find-end", "launch",
+const MESSAGES: [&str; 24] = [
+    "load",
+    "reload",
+    "stop",
+    "back",
+    "forward",
+    "zoom",
+    "find",
+    "undo",
+    "redo",
+    "cut",
+    "copy",
+    "paste",
+    "select",
+    "mute",
+    "download",
+    "close",
+    "focus",
+    "forget",
+    "again",
+    "previous",
+    "next",
+    "find-end",
+    "launch",
+    "scroll-to",
 ];
 
 /// What an address given by an app can begin with. Files aren't among them, as an app may not be allowed to read those.
 const SCHEMES: [&str; 4] = ["http:", "https:", "about:", "data:"];
+
+/// Which of the kinds of `URL::Host` in the schema is a name
+const HOST_NAME: usize = 2;
 
 pub type Boxed = Box<dyn Engine + Send>;
 
@@ -203,6 +230,28 @@ fn is_allowed(url: &str) -> bool {
     SCHEMES.iter().any(is)
 }
 
+/// A page that an app has made, as something to open. The engine only runs our extension in pages that come from a host, which
+/// those of `view_load_html` don't. So it is one that there never is, and another one each time, which makes it as
+/// separate from all other pages as no host at all. With `http`, it gets nothing that only safe websites have.
+fn own_page(html: &str) -> Value {
+    let host = format!("{}.invalid", random::id());
+    let from = record! {
+        scheme: Some("http"),
+        host: Value::Variant(HOST_NAME, Box::new(host.into())),
+    };
+    record! {
+        url: "about:srcdoc",
+        document_resource: Value::Variant(1, Box::new(html.into())),
+        history_handling: "replace",
+        navigation_id: random::id(),
+        initial_insertion: "No",
+        csp_navigation_type: "Other",
+        source_snapshot_params: record! { allows_downloading: true },
+        initiator_origin_snapshot: Value::Variant(0, Box::new(from)),
+        initiator_base_url_snapshot: "about:blank",
+    }
+}
+
 fn handled(is: bool) -> Vec<Prop> {
     vec![val("handled", is.to_string())]
 }
@@ -214,6 +263,7 @@ impl WebViews {
         out.batch(|em| {
             em.claim("web-view")?;
             em.observe_many(&[
+                "screen",
                 "appearance",
                 "theme",
                 "skin",
@@ -617,6 +667,7 @@ impl WebViews {
         };
         view.view = None;
         view.port = None;
+        view.over.leave();
         view.is_loading = false;
         (view.is_awake, view.is_audible) = (false, false);
         view.asks.clear();
@@ -796,7 +847,8 @@ impl WebViews {
             space => space,
         };
         let side = |side: f64| (side * view.ratio).round() as i32;
-        let (width, height) = (side(space.0), side(space.1));
+        let bars = view.over.taken();
+        let (width, height) = (side(space.0 - bars.0), side(space.1 - bars.1));
         if width > 0 && height > 0 {
             let size = record! { width: width, height: height };
             let values = record! { size: size, device_pixel_ratio: view.ratio };
@@ -841,8 +893,13 @@ impl WebViews {
                 }
             }
             Some(text) => {
-                let page = Value::Bytes(text.clone().into_bytes());
-                self.view(n, "view_load_html", record! { html: page });
+                let navigation = own_page(text);
+                view.over.begin_page();
+                self.view(
+                    n,
+                    "view_load_navigation",
+                    record! { navigation: navigation },
+                );
             }
             None => {
                 // After a crash of the engine, or ours, it goes on where it was.
@@ -893,6 +950,7 @@ impl WebViews {
             return;
         };
         view.fingers.is_phone = byo_kit::device::says_phone(props);
+        view.over.wear(&self.look);
         let mut page = Page::new(());
         view.expand(&mut page);
         self.out
@@ -1005,7 +1063,10 @@ impl WebViews {
         self.release_navigations(n);
         self.leave(n);
         self.words.close(n);
-        let view = self.views.remove(&n);
+        let mut view = self.views.remove(&n);
+        if let Some(view) = &mut view {
+            self.page(|page| view.over.remove(page));
+        }
         let has_focus = view.as_ref().is_some_and(|v| v.seat.is_some());
         let has_dialog = view.is_some_and(|v| v.has_dialog);
         self.page(|page| {
@@ -1040,7 +1101,7 @@ impl WebViews {
     // What apps say
 
     fn message(&mut self, kind: &str, id: &str, props: &[Prop]) {
-        let Some(view) = self.views.values().find(|v| v.id == id) else {
+        let Some(view) = self.views.values_mut().find(|v| v.id == id) else {
             return;
         };
         let (n, seat) = (view.n, get(props, "seat").unwrap_or_default());
@@ -1106,6 +1167,13 @@ impl WebViews {
                 Some(_) => ("view_request_close", record! {}),
                 None => return self.tell_app(n, "close", &[]),
             },
+            "scroll-to" => {
+                let want = view.over.scroll_to(
+                    [number(props, "x"), number(props, "y")],
+                    get(props, "to").unwrap_or_default(),
+                );
+                return self.carry(n, want.into_iter().collect());
+            }
             "focus" => {
                 let seat = seat.to_owned();
                 return self.focus(n, &seat);
@@ -1211,9 +1279,28 @@ impl WebViews {
         let (number, place) = (hub.number, hub.place.clone());
         let said = match news {
             News::Said(said) => said,
+            News::Seen(seen) => {
+                if let Some(n) = self.view_of(number, seen.view)
+                    && let Some(view) = self.views.get_mut(&n)
+                {
+                    let is_scroll = matches!(seen.what, Sight::Scroll(_));
+                    let wants = view.over.hear(seen.port, seen.what);
+                    let props = is_scroll.then(|| view.over.scrolled()).flatten();
+                    self.carry(n, wants);
+                    if let Some(props) = props {
+                        self.offer(n, "scroll", &props);
+                    }
+                }
+                return;
+            }
             News::Gone => {
-                let views = self.views.values_mut().filter(|v| v.place == place);
-                views.for_each(|v| (v.port, v.places) = (None, None));
+                for n in self.views_of(&place) {
+                    if let Some(view) = self.views.get_mut(&n) {
+                        (view.port, view.places) = (None, None);
+                        view.over.leave();
+                        self.carry(n, vec![Want::Fit]);
+                    }
+                }
                 return;
             }
         };
@@ -1261,6 +1348,9 @@ impl WebViews {
     }
 
     pub fn command(&mut self, command: Command) {
+        if byo_kit::device::learn_screen(&command) {
+            return;
+        }
         match command {
             Command::Request {
                 kind: RequestKind::Expand,
@@ -1281,6 +1371,9 @@ impl WebViews {
                 let own = local(&target);
                 if let ("text-context", Some(("page", n))) = (kind.as_str(), split(own)) {
                     return self.text_context(n, seq, get(&props, "seat").unwrap_or_default());
+                }
+                if let ("page-contents", Some(("page", n))) = (kind.as_str(), split(own)) {
+                    return self.page_contents(n, seq, &props);
                 }
                 let answer = match (kind.as_str(), split(own)) {
                     ("forget", _) => self.forget(&target),
@@ -1443,6 +1536,12 @@ impl WebViews {
         }
         let before = std::mem::replace(&mut self.worn, self.look.clone());
         self.show_look();
+        let all: Vec<u64> = self.views.keys().copied().collect();
+        for n in all {
+            let view = self.views.get_mut(&n);
+            let wants = view.map(|v| v.over.wear(&self.look)).unwrap_or_default();
+            self.carry(n, wants);
+        }
         let sheet = self.look.sheet();
         if sheet == before.sheet() {
             return;
@@ -1527,6 +1626,11 @@ impl WebViews {
         let Some(about) = about else {
             return false;
         };
+        if name == "deselect" {
+            let want = self.views.get_mut(&n).and_then(|v| v.over.deselect());
+            self.carry(n, want.into_iter().collect());
+            return true;
+        }
         if name == "search" {
             let url = address::search(&self.search, &about.get("selected_text").text());
             self.open_outside(&[val("url", url)], None);
@@ -1536,7 +1640,8 @@ impl WebViews {
             return true;
         }
         let link = about.get("link_navigation").get("url").text();
-        let link = html::link_of(&link).unwrap_or(link);
+        let meant = self.views.get(&n).and_then(|view| view.link_of(&link));
+        let link = meant.unwrap_or(link);
         let thing = about.get("navigation").get("url").text();
         let save = |url: String, kind: Option<String>| record! { url: url, prompt_for_path: true, image_mime_type: kind };
         let (message, values) = match name {
@@ -1569,6 +1674,35 @@ impl WebViews {
         };
         self.view(n, message, values);
         true
+    }
+
+    /// What someone has done with what is on top of a page, and how that looks now
+    fn carry(&mut self, n: u64, wants: Vec<Want>) {
+        for want in wants {
+            match want {
+                Want::Tell(port, message) => {
+                    let engine = self.hub_of(n).and_then(|h| h.engine.as_ref());
+                    if let Some(engine) = engine {
+                        engine.tell_page(port, &message);
+                    }
+                }
+                Want::Steps(steps) => {
+                    for step in steps {
+                        self.mouse_event(n, step.kind, &step.props, step.count);
+                    }
+                }
+                Want::Edit(name) => {
+                    self.edit(n, name, "");
+                }
+                Want::Fit => self.fit(n),
+                Want::Menu => self.show_context(n),
+            }
+        }
+        if let Some(view) = self.views.get_mut(&n) {
+            let mut page = Page::new(());
+            view.update_over(&mut page);
+            page.send(&self.out);
+        }
     }
 
     /// Something was chosen in the standard Edit menu. Returns whether that is known.
@@ -1681,6 +1815,27 @@ impl WebViews {
         }
     }
 
+    /// The engine is asked for all that is on a page, also if someone only wants one thing of it. With `reveal`, the page
+    /// scrolls to that before.
+    fn page_contents(&mut self, n: u64, seq: u64, props: &[Prop]) {
+        let node = get(props, "node").and_then(|n| n.parse::<i64>().ok());
+        let is_there = self.hub_of(n).is_some();
+        let Some(view) = self
+            .views
+            .get_mut(&n)
+            .filter(|v| is_there && v.view.is_some())
+        else {
+            let error = [val("error", "unhandled")];
+            return self
+                .out
+                .batch(|em| em.response("page-contents", seq, &error));
+        };
+        view.readers.push((seq, node));
+        for (name, values) in contents::questions(node, has(props, "reveal")) {
+            self.view(n, name, values);
+        }
+    }
+
     /// What is around the caret, for input methods, and what is selected, for dictionaries
     fn text_context(&mut self, n: u64, seq: u64, seat: &str) {
         if let Some(view) = self.views.get_mut(&n) {
@@ -1749,6 +1904,11 @@ fn menu(view: &View, request: &Value) -> Vec<Vec<(&'static str, &'static str)>> 
         ]);
     } else if !selected.trim().is_empty() {
         groups.push(vec![("copy", tr!("Copy"))]);
+    }
+    if view.over.has_some()
+        && let Some(edit) = (groups.iter_mut()).find(|g| g.iter().any(|(name, _)| *name == "copy"))
+    {
+        edit.push(("deselect", tr!("Deselect")));
     }
     groups.retain(|group: &Vec<_>| !group.is_empty());
     if groups.is_empty() {

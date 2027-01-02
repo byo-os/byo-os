@@ -101,6 +101,8 @@ rules = [
   # This is for one's own objects, too, as it has what others show there. It can go to a view in
   # something of any type.
   "deny  ask     *?screenshot",
+  # What is on a page in a browser
+  "deny  ask     *?page-contents",
   # Not a request, but `$view(…)` in a `background-image`: what a view of someone else looks like
   "deny  ask     *?picture",
   # The same, but only a few pixels, or one that someone chooses
@@ -280,11 +282,11 @@ rules = [
 # Controllers of games: says what is pressed on them, and goes through everything else with them
 [profile.controllers]
 rules = [
-  "allow make    game-controller,controller-system,keyboard,screen-inset,on-top",
+  "allow make    game-controller,controller-system,keyboard,pointer,screen-inset,on-top",
   "allow event   game-controls!*",
   "allow handle  game-controls?rumble",
   "allow handle  controller-system?hold,leave",
-  # It moves the mouse for games that only know that.
+  # It moves the mouse. The controller on the screen has a pointer of its own.
   "allow ask     pointer?point,press,release,scroll to compositor",
   "allow ask     @shown?measure",
 ]
@@ -384,6 +386,20 @@ rules = [
 # Shows the sessions of agents and says what they should do. Only `byo-agents` has it.
 [profile.agent-sessions]
 rules = ["allow observe agent-sessions", "allow ask agent-sessions?*"]
+
+# Has agents see and use apps, once someone has allowed it for each, see “Tools for agents” in services/assistant/ASSISTANT.md.
+# What has passwords, and what people decide about programs with, is never there for it, whatever they have allowed.
+[profile.computer-use]
+rules = [
+  "allow observe @shown",
+  "allow ask     *?screenshot",
+  "allow ask     view?page-contents",
+  "allow ask     @shown?measure,reveal",
+  "allow make    seat,keyboard,pointer",
+  "deny  observe * to app-byo-keyring*,app-byo-agents*,app-byo-rules*,app-byo-config-editor*,passwords,permissions,lock,rules,elevation,network-firewall",
+  # Whether the app for sessions is there
+  "allow observe app",
+]
 
 # Changes which dictionaries words are looked up in, see services/dictionary/DICTIONARY.md
 [profile.dictionaries]
@@ -701,12 +717,14 @@ rules = [
   "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",
   "allow make    color-*,font-well,font-dialog,font-view,map-view,map-pin,map-line,map-area,map-item,location-well,location-dialog,character-view",
   "allow make    clipboard,clipboard-item,drag,setting,task,tray-item,media-player,*.*",
-  # Texts that are translated here. A `catalog` would name a file of this computer.
-  "allow make    t",
+  # Texts that are translated here. `byo-remote-run` leaves out the folder that a `catalog` names, and reads the files there.
+  "allow make    t,catalog",
   # `byo-remote-run` makes these itself, with its own memory. Paths and names of memory that the app says are left out before.
   "allow make    buffer",
   # How large the screen is, and what the toolkits of Wayland and X11 apps should look like
   "allow observe appearance,theme,key-bindings,opener,screen,display,toolkit-theme",
+  # Which translations `byo-remote-run` has to read. It doesn't tell the app.
+  "allow observe region",
   # People are asked, as for all other apps.
   "usual make    notification,shortcut",
   "usual observe clipboard",

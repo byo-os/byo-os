@@ -7,6 +7,7 @@ use std::time::Instant;
 use byo::Prop;
 use byo_kit::icons::Picture;
 use byo_kit::out::Image;
+use byo_kit::page::Page;
 use byo_kit::tr;
 use byo_web_app::fetch::Found;
 
@@ -14,6 +15,7 @@ use crate::address;
 use crate::asks::Ask;
 use crate::fingers::Fingers;
 use crate::frames::Frames;
+use crate::over::{self, Over};
 use crate::platform::Pixels;
 use crate::swipe::{Feel, Past, Swipe};
 use crate::wire::Value;
@@ -62,6 +64,8 @@ pub struct Tab {
     pub can_back: bool,
     pub can_forward: bool,
     pub zoom: f64,
+    /// Who wants to know what is on the page, and where one thing in it is
+    pub readers: Vec<(u64, Option<i64>)>,
     pub is_muted: bool,
     pub is_loud: bool,
     /// Where text would go: `InputMethodState`
@@ -100,6 +104,8 @@ pub struct Tab {
     /// Where someone last pressed, or let go
     pub pointer: Option<(f64, f64)>,
     pub fingers: Fingers,
+    /// What is drawn on top of the page
+    pub over: Over,
     /// When someone last did something in the page that it may react to
     pub touched: Option<Instant>,
 }
@@ -109,6 +115,7 @@ impl Tab {
         Self {
             window,
             zoom: 1.0,
+            readers: Vec::new(),
             ..Self::default()
         }
     }
@@ -171,6 +178,21 @@ impl Tab {
                 .ime
                 .as_ref()
                 .is_some_and(|ime| ime.get("is_sensitive").flag())
+    }
+
+    /// How much larger the page is than usual
+    pub fn times(&self) -> f64 {
+        if self.zoom > 0.1 { self.zoom } else { 1.0 }
+    }
+
+    /// Have what is on top of the page be as it should be now.
+    pub fn draw_over(&mut self, t: u64, page: &mut Page) {
+        let picture = self.has_picture.then(|| over::Picture {
+            image: format!("$buf(pixels-{t})"),
+            size: self.frames.size,
+            ratio: self.frames.ratio,
+        });
+        self.over.draw(t, picture.as_ref(), page);
     }
 
     /// How many presses there were in the same place

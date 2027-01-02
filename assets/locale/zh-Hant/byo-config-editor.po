@@ -484,6 +484,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "當代理程式完成或需要回應，且其工作階段不在畫面上時顯示通知。"
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "允許代理程式要求查看並使用 App。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "允許代理程式要求在螢幕上繪圖。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "允許代理程式要求排列視窗、開啟 App 和更改設定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "允許代理程式顯示自己的視窗。"
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "代理程式永遠看不到的 App 的 ID，以空格分隔。"
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "深色或淺色外觀。"
 
@@ -1914,6 +1934,10 @@ msgstr "螢幕保護程式「訊息」顯示的內容。"
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "螢幕保護程式「圖片」所用影像的資料夾。如果留空，則為你的圖片資料夾。"
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "你對螢幕保護程式所做的變更，例如「pipes.speed=1.5」。"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

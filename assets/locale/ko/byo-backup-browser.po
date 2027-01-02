@@ -760,6 +760,10 @@ msgid "Can’t refuse this"
 msgstr "거부할 수 없습니다"
 
 #: apps/backup/src/main.rs
+msgid "Can’t open the help page"
+msgstr "도움말 페이지를 열 수 없습니다"
+
+#: apps/backup/src/main.rs
 msgid "Can’t open the file"
 msgstr "파일을 열 수 없습니다"
 

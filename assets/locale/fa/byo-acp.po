@@ -281,6 +281,100 @@ msgstr "حالت"
 msgid "Image"
 msgstr "تصویر"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "دیدن و استفاده از {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "دیدن {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "دیدن و استفاده از کل میزکار"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "دیدن کل میزکار"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "چیدن پنجره‌ها"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "دیدن پنجره‌های باز"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "برنامه‌های باز"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "خواندن تنظیمات"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "تغییر تنظیمات در «{domain}»"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "ترسیم روی صفحه‌نمایش"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "آوردن «{window}» به جلو"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "بیشینه کردن «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "بازیابی اندازهٔ «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "چیدن کاشی‌وار «{window}» ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "تمام‌صفحه کردن «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "کمینه کردن «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "انتقال «{window}» به میزکار دیگر ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "انتقال «{window}» به صفحه‌نمایش دیگر ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "بستن «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "باز کردن {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "تغییر تنظیم «{key}» در «{domain}»"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "پیش‌فرض"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "واگرد تغییر ممکن نشد"
+
 #~ msgid "Input"
 #~ msgstr "ورودی"
 

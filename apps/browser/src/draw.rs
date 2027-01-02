@@ -352,7 +352,8 @@ fn page_class(is_seen: bool) -> Prop {
 
 /// The place for the page of a tab
 fn page(t: u64, page: &mut Page) {
-    let mut props = vec![page_class(false), flag("focusable")];
+    // `?page-contents` says what is on it.
+    let mut props = vec![page_class(false), flag("focusable"), flag("page-contents")];
     props.extend(
         cards::input(false, "")
             .into_iter()
@@ -654,12 +655,19 @@ fn reload(n: u64, tab: &Tab) -> Part {
     })
 }
 
+/// What is in the address field while nobody types there
+pub fn shown_address(tab: &Tab) -> String {
+    match tab.is_history() {
+        true => String::new(),
+        false => address::show(&tab.url),
+    }
+}
+
 fn address_field(n: u64, window: &Window, tab: &Tab) -> Part {
     // What someone types stays while the page goes on.
     let value = match &window.typed {
         Some(_) => window.address.clone(),
-        None if tab.is_history() => String::new(),
-        None => address::show(&tab.url),
+        None => shown_address(tab),
     };
     Part::new("view", format!("address-box-{n}"), |id, page| {
         let around = [
@@ -1307,6 +1315,11 @@ pub fn context(
             ("copy", tr!("Copy").into()),
             ("search", tr!("Search the Web for “{words}”", words)),
         ]);
+    }
+    if tab.over.has_some()
+        && let Some(edit) = (groups.iter_mut()).find(|g| g.iter().any(|(name, _)| *name == "copy"))
+    {
+        edit.push(("deselect", tr!("Deselect").into()));
     }
     if groups.is_empty() {
         groups.push(own(&[

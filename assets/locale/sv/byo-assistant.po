@@ -153,6 +153,30 @@ msgstr "Text skickas till leverantören som {name} är inställt för."
 msgid "Text is sent to {name}."
 msgstr "Text skickas till {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} använder den här datorn"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} har ritat på skärmen"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Rensa ritningar"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "Skapat av {agent}. Det du anger här skickas till agenten."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "Jag tryckte på ”{name}” i ”{title}”."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "Jag ändrade ”{name}” i ”{title}”."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "Servern kräver en nyckel, vilket inte stöds än."

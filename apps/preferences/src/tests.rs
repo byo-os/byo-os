@@ -647,6 +647,17 @@ fn drawn_wallpapers_and_screen_savers() {
     let out = t.send("!pointerdown 2 saver-pick-classic-pipes !press 0 saver-start");
     has(&out, ".set set-screensaver-saver value=pipes");
     has(&out, ".start screensaver:all");
+    // What can be changed about it
+    let out = t.send("!press 1 saver-options");
+    has(&out, "+app-window saver-sheet title=Plumbing");
+    has(&out, "+slider saver-opt-speed min=0.25");
+    let out = t.send("!change 0 saver-opt-speed value=2 !change 1 saver-opt-color value=blue");
+    let changed = "value=\"pipes.speed=2\\npipes.color=blue\" type=list";
+    has(&out, &format!(".set set-screensaver-options {changed}"));
+    has(&out, "options=\"speed=2\\ncolor=blue\"");
+    let out = t.send("!press 2 saver-usual !press 3 saver-done");
+    has(&out, ".set set-screensaver-options value=\"\" type=list");
+    has(&out, "-app-window saver-sheet");
     let out = t.send("!pointerdown 3 saver-pick-basic-message");
     has(&out, "+text-field opt-screensaver-text");
     // They are also there without a battery.
@@ -1688,11 +1699,16 @@ fn writing_tools() {
     has(&out, "Looking for models…");
     has_not(&t.send(".allow 3 allowed"), "?models");
     let out = t.send(".models 4 ids=\"a\\nb\" labels=\"A\\nB\" efforts=\"low high\\n\"");
-    has(&out, "auto=Automatic\\n-\\na=A\\nb=B");
+    has(&out, "auto=Automatic\\na=A\\nb=B");
     has(&out, "auto=Lowest\\nlow=Low\\nhigh=High");
     // The other one has none.
     t.send("!change 0 writing-model value=b");
     assert_eq!(t.0.writing.values_for_tests(), ["agent:claude", "b"]);
+    // Also one that isn't in the list
+    t.send("!change 1 writing-model value=\" own-model \"");
+    assert_eq!(t.0.writing.values_for_tests()[1], "own-model");
+    t.send("!change 2 writing-model value=auto");
+    assert_eq!(t.0.writing.values_for_tests()[1], "");
 
     let out = t.send("!change 0 write-allowed value=\"agent:claude\\nserver:https://a.org\"");
     has(&out, "https://a.org");
@@ -1732,6 +1748,8 @@ fn details_of_a_network() {
     has_not(&out, "+text-field field-address");
     let out = t.send("!change 0 field-method value=manual");
     has(&out, "+text-field field-address");
+    // What is still being typed counts, too.
+    t.send("!change 1 field-dns values=\"9.9.9.9\\n1.1.1.1\" !input 1 field-dns value=8.8.8.8");
     t.send("!input 0 field-address value=192.168.1 !press 2 sheet-apply");
     let number = number + 2;
     let out = t.send(&format!(".configure {number} error=invalid field=address"));
@@ -1744,6 +1762,7 @@ fn details_of_a_network() {
             number + 1
         ),
     );
+    has(&out, "dns=\"9.9.9.9, 1.1.1.1, 8.8.8.8\"");
     // It could be the connection that someone needs for this.
     let out = t.send(&format!(".configure {} trial=30", number + 1));
     has(&out, "-app-window device-sheet");
@@ -2117,4 +2136,20 @@ fn what_is_on_a_controller() {
     press(1);
     std::thread::sleep(std::time::Duration::from_millis(820));
     has(&press(0), "-app-window pad-sheet");
+}
+
+#[test]
+fn help_about_networks() {
+    let mut t = Test::with_settings();
+    t.send(HARDWARE);
+    has(
+        &t.send("!activate 0 to-wifi +opener a:opener"),
+        "+help-button network-help",
+    );
+    let out =
+        t.send("!press 0 network-help url=\"help:preferences#connect-to-a-network\" seat=c:s");
+    has(
+        &out,
+        "a:opener url=\"help:preferences#connect-to-a-network\"",
+    );
 }

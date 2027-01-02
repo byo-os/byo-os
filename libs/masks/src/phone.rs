@@ -36,14 +36,43 @@ fn digits(text: &str) -> String {
         .collect()
 }
 
+/// An extension, as in `030 1234 ext. 56` and `030 1234,56`: where it begins. There is a number before it.
+fn extension(chars: &[char]) -> Option<usize> {
+    let at = chars.iter().position(|c| ",;xXeE".contains(*c))?;
+    let before = chars[..at].iter().filter(|c| c.is_numeric()).count();
+    let rest: String = chars[at..].iter().collect::<String>().to_lowercase();
+    let rest = rest.trim_end_matches(|c: char| c.is_numeric() || " ,;*#".contains(c));
+    // Also while someone is still typing it
+    let is_sign = ["", "x", "e", "ex", "ext", "ext."].contains(&rest);
+    (before >= 3 && is_sign).then_some(at)
+}
+
 /// As many digits as a number can have
 pub fn is_possible(text: &str) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    let text: String = chars[..extension(&chars).unwrap_or(chars.len())]
+        .iter()
+        .collect();
     let is_sign = |c: char| c.is_ascii_digit() || " +-()./*#".contains(c);
-    text.chars().all(is_sign) && (3..=15).contains(&digits(text).len())
+    text.chars().all(is_sign) && (3..=15).contains(&digits(&text).len())
 }
 
 /// Anything that could be a number
 pub fn any(chars: &[char]) -> Option<Fitted> {
+    if let Some(at) = extension(chars) {
+        let mut all = any(&chars[..at])?.chars;
+        // Numbers have no space at the end, so there is none yet if someone types it.
+        let is_close = all.last().is_some_and(|(c, _)| *c != ' ');
+        all.extend((chars[at].is_alphabetic() && is_close).then_some((' ', None)));
+        all.extend(
+            chars
+                .iter()
+                .enumerate()
+                .skip(at)
+                .map(|(i, c)| (*c, Some(i))),
+        );
+        return (chars.len() <= 60).then(|| of(all));
+    }
     let mut out = Vec::new();
     for (i, c) in chars.iter().enumerate() {
         let plain = crate::mask::plain_digit(*c);
@@ -71,6 +100,9 @@ fn of(chars: Vec<Out>) -> Fitted {
 /// One with a code of a country: `+55 (11) 96123-4567`
 pub fn abroad(chars: &[char]) -> Option<Fitted> {
     let all = any(chars)?.chars;
+    if extension(chars).is_some() {
+        return Some(of(all));
+    }
     let typed: Vec<Out> = all
         .iter()
         .copied()
@@ -125,8 +157,18 @@ pub fn abroad(chars: &[char]) -> Option<Fitted> {
     Some(of(out))
 }
 
-/// The form that programs keep, by E.164
+/// The form that programs keep, by E.164. An extension is after it, as in RFC 3966.
 pub fn plain(format: &Format, text: &str) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    if let Some(at) = extension(&chars) {
+        let (number, rest): (String, String) =
+            (chars[..at].iter().collect(), chars[at..].iter().collect());
+        let (number, rest) = (plain(format, &number), digits(&rest));
+        return match rest.is_empty() {
+            true => number,
+            false => format!("{number};ext={rest}"),
+        };
+    }
     let own = digits(text);
     if text.trim_start().starts_with('+') {
         return format!("+{own}");

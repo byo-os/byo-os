@@ -492,6 +492,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "הצגת עדכון כשסוכן מסיים או ממתין לתגובה וההפעלה שלו אינה גלויה."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "לאפשר לסוכנים לבקש לראות יישומים ולהשתמש בהם."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "לאפשר לסוכנים לבקש לצייר על המסך."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "לאפשר לסוכנים לבקש לסדר חלונות, לפתוח יישומים ולשנות הגדרות."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "לאפשר לסוכנים להציג חלונות משלהם."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "המזהים של יישומים שסוכנים לעולם לא רואים, מופרדים ברווחים."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "מראה כהה או בהיר."
 
@@ -1922,6 +1942,10 @@ msgstr "מה ששומר המסך ״הודעה״ מציג."
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "התיקייה עם התמונות לשומר המסך ״תמונות״. אם ריק, תיקיית התמונות שלכם."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "מה ששינית בשומרי המסך, למשל “pipes.speed=1.5”."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

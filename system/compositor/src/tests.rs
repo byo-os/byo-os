@@ -2156,6 +2156,22 @@ fn input_methods_are_clients_like_others() {
 }
 
 #[test]
+fn a_seat_can_do_without_input_methods() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "+ime i:m +seat t:s no-ime +keyboard t:k seat=s .focus a:one seat=t:s",
+    );
+    press(&mut app, "t:k", "x", "x");
+    // It is only answered after that.
+    send(&mut app, "?typed 5 t:k");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(sent.contains(&"textinput a:one x".into()), "{sent:?}");
+    assert!(!sent.iter().any(|s| s.contains("i:m")), "{sent:?}");
+}
+
+#[test]
 fn keyboards_on_the_screen_know_about_all_fields() {
     let (mut app, output) = app_with_output();
     send(&mut app, FIELDS);
@@ -2747,7 +2763,9 @@ fn views_stay_at_a_caret() {
             "{at_x} {at_y}"
         );
     }
-    let [moved, ..] = ask(&mut app, "@view a:g at-index=3 ?measure 0 a:g");
+    let [_, above, _] = ask(&mut app, "@view a:g at-start ?measure 0 a:g");
+    assert!(close(above, y + 2.0), "{above}");
+    let [moved, ..] = ask(&mut app, "@view a:g at-index=3 ~at-start ?measure 0 a:g");
     assert!(moved > x - 3.0, "{moved}");
     // Nobody finds out with this where the text of others is.
     assert!(ask(&mut app, "?measure 0 b:g")[0] < -1e5);
@@ -2770,7 +2788,7 @@ fn text_that_is_cut_off() {
                 +text a class=\"truncate flex-1\" content=\"one two-three four five six seven\"
                 +text b class=\"w-6 ml-2 shrink-0\" content=x
             }
-            +text c class=truncate content=\"one two-three four five six seven\"
+            +text c class=\"truncate underline\" content=\"one two-three four five six seven\"
             +text d class=truncate content=ok
         }",
     );
@@ -2803,6 +2821,36 @@ fn text_that_is_cut_off() {
         assert!(ends.fold(0.0, f32::max) <= node.size.x);
         let last = info.glyphs.iter().map(|g| g.position.x).fold(0.0, f32::max);
         assert!(last > 0.0 && last < node.size.x);
+        // Lines below the letters end with the dots.
+        let lines = info.run_geometry.iter().map(|r| r.bounds.max.x);
+        let line = lines.fold(0.0, f32::max);
+        assert!(line >= last && line <= node.size.x, "{line}");
+    }
+}
+
+/// Bevy has single lines begin at the left, so they are moved together with what is below them.
+#[test]
+fn lines_below_a_single_line() {
+    let (mut app, _) = app_with_output();
+    send(
+        &mut app,
+        "+view v width=200 height=100 class=\"flex-col\" {
+            +text a class=\"truncate underline text-center w-full\" content=ok
+            +text b class=\"truncate underline text-right w-full\" content=ok
+        }",
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    for (id, least) in [("a", 80.0), ("b", 170.0)] {
+        let info = get::<bevy::text::TextLayoutInfo>(&app, id);
+        let (line, first) = (info.run_geometry[0].bounds, info.glyphs[0].position.x);
+        assert!(first > least, "{id}: {first}");
+        assert!(
+            line.min.x > least && line.min.x < first && line.max.x < 201.0,
+            "{line:?}"
+        );
     }
 }
 
@@ -5434,6 +5482,27 @@ fn larger_pixels() {
     assert!(screens.plane().is_none());
 }
 
+/// Bevy quits if a camera that it has drawn with has no size anymore.
+#[test]
+fn the_camera_keeps_its_size_without_screens() {
+    let mut app = app();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera>>();
+    let camera = cameras.iter(world).next().unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    send(&mut app, "+display-settings d pixel-size=2");
+    app.update();
+    let world = app.world_mut();
+    let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+    let window = windows.single(world).unwrap();
+    world.despawn(window);
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    assert!(screens.main().is_none() && screens.plane().is_none());
+    let size = app.world().get::<Camera>(camera).unwrap();
+    assert_eq!(size.physical_target_size(), Some(UVec2::new(640, 360)));
+}
+
 fn second_screen(app: &mut App) -> Entity {
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
@@ -6164,6 +6233,90 @@ fn pointers_of_others() {
     assert!(run(&mut app, ".point b:p x=50 y=250").is_empty());
 }
 
+/// An agent may only use one window, or all but some.
+#[test]
+fn guests_that_may_not_use_everything() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +keyboard compositor:keyboard seat=seat
+         +shortcut c:s keys=\"Ctrl+k\"
+         +view a:w class=\"absolute left-0 top-0 flex flex-col\" width=100 height=100 {
+             +view a:in width=100 height=50 focusable events=\"click,textinput,pointerdown\"
+         }
+         +view b:w class=\"absolute left-0 top-[100px] flex flex-col\" width=100 height=100 {
+             +view b:in width=100 height=50 focusable events=\"click,textinput,pointerdown\"
+             +view b:own width=100 height=50 events=\"click,pointerdown\"
+         }
+         +view a:over order=5 class=\"absolute left-0 top-0\" width=20 height=200 events=\"click,pointerdown\"",
+    );
+    send(
+        &mut app,
+        "+seat g:seat +keyboard g:k seat=seat remote within=\"b:w\" +pointer g:p seat=seat within=\"b:w\"",
+    );
+    let click = |app: &mut App, x: u32, y: u32| -> Vec<String> {
+        for step in [
+            format!(".point g:p x={x} y={y}"),
+            ".press g:p".to_owned(),
+            ".release g:p".to_owned(),
+        ] {
+            queue(app, &step);
+        }
+        let sent = deliver(app, &output, unhandled);
+        let sent = sent.into_iter().filter(|e| e.starts_with("click"));
+        sent.map(|e| e.split_whitespace().nth(1).unwrap().to_owned())
+            .collect()
+    };
+    let typed = |app: &mut App, key: &str| -> Vec<String> {
+        press(app, "g:k", key, key);
+        let sent = deliver(app, &output, unhandled);
+        sent.into_iter()
+            .filter(|e| e.starts_with("textinput"))
+            .collect()
+    };
+    let none: [&str; 0] = [];
+    assert_eq!(click(&mut app, 50, 25), none);
+    assert_eq!(typed(&mut app, "x"), none, "nothing has the focus");
+    assert_eq!(click(&mut app, 50, 125), ["b:in"]);
+    assert_eq!(typed(&mut app, "x"), ["textinput b:in x"]);
+    // What is in front of it isn't clicked through.
+    assert_eq!(click(&mut app, 10, 125), none);
+
+    // Something else gives it the focus, and shortcuts are for elsewhere.
+    send(&mut app, ".focus a:in seat=g:seat");
+    assert_eq!(typed(&mut app, "x"), none);
+    send(&mut app, ".focus b:in seat=g:seat");
+    queue(
+        &mut app,
+        ".keydown g:k key=k code=KeyK mod-ctrl .keyup g:k key=k code=KeyK",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(!sent.iter().any(|e| e.starts_with("activate")), "{sent:?}");
+
+    send(
+        &mut app,
+        "@pointer g:p ~within without=\"b:own c:gone\" @keyboard g:k ~within without=\"a:w\"",
+    );
+    assert_eq!(click(&mut app, 50, 175), none);
+    assert_eq!(click(&mut app, 50, 125), ["b:in"]);
+    assert_eq!(typed(&mut app, "x"), ["textinput b:in x"]);
+    assert_eq!(click(&mut app, 50, 25), ["a:in"]);
+    assert_eq!(typed(&mut app, "x"), none);
+    queue(
+        &mut app,
+        ".focus b:in seat=g:seat .keydown g:k key=k code=KeyK mod-ctrl",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(
+        sent.iter().any(|e| e.starts_with("activate c:s")),
+        "{sent:?}"
+    );
+
+    // What is gone leaves nothing.
+    send(&mut app, "@pointer g:p within=\"c:gone\" ~without");
+    assert_eq!(click(&mut app, 50, 125), none);
+}
+
 #[test]
 fn nobody_gets_a_pointer_with_the_seat_of_another() {
     let mut app = app();
@@ -6256,6 +6409,42 @@ fn several_people_can_drag() {
         "{sent}"
     );
     assert!(!sent.contains("!drop"), "{sent}");
+}
+
+#[test]
+fn a_picture_can_leave_views_out() {
+    use bevy::ecs::system::RunSystemOnce;
+    let (mut app, _) = app_with_output();
+    send(
+        &mut app,
+        "+view w:a class=\"absolute left-[100px] top-[50px]\" width=400 height=200 {
+             +view w:inside class=\"bg-red-500\" width=50 height=50
+         }
+         +view w:over order=5 class=\"absolute left-[300px] top-0 bg-red-500\" width=400 height=400",
+    );
+    let (entity, other) = (find(&app, "w:a").unwrap(), find(&app, "w:over").unwrap());
+    let mut rects = |hidden: Vec<Entity>| {
+        let find = move |all: crate::capture::Secrets| all.rects_with(None, &hidden);
+        app.world_mut().run_system_once(find).unwrap()
+    };
+    assert!(rects(vec![]).is_empty());
+    // Not what is in front of it, as anyone can see that.
+    assert_eq!(rects(vec![entity]), [Rect::new(100.0, 50.0, 300.0, 250.0)]);
+    assert_eq!(rects(vec![other]), [Rect::new(300.0, 0.0, 700.0, 400.0)]);
+
+    // The same in a picture of a window alone, where others aren't in front
+    let inside = find(&app, "w:inside").unwrap();
+    let alone = move |all: crate::capture::Secrets| all.rects_with(Some(entity), &[inside, other]);
+    let rects = app.world_mut().run_system_once(alone).unwrap();
+    assert_eq!(rects, [Rect::new(100.0, 50.0, 150.0, 100.0)]);
+    let props = "+x x alone bare without=\"w:inside w:gone\"";
+    let byo::protocol::Command::Upsert { props, .. } = byo::parser::parse(props).unwrap().remove(0)
+    else {
+        panic!("not an object");
+    };
+    crate::screenshot::ask(app.world_mut(), "w:a".into(), 1, &props);
+    let asked = &app.world().resource::<crate::capture::AloneRequests>().0[0];
+    assert_eq!(asked.without, ["w:inside", "w:gone"]);
 }
 
 #[test]
@@ -6625,4 +6814,42 @@ fn a_pointer_of_a_controller_gets_onto_what_is_close() {
     // It is slower there.
     let on_it = go(".point compositor:pointer dx=10 snap");
     assert!((on_it.x - 135.5).abs() < 0.1, "{on_it}");
+}
+
+#[test]
+fn a_pointer_of_its_own_gets_onto_what_is_close() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+seat compositor:seat
+         +pointer b:p seat=compositor:seat
+         +view a:page class=\"w-[300px] h-[300px]\" {
+             +view a:button class=\"absolute left-[100px] top-[100px] w-[60px] h-[30px]\" focusable=controls {
+                 +view a:label class=\"w-[10px] h-[10px]\"
+             }
+         }",
+    );
+    app.update();
+    let mut go = |payload: &str| {
+        send(&mut app, payload);
+        for _ in 0..25 {
+            app.update();
+        }
+        let world = app.world_mut();
+        let object = world.resource::<IdMap>().get_entity("b:p");
+        let at = screens::remote::whereabouts(world, object).map(|(_, at)| at);
+        assert_eq!(world.resource::<screens::Screens>().mouse, None);
+        at
+    };
+    assert_eq!(go(".point b:p snap"), None);
+    let far = go(".point b:p x=200 y=200 .point b:p snap");
+    assert_eq!(far, Some(Vec2::new(200.0, 200.0)));
+    let close = go(".point b:p x=170 y=120 .point b:p snap").unwrap();
+    assert!((close - Vec2::new(130.0, 115.0)).length() < 0.1, "{close}");
+    let on_it = go(".point b:p dx=10 snap").unwrap();
+    assert!((on_it.x - 135.5).abs() < 0.1, "{on_it}");
+    // After it was away, it goes on from there.
+    assert_eq!(go("@pointer b:p disabled"), None);
+    let again = go("@pointer b:p ~disabled .point b:p dx=20").unwrap();
+    assert!((again.x - 155.5).abs() < 0.1, "{again}");
 }

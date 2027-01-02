@@ -67,11 +67,15 @@ Whoever shows the weather says so. Forecasts are only kept up to date for these 
 
 ```
 +weather-viewer viewer place=place-1
++weather-viewer other lat=59.91 lon=10.75 label=Oslo
 ```
+
+The second is for a place that isn't among those that people have added, such as the one of a widget. `?forecast` takes the same. Its forecast is forgotten when
+nobody has asked for it for two days.
 
 | Request to `weather:all` | |
 |---|---|
-| `?forecast` | all about a `place`, or about the one that is chosen, see below |
+| `?forecast` | all about a `place`, one with `lat`, `lon` and `label`, or the one that is chosen, see below |
 | `?refresh` | the same. If nobody could be reached before, it is tried again now. Otherwise the server has said when it can be asked |
 | `?find-place` | places for a `text`: `count`, and `labels`, `details`, `lats`, `lons` and `countries` with a line for each. `error=not-allowed` if nobody has agreed |
 | `?add-place` | with `label`, `detail`, `lat`, `lon` and `country` from there. The answer has the `id` |
@@ -103,7 +107,7 @@ it says which places matter to someone.
 
 Times are those of the place. Nobody is asked which zone that is: `zones.rs` looks at `zone.tab`, a list with one point for each zone. If
 there is one of the same country nearby, and all others of it with another time are at least four times as far away, that is
-it. Otherwise times are those of this computer, and the app says so. `.set` can say which one it is.
+it. Without a country, as for a place of a widget, those of all countries count. Otherwise times are those of this computer, and the app says so. `.set` can say which one it is.
 
 ## Settings
 

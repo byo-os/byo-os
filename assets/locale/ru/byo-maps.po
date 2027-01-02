@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Предыдущий шаг"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Текущее место"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Авто"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Карты"
 
@@ -279,11 +279,11 @@ msgstr "Сервер прислал недопустимый ответ"
 msgid "Your places can’t be saved"
 msgstr "Не удалось сохранить ваши места"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Затем {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Определение геопозиции…"
 

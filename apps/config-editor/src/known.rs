@@ -117,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 474] = [
+static KEYS: [Known; 480] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -126,6 +126,16 @@ static KEYS: [Known; 474] = [
         tr_later!("Show the agent’s thoughts.")),
     key("agents", "notify", "true", &[],
         tr_later!("Show a notification when an agent is done or needs a response and its session isn’t visible.")),
+    key("agents", "computer-use", "true", &[],
+        tr_later!("Let agents ask to see and use apps.")),
+    key("agents", "drawing", "true", &[],
+        tr_later!("Let agents ask to draw on the screen.")),
+    key("agents", "desktop-control", "true", &[],
+        tr_later!("Let agents ask to arrange windows, open apps and change settings.")),
+    key("agents", "custom-ui", "true", &[],
+        tr_later!("Let agents show windows of their own.")),
+    key("agents", "blocked-apps", "''", &[],
+        tr_later!("The IDs of apps that agents never see, separated by spaces.")),
     key("appearance", "color-scheme", "'dark'", &["dark", "light"],
         tr_later!("Dark or light appearance.")),
     key("appearance", "accent", "'multicolor'", &["multicolor", "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#71717a"],
@@ -840,7 +850,7 @@ static KEYS: [Known; 474] = [
         tr_later!("Show the last screen of each computer in the list.")),
     key("remote-desktop", "share", "'ask'", &["ask", "never"],
         tr_later!("What happens when another computer requests this screen: people are asked, or the request is declined.")),
-    key("screensaver", "saver", "'aurora'", &["random", "black", "clock", "message", "pictures", "logo", "starfield", "tangle", "curves", "flying-logos", "soap-bubbles", "flurry", "glyph-rain", "life", "attractor", "fireworks", "card-cascade", "pipes", "maze", "flower-box", "solid-logo", "bouncing-ball", "ribbons", "wings", "aurora", "drift", "hello", "aquarium", "lava-lamp", "city-night", "sunset-drive", "rainy-window", "slime-mold", "winged-breakfast", "counting-sheep", "crash-screens", "sand-clock", "black-hole", "melting"],
+    key("screensaver", "saver", "'aurora'", &["random", "black", "clock", "message", "pictures", "logo", "starfield", "tangle", "curves", "flying-logos", "soap-bubbles", "flurry", "glyph-rain", "life", "attractor", "fireworks", "card-cascade", "pipes", "maze", "flower-box", "solid-logo", "bouncing-ball", "ribbons", "wings", "aurora", "drift", "hello", "aquarium", "lava-lamp", "city-night", "sunset-drive", "rainy-window", "slime-mold", "winged-breakfast", "counting-sheep", "crash-screens", "sand-clock", "black-hole", "melting", "build-your-own", "foil-balloons"],
         tr_later!("What the screen saver shows. “random” is another one each time.")),
     key("screensaver", "after", "5", &[],
         tr_later!("Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself.")),
@@ -848,6 +858,8 @@ static KEYS: [Known; 474] = [
         tr_later!("What the screen saver “Message” shows.")),
     key("screensaver", "folder", "''", &[],
         tr_later!("The folder with images for the screen saver “Pictures”. If empty, your folder for pictures.")),
+    key("screensaver", "options", "[]", &[],
+        tr_later!("What you’ve changed about screen savers, such as “pipes.speed=1.5”.")),
     key("screensaver", "display-off", "15", &[],
         tr_later!("Turn the display off after this many minutes of inactivity. With 0, it stays on.")),
     key("screensaver", "sleep-power", "0", &[],

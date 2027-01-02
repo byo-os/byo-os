@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Bước trước"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Vị trí hiện tại"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Tự động"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Bản đồ"
 
@@ -279,11 +279,11 @@ msgstr "Máy chủ đã gửi phản hồi không hợp lệ"
 msgid "Your places can’t be saved"
 msgstr "Không thể lưu các địa điểm của bạn"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Sau đó {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Đang tìm vị trí của bạn…"
 

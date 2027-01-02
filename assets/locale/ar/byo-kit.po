@@ -378,6 +378,7 @@ msgstr[4] "{count} يومًا متبقيًا"
 msgstr[5] "{count} يوم متبقٍ"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Contacts"
 msgstr "جهات الاتصال"
 
@@ -387,14 +388,17 @@ msgid "Events"
 msgstr "الأحداث"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Reminders"
 msgstr "التذكيرات"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Mail"
 msgstr "البريد"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -470,6 +474,126 @@ msgstr "الإصدار {version}، مبني على {base}"
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
 msgstr "مبني على {base}"
+
+#: libs/kit/src/permissions.rs
+msgid "Screen recording"
+msgstr "تسجيل الشاشة"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "يمكنه رؤية كل ما يظهر على شاشتك، بما في ذلك التطبيقات الأخرى."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Control other apps"
+msgstr "التحكم في التطبيقات الأخرى"
+
+#: libs/kit/src/permissions.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "يمكنه الكتابة والنقر في التطبيقات الأخرى كما لو كان أنت."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Scanning codes"
+msgstr "مسح الرموز"
+
+#: libs/kit/src/permissions.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "يمكنه تشغيل الكاميرا لقراءة رموز QR. يحصل على نص الرموز، دون أي صور."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everyone in your address books."
+msgstr "يمكنه قراءة بيانات جميع الأشخاص في دفاتر عناوينك وتغييرها."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "يمكنه قراءة كل بريدك وإرسال البريد باسمك."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "يمكنه قراءة جميع رسائلك وإرسال الرسائل باسمك."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your reminders."
+msgstr "يمكنه قراءة جميع تذكيراتك وتغييرها."
+
+#: libs/kit/src/permissions.rs
+msgid "Calendars"
+msgstr "التقاويم"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your events."
+msgstr "يمكنه قراءة جميع أحداثك وتغييرها."
+
+#: libs/kit/src/permissions.rs
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "أدوات الكتابة"
+
+#: libs/kit/src/permissions.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "يمكنه إعادة صياغة النصوص وترجمتها وتلخيصها بواسطة المزود الذي اخترته في الإعدادات."
+
+#: libs/kit/src/permissions.rs
+msgid "Passwords"
+msgstr "كلمات السر"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "يمكنه قراءة جميع كلمات السر أثناء فتح قفلها."
+
+#: libs/kit/src/permissions.rs
+msgid "It can show notifications while you use other apps."
+msgstr "يمكنه إظهار الإشعارات أثناء استخدامك تطبيقات أخرى."
+
+#: libs/kit/src/permissions.rs
+msgid "Global keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح العامة"
+
+#: libs/kit/src/permissions.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "يمكنه الاستجابة لمفاتيح معينة أثناء استخدامك تطبيقات أخرى."
+
+#: libs/kit/src/permissions.rs
+msgid "Clipboard"
+msgstr "الحافظة"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "يمكنه قراءة ما نسخته، حتى إن لم تلصقه."
+
+#: libs/kit/src/permissions.rs
+msgid "Nearby networks and devices"
+msgstr "الشبكات والأجهزة القريبة"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "يمكنه رؤية أسمائها، وهو ما قد يكشف موقعك."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "When widgets are visible"
+msgstr "وقت ظهور الأدوات المصغرة"
+
+#: libs/kit/src/permissions.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "يمكن لأدواته المصغرة أن تتحدث فور ظهورها لك. وسيعرف متى تنظر إليها."
+
+#: libs/kit/src/permissions.rs
+msgid "All files"
+msgstr "جميع الملفات"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "يمكنه قراءة كل شيء في مجلدك الرئيسي وعلى الأقراص الأخرى وتغييره."
+
+#: libs/kit/src/permissions.rs
+msgid "Internet and local network"
+msgstr "الإنترنت والشبكة المحلية"
+
+#: libs/kit/src/permissions.rs
+msgid "It can send any data it has access to over the network."
+msgstr "يمكنه إرسال أي بيانات يصل إليها عبر الشبكة."
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"
@@ -549,10 +673,6 @@ msgstr "فتح في الترجمة"
 msgctxt "button"
 msgid "Translate"
 msgstr "ترجمة"
-
-#: libs/kit/src/text_tools.rs
-msgid "Writing Tools"
-msgstr "أدوات الكتابة"
 
 #: libs/kit/src/text_tools.rs
 msgid "Stop Speaking"

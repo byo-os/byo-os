@@ -484,6 +484,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "แสดงการแจ้งเตือนเมื่อเอเจนต์ทำเสร็จหรือต้องการคำตอบ และไม่ได้แสดงเซสชันนั้นอยู่"
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "ให้เอเจนต์ขอดูและใช้แอปได้"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "ให้เอเจนต์ขอวาดบนหน้าจอได้"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "ให้เอเจนต์ขอจัดเรียงหน้าต่าง เปิดแอป และเปลี่ยนการตั้งค่าได้"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "ให้เอเจนต์แสดงหน้าต่างของตัวเองได้"
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "ID ของแอปที่เอเจนต์ไม่มีทางเห็น คั่นด้วยช่องว่าง"
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "รูปลักษณ์แบบมืดหรือสว่าง"
 
@@ -1914,6 +1934,10 @@ msgstr "สิ่งที่ภาพพักหน้าจอ “ข้อ�
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "โฟลเดอร์ที่มีรูปภาพสำหรับภาพพักหน้าจอ “รูปภาพ” หากเว้นว่างไว้ จะใช้โฟลเดอร์รูปภาพของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "สิ่งที่คุณเปลี่ยนในภาพพักหน้าจอ เช่น “pipes.speed=1.5”"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

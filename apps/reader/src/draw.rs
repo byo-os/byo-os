@@ -605,7 +605,7 @@ impl Drawn {
         }
         if app.shelf.is_empty() {
             let nothing = if app.is_scanning {
-                Empty::line(tr!("Looking for books…"))
+                Empty::busy(tr!("Looking for books…"))
             } else {
                 let note = tr!("Add EPUB books, or put them into the folder for books.");
                 Empty::new(tr!("No Books")).note(note)
@@ -754,7 +754,7 @@ fn empty(app: &App) -> Option<Part> {
     } else if !app.typed.trim().is_empty() {
         Empty::new(tr!("No Results"))
     } else if !app.busy.is_empty() {
-        Empty::line(tr!("Loading…"))
+        Empty::busy(tr!("Loading…"))
     } else {
         match app.choice {
             Choice::Saved => {

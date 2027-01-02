@@ -200,6 +200,10 @@ msgid "About {name}"
 msgstr "Tentang {name}"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "Kode Sumber"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "Kredit Sumber Terbuka"
 

@@ -26,10 +26,12 @@ What the dialog consists of is directly in the view around it, which says the ga
 | `::cancel`  | Leaves it, and nothing happens                                 | Before `confirm`                  | At the left of the bar     |
 | `::also`    | Something else to do with it, such as Copy or Print            | Before `cancel`                   | Below the content          |
 | `::danger`  | What nobody should hit by accident                             | Far left                          | Below everything           |
-| `::extra`   | Something about the dialog itself, such as “Restore Defaults”  | At the left, after `danger`       | Below the content          |
+| `::extra`   | Something about the dialog itself, such as “Restore Defaults” or a `help-button` | At the left, after `danger`       | Below the content          |
 | `::note`    | A few words, such as the size of a file                        | Between those at both sides       | Below the content          |
 
 A theme with `button-order=confirm-first` has `cancel` after `confirm` in a row, as in Windows. With `dialog-buttons=bar`, all is as on a phone, as in GNOME.
+
+A `help-button` for a page about the dialog is in `::extra`, with the label `?` in `actions`. In Rust, that is `Actions::help`, and `byo_kit::help` opens the page.
 
 They are ordinary buttons of the app, which gets `!press` from them. They stay the same objects if the window goes from a computer to a phone.
 

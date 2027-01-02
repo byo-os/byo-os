@@ -153,6 +153,30 @@ msgstr "テキストは{name}に設定されているプロバイダーに送信
 msgid "Text is sent to {name}."
 msgstr "テキストは{name}に送信されます。"
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent}がこのコンピュータを使用中です"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent}が画面に描画しました"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "描画を消去"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "{agent}が作成しました。ここに入力した内容はエージェントに送信されます。"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "“{title}”の“{name}”を押しました。"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "“{title}”の“{name}”を変更しました。"
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "サーバーにはキーが必要ですが、まだ対応していません。"

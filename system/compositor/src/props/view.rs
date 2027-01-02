@@ -199,6 +199,8 @@ pub struct ViewFields {
     pub at_text: Option<String>,
     pub at_index: Option<u32>,
     pub at_upstream: bool,
+    // Where the line begins there, not where it ends towards the next one
+    pub at_start: bool,
     // Whoever watches it isn't idle
     pub keep_awake: bool,
     pub autofocus: Option<String>,

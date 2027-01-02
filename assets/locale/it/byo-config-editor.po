@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Mostra una notifica quando un agente ha terminato o attende una risposta e la sua sessione non è visibile."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Consenti agli agenti di chiedere di vedere e usare app."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Consenti agli agenti di chiedere di disegnare sullo schermo."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Consenti agli agenti di chiedere di disporre le finestre, aprire app e modificare le impostazioni."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Consenti agli agenti di mostrare finestre proprie."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "Gli ID delle app che gli agenti non vedono mai, separati da spazi."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Aspetto scuro o chiaro."
 
@@ -1918,6 +1938,10 @@ msgstr "Cosa mostra il salvaschermo “Messaggio”."
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "La cartella con le immagini per il salvaschermo “Immagini”. Se vuota, la cartella delle immagini."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Le modifiche che hai apportato ai salvaschermi, ad esempio “pipes.speed=1.5”."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

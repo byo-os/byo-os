@@ -207,6 +207,10 @@ msgid "About {name}"
 msgstr "Acerca de {name}"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "Código-fonte"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "Créditos de código aberto"
 

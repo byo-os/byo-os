@@ -409,7 +409,7 @@ fn trouble(app: &App) -> Part {
             .note(shown(&cut(why, 400)))
             .button("do-again", tr!("Try Again"), "primary")
             .part("trouble"),
-        _ => Empty::line(tr!("Starting Transmission…")).part("trouble"),
+        _ => Empty::busy(tr!("Starting Transmission…")).part("trouble"),
     }
 }
 

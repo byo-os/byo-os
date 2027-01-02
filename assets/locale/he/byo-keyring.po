@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "לא נבחרה סיסמה"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "קל לנחש את הסיסמה הזו. שנו אותה באתר או ביישום, ולאחר מכן עדכנו אותה כאן."
 
@@ -114,10 +118,6 @@ msgstr "אתם משתמשים בסיסמה הזו גם במקומות אחרים
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "שם משתמש"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "אתר אינטרנט"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

@@ -14,7 +14,9 @@ use crate::buffer::{self, BufferProps};
 use crate::components::*;
 use crate::events::drag::{self, DragProps, DragWatcherProps, Drags, HoldProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
-use crate::events::seat::{KEYBOARD, KeyBindingsProps, POINTER, SeatInput, SeatMember, Seats};
+use crate::events::seat::{
+    KEYBOARD, KeyBindingsProps, POINTER, SeatInput, SeatMember, SeatProps, Seats,
+};
 use crate::events::shortcut::ShortcutProps;
 use crate::font::{FontLibraryProps, FontProps};
 use crate::frame::FrameRequests;
@@ -33,8 +35,8 @@ use crate::props::window::WindowProps;
 use crate::scale::DisplaySettingsProps;
 use crate::screens::guests::{self, GuestInput, GuestProps};
 use crate::screens::{
-    self, CopyProps, EdgeProps, Glide, InsetProps, OrientationProps, RemoteHand, RemoteInput,
-    RemoteStep, ScreenSettingsProps, Screens, VirtualScreenProps, magnet,
+    self, CopyProps, EdgeProps, Glides, InsetProps, OrientationProps, RemoteHand, RemoteInput,
+    RemoteStep, ScreenSettingsProps, Screens, VirtualScreenProps, magnet, remote,
 };
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::look::{PaletteProps, SkinProps};
@@ -263,6 +265,15 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
 
             byo::Command::Request {
                 kind, seq, targets, ..
+            } if kind.as_str() == "typed" => {
+                let keyboard = targets.first().map(ToString::to_string);
+                let mut seats = world.resource_mut::<Seats>();
+                seats.tell_when_typed(keyboard.unwrap_or_default(), *seq);
+                world.write_message(bevy::window::RequestRedraw);
+            }
+
+            byo::Command::Request {
+                kind, seq, targets, ..
             } if kind.as_str() == "selection" => {
                 world.write_message(crate::terminal::SelectionRequest {
                     target: targets.first().map(ToString::to_string).unwrap_or_default(),
@@ -331,15 +342,7 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 props,
                 ..
             } if is_own_pointer(world, target) => {
-                let snaps = prop_flag(props, "snap");
-                let step = RemoteStep::from_message(kind.as_str(), props);
-                if snaps && step.is_none() && kind.as_str() == "point" {
-                    // The stick was let go.
-                    *world.resource_mut::<Glide>() = Glide::Soon(1);
-                    world.write_message(bevy::window::RequestRedraw);
-                    continue;
-                }
-                if let Some(step) = RemoteStep::from_message(kind.as_str(), props) {
+                if let Some(step) = pointer_step(world, None, kind.as_str(), props) {
                     let is_remote = prop_flag(props, "remote");
                     let is_release = matches!(step, RemoteStep::Release(_));
                     // Only who is here can unlock it. Whatever is held is still let go of.
@@ -351,16 +354,6 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     }
                     if matches!(step, RemoteStep::Press(_)) {
                         world.resource_mut::<RemoteHand>().is_last = is_remote;
-                    }
-                    let step = match step {
-                        RemoteStep::Move(by) if snaps => {
-                            RemoteStep::Move(by * magnet::speed(world))
-                        }
-                        step => step,
-                    };
-                    *world.resource_mut::<Glide>() = Glide::No;
-                    if snaps {
-                        world.resource_mut::<Seats>().use_pointer();
                     }
                     if matches!(step, RemoteStep::Point(..) | RemoteStep::Move(_)) {
                         world.resource_mut::<RemoteHand>().is_drawn = prop_flag(props, "shown");
@@ -376,7 +369,7 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 ..
             } if guest(world, target).is_some() => {
                 if let Some(entity) = guest(world, target)
-                    && let Some(step) = RemoteStep::from_message(kind.as_str(), props)
+                    && let Some(step) = pointer_step(world, Some(entity), kind.as_str(), props)
                     && let Some(mut input) = world.get_resource_mut::<GuestInput>()
                 {
                     input.push(entity, step);
@@ -659,6 +652,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             set_component::<SeatMember>(world, entity, props, replace);
             set_component::<GuestProps>(world, entity, props, replace);
         }
+        "seat" => set_component::<SeatProps>(world, entity, props, replace),
         "drag" => set_component::<DragProps>(world, entity, props, replace),
         "drag-watcher" => set_component::<DragWatcherProps>(world, entity, props, replace),
         "hold" => {
@@ -783,7 +777,8 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             let parts = (SeatMember::default(), GuestProps::default());
             world.spawn((node, parts)).id()
         }
-        "seat" | "clipboard" | "app" => world.spawn(node).id(),
+        "seat" => world.spawn((node, SeatProps::default())).id(),
+        "clipboard" | "app" => world.spawn(node).id(),
         "screen-copy" => world.spawn((node, CopyProps::default())).id(),
         "screen-edge" => world.spawn((node, EdgeProps::default())).id(),
         "screen-inset" => world.spawn((node, InsetProps::default())).id(),
@@ -832,6 +827,43 @@ fn is_keyboard(world: &World, target: &str) -> bool {
 fn is_own_pointer(world: &World, target: &str) -> bool {
     let seats = world.get_resource::<Seats>();
     seats.is_some_and(|s| s.full_name(target) == s.own(POINTER))
+}
+
+/// What a pointer does: the mouse, or one that a program has made. With `snap`, it is moved with the stick of a controller, so it is
+/// slower on some things, and glides to what is close if there is nothing else in the message.
+fn pointer_step(
+    world: &mut World,
+    guest: Option<Entity>,
+    kind: &str,
+    props: &[byo::Prop],
+) -> Option<RemoteStep> {
+    let snaps = kind == "point" && prop_flag(props, "snap");
+    let Some(step) = RemoteStep::from_message(kind, props) else {
+        if snaps {
+            world.resource_mut::<Glides>().start(guest);
+            world.write_message(bevy::window::RequestRedraw);
+        }
+        return None;
+    };
+    world.resource_mut::<Glides>().stop(guest);
+    if !snaps {
+        return Some(step);
+    }
+    // Nothing has to show where the focus is now.
+    let seats = world.get_resource::<Seats>();
+    let seat = match guest {
+        None => seats.and_then(|s| s.pointer_seat()).map(str::to_owned),
+        Some(entity) => guests::seat(world, entity),
+    };
+    if let (Some(seat), Some(mut seats)) = (seat, world.get_resource_mut::<Seats>()) {
+        seats.use_pointer(&seat);
+    }
+    let pointer = remote::whereabouts(world, guest).map(|(pointer, _)| pointer);
+    let speed = pointer.map_or(1.0, |pointer| magnet::speed(world, &pointer));
+    Some(match step {
+        RemoteStep::Move(by) => RemoteStep::Move(by * speed),
+        step => step,
+    })
 }
 
 /// The `native-window` with this ID

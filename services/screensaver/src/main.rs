@@ -37,10 +37,11 @@ const PREVIEW: &str = "screensaver-view";
 const ORDER: &str = "1900000000";
 
 /// Settings, by our name, and the domain, key and default of each
-const SETTINGS: [(&str, &str, &str, &str); 11] = [
+const SETTINGS: [(&str, &str, &str, &str); 12] = [
     ("saver", "screensaver", "saver", "aurora"),
     ("after", "screensaver", "after", "5"),
     ("text", "screensaver", "text", ""),
+    ("options", "screensaver", "options", ""),
     ("folder", "screensaver", "folder", ""),
     ("display-off", "screensaver", "display-off", "15"),
     ("sleep-power", "screensaver", "sleep-power", "0"),
@@ -90,6 +91,9 @@ struct Preview {
     number: u64,
     saver: String,
     text: String,
+    options: String,
+    /// So that it looks the same if only an option changes
+    seed: u64,
     class: String,
     layout: Vec<Prop>,
     size: (f64, f64),
@@ -315,7 +319,11 @@ impl<P: Power> Service<P> {
         };
         let seed = seed();
         let about = choose(name.unwrap_or(&self.settings["saver"]), seed);
-        let wish = self.wish(about, pixels(main), seed, &self.settings["text"]);
+        let options = savers::of_saver(&self.settings["options"], about.id);
+        let wish = Wish {
+            options,
+            ..self.wish(about, pixels(main), seed, &self.settings["text"])
+        };
         let player = self.play(wish);
         if matches!(self.shown, Shown::Dark) {
             self.power.display(true);
@@ -340,6 +348,7 @@ impl<P: Power> Service<P> {
             lines: LINES,
             seed,
             text: text.to_owned(),
+            options: String::new(),
             wall: self.wall(),
             is_light: self.is_light,
             folder: self.folder(),
@@ -520,10 +529,10 @@ impl<P: Power> Service<P> {
     fn expand(&mut self, seq: u64, id: String, props: &[Prop]) {
         let of = |name: &str| get(props, name).unwrap_or_default().to_owned();
         let old = self.previews.remove(&id);
-        let (saver, text) = (of("saver"), of("text"));
+        let (saver, text, options) = (of("saver"), of("text"), of("options"));
         let is_same = old
             .as_ref()
-            .is_some_and(|o| o.saver == saver && o.text == text);
+            .is_some_and(|o| (&o.saver, &o.text, &o.options) == (&saver, &text, &options));
         let layout = ["width", "height", "order"];
         let layout = props.iter().filter(|p| layout.contains(&p.key()));
         let mut preview = match old {
@@ -534,6 +543,8 @@ impl<P: Power> Service<P> {
                     number: self.next - 1,
                     saver: String::new(),
                     text: String::new(),
+                    options: String::new(),
+                    seed: seed(),
                     class: String::new(),
                     layout: Vec::new(),
                     size: (0.0, 0.0),
@@ -543,7 +554,10 @@ impl<P: Power> Service<P> {
                 }
             }
         };
-        (preview.saver, preview.text) = (saver, text);
+        if preview.saver != saver {
+            preview.seed = seed();
+        }
+        (preview.saver, preview.text, preview.options) = (saver, text, options);
         (preview.class, preview.layout) = (of("class"), layout.cloned().collect());
         let mut page = Page::new(());
         let root = format!("preview-{}", preview.number);
@@ -584,9 +598,10 @@ impl<P: Power> Service<P> {
             preview.size.0 * preview.scale,
             preview.size.1 * preview.scale,
         );
-        let seed = seed();
+        let seed = preview.seed;
         let about = choose(&preview.saver, seed);
         let wish = Wish {
+            options: preview.options.clone(),
             lines: PREVIEW_LINES,
             ..self.wish(about, (size.0 as u32, size.1 as u32), seed, &preview.text)
         };

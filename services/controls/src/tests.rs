@@ -2738,3 +2738,75 @@ fn ids_that_begin_like_others() {
     let out = t.send("!pointerdown 0 app_-fruit-menu-root button=0 seat=c:s");
     has(&out, "+popup app_-fruit-menu-popup");
 }
+
+/// One that is in no scroll-view, such as for the page of a website
+fn single_bar(t: &mut Test, props: &str) {
+    t.send(&format!("?expand 0 web:bar kind=scrollbar {props}"));
+    t.send(".scrolled web:bar position=0 content=1000 viewport=100");
+}
+
+#[test]
+fn a_single_scrollbar_tells_its_owner() {
+    let mut t = Test::new();
+    single_bar(&mut t, "");
+    t.send("!pointerdown 0 web_-bar-thumb button=0 client-y=0 height=10");
+    let out = t.send("!pointermove 0 web_-bar-thumb client-y=45");
+    has(&out, "!scroll 0 web:bar position=450");
+    has_not(&out, "scroll-to");
+    // While it is dragged, what the owner says is late.
+    let out = t.send(".scrolled web:bar position=100 content=1000 viewport=100");
+    has(&out, "top=45.00%");
+    t.send("!pointerup 0 web_-bar-thumb button=0");
+    let out = t.send(".scrolled web:bar position=100 content=1000 viewport=100");
+    has(&out, "top=10.00%");
+    // Going there where the track is pressed
+    let out = t.send("!pointerdown 1 web_-bar-track button=0 y=100 height=100");
+    has(&out, "!scroll 1 web:bar position=900");
+}
+
+#[test]
+fn a_single_scrollbar_is_seen_while_it_is_moved() {
+    let mut t = Test::new();
+    t.send("?expand 0 web:bar kind=scrollbar");
+    has_not(
+        &t.send(".scrolled web:bar position=0 content=80 viewport=100"),
+        "+timer",
+    );
+    let out = t.send(".scrolled web:bar position=0 content=1000 viewport=100");
+    has(&out, "+timer web_-bar-fade delay=2000");
+    // It doesn't come again because the page has got longer, or because of what makes no sense.
+    has_not(
+        &t.send(".scrolled web:bar position=0 content=2000 viewport=100"),
+        "+timer",
+    );
+    has_not(&t.send(".scrolled web:bar position=NaN content=x"), "NaN");
+    has(&t.send("!fire 0 web_-bar-fade"), "skin-scroll-thumb-hidden");
+    has(&t.send(".scrolled web:bar position=30"), "+timer");
+    // Those of a scroll-view only follow that.
+    t.scroll_view("");
+    let out = t.send(".scrolled controls:app_-s-scrollbar-y position=30");
+    assert_eq!(out, "");
+}
+
+#[test]
+fn a_single_scrollbar_looks_as_the_theme_says() {
+    let mut t = Test::new();
+    t.send("+appearance a scroll-bars=always scroll-arrows");
+    single_bar(&mut t, "");
+    let out = t.send("?expand 1 web:bar kind=scrollbar");
+    has(&out, "web_-bar-less");
+    has(&out, "skin-scroll-bar");
+    let out = t.send("!pointerdown 0 web_-bar-more button=0");
+    has(&out, "capture=true");
+    has(&out, "!scroll 0 web:bar position=40");
+    t.send("!pointerup 0 web_-bar-more button=0");
+
+    let out = t.send("+appearance a");
+    has(&out, "-view web_-bar-less");
+    has(&out, "-view web_-bar-grip");
+    has_not(&out, "-view web_-bar-root");
+    has(&out, "+view web_-bar-root");
+    has_not(&out, "+view web_-bar-less");
+    let out = t.send("+appearance a scroll-bar-side=left");
+    has(&out, "start-0");
+}

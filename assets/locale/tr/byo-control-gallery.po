@@ -96,7 +96,47 @@ msgstr "Henüz bir şey seçilmedi"
 msgid "Choose a fruit"
 msgstr "Meyve seçin"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Işıklar, bağlantılar ve yardım"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Durum ışıkları"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Yavaş"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Başarısız"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Bağlantılar"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Web sitesi"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Ziyaret edildi"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Terim"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Yardım düğmesi"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "Sayılar"
 
@@ -136,45 +176,6 @@ msgstr "Ses yüksekliği"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "Denge"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "Işıklar, bağlantılar ve yardım"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "Durum ışıkları"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "Yavaş"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "Başarısız"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "Bağlantılar"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "Web sitesi"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "Ziyaret edildi"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "Terim"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "Yardım düğmesi"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

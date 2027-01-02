@@ -767,6 +767,10 @@ msgid "Can’t refuse this"
 msgstr "نمی‌توان این را رد کرد"
 
 #: apps/backup/src/main.rs
+msgid "Can’t open the help page"
+msgstr "نمی‌توان صفحهٔ راهنما را باز کرد"
+
+#: apps/backup/src/main.rs
 msgid "Can’t open the file"
 msgstr "نمی‌توان پرونده را باز کرد"
 

@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Агент дуусах эсвэл хариу шаардлагатай болоход сесс нь харагдахгүй байвал мэдэгдэл харуулах."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Агентууд апп харах, ашиглах зөвшөөрөл хүсэж болно."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Агентууд дэлгэц дээр зурах зөвшөөрөл хүсэж болно."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Агентууд цонх байрлуулах, апп нээх, тохиргоо өөрчлөх зөвшөөрөл хүсэж болно."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Агентууд өөрийн цонхыг харуулж болно."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "Агентууд хэзээ ч харахгүй аппуудын ID, зайгаар тусгаарлана."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Бараан эсвэл цайвар харагдах байдал."
 
@@ -1918,6 +1938,10 @@ msgstr "“Мессеж” дэлгэц амраагч юу харуулах."
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "“Зураг” дэлгэц амраагчийн зургууд байгаа хавтас. Хоосон бол зургийн хавтас."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Дэлгэц амраагчдад хийсэн өөрчлөлтүүд тань, жишээ нь “pipes.speed=1.5”."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

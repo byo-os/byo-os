@@ -2,7 +2,7 @@
 //!
 //! ```sh
 //! cargo run -p byo-scenes --example scenes -- <folder> wall 640x400 [light|dark] [id…]
-//! cargo run -p byo-scenes --example scenes -- <folder> saver 640x400 [seconds] [id…]
+//! cargo run -p byo-scenes --example scenes -- <folder> saver 640x400 [seconds,seconds…] [id…]
 //! ```
 
 use std::fs::File;
@@ -35,7 +35,9 @@ fn main() {
         }
     }
     if what == "saver" {
-        let long: f32 = more.first().map_or(8.0, |m| m.parse().expect("seconds"));
+        let times = more.first().map_or("4,8", |m| m.as_str()).split(',');
+        let times: Vec<f32> = times.map(|t| t.parse().expect("seconds")).collect();
+        let long = times.iter().copied().fold(0.0, f32::max);
         for about in savers::all().filter(|a| more.len() < 2 || more[1..].iter().any(|m| m == a.id))
         {
             let ask = savers::Ask::new(size, 7);
@@ -51,12 +53,9 @@ fn main() {
                     date: "Friday, 1 January".to_owned(),
                 };
                 saver.draw(&mut sheet, &now);
-                if i == frames / 2 {
-                    write(
-                        format!("{folder}/{}-half.ppm", about.id),
-                        size,
-                        sheet.map.data(),
-                    );
+                for time in times.iter().filter(|t| (**t * 30.0) as usize == i) {
+                    let path = format!("{folder}/{}-{time:06.2}.ppm", about.id);
+                    write(path, size, sheet.map.data());
                 }
             }
             eprintln!(
@@ -64,7 +63,6 @@ fn main() {
                 about.id,
                 from.elapsed() / (frames as u32 + 1)
             );
-            write(format!("{folder}/{}.ppm", about.id), size, sheet.map.data());
         }
     }
 }

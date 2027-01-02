@@ -121,6 +121,15 @@ msgstr "所有文件"
 msgid "The web engine quit unexpectedly."
 msgstr "网页引擎意外退出。"
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "取消选择"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "更多"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "无法显示此页面"

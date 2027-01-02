@@ -64,12 +64,13 @@ impl Form {
         }
     }
 
-    /// What a field shows for the value that an app gives it
+    /// What a field shows for the value that an app gives it. If that has no place in a mask, it stays as it is, so that
+    /// nothing is lost.
     pub fn show(&self, value: &str) -> String {
         match self {
             Self::Amount(amount) => amount.show(value).unwrap_or_default(),
             Self::Mask(shape) => {
-                let fitted = shape.fit_any(value, value.len());
+                let fitted = shape.fit(value.trim(), value.trim().len());
                 fitted.map_or_else(|| value.to_owned(), |s| shape.finish(&s.text))
             }
         }

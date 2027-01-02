@@ -21,6 +21,7 @@ const APP: &str = "org.byo.ControlGallery";
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Place {
     Controls,
+    Numbers,
     Buttons,
     Fields,
     Lists,
@@ -29,8 +30,9 @@ enum Place {
 }
 
 impl Place {
-    const ALL: [Self; 6] = [
+    const ALL: [Self; 7] = [
         Self::Controls,
+        Self::Numbers,
         Self::Buttons,
         Self::Fields,
         Self::Lists,
@@ -42,6 +44,7 @@ impl Place {
         match self {
             // Translators: Buttons, switches, sliders and so on in windows
             Self::Controls => tr!("Controls"),
+            Self::Numbers => tr!("Numbers"),
             Self::Buttons => tr!("Buttons"),
             Self::Fields => tr!("Fields"),
             Self::Lists => tr!("Lists"),
@@ -53,6 +56,7 @@ impl Place {
     fn icon(self) -> &'static str {
         match self {
             Self::Controls => "sf:slider.horizontal.3 fd:preferences-system",
+            Self::Numbers => "sf:number fd:accessories-calculator",
             Self::Buttons => "sf:hand.tap fd:input-mouse",
             Self::Fields => "sf:character.cursor.ibeam fd:insert-text",
             Self::Lists => "sf:list.bullet fd:view-list",
@@ -64,6 +68,7 @@ impl Place {
     fn route(self) -> String {
         let name = match self {
             Self::Controls => "controls",
+            Self::Numbers => "numbers",
             Self::Buttons => "buttons",
             Self::Fields => "fields",
             Self::Lists => "lists",

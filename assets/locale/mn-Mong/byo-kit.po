@@ -330,6 +330,7 @@ msgstr[0] "{count} ᠡᠳᠦᠷ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
 msgstr[1] "{count} ᠡᠳᠦᠷ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Contacts"
 msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
 
@@ -339,14 +340,17 @@ msgid "Events"
 msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Reminders"
 msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Mail"
 msgstr "ᠰᠢᠤᠳᠠᠨ"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Messages"
 msgstr "ᠵᠠᠩᠭᠢ"
 
@@ -422,6 +426,126 @@ msgstr ""
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
 msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Screen recording"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠯᠴᠠᠭᠤᠯᠤᠨ ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Control other apps"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠳᠤᠷᠢᠳᠬᠤ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠣᠷᠤᠨ᠎ᠳᠤ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠢᠴᠢᠵᠦ᠂ ᠲᠣᠪᠴᠢᠳᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Scanning codes"
+msgstr "ᠺᠣᠳ᠋ ᠰᠢᠷᠪᠢᠬᠦ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "ᠡᠨᠡ ᠨᠢ QR ᠺᠣᠳ᠋ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠺᠠᠮᠧᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠺᠣᠳ᠋᠎ᠤᠨ ᠲᠧᠺᠰᠲ᠎ᠢ ᠠᠪᠤᠨ᠎ᠠ᠂ ᠭᠡᠪᠡᠴᠦ ᠵᠢᠷᠤᠭ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everyone in your address books."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠳᠡᠪᠲᠡᠷ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠪᠦᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠰᠢᠤᠳᠠᠨ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠵᠠᠩᠭᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your reminders."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "Calendars"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your events."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠪᠠᠷ ᠲᠧᠺᠰᠲ᠎ᠢ ᠳᠠᠬᠢᠨ ᠪᠢᠴᠢᠭᠦᠯᠵᠦ᠂ ᠣᠷᠴᠢᠭᠤᠯᠵᠤ᠂ ᠲᠣᠪᠴᠢᠯᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠣᠨᠢᠰᠤ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠳᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "It can show notifications while you use other apps."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "Global keyboard shortcuts"
+msgstr "ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠬᠦ ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠵᠠᠷᠢᠮ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠳᠤ ᠬᠠᠷᠢᠭᠤ ᠦᠢᠯᠡᠳᠦᠯ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "Clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠨᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠭᠰᠠᠨ ᠴᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "Nearby networks and devices"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠣᠷᠴᠢᠮ᠎ᠤᠨ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠪᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "When widgets are visible"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "ᠲᠠ ᠵᠢᠵᠢᠭ ᠲᠣᠨᠣᠭ᠎ᠢ ᠨᠢ ᠦᠵᠡᠮᠡᠭᠴᠡ ᠳᠠᠷᠤᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠳᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠷᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠠᠨ᠎ᠤ ᠬᠡᠵᠢᠶ᠎ᠡ ᠦᠵᠡᠭᠰᠡᠨ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠭᠡᠷ᠎ᠦᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠣᠯᠣᠨ ᠪᠤᠰᠤᠳ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: libs/kit/src/permissions.rs
+msgid "Internet and local network"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can send any data it has access to over the network."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠶᠠᠮᠠᠷ ᠴᠤ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠢᠶᠡᠷ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"
@@ -501,10 +625,6 @@ msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ�
 msgctxt "button"
 msgid "Translate"
 msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
-
-#: libs/kit/src/text_tools.rs
-msgid "Writing Tools"
-msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ"
 
 #: libs/kit/src/text_tools.rs
 msgid "Stop Speaking"

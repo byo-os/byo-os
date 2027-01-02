@@ -11,7 +11,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
-use byo_kit::{tr, tr_later, tr_now, trn};
+use byo_kit::{permissions, tr, trn};
 
 use crate::parts::{
     app_icon, button, card, card_with_note, link, plain_row, row_with_icon, switch,
@@ -60,70 +60,13 @@ fn ago(at: i64, now: i64) -> String {
     }
 }
 
-/// What the orchestrator calls the permissions. It has no translations itself, so whoever adds one there has to add it here.
-const NAMES: [&str; 17] = [
-    tr_later!("Screen recording"),
-    // Translators: The name of a permission for apps, in a list and as a heading
-    tr_later!("Control other apps"),
-    // Translators: The name of a permission for apps, in a list and as a heading
-    tr_later!("Scanning codes"),
-    tr_later!("Contacts"),
-    tr_later!("Mail"),
-    tr_later!("Messages"),
-    tr_later!("Reminders"),
-    tr_later!("Calendars"),
-    tr_later!("Writing Tools"),
-    tr_later!("Passwords"),
-    tr_later!("Notifications"),
-    tr_later!("Global keyboard shortcuts"),
-    tr_later!("Clipboard"),
-    tr_later!("Nearby networks and devices"),
-    // Translators: The name of a permission for apps, in a list and as a heading
-    tr_later!("When widgets are visible"),
-    tr_later!("All files"),
-    tr_later!("Internet and local network"),
-];
-
-/// What it says about them, as `byo-permissions` does when it asks
-const NOTES: [&str; 17] = [
-    tr_later!("It can see everything on your screen, including other apps."),
-    tr_later!("It can type and click in other apps as if it were you."),
-    tr_later!(
-        "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-    ),
-    tr_later!("It can read and change everyone in your address books."),
-    tr_later!("It can read all of your mail and send mail in your name."),
-    tr_later!("It can read all of your messages and send messages in your name."),
-    tr_later!("It can read and change all of your reminders."),
-    tr_later!("It can read and change all of your events."),
-    tr_later!(
-        "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-    ),
-    tr_later!("It can read all of your passwords while they’re unlocked."),
-    tr_later!("It can show notifications while you use other apps."),
-    tr_later!("It can respond to certain keys while you use other apps."),
-    tr_later!("It can read what you’ve copied, even if you don’t paste it."),
-    tr_later!("It can see their names, which can reveal your location."),
-    tr_later!(
-        "Its widgets can update as soon as you see them. It gets to know when you look at them."
-    ),
-    tr_later!("It can read and change everything in your home folder and on other disks."),
-    tr_later!("It can send any data it has access to over the network."),
-];
-
-/// Something that the orchestrator says, in the language of whoever reads it
-fn known(text: &str) -> &str {
-    let known = NAMES.iter().chain(&NOTES).find(|k| **k == text);
-    known.map_or(text, |k| tr_now!(k))
-}
-
 fn label_of(permission: &Object) -> &str {
-    known(text(permission, "label"))
+    permissions::said(text(permission, "label"))
 }
 
 /// The notes say what an app can do that has asked: "It can read …". Here they are below a heading.
 fn what_it_does(note: &str) -> String {
-    let said = known(note);
+    let said = permissions::said(note);
     if said != note {
         // Other languages don't all begin a sentence like that, so all of it stays.
         return said.to_owned();
@@ -512,25 +455,6 @@ impl Privacy {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    /// Whoever adds a permission there has to add its texts here.
-    #[test]
-    fn all_permissions_have_words() {
-        let rules = include_str!("../../../system/orchestrator/src/firewall.toml");
-        let permissions = rules.split("\n[permission.").skip(1);
-        let mut count = 0;
-        for permission in permissions {
-            let text = |key: &str| {
-                let value = permission.lines().find_map(|l| l.strip_prefix(key));
-                value.and_then(|v| v.strip_suffix('"')).unwrap()
-            };
-            let (label, note) = (text("label = \""), text("note = \""));
-            assert!(NAMES.contains(&label), "{label}");
-            assert!(NOTES.contains(&note), "{note}");
-            count += 1;
-        }
-        assert_eq!((count, count), (NAMES.len(), NOTES.len()));
-    }
 
     #[test]
     fn times() {

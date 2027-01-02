@@ -121,6 +121,15 @@ msgstr "Alla filer"
 msgid "The web engine quit unexpectedly."
 msgstr "Webbmotorn avslutades oväntat."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Avmarkera"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Mer"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Sidan kan inte visas"

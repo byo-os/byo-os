@@ -718,7 +718,10 @@ fn start(setup: &Setup) -> Vec<Part> {
                 check them before your password is sent."
     );
     let name = [val("placeholder", tr!("Shown to recipients"))];
-    let address = [val("placeholder", "name@example.org")];
+    let address = [
+        val("placeholder", "name@example.org"),
+        val("format", "email"),
+    ];
     vec![
         draw::text("setup-note", note, NOTE),
         field(setup, "name", tr!("Name"), &name),
@@ -827,7 +830,12 @@ fn edit(setup: &Setup) -> Vec<Part> {
     let mut all = vec![
         field(setup, "label", tr!("Account name"), &[]),
         field(setup, "name", tr!("Name"), &[]),
-        field(setup, "address", tr!("Email address"), &[]),
+        field(
+            setup,
+            "address",
+            tr!("Email address"),
+            &[val("format", "email")],
+        ),
         signature,
     ];
     all.extend(server(setup, "imap", tr!("Incoming mail")));

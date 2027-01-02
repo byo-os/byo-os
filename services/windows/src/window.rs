@@ -212,6 +212,8 @@ pub struct Window {
     pub remote: Option<Remote>,
     /// Docks don't show it, as it belongs to the desktop.
     pub is_unlisted: bool,
+    /// Programs can't press anything in it.
+    pub is_for_people: bool,
     /// It is a question of the desktop itself, which stays above the windows of apps.
     pub is_over: bool,
     /// It has tools for another window, such as a palette. That has a small frame, and is in no list or overview.
@@ -412,6 +414,7 @@ impl Window {
             accent: None,
             remote: None,
             is_unlisted: false,
+            is_for_people: false,
             is_over: false,
             is_tool: false,
             document: None,
@@ -615,6 +618,7 @@ impl Window {
         self.token = prop(props, "token").unwrap_or_default().to_owned();
         // Only alerts can be that, as an app could cover others with it.
         self.is_over = flag(props, "over") && id.starts_with("controls:");
+        self.is_for_people = props.iter().any(|p| p.key() == "only-people");
         self.is_unlisted = self.is_tool || self.is_over || flag(props, "unlisted");
         self.wants_menu_bar = match prop(props, "menus") {
             Some("bar") => Some(true),
@@ -742,6 +746,7 @@ impl Window {
         let mut props: Vec<Prop> = texts.map(|(k, v)| Prop::val(k, v.to_owned())).collect();
         props.extend(self.pid.map(|p| Prop::val("pid", p.to_string())));
         props.extend(self.is_unlisted.then(|| Prop::flag("unlisted")));
+        props.extend(self.is_for_people.then(|| Prop::flag("only-people")));
         props.extend(self.is_over.then(|| Prop::flag("over")));
         props.extend(self.icon.iter().map(|i| Prop::val("icon", i.clone())));
         props.extend(self.accent_prop());

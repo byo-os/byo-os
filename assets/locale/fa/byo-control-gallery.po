@@ -96,7 +96,47 @@ msgstr "هنوز چیزی انتخاب نشده است"
 msgid "Choose a fruit"
 msgstr "میوه‌ای انتخاب کنید"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "چراغ‌ها، پیوندها و راهنما"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "چراغ‌های وضعیت"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "کند"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "ناموفق"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "پیوندها"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "بازدیدشده"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "اصطلاح"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "دکمهٔ راهنما"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "عددها"
 
@@ -136,45 +176,6 @@ msgstr "بلندی صدا"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "تعادل"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "چراغ‌ها، پیوندها و راهنما"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "چراغ‌های وضعیت"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "کند"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "ناموفق"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "پیوندها"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "وبگاه"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "بازدیدشده"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "اصطلاح"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "دکمهٔ راهنما"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

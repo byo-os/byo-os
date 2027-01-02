@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Toon een melding als een agent klaar is of een antwoord nodig heeft en de sessie ervan niet zichtbaar is."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Agents mogen vragen om apps te zien en te gebruiken."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Agents mogen vragen om op het scherm te tekenen."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Agents mogen vragen om vensters te schikken, apps te openen en instellingen te wijzigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Agents mogen eigen vensters tonen."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "De ID’s van apps die agents nooit zien, gescheiden door spaties."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Donkere of lichte weergave."
 
@@ -1918,6 +1938,10 @@ msgstr "Wat de schermbeveiliging ‘Bericht’ toont."
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "De map met afbeeldingen voor de schermbeveiliging ‘Afbeeldingen’. Indien leeg, je map voor afbeeldingen."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Wat je aan schermbeveiligingen hebt gewijzigd, zoals ‘pipes.speed=1.5’."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

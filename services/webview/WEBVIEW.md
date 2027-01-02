@@ -22,7 +22,7 @@ What is inside of the `web-view` is shown until there is something of the page t
 | Prop             | Meaning                                                                                        |
 |------------------|------------------------------------------------------------------------------------------------|
 | `url`            | `http:`, `https:`, `about:` or `data:`. Files aren't opened, as an app may not be allowed to read them |
-| `html`           | A page of the app itself, instead of a `url`                                                   |
+| `html`           | A page [of the app itself](#pages-of-an-app), instead of a `url`                               |
 | `untrusted`      | A flag: the `html` is [from someone else](#documents-of-others)                                |
 | `remote-content` | A flag for those: pictures of websites are loaded                                              |
 | `private`        | A flag: nothing that the page stores is kept                                                   |
@@ -55,6 +55,7 @@ They only come if they are in `events`, except for `!close`.
 | `!blocked`    | `pictures`                           | How many pictures of websites were left out of a document            |
 | `!hover`      | `url`                                | Where the link goes that the pointer is over. Without it, there is none |
 | `!found`      | `at`, `total`                        | For `.find`. `at` begins with 0                                      |
+| `!scroll`     | `scroll-x`, `scroll-y`, `width`, `height`, `content-width`, `content-height` | How far the page is scrolled, in pixels of the view |
 | `!fullscreen` | flag `on`                            | The page wants to fill the screen, or not any more                   |
 | `!badge`      | `count`, or a flag `dot`             | With `app-scope`: the page wants this at the icon. Without either, it wants nothing there |
 | `!raise`      |                                      | Someone wants to see it, by its notification for example             |
@@ -66,7 +67,7 @@ They only come if they are in `events`, except for `!close`.
 
 `.load url=…`, `.reload` (`all` without the cache), `.stop`, `.back`, `.forward`, `.zoom by=in` (or `out`, `none`), `.find text=…`, `.next`,
 `.previous`, `.find-end`, `.undo`, `.redo`, `.cut`, `.copy`, `.paste` (`plain`), `.select`, `.mute`, `.download url=…`, `.focus seat=…`,
-`.again` (after an `error`) and `.close`, which asks the page first, as someone may have typed something there.
+`.again` (after an `error`), `.scroll-to` (`x` and `y` as in `!scroll`, or `to=<id of an element>`) and `.close`, which asks the page first, as someone may have typed something there.
 
 `?forget` deletes everything that the pages of this app have stored. The views are empty after that, until there is a `.load`.
 If nothing of it can be deleted now, the answer has an `error`.
@@ -80,6 +81,8 @@ If nothing of it can be deleted now, the answer has an `error`.
 What is in the files is in the memory at `path`, one after the other, up to 32 MB. The app has read them, and doesn't say where they are:
 we may be able to read more than it. It can let go of the memory after the answer. With `post` in `about`, an address, the page
 sends `fields` (a list of names and values) and the files (each has its `field`) there, as a form. Everything has to be within `app-scope`.
+
+`.scroll-to` right after another `html` waits for that page. It does nothing where [our script](#what-is-on-top-of-a-page) isn't.
 
 There is no message to run scripts in a page: the engine has none that says what comes out of it.
 
@@ -116,6 +119,16 @@ own folder, so there is nothing that they could share by mistake:
 - An app can read everything that happens in its views, as it has made them: don't type passwords of others into an app that you
   don't trust. That is so everywhere, which is why logging in should happen in the browser.
 
+## Pages of an app
+
+With `html`, an app shows something that it has written itself, as [Help](../../apps/help/HELP-APP.md) does. Nothing in there may come from others
+without being escaped, or else it has to be `untrusted`. A `Content-Security-Policy` in a `<meta>` is a good idea.
+
+- Each such page comes from a host of its own that there never is (`<random>.invalid`), so it can't get at what other pages have stored, or keep something
+  itself. The engine needs that host to run our script there. The address is `about:srcdoc`.
+- Links for the app are `byo-link:` and the address, with everything but letters and digits as `%20` and so on (`byo_kit::uri::encode`). They come as `!link`
+  with `reason=document`. The app has to check where they go.
+
 ## Text in pages
 
 `words.rs` does this, here and in the browser. What it shares with the text daemon is in `libs/kit`: `text_tools.rs` has the items and what
@@ -141,6 +154,21 @@ they send, and `spelling.rs` the dictionaries.
 
 `?text-context` also says what is `selected`. If nothing can be typed there, there is `error=read-only` as well, so input methods leave it alone,
 but dictionaries can use it.
+
+## What is on a page
+
+A page is a picture for everyone else. Its view has the flag `page-contents`, and says what is on it if it is asked, also in the browser:
+
+```
+?page-contents 0 webview:page-1
+.page-contents 0 nodes='[{"id":5,"level":0,"role":"link","name":"More","url":"https://…","state":"focused"}]'
+?page-contents 1 webview:page-1 node=5 reveal
+.page-contents 1 x=10.0 y=250.0 width=80.0 height=20.0
+```
+
+The first is a list in JSON from what the engine has for screen readers, without what is in fields for passwords. With `more`, there is more than fits. The second says where one thing is, in
+pixels of the view, and scrolls to it before with `reveal`. Only programs with the profile `computer-use` may ask, such as the tools for agents. All of it is from the
+website, so it is only data. [`contents.rs`](src/contents.rs) reads it, with the layout in `engine/tree.schema`, which has to be looked at for each new version of the engine.
 
 ## Documents of others
 
@@ -254,8 +282,52 @@ daemon or the browser writes to stderr: "the hub: …" is about the connection, 
 - The engine only knows a mouse. What a finger does on the screen, and the mouse on a [phone](../PHONES.md) (`device` in `?expand`), is made into one in `fingers.rs`, also for the browser:
   - Moving it scrolls, as the page has `touch-action=scroll`. The page hears nothing else of that finger, so it can't drag anything itself yet.
   - A short press is told once the finger is gone: `MouseDown` and `MouseUp` at once.
-  - Holding it is the right button, with which the engine selects the word there. If the menu would be about text, it waits until the finger is gone,
-    and whoever moves on selects more words. Other menus, such as those of links, are there at once.
+  - Holding it is the right button. On text, it selects the word, with [grips](#what-is-on-top-of-a-page). On a link, a picture and so on, or where there is
+    nothing, there is the menu.
+  - Where our script isn't, the engine selects the word. If the menu would be about text, it waits until the finger is gone, and whoever moves on selects
+    more words.
+
+## What is on top of a page
+
+The engine has no grips, no magnifying glass and no scroll bars like ours, and doesn't say where the caret is or how long a page is. So `sight.js` in our
+[extension](#buttons-fields-and-scroll-bars-in-pages) measures that next to each page, and `over.rs` draws it with the same views as everything else. Nothing is
+put into the page.
+
+```
+sight.js  -- how far, where the selection is --->  relay.js -- engine -- socket --->  over.rs  --->  scrollbar, grips, bar
+          <--- scroll there, select from here to there ---
+```
+
+### Text and fingers
+
+It works as in a [`text-field`](../../system/compositor/INPUT.md#text-fields-and-fingers), with the same views from `byo_kit::grips`:
+
+- Holding a word selects it, and moving on selects more words. Two taps select a word, as the page sees them, too; three a sentence and four a paragraph.
+- Each end has a line with a dot, which moves it, with the magnifying glass above, which shows a part of the picture of the page. They can change sides. The
+  line is ours here, as the engine draws none.
+- In a field, a tap puts the caret somewhere, and the caret itself can be dragged. A tap on it is also one for the page, and brings the bar.
+- The bar has Cut, Copy, Paste, Select All and Deselect, as far as they make sense, and a button for the [menu](#text-in-pages) with everything else. What
+  doesn't fit on a narrow screen is only there.
+- All of it goes as soon as someone uses a mouse or a keyboard, or the page is another one.
+
+### Scroll bars
+
+The bar of the page itself is a [`scrollbar`](../controls/CONTROLS.md#scroll-bars-by-themselves) of the controls daemon, so it looks and works as in all windows. If it is always there, the page is
+narrower. At the left, it is on top of the page, as the page would move otherwise.
+
+- `bars.css` takes the bar of the engine away, for the user as with our other sheet. The engine only looks at that when a page begins. So the **first page
+  of all in a new profile** keeps the bar of the engine until it is loaded again, as the extension isn't known before. `sight.js` says so, and we draw none.
+- A page that hides its bar itself has ours, as we can't tell the two apart.
+
+### What it can't do
+
+- **Private windows and untrusted documents** have no extension, so they have the bar of the engine, and no grips.
+- **Frames**, such as an editor in another website, and **shadow trees that are closed** aren't measured. What scrolls in a page keeps the bar of the engine.
+- Only one finger moves a grip at a time. Grips are cut off at the edge of the page.
+- What a page draws by itself in a `canvas` isn't text for anyone.
+
+What the script says are only numbers and flags. It runs apart from the scripts of the page, but measures what the page has made, so a page can have the grips anywhere
+within itself. It can't put them elsewhere, or learn that they are there, except by the selection changing, as with a mouse.
 
 ## Buttons, fields and scroll bars in pages
 
@@ -277,13 +349,9 @@ get the sheet before anything is drawn. If the theme changes, open pages get the
   get at the mark in them, and taking the whole look away would leave pages that have rules for all of `input` without a mark.
 - **The fill of a slider** gets its color from the engine itself, so we only turn its hue. With hard edges, there is none.
 - **The arrow of a menu** and the fields of a date are the engine's.
-- **Scroll bars** always lie on top of the page, and only their colors and whether they are always there can be chosen (`scroll-bars` in
-  the domain `appearance`). They have no arrows or edges.
+- **Scroll bars of what scrolls in a page** always lie on top of it, and only their colors and whether they are always there can be
+  chosen (`scroll-bars` in the domain `appearance`). They have no arrows or edges. That of the page itself is [ours](#scroll-bars).
 - `ButtonFace`, `AccentColor` and other colors with names are the same for everyone in this version of the engine.
-
-For scroll bars like ours, we would have to draw them on top of the page. `--disable-scrollbar-painting` turns off those of the page
-itself, but not of what scrolls in it, and no message of the engine says how long a page is or where it is. A script in the extension could
-say it, but some pictures too late.
 
 ### Pages that style only a part
 
@@ -301,8 +369,8 @@ say it, but some pictures too late.
 ### What websites can find out
 
 A script can ask what a button looks like. So it gets to know the colors, corners and font of the theme, the accent color, and whether the
-scroll bars have colors. Few people have the same accent and theme, so it helps to recognize someone without cookies. Without our sheet,
-they only know dark or light. `plain` takes it all back. Whether scroll bars are always there can't be asked for.
+scroll bars have colors. It can also see that the page has no bar of its own (`scrollbar-width`), and so that it is in BYO/OS. Few people have the same accent and theme, so it helps to recognize someone without cookies. Without our sheet,
+they only know dark or light. `plain` takes it all back, and gives the page the bar of the engine. Whether ours is always there can be guessed from the width.
 
 ## Apps from websites
 
@@ -315,6 +383,7 @@ with `app-scope`, and the offer to install a website for [`byo-browser`](../../a
 | `offer.js`              | the same, in the browser | `beforeinstallprompt`, `appinstalled`                            |
 | `titlebar.js`           | in the page, after `app.js` | `navigator.windowControlsOverlay`, `titlebar-area-…` in style sheets, and where the window can be dragged |
 | `bridge.js`             | next to the page         | Passes on what is known, and nothing else, at most four of a kind per second |
+| `sight.js`              | next to every page       | Measures [what is drawn on top](#what-is-on-top-of-a-page)        |
 | `relay.js`              | in the extension         | Adds which view, frame and address it is from, as the engine says |
 
 ```
@@ -409,6 +478,7 @@ Looked up in the sources of 2026.52.0:
 | `bridge.rs`    | What pages of installed apps say to us, and we to them                           |
 | `launch.rs`    | Files and forms for such pages                                                   |
 | `words.rs`     | What can be done with the text of a page, and its spelling                       |
+| `over.rs`, `sight.rs` | Scroll bars, grips and so on, and what is measured for them               |
 | `asks.rs`, `cards.rs` | What pages ask for, such as `confirm()` and the camera, and how that looks |
 | `exchange.rs`, `downloads.rs` | The clipboard, files and downloads                                |
 

@@ -87,6 +87,8 @@ pub enum Verb {
     YankOther,
     /// Select the unit that the caret is in.
     Select(Step),
+    /// Nothing is selected any more.
+    Deselect,
     /// Select from one character to another, which are counted from 0.
     Range(usize, usize),
     Insert(&'static str),
@@ -584,6 +586,7 @@ impl Verb {
                 Step::Paragraph | Step::Line => editor.select_paragraph(seat, head),
                 _ => editor.select_all(seat),
             },
+            Self::Deselect => editor.put_caret(seat, head, false),
             Self::Range(from, to) => {
                 let (from, to) = (editor.after(0, from), editor.after(0, to));
                 editor.put_caret(seat, from, false);

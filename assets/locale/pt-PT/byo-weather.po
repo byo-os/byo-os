@@ -6,51 +6,51 @@ msgstr ""
 "Language: pt_PT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "O servidor mudou. Tente novamente."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "Não é possível contactar o servidor."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "O servidor enviou uma resposta inválida."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "O servidor rejeitou o pedido."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "O servidor está ocupado. Tente novamente mais tarde."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "O servidor comunicou um erro."
 
-#: services/weather/src/main.rs
-msgid "There are no places."
-msgstr "Não há locais."
-
-#: services/weather/src/main.rs
-msgid "The place doesn’t exist."
-msgstr "O local não existe."
-
-#: services/weather/src/main.rs
-msgid "There’s nothing to undo."
-msgstr "Não há nada para anular."
-
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "As coordenadas não são válidas."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
+msgid "There are no places."
+msgstr "Não há locais."
+
+#: services/weather/src/lib.rs
+msgid "The place doesn’t exist."
+msgstr "O local não existe."
+
+#: services/weather/src/lib.rs
+msgid "There’s nothing to undo."
+msgstr "Não há nada para anular."
+
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "Falta o nome."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "Falta o texto de pesquisa."
 

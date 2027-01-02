@@ -96,7 +96,47 @@ msgstr "لم يُختر شيء بعد"
 msgid "Choose a fruit"
 msgstr "اختر فاكهة"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "المصابيح والروابط والمساعدة"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "مصابيح الحالة"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "بطيء"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "فشل"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "الروابط"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "موقع الويب"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "تمت زيارته"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "مصطلح"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "زر المساعدة"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "الأرقام"
 
@@ -136,45 +176,6 @@ msgstr "مستوى الصوت"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "التوازن"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "المصابيح والروابط والمساعدة"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "مصابيح الحالة"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "بطيء"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "فشل"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "الروابط"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "موقع الويب"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "تمت زيارته"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "مصطلح"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "زر المساعدة"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

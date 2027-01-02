@@ -8,6 +8,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 use byo_kit::tr;
+use byo_webview::contents;
 
 use super::{APP, Asked, Browser};
 use crate::asks::Ask;
@@ -321,6 +322,8 @@ impl Browser {
                     tab.zoom,
                 );
                 tab.learn(state);
+                let times = tab.times();
+                tab.over.grow(times);
                 let after = (
                     tab.url.clone(),
                     tab.title.clone(),
@@ -537,6 +540,20 @@ impl Browser {
                 if let Some(here) = self.here(t, "") {
                     let all = self.words.selected(&here, value);
                     self.carry_out(t, all, "");
+                }
+            }
+            // It also comes without being asked for, once it was.
+            "view_accessibility_tree_received" => {
+                let Some(tab) = self.tabs.get_mut(&t).filter(|t| !t.readers.is_empty()) else {
+                    return;
+                };
+                let readers = std::mem::take(&mut tab.readers);
+                let zoom = if tab.zoom > 0.1 { tab.zoom } else { 1.0 };
+                let tree = contents::Tree::read(value);
+                for (seq, node) in readers {
+                    let answer = contents::answer(tree.as_ref(), node, zoom);
+                    self.out
+                        .batch(|em| em.response("page-contents", seq, &answer));
                 }
             }
             "view_restore_window" => {
@@ -806,8 +823,13 @@ impl Browser {
         let Some((request, here)) = about.zip(self.here(t, "")) else {
             return;
         };
-        let tab = self.tabs.get_mut(&t);
-        if tab.is_some_and(|tab| tab.fingers.delays(&request)) {
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        if let Some(wants) = tab.over.takes_menu(&mut tab.fingers, &request) {
+            return self.carry(t, wants);
+        }
+        if tab.fingers.delays(&request) {
             return;
         }
         let words = self.words.menu(&here, &request);

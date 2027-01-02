@@ -92,6 +92,7 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
             ];
             props.extend(sides.map(|(name, v)| val(name, format!("{v}"))));
         }
+        props.push(popup.whose());
         page.put("view", id, &props);
     });
     let object = popups.tree.get(&popup.id);
@@ -192,6 +193,7 @@ fn draw_level(
         val("events", events),
         val("role", role),
     ];
+    props.push(open.whose());
     props.extend(popups.device_of(open));
     props.extend(popups.accent_of(open));
     page.put_with("view", &level_id(number, index), &props, |page| {
@@ -412,6 +414,11 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
             false if is_phone => String::new(),
             false => keys.show(text(item, "shortcut")),
         };
+        let detail = cut(text(item, "detail"), 80);
+        if !detail.is_empty() {
+            let class = format!("text-sm truncate min-w-0 ps-shortcut {faint}");
+            page.text(&format!("{id}-detail"), &detail, &class);
+        }
         if !more.is_empty() {
             let class = format!("text-sm whitespace-nowrap ps-shortcut {faint}");
             page.text(&format!("{id}-more"), &more, &class);

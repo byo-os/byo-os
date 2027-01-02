@@ -70,6 +70,9 @@ If `appearance` has `menu-look=plain`, menus aren't like glass. With `menu-signs
 check marks. The rest of their look is in the skins of the
 [theme](../../assets/themes/THEMES.md).
 
+The views of a menu have `for`, with the IDs of the `popup`, of its `window` and of what it is `at`. So whoever sees what is on the screen, such as
+the [tools for agents](../assistant/ASSISTANT.md#tools-for-agents), knows which app it belongs to.
+
 ## On phones
 
 - A submenu takes the place of its menu, and has a row at its top that goes back. It opens by a press, not by pointing at it.

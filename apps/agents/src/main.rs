@@ -17,6 +17,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_acp::news::{self, Head, Link, Login, News, Notice, State, Wish};
+use byo_acp::tools::{Change, Grant};
 use byo_acp::{agents, asks, compose, is_website, paths, pty, session, words};
 use byo_kit::copied::Copied;
 use byo_kit::diff;
@@ -93,6 +94,10 @@ struct Chat {
 
     /// What is sent once the agent is done
     queue: Vec<String>,
+    /// What it may do on this computer, has changed there, and whether it has drawn something
+    grants: Vec<Grant>,
+    changes: Vec<Change>,
+    has_drawings: bool,
     /// How many items are shown
     shown: usize,
     /// Whether someone has opened the plan again after it was worked on
@@ -110,6 +115,9 @@ impl Chat {
             link: None,
             state: State::Asleep,
             since: Instant::now(),
+            grants: Vec::new(),
+            changes: Vec::new(),
+            has_drawings: false,
             talk: Talk::default(),
             title: String::new(),
             time: now(),
@@ -155,6 +163,14 @@ impl Chat {
         self.talk.offers = head.offers;
         self.talk.knobs = head.knobs;
         self.talk.usage = head.usage;
+        self.grants = head.grants;
+        self.changes = head.changes;
+        self.has_drawings = head.has_drawings;
+    }
+
+    /// Whether there is anything in the sheet about what it may do on this computer
+    fn has_tools(&self) -> bool {
+        !self.grants.is_empty() || !self.changes.is_empty() || self.has_drawings
     }
 
     /// Have the field show what the draft is now.
@@ -212,6 +228,8 @@ enum Sheet {
         chosen: Option<String>,
     },
     Agents,
+    /// What the agent of the session may do on this computer
+    Access,
     /// Before a link is opened
     Address(String),
 }
@@ -1467,6 +1485,12 @@ impl App {
                 });
             }
             "agents" => self.open_sheet(Sheet::Agents),
+            "access" => {
+                if self.current.is_none() {
+                    return false;
+                }
+                self.open_sheet(Sheet::Access);
+            }
             "thoughts" => {
                 let is_on = !self.settings.is("thoughts");
                 self.settings.set("thoughts", &is_on.to_string(), &self.out);
@@ -1543,6 +1567,11 @@ impl App {
                 let address = address.clone();
                 self.close_sheet();
                 self.copy(address, seat);
+            }
+            ("clear", Some(Sheet::Access)) => {
+                if let Some(key) = self.current {
+                    self.wish(Wish::ClearDrawings(key));
+                }
             }
             ("add" | "registry", _) => {
                 self.act(name, seat);
@@ -1719,6 +1748,23 @@ impl App {
                 if let Some(chat) = chat.filter(|c| Some(c.round) == round) {
                     chat.caret = number(props, "caret").unwrap_or(0.0) as usize;
                     self.offer();
+                }
+            }
+            ("revoke", "press") => {
+                let (Some(key), i) = (self.current, place(0)) else {
+                    return false;
+                };
+                let access = self
+                    .chat()
+                    .and_then(|c| c.grants.get(i))
+                    .map(|g| g.access.clone());
+                if let Some(access) = access {
+                    self.wish(Wish::Revoke(key, access));
+                }
+            }
+            ("undo", "press") => {
+                if let (Some(key), Some(change)) = (self.current, at(0)) {
+                    self.wish(Wish::Undo(key, change));
                 }
             }
             ("without", "press") => {

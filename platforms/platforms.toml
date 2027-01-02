@@ -23,6 +23,10 @@ share = ["files", "preview"]
 transfer = ["devices"]
 webview = ["files"]
 
+# What a service makes use of, in words of [needs], if the platform has it. An app can also do without that, so it doesn’t need it itself.
+[uses]
+places = ["web"]
+
 # What a service is told if it is only there for one app
 [args]
 windows = ["--alone"]

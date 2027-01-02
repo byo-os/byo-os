@@ -121,6 +121,15 @@ msgstr "Semua file"
 msgid "The web engine quit unexpectedly."
 msgstr "Mesin web berhenti tiba-tiba."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Batalkan Pilihan"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Lainnya"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Halaman ini tidak dapat ditampilkan"

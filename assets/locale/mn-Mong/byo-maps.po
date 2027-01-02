@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠠᠯᠬᠤᠮ"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "ᠣᠳᠣ᠎ᠶᠢᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
 
@@ -279,11 +279,11 @@ msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠬᠠᠷᠢᠭᠤ�
 msgid "Your places can’t be saved"
 msgstr "ᠲᠠᠨ᠎ᠤ ᠭᠠᠵᠠᠷ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠡᠷᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
 
