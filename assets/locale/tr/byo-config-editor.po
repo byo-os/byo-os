@@ -580,8 +580,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "“system” ile sistem temasının imleçleri kullanılır."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "“off” ile harfler tam piksellerden oluşur. “subpixel” ile, hiçbir şey GPU ile çizilmiyorsa LCD’nin kırmızı, yeşil ve mavi şeritlerini kullanırlar. “18” gibi bir sayı, harflerin kaç pikselden itibaren yumuşatılacağını belirtir."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "“off” ile harfler tam piksellerden oluşur. “subpixel” ile LCD’nin kırmızı, yeşil ve mavi şeritlerini, “subpixel-bgr” ile ilk şeridi mavi olan bir LCD’ninkileri kullanırlar. “18” gibi bir sayı, harflerin kaç pikselden itibaren yumuşatılacağını belirtir."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Yumuşatılmış metnin kenarlarının ne kadar güçlü olduğu, 0 ile 2 arasında."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "LCD şeritlerini kullanan metnin ne kadar keskin olduğu, 0 ile 1 arasında. Değer arttıkça renkli kenarları daha kolay görülür."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2572,6 +2580,9 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} anahtar"
 msgstr[1] "{count} anahtar"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "“off” ile harfler tam piksellerden oluşur. “subpixel” ile, hiçbir şey GPU ile çizilmiyorsa LCD’nin kırmızı, yeşil ve mavi şeritlerini kullanırlar. “18” gibi bir sayı, harflerin kaç pikselden itibaren yumuşatılacağını belirtir."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Ekran klavyesinin ne zaman görüneceği. “auto” ile telefonlarda, diğer aygıtlarda ise bir metin alanına dokunduğunuzda."

@@ -946,6 +946,20 @@ msgstr "สีเทา 4 ระดับ"
 msgid "Black and White"
 msgstr "ขาวดำ"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "สีหมึกอิเล็กทรอนิกส์"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "สีหมึก"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "สี {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1628,6 +1642,11 @@ msgstr "การลงเงาไอคอนแอป"
 msgid "Sharper on LCDs"
 msgstr "คมชัดขึ้นบน LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "คมชัดขึ้นบน LCD (สีน้ำเงินก่อน)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "เฉพาะข้อความขนาดใหญ่"
@@ -1669,6 +1688,19 @@ msgstr "แยกความแตกต่างโดยไม่ใช้ส
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "ไฟสถานะมีรูปร่างต่างกัน"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "คอนทราสต์ของข้อความ"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "ความคมชัดของข้อความ"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "ตัวอย่าง"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2788,6 +2820,11 @@ msgstr "ฟอนต์ แบบอักษร ลบรอยหยัก ant
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "แบบอักษร จาง หนา บาง น้ำหนัก แกมมา เบลอ พิกเซลย่อย"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "มากขึ้น สูง การช่วยการเข้าถึง คอนทราสต์"
 
@@ -3817,8 +3854,8 @@ msgstr "gpu กราฟิก การ์ดจอ หน่วยประม
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "จอภาพ หน้าจอ ความลึกสี 16 256 หลายพัน หลายล้าน โทนสีเทา ขาวดำ สีเดียว จานสี ย้อนยุค เรโทร"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "จอภาพ หน้าจอ ความลึกสี 16 256 พัน ล้าน ระดับสีเทา ดำ ขาว โมโนโครม จานสี ย้อนยุค e-ink หมึก กระดาษ"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5651,6 +5688,14 @@ msgid "Text Smoothing"
 msgstr "การทำให้ข้อความเรียบเนียน"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "คอนทราสต์ของข้อความ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "ความคมชัดของข้อความ"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "ไอคอนแอปและไฟล์"
 
@@ -6614,6 +6659,10 @@ msgstr "อนุญาตให้รับข้อความ"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "แอปนี้จะส่งข้อมูลใดก็ได้ที่เข้าถึงได้ผ่านเครือข่าย"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "จอภาพ หน้าจอ ความลึกสี 16 256 หลายพัน หลายล้าน โทนสีเทา ขาวดำ สีเดียว จานสี ย้อนยุค เรโทร"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทางหรือก้านควบคุมซ้าย และเลื่อนด้วยก้านควบคุมขวา"
 
@@ -6638,9 +6687,6 @@ msgstr "อนุญาตให้รับข้อความ"
 
 #~ msgid "Model"
 #~ msgstr "รุ่น"
-
-#~ msgid "Sample"
-#~ msgstr "ตัวอย่าง"
 
 #~ msgid "Image"
 #~ msgstr "รูปภาพ"

@@ -580,8 +580,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Avec « system », les pointeurs du thème du système sont utilisés."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Avec « off », les lettres sont composées de pixels entiers. Avec « subpixel », elles utilisent les bandes rouges, vertes et bleues d’un écran LCD, si rien n’est dessiné avec un processeur graphique. Un nombre, par exemple « 18 », est la taille en pixels à partir de laquelle elles sont lissées."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Avec « off », les lettres sont composées de pixels entiers. Avec « subpixel », elles utilisent les bandes rouges, vertes et bleues d’un écran LCD, et avec « subpixel-bgr », celles d’un écran dont la bande bleue est la première. Un nombre, par exemple « 18 », est la taille en pixels à partir de laquelle elles sont lissées."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "L’intensité des bords du texte lissé, de 0 à 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "La netteté du texte qui utilise les bandes d’un écran LCD, de 0 à 1. Plus la valeur est élevée, plus ses bords colorés sont visibles."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2572,6 +2580,9 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} clé"
 msgstr[1] "{count} clés"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Avec « off », les lettres sont composées de pixels entiers. Avec « subpixel », elles utilisent les bandes rouges, vertes et bleues d’un écran LCD, si rien n’est dessiné avec un processeur graphique. Un nombre, par exemple « 18 », est la taille en pixels à partir de laquelle elles sont lissées."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Quand le clavier à l’écran apparaît. Avec « auto », sur les téléphones, et ailleurs si vous touchez un champ de texte."

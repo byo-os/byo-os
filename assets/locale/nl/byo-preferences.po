@@ -948,6 +948,20 @@ msgstr "4 grijstinten"
 msgid "Black and White"
 msgstr "Zwart-wit"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "E-inkkleuren"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Inktkleuren"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Kleur {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1632,6 +1646,11 @@ msgstr "Schaduwwerking van apppictogram"
 msgid "Sharper on LCDs"
 msgstr "Scherper op lcd-schermen"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Scherper op lcd-schermen (blauw eerst)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Alleen grote tekst"
@@ -1673,6 +1692,19 @@ msgstr "Onderscheid zonder kleur"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Statuslampjes hebben verschillende vormen."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Tekstcontrast"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Tekstscherpte"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Voorbeeld"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2795,6 +2827,11 @@ msgstr "lettertype antialiasing anti-aliasing gladde letters vloeiend pixels sch
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "lettertype vaag vet dun dik gewicht gamma wazig subpixel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "meer hoog toegankelijkheid"
 
@@ -3824,8 +3861,8 @@ msgstr "gpu grafische processor kaart videokaart software hardwareversnelling co
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "beeldscherm scherm kleurdiepte 16 256 duizenden miljoenen grijstinten zwart wit monochroom palet retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "beeldscherm scherm kleurdiepte 16 256 duizenden miljoenen grijstinten zwart wit monochroom palet retro e-ink inkt papier"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5664,6 +5701,14 @@ msgid "Text Smoothing"
 msgstr "Vloeiende tekst"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Tekstcontrast"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Tekstscherpte"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "App- en bestandspictogrammen"
 
@@ -6627,6 +6672,10 @@ msgstr "Mag tekst ontvangen"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "De app kan alle toegankelijke gegevens via het netwerk versturen."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "beeldscherm scherm kleurdiepte 16 256 duizenden miljoenen grijstinten zwart wit monochroom palet retro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Ga met het D-pad of de linkerstick van het ene naar het andere bedieningselement en scrol met de rechterstick"
 
@@ -6651,9 +6700,6 @@ msgstr "Mag tekst ontvangen"
 
 #~ msgid "Model"
 #~ msgstr "Model"
-
-#~ msgid "Sample"
-#~ msgstr "Voorbeeld"
 
 #~ msgid "Image"
 #~ msgstr "Afbeelding"

@@ -946,6 +946,20 @@ msgstr "4 階灰色"
 msgid "Black and White"
 msgstr "黑白"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "電子墨水顏色"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "墨水顏色"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "顏色 {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1628,6 +1642,11 @@ msgstr "App 圖示立體效果"
 msgid "Sharper on LCDs"
 msgstr "在 LCD 上較銳利"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "在 LCD 上較銳利（藍色在前）"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "僅限大型文字"
@@ -1669,6 +1688,19 @@ msgstr "不使用顏色區分"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "狀態指示燈有不同的形狀。"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "文字對比"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "文字銳利度"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "範例"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2788,6 +2820,11 @@ msgstr "字型 反鋸齒 平滑 像素 銳利 清晰 cleartype"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "字體 淡 粗 細 粗細 伽瑪 模糊 子像素"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "更多 高對比 無障礙"
 
@@ -3817,8 +3854,8 @@ msgstr "gpu 圖形處理器 顯示卡 軟體 硬體加速 合成 直接 簡單 �
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "顯示器 螢幕 色彩深度 16 256 數千 數百萬 灰階 黑白 單色 調色盤 復古"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "顯示器 螢幕 色彩深度 16 256 數千 數百萬 灰階 黑白 單色 調色盤 復古 電子墨水 紙"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5651,6 +5688,14 @@ msgid "Text Smoothing"
 msgstr "文字平滑"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "文字對比"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "文字銳利度"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "App 和檔案圖示"
 
@@ -6614,6 +6659,10 @@ msgstr "已允許接收文字"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "它可以透過網路傳送它能取用的任何資料。"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "顯示器 螢幕 色彩深度 16 256 數千 數百萬 灰階 黑白 單色 調色盤 復古"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "使用十字鍵或左搖桿在控制項之間移動，使用右搖桿捲動"
 
@@ -6638,9 +6687,6 @@ msgstr "已允許接收文字"
 
 #~ msgid "Model"
 #~ msgstr "機型"
-
-#~ msgid "Sample"
-#~ msgstr "範例"
 
 #~ msgid "Image"
 #~ msgstr "影像"

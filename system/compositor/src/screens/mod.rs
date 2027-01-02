@@ -934,6 +934,10 @@ pub fn arrange(
     let is_plane = new.len() > 1 || has_virtuals || has_copies || turns.needs_picture() || is_hdr
         // The GPU only shows a picture then, and the main camera has to leave the window to it.
         || ours.is_uploaded()
+        // Only what goes from a plane to a window is made smaller without a GPU.
+        || (ours.0.is_some()
+            && settings.rendering.as_deref() == Some("composited")
+            && new.iter().any(|s| crate::scale::is_between(s.shown)))
         // Drawn with fewer pixels than there are, each of which then becomes several
         || new.iter().any(|s| s.zoom > 1.0);
     let old = screens.plane.take().filter(|_| !has_new_picture);

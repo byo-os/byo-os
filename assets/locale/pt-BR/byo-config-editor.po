@@ -580,8 +580,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Com “system”, são usados os ponteiros do tema do sistema."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Com “off”, as letras são feitas de pixels inteiros. Com “subpixel”, elas usam as faixas vermelhas, verdes e azuis de um LCD, se nada for desenhado com uma GPU. Um número, como “18”, é o tamanho em pixels a partir do qual elas são suavizadas."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Com “off”, as letras são feitas de pixels inteiros. Com “subpixel”, elas usam as faixas vermelhas, verdes e azuis de um LCD, e com “subpixel-bgr”, as de um LCD cuja faixa azul é a primeira. Um número, como “18”, é o tamanho em pixels a partir do qual elas são suavizadas."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "A intensidade das bordas do texto suavizado, de 0 a 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "A nitidez do texto que usa as faixas de um LCD, de 0 a 1. Quanto maior o valor, mais visíveis são suas bordas coloridas."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2572,6 +2580,9 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} chave"
 msgstr[1] "{count} chaves"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Com “off”, as letras são feitas de pixels inteiros. Com “subpixel”, elas usam as faixas vermelhas, verdes e azuis de um LCD, se nada for desenhado com uma GPU. Um número, como “18”, é o tamanho em pixels a partir do qual elas são suavizadas."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Quando o teclado na tela aparece. “auto” é em celulares e, em outros dispositivos, se você tocar em um campo de texto."

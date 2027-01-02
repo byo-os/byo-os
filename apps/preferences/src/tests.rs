@@ -93,6 +93,28 @@ fn looks() {
 }
 
 #[test]
+fn text_can_be_tuned() {
+    let mut t = Test::new();
+    let out = t.send("+appearance s:look color-scheme=light");
+    has(&out, "+slider text-contrast");
+    has(&out, "+view samples");
+    has_not(&out, "+slider text-sharpness");
+    let out = t.send("!input 0 text-contrast value=1.4");
+    has(&out, "140%");
+    has(&out, ".set s:look text-contrast=1.4");
+    // What is usual isn't kept, so that it can change.
+    let out = t.send("!change 0 text-contrast value=1");
+    has(&out, ".set s:look ~text-contrast");
+    has(
+        &t.send("@appearance s:look text-smoothing=subpixel"),
+        "+slider text-sharpness",
+    );
+    let out = t.send("@appearance s:look text-smoothing=off");
+    has(&out, "-slider text-contrast");
+    has(&out, "text-sample-row");
+}
+
+#[test]
 fn themes() {
     let mut t = Test::with_settings();
     // There is nothing to choose without any.

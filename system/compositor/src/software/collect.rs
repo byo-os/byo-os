@@ -11,8 +11,8 @@ use bevy::image::ImageSampler;
 use bevy::math::{Affine2, FloatOrd};
 use bevy::prelude::*;
 use bevy::text::{
-    ComputedTextBlock, GlyphFont, RunGeometry, Strikethrough, StrikethroughColor, TextLayoutInfo,
-    Underline, UnderlineColor,
+    ComputedTextBlock, RunGeometry, Strikethrough, StrikethroughColor, TextLayoutInfo, Underline,
+    UnderlineColor,
 };
 use bevy::ui::widget::TextShadow;
 use bevy::ui::{
@@ -36,8 +36,6 @@ use crate::render::group::{Backdrop, Effects, Group, GroupMaterial, Line, Stands
 use crate::render::layer::LayerRender;
 use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
-use crate::scale::Scale;
-use crate::screens::Screens;
 use crate::scroll::OverscrollState;
 use crate::style::theme;
 use crate::text::{Dots, DrawnMarks};
@@ -145,22 +143,11 @@ pub struct Parts<'w, 's> {
         ),
     >,
     images: Res<'w, Assets<Image>>,
-    screens: Option<Res<'w, Screens>>,
-    scale: Option<Res<'w, Scale>>,
     standard: Res<'w, Assets<StandardMaterial>>,
     edges: Option<Res<'w, Assets<EdgesMaterial>>>,
     reliefs: Option<Res<'w, Assets<ReliefMaterial>>>,
     splashes: Option<Res<'w, Assets<SplashMaterial>>>,
     materials: Option<Res<'w, Assets<GroupMaterial>>>,
-}
-
-impl Parts<'_, '_> {
-    /// Each pixel that is drawn is one of a display, and that is upright.
-    fn is_exact(&self) -> bool {
-        let is_scaled = (self.scale.as_ref()).is_some_and(|scale| scale.drawn != scale.shown);
-        let screens = self.screens.iter().flat_map(|screens| screens.iter());
-        !is_scaled && screens.into_iter().all(|s| s.turn == 0 && s.zoom <= 1.0)
-    }
 }
 
 /// What a camera draws into
@@ -195,7 +182,7 @@ struct Around {
 #[derive(Default)]
 struct Letters {
     /// As in the theme
-    subpixels: Option<bool>,
+    contrast: f32,
     glyphs: Arc<Glyphs>,
     shadow: Option<(Color, Arc<Glyphs>)>,
 }
@@ -205,7 +192,6 @@ struct Letters {
 pub struct Kept {
     masks: HashMap<(AssetId<Image>, [u32; 4]), Arc<Mask>>,
     letters: EntityHashMap<Letters>,
-    fine: Fine,
     /// How many there were after the last time that someone has looked
     checked: usize,
 }
@@ -752,7 +738,8 @@ impl NodeItems<'_, '_, '_> {
         if effects.is_some_and(|e| e.backdrop_invert) && !has_group && opacity >= 0.5 {
             self.put((stack.0, order::INVERT), place, &clip, Look::Invert(shape));
         }
-        let is_bubble = effects.is_some_and(|e| e.bubble > 0.0) && !has_group;
+        let has_bubble = effects.is_some_and(|e| e.bubble > 0.0);
+        let is_bubble = has_bubble && !has_group;
         let effects =
             effects.filter(|_| self.software.is_plain || (self.software.is_direct && !has_group));
         if let Some(effects) = effects.filter(|_| !has_group) {
@@ -766,12 +753,15 @@ impl NodeItems<'_, '_, '_> {
         }
         let background = background.map_or(Color::NONE, |b| b.0);
         let background = match effects {
-            Some(effects) => soft_background(background, effects, self.surface, is_simple),
+            Some(effects) => {
+                let is_solid = is_simple || self.software.is_rough();
+                soft_background(background, effects, self.surface, is_solid)
+            }
             None => background,
         };
         // Without relief, nothing needs to know where the light is.
         // With only black and white, it would be a few stray dots, and with few colors, also colored ones around bubbles.
-        let is_rough = self.software.is_mono() || is_bubble && self.software.is_rough();
+        let is_rough = self.software.is_mono() || has_bubble && self.software.is_rough();
         let relief = relief.filter(|_| !is_simple && !is_rough);
         if !background.is_fully_transparent() {
             let look = Look::Fill(Fill {
@@ -1236,6 +1226,7 @@ impl NodeItems<'_, '_, '_> {
                 if let Some(symbol) = self.pictures.symbol(id, &self.parts.images, size) {
                     let corner = (whole.translation + min).round() - whole.translation;
                     let glyph = Glyph {
+                        contrast: 0.0,
                         mask: symbol.mask,
                         at: corner + symbol.at.as_vec2(),
                         color: tint * symbol.color.extend(1.0),
@@ -1324,12 +1315,6 @@ impl NodeItems<'_, '_, '_> {
         }
     }
 
-    /// Whether letters use the strips of pixels, which only makes sense if one that is drawn is one of the display.
-    fn subpixels(&self) -> Option<bool> {
-        let can = self.software.paper.is_none() && self.parts.is_exact();
-        crate::style::theme::current().subpixels.filter(|_| can)
-    }
-
     fn text(&mut self, stack: u32, place: Affine2, clip: &Clip) {
         let parts = self.parts;
         let Ok((info, block, color, marks, dots, shadow)) = parts.texts.get(self.entity) else {
@@ -1341,12 +1326,12 @@ impl NodeItems<'_, '_, '_> {
             parts.sections.get(entity).ok()
         };
         let shadow = shadow.filter(|s| !s.color.is_fully_transparent());
-        let subpixels = self.subpixels();
+        let contrast = crate::style::theme::current().text_contrast;
         let is_new = info.is_changed()
             || color.is_changed()
             || opacity < 1.0
             || self.kept.letters.get(&self.entity).is_none_or(|l| {
-                l.subpixels != subpixels
+                l.contrast != contrast
                     || l.glyphs.0.len() != info.glyphs.len()
                     || l.shadow.as_ref().map(|s| s.0) != shadow.map(|s| s.color)
             })
@@ -1362,28 +1347,17 @@ impl NodeItems<'_, '_, '_> {
                     of_last = light(section(last).map_or(color.0, |s| s.0.0), opacity);
                 }
                 let at = glyph.position - atlas.rect.size() / 2.0;
-                let fine = subpixels
-                    .filter(|_| atlas.is_alpha_mask)
-                    .and_then(|is_bgr| {
-                        let font = info.fonts.get(glyph.font_index as usize)?;
-                        self.kept.fine.glyph(font, glyph.glyph, is_bgr)
-                    });
-                if let Some((mask, offset)) = fine {
-                    let at = at - atlas.offset + offset;
-                    let color = of_last;
-                    glyphs.push(Glyph { mask, at, color });
-                    continue;
-                }
                 let mask = mask(
                     &mut self.kept.masks,
                     &parts.images,
                     atlas.texture,
                     atlas.rect,
-                    atlas.is_alpha_mask,
+                    (atlas.is_alpha_mask, atlas.has_strips),
                 );
                 glyphs.push(Glyph {
                     mask,
                     at,
+                    contrast,
                     color: match atlas.is_alpha_mask {
                         true => of_last,
                         false => Vec4::ONE.with_w(opacity),
@@ -1396,7 +1370,7 @@ impl NodeItems<'_, '_, '_> {
                 (s.color, Arc::new(Glyphs(all.collect())))
             });
             let letters = Letters {
-                subpixels,
+                contrast,
                 glyphs: Arc::new(Glyphs(glyphs)),
                 shadow,
             };
@@ -1474,53 +1448,13 @@ fn line_along(run: &RunGeometry, across: f32, width: f32) -> (Vec2, Vec2) {
     (min, min + size)
 }
 
-/// Letters with a part for each strip of a pixel
-#[derive(Default)]
-struct Fine {
-    context: bevy::text::subpixels::FineCx,
-    /// The fonts that these are of
-    fonts: Vec<GlyphFont>,
-    known: HashMap<(usize, u16, bool), Option<(Arc<Mask>, Vec2)>>,
-}
-
-impl Fine {
-    /// More than someone sees at once, also in Chinese
-    const MOST: usize = 8192;
-
-    /// What it looks like, and where that is from where the letter begins
-    fn glyph(&mut self, font: &GlyphFont, glyph: u16, is_bgr: bool) -> Option<(Arc<Mask>, Vec2)> {
-        if self.known.len() > Self::MOST {
-            self.known.clear();
-            self.fonts.clear();
-        }
-        let at = self.fonts.iter().position(|known| known == font);
-        let at = at.unwrap_or_else(|| {
-            self.fonts.push(font.clone());
-            self.fonts.len() - 1
-        });
-        let known = self.known.entry((at, glyph, is_bgr));
-        known
-            .or_insert_with(|| {
-                let drawn = self.context.glyph(font, glyph)?;
-                let mask = Mask::Thirds {
-                    width: drawn.width,
-                    parts: drawn.parts,
-                    is_bgr,
-                };
-                let at = Vec2::new(drawn.left as f32, drawn.top as f32);
-                Some((Arc::new(mask), at))
-            })
-            .clone()
-    }
-}
-
 /// What a letter looks like, which Bevy has put into a larger picture
 fn mask(
     masks: &mut HashMap<(AssetId<Image>, [u32; 4]), Arc<Mask>>,
     images: &Assets<Image>,
     atlas: AssetId<Image>,
     rect: Rect,
-    is_alpha: bool,
+    (is_alpha, has_strips): (bool, bool),
 ) -> Arc<Mask> {
     let r = rect.as_urect();
     let key = (atlas, [r.min.x, r.min.y, r.max.x, r.max.y]);
@@ -1545,6 +1479,10 @@ fn mask(
     });
     let pixels = rows.flat_map(|row| row.as_chunks::<4>().0);
     let mask = match is_alpha {
+        true if has_strips => Mask::Thirds {
+            width: size.x,
+            parts: pixels.flat_map(|[r, g, b, _]| [*r, *g, *b]).collect(),
+        },
         true => Mask::Alpha {
             width: size.x,
             alpha: pixels.map(|p| p[3]).collect(),
@@ -1573,7 +1511,8 @@ const ENDLESS: f32 = 1e5;
 const MOST_MIRRORED: f32 = 40.0;
 
 /// One can't see through glass without groups, so it gets the color that it would have in front of the surface of a window.
-fn soft_background(own: Color, effects: &Effects, surface: Color, is_simple: bool) -> Color {
+/// What is still seen through it would only be dots with few colors, so it is solid then.
+fn soft_background(own: Color, effects: &Effects, surface: Color, is_solid: bool) -> Color {
     let color = match effects.glass {
         Some(glass) if own.is_fully_transparent() => glass.tint,
         _ if effects.backdrop_blur > 0.0 && !own.is_fully_transparent() => own,
@@ -1581,7 +1520,7 @@ fn soft_background(own: Color, effects: &Effects, surface: Color, is_simple: boo
     };
     let (color, below) = (color.to_linear(), surface.to_linear());
     let mixed = below.mix(&color.with_alpha(1.0), color.alpha);
-    mixed.with_alpha(if is_simple { 1.0 } else { 0.94 }).into()
+    mixed.with_alpha(if is_solid { 1.0 } else { 0.94 }).into()
 }
 
 /// Colors with places in pixels. Those without one are evenly between the others.

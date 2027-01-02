@@ -948,6 +948,20 @@ msgstr "۴ درجهٔ خاکستری"
 msgid "Black and White"
 msgstr "سیاه و سفید"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "رنگ‌های جوهر الکترونیکی"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "رنگ‌های جوهر"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "رنگ {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1632,6 +1646,11 @@ msgstr "سایه‌پردازی نماد برنامه‌ها"
 msgid "Sharper on LCDs"
 msgstr "واضح‌تر در LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "واضح‌تر در LCD (اول آبی)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "فقط متن بزرگ"
@@ -1673,6 +1692,19 @@ msgstr "تمایز بدون رنگ"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "چراغ‌های وضعیت شکل‌های متفاوتی دارند."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "کنتراست متن"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "وضوح متن"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "نمونه"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2795,6 +2827,11 @@ msgstr "قلم فونت صاف پیکسل واضح تیز antialiasing cleartype
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "قلم کم‌رنگ پررنگ نازک ضخیم وزن گاما تار زیرپیکسل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "بیشتر بالا دسترس‌پذیری"
 
@@ -3824,8 +3861,8 @@ msgstr "پردازندهٔ گرافیکی کارت گرافیک gpu نرم‌ا�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "نمایشگر عمق رنگ ۱۶ ۲۵۶ هزاران میلیون‌ها خاکستری سیاه سفید تک‌رنگ پالت قدیمی retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "نمایشگر صفحه عمق رنگ 16 256 هزار میلیون خاکستری سیاه سفید تک‌رنگ پالت قدیمی جوهر الکترونیکی کاغذ"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5664,6 +5701,14 @@ msgid "Text Smoothing"
 msgstr "صاف کردن متن"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "کنتراست متن"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "وضوح متن"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "نماد برنامه‌ها و پرونده‌ها"
 
@@ -6627,6 +6672,10 @@ msgstr "اجازهٔ دریافت متن"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "می‌تواند هر داده‌ای را که به آن دسترسی دارد از طریق شبکه بفرستد."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "نمایشگر عمق رنگ ۱۶ ۲۵۶ هزاران میلیون‌ها خاکستری سیاه سفید تک‌رنگ پالت قدیمی retro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "با دکمه‌های جهت‌دار یا آنالوگ چپ میان کنترل‌ها جابه‌جا شوید و با آنالوگ راست پیمایش کنید"
 
@@ -6651,9 +6700,6 @@ msgstr "اجازهٔ دریافت متن"
 
 #~ msgid "Model"
 #~ msgstr "مدل"
-
-#~ msgid "Sample"
-#~ msgstr "نمونه"
 
 #~ msgid "Image"
 #~ msgstr "تصویر"

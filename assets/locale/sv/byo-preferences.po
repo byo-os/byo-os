@@ -948,6 +948,20 @@ msgstr "4 gråtoner"
 msgid "Black and White"
 msgstr "Svartvitt"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "E-bläckfärger"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Bläckfärger"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Färg {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1632,6 +1646,11 @@ msgstr "Skuggning av appsymboler"
 msgid "Sharper on LCDs"
 msgstr "Skarpare på LCD-skärmar"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Skarpare på LCD-skärmar (blått först)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Endast stor text"
@@ -1673,6 +1692,19 @@ msgstr "Skilj åt utan färg"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Statuslampor har olika former."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Textkontrast"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Textskärpa"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Exempel"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2795,6 +2827,11 @@ msgstr "typsnitt font kantutjämning antialiasing utjämning mjuk pixlar skarp c
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "typsnitt svag fet tunn tjock vikt gamma suddig subpixel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "mer hög hjälpmedel tillgänglighet"
 
@@ -3824,8 +3861,8 @@ msgstr "gpu grafikprocessor grafikkort programvara hårdvaruacceleration komposi
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "skärm bildskärm färgdjup 16 256 tusentals miljontals gråskala svart vit monokrom palett retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "bildskärm skärm färgdjup 16 256 tusentals miljontals gråskala svart vit monokrom palett retro e-ink bläck papper"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5664,6 +5701,14 @@ msgid "Text Smoothing"
 msgstr "Textutjämning"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Textkontrast"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Textskärpa"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "App- och filsymboler"
 
@@ -6627,6 +6672,10 @@ msgstr "Får ta emot text"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "Appen kan skicka alla data som den har åtkomst till via nätverket."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "skärm bildskärm färgdjup 16 256 tusentals miljontals gråskala svart vit monokrom palett retro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Flytta mellan reglage med styrkorset eller vänster spak och rulla med höger spak"
 
@@ -6651,9 +6700,6 @@ msgstr "Får ta emot text"
 
 #~ msgid "Model"
 #~ msgstr "Modell"
-
-#~ msgid "Sample"
-#~ msgstr "Exempel"
 
 #~ msgid "Image"
 #~ msgstr "Bild"

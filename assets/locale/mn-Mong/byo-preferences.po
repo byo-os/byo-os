@@ -948,6 +948,20 @@ msgstr "4 ᠵᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠣᠷᠣ ᠥᠩᠭᠡ"
 msgid "Black and White"
 msgstr "ᠬᠠᠷ᠎ᠠ ᠴᠠᠭᠠᠨ"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr ""
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "ᠥᠩᠭᠡ {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1632,6 +1646,11 @@ msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤ�
 msgid "Sharper on LCDs"
 msgstr "LCD ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠢᠯᠡᠭᠦᠦ ᠲᠣᠳᠠ"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr ""
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "ᠵᠥᠪᠬᠡᠨ ᠶᠡᠬᠡ ᠦᠰᠦᠭ"
@@ -1673,6 +1692,19 @@ msgstr ""
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr ""
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2795,6 +2827,11 @@ msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠵᠢᠭᠳᠦᠷᠡᠬᠦᠯᠬᠦ ᠫ
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "ᠢᠯᠡᠭᠦᠦ ᠥᠨᠳᠥᠷ ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ more high accessibility"
 
@@ -3825,8 +3862,10 @@ msgid "gpu graphics processor card software hardware acceleration composited dir
 msgstr "ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ ᠬᠤᠷᠳᠤᠨ ᠤᠳᠠᠭᠠᠨ GPU"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
 msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠳᠡᠯᠭᠡᠴᠡ ᠥᠩᠭᠡᠨ᠎ᠦ ᠭᠦᠨ ᠮᠢᠩᠭ᠎ᠠ ᠰᠠᠶ᠎ᠠ ᠪᠣᠷᠣ ᠬᠠᠷ᠎ᠠ ᠴᠠᠭᠠᠨ 16 256 display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
 
 #: apps/preferences/src/pages.rs
@@ -5666,6 +5705,14 @@ msgid "Text Smoothing"
 msgstr "ᠲᠧᠺᠰᠲ ᠵᠢᠭᠳᠦᠷᠡᠬᠦᠯᠬᠦ"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
 
@@ -6622,6 +6669,10 @@ msgstr "ᠲᠧᠺᠰᠲ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰ
 
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "ᠡᠨᠡ ᠨᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠶᠠᠮᠠᠷ ᠴᠤ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠢᠶᠡᠷ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠳᠡᠯᠭᠡᠴᠡ ᠥᠩᠭᠡᠨ᠎ᠦ ᠭᠦᠨ ᠮᠢᠩᠭ᠎ᠠ ᠰᠠᠶ᠎ᠠ ᠪᠣᠷᠣ ᠬᠠᠷ᠎ᠠ ᠴᠠᠭᠠᠨ 16 256 display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
 
 #~ msgctxt "search"
 #~ msgid "docked split overlay"

@@ -43,7 +43,7 @@ mod glyph;
 pub mod hard;
 mod pcf;
 mod stand_ins;
-pub mod subpixels;
+pub mod smooth;
 pub mod tuned;
 mod inline_box;
 mod parley_context;

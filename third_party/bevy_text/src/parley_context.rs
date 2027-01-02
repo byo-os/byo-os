@@ -175,4 +175,6 @@ pub struct ScaleCx(
     #[deref] pub ScaleContext,
     /// BYO/OS: for text without smooth edges
     pub crate::hard::HardCx,
+    /// BYO/OS: for text with smooth edges
+    pub crate::smooth::SmoothCx,
 );

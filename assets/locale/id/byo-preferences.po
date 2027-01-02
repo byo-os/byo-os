@@ -946,6 +946,20 @@ msgstr "4 Abu-abu"
 msgid "Black and White"
 msgstr "Hitam Putih"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Warna E-Ink"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Warna tinta"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Warna {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1628,6 +1642,11 @@ msgstr "Bayangan ikon aplikasi"
 msgid "Sharper on LCDs"
 msgstr "Lebih tajam di LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Lebih tajam di LCD (biru dahulu)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Hanya teks besar"
@@ -1669,6 +1688,19 @@ msgstr "Bedakan tanpa warna"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Lampu status memiliki bentuk yang berbeda."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Kontras teks"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Ketajaman teks"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Contoh"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2788,6 +2820,11 @@ msgstr "font huruf antialiasing perhalus piksel tajam jelas cleartype"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "font pudar tebal tipis bobot gamma buram subpiksel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "lebih tinggi aksesibilitas"
 
@@ -3817,8 +3854,8 @@ msgstr "gpu prosesor grafis kartu vga perangkat lunak software akselerasi hardwa
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "layar monitor kedalaman warna 16 256 ribuan jutaan abu-abu hitam putih monokrom palet retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "layar tampilan kedalaman warna 16 256 ribuan jutaan skala abu-abu hitam putih monokrom palet retro e-ink tinta kertas"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5651,6 +5688,14 @@ msgid "Text Smoothing"
 msgstr "Penghalusan Teks"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Kontras Teks"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Ketajaman Teks"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Ikon Aplikasi dan File"
 
@@ -6614,6 +6659,10 @@ msgstr "Diizinkan menerima teks"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "Aplikasi ini dapat mengirim data apa pun yang dapat diaksesnya melalui jaringan."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "layar monitor kedalaman warna 16 256 ribuan jutaan abu-abu hitam putih monokrom palet retro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Berpindah antarkontrol dengan D-pad atau stik kiri, dan gulir dengan stik kanan"
 
@@ -6638,9 +6687,6 @@ msgstr "Diizinkan menerima teks"
 
 #~ msgid "Model"
 #~ msgstr "Model"
-
-#~ msgid "Sample"
-#~ msgstr "Contoh"
 
 #~ msgid "Image"
 #~ msgstr "Gambar"

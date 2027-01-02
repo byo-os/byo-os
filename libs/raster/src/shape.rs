@@ -892,13 +892,8 @@ impl Around {
 pub enum Mask {
     /// How much of each pixel it covers
     Alpha { width: u32, alpha: Vec<u8> },
-    /// The same for each third of a pixel, as the red, green and blue strips of a display are at different places. With
-    /// `is_bgr`, the blue one is the first. `width` is in whole pixels.
-    Thirds {
-        width: u32,
-        parts: Vec<u8>,
-        is_bgr: bool,
-    },
+    /// The same for red, green and blue, as their strips of a pixel are at different places. `width` is in whole pixels.
+    Thirds { width: u32, parts: Vec<u8> },
     /// It has colors itself, such as an emoji. They are multiplied by alpha.
     Color(Pixmap),
 }
@@ -926,6 +921,38 @@ pub struct Glyph {
     pub at: Vec2,
     /// As light, not multiplied
     pub color: Vec4,
+    /// How much its edges are changed so that they don't look too thin or thick, see [`letter_light`]
+    pub contrast: f32,
+}
+
+/// How light a letter is for people, how light what is behind it probably is, and how much contrast it gets.
+///
+/// Edges are mixed as light, which is right for shapes, but makes dark strokes on something light that are thinner than a pixel
+/// faint, and light ones on something dark heavy. With a contrast of 1, dark ones look as where sRGB is mixed, as most
+/// systems do. Light ones only get half of that. `Letters` of our `bevy_ui_render` is the same.
+pub fn letter_light(color: Vec4, contrast: f32) -> Option<(f32, f32, f32)> {
+    let luminance = color.truncate().dot(glam::vec3(0.2126, 0.7152, 0.0722));
+    let own = luminance.clamp(0.0, 1.0).powf(1.0 / 2.2);
+    let t = ((own - 0.4) / 0.3).clamp(0.0, 1.0);
+    let light = t * t * (3.0 - 2.0 * t);
+    let behind = 1.0 - light;
+    // Both the same would be a division by zero.
+    let is_known = (own - behind).abs() >= 0.02 && contrast > 0.0;
+    is_known.then_some((own, behind, contrast * (1.0 - 0.5 * light)))
+}
+
+/// What becomes of each share of a pixel that a letter covers
+pub(crate) fn corrected(color: Vec4, contrast: f32) -> [u8; 256] {
+    let Some((own, behind, contrast)) = letter_light(color, contrast) else {
+        return std::array::from_fn(|i| i as u8);
+    };
+    let (from, to) = (behind.powf(2.2), own.powf(2.2));
+    std::array::from_fn(|i| {
+        let share = i as f32 / 255.0;
+        let light = (behind + (own - behind) * share).powf(2.2);
+        let new = share + ((light - from) / (to - from) - share) * contrast;
+        (new.clamp(0.0, 1.0) * 255.0).round() as u8
+    })
 }
 
 impl Glyph {
@@ -943,7 +970,8 @@ impl Glyph {
 
 impl PartialEq for Glyph {
     fn eq(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.mask, &other.mask) && (self.at, self.color) == (other.at, other.color)
+        Arc::ptr_eq(&self.mask, &other.mask)
+            && (self.at, self.color, self.contrast) == (other.at, other.color, other.contrast)
     }
 }
 

@@ -580,8 +580,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "با «system»، از اشاره‌گرهای زمینهٔ سامانه استفاده می‌شود."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "با «off»، حروف از پیکسل‌های کامل ساخته می‌شوند. با «subpixel»، اگر چیزی با پردازندهٔ گرافیکی رسم نشود، از نوارهای قرمز و سبز و آبی LCD استفاده می‌کنند. یک عدد، مانند «18»، اندازه‌ای به پیکسل است که حروف از آن به بعد صاف می‌شوند."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "با «off»، حروف از پیکسل‌های کامل ساخته می‌شوند. با «subpixel»، از نوارهای قرمز و سبز و آبی LCD استفاده می‌کنند، و با «subpixel-bgr»، از نوارهای نمایشگری که نوار آبی آن اول است. یک عدد، مانند «18»، اندازه‌ای به پیکسل است که حروف از آن به بعد صاف می‌شوند."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "شدت لبه‌های متن صاف، از 0 تا 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "وضوح متنی که از نوارهای LCD استفاده می‌کند، از 0 تا 1. هرچه بیشتر باشد، لبه‌های رنگی آن بیشتر دیده می‌شوند."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2572,6 +2580,9 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} کلید"
 msgstr[1] "{count} کلید"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "با «off»، حروف از پیکسل‌های کامل ساخته می‌شوند. با «subpixel»، اگر چیزی با پردازندهٔ گرافیکی رسم نشود، از نوارهای قرمز و سبز و آبی LCD استفاده می‌کنند. یک عدد، مانند «18»، اندازه‌ای به پیکسل است که حروف از آن به بعد صاف می‌شوند."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "زمان ظاهر شدن صفحه‌کلید روی صفحه. «auto» در تلفن‌ها، و در جاهای دیگر وقتی کادر متنی را لمس کنید."

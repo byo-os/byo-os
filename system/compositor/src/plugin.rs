@@ -190,6 +190,7 @@ pub fn add_object_systems(app: &mut App) {
                 crate::software::live::choose,
                 screens::arrange,
                 style::theme::update_theme,
+                style::theme::draw_letters,
                 style::theme::tell_theme,
                 style::breakpoint::inherit,
                 style::safe::inherit_safe_areas,

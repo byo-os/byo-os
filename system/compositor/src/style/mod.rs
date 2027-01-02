@@ -1117,6 +1117,8 @@ fn text_style(
             // They only have two.
             query.weight = if is_bold { 700 } else { 400 };
         }
+    } else if let Some(whole) = font_store.whole_size(&families[0], size, theme.density) {
+        size = whole;
     }
     let variations = resolved.font_variation_settings.as_deref();
     let font = TextFont {
