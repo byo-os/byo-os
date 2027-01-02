@@ -88,6 +88,8 @@ pub(crate) struct Chat {
     pub approved: Option<String>,
     /// What our tools know it by, and may do for it, have changed and drawn
     pub token: String,
+    /// The end of the names of our servers in it, see `Engine::servers_for`
+    pub mark: String,
     pub grants: Vec<Grant>,
     pub changes: Vec<Change>,
     pub has_drawings: bool,
@@ -123,6 +125,7 @@ impl Chat {
             rules: BTreeSet::new(),
             approved: None,
             token: String::new(),
+            mark: String::new(),
             grants: Vec::new(),
             changes: Vec::new(),
             has_drawings: false,

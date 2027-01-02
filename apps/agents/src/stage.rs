@@ -507,7 +507,9 @@ fn tool(item: &Item, tool: &Tool, is_open: bool, cx: &mut Context, drawn: &mut D
             let fold_id = format!("fold-{}", item.id);
             let title = tool_title(tool);
             let name = match tool.of_server() {
-                Some(("byo-computer" | "byo-desktop", _)) => "sf:desktopcomputer fd:computer",
+                Some((s, _)) if s.starts_with("byo-computer-") || s.starts_with("byo-desktop-") => {
+                    "sf:desktopcomputer fd:computer"
+                }
                 _ => kind_icon(&tool.kind),
             };
             fold(&fold_id, name, &title, is_open, state, page);

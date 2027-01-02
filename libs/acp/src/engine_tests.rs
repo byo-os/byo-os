@@ -298,10 +298,18 @@ fn secrets_of_sessions() {
         names: vec!["byo-ui"],
     }));
     let token = |all: &Value| all[0]["env"][1]["value"].as_str().unwrap().to_owned();
-    let first = token(&t.engine.servers_for(5));
+    let tool = |all: &Value| format!("mcp__{}__show_ui", all[0]["name"].as_str().unwrap());
+    let all = t.engine.servers_for(5);
+    let (first, old) = (token(&all), tool(&all));
+    assert!(t.engine.is_own_tool(5, &old) && !t.engine.is_own_tool(6, &old));
+    assert!(!t.engine.is_own_tool(5, "mcp__byo-ui__show_ui"));
+    // The model sees the name.
+    assert!(!first.contains(&old["mcp__byo-ui-".len()..][..16]));
     assert_eq!(t.engine.session_of(&first), Some(5));
     // Opening it again makes the old one worthless.
-    let second = token(&t.engine.servers_for(5));
+    let all = t.engine.servers_for(5);
+    let second = token(&all);
+    assert!(t.engine.is_own_tool(5, &tool(&all)) && !t.engine.is_own_tool(5, &old));
     assert!(first != second && t.engine.session_of(&first).is_none());
     t.engine.wish(Wish::Forget(5));
     assert_eq!(t.engine.session_of(&second), None);

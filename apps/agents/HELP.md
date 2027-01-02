@@ -22,7 +22,7 @@ An agent can ask to see an app or to click and type in it, for example to test s
 - **Allow** is for this app, until the session ends or you take it back.
 - **Allow Whole Desktop** is for all apps, and for arranging windows, opening apps and drawing, so you aren't asked again for those.
 
-An agent can do anything in an app that you can do there. In a terminal, that is almost everything. Agents never see your passwords or questions like this one.
+An agent sees all windows of an app that you allow, including private windows of the browser. It can do anything there that you can do. In a terminal, that is almost everything. Agents never see your passwords or questions like this one.
 
 While an agent uses the computer, a sign at the bottom of the screen says so. Choose Stop there at any time.
 

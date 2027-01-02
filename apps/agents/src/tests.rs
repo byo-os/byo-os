@@ -22,8 +22,12 @@ fn fake_agent() {
 
 mod fake {
     use std::io::{BufRead, Write};
+    use std::sync::OnceLock;
 
     use serde_json::{Value, json};
+
+    /// What the first MCP server that it was given is called
+    static SERVER: OnceLock<String> = OnceLock::new();
 
     /// `print!` would be caught by the tests.
     fn write(value: &Value) {
@@ -95,6 +99,7 @@ mod fake {
                 say(&format!("wrote {}", got["error"].is_null()));
             }
             ("tool", name) => {
+                let name = name.replace("OURS", SERVER.get().map_or("", String::as_str));
                 let call = json!({"sessionUpdate": "tool_call", "toolCallId": "m", "title": name,
                                   "rawInput": {"text": "hello", "reason": "why"},
                                   "_meta": {"claudeCode": {"toolName": name}}});
@@ -168,6 +173,9 @@ mod fake {
                     write(&json!({"jsonrpc": "2.0", "id": id, "error": error}));
                 }
                 "session/new" => {
+                    if let Some(name) = params["mcpServers"][0]["name"].as_str() {
+                        SERVER.set(name.to_owned()).unwrap();
+                    }
                     let modes = json!({"currentModeId": "ask", "availableModes": [
                         {"id": "ask", "name": "Ask"}, {"id": "code", "name": "Code"}]});
                     answer(id, json!({"sessionId": "s1", "modes": modes}));
@@ -402,10 +410,19 @@ fn own_tools_ask_by_themselves() {
     t.app.start("fake".into(), t.folder.to_path_buf());
     t.until(|app| app.chat().is_some_and(|c| c.state != State::Starting));
     // Only this time, as nobody was asked
-    t.ask("tool mcp__byo-computer__type_text");
+    t.ask("tool mcp__OURS__type_text");
     assert_eq!(t.answer(), "\"y\"");
     assert!(t.app.asks.is_empty());
-    for other in ["mcp__other__click", "Bash", "mcp__byo-computer2__click"] {
+    // A project can have a server with the name that ours had, or one that looks like it.
+    let others = [
+        "mcp__byo-computer__click",
+        "mcp__byo-computer-0123456789abcdef__click",
+        "mcp__OURS-2__click",
+        "mcp__my-OURS__click",
+        "mcp__other__OURS__click",
+        "Bash",
+    ];
+    for other in others {
         t.asked(&format!("tool {other}"));
         t.press(1);
     }

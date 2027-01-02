@@ -222,13 +222,13 @@ pub struct Servers {
 }
 
 impl Servers {
-    /// What an agent has to know about them
-    fn show(&self, token: &str) -> Value {
+    /// What an agent has to know about them. Their names end with `mark`.
+    fn show(&self, token: &str, mark: &str) -> Value {
         let one = |name: &&str| {
             let mut words: Vec<&str> = self.words.iter().map(String::as_str).collect();
             words.push(name);
             json!({
-                "name": name,
+                "name": format!("{name}-{mark}"),
                 "command": self.program.to_string_lossy(),
                 "args": words,
                 "env": [
@@ -268,15 +268,19 @@ impl Engine {
         self.servers = servers.filter(|s| !s.names.is_empty());
     }
 
-    /// For `mcpServers`, with a new secret that says which session it is
+    /// For `mcpServers`, with a new secret that says which session it is, and names that nobody can guess. A project or
+    /// the person could have a server with any name, such as `byo-ui`, whose tools must not be taken for ours. The names
+    /// aren't made from the secret, as the model sees them.
     pub(crate) fn servers_for(&mut self, key: u64) -> Value {
         let Some(servers) = &self.servers else {
             return json!([]);
         };
         let token = byo_kit::random::id();
-        let all = servers.show(&token);
+        let mark = byo_kit::random::hex(&byo_kit::random::bytes::<8>());
+        let all = servers.show(&token, &mark);
         if let Some(chat) = self.chats.get_mut(&key) {
             chat.token = token;
+            chat.mark = mark;
         }
         all
     }
@@ -284,13 +288,14 @@ impl Engine {
     /// Whether a tool of an agent is one of ours, which ask people by themselves for all that matters. `name` has to be
     /// from the program of the agent, never from its model.
     pub(crate) fn is_own_tool(&self, key: u64, name: &str) -> bool {
-        let has_ours = self.chats.get(&key).is_some_and(|c| !c.token.is_empty());
+        let chat = self.chats.get(&key).filter(|c| !c.mark.is_empty());
+        let (Some(chat), Some(servers)) = (chat, &self.servers) else {
+            return false;
+        };
         let server = name.strip_prefix("mcp__").and_then(|n| n.split_once("__"));
-        let names = self.servers.as_ref().map(|s| &s.names);
-        has_ours
-            && server
-                .zip(names)
-                .is_some_and(|((server, _), names)| names.contains(&server))
+        let name =
+            server.and_then(|(server, _)| server.strip_suffix(&chat.mark)?.strip_suffix('-'));
+        name.is_some_and(|name| servers.names.contains(&name))
     }
 
     /// The session that has a secret
@@ -502,7 +507,7 @@ mod tests {
             socket: "/run/s".into(),
             names: vec!["byo-a", "byo-b"],
         };
-        let all = servers.show("secret");
+        let all = servers.show("secret", "0123");
         assert_eq!(all.as_array().unwrap().len(), 2);
         assert_eq!(all[1]["args"], json!(["--mcp", "byo-b"]));
         assert_eq!(all[1]["env"][1], json!({"name": TOKEN, "value": "secret"}));
