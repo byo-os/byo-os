@@ -1063,5 +1063,8 @@ fn a_list_while_someone_types() {
     has(&out, "!activate 0 a:two seat=c:s");
     has_not(&out, "!close");
     // It can't stay where it is if the screen is another one.
-    has(&t.send("!resize 1 screen width=500 height=800"), "!close 0 a:p");
+    has(
+        &t.send("!resize 1 screen width=500 height=800"),
+        "!close 0 a:p",
+    );
 }

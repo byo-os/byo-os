@@ -398,13 +398,10 @@ impl Field {
         if has_sign {
             had(&mut self.signs, "wrong");
             self.signs.push("wrong");
-            let class = "w-3.5 h-3.5 shrink-0 ms-1 text-danger pointer-events-none";
-            return byo_write!(em,
-                +icon {id.as_str()} name="sf:exclamationmark.circle.fill fd:dialog-error" size=14 class={class}
-            );
+            return wrong_sign(em, &id, "ms-1");
         }
         match had(&mut self.signs, "wrong") {
-            true => em.destroy("icon", &id),
+            true => em.destroy("view", &id),
             false => Ok(()),
         }
     }
@@ -1455,4 +1452,14 @@ fn compose(
         }
         from = end;
     }
+}
+
+/// A red “!”, for whoever can't see that something is red. It isn't an icon, as those of a theme may have no colors.
+pub fn wrong_sign<W: Write>(em: &mut Emitter<W>, id: &str, class: &str) -> io::Result<()> {
+    let class = format!(
+        "w-3.5 h-3.5 shrink-0 flex items-center justify-center rounded-full rounded-always bg-danger pointer-events-none {class}"
+    );
+    byo_write!(em, +view {id} class={class} {
+        +text {format!("{id}-letter")} content="!" class="text-[10px] leading-none font-bold text-on-danger"
+    })
 }

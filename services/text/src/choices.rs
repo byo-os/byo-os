@@ -415,10 +415,7 @@ impl Field {
             }
             em.upsert_with("view", &self.part(&format!("k{number}")), &props, |em| {
                 if token.is_wrong && self.has_shapes {
-                    let class = "w-3.5 h-3.5 shrink-0 pointer-events-none text-danger";
-                    byo_write!(em,
-                        +icon {self.part(&format!("s{number}"))} name="sf:exclamationmark.circle.fill" size=14 class={class}
-                    )?;
+                    crate::field::wrong_sign(em, &self.part(&format!("s{number}")), "")?;
                 }
                 let class = format!(
                     "text-sm truncate min-w-0 pointer-events-none select-none skin-token-label {text_state}"
@@ -432,8 +429,8 @@ impl Field {
                 let name = tr!("Remove");
                 byo_write!(em,
                     +view {remove.as_str()} class={class} events=pointerdown role=button aria-label={name} {
-                        +icon {format!("{remove}i")} name="sf:xmark" size=8
-                            class={format!("w-2 h-2 pointer-events-none skin-token-label {text_state}")}
+                        +icon {format!("{remove}i")} name="sf:xmark fd:window-close" size=12
+                            class={format!("w-3 h-3 pointer-events-none skin-token-label {text_state}")}
                     }
                 )
             })?;

@@ -73,6 +73,11 @@ it has the focus.
 | `stepper` | `value`, `text` (what is shown between or next to the buttons, with its unit; nothing without it), `min` and `max` (no limit without them), `step` | `!change value=`, each time. If it can't hold a button down by itself, it sends one after 400 ms, and then every 60 ms |
 | `scroll-bar` | `direction` (`vertical` or `horizontal`), `value` (how far it is scrolled, from 0 to `max`) and `page` (how much one sees), all in pixels. Only those that have their own space (`scroll-bars=always` in `look.toml`) are widgets. How wide they are is `scroll-bar-padding` in the palette | `!input value=` while the thumb is dragged, then `!change value=` once, also for each step of a button or the track |
 | `progress-bar` | `value` from 0 to 1 (nobody knows how far it is without it), `label` above it at the start, `detail` above it at the end, `state`: `paused` or `error` | |
+| `spinner` | `label` next to it, `paused`. Something goes on, and nobody knows for how long | |
+| `hyperlink` | `label` (or else the `url`), `url` to show and copy, `visited`, `variant=term` for a word that is explained. The app opens it, never the widget | `!press` |
+| `help-button` | `aria-label`. Only for a platform that has a button with a question mark of its own, as macOS does. Without it, this is a `button` with the `label` `?` | `!press` |
+| `dial` | as a `slider`, with `endless` if it goes around | as a `slider` |
+| `status-light` | `state`: `good`, `warning`, `bad`, `info` or `off`, `label` next to it, `aria-label`, which also says the state, and `shapes` if it may not only be a color. Hardly any platform has one, and ours is fine anywhere | |
 
 `!press` for a `checkbox` or `switch` also works, and turns it over, for a platform that only says that.
 
@@ -285,6 +290,9 @@ If `text-frame` is in `types`, the text daemon draws the text of its fields, and
   +view app_-name-line … { … }
 }
 ```
+
+A `combo-box` and a `token-field` have the same frame, with `invalid` if what is in it isn't right. The list, its button and the tokens are ours, as what people type has to be in the text daemon, and no
+platform has all three with the same behavior. `variant` is none for them.
 
 Its flags are `focused`, `disabled`, `read-only`, `multiline` and `search`, and `variant` is `bubble` in a toolbar, or `inline` if it takes the place of a name while someone changes that. It has no events, gets no pointers, and
 says nothing to screen readers. How high fields are, and how far their text is from the edge, is in `look.toml` (`field-padding`). A field with `variant=plain` has no frame.

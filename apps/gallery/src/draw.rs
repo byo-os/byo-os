@@ -378,13 +378,13 @@ fn controls(values: &Values, page: &mut Page) {
             page.view("links", in_row, |page| {
                 let url = val("url", "https://example.org");
                 let link = [val("label", tr!("Website")), url.clone()];
-                page.put("link", "link-1", &link);
+                page.put("hyperlink", "link-1", &link);
                 // Translators: A link that someone has followed before
                 let visited = [val("label", tr!("Visited")), url, flag("visited")];
-                page.put("link", "link-2", &visited);
+                page.put("hyperlink", "link-2", &visited);
                 // Translators: A word that is explained when one presses it
                 let term = [val("label", tr!("Term")), val("variant", "term")];
-                page.put("link", "link-3", &term);
+                page.put("hyperlink", "link-3", &term);
             });
         });
         form::row("about-help", tr!("Help button"), "", page, |page| {

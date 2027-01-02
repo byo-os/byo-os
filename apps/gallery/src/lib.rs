@@ -237,7 +237,9 @@ impl App {
                 let Some(value) = names.into_iter().find_map(|name| get(props, name)) else {
                     return false;
                 };
-                self.last = format!("{id}: {value}");
+                // Tokens have a line for each, with what is behind it and what one sees.
+                let all: Vec<&str> = value.lines().filter_map(|l| l.split('\t').next()).collect();
+                self.last = format!("{id}: {}", all.join(", "));
                 self.values.insert(id.to_owned(), value.to_owned());
             }
             ("body", "keydown") => match menus::pressed(&draw::MENUS, props) {

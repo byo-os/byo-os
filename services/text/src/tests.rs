@@ -117,8 +117,8 @@ fn masks() {
         "!change 0 app:f value=390.533.447-06 seat=c:s plain=39053344706 format=br.cpf problem=wrong",
     );
     let out = t.send("+appearance a:b differentiate-without-color");
-    has(&out, "+icon app_-f-wrong");
-    has(&t.event("focus", ""), "-icon app_-f-wrong");
+    has(&out, "+view app_-f-wrong");
+    has(&t.event("focus", ""), "-view app_-f-wrong");
     t.event("keydown", "key=Backspace");
     let out = type_in(&mut t, "5");
     has(&out, "value=390.533.447-05");

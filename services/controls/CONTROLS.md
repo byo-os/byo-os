@@ -27,7 +27,7 @@ auto=As it is outside" value=auto
 | `spinner` | `label`, `size`, `paused`. It turns while something goes on that takes no more than a few seconds, or has no space for a `progress-bar` | |
 | `status-light` | `state`, `label`, `size`. See [below](#status-lights) | |
 | `help-button` | `url`, such as `help:notes#write-a-note`. A round button with a question mark | `!press url=` |
-| `link` | `label`, `url`, `icon`, `visited`, `size`, `variant=term`. See [below](#links) | `!press url=` |
+| `hyperlink` | `label`, `url`, `icon`, `visited`, `size`, `variant=term`. See [below](#links) | `!press url=` |
 | `share-bar` | `options`, `total`, `legend`, `label`, `detail`, `size` (`sm`, `md`, `lg`), `selectable`, `value`. See [below](#shares) | `!change value=` |
 
 All of them can be `disabled`, and have a `class` for where they are. `select`, `segmented`, `tabs` and `stepper` are as
@@ -78,7 +78,7 @@ unless the control is in something `focusable`, such as the body of a window.
 
 | | Keys |
 |---|---|
-| buttons, `help-button`, `link`, `checkbox` | Space, when it is released. Escape before that lets go of it. Enter, if the window has no default button |
+| buttons, `help-button`, `hyperlink`, `checkbox` | Space, when it is released. Escape before that lets go of it. Enter, if the window has no default button |
 | `switch` | Space or Enter |
 | `select` | Space, Enter, up or down open its menu |
 | `radio-group`, `segmented`, `tabs`, the bar of a [`tab-view`](TABS.md) | arrows |
@@ -236,7 +236,7 @@ With `dial-look=ticks` of the theme, there are lines around it instead of an arc
 ```
 
 `state` is `good`, `warning`, `bad`, `info`, or `off` for what isn't used. If `appearance` has `differentiate-without-color` (Settings > Accessibility), they are signs of
-different shapes: a check mark, a triangle, an octagon, an “i” and a line. On screens without colors, they are always different shapes. Screen readers hear
+different shapes: a circle with a check mark, a diamond with “!”, a square with “×”, a circle with “i” and a ring with a line. On screens without colors, they are always different shapes. Screen readers hear
 “Connected, OK”, unless there is an `aria-label`. Still, the `label` should say what is the matter, as nobody knows what a light is about otherwise.
 
 Whatever else shows something only with a color should follow `differentiate-without-color`, too.
@@ -244,13 +244,15 @@ Whatever else shows something only with a color should follow `differentiate-wit
 ## Links
 
 ```
-+link site label="Our website" url="https://example.org"
++hyperlink site label="Our website" url="https://example.org"
 !press 0 site url="https://example.org"
 ```
 
 It looks as in a browser, or as the theme wants. The app opens the `url`, such as with `?open` of [`byo-apps`](../apps/APPS.md), and says `visited` if it
 wants that to be seen. `variant=term` is for a word that is explained when one presses it. Themes of old systems show those in their way, as
 “Mountain View Studio” does.
+
+It isn’t called `link`, as that is what [connected devices](../devices/DAEMON.md) have.
 
 ## Shares
 

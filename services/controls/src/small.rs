@@ -1,4 +1,4 @@
-//! Small things with a look of their own: `dial`, `spinner`, `status-light`, `help-button` and `link`. See `CONTROLS.md`.
+//! Small things with a look of their own: `dial`, `spinner`, `status-light`, `help-button` and `hyperlink`. See `CONTROLS.md`.
 
 use std::collections::HashMap;
 use std::io;
@@ -19,7 +19,13 @@ use crate::state::{Daemon, expansion_prefix, number};
 #[path = "dial.rs"]
 mod dial;
 
-const KINDS: [&str; 5] = ["dial", "spinner", "status-light", "help-button", "link"];
+const KINDS: [&str; 5] = [
+    "dial",
+    "spinner",
+    "status-light",
+    "help-button",
+    "hyperlink",
+];
 
 /// A spinner is told to turn so often in so many seconds, so that it goes on without anyone being woken up for it.
 const TURNS: u32 = 60;
@@ -124,7 +130,7 @@ impl Small {
                 props.push(Prop::val("aria-label", self.help_name().to_owned()));
                 props.extend((widget == "button").then(|| Prop::val("label", "?")));
             }
-            "link" => {
+            "hyperlink" => {
                 for name in ["url", "variant"] {
                     let value = self.get(name);
                     props.extend((!value.is_empty()).then(|| Prop::val(name, value.to_owned())));
@@ -139,7 +145,7 @@ impl Small {
             }
             _ => {}
         }
-        if matches!(self.kind.as_str(), "dial" | "help-button" | "link") {
+        if matches!(self.kind.as_str(), "dial" | "help-button" | "hyperlink") {
             let own_arrows = self.kind == "dial";
             props.extend(input(self.is("disabled"), self.has_focus, own_arrows, ""));
             props.extend(self.is_pressed.then(|| Prop::flag("pressed")));
@@ -178,7 +184,7 @@ impl Small {
             _ if self.native.is_some() => Ok(()),
             "dial" => em.destroy("view", &self.part("scale")),
             "status-light" if self.looks.has_shapes => em.destroy("view", &self.part("light")),
-            "status-light" => em.destroy("icon", &self.part("sign")),
+            "status-light" => em.destroy("view", &self.part("sign")),
             _ => Ok(()),
         }
     }
@@ -292,30 +298,15 @@ impl Small {
             Prop::val("aria-label", self.light_name()),
         ];
         let (size, sign) = match self.get("size") {
-            "sm" => ("w-2 h-2", 12),
-            "lg" => ("w-3.5 h-3.5", 20),
-            "xl" => ("w-5 h-5", 28),
-            _ => ("w-2.5 h-2.5", 15),
+            "sm" => ("w-2 h-2", "w-3 h-3 text-[9px]"),
+            "lg" => ("w-3.5 h-3.5", "w-5 h-5 text-[14px]"),
+            "xl" => ("w-5 h-5", "w-7 h-7 text-[20px]"),
+            _ => ("w-2.5 h-2.5", "w-4 h-4 text-[11px]"),
         };
         let state = self.state();
         em.upsert_with("view", &self.part("root"), &root, |em| {
             if self.looks.has_shapes {
-                let (icon, color) = match state {
-                    "good" => ("sf:checkmark.circle.fill fd:emblem-default", "text-success"),
-                    "warning" => (
-                        "sf:exclamationmark.triangle.fill fd:dialog-warning",
-                        "text-warning",
-                    ),
-                    "bad" => ("sf:xmark.octagon.fill fd:dialog-error", "text-danger"),
-                    "info" => ("sf:info.circle.fill fd:dialog-information", "text-accent"),
-                    _ => ("sf:minus.circle fd:media-playback-stop", "text-fg-muted"),
-                };
-                let props = [
-                    Prop::val("name", icon),
-                    Prop::val("size", sign.to_string()),
-                    class(format!("shrink-0 {color}")),
-                ];
-                em.upsert("icon", &self.part("sign"), &props)?;
+                self.draw_sign(em, state, sign)?;
             } else {
                 // On a screen without colors, the shape always says it.
                 let shape = match state {
@@ -330,6 +321,34 @@ impl Small {
                 em.upsert("view", &self.part("light"), &[class(look)])?;
             }
             self.draw_label(em)
+        })
+    }
+
+    /// A light with a shape of its own. It isn't an icon, as those of a theme may look alike or have no colors.
+    fn draw_sign(&self, em: &mut Em, state: &str, size: &str) -> io::Result<()> {
+        let (shape, sign) = match state {
+            "good" => ("inset-0", "✓"),
+            // So that it isn't larger than the others when it is turned
+            "warning" => ("inset-[10%] rounded-none rotate-45", "!"),
+            "bad" => ("inset-[5%] rounded-none", "×"),
+            "info" => ("inset-0", "i"),
+            _ => ("inset-[10%]", "–"),
+        };
+        let ink = match state {
+            "off" => "text-fg-muted",
+            "warning" => "text-black",
+            _ => "text-white",
+        };
+        let root = format!("relative flex items-center justify-center shrink-0 {size}");
+        em.upsert_with("view", &self.part("sign"), &[class(root)], |em| {
+            let look = format!("absolute skin-status-light skin-status-light-{state} {shape}");
+            em.upsert("view", &self.part("plate"), &[class(look)])?;
+            text(
+                em,
+                &self.part("letter"),
+                sign,
+                &format!("leading-none font-bold {ink}"),
+            )
         })
     }
 
@@ -573,7 +592,7 @@ impl Smalls {
         if small.kind == "dial" {
             return small.on_dial(out, daemon, kind, id, props);
         }
-        if !matches!(small.kind.as_str(), "link" | "help-button") {
+        if !matches!(small.kind.as_str(), "hyperlink" | "help-button") {
             return Ok(false.into());
         }
         let is_space = get(props, "key") == Some(" ")

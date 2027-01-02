@@ -1227,7 +1227,7 @@ pub fn run(mut io: Io, args: Vec<String>) -> i32 {
                 #claim source-list, source-item
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
                 #claim tab-view, tab, alert, dialog, form-group, form-row
-                #claim dial, spinner, status-light, help-button, link
+                #claim dial, spinner, status-light, help-button, hyperlink
                 #observe appearance, screen, native-widgets, region
                 #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize, navigation-view?toggle

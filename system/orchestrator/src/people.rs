@@ -321,7 +321,16 @@ pub fn risks(rule: &Rule) -> Vec<&'static str> {
     if is_one(&[
         what(
             Observe,
-            &["view", "text", "tty", "text-field", "combo-box", "token-field", "buffer", "G"],
+            &[
+                "view",
+                "text",
+                "tty",
+                "text-field",
+                "combo-box",
+                "token-field",
+                "buffer",
+                "G",
+            ],
         ),
         what(Make, &["virtual-screen", "screen-copy"]),
         part(

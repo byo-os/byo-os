@@ -35,7 +35,7 @@ rules = [
 [[process]]
 name = "controls"
 command = "cargo run -p byo-controls"
-rules = ["allow claim alert,dialog,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,dial,spinner,status-light,help-button,link,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator", "allow ask window-manager?opens"]
+rules = ["allow claim alert,dialog,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,dial,spinner,status-light,help-button,hyperlink,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator", "allow ask window-manager?opens"]
 
 [[process]]
 name = "text"

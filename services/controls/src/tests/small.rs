@@ -127,20 +127,20 @@ fn lights_say_what_they_mean() {
     has_not(&out, "+icon");
     let out = t.send("@appearance settings:look differentiate-without-color");
     has(&out, "-view app_-l-light");
-    has(&out, "+icon app_-l-sign name=\"sf:xmark.octagon.fill");
-    has(&out, "text-danger");
+    has(&out, "+view app_-l-sign");
+    has(&out, "+text app_-l-letter content=×");
     let out = t.send("?expand 1 app:l kind=status-light state=nonsense");
     has(&out, "aria-label=Inactive");
-    has(&out, "+icon app_-l-sign");
+    has(&out, "+view app_-l-sign");
     let out = t.send("@appearance settings:look ~differentiate-without-color");
-    has(&out, "-icon app_-l-sign");
+    has(&out, "-view app_-l-sign");
     has(&out, "skin-status-light-off");
 }
 
 #[test]
 fn links_and_help_are_pressed() {
     let mut t = Test::new();
-    let out = t.send("?expand 0 app:l kind=link label=Site url=https://example.org visited");
+    let out = t.send("?expand 0 app:l kind=hyperlink label=Site url=https://example.org visited");
     has(&out, "role=link aria-label=Site cursor=pointer");
     has(&out, "skin-link skin-link-visited");
     has(
@@ -172,7 +172,7 @@ fn links_and_help_are_pressed() {
 #[test]
 fn those_of_a_platform() {
     let mut t = Test::new();
-    t.send("+native-widgets host:w types=\"button spinner link dial status-light\"");
+    t.send("+native-widgets host:w types=\"button spinner hyperlink dial status-light\"");
     let out = t.send("?expand 0 app:h kind=help-button url=help:notes");
     has(
         &out,
@@ -185,10 +185,10 @@ fn those_of_a_platform() {
     let out = t.send("?expand 1 app:s kind=spinner label=Loading size=lg");
     has(&out, "widget=spinner label=Loading size=lg");
     has_not(&out, "+timer");
-    let out = t.send("?expand 2 app:l kind=link label=Site url=https://a.org variant=term");
+    let out = t.send("?expand 2 app:l kind=hyperlink label=Site url=https://a.org variant=term");
     has(
         &out,
-        "widget=link label=Site url=https://a.org variant=term",
+        "widget=hyperlink label=Site url=https://a.org variant=term",
     );
     let out = t.send("?expand 3 app:x kind=status-light state=good");
     has(&out, "widget=status-light state=good aria-label=OK");
