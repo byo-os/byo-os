@@ -504,3 +504,13 @@ fn closing_ends_the_app() {
     assert!(!test.send("!close 0 w"));
     test.has(&["-file-view files", "-app-window w"]);
 }
+
+#[test]
+fn a_page_of_help() {
+    let mut test = Test::new();
+    test.has(&["+help-button"]);
+    test.send("!press 0 page-help url=\"help:backup#set-up-backups\"");
+    test.has(&["?open ", "apps:opener url=\"help:backup#set-up-backups\""]);
+    test.send("-opener apps:opener");
+    test.has(&["-view page-help-line"]);
+}

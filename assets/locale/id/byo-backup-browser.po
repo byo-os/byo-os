@@ -760,6 +760,10 @@ msgid "Can’t refuse this"
 msgstr "Tidak dapat menolak ini"
 
 #: apps/backup/src/main.rs
+msgid "Can’t open the help page"
+msgstr "Tidak dapat membuka halaman bantuan"
+
+#: apps/backup/src/main.rs
 msgid "Can’t open the file"
 msgstr "Tidak dapat membuka file"
 
