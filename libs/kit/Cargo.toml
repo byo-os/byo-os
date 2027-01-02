@@ -63,6 +63,17 @@ objc2-app-kit = { version = "0.3", default-features = false, features = ["std", 
 [target.'cfg(all(target_vendor = "apple", not(target_os = "macos")))'.dependencies]
 objc2-ui-kit = { version = "0.3", default-features = false, features = ["std", "UIGraphics", "UIImage", "UIImageConfiguration", "UIImageSymbolConfiguration", "objc2-core-foundation"] }
 
+# Asking servers without `curl`, see src/web/own.rs
+[target.'cfg(any(target_os = "ios", target_os = "android"))'.dependencies]
+flate2 = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+
+[dev-dependencies]
+flate2 = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+
 [[example]]
 name = "savers"
 required-features = ["scenes"]

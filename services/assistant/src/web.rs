@@ -1,18 +1,20 @@
-//! Talking to servers, with the program `curl`. What is sent goes over its stdin, as others can see arguments.
+//! Talking to servers, which answer bit by bit
 
-use byo_kit::tr;
-use std::io::{BufRead, BufReader, Read, Write};
-use std::process::{Command, Stdio};
+use std::io::{BufRead, BufReader, Read};
+use std::time::Duration;
 
 use byo_acp::{agents, words};
+use byo_kit::tr;
 pub use byo_kit::web::Stop;
+use byo_kit::web::{HAS_CURL, Request, open};
 use serde_json::Value;
 
 /// Longer lines, and longer lists of models, make no sense.
 const LONGEST: u64 = 4 << 20;
 
-/// What comes before the status, at the end
-const STATUS: &str = "byo-status ";
+const LONGEST_ANSWER: Duration = Duration::from_secs(300);
+
+const AGENT: &str = concat!("byo-assistant/", env!("CARGO_PKG_VERSION"));
 
 /// What went wrong
 #[derive(Debug, Clone, PartialEq)]
@@ -46,46 +48,6 @@ pub trait Web: Send + Sync {
 
 pub struct Curl;
 
-fn arguments(url: &str, has_body: bool) -> Vec<String> {
-    let is_secure = url.starts_with("https://");
-    let mut all: Vec<&str> = vec![
-        // First, so that nobody's settings count
-        "-q",
-        "--silent",
-        "--no-buffer",
-        "--globoff",
-        "--max-time",
-        "300",
-        "--connect-timeout",
-        if is_secure { "15" } else { "3" },
-        // It isn't sent on to anyone else.
-        "--proto",
-        if is_secure { "=https" } else { "=http" },
-        "--max-redirs",
-        "0",
-    ];
-    if !is_secure {
-        // Something on this computer isn't asked through another one.
-        all.extend(["--noproxy", "*"]);
-    }
-    if has_body {
-        all.extend([
-            "--header",
-            "Content-Type: application/json",
-            "--header",
-            "Expect:",
-        ]);
-        all.extend(["--data-binary", "@-"]);
-    }
-    let mut all: Vec<String> = all.into_iter().map(str::to_owned).collect();
-    all.extend([
-        "--write-out".to_owned(),
-        format!("\\n{STATUS}%{{http_code}}\\n"),
-    ]);
-    all.extend(["--url".to_owned(), url.to_owned()]);
-    all
-}
-
 /// Why, in the words of the server
 fn reason(status: &str, body: &str) -> String {
     let value: Value = serde_json::from_str(body).unwrap_or_default();
@@ -111,63 +73,68 @@ impl Web for Curl {
     ) -> Result<(), Trouble> {
         let missing =
             || Trouble::Said(tr!("This requires curl, which isn’t installed.").to_owned());
-        let curl = agents::find("curl").ok_or_else(missing)?;
-        let mut child = Command::new(curl)
-            .args(arguments(url, !body.is_empty()))
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .map_err(|e| Trouble::Said(e.to_string()))?;
-        let (input, output) = (child.stdin.take(), child.stdout.take());
-        if !stop.hold(child) {
-            return Err(Trouble::Nobody);
+        if HAS_CURL && agents::find("curl").is_none() {
+            return Err(missing());
         }
-        let body = body.to_owned();
-        // It may answer before it has read everything.
-        std::thread::spawn(move || {
-            if let Some(mut input) = input {
-                let _ = input.write_all(body.as_bytes());
-            }
-        });
-        let result = output.map_or(Err(Trouble::Nobody), |o| read(BufReader::new(o), line));
-        if result.is_err() || stop.is_stopped() {
-            stop.kill();
-        }
-        stop.end();
-        result
+        let (reply, body) = open(&request(url, body, stop)).map_err(|_| Trouble::Nobody)?;
+        read(reply.status, BufReader::new(body), line)
     }
 }
 
-/// The lines of an answer. The status only comes at the end, so what isn't an answer looks like one until then.
-fn read(mut from: impl BufRead, line: &mut dyn FnMut(&str) -> bool) -> Result<(), Trouble> {
-    let mut wants_more = true;
+fn request(url: &str, body: &str, stop: &Stop) -> Request {
+    let has_body = !body.is_empty();
+    let json = has_body.then(|| "Content-Type: application/json".to_owned());
+    // So that each word comes at once
+    let headers = [Some("Accept-Encoding: identity".to_owned()), json];
+    let is_secure = url.starts_with("https://");
+    Request {
+        // It isn't sent on to anyone else, as nobody has agreed to that.
+        moves: 0,
+        may_be_plain: true,
+        headers: headers.into_iter().flatten().collect(),
+        body: has_body.then(|| body.to_owned()),
+        connect: Duration::from_secs(if is_secure { 15 } else { 3 }),
+        // Some think for long before they say anything.
+        time: LONGEST_ANSWER,
+        stall: LONGEST_ANSWER,
+        largest: 1 << 30,
+        stop: stop.clone(),
+        ..Request::new(url, AGENT)
+    }
+}
+
+/// The lines of an answer
+fn read(
+    status: u16,
+    mut from: impl BufRead,
+    line: &mut dyn FnMut(&str) -> bool,
+) -> Result<(), Trouble> {
+    let is_good = (200..300).contains(&status);
     // The start of it, for what went wrong
     let mut start = String::new();
     let mut data = Vec::new();
     loop {
         data.clear();
         let count = from.by_ref().take(LONGEST).read_until(b'\n', &mut data);
-        if !count.is_ok_and(|count| count > 0) {
-            return Err(Trouble::Nobody);
-        }
         let text = String::from_utf8_lossy(&data);
         let text = text.trim_end_matches(['\n', '\r']);
-        if let Some(status) = text.strip_prefix(STATUS) {
-            return match status {
-                "000" => Err(Trouble::Nobody),
-                _ if status.starts_with('2') => Ok(()),
-                _ => Err(Trouble::Said(reason(status, &start))),
-            };
-        }
-        if start.len() < 4096 {
-            start.push_str(text);
-        }
-        if wants_more && !text.is_empty() {
-            wants_more = line(text);
-        }
-        if !wants_more {
-            return Ok(());
+        match count {
+            Err(_) if is_good => return Err(Trouble::Nobody),
+            Err(_) | Ok(0) if !is_good => {
+                let status = status.to_string();
+                return Err(Trouble::Said(reason(&status, &start)));
+            }
+            Err(_) | Ok(0) => return Ok(()),
+            Ok(_) if !is_good => {
+                if start.len() < 4096 {
+                    start.push_str(text);
+                }
+            }
+            Ok(_) => {
+                if !text.is_empty() && !line(text) {
+                    return Ok(());
+                }
+            }
         }
     }
 }
@@ -176,9 +143,9 @@ fn read(mut from: impl BufRead, line: &mut dyn FnMut(&str) -> bool) -> Result<()
 mod tests {
     use super::*;
 
-    fn lines(text: &str) -> (Vec<String>, Result<(), Trouble>) {
+    fn lines(status: u16, text: impl Read) -> (Vec<String>, Result<(), Trouble>) {
         let mut all = Vec::new();
-        let result = read(text.as_bytes(), &mut |line| {
+        let result = read(status, BufReader::new(text), &mut |line| {
             all.push(line.to_owned());
             line != "enough"
         });
@@ -188,15 +155,28 @@ mod tests {
     #[test]
     fn what_comes_back() {
         assert_eq!(
-            lines("a\r\n\nb\nbyo-status 200\n"),
+            lines(200, &b"a\r\n\nb"[..]),
             (vec!["a".into(), "b".into()], Ok(()))
         );
-        assert_eq!(lines("a\nenough\nb\n").0, ["a", "enough"]);
-        assert_eq!(lines("\nbyo-status 000\n").1, Err(Trouble::Nobody));
-        // curl was ended.
-        assert_eq!(lines("a\n").1, Err(Trouble::Nobody));
-        let error = "{\"error\": {\"message\": \"model not found\"}}\nbyo-status 404\n";
-        assert_eq!(lines(error).1, Err(Trouble::Said("model not found".into())));
+        assert_eq!(lines(200, &b"a\nenough\nb\n"[..]).0, ["a", "enough"]);
+        // It breaks off.
+        struct Broken;
+        impl Read for Broken {
+            fn read(&mut self, _: &mut [u8]) -> std::io::Result<usize> {
+                Err(std::io::Error::other(byo_kit::web::Trouble::Broken))
+            }
+        }
+        let (all, result) = lines(200, (&b"a\n"[..]).chain(Broken));
+        assert_eq!((all.len(), result), (1, Err(Trouble::Nobody)));
+        // What isn't an answer isn't taken for one.
+        let (all, result) = lines(
+            404,
+            &b"{\"error\": {\n\"message\": \"model not found\"}}"[..],
+        );
+        assert_eq!(
+            (all.len(), result),
+            (0, Err(Trouble::Said("model not found".into())))
+        );
         assert_eq!(
             reason("500", "<html>"),
             "The server answered with status 500."
@@ -206,15 +186,12 @@ mod tests {
 
     #[test]
     fn who_is_asked() {
-        let here = arguments("http://127.0.0.1:1/", true);
-        assert_eq!(
-            (here[0].as_str(), here.last().unwrap().as_str()),
-            ("-q", "http://127.0.0.1:1/")
-        );
-        assert!(here.contains(&"--noproxy".into()) && here.contains(&"=http".into()));
-        let there = arguments("https://a.org/", false);
-        assert!(there.contains(&"=https".into()) && !there.contains(&"--noproxy".into()));
-        assert!(!there.contains(&"@-".into()) && !there.iter().any(|a| a == "--location"));
+        let stop = Stop::default();
+        let here = request("http://127.0.0.1:1/", "{}", &stop);
+        assert!(here.may_be_plain && here.headers.len() == 2);
+        assert_eq!(here.body.as_deref(), Some("{}"));
+        let there = request("https://a.org/", "", &stop);
+        assert!(there.body.is_none() && there.headers.len() == 1 && there.moves == 0);
     }
 
     #[test]

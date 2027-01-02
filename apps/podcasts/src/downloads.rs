@@ -1,16 +1,14 @@
-//! Files that are on their way to this computer: episodes, and all chapters of a free audiobook. The program `curl` gets them, as
-//! `byo_kit::web` only keeps answers in memory.
+//! Files that are on their way to this computer: episodes, and all chapters of a free audiobook. They are written as they come.
 //!
 //! A file is called `….part` until all of it is there, so nobody takes a part for the whole.
 
 use std::fs;
-use std::io::{Read, Write};
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
 use std::time::Duration;
 
 use byo_kit::tr;
-use byo_kit::web::{Request, Stop, quoted};
+use byo_kit::web::{Hosts, Reply, Request, Stop, Trouble, open};
 
 use crate::library::Id;
 use crate::online::AGENT;
@@ -20,6 +18,8 @@ const AT_ONCE: usize = 2;
 /// A video can be that large.
 const LARGEST: u64 = 8 << 30;
 const LONGEST: Duration = Duration::from_secs(12 * 60 * 60);
+/// Podcasts often send us through several servers that count. All of them have to be encrypted.
+const MOVES: usize = 12;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum What {
@@ -93,87 +93,93 @@ fn head(path: &Path) -> PathBuf {
     name.into()
 }
 
-/// What to say if curl ends with that. See “Exit codes” in its manual.
-fn trouble(code: Option<i32>) -> &'static str {
-    match code {
-        Some(5..=7) => tr!("The server couldn’t be reached."),
-        Some(22) => tr!("The file isn’t on the server any more."),
-        Some(23) => tr!("The file couldn’t be saved. There may not be enough space."),
-        Some(28) => tr!("The server took too long."),
-        Some(63) => tr!("The file is too large."),
-        _ => tr!("The connection was interrupted."),
+/// Why a file isn't there
+#[derive(Debug, PartialEq)]
+enum Why {
+    Web(Trouble),
+    /// The server doesn't have it, or not that part of it.
+    Gone,
+    Disk,
+}
+
+impl Why {
+    fn text(&self) -> &'static str {
+        match self {
+            Self::Web(Trouble::Offline) => tr!("The server couldn’t be reached."),
+            Self::Gone => tr!("The file isn’t on the server any more."),
+            Self::Disk => tr!("The file couldn’t be saved. There may not be enough space."),
+            Self::Web(Trouble::Slow) => tr!("The server took too long."),
+            Self::Web(Trouble::TooLarge) => tr!("The file is too large."),
+            Self::Web(_) => tr!("The connection was interrupted."),
+        }
     }
 }
 
 fn load(file: &File, stop: &Stop) -> Result<(), String> {
-    let (part, head) = (part(&file.path), head(&file.path));
-    if let Some(folder) = file.path.parent()
-        && let Err(e) = fs::create_dir_all(folder)
-    {
-        tracing::warn!("can't make a folder: {e}");
-        return Err(trouble(Some(23)).into());
-    }
-    let has_begun = fs::metadata(&part).is_ok_and(|i| i.len() > 0);
-    let mut code = run(file, stop, has_begun)?;
-    // Not all servers can go on in the middle, and what is there may be all of it.
-    if has_begun && matches!(code, Some(22 | 33 | 36)) {
-        let _ = fs::remove_file(&part);
-        code = run(file, stop, false)?;
-    }
-    let _ = fs::remove_file(&head);
-    match code {
-        Some(0) => fs::rename(&part, &file.path).map_err(|_| trouble(Some(23)).into()),
-        code => Err(trouble(code).into()),
-    }
+    get(file, stop, open).map_err(|why| why.text().to_owned())
 }
 
-/// Returns how curl has ended.
-fn run(file: &File, stop: &Stop, goes_on: bool) -> Result<Option<i32>, String> {
-    let request = Request {
+/// Get a file with `open`, or the rest of it.
+fn get<B: Read>(
+    file: &File,
+    stop: &Stop,
+    open: impl Fn(&Request) -> Result<(Reply, B), Trouble>,
+) -> Result<(), Why> {
+    let disk = |e: io::Error| {
+        tracing::warn!("can't save a download: {e}");
+        Why::Disk
+    };
+    let (part, head) = (part(&file.path), head(&file.path));
+    if let Some(folder) = file.path.parent() {
+        fs::create_dir_all(folder).map_err(disk)?;
+    }
+    let mut request = Request {
+        hosts: Hosts::Any,
+        moves: MOVES,
+        // What is written down is what the server says about its size.
+        headers: vec!["Accept-Encoding: identity".to_owned()],
+        from: fs::metadata(&part).map_or(0, |i| i.len()),
         largest: LARGEST,
         time: LONGEST,
+        stop: stop.clone(),
         ..Request::new(&file.url, AGENT)
     };
-    let mut settings = request.settings();
-    let path = |path: PathBuf| quoted(&path.to_string_lossy());
-    settings.extend([
-        // Podcasts often send us through several servers that count. All of them have to be encrypted.
-        "location".to_owned(),
-        "max-redirs = 12".to_owned(),
-        "proto-redir = \"=https\"".to_owned(),
-        "fail".to_owned(),
-        // Nothing has come for a minute.
-        "speed-limit = 1".to_owned(),
-        "speed-time = 60".to_owned(),
-        format!("output = {}", path(part(&file.path))),
-        format!("dump-header = {}", path(head(&file.path))),
-    ]);
-    if goes_on {
-        settings.push("continue-at = \"-\"".to_owned());
+    let (mut reply, mut body) = open(&request).map_err(Why::Web)?;
+    // Not all servers can go on in the middle, and what is there may be all of it.
+    if request.from > 0 && !(200..300).contains(&reply.status) {
+        request.from = 0;
+        drop(body);
+        (reply, body) = open(&request).map_err(Why::Web)?;
     }
-    let child = Command::new("curl")
-        .args(["-q", "--config", "-"])
-        .stdin(Stdio::piped())
-        // Nothing is written there, but it stays open for as long as curl runs.
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn();
-    let mut child = child.map_err(|e| {
-        tracing::warn!("curl: {e}");
-        trouble(None).to_owned()
-    })?;
-    let (input, output) = (child.stdin.take(), child.stdout.take());
-    if !stop.hold(child) {
-        return Err(trouble(None).into());
+    if !(200..300).contains(&reply.status) {
+        return Err(Why::Gone);
     }
-    if let Some(mut input) = input {
-        let _ = input.write_all((settings.join("\n") + "\n").as_bytes());
+    let goes_on = request.from > 0 && reply.status == 206;
+    let to = fs::OpenOptions::new()
+        .create(true)
+        .write(true)
+        .append(goes_on)
+        .truncate(!goes_on)
+        .open(&part);
+    let mut to = to.map_err(disk)?;
+    fs::write(&head, reply.head()).map_err(disk)?;
+    let done = copy(&mut body, &mut to);
+    let _ = fs::remove_file(&head);
+    done?;
+    fs::rename(&part, &file.path).map_err(disk)
+}
+
+/// Which side has failed makes a difference.
+fn copy(from: &mut impl Read, to: &mut impl io::Write) -> Result<(), Why> {
+    let mut data = vec![0; 1 << 16];
+    loop {
+        match from.read(&mut data) {
+            Ok(0) => return Ok(()),
+            Ok(count) => to.write_all(&data[..count]).map_err(|_| Why::Disk)?,
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(Why::Web(e.into())),
+        }
     }
-    // Until then, `stop` can end it. `Stop::end` takes it away.
-    if let Some(mut output) = output {
-        let _ = output.read_to_end(&mut Vec::new());
-    }
-    Ok(stop.end().and_then(|status| status.code()))
 }
 
 /// How large a file is, from what the servers have said. The last one counts.
@@ -466,6 +472,57 @@ mod tests {
         assert_eq!(all.loaded(Loaded(3, Ok(()))), Over::Nothing);
         assert_eq!(all.cancel_all().len(), 2);
         assert!(all.all.is_empty() && started().is_empty());
+    }
+
+    #[test]
+    fn on_their_way() {
+        let folder = std::env::temp_dir().join(format!("byo-podcasts-get-{}", std::process::id()));
+        let file = File {
+            url: "https://a.org/a.mp3".into(),
+            path: folder.join("new/a.mp3"),
+        };
+        /// Breaks in the middle
+        struct Half(bool);
+        impl Read for Half {
+            fn read(&mut self, to: &mut [u8]) -> io::Result<usize> {
+                match std::mem::replace(&mut self.0, true) {
+                    true => Err(io::Error::other(Trouble::Slow)),
+                    false => (&b"half "[..]).read(to),
+                }
+            }
+        }
+        let stop = Stop::default();
+        let of = |status| Reply::of(status, &[("content-length", "9")], b"");
+        let part = || fs::read_to_string(part(&file.path)).unwrap_or_default();
+        let got = get(&file, &stop, |_| Ok((of(200), Half(false))));
+        assert_eq!(
+            (got, part()),
+            (Err(Why::Web(Trouble::Slow)), "half ".into())
+        );
+        let got = get(&file, &stop, |r| {
+            assert_eq!(r.from, 5);
+            Ok((of(206), &b"rest"[..]))
+        });
+        let whole = || fs::read_to_string(&file.path).unwrap();
+        assert_eq!((got, whole()), (Ok(()), "half rest".into()));
+
+        // This one always sends all of it, and that one only without asking for a part.
+        fs::write(super::part(&file.path), "old").unwrap();
+        let got = get(&file, &stop, |_| Ok((of(200), &b"new"[..])));
+        assert_eq!((got, whole()), (Ok(()), "new".into()));
+        fs::write(super::part(&file.path), "old").unwrap();
+        let only_whole = |r: &Request| {
+            let is_part = r.from > 0;
+            Ok((of(if is_part { 416 } else { 200 }), &b"newer"[..]))
+        };
+        assert_eq!(
+            (get(&file, &stop, only_whole), whole()),
+            (Ok(()), "newer".into())
+        );
+        let got = get(&file, &stop, |_| Ok((of(404), &b""[..])));
+        assert_eq!((got, whole()), (Err(Why::Gone), "newer".into()));
+        assert_eq!(fs::read_dir(folder.join("new")).unwrap().count(), 1);
+        fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]
