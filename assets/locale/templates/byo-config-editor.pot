@@ -1042,6 +1042,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr ""
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr ""
 
@@ -1066,11 +1070,19 @@ msgid "Use controllers outside of games."
 msgstr ""
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
 msgstr ""
 
 #: apps/config-editor/src/known.rs

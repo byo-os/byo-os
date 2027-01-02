@@ -1745,8 +1745,10 @@ impl Tabs {
                     let next = next.and_then(|next| tabs.get(next)).map(|t| t.name.clone());
                     if let Some(name) = next {
                         self.select(out, daemon, id, &name, seat)?;
+                        return Ok(true.into());
                     }
-                    return Ok(true.into());
+                    // With a controller, one goes on to what is next to them.
+                    return Ok((!byo_kit::props::has(props, "directional")).into());
                 }
                 let Some(act) = act(props) else {
                     return Ok(false.into());

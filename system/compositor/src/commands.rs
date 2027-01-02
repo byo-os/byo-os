@@ -33,8 +33,8 @@ use crate::props::window::WindowProps;
 use crate::scale::DisplaySettingsProps;
 use crate::screens::guests::{self, GuestInput, GuestProps};
 use crate::screens::{
-    self, CopyProps, EdgeProps, InsetProps, OrientationProps, RemoteHand, RemoteInput, RemoteStep,
-    ScreenSettingsProps, Screens, VirtualScreenProps,
+    self, CopyProps, EdgeProps, Glide, InsetProps, OrientationProps, RemoteHand, RemoteInput,
+    RemoteStep, ScreenSettingsProps, Screens, VirtualScreenProps, magnet,
 };
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::look::{PaletteProps, SkinProps};
@@ -331,6 +331,14 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 props,
                 ..
             } if is_own_pointer(world, target) => {
+                let snaps = prop_flag(props, "snap");
+                let step = RemoteStep::from_message(kind.as_str(), props);
+                if snaps && step.is_none() && kind.as_str() == "point" {
+                    // The stick was let go.
+                    *world.resource_mut::<Glide>() = Glide::Soon(1);
+                    world.write_message(bevy::window::RequestRedraw);
+                    continue;
+                }
                 if let Some(step) = RemoteStep::from_message(kind.as_str(), props) {
                     let is_remote = prop_flag(props, "remote");
                     let is_release = matches!(step, RemoteStep::Release(_));
@@ -343,6 +351,16 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     }
                     if matches!(step, RemoteStep::Press(_)) {
                         world.resource_mut::<RemoteHand>().is_last = is_remote;
+                    }
+                    let step = match step {
+                        RemoteStep::Move(by) if snaps => {
+                            RemoteStep::Move(by * magnet::speed(world))
+                        }
+                        step => step,
+                    };
+                    *world.resource_mut::<Glide>() = Glide::No;
+                    if snaps {
+                        world.resource_mut::<Seats>().use_pointer();
                     }
                     if matches!(step, RemoteStep::Point(..) | RemoteStep::Move(_)) {
                         world.resource_mut::<RemoteHand>().is_drawn = prop_flag(props, "shown");

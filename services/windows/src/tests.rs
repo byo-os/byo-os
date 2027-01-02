@@ -437,6 +437,14 @@ fn switching_between_apps() {
     );
     assert!(!t.send(release).contains("!activate"));
 
+    // With a controller, whoever asks says when it is done.
+    t.send(".switch-next windows:manager seat=c:s");
+    has(&t.later(200), "+view switcher ");
+    has(
+        &t.send(".switch-done windows:manager seat=c:s"),
+        "!activate",
+    );
+
     // The windows of an app take turns.
     t.send(".activate app:e");
     has(

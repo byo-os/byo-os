@@ -137,11 +137,13 @@ can be clicked, also if Tab doesn't stop there, unless it is `focusable=never`, 
 - What has the focus scrolls into view. If nothing is next there, but there is more to scroll to, that is scrolled by a part of what one sees, so that long texts can be read.
 - It stays in the active window, a menu or a sheet, and gets to panels, the dock and the home screen if there is no window.
 - Enter clicks what has the focus, whatever that is.
-- If an app has the focus as a whole, to hear of all keys, they go to what is in it. Once something in it has the focus, the app doesn't hear of the arrows any more.
-- In a text field, left and right move the caret, and leave the field at either end.
+- If an app has the focus as a whole, to hear of all keys, they go to what is in it. If that shows a current row with `focus-mark`, its list gets the focus first. Once something in it has the focus, the app doesn't hear of the arrows any more.
+- What needs the arrows itself, such as a slider or a text field, has the flag `focus-enter`. They go past it until someone presses Enter. Then it is *entered*, and gets them all, until Enter or Escape.
+  An input method on the screen hears of that with `entered` in its `!focus`, so that someone can [type with a controller](../../services/keyboard/KEYBOARD.md).
+- Lists, tabs and so on leave the arrows that lead nowhere to the compositor, which then goes on to what is next to them. What is as large as the screen, such as the desktop, is never next.
 - Escape goes back if nobody handles it, as the button at the side of a mouse does.
 - Whatever doesn't show by itself that it has the focus gets a bubble around it, for as long as such a keyboard is used, which glides from one thing to the next (`src/directed.rs`).
-  Themes have their own look for it, the skin `controller-focus`. What has the flag `focus-mark` in the object with the focus, such as the current row of a sidebar, gets it instead of all of that.
+  Themes have their own look for it, the skins `controller-focus` and, for what was entered, `controller-focus-entered`. What has the flag `focus-mark` in the object with the focus, such as the current row of a sidebar, gets it instead of all of that.
   `!focus` has the flag `directional` then, so that controls don't show their own ring as well.
 
 Events of its keys have the flag `directional`, too. `.scroll-by <keyboard> dx=0 dy=40` scrolls what is around the focus, or the largest thing that scrolls in the active window.
@@ -576,6 +578,9 @@ Remote desktops and so on can use the pointer that people have at the computer. 
 `x` and `y` are on that [screen](SCREENS.md), or in the plane of all of them without one, in logical pixels, as are `dx` and `dy`. Buttons are `left`, which is also what
 is meant without one, `right`, `middle`, `back` and `forward`. `.scroll` is to the right and down, and can have the `phase` `start` or `end`. Whoever has pressed a button has to release it,
 also if whoever wanted that has gone. Keys are for a [seat](#seats), with `.keydown` and `.keyup`.
+
+With the flag `snap`, which the left stick of a controller uses, the pointer is slower on what can be clicked. `.point compositor:pointer snap` without anything else says that
+the stick was let go of: the pointer then glides to the middle of something that is at most 36 px away ([`magnet.rs`](src/screens/magnet.rs)).
 
 With the flag `shown`, `.point` has the compositor draw a pointer there until a mouse moves it again, as that of the system stays where it is. The trackpad in the panel of the
 [keyboard on the screen](../../services/keyboard/KEYBOARD.md) uses that. Those who show this screen elsewhere draw one themselves.

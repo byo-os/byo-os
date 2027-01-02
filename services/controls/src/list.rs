@@ -1638,6 +1638,11 @@ impl Lists {
                     let Some(index) = list.target_of(key) else {
                         return Ok(false);
                     };
+                    // At an end, a controller goes on to what is next to the list.
+                    let is_end = list.current == Some(index);
+                    if is_end && flag(props, "directional") && key.starts_with("Arrow") {
+                        return Ok(false);
+                    }
                     let (index, seen) = list.past_heading(index, key);
                     to = list.scroll_for(seen);
                     list.choose(index, extend, false)
