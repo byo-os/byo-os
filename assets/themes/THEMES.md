@@ -227,6 +227,28 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 With only one of `[palette.light]` and `[palette.dark]`, there is only that scheme, whatever someone has chosen, and the
 settings say so. If someone wants more contrast, `fg-muted`, `fg-faint` and the colors of lines are ours.
 
+#### Few colors
+
+With black and white or 16 colors, all windows, controls and text are black and white, as most themes would be hard to read there otherwise. A theme that
+fits to such screens can have tables with the colors that are different, at the end of its palette:
+
+```toml
+[palette.light.few-colors]
+titlebar-end = "#000080"
+edge-lighter = "#c0c0c0"
+
+[palette.light.no-grays]
+titlebar = "#000000"
+on-titlebar = "#ffffff"
+```
+
+- `few-colors` is for 16 colors, 4 grays and so on. If it is there, all the other colors of the palette count as well, so use those that there are: `#000000`, `#808080`,
+  `#c0c0c0`, `#ffffff`, `#000080`, `#008080` and so on.
+- `no-grays` is for black and white, CGA, and most e-ink with colors. What it doesn't say is black and white as always.
+
+`[palette.few-colors]` and `[palette.no-grays]` are for both schemes. They can only have colors. With a [combination](#colors) that someone has chosen, they don't count. Skins can have classes such as
+`few-colors:border` and `no-grays:bg-black`. Look at all of them with `--colors=16`, `gray4`, `cga` and `mono`.
+
 ### `[accents]`
 
 Accent colors that people can choose in the settings instead of ours. Each has a name, and the colors of the palette that are

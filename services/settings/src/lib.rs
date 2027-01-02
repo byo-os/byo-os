@@ -55,8 +55,10 @@ fn usual_device(screen: &Screen) -> Option<&'static str> {
     if is_window_there && std::env::var_os(DEVICE_THERE).is_none_or(|d| d != "auto") {
         return None;
     }
-    // Old monitors show 640 × 480. Phones have their display built in, and it is high.
-    let is_monitor = screen.mode.is_some() && !screen.key().starts_with("dsi") && screen.is_wide();
+    // Old monitors show 640 × 480, and so do others if each pixel is as large as several. Phones have their display built in, and
+    // it is high.
+    let is_coarse = screen.mode.is_some() || screen.pixel_size > 1.0;
+    let is_monitor = is_coarse && !screen.key().starts_with("dsi") && screen.is_wide();
     let whole = screen.whole();
     let is_small = whole.width.min(whole.height) < PHONE_WIDTH;
     (is_small && !is_monitor).then_some("phone")
@@ -1174,6 +1176,19 @@ mod tests {
         // One for all, as with `--phone`, and one that someone sees far away
         assert_eq!(device("main window"), Some("phone"));
         assert_eq!(device("of=remote:s"), Some("phone"));
+    }
+
+    /// A large screen stays a desktop if its pixels are made so large that only little fits.
+    #[test]
+    fn screens_with_large_pixels_are_no_phones() {
+        let device = |props: &str| {
+            let mut screens = Screens::default();
+            assert!(screens.apply(&parse(&format!("+screen c:s main {props}")).unwrap()[0]));
+            screens.iter().map(usual_device).next().unwrap()
+        };
+        assert_eq!(device("width=853 height=480 pixel-size=4"), None);
+        assert_eq!(device("width=853 height=480"), Some("phone"));
+        assert_eq!(device("width=390 height=844 pixel-size=2"), Some("phone"));
     }
 
     #[test]

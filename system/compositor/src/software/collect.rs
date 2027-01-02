@@ -22,7 +22,7 @@ use bevy::ui::{
 };
 use byo_raster::{
     Border, Clip, ClipShape, Corners, Fill, Glyph, Glyphs, Gradient, Group as DrawnGroup, IRect,
-    Item, Look, Mask, Mix, Opaque, Picture, Ramp, RoundBox, Shadow, Way,
+    Item, Look, Mask, Mix, Opaque, Picture, Ramp, RoundBox, Scrolled, Shadow, Way,
 };
 
 use super::Software;
@@ -38,6 +38,7 @@ use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
 use crate::scale::Scale;
 use crate::screens::Screens;
+use crate::scroll::OverscrollState;
 use crate::style::theme;
 use crate::text::{Dots, DrawnMarks};
 
@@ -120,6 +121,18 @@ pub struct Parts<'w, 's> {
     >,
     groups: Query<'w, 's, (), With<Group>>,
     stand_ins: Query<'w, 's, &'static StandsFor>,
+    /// What can be scrolled, and how far it is pulled over its end
+    lists: Query<
+        'w,
+        's,
+        (
+            &'static ComputedNode,
+            &'static UiGlobalTransform,
+            &'static Node,
+            Option<&'static CalculatedClip>,
+            (&'static UiTransform, Has<OverscrollState>),
+        ),
+    >,
     parents: Query<'w, 's, &'static ChildOf>,
     layers: Query<'w, 's, &'static LayerRender>,
     planes: Query<
@@ -275,6 +288,7 @@ pub fn collect(
             });
         }
     }
+    let mut lists = EntityHashMap::default();
     let surface = theme::current().color("surface").unwrap_or(Color::BLACK);
     for node in &parts.nodes {
         let (entity, computed, _, _, visible, camera, clip, ..) = node;
@@ -295,7 +309,10 @@ pub fn collect(
         if opacity <= 0.003 {
             continue;
         }
+        let scrolled = (software.paper).and_then(|_| list_of(parts, entity, &mut lists));
+        let scrolled = scrolled.and_then(|list| list.in_space(space));
         let mut items = NodeItems {
+            scrolled,
             parts,
             software,
             pictures,
@@ -356,6 +373,80 @@ fn around_of(parts: &Parts, entity: Entity, known: &mut EntityHashMap<Around>) -
         known.insert(entity, around.clone());
     }
     Some(around)
+}
+
+/// The part of the window in which one sees a list, and how far what is in it has moved, in pixels of the window
+#[derive(Clone, Copy)]
+struct List {
+    part: Rect,
+    by: Vec2,
+}
+
+impl List {
+    fn in_space(&self, space: &Space) -> Option<Scrolled> {
+        let matrix = space.place.matrix2;
+        let density = matrix.x_axis.x;
+        if !matrix.abs_diff_eq(Mat2::from_diagonal(Vec2::splat(density)), 1e-5) {
+            return None;
+        }
+        let place = |at| space.place.transform_point2(at);
+        Some(Scrolled {
+            part: IRect::of_middles(place(self.part.min), place(self.part.max)),
+            by: (self.by * density).round().as_ivec2(),
+        })
+    }
+}
+
+/// The closest list around something that is scrolled. Lists can be in each other.
+fn list_of(parts: &Parts, entity: Entity, known: &mut EntityHashMap<Option<List>>) -> Option<List> {
+    let mut path = Vec::new();
+    let mut list = None;
+    let mut at = entity;
+    while let Ok(parent) = parts.parents.get(at).map(ChildOf::parent) {
+        if let Some(found) = known.get(&parent) {
+            list = *found;
+            break;
+        }
+        path.push(parent);
+        at = parent;
+    }
+    for entity in path.into_iter().rev() {
+        if let Ok((computed, place, node, clip, (pulled, is_pulled))) = parts.lists.get(entity) {
+            let mut by = -computed.scroll_position;
+            if node.direction == InlineDirection::Rtl {
+                by.x = -by.x;
+            }
+            if is_pulled {
+                // All of it is moved then.
+                let pixels = |v: Val| match v {
+                    Val::Px(v) => (v / computed.inverse_scale_factor).round(),
+                    _ => 0.0,
+                };
+                let to = pulled.translation;
+                by += Vec2::new(pixels(to.x), pixels(to.y));
+            }
+            if by != Vec2::ZERO && is_plain(place.matrix2) {
+                let (half, at) = (computed.size / 2.0, place.translation);
+                let border = computed.border;
+                let mut part =
+                    Rect::from_corners(at - half + border.min_inset, at + half - border.max_inset);
+                for rect in clip.and_then(CalculatedClip::rects).into_iter().flatten() {
+                    if is_plain(rect.world_to_clip_local.matrix2) {
+                        let at = rect.world_to_clip_local.translation;
+                        let rect = Rect::from_corners(rect.rect.min - at, rect.rect.max - at);
+                        part = part.intersect(rect);
+                    }
+                }
+                let around = list.map_or(Vec2::ZERO, |l: List| l.by);
+                list = Some(List {
+                    part,
+                    by: around + by,
+                });
+            }
+        }
+        known.insert(entity, list);
+    }
+    list
 }
 
 /// Where a layer at the top level is, which is behind everything else. They are in space.
@@ -582,6 +673,7 @@ struct NodeItems<'a, 'w, 's> {
     /// What it is cut off by, in the window
     shapes: Vec<ClipShape>,
     space: &'a Space,
+    scrolled: Option<Scrolled>,
     /// The color of windows
     surface: Color,
     entity: Entity,
@@ -595,7 +687,8 @@ impl NodeItems<'_, '_, '_> {
         let count = &mut self.counts[usize::from(order.1)];
         let key = (self.entity.to_bits(), u32::from(order.1) << 16 | *count);
         *count += 1;
-        let item = Item::new(key, self.space.place * place, clip.clone(), look);
+        let mut item = Item::new(key, self.space.place * place, clip.clone(), look);
+        item.scrolled = self.scrolled;
         if item.bounds().touches(&self.space.bounds) {
             self.to.push(Placed {
                 order: (self.space.rank, order.0, order.1),
@@ -1220,7 +1313,8 @@ impl NodeItems<'_, '_, '_> {
         }
         let key = (self.entity.to_bits(), 0);
         let place = self.space.place * Affine2::from_translation(corner);
-        let item = Item::new(key, place, clip.clone(), Look::Group(Box::new(group)));
+        let mut item = Item::new(key, place, clip.clone(), Look::Group(Box::new(group)));
+        item.scrolled = self.scrolled;
         if item.bounds().touches(&self.space.bounds) {
             self.to.push(Placed {
                 order: (self.space.rank, stack, order::MATERIAL),
