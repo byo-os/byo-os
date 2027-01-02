@@ -120,6 +120,16 @@ jobs:
             tail -c 2000000 shots/$name.log > shots/log && mv shots/log shots/$name.log
             [ -s shots/$name.png ] || { tail -n 40 shots/$name.log | cut -c1-1500; is_bad=1; }
           done
+          # From right to left
+          defaults write -g AppleLanguages -array ar en; defaults write -g AppleLocale ar_EG
+          for app in gallery reminders; do
+            program=$(find target/native/macos/$app -name start -path '*/MacOS/*' | head -1)
+            BYO_HOST_SHOT=$PWD/shots/arabic-$app.png "$program" > shots/arabic-$app.log 2>&1 & pid=$!
+            for i in $(seq 60); do [ -s shots/arabic-$app.png ] && break; kill -0 $pid || break; sleep 1; done
+            sleep 2; screencapture -x shots/arabic-$app-screen.png || true
+            kill $pid || true; wait $pid || true
+          done
+          defaults write -g AppleLanguages -array en-US; defaults write -g AppleLocale en_US
           [ -z "${is_bad:-}" ]
       # Once the app has to start for it, and once it runs already
       - name: Open files with one
@@ -164,6 +174,17 @@ jobs:
             sleep 20
             xcrun simctl io "$phone" screenshot shots/$name.png
             xcrun simctl terminate "$phone" "$id" || echo "$name has ended by itself"
+          done
+          # From right to left
+          xcrun simctl spawn "$phone" defaults write -g AppleLanguages -array ar en
+          xcrun simctl spawn "$phone" defaults write -g AppleLocale ar_EG
+          for app in gallery reminders; do
+            bundle=$(find target/native/ios/$app -name '*.app' -maxdepth 2 | head -1)
+            id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$bundle/Info.plist")
+            xcrun simctl launch --stderr=$PWD/shots/arabic-$app.log "$phone" "$id"
+            sleep 20
+            xcrun simctl io "$phone" screenshot shots/arabic-$app.png
+            xcrun simctl terminate "$phone" "$id" || true
           done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -359,6 +380,16 @@ jobs:
             taskkill //F //IM byo-orchestrator.exe || true
             [ -s shots/$name.png ]
           done
+          # From right to left
+          powershell -Command "Set-WinUserLanguageList ar-EG,en-US -Force; Set-Culture ar-EG" || true
+          for app in gallery reminders; do
+            export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/arabic-$app.png"
+            (cd target/native/win32/$app && cmd //c $app.cmd)
+            for i in $(seq 60); do [ -s shots/arabic-$app.png ] && break; sleep 1; done
+            sleep 2; screen arabic-$app-screen
+            taskkill //F //IM byo-orchestrator.exe || true
+          done
+          powershell -Command "Set-WinUserLanguageList en-US -Force; Set-Culture en-US" || true
           # In the dark
           reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 0 //f
           unset BYO_HOST_SHOT
@@ -466,6 +497,13 @@ jobs:
             taskkill //F //IM byo-orchestrator.exe || true
             sleep 1
             echo "== $name"; tail -n 40 shots/$name.log
+          done
+          # From right to left
+          for app in gallery reminders; do
+            (cd target/native/winui/$app && LC_ALL=ar_EG.UTF-8 start $app.cmd) > shots/arabic-$app.log 2>&1 < /dev/null
+            sleep 15; screen arabic-$app
+            hands 'press 995 52' 'wait 800' "picture arabic-$app-menu" 'keys {ESC}'
+            taskkill //F //IM byo-orchestrator.exe || true
           done
           # A picture that it takes itself
           (cd target/native/winui/gallery && BYO_HOST_SHOT="$(cygpath -w "$GITHUB_WORKSPACE/shots/own.png")" start gallery.cmd) > shots/own.log 2>&1 < /dev/null
