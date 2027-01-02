@@ -14,7 +14,15 @@ msgstr "تمام‌صفحه"
 msgid "Playlist"
 msgstr "فهرست پخش"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "اتصالی وجود ندارد"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "قالب پشتیبانی نمی‌شود"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "رسانه"
 

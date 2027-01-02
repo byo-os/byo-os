@@ -30,8 +30,8 @@ pub use input::{Input, Phase};
 pub(crate) use input::{send, write};
 pub use scene::{
     BoxLook, Dialog, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId,
-    ImageLook, KeyLeft, Look, Mark, Menu, MenuItem, NodeId, OutlineLook, Picture, Rgba, Shadow,
-    Text, Typing, Widget, WindowAsk, WindowState,
+    ImageLook, KeyLeft, Look, Mark, Menu, MenuItem, NodeId, OutlineLook, Picture, Player, Rgba,
+    Shadow, Text, Typing, Widget, WindowAsk, WindowState,
 };
 
 pub use crate::native::{Measured, NativeProps, Widget as Asking, Widgets};

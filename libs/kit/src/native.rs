@@ -89,6 +89,11 @@ impl Native {
             && self.backends.values().all(|types| types.contains(widget))
     }
 
+    /// The same for something that one can't see, and that is there with our look, too, such as `player`
+    pub fn can(&self, what: &str) -> bool {
+        !self.backends.is_empty() && self.backends.values().all(|types| types.contains(what))
+    }
+
     /// The same for a panel for colors or fonts. People can want ours everywhere, whatever else looks like the platform.
     pub fn has_panel(&self, widget: &str) -> bool {
         !self.are_panels_ours && self.has(widget)

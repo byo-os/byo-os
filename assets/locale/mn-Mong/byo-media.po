@@ -14,7 +14,15 @@ msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
 msgid "Playlist"
 msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "ᠬᠣᠯᠪᠣᠯᠲᠠ ᠦᠭᠡᠢ"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "ᠳᠡᠮᠵᠢᠭᠳᠡᠭᠡ ᠦᠭᠡᠢ ᠹᠣᠷᠮᠠᠲ"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "ᠳᠠᠭᠤ ᠪᠠ ᠸᠢᠳᠧᠣ᠋"
 

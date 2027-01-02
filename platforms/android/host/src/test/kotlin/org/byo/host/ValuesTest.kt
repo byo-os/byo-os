@@ -7,6 +7,7 @@ import org.byo.host.engine.Input
 import org.byo.host.engine.Look
 import org.byo.host.engine.Session
 import org.byo.host.system.Symbols
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -26,6 +27,20 @@ internal class Said(vararg frames: String) : Engine {
     }
 
     override fun next() = -1L
+
+    /** All since the last time, such as `press 61 checked=false` for a widget */
+    fun words(): List<String> = told.map { input ->
+        val all = JSONObject(input.toString())
+        when (val type = all.getString("type")) {
+            "touch" -> "${all.getString("phase")} ${all.getInt("x")} ${all.getInt("y")}"
+            "widget" -> {
+                val props = all.getJSONArray("props")
+                val words = (0..<props.length()).map(props::getJSONArray).filter { it.getString(0) != "from" }
+                (listOf(all.getString("event"), all.getString("node")) + words.map { "${it[0]}=${it[1]}" }).joinToString(" ")
+            }
+            else -> type
+        }
+    }.also { told.clear() }
 }
 
 internal fun sessionWith(engine: Engine, symbols: Symbols = Symbols(null)) =

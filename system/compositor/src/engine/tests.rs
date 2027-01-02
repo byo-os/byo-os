@@ -57,6 +57,8 @@ struct Host {
     windows: Vec<WindowState>,
     menus: Vec<Menu>,
     dialogs: Vec<Dialog>,
+    players: Vec<Player>,
+    playing: Vec<Player>,
     fonts: Vec<FontId>,
     pictures: std::collections::HashMap<ImageId, Picture>,
 }
@@ -82,6 +84,8 @@ impl Host {
             windows: Vec::new(),
             menus: Vec::new(),
             dialogs: Vec::new(),
+            players: Vec::new(),
+            playing: Vec::new(),
             fonts: Vec::new(),
             pictures: Default::default(),
         }
@@ -107,6 +111,12 @@ impl Host {
             self.menus.push(new.clone());
         }
         self.menus.retain(|m| !frame.menus_gone.contains(&m.id));
+        for new in &frame.players {
+            self.players.retain(|p| p.id != new.id);
+            self.players.push(new.clone());
+        }
+        self.players.retain(|p| !frame.players_gone.contains(&p.id));
+        self.playing.extend(frame.playing.iter().cloned());
         for new in &frame.dialogs {
             self.dialogs.retain(|d| d.id != new.id);
             self.dialogs.push(new.clone());
@@ -696,6 +706,36 @@ fn dialogs_of_the_platform() {
     );
     host.send("-native-dialog d");
     assert!(host.dialogs.is_empty());
+}
+
+/// Also in something that is hidden and in no window, as there can be only something to hear
+#[test]
+fn players_of_the_platform() {
+    let mut host = Host::new();
+    host.send("+view a:hidden class=hidden { +native-player a:p source='/m/a.mp3' playing }");
+    let [player] = &host.players[..] else {
+        panic!("{:?}", host.players);
+    };
+    assert_eq!(
+        (&*player.name, &*player.props["source"]),
+        ("a:p", "/m/a.mp3")
+    );
+    let node = player.id;
+    host.send("@native-player a:p ~playing");
+    assert!(!host.players[0].props.contains_key("playing"));
+    host.engine.input(Input::Widget {
+        node,
+        event: "playing".into(),
+        props: vec![("state".into(), "ended".into())],
+    });
+    let said = host.said();
+    assert!(
+        said.contains("!playing 0 a:p") && said.contains("state=ended"),
+        "{said}"
+    );
+    host.send("-view a:hidden +media-player a:now title=Song status=playing");
+    assert!(host.players.is_empty());
+    assert_eq!(host.playing[0].props["title"], "Song");
 }
 
 /// A picture of what a view shows from a buffer with this format

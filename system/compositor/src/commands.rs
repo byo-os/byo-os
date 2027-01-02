@@ -628,7 +628,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             let props = native::view_props(&kind, props, replace);
             set_component::<ViewProps>(world, entity, &props, replace);
         }
-        "native-menu" | "native-dialog" | "native-item" => {
+        "native-menu" | "native-dialog" | "native-item" | "native-player" | "media-player" => {
             set_component::<NativeProps>(world, entity, props, replace);
         }
         "view" => set_component::<ViewProps>(world, entity, props, replace),
@@ -769,7 +769,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             );
             world.spawn((node, parts)).id()
         }
-        "native-menu" | "native-dialog" | "native-item" => {
+        "native-menu" | "native-dialog" | "native-item" | "native-player" | "media-player" => {
             world.spawn((node, NativeProps::default())).id()
         }
         "keyboard" | "ime" => world.spawn((node, SeatMember::default())).id(),

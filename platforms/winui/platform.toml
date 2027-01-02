@@ -7,7 +7,7 @@ bundle = "folder"
 icon = "share/byo-os/app.ico"
 programs = "processes"
 looks = ["native", "byo"]
-provides = ["own-files", "system-files", "web"]
+provides = ["own-files", "system-files", "web", "background-sound"]
 # The engine of the browser only runs on Linux and macOS.
 without = ["webview"]
 

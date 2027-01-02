@@ -14,7 +14,15 @@ msgstr "Vollbild"
 msgid "Playlist"
 msgstr "Playlist"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "keine Verbindung"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "nicht unterstütztes Format"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "Medien"
 

@@ -8,6 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import org.byo.host.playing.NowPlaying
+import org.byo.host.playing.Players
 import org.byo.host.system.Symbols
 import org.byo.host.widgets.ICON
 import org.byo.host.widgets.missingIcon
@@ -36,6 +38,10 @@ internal object RealEngine : Engine {
 /** Has the engine and all elements, and says when there is an update. All of it is on the main thread. */
 internal class Session(private val engine: Engine, val symbols: Symbols) {
     val assets = Assets()
+
+    /** What plays, if anything can here */
+    var players: Players? = null
+    var nowPlaying: NowPlaying? = null
 
     /** What is on the screen around the content. The screen sets it. */
     var onFrame: (Frame) -> Unit = {}
@@ -127,6 +133,8 @@ internal class Session(private val engine: Engine, val symbols: Symbols) {
         for (id in frame.removed) items.remove(id)?.let { bars -= it }
         for (id in frame.closed) items.remove(id)
         frame.unused.forEach(assets::drop)
+        players?.take(frame.players, frame.playersGone)
+        nowPlaying?.take(frame.playing, frame.playingGone)
         wayBack = bars.lastOrNull { it.rect.c > 0 && it.rect.d > 0 }
     }
 

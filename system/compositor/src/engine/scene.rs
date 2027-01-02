@@ -50,6 +50,12 @@ pub struct Frame {
     /// The same for questions and dialogs for files, see “Dialogs” there
     pub dialogs: Vec<Dialog>,
     pub dialogs_gone: Vec<NodeId>,
+    /// What plays sound and videos, see “Players” there
+    pub players: Vec<Player>,
+    pub players_gone: Vec<NodeId>,
+    /// What the app says about what it plays, in `media-player` objects, for the lock screen and so on
+    pub playing: Vec<Player>,
+    pub playing_gone: Vec<NodeId>,
     /// Something moves, so the next frame has to come soon.
     pub is_moving: bool,
 }
@@ -70,7 +76,20 @@ impl Frame {
             && self.menus_gone.is_empty()
             && self.dialogs.is_empty()
             && self.dialogs_gone.is_empty()
+            && self.players.is_empty()
+            && self.players_gone.is_empty()
+            && self.playing.is_empty()
+            && self.playing_gone.is_empty()
     }
+}
+
+/// Something that the platform plays, or shows as what plays. What happens to it is an [`Input::Widget`](super::Input::Widget) with its ID.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Player {
+    pub id: NodeId,
+    /// How a `video` refers to it, in its prop `player`
+    pub name: String,
+    pub props: BTreeMap<String, String>,
 }
 
 /// A menu that the platform shows, or the menu bar of a window

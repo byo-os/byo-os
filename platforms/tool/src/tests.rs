@@ -171,6 +171,10 @@ fn an_app_bundle_says_what_it_is() {
     assert!(info.contains("<key>CFBundleIdentifier</key>\n<string>org.byo.Camera</string>"));
     assert!(info.contains("<key>NSCameraUsageDescription</key>\n<string>To take"));
     assert!(info.contains("<key>LSRequiresIPhoneOS</key>\n<true/>"));
+    let background = "<key>UIBackgroundModes</key>\n<array>\n<string>audio</string>";
+    assert!(!info.contains(background));
+    let info = bundle::info(ios, all.app("podcasts").unwrap(), "byo-podcasts");
+    assert!(info.contains(background), "{info}");
 }
 
 #[test]

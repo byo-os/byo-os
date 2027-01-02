@@ -60,6 +60,9 @@ struct WidgetBody: View {
     case "progress-bar": ProgressWidget(widget: widget)
     case "spinner": SpinnerWidget(widget: widget)
     case "hyperlink": LinkWidget(widget: widget, act: act)
+    #if os(iOS)
+      case "video": VideoWidget(widget: widget)
+    #endif
     #if os(macOS)
       case "help-button": HelpWidget(widget: widget, act: act)
       case "dial": DialWidget(widget: widget, chosen: chosen, act: act)

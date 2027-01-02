@@ -30,6 +30,12 @@ internal class Frame(
     /** The same for questions */
     val dialogs: List<DialogState>,
     val dialogsGone: List<NodeID>,
+    /** What plays */
+    val players: List<PlayerState>,
+    val playersGone: List<NodeID>,
+    /** What the app says about what it plays, for the lock screen */
+    val playing: List<PlayerState>,
+    val playingGone: List<NodeID>,
     val isMoving: Boolean,
 ) {
     companion object {
@@ -116,6 +122,28 @@ internal data class DialogState(
     /** Its buttons */
     val items: List<MenuEntry>,
 ) : Props
+
+/** Something that plays, or a `media-player` object that says so. See “Players” in platforms/WIDGETS.md. */
+internal data class PlayerState(
+    val id: NodeID,
+    /** How a `video` refers to it */
+    val name: String,
+    override val props: Map<String, String>,
+) : Props {
+    val source get() = text("source")
+    val isPlaying get() = text("status") == "playing"
+    val isRemote get() = "://" in source
+    /** Another number for each time that something is opened */
+    val opened get() = text("opened")
+    /** In seconds */
+    val start get() = props["start"]?.toDoubleOrNull() ?: 0.0
+    /** How many times it had to go somewhere in this file, and where to */
+    val seek: Pair<Long, Double>
+        get() {
+            val (count, position) = (text("seek") + "  ").split(' ')
+            return (count.toLongOrNull() ?: 0) to (position.toDoubleOrNull() ?: 0.0)
+        }
+}
 
 internal data class Element(
     val id: NodeID,
@@ -314,6 +342,10 @@ internal class Reading(private val json: JsonReader) {
         var menusGone = emptyList<NodeID>()
         var dialogs = emptyList<DialogState>()
         var dialogsGone = emptyList<NodeID>()
+        var players = emptyList<PlayerState>()
+        var playersGone = emptyList<NodeID>()
+        var playing = emptyList<PlayerState>()
+        var playingGone = emptyList<NodeID>()
         var isMoving = false
         all { name ->
             when (name) {
@@ -331,13 +363,17 @@ internal class Reading(private val json: JsonReader) {
                 "menus_gone" -> take { menusGone = list { id() } }
                 "dialogs" -> take { dialogs = list { dialog() } }
                 "dialogs_gone" -> take { dialogsGone = list { id() } }
+                "players" -> take { players = list { player() } }
+                "players_gone" -> take { playersGone = list { id() } }
+                "playing" -> take { playing = list { player() } }
+                "playing_gone" -> take { playingGone = list { id() } }
                 "is_moving" -> take { isMoving = json.nextBoolean() }
                 else -> false
             }
         }
         return Frame(
             windows, closed, changed, removed, images, fonts, unused, isDark, keys, typing, menus,
-            menusGone, dialogs, dialogsGone, isMoving,
+            menusGone, dialogs, dialogsGone, players, playersGone, playing, playingGone, isMoving,
         )
     }
 
@@ -479,6 +515,21 @@ internal class Reading(private val json: JsonReader) {
             }
         }
         return DialogState(id, window, kind, props, items)
+    }
+
+    private fun player(): PlayerState {
+        var id = 0L
+        var name = ""
+        var props = emptyMap<String, String>()
+        all { key ->
+            when (key) {
+                "id" -> take { id = id() }
+                "name" -> take { name = json.nextString() }
+                "props" -> take { props = words() }
+                else -> false
+            }
+        }
+        return PlayerState(id, name, props)
     }
 
     private fun element(): Element {

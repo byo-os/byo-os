@@ -8,7 +8,7 @@ target = "aarch64-apple-ios-sim"
 bundle = "app-bundle"
 programs = "threads"
 looks = ["native", "byo"]
-provides = ["own-files", "camera", "microphone", "network", "web"]
+provides = ["own-files", "camera", "microphone", "network", "web", "background-sound"]
 # The engine of the browser only runs on Linux and macOS.
 without = ["webview"]
 
@@ -34,6 +34,9 @@ UIDeviceFamily = [1, 2]
 UILaunchScreen = {}
 UIApplicationSceneManifest = { UIApplicationSupportsMultipleScenes = false }
 UISupportedInterfaceOrientations = ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]
+
+[info-with.background-sound]
+UIBackgroundModes = ["audio"]
 
 [reasons]
 camera = "NSCameraUsageDescription"

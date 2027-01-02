@@ -15,6 +15,8 @@ import org.byo.host.engine.Reading
 import org.byo.host.engine.RealEngine
 import org.byo.host.engine.Session
 import org.byo.host.engine.TAG
+import org.byo.host.playing.NowPlaying
+import org.byo.host.playing.Players
 import org.byo.host.system.Folders
 import org.byo.host.system.Given
 import org.byo.host.system.Symbols
@@ -59,6 +61,7 @@ internal class Host(private val context: Context) {
         private set
     var screen: Screen? = null
         private set
+    val nowPlaying get() = session?.nowPlaying
 
     init {
         System.loadLibrary("byo_app")
@@ -83,13 +86,15 @@ internal class Host(private val context: Context) {
 
     private fun startEngine(arguments: List<String>) {
         folders.setVariables(Native.look())
-        val types = if (isNative) TYPES else "window"
+        val types = if (isNative) TYPES else "window player now-playing"
         val isThere = Native.start(
             types.encodeToByteArray(), "system-ui".encodeToByteArray(),
             arguments.joinToString("\u0000").encodeToByteArray(),
         )
         if (!isThere) return end(1)
         val session = Session(RealEngine, Symbols(folders.symbols))
+        session.players = Players(session, context)
+        session.nowPlaying = NowPlaying(session, context)
         val screen = Screen(session)
         this.session = session
         this.screen = screen
@@ -169,6 +174,6 @@ internal class Host(private val context: Context) {
     private companion object {
         /** What works here of platforms/WIDGETS.md. All others are drawn by us. */
         const val TYPES = "window button checkbox switch radio-group segmented tabs select slider stepper " +
-            "progress-bar spinner hyperlink text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert"
+            "progress-bar spinner hyperlink text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert player now-playing"
     }
 }

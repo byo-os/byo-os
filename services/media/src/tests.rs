@@ -57,7 +57,7 @@ impl Test {
         let fake = Fake::default();
         let its = fake.clone();
         let (out, take) = test_out();
-        let media = Media::new(out, Rc::new(move |_| its.clone()));
+        let media = Media::new(out, Rc::new(move |_| its.clone()), Rc::default());
         let take = Box::new(take);
         Self { media, fake, take }
     }
@@ -365,4 +365,70 @@ fn an_hdr_video() {
     t.done();
     t.send("@screen c:a ~hdr");
     assert!(t.done().ends_with("light None"));
+}
+
+/// With a player of the platform, which gets props instead of words
+#[test]
+fn the_platform_plays() {
+    let folder = byo_kit::folders::temporary("media").unwrap();
+    let places = folder.join("positions");
+    let (sender, inputs) = mpsc::channel();
+    let (out, take) = test_out();
+    let make: Maker<Hosted> = Rc::new(move |n| {
+        let sender = sender.clone();
+        let tell = move |event| drop(sender.send(event));
+        Hosted::new(format!("media:m{n}-player"), places.clone(), tell)
+    });
+    let mut media = Media::new(out, make, Rc::default());
+    let mut send = |text: &str| {
+        for command in parse(text).unwrap() {
+            media.command(command);
+        }
+        while let Ok(event) = inputs.try_recv() {
+            media.player_event(1, event);
+        }
+        take()
+    };
+    let out = send(&format!(
+        "?expand 0 app:m {FILM} autoplay resume events=\"state,position\""
+    ));
+    assert!(
+        out.contains("+native-player m1-player source=\"/v/My film.mkv\" opened=1")
+            && out.contains("playing"),
+        "{out}"
+    );
+    send("!resize 0 media:m1-root width=800 height=600");
+    let out = send(
+        "!playing 0 media:m1-player opened=1 state=ready duration=90 width=640 height=480 position=0",
+    );
+    assert!(
+        out.contains("+native m1-picture") && out.contains("widget=video player=media:m1-player"),
+        "{out}"
+    );
+    assert!(
+        out.contains("state=playing") && !out.contains("$buf"),
+        "{out}"
+    );
+    let out = send("!playing 1 media:m1-player opened=0 state=ended position=90");
+    assert!(!out.contains("state=ended"), "that was another one: {out}");
+
+    send("!playing 2 media:m1-player opened=1 state=ready position=30");
+    let out = send(".seek app:m by=10");
+    assert!(out.contains("seek=\"1 40.000\""), "{out}");
+    let out = send(".pause app:m");
+    assert!(out.contains("state=paused"), "{out}");
+    let player = out.split("+native-player").nth(1).unwrap();
+    assert!(
+        !player.lines().next().unwrap().contains(" playing"),
+        "{out}"
+    );
+    // A call
+    send(".play app:m");
+    let out = send("!playing 3 media:m1-player opened=1 state=ready position=41 playing=false");
+    assert!(out.contains("state=paused"), "{out}");
+
+    // It goes on there the next time, and only then.
+    send("-media-view app:m");
+    let out = send(&format!("?expand 1 app:n {FILM} autoplay resume"));
+    assert!(out.contains("start=41.000"), "{out}");
 }

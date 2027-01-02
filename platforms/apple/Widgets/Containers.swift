@@ -19,7 +19,7 @@ extension Widget {
   var isContainer: Bool { Widget.containers.contains(name) }
 
   /// A control, which gets what is for it from the system
-  var isControl: Bool { !isContainer }
+  var isControl: Bool { !isContainer && name != "video" }
 }
 
 extension Item {

@@ -14,7 +14,15 @@ msgstr "全螢幕"
 msgid "Playlist"
 msgstr "播放列表"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "沒有連線"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "不支援的格式"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "媒體"
 

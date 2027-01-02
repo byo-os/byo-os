@@ -36,6 +36,11 @@ pub fn parts<E: Engine>(view: &View<E>) -> Vec<Part> {
     let is_upright = width >= UPRIGHT.0 && height >= UPRIGHT.1;
     let is_small = (width < SMALL.0 || height < SMALL.1) && !is_upright;
     let mut parts = Vec::new();
+    if let Some((_, props)) = view.player() {
+        parts.push(Part::new("native-player", view.id("player"), |id, page| {
+            page.put("native-player", id, &props);
+        }));
+    }
     if view.is_sound() {
         parts.push(sound(view, is_small));
     } else {
@@ -113,20 +118,29 @@ fn still<E: Engine>(view: &View<E>) -> Part {
 /// The video, as large as fits
 fn picture<E: Engine>(view: &View<E>) -> Part {
     let (space, (width, height)) = (view.space, view.fitted());
-    Part::new("view", view.id("picture"), |id, page| {
+    let player = view.player();
+    // The platform draws its video by itself.
+    let kind = if player.is_some() { "native" } else { "view" };
+    Part::new(kind, view.id("picture"), |id, page| {
         let mut props = vec![
             val("class", format!("absolute {}", corners(view))),
             val("left", ((space.0 - width) / 2.0).round().to_string()),
             val("top", ((space.1 - height) / 2.0).round().to_string()),
             val("width", width.to_string()),
             val("height", height.to_string()),
-            val("background-image", format!("$buf({})", view.id("video"))),
         ];
+        match player {
+            Some((name, _)) => props.extend([val("widget", "video"), val("player", name)]),
+            None => {
+                let buffer = format!("$buf({})", view.id("video"));
+                props.push(val("background-image", buffer));
+            }
+        }
         props.extend(view.is_playing().then(|| flag("keep-awake")));
         if !view.shows_controls {
             props.push(val("cursor", "none"));
         }
-        page.put("view", id, &props);
+        page.put(kind, id, &props);
     })
 }
 

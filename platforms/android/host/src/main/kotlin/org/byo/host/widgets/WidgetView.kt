@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.awaitCancellation
 import org.byo.host.engine.Item
 import org.byo.host.engine.Widget
+import org.byo.host.playing.VideoWidget
 import org.byo.host.system.Symbols
 
 /** These are where lines begin, if there is more space than they need. */
@@ -60,6 +61,7 @@ internal fun WidgetBody(widget: Widget, chosen: String?, act: Act) {
             "progress-bar" -> ProgressWidget(widget)
             "spinner" -> SpinnerWidget(widget)
             "hyperlink" -> LinkWidget(widget, act)
+            "video" -> VideoWidget(widget, act.item?.session?.players)
             "text-frame" -> TextFrameWidget(widget)
             "toolbar" -> act.item?.let { ToolbarWidget(widget, it) }
             "tab-bar" -> act.item?.let { TabBarWidget(widget, it) }

@@ -50,7 +50,7 @@ import SwiftUI
 
   func measure(_ widget: Widget) -> Measured {
     // What is in them says how large they are, or the platform does. The frame of a field is as large as that.
-    if widget.isContainer || widget.name == "text-frame" { return Measured(size: .zero) }
+    if widget.isContainer || ["text-frame", "video"].contains(widget.name) { return Measured(size: .zero) }
     let asked: Asked = key(widget)
     if let measured = known[asked] { return measured }
     let measured: Measured = ask(

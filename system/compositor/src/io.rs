@@ -421,7 +421,7 @@ pub fn setup_io(
     emitter.frame(|em| {
         byo::byo_write!(em,
             #observe view,text,layer,window,lock,tty,G
-            #observe native,native-window,native-menu,native-dialog,native-item
+            #observe native,native-window,native-menu,native-dialog,native-item,native-player
             #observe seat,keyboard,pointer,ime,buffer,drag,appearance,shortcut
             #observe hold,drag-watcher
             #observe font,font-library,skin,palette,key-bindings,display-settings

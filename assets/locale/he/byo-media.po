@@ -14,7 +14,15 @@ msgstr "מסך מלא"
 msgid "Playlist"
 msgstr "רשימת השמעה"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "אין חיבור"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "תבנית שאינה נתמכת"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "מדיה"
 

@@ -14,7 +14,15 @@ msgstr "전체 화면"
 msgid "Playlist"
 msgstr "재생목록"
 
-#: services/media/src/main.rs
+#: services/media/src/hosted.rs
+msgid "no connection"
+msgstr "연결되지 않음"
+
+#: services/media/src/hosted.rs
+msgid "unsupported format"
+msgstr "지원되지 않는 포맷"
+
+#: services/media/src/lib.rs
 msgid "Media"
 msgstr "미디어"
 

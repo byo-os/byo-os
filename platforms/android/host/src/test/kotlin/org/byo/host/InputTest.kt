@@ -65,18 +65,7 @@ class InputTest {
     }
 
     /** What was said about something since the last time, without where it is */
-    private fun told(): List<String> = said.told.map { input ->
-        val all = JSONObject(input.toString())
-        when (val type = all.getString("type")) {
-            "touch" -> "${all.getString("phase")} ${all.getInt("x")} ${all.getInt("y")}"
-            "widget" -> {
-                val props = all.getJSONArray("props")
-                val words = (0..<props.length()).map(props::getJSONArray).filter { it.getString(0) != "from" }
-                (listOf(all.getString("event"), all.getString("node")) + words.map { "${it[0]}=${it[1]}" }).joinToString(" ")
-            }
-            else -> type
-        }
-    }.also { said.told.clear() }
+    private fun told() = said.words()
 
     private fun content(): Made {
         val made = Made(411, 891)
