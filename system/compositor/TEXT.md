@@ -87,6 +87,20 @@ the wrong places:
 
 A screenshot has the colors, too, which look wrong if it is enlarged.
 
+## Larger and smaller
+
+Text in a view with a `scale` stays laid out as it was, so its lines end at the same letters. Its letters are drawn again in the size that one sees
+(`text/sharp.rs`), so they are as sharp as any. That is how pages of a fixed size can be zoomed, as in `byo-reader`.
+
+- Their edges, contrast and [strips](#with-the-strips-of-an-lcd) are those of other letters. Each is drawn for the part of a pixel of the screen that it begins at.
+- While the scale or place changes, the pictures of letters that are there are stretched and moved. Sharp ones come once it has been the same for 3 frames. New texts
+  have them at once.
+- It is done for scales from 0.75 on, except for those that are nearly 1. Below that, all of it is made smaller, see [`LAYERS.md`](LAYERS.md#what-is-scaled-down).
+- Letters that would be higher than 400 pixels are stretched, and so are those without smooth edges.
+- The pictures of these letters aren't with those of others, and all are forgotten once there are more than 48 sizes.
+
+Without a GPU, it is the same.
+
 ## Marks
 
 What is drawn behind or over text without changing where anything is:

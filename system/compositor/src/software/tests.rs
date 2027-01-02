@@ -6,7 +6,7 @@ use crate::frame::FrameRequests;
 use crate::render::skip::{Drawn, NeedsFrame};
 use crate::screens::MainCamera;
 use crate::screenshot::ScreenshotRequests;
-use crate::tests::{STACKS, app, send};
+use crate::tests::{STACKS, app, send, wait_for_letters};
 
 /// An app that draws into memory, in the size of its window
 fn drawing(software: Software) -> App {
@@ -799,6 +799,50 @@ fn letters_use_the_strips_of_pixels() {
     );
     app.update();
     assert_eq!(seen(&mut app, "text-smoothing=subpixel").0, 0);
+}
+
+/// Those that are shown larger than they were laid out are drawn in the same way, wherever they are.
+#[test]
+fn letters_that_are_zoomed_are_as_sharp() {
+    let mut app = drawing(Software::default());
+    send(
+        &mut app,
+        "+view v class=\"w-full h-full bg-white p-4\" { +view z class=\"w-[60px] h-[30px]\" scale=2 { +text t content=\"lllll\" class=\"text-black text-sm\" } }",
+    );
+    wait_for_letters(&mut app);
+    // How dark each stroke is at most, and how many pixels have a color
+    let seen = |app: &mut App, smoothing: &str, x: &str| {
+        send(
+            app,
+            &format!(
+                "+appearance a color-scheme=light {smoothing} @view z translate-x={x} translate-y=40"
+            ),
+        );
+        (0..6).for_each(|_| app.update());
+        check(app, smoothing);
+        let picture = picture(app);
+        let dark = |x: u32, y: u32| 255 - (picture.row(y)[x as usize] >> 8 & 0xff);
+        let sum = |y: &u32| (0..200).map(|x| dark(x, *y)).sum::<u32>();
+        let middle = (0..120).max_by_key(sum).unwrap();
+        let row: Vec<u32> = (0..200).map(|x| dark(x, middle)).collect();
+        let strokes = row.split(|d| *d < 8).filter(|s| !s.is_empty());
+        let strokes: Vec<u32> = strokes.map(|s| *s.iter().max().unwrap()).collect();
+        let colored = picture.pixels.iter().filter(|p| {
+            let [b, g, r, _] = p.to_le_bytes();
+            r.abs_diff(b).max(r.abs_diff(g)) > 8
+        });
+        (strokes, colored.count())
+    };
+    for x in ["40", "40.25", "40.5", "40.8"] {
+        let (strokes, colored) = seen(&mut app, "", x);
+        assert!(
+            strokes.len() == 5 && colored == 0,
+            "{x}: {strokes:?} {colored}"
+        );
+        assert!(strokes.iter().all(|s| *s > 240), "{x}: {strokes:?}");
+        let (_, colored) = seen(&mut app, "text-smoothing=subpixel", x);
+        assert!(colored > 40, "{x}: {colored}");
+    }
 }
 
 /// A letter isn't blurred because of where it is, and dark ones aren't faint.

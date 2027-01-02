@@ -690,6 +690,20 @@ msgstr "Елемент використовується."
 msgid "The Trash is on another volume."
 msgstr "Смітник розташований на іншому томі."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "Загинання сторінки"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "Зсув"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "Вицвітання"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "Немає чого відміняти."

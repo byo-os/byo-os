@@ -2156,6 +2156,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "المجلد الذي يحتوي على كتبك. إذا كانت القيمة فارغة، فهو Books في مجلد المستندات."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "حجم صفحات الكتب. مع “auto” تكون الصفحات بحجم النافذة."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "تكبير الصفحات ذات الحجم الثابت: “fit” أو رقم مثل 1.5."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "كيفية تقليب الصفحات."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "ما إذا كنت قد وافقت على البحث عن كتب في هذا الموقع."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "المنطقة التي تتبعها التنسيقات، مثل \"und_PT\" أو \"de_DE\". يتبع \"auto\" لغة النظام."
 
@@ -2554,6 +2570,10 @@ msgstr "إظهار صور مصغرة للصفحات في الشريط الجان
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "إظهار شبكة خلف الصور الشفافة."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "ما إذا كانت المستندات تُمرَّر أو تُعرض كصفحة أو صفحتين يمكن تقليبهما."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

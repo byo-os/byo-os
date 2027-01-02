@@ -126,6 +126,20 @@ pub fn send(app: &mut App, payload: &str) {
     app.update();
 }
 
+/// Fonts are loaded in the background. Wait until there are letters.
+pub fn wait_for_letters(app: &mut App) {
+    for _ in 0..400 {
+        let world = app.world_mut();
+        let mut all = world.query::<&bevy::text::TextLayoutInfo>();
+        if all.iter(world).any(|info| !info.glyphs.is_empty()) {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+        app.update();
+    }
+    panic!("there are no letters");
+}
+
 pub fn find(app: &App, id: &str) -> Option<Entity> {
     app.world().resource::<IdMap>().get_entity(id)
 }

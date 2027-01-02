@@ -291,6 +291,9 @@ A `file-preview` can show more than the first page, for apps such as `byo-viewer
 | `autoplay` | Videos and music play at once                                       |
 | `events` | With `load`, it says what there is: `!load 0 p type=application/pdf pages=2 sizes="794x1123,794x1123"`. The sizes are in pixels, without zoom. Text and so on has no pages |
 
+`byo-viewer` shows the pages of a document below each other, or turns them with `turning.rs` of the kit, one or two at once (`layout` and `turn` in the domain `viewer`).
+Those that come next are made ahead of time, in a view that nobody sees, and go from there to where they are turned (`book.rs`).
+
 ## Version control
 
 If [`byo-versions`](../versions/VERSIONS.md) runs, views that are `editable` have a letter next to files that aren't as in the last commit of Git,

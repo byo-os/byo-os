@@ -32,7 +32,8 @@ First take in `fonts` and `images`, then `windows`, `changed` and `removed`, the
   `changed`, too, without it.
 - There are no gradients around a point (`conic-gradient`), as not every platform has them. Dials have lines around them instead.
 - What is drawn, in this order: `shadows` (not below the box itself), `background`, `gradients`, `image`, `rings`, `border`, its children, and `outlines` on top. With `clips`, children are cut off at the inner edge of the border,
-  and the box itself isn't. `opacity` is for all of it together, as a group.
+  and the box itself isn't. `opacity` is for all of it together, as a group. Nothing bends, so of a view with `curl` there
+  is only the half that one sees more of.
 - **Text** comes as letters that have their places already: draw glyph number `g` of the font at `x y` on its baseline. So lines break in the same places everywhere, and nobody else has to lay out text. `content` is for
   screen readers.
 - A font has the bytes of its file, and `axes` if it is variable. Fonts that were given once stay. Pictures in `unused` can go.

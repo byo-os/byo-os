@@ -6,6 +6,34 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "Haberler"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "Bilim"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "Teknoloji"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "Sanat ve Kültür"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "Boş Zaman"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "Çizgi Romanlar"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "Web sitesinden düzenli olarak yeni makaleler istenir ve site IP adresinizi görür."
@@ -29,10 +57,6 @@ msgstr "Bir web sitesi veya akış adresi girin."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "Akışlar aranıyor…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "Öneriler"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "Daha Küçük Metin"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "Sayfalar"
+msgid "Single Page"
+msgstr "Tek Sayfa"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "İki Sayfa"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "Sürekli Kaydırma"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "Dosya yazılamadı."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "Bu bölümde sayfa {page}–{last}/{count} · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "Bu bölümde sayfa {page}/{count} · {share}"
 
@@ -208,6 +241,38 @@ msgstr "Vurgu Yok"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "Aramak için Enter’a basın."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} çok fazla istek aldı. Daha sonra yeniden deneyin."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} bu kitabı EPUB dosyası olarak sunmuyor."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} yanıt veremedi (hata {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} yanıt vermekte çok gecikti."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} sunucusuna ulaşılamadı."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "Kitap çok büyük."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "{name} yanıtı okunamadı."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "Kitap diske kaydedilemedi."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "Okundu"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "Makaleler"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "Kaydedilenler"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "Kitaplar"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "Tüm Kitaplar"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "Şimdi Okunanlar"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "Tamamlandı"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "Ücretsiz Kitaplar"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "Makale Seçilmedi"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "Kitap Yok"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "Kitaplar aranıyor…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "EPUB kitapları ekleyin veya kitap klasörüne koyun."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "Kitap Yok"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "Korumalı"
 msgid "Can’t Be Read"
 msgstr "Okunamıyor"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "Tamamlandı"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "Kitap açılamadı"
@@ -433,6 +518,55 @@ msgstr "Kopya korumalı (DRM) kitaplar yalnızca alındıkları mağazanın uygu
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "Bu dosyada sayfa yok."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "Başlık veya yazar"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "Web sitesi"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "Popüler Kitaplar"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "Diğer Web Siteleri"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "İndiriliyor…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "{name} içinde aransın mı?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "Arama metniniz “{text}” ve IP adresiniz {name} ({hosts}) sitesine gönderilir. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Ara"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "{name} sitesinden indirilsin mi?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "“{title}” için istek ve IP adresiniz {name} ({hosts}) sitesine gönderilir. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "Kabul ederseniz bu web sitesi sonraki aramalarınızı ve hangi kitapları indirdiğinizi de alır. İstekler bu uygulamanın adını içerir. Siz yazarken hiçbir şey gönderilmez, okuduklarınız da gönderilmez. Oradaki kitapların telif hakkı ABD’de sona ermiştir. Diğer ülkelerde telif hakkı daha uzun sürebilir."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -555,6 +689,33 @@ msgstr "Kaydettikleriniz dahil makaleleri de kaldırılır."
 msgid "Image not loaded"
 msgstr "Görüntü yüklenmedi"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "Cep Kitabı"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "Karton Kapak"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "Sert Kapak"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "Sistemle Aynı"
@@ -562,6 +723,11 @@ msgstr "Sistemle Aynı"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "Sepya"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "Gri"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -586,6 +752,10 @@ msgstr "Her gün"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "Elle"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "Aramalarınızı ve indirdiğiniz kitapları bu web sitesine gönderir"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -624,8 +794,8 @@ msgid "Text direction"
 msgstr "Metin yönü"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "Otomatik, metni yayımlandığı gibi gösterir"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "“Otomatik”, metinleri yayımlandığı gibi, Japonca ve geleneksel Moğolcayı dikey gösterir"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -648,8 +818,16 @@ msgid "Show books as"
 msgstr "Kitapların gösterimi"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "Sürekli kaydırma"
+msgid "Page size"
+msgstr "Sayfa boyutu"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "“Otomatik”, metni pencereye sığdırır. Diğer boyutlarda sayfalar aynı kalır ve büyütülüp küçültülebilir"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "Sayfa çevirme"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -672,12 +850,49 @@ msgid "Speak from Here"
 msgstr "Buradan Seslendir"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "Sistem Fontu"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "Diğer Fontlar…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "Sayfa Boyutu"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "Sayfa Çevirme"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Metin Görünüşü"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Okuyucu uygulamasında bir kitap açın"
+
+#~ msgid "Page Curl"
+#~ msgstr "Sayfa Kıvrılması"
+
+#~ msgid "Slide"
+#~ msgstr "Kaydırma"
+
+#~ msgid "Fade"
+#~ msgstr "Soluk"
+
+#~ msgid "Suggestions"
+#~ msgstr "Öneriler"
+
+#~ msgid "Pages"
+#~ msgstr "Sayfalar"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "Otomatik, metni yayımlandığı gibi gösterir"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "Sürekli kaydırma"
 
 #~ msgid "Note"
 #~ msgstr "Not"

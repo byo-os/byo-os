@@ -6,11 +6,13 @@
 
 mod add;
 mod book;
+mod catalog;
 mod content;
 mod draw;
 mod epub;
 mod extract;
 mod feeds;
+mod free;
 mod library;
 mod paper;
 mod pictures;
@@ -165,6 +167,7 @@ struct App {
     about: Option<Choice>,
 
     shelf: Vec<Entry>,
+    free: free::Free,
     shelf_range: (usize, usize),
     is_scanning: bool,
     states: States,
@@ -298,6 +301,7 @@ impl App {
             store: Store::load(folders.data.clone()),
             states: States::load(books),
             shelf: shelf.unwrap_or_default(),
+            free: free::Free::default(),
             folders,
             settings,
             pictures: Pictures::default(),
@@ -612,6 +616,9 @@ impl App {
             Choice::Today => routes::of(["today"]),
             Choice::Saved => routes::of(["saved"]),
             Choice::Books => routes::of(["books"]),
+            Choice::Reading => routes::of(["books", "reading"]),
+            Choice::Finished => routes::of(["books", "finished"]),
+            Choice::Free => routes::of(["books", "free"]),
             Choice::Folder(name) => routes::of(["folders", name]),
             Choice::Feed(id) => routes::of(["feeds", id]),
         }
@@ -628,6 +635,9 @@ impl App {
             ["today"] => Choice::Today,
             ["saved"] => Choice::Saved,
             ["books"] => Choice::Books,
+            ["books", "reading"] => Choice::Reading,
+            ["books", "finished"] => Choice::Finished,
+            ["books", "free"] => Choice::Free,
             ["folders", name] if self.store.folders().iter().any(|f| f == name) => {
                 Choice::Folder((*name).to_owned())
             }
@@ -671,7 +681,7 @@ impl App {
         self.shown = None;
         self.show_article();
         self.refill();
-        if self.choice == Choice::Books {
+        if self.choice.is_shelf() {
             self.scan();
         }
         self.is_dirty = true;
@@ -734,12 +744,12 @@ impl App {
         self.is_dirty = true;
     }
 
-    /// Feeds don't say how they are written, but their letters do for Mongolian.
+    /// Feeds don't say how they are written, but one can guess it from their letters.
     fn show_article_writing(&mut self) {
         let blocks = &self.article.paper.blocks;
-        let text: String = blocks.iter().take(5).map(|b| &*b.rich.text).collect();
-        let own = Writing::of_text(&text);
-        let writing = settings::writing(self.settings.get("writing"), own, "");
+        let text: String = blocks.iter().take(30).map(|b| &*b.rich.text).collect();
+        let usual = Writing::usual_for(&text);
+        let writing = settings::writing(self.settings.get("writing"), None, usual, "");
         self.article.set_writing(writing);
     }
 
@@ -924,6 +934,8 @@ impl App {
                 self.pictures.retry();
             }
             Done::Book(number, result) => self.book_opened(number, result),
+            Done::FreeBooks(number, found) => self.free_found(number, found),
+            Done::FreeBook(hit, result) => self.free_arrived(&hit, result),
             Done::Search(number, found) => self.book_searched(number, found),
         }
     }
@@ -939,6 +951,26 @@ impl App {
                 .join("Books")
         };
         self.settings.folder("folder").unwrap_or_else(usual)
+    }
+
+    /// The places in `shelf` of the books that are shown
+    fn on_shelf(&self) -> Vec<usize> {
+        let state = |i: &usize| self.states.get(&self.shelf[*i].key);
+        let all = 0..self.shelf.len();
+        match self.choice {
+            Choice::Reading => {
+                let mut all: Vec<_> = all
+                    .filter(|i| state(i).is_some_and(|s| s.opened > 0 && !s.is_finished))
+                    .collect();
+                // The one that was open last comes first.
+                all.sort_by_key(|i| std::cmp::Reverse(state(i).map(|s| s.opened)));
+                all
+            }
+            Choice::Finished => all
+                .filter(|i| state(i).is_some_and(|s| s.is_finished))
+                .collect(),
+            _ => all.collect(),
+        }
     }
 
     fn scan(&mut self) {
@@ -1122,6 +1154,10 @@ impl App {
         let shown = self.shown.clone();
         match name {
             "add" => self.open_adding("", seat),
+            "free" => {
+                self.choose(Choice::Free);
+                self.step = Step::List;
+            }
             "import" => {
                 let props = [
                     val("mode", "open"),
@@ -1344,6 +1380,12 @@ impl App {
         if id.starts_with("add-") {
             return self.adding_event(kind, id, props);
         }
+        if id.starts_with("free-") {
+            return self.free_event(kind, id, props);
+        }
+        if id.starts_with(byo_kit::consent::SHEET) {
+            return self.consent_event(kind, id, props);
+        }
         match (id, kind) {
             ("main", "activate") => self.show(),
             ("main", "open") => self.open_wanted(props),
@@ -1437,7 +1479,8 @@ impl App {
             }
             ("shelf", "open") => {
                 let at = number(props, "index").unwrap_or(-1.0) as usize;
-                if let Some(path) = self.shelf.get(at).map(|e| e.path.clone()) {
+                let book = self.on_shelf().get(at).map(|i| self.shelf[*i].path.clone());
+                if let Some(path) = book {
                     self.open_book(path);
                 }
             }
@@ -1465,9 +1508,16 @@ impl App {
                     self.fold(&folder);
                 }
             }
+            (_, "change") if id.starts_with("side-") => {
+                let section = index_of(id, "side-").and_then(|at| draw::section_at(self, at));
+                let Some(section) = section else {
+                    return false;
+                };
+                self.fold(section);
+            }
             (_, "pointerdown") if id.starts_with("side-") => return self.side_menu(id, props),
             _ => match (id.split_once('-'), kind) {
-                (Some(("do" | "menu" | "now", name)), "press" | "activate") => {
+                (Some(("do" | "menu" | "now" | "head", name)), "press" | "activate") => {
                     return self.act(name, props);
                 }
                 _ => return false,
@@ -1495,7 +1545,7 @@ impl App {
             return false;
         }
         let choice = index_of(id, "side-").and_then(|at| draw::choice_at(self, at));
-        let Some(choice) = choice.filter(|c| *c != Choice::Books) else {
+        let Some(choice) = choice.filter(|c| !c.is_about_books()) else {
             return false;
         };
         let items = draw::choice_menu(self, &choice);
@@ -1517,7 +1567,7 @@ impl App {
                 self.article.restyle();
                 self.books.iter_mut().for_each(|b| b.reading.restyle());
             }
-            "layout" => self.show_layout(),
+            "layout" | "turn" | "page-size" | "zoom" => self.show_layout(),
             "writing" => {
                 self.show_article_writing();
                 self.show_layout();
@@ -1529,7 +1579,8 @@ impl App {
     fn focus(&self, seat: &str) {
         let target = match (self.step, &self.choice) {
             (Step::Side, _) => "places",
-            (_, Choice::Books) => "shelf",
+            (_, Choice::Free) => "free-find",
+            (_, choice) if choice.is_shelf() => "shelf",
             _ => "articles",
         };
         self.page(|page| page.focus(target, seat));
@@ -1551,7 +1602,7 @@ impl App {
         let is_plain = !["mod-ctrl", "mod-meta", "mod-alt"]
             .iter()
             .any(|m| has(props, m));
-        if is_finding || !is_plain || self.choice == Choice::Books {
+        if is_finding || !is_plain || self.choice.is_about_books() {
             return false;
         }
         match key {
@@ -1643,6 +1694,13 @@ impl App {
         }
     }
 
+    /// How long there is nothing to do by itself
+    fn rest(&self) -> Duration {
+        let turned = self.books.iter().filter_map(|b| b.reading.due()).min();
+        let rest = turned.map(|due| due.saturating_duration_since(Instant::now()));
+        rest.unwrap_or(Duration::from_secs(60))
+    }
+
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
         self.is_dirty |= formats::is_new(&commands);
@@ -1725,7 +1783,7 @@ fn main() {
     app.finish();
     let mut looked = Instant::now();
     loop {
-        let input = inputs.recv_timeout(Duration::from_secs(60));
+        let input = inputs.recv_timeout(app.rest());
         app.now = now();
         let goes_on = match input {
             Ok(Input::Commands(commands)) => app.commands(commands),
@@ -1734,7 +1792,11 @@ fn main() {
                 app.finish()
             }
             Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
-            Err(RecvTimeoutError::Timeout) => app.finish(),
+            Err(RecvTimeoutError::Timeout) => {
+                // A page was turned, and lies there now.
+                app.is_dirty = true;
+                app.finish()
+            }
         };
         if looked.elapsed() >= Duration::from_secs(60) {
             looked = Instant::now();

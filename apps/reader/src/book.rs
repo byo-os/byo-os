@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use byo::Prop;
 use byo_kit::alert::{self, Alert};
+use byo_kit::desk::Zoom;
 use byo_kit::mirror::Writing;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
@@ -75,7 +76,13 @@ const MENUS: [(&str, &[Entry]); 4] = [
             ("larger", tr_later!("Larger Text"), "Ctrl+="),
             ("smaller", tr_later!("Smaller Text"), "Ctrl+-"),
             LINE,
-            ("layout-pages", tr_later!("Pages"), ""),
+            ("zoom-in", tr_later!("Zoom In"), "Ctrl+Alt+="),
+            ("zoom-out", tr_later!("Zoom Out"), "Ctrl+Alt+-"),
+            ("zoom-actual", tr_later!("Actual Size"), "Ctrl+0"),
+            ("zoom-fit", tr_later!("Zoom to Fit"), "Ctrl+9"),
+            LINE,
+            ("layout-pages", tr_later!("Single Page"), ""),
+            ("layout-spread", tr_later!("Two Pages"), ""),
             ("layout-scroll", tr_later!("Continuous Scroll"), ""),
             LINE,
             ("fullscreen", tr_later!("Enter Full Screen"), "Ctrl+Alt+F"),
@@ -83,10 +90,15 @@ const MENUS: [(&str, &[Entry]); 4] = [
     ),
 ];
 
+/// A book that was opened, and how one like it is usually written
+pub type Opened = (Box<Book>, Option<Writing>);
+
 const MOST_HITS: usize = 500;
 /// How many letters are around what was found
 const AROUND: usize = 40;
 const NARROW: f64 = 672.0;
+/// How far an arrow key moves pages that are larger than the window
+const STEP: f64 = 60.0;
 
 /// Where a text was found
 #[derive(Debug, Clone, PartialEq)]
@@ -147,6 +159,8 @@ pub struct BookWindow {
     is_reversed: bool,
     /// How the page file that is shown is written, if it says so, and what someone has chosen
     own_writing: Option<Writing>,
+    /// How a book in its language usually is
+    usual_writing: Option<Writing>,
     writing: String,
     state: State,
     /// The page file that is shown, all that is in it, and the part of that which is laid out
@@ -288,10 +302,18 @@ impl BookWindow {
         match (is_same, spot) {
             (true, Some(spot)) => self.reading.go(spot, out),
             _ => {
-                let range = self.parts.get(part).cloned().unwrap_or(0..0);
-                self.reading.set(self.blocks[range].to_vec(), spot);
+                self.show_part(spot);
             }
         }
+    }
+
+    /// Lay out what is at `part` of the page file.
+    fn show_part(&mut self, spot: Option<Spot>) {
+        // Some page files before it can have nothing in them that we show.
+        let is_empty = |i| lock(&self.book).read_page(i).is_empty();
+        self.reading.begins = self.part == 0 && (0..self.page).all(is_empty);
+        let range = self.parts.get(self.part).cloned().unwrap_or(0..0);
+        self.reading.set(self.blocks[range].to_vec(), spot);
     }
 
     /// Write it as the book says, or as someone wants it.
@@ -299,6 +321,7 @@ impl BookWindow {
         let writing = settings::writing(
             &self.writing,
             self.own_writing,
+            self.usual_writing,
             &self.reading.paper.language,
         );
         self.reading.set_writing(writing);
@@ -413,6 +436,9 @@ impl BookWindow {
     fn can(&self, name: &str) -> bool {
         match name {
             "copy" => self.reading.paper.selected().is_some(),
+            "zoom-in" => self.reading.is_fixed() && self.reading.desk.next(true).is_some(),
+            "zoom-out" => self.reading.is_fixed() && self.reading.desk.next(false).is_some(),
+            "zoom-actual" | "zoom-fit" => self.reading.is_fixed(),
             "back" => !self.past.is_empty(),
             "export" => !self.state.highlights.is_empty(),
             "note" => self.reading.paper.selected().is_some(),
@@ -452,16 +478,20 @@ impl App {
             if let (Ok(book), Some(cache)) = (&mut book, cache) {
                 library::make_cover(book, &cache);
             }
-            Done::Book(number, book.map(Box::new))
+            let book = book.map(|mut book| {
+                let usual = book.usual_writing();
+                (Box::new(book), usual)
+            });
+            Done::Book(number, book)
         }));
     }
 
-    pub fn book_opened(&mut self, number: u64, result: Result<Box<Book>, Trouble>) {
+    pub fn book_opened(&mut self, number: u64, result: Result<Opened, Trouble>) {
         let Some(path) = self.opening.remove(&number) else {
             return;
         };
-        let book = match result {
-            Ok(book) => *book,
+        let (book, usual_writing) = match result {
+            Ok((book, usual)) => (*book, usual),
             Err(trouble) => {
                 let (title, text) = trouble.text();
                 // It is a window of its own, so the library should be there after it.
@@ -499,6 +529,7 @@ impl App {
             contents: book.contents.clone(),
             is_reversed: book.is_reversed,
             own_writing: None,
+            usual_writing,
             writing: self.settings.get("writing").to_owned(),
             book: Arc::new(Mutex::new(book)),
             page: usize::MAX,
@@ -523,7 +554,10 @@ impl App {
         if place.page >= window.sizes.len() {
             place = Place::default();
         }
-        window.reading.set_paged(self.is_paged());
+        window.reading.set_paged(self.is_paged(), self.wants_two());
+        window.reading.set_sheet(settings::paper(&self.settings));
+        window.reading.desk.zoom = Zoom::named(self.settings.get("zoom"));
+        window.reading.turner.look = self.turning();
         self.page(|page| {
             draw_window(&window, page);
             window.go(place.page, Some(place.spot), page);
@@ -593,10 +627,18 @@ impl App {
     }
 
     pub fn show_layout(&mut self) {
-        let is_paged = self.is_paged();
+        let (is_paged, wants_two) = (self.is_paged(), self.wants_two());
+        let sheet = settings::paper(&self.settings);
+        let look = self.turning();
         let writing = self.settings.get("writing");
+        let zoom = Zoom::named(self.settings.get("zoom"));
         for book in &mut self.books {
-            book.reading.set_paged(is_paged);
+            book.reading.set_paged(is_paged, wants_two);
+            book.reading.set_sheet(sheet);
+            if book.reading.desk.zoom.name() != zoom.name() {
+                book.reading.zoom(zoom);
+            }
+            book.reading.turner.look = look;
             if book.writing != writing {
                 writing.clone_into(&mut book.writing);
                 book.show_writing();
@@ -649,18 +691,21 @@ impl App {
             let later = (book.page + 1..book.sizes.len()).find(|i| !is_empty(book, *i));
             if let Some(next) = book.parts.get(book.part + 1).map(|p| p.start) {
                 book.go(book.page, Some(Spot::new(next, 0)), &mut page);
+                book.reading.turn_in(true);
             } else if let Some(later) = later {
                 book.go(later, Some(Spot::default()), &mut page);
+                book.reading.turn_in(true);
             } else {
                 book.state.is_finished = true;
             }
         } else if book.part > 0 {
             // The last page of the part before
             book.part -= 1;
-            let before = book.parts[book.part].clone();
-            book.reading.set(book.blocks[before].to_vec(), None);
+            book.show_part(None);
+            book.reading.turn_in(false);
         } else if let Some(earlier) = (0..book.page).rev().find(|i| !is_empty(book, *i)) {
             book.go(earlier, None, &mut page);
+            book.reading.turn_in(false);
         }
         page.send(&out);
         self.save_book(number);
@@ -1104,7 +1149,25 @@ impl App {
         };
         let forward = if book.reading.is_reversed { -1 } else { 1 };
         let is_paged = book.reading.is_paged;
-        let by = match get(props, "key").unwrap_or_default() {
+        let key = get(props, "key").unwrap_or_default();
+        // Where pages are larger than the window, there is more to see first.
+        let has_moved = !is_in_list
+            && match key {
+                " " | "Space" => {
+                    let by = if has(props, "mod-shift") { -1 } else { 1 };
+                    book.reading.move_by_screen(by)
+                }
+                "PageDown" => book.reading.move_by_screen(1),
+                "PageUp" => book.reading.move_by_screen(-1),
+                "ArrowDown" | "Down" => book.reading.move_by((0.0, -STEP)),
+                "ArrowUp" | "Up" => book.reading.move_by((0.0, STEP)),
+                _ => false,
+            };
+        if has_moved {
+            self.is_dirty = true;
+            return true;
+        }
+        let by = match key {
             "Escape" if book.reading.paper.selection.is_some() => {
                 book.reading.paper.selection = None;
                 0
@@ -1171,7 +1234,15 @@ fn number_in(props: &[Prop], name: &str) -> Option<f64> {
 fn foot(book: &BookWindow, class: &str) -> Part {
     let share = words::share(book.share());
     let text = match book.reading.page() {
-        Some((page, count)) => tr!(
+        Some((page, last, count)) if last > page => tr!(
+            // Translators: Two pages that are shown next to each other, such as 3 and 4 of 12
+            "Pages {page}–{last} of {count} in this section · {share}",
+            page,
+            last,
+            count,
+            share
+        ),
+        Some((page, _, count)) => tr!(
             "Page {page} of {count} in this section · {share}",
             page,
             count,

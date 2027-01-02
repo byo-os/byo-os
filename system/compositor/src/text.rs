@@ -28,19 +28,33 @@ use crate::render::group::aabb;
 use crate::style::tailwind;
 use crate::tree::ByoNode;
 
+pub mod sharp;
+
 pub struct MarksPlugin;
 
 impl Plugin for MarksPlugin {
     fn build(&self, app: &mut App) {
-        app.add_message::<TextRequest>().add_systems(
-            PostUpdate,
-            (shorten, place_marks, answer_requests).after(UiSystems::PostLayout),
-        );
+        app.add_message::<TextRequest>()
+            .init_resource::<sharp::Pictures>()
+            .add_systems(
+                PostUpdate,
+                (
+                    (shorten, sharp::sharpen).chain(),
+                    place_marks,
+                    answer_requests,
+                )
+                    .after(UiSystems::PostLayout),
+            );
         #[cfg(feature = "gpu")]
         if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
             render_app.add_systems(
                 ExtractSchedule,
-                extract_marks.in_set(RenderUiSystems::ExtractTextBackgrounds),
+                (
+                    extract_marks.in_set(RenderUiSystems::ExtractTextBackgrounds),
+                    sharp::extract
+                        .after(RenderUiSystems::ExtractText)
+                        .before(RenderUiSystems::ExtractCursor),
+                ),
             );
         }
     }

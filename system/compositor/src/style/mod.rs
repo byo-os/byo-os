@@ -136,6 +136,8 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
         glass_shadow,
         emerge,
         emerge_flat,
+        curl,
+        curl_from,
         clip_corners,
         backdrop_invert,
         translate_x,
@@ -371,6 +373,7 @@ impl NodeStyleItem<'_, '_> {
                 P::Film => self.effects.film = *v,
                 P::Ripple => self.effects.ripple = *v,
                 P::Emerge => self.effects.emerge = *v,
+                P::Curl => self.effects.curl = Some(*v).filter(|v| *v >= 0.0),
                 _ => {}
             },
             AnimatableValue::Color(c) => match prop {
@@ -463,6 +466,8 @@ fn node_values(r: &ViewFields) -> Values {
         (P::Film, finite(r.film, e.film)),
         (P::Ripple, finite(r.ripple, e.ripple)),
         (P::Emerge, finite(r.emerge, e.emerge)),
+        // Below 0, it isn't a page.
+        (P::Curl, finite(r.curl.map(|c| c.max(0.0)), -1.0)),
         (P::FlexGrow, r.flex_grow.unwrap_or(d.flex_grow)),
         (P::FlexShrink, r.flex_shrink.unwrap_or(d.flex_shrink)),
         (P::Rotate, r.rotate.as_ref().map_or(0.0, |a| a.0)),
@@ -585,6 +590,7 @@ fn with_classes(resolved: &ViewFields, classes: &str) -> ViewFields {
         max_height,
         background_color,
         emerge,
+        curl,
     );
     r
 }
@@ -674,6 +680,7 @@ fn style_node(
     style.effects.clip_corners = r.clip_corners == Some(true);
     style.effects.backdrop_invert = r.backdrop_invert == Some(true);
     style.effects.emerge_flat = r.emerge_flat == Some(true);
+    style.effects.curl_from_left = r.curl_from.as_deref() == Some("left");
     style.effects.cross = r.cross.unwrap_or_default().clamp(0.0, 1.0);
     style.effects.cross_color = r.cross_color.unwrap_or(Color::NONE);
     style.effects.glass = pane(r);

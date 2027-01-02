@@ -2138,6 +2138,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr ""
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr ""
 
@@ -2535,6 +2551,10 @@ msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
 msgstr ""
 
 #: apps/config-editor/src/known.rs

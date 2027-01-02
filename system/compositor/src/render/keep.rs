@@ -36,6 +36,7 @@ use super::{group::GroupOrigin, layer::LayerRender};
 use crate::buffer::Conversions;
 use crate::gpu::{MaterialNode, UiMaterial};
 use crate::screens::MainCamera;
+use crate::text::sharp::Pictures;
 
 /// After how long everything is drawn again, even if only some of it has changed all the time
 const ALL_AFTER: Duration = Duration::from_millis(500);
@@ -428,7 +429,12 @@ fn add_assets(world: &mut World, entities: &mut EntityHashSet) -> bool {
         return true;
     }
     // What was in the picture of characters is still there, and texts with new ones have changed themselves.
-    if let Some(fonts) = world.get_resource::<FontAtlasSet>() {
+    let larger = world.get_resource::<Pictures>().map(Pictures::atlases);
+    for fonts in world
+        .get_resource::<FontAtlasSet>()
+        .into_iter()
+        .chain(larger)
+    {
         let atlases = fonts.values().flatten();
         let atlases: Vec<_> = atlases.map(|a| a.texture.id()).collect();
         new.retain(|id| !atlases.contains(id));

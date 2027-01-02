@@ -6,6 +6,11 @@ msgstr ""
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "Grey"
+
 #: apps/reader/src/settings.rs
 msgid "Colors"
 msgstr "Colours"

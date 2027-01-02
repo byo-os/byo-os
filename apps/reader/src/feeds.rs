@@ -117,7 +117,24 @@ pub enum Choice {
     Saved,
     Folder(String),
     Feed(String),
+    /// All books, those that someone is reading now, and those that they have finished
     Books,
+    Reading,
+    Finished,
+    /// Free books from websites
+    Free,
+}
+
+impl Choice {
+    /// Books that are there
+    pub fn is_shelf(&self) -> bool {
+        matches!(self, Self::Books | Self::Reading | Self::Finished)
+    }
+
+    /// It has nothing to do with feeds.
+    pub fn is_about_books(&self) -> bool {
+        self.is_shelf() || *self == Self::Free
+    }
 }
 
 pub struct Store {
@@ -477,7 +494,7 @@ impl Store {
         let subs = self.subs.iter().filter(move |s| match choice {
             Choice::Folder(folder) => s.folder == *folder,
             Choice::Feed(id) => s.id == *id,
-            Choice::Books => false,
+            _ if choice.is_about_books() => false,
             _ => true,
         });
         let all = subs.flat_map(move |s| {

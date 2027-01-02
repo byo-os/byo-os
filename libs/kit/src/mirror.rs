@@ -70,6 +70,24 @@ impl Writing {
         (such * 2 > all).then_some(Self::VerticalLr)
     }
 
+    /// How books in the language of a text are usually written, if that isn't horizontal: Mongolian, and Japanese if most
+    /// letters are. It has kana, which Chinese doesn't.
+    pub fn usual_for(text: &str) -> Option<Self> {
+        let letters = text.chars().filter(|c| c.is_alphabetic()).take(4000);
+        let (mut all, mut kana, mut kanji) = (0, 0, 0);
+        for c in letters {
+            all += 1;
+            match c {
+                '\u{3041}'..='\u{30ff}' | '\u{ff66}'..='\u{ff9f}' => kana += 1,
+                '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{3005}' => kanji += 1,
+                _ => {}
+            }
+        }
+        // Even what has many kanji is at least a fifth kana. Chinese texts can quote a few.
+        let is_japanese = (kana + kanji) * 2 > all && kana * 8 > kana + kanji;
+        Self::of_text(text).or(is_japanese.then_some(Self::VerticalRl))
+    }
+
     /// Where the lines go of what an event is about
     pub fn of(event: &[Prop]) -> Self {
         get(event, "writing").map_or(Self::Horizontal, Self::named)
@@ -370,6 +388,19 @@ mod tests {
         );
         for text in ["", "1 2", "Mongolian", "日本語"] {
             assert_eq!(Writing::of_text(text), None, "{text}");
+        }
+        for (text, writing) in [
+            (
+                "吾輩は猫である。名前はまだ無い。",
+                Some(Writing::VerticalRl),
+            ),
+            ("今日はRustを勉強します。", Some(Writing::VerticalRl)),
+            ("我是一只猫。還沒有名字，也不知道在哪裡出生。", None),
+            ("The word 猫 (ねこ) means cat.", None),
+            ("ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ", Some(Writing::VerticalLr)),
+            ("", None),
+        ] {
+            assert_eq!(Writing::usual_for(text), writing, "{text}");
         }
         for (name, _) in &CHOICES[1..] {
             assert_eq!(Writing::named(name).name(), *name);

@@ -438,6 +438,8 @@ pub fn update_editable_text_layout(
                                     line_index: line_index as u32,
                                     // BYO/OS: nobody asks for those of this widget.
                                     glyph: glyph.id as u16,
+                                    is_turned: false,
+                                    rest: Vec2::ZERO,
                                     font_index: 0,
                                 });
                             }

@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "İşaretlemeyi Sil"
 
 #: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "Sürekli Kaydırma"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "Tek Sayfa"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "İki Sayfa"
+
+#: apps/viewer/src/main.rs
 msgid "Transparency Grid"
 msgstr "Saydamlık Izgarası"
 
@@ -156,6 +172,18 @@ msgstr "Gerçek boyut"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "Varsayılan büyütme"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "Belgeleri şöyle göster"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "Sayfa çevirme"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "Tek sayfa veya iki sayfa olarak gösterilen belgeler için"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

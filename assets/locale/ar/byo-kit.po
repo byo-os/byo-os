@@ -726,6 +726,20 @@ msgstr "العنصر قيد الاستخدام."
 msgid "The Trash is on another volume."
 msgstr "سلة المهملات موجودة على وحدة تخزين أخرى."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "طي الصفحة"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "انزلاق"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "باهت"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "لا يوجد ما يمكن التراجع عنه."

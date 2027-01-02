@@ -666,6 +666,20 @@ msgstr "項目は使用中です。"
 msgid "The Trash is on another volume."
 msgstr "ゴミ箱は別のボリュームにあります。"
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "ページカール"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "スライド"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "フェード"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "取り消せる操作はありません。"

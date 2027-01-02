@@ -2144,6 +2144,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "Папка з вашими книгами. Якщо порожньо — «Books» у папці «Документи»."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "Розмір сторінок у книгах. З «auto» сторінки такі ж великі, як вікно."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "Масштаб сторінок фіксованого розміру: «fit» або число, наприклад 1.5."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "Як гортаються сторінки."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "Чи погодилися ви шукати книги на цьому вебсайті."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "Регіон, якому відповідають формати, наприклад «und_PT» або «de_DE». «auto» відповідає мові системи."
 
@@ -2542,6 +2558,10 @@ msgstr "Показувати мініатюри сторінок на бічні
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "Показувати сітку за прозорими зображеннями."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "Чи документи прокручуються, чи мають одну або дві сторінки для гортання."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

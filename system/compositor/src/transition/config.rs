@@ -58,6 +58,7 @@ pub enum AnimatableProp {
     Film,
     Ripple,
     Emerge,
+    Curl,
     // 2D transforms (f32)
     TranslateX,
     TranslateY,
@@ -595,6 +596,7 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
         "film" => AnimatableProp::Film,
         "ripple" => AnimatableProp::Ripple,
         "emerge" => AnimatableProp::Emerge,
+        "curl" => AnimatableProp::Curl,
         "background-color" => AnimatableProp::BackgroundColor,
         "border-color" => AnimatableProp::BorderColor,
         "translate-x" | "translate-start" => AnimatableProp::TranslateX,

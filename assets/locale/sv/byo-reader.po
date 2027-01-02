@@ -6,6 +6,34 @@ msgstr ""
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "Nyheter"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "Vetenskap"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "Teknik"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "Konst och kultur"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "Fritid"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "Serier"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "Webbplatsen tillfrågas regelbundet om nya artiklar och ser din IP-adress."
@@ -29,10 +57,6 @@ msgstr "Ange adressen till en webbplats eller ett flöde."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "Letar efter flöden …"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "Förslag"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "Mindre text"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "Sidor"
+msgid "Single Page"
+msgstr "En sida"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "Två sidor"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "Kontinuerlig rullning"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "Filen kunde inte skrivas."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "Sidorna {page}–{last} av {count} i det här avsnittet · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "Sida {page} av {count} i avsnittet · {share}"
 
@@ -208,6 +241,38 @@ msgstr "Inga markeringar"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "Tryck på retur för att söka."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} fick för många förfrågningar. Försök igen senare."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} har inte boken som EPUB-fil."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} kunde inte svara (fel {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} tog för lång tid på sig att svara."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "Det gick inte att nå {name}."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "Boken är för stor."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "Svaret från {name} kunde inte läsas."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "Boken kunde inte sparas på skivan."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "Läst"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "Artiklar"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "Sparade"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "Böcker"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "Alla böcker"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "Läser nu"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "Slutförd"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "Gratis böcker"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "Ingen artikel har markerats"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "Inga böcker"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "Letar efter böcker …"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "Lägg till EPUB-böcker eller lägg dem i mappen för böcker."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "Inga böcker"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "Skyddad"
 msgid "Can’t Be Read"
 msgstr "Kan inte läsas"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "Slutförd"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "Det gick inte att öppna boken"
@@ -433,6 +518,55 @@ msgstr "Böcker med kopieringsskydd (DRM) kan bara läsas i apparna från butike
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "Det finns inga sidor i filen."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "Titel eller författare"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "Webbplats"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "Resultat"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "Populära böcker"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "Fler webbplatser"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "Hämtar …"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "Söka på {name}?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "Din söktext ”{text}” och din IP-adress skickas till {name} ({hosts}). Inget skickas förrän du godkänner det."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Sök"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "Hämta från {name}?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "”{title}” begärs från {name} ({hosts}), som ser din IP-adress. Inget skickas förrän du godkänner det."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "Om du godkänner det får webbplatsen även dina senare sökningar och vilka böcker du hämtar. Förfrågningar innehåller appens namn. Inget skickas medan du skriver, och det du läser skickas inte. Böckerna där är fria i USA. I andra länder kan upphovsrätten gälla längre."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -555,6 +689,33 @@ msgstr "Dess artiklar tas också bort, även de som du har sparat."
 msgid "Image not loaded"
 msgstr "Bilden har inte lästs in"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "Pocketbok"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "Häftad"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "Inbunden"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "Samma som systemet"
@@ -562,6 +723,11 @@ msgstr "Samma som systemet"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "Sepia"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "Grått"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -586,6 +752,10 @@ msgstr "Varje dag"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "Manuellt"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "Skickar dina sökningar och de böcker du hämtar till den här webbplatsen"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -624,8 +794,8 @@ msgid "Text direction"
 msgstr "Textriktning"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "Automatiskt visar en text så som den publicerades"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "”Automatiskt” visar texter som de publicerades, och japanska och traditionell mongoliska lodrätt"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -648,8 +818,16 @@ msgid "Show books as"
 msgstr "Visa böcker som"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "Kontinuerlig rullning"
+msgid "Page size"
+msgstr "Sidstorlek"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "”Automatiskt” anpassar texten till fönstret. Med alla andra storlekar förblir sidorna desamma och kan zoomas"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "Sidvändning"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -672,12 +850,49 @@ msgid "Speak from Here"
 msgstr "Läs upp härifrån"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "Systemtypsnitt"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "Andra typsnitt…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "Sidstorlek"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "Sidvändning"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Textens utseende"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Öppna en bok i Läsare"
+
+#~ msgid "Page Curl"
+#~ msgstr "Böjd sida"
+
+#~ msgid "Slide"
+#~ msgstr "Glid"
+
+#~ msgid "Fade"
+#~ msgstr "Blekt"
+
+#~ msgid "Suggestions"
+#~ msgstr "Förslag"
+
+#~ msgid "Pages"
+#~ msgstr "Sidor"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "Automatiskt visar en text så som den publicerades"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "Kontinuerlig rullning"
 
 #~ msgid "Note"
 #~ msgstr "Anteckning"

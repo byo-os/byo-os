@@ -18,16 +18,81 @@ const WINDOW: &str = "add-sheet";
 const BODY: &str = "add-body";
 const FIELD: &str = "add-field";
 
-/// Some that many people like, for a start. These are only names here: nothing is asked before one of them is added.
-// Not translated, as these are names
-const IDEAS: [(&str, &str); 6] = [
-    ("BBC News", "https://feeds.bbci.co.uk/news/rss.xml"),
-    ("LWN.net", "https://lwn.net/headlines/rss"),
-    ("NASA", "https://www.nasa.gov/feed/"),
-    ("Planet GNOME", "https://planet.gnome.org/atom.xml"),
-    ("Quanta Magazine", "https://www.quantamagazine.org/feed/"),
-    ("xkcd", "https://xkcd.com/atom.xml"),
+/// Some that many people like, for a start, by what they are about. These are only names here: nothing is asked before one of them
+/// is added.
+// The names aren't translated.
+const IDEAS: [(&str, &[(&str, &str)]); 6] = [
+    (
+        // Translators: A heading above websites with news of the world
+        tr_later!("News"),
+        &[
+            ("BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+            ("Deutsche Welle", "https://rss.dw.com/rdf/rss-en-all"),
+            ("Global Voices", "https://globalvoices.org/feed/"),
+            ("The Guardian", "https://www.theguardian.com/world/rss"),
+        ],
+    ),
+    (
+        tr_later!("Science"),
+        &[
+            ("NASA", "https://www.nasa.gov/feed/"),
+            ("Nature", "https://www.nature.com/nature.rss"),
+            ("Quanta Magazine", "https://www.quantamagazine.org/feed/"),
+        ],
+    ),
+    (
+        tr_later!("Technology"),
+        &[
+            (
+                "Ars Technica",
+                "https://feeds.arstechnica.com/arstechnica/index",
+            ),
+            ("Hacker News", "https://news.ycombinator.com/rss"),
+            ("LWN.net", "https://lwn.net/headlines/rss"),
+        ],
+    ),
+    (
+        // Translators: A heading above websites about art, history and design
+        tr_later!("Art and Culture"),
+        &[
+            ("Aeon", "https://aeon.co/feed.rss"),
+            ("Colossal", "https://www.thisiscolossal.com/feed/"),
+            ("Dezeen", "https://www.dezeen.com/feed/"),
+            ("Open Culture", "https://www.openculture.com/feed"),
+            (
+                "The Public Domain Review",
+                "https://publicdomainreview.org/rss.xml",
+            ),
+        ],
+    ),
+    (
+        // Translators: A heading above websites about traveling, food and games
+        tr_later!("Leisure"),
+        &[
+            ("Atlas Obscura", "https://www.atlasobscura.com/feeds/latest"),
+            ("BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml"),
+            (
+                "Rock Paper Shotgun",
+                "https://www.rockpapershotgun.com/feed",
+            ),
+        ],
+    ),
+    (
+        // Translators: A heading above websites with funny drawings
+        tr_later!("Comics"),
+        &[
+            (
+                "Saturday Morning Breakfast Cereal",
+                "https://www.smbc-comics.com/comic/rss",
+            ),
+            ("xkcd", "https://xkcd.com/atom.xml"),
+        ],
+    ),
 ];
+
+fn ideas() -> impl Iterator<Item = &'static (&'static str, &'static str)> {
+    IDEAS.iter().flat_map(|(_, all)| all.iter())
+}
 
 const AGREE: &str =
     tr_later!("The website will be asked for new articles regularly, and sees your IP address.");
@@ -108,11 +173,15 @@ impl Adding {
             );
         };
         if self.links.is_empty() {
-            form::card("add-ideas", tr!("Suggestions"), page, |page| {
-                for (i, (name, url)) in IDEAS.iter().enumerate() {
-                    row(&format!("add-idea-{i}"), name, address::short(url), page);
-                }
-            });
+            let mut i = 0;
+            for (k, (topic, ideas)) in IDEAS.iter().enumerate() {
+                form::card(&format!("add-ideas-{k}"), tr_now!(topic), page, |page| {
+                    for (name, url) in *ideas {
+                        row(&format!("add-idea-{i}"), name, address::short(url), page);
+                        i += 1;
+                    }
+                });
+            }
         } else {
             form::card("add-links", tr!("Feeds of this website"), page, |page| {
                 for (i, link) in self.links.iter().enumerate() {
@@ -170,10 +239,11 @@ impl App {
         let mut page = Page::new(());
         let has_links = !adding.links.is_empty();
         if std::mem::replace(&mut adding.had_links, has_links) != has_links {
-            page.remove(
-                "form-group",
-                if has_links { "add-ideas" } else { "add-links" },
-            );
+            match has_links {
+                true => (0..IDEAS.len())
+                    .for_each(|k| page.remove("form-group", &format!("add-ideas-{k}"))),
+                false => page.remove("form-group", "add-links"),
+            }
         }
         adding.draw(&mut page);
         page.send(&self.out);
@@ -199,7 +269,7 @@ impl App {
             (WINDOW, "configure") => self.configure(WINDOW, props),
             (_, "press") => {
                 let link = of("add-link-").and_then(|i| adding.links.get(i)).cloned();
-                let idea = of("add-idea-").and_then(|i| IDEAS.get(i));
+                let idea = of("add-idea-").and_then(|i| ideas().nth(i));
                 let outline = match (link, idea) {
                     (Some(link), _) => Outline {
                         title: link.title,

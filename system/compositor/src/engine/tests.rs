@@ -739,6 +739,23 @@ fn pictures_in_shared_memory_are_shown() {
     );
 }
 
+/// Nothing bends here, so a page that is turned is one side or the other.
+#[test]
+fn pages_have_two_sides() {
+    let mut host = Host::new();
+    host.window(
+        "+view a:leaf curl=0.2 class=\"w-[200px] h-[100px] flex-row\" {
+            +view a:left class=\"w-1/2 h-full bg-red-500\" +view a:right class=\"w-1/2 h-full bg-red-500\" }",
+    );
+    let has = |host: &Host, id: &str| {
+        let mut names = host.nodes.iter().filter_map(|n| n.name.as_deref());
+        names.any(|n| n.ends_with(id))
+    };
+    assert!(has(&host, "a:right") && !has(&host, "a:left"));
+    host.send("@view a:leaf curl=0.8");
+    assert!(has(&host, "a:left") && !has(&host, "a:right"));
+}
+
 #[test]
 fn programs_are_told_about_frames() {
     let mut host = Host::new();

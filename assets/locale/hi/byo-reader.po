@@ -6,6 +6,34 @@ msgstr ""
 "Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "समाचार"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "विज्ञान"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "तकनीक"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "कला और संस्कृति"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "फ़ुरसत"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "कॉमिक्स"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "इस वेबसाइट से नए लेख नियमित रूप से माँगे जाएँगे, और वह आपका IP पता देख सकती है।"
@@ -29,10 +57,6 @@ msgstr "वेबसाइट या फ़ीड का पता डाले�
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "फ़ीड ढूँढे जा रहे हैं…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "सुझाव"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "छोटा टेक्स्ट"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "पेज"
+msgid "Single Page"
+msgstr "एक पेज"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "दो पेज"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "लगातार स्क्रोल"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "फ़ाइल नहीं लिखी जा सकी।"
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "इस सेक्शन के {count} में से पेज {page}–{last} · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "इस सेक्शन में {count} में से पेज {page} · {share}"
 
@@ -208,6 +241,38 @@ msgstr "कोई हाइलाइट नहीं"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "खोजने के लिए Enter दबाएँ।"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} को बहुत ज़्यादा अनुरोध मिले। बाद में फिर से कोशिश करें।"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} पर यह किताब EPUB फ़ाइल के रूप में नहीं है।"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} जवाब नहीं दे सका (त्रुटि {number})।"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} ने जवाब देने में बहुत ज़्यादा समय लिया।"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} से संपर्क नहीं हो सका।"
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "किताब बहुत बड़ी है।"
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "{name} का जवाब पढ़ा नहीं जा सका।"
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "किताब डिस्क पर सहेजी नहीं जा सकी।"
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "पढ़ा हुआ"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "लेख"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "सेव किए गए"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "किताबें"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "सभी किताबें"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "अभी पढ़ रहे हैं"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "पूरा हुआ"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "मुफ़्त किताबें"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "कोई लेख नहीं चुना गया"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "कोई किताब नहीं"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "किताबें ढूँढी जा रही हैं…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "EPUB किताबें जोड़ें, या उन्हें किताबों के फ़ोल्डर में डालें।"
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "कोई किताब नहीं"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "सुरक्षित"
 msgid "Can’t Be Read"
 msgstr "पढ़ी नहीं जा सकती"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "पूरा हुआ"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "किताब नहीं खोली जा सकी"
@@ -433,6 +518,55 @@ msgstr "कॉपी सुरक्षा (DRM) वाली किताबे
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "इस फ़ाइल में कोई पेज नहीं है।"
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "शीर्षक या लेखक"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "नतीजे"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "लोकप्रिय किताबें"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "और वेबसाइटें"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "डाउनलोड हो रहा है…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "{name} पर खोजें?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "आपका खोज टेक्स्ट “{text}” और आपका IP पता {name} ({hosts}) को भेजे जाते हैं। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "खोजें"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "{name} से डाउनलोड करें?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "“{title}” का अनुरोध और आपका IP पता {name} ({hosts}) को भेजे जाते हैं। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "अगर आप सहमत होते हैं, तो इस वेबसाइट को आपकी बाद की खोजें और आपकी डाउनलोड की गई किताबों की जानकारी भी मिलेगी। अनुरोधों में इस ऐप का नाम होता है। टाइप करते समय कुछ नहीं भेजा जाता और आप क्या पढ़ते हैं, यह भी नहीं भेजा जाता। वहाँ की किताबें अमेरिका में कॉपीराइट से मुक्त हैं। दूसरे देशों में कॉपीराइट ज़्यादा समय तक रह सकता है।"
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -555,6 +689,33 @@ msgstr "इसके लेख भी हट जाते हैं, वे भ�
 msgid "Image not loaded"
 msgstr "इमेज लोड नहीं की गई"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "पॉकेट बुक"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "पेपरबैक"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "हार्डकवर"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "सिस्टम जैसा"
@@ -562,6 +723,11 @@ msgstr "सिस्टम जैसा"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "सीपिया"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "स्लेटी"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -586,6 +752,10 @@ msgstr "हर दिन"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "मैनुअल रूप से"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "आपकी खोजें और डाउनलोड की गई किताबों की जानकारी इस वेबसाइट को भेजता है"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -624,8 +794,8 @@ msgid "Text direction"
 msgstr "टेक्स्ट की दिशा"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "“स्वचालित” टेक्स्ट को वैसे ही दिखाता है जैसे वह प्रकाशित हुआ था"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "“स्वचालित” टेक्स्ट को प्रकाशित रूप में दिखाता है, और जापानी व पारंपरिक मंगोलियाई को खड़ी पंक्तियों में"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -648,8 +818,16 @@ msgid "Show books as"
 msgstr "किताबें इस रूप में दिखाएँ"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "लगातार स्क्रोल"
+msgid "Page size"
+msgstr "पृष्ठ का आकार"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "“स्वचालित” टेक्स्ट को विंडो के अनुसार फ़िट करता है। किसी दूसरे आकार में पृष्ठ वैसे ही रहते हैं और उन्हें ज़ूम किया जा सकता है"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "पेज पलटना"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -672,12 +850,49 @@ msgid "Speak from Here"
 msgstr "यहाँ से बोलें"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "सिस्टम फ़ॉन्ट"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "अन्य फ़ॉन्ट…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "पृष्ठ का आकार"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "पेज पलटना"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "टेक्स्ट का रूप"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "रीडर में कोई किताब खोलें"
+
+#~ msgid "Page Curl"
+#~ msgstr "पेज मुड़ना"
+
+#~ msgid "Slide"
+#~ msgstr "खिसकाएँ"
+
+#~ msgid "Fade"
+#~ msgstr "फ़ेड"
+
+#~ msgid "Suggestions"
+#~ msgstr "सुझाव"
+
+#~ msgid "Pages"
+#~ msgstr "पेज"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "“स्वचालित” टेक्स्ट को वैसे ही दिखाता है जैसे वह प्रकाशित हुआ था"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "लगातार स्क्रोल"
 
 #~ msgid "Note"
 #~ msgstr "नोट"

@@ -252,7 +252,7 @@ impl Item {
                 let cut = |(min, max): (Vec2, Vec2)| (min.max(l.to.0), max.min(l.to.1));
                 l.shape.inside().map(cut).collect()
             }
-            Look::Group(l) if l.opacity >= 1.0 && l.emerge >= 1.0 => l.covers(),
+            Look::Group(l) if l.opacity >= 1.0 && l.emerge >= 1.0 && l.curl.is_none() => l.covers(),
             _ => return Vec::new(),
         };
         let inside = self.clip.inside();

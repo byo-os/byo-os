@@ -2140,6 +2140,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "A pasta com os seus livros. Se estiver vazio, é a pasta Books dentro de Documentos."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "O tamanho das páginas dos livros. Com “auto”, as páginas são tão grandes como a janela."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "O zoom das páginas de tamanho fixo: “fit” ou um número como 1.5."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "Como as páginas são viradas."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "Se aceitou procurar livros neste site."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "A região que os formatos seguem, por exemplo, “und_PT” ou “de_DE”. “auto” segue o idioma do sistema."
 
@@ -2538,6 +2554,10 @@ msgstr "Mostrar miniaturas das páginas na barra lateral."
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "Mostrar uma grelha por trás de imagens transparentes."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "Se os documentos deslizam ou têm uma ou duas páginas para virar."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

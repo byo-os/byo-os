@@ -6,6 +6,34 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "ข่าว"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "วิทยาศาสตร์"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "เทคโนโลยี"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "ศิลปะและวัฒนธรรม"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "ยามว่าง"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "การ์ตูน"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "ระบบจะตรวจหาบทความใหม่จากเว็บไซต์เป็นประจำ และเว็บไซต์จะเห็นที่อยู่ IP ของคุณ"
@@ -29,10 +57,6 @@ msgstr "ป้อนที่อยู่ของเว็บไซต์หร
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "กำลังค้นหาฟีด…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "คำแนะนำ"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "ข้อความเล็กลง"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "หน้า"
+msgid "Single Page"
+msgstr "หน้าเดียว"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "สองหน้า"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "เลื่อนต่อเนื่อง"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "เขียนไฟล์ไม่ได้"
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "หน้า {page}–{last} จาก {count} ในส่วนนี้ · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "หน้า {page} จาก {count} ในส่วนนี้ · {share}"
 
@@ -208,6 +241,38 @@ msgstr "ไม่มีไฮไลต์"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "กด Enter เพื่อค้นหา"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} ได้รับคำขอมากเกินไป ลองอีกครั้งภายหลัง"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} ไม่มีหนังสือเล่มนี้เป็นไฟล์ EPUB"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} ไม่สามารถตอบได้ (ข้อผิดพลาด {number})"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} ใช้เวลาตอบนานเกินไป"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "ติดต่อ {name} ไม่ได้"
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "หนังสือมีขนาดใหญ่เกินไป"
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "ไม่สามารถอ่านคำตอบของ {name} ได้"
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "ไม่สามารถบันทึกหนังสือลงดิสก์ได้"
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "อ่านแล้ว"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "บทความ"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "บันทึกไว้"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "หนังสือ"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "หนังสือทั้งหมด"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "กำลังอ่าน"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "เสร็จแล้ว"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "หนังสือฟรี"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "ไม่ได้เลือกบทความ"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "ไม่มีหนังสือ"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "กำลังค้นหาหนังสือ…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "เพิ่มหนังสือ EPUB หรือใส่ไว้ในโฟลเดอร์หนังสือ"
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "ไม่มีหนังสือ"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "มีการป้องกัน"
 msgid "Can’t Be Read"
 msgstr "อ่านไม่ได้"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "เสร็จแล้ว"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "เปิดหนังสือไม่ได้"
@@ -433,6 +518,55 @@ msgstr "หนังสือที่มีการป้องกันกา
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "ไฟล์นี้ไม่มีหน้า"
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "ชื่อเรื่องหรือผู้แต่ง"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "หนังสือยอดนิยม"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "เว็บไซต์เพิ่มเติม"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "กำลังดาวน์โหลด…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "ค้นหาใน {name} หรือไม่"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "ข้อความค้นหา “{text}” และที่อยู่ IP ของคุณจะถูกส่งไปยัง {name} ({hosts}) ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "ค้นหา"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "ดาวน์โหลดจาก {name} หรือไม่"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "คำขอหนังสือ “{title}” และที่อยู่ IP ของคุณจะถูกส่งไปยัง {name} ({hosts}) ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "หากคุณยินยอม เว็บไซต์นี้จะได้รับการค้นหาครั้งต่อๆ ไปของคุณและข้อมูลว่าคุณดาวน์โหลดหนังสือเล่มใดด้วย คำขอแต่ละครั้งมีชื่อของแอปนี้ ระบบจะไม่ส่งข้อมูลใดๆ ขณะที่คุณพิมพ์ และจะไม่ส่งข้อมูลว่าคุณอ่านอะไร หนังสือในเว็บไซต์นี้เป็นสาธารณสมบัติในสหรัฐอเมริกา ในประเทศอื่น ลิขสิทธิ์อาจมีอายุนานกว่า"
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -553,6 +687,33 @@ msgstr "บทความของฟีดจะถูกเอาออกด
 msgid "Image not loaded"
 msgstr "ไม่ได้โหลดรูปภาพ"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "หนังสือพกพา"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "ปกอ่อน"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "ปกแข็ง"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "เหมือนระบบ"
@@ -560,6 +721,11 @@ msgstr "เหมือนระบบ"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "ซีเปีย"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "สีเทา"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -584,6 +750,10 @@ msgstr "ทุกวัน"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "ด้วยตัวเอง"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "ส่งการค้นหาของคุณและหนังสือที่คุณดาวน์โหลดไปยังเว็บไซต์นี้"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -622,8 +792,8 @@ msgid "Text direction"
 msgstr "ทิศทางข้อความ"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "“อัตโนมัติ” จะแสดงข้อความตามที่เผยแพร่ไว้"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "“อัตโนมัติ” จะแสดงข้อความตามที่เผยแพร่ และแสดงภาษาญี่ปุ่นและอักษรมองโกเลียดั้งเดิมในแนวตั้ง"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -646,8 +816,16 @@ msgid "Show books as"
 msgstr "แสดงหนังสือเป็น"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "เลื่อนต่อเนื่อง"
+msgid "Page size"
+msgstr "ขนาดหน้า"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "“อัตโนมัติ” จะปรับข้อความให้พอดีกับหน้าต่าง หากใช้ขนาดอื่น หน้าจะคงเดิมและสามารถซูมได้"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "การพลิกหน้า"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -670,12 +848,49 @@ msgid "Speak from Here"
 msgstr "อ่านออกเสียงจากตรงนี้"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "ฟอนต์ระบบ"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "ฟอนต์อื่นๆ…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "ขนาดหน้า"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "การพลิกหน้า"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "รูปลักษณ์ข้อความ"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "เปิดหนังสือในตัวอ่าน"
+
+#~ msgid "Page Curl"
+#~ msgstr "ม้วนหน้า"
+
+#~ msgid "Slide"
+#~ msgstr "เลื่อน"
+
+#~ msgid "Fade"
+#~ msgstr "จาง"
+
+#~ msgid "Suggestions"
+#~ msgstr "คำแนะนำ"
+
+#~ msgid "Pages"
+#~ msgstr "หน้า"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "“อัตโนมัติ” จะแสดงข้อความตามที่เผยแพร่ไว้"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "เลื่อนต่อเนื่อง"
 
 #~ msgid "Note"
 #~ msgstr "โน้ต"

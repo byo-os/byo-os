@@ -19,6 +19,8 @@ own licenses.
   only ours.
 - `bevy_ui_render` 0.20.1: letters can have more contrast, and another share for red, green and blue, which needs another way to blend. See `Letters` in
   `src/lib.rs`, `src/ui.wesl` and `src/pipeline.rs`, marked with `BYO/OS`.
+- `bevy_text` has letters in another size than they were laid out with, for [what is shown larger](../system/compositor/TEXT.md#larger-and-smaller). See
+  `src/sharp.rs`, which is only ours.
 - `parley` 0.11.1: a line with several fonts was measured too short if a later one has ligatures, such as “مُشغَّلاً” after an
   Arabic word, as the letters of others were skipped. The change is in `src/layout/line_break.rs`, marked with `BYO/OS`. With
   `LayoutContext::has_whole_advances`, glyphs are as wide as a whole number of pixels, for letters without smooth edges.

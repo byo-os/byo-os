@@ -140,8 +140,10 @@ impl Shown {
     }
 
     fn picture_class(&self) -> &'static str {
-        match self.has_checks() {
-            // They would stick out of round corners.
+        // Whoever asks for pages has paper below them, which would be seen at round corners.
+        let is_page = self.job.detail.is_some() && quick_kind(&self.job) == "application/pdf";
+        match self.has_checks() || is_page {
+            // Squares would stick out of round corners, too.
             true => "relative shrink-0",
             false => "rounded-concentric-sm shrink-0",
         }

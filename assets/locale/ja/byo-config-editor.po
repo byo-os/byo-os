@@ -2136,6 +2136,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "本のフォルダー。空の場合は「書類」フォルダー内の「Books」。"
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "ブックのページのサイズ。“auto”ではページがウインドウと同じ大きさになります。"
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "固定サイズのページの拡大率：“fit”または1.5などの数値。"
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "ページのめくり方。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "このWebサイトでブックを検索することに同意したかどうか。"
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "形式の基準にする地域（例：「und_PT」、「de_DE」）。「auto」ではシステムの言語に従います。"
 
@@ -2534,6 +2550,10 @@ msgstr "サイドバーにページのサムネイルを表示します。"
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "透明な画像の背後にグリッドを表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "書類をスクロールするか、1ページまたは2ページずつめくるか。"
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

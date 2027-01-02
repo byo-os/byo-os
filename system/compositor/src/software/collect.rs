@@ -38,6 +38,7 @@ use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
 use crate::scroll::OverscrollState;
 use crate::style::theme;
+use crate::text::sharp::Sharp;
 use crate::text::{Dots, DrawnMarks};
 
 /// The order of what belongs to one node, from the back to the front, as Bevy has it
@@ -92,6 +93,7 @@ type TextParts = (
     Option<&'static DrawnMarks>,
     Option<&'static Dots>,
     Option<&'static TextShadow>,
+    Option<&'static Sharp>,
 );
 
 type SectionParts = (
@@ -183,6 +185,8 @@ struct Around {
 struct Letters {
     /// As in the theme
     contrast: f32,
+    /// How much larger they are than they were laid out
+    times: f32,
     glyphs: Arc<Glyphs>,
     shadow: Option<(Color, Arc<Glyphs>)>,
 }
@@ -349,6 +353,18 @@ fn around_of(parts: &Parts, entity: Entity, known: &mut EntityHashMap<Around>) -
                 max: node.size / 2.0,
                 corners: corners(&node.border_radius),
             };
+            if let Some(curl) = effects.curl
+                && let Some(to_local) = transform.try_inverse()
+            {
+                // Without a picture of its own, it can't be bent, so one sees the side that one sees more of.
+                let is_right = (curl < 0.5) != effects.curl_from_left;
+                let shape = RoundBox {
+                    min: Vec2::new(if is_right { 0.0 } else { shape.min.x }, shape.min.y),
+                    max: Vec2::new(if is_right { shape.max.x } else { 0.0 }, shape.max.y),
+                    corners: Corners::default(),
+                };
+                around.shapes.push(ClipShape { to_local, shape });
+            }
             if effects.clip_corners
                 && !shape.corners.is_zero()
                 && let Some(to_local) = transform.try_inverse()
@@ -595,6 +611,7 @@ impl Plane<'_> {
             clips_corners: false,
             emerge: 1.0,
             is_emerge_flat: false,
+            curl: None,
             backdrop: None,
             shadow: None,
             outer: (Vec4::ZERO, 0.0),
@@ -1317,8 +1334,14 @@ impl NodeItems<'_, '_, '_> {
 
     fn text(&mut self, stack: u32, place: Affine2, clip: &Clip) {
         let parts = self.parts;
-        let Ok((info, block, color, marks, dots, shadow)) = parts.texts.get(self.entity) else {
+        let found = parts.texts.get(self.entity);
+        let Ok((info, block, color, marks, dots, shadow, sharp)) = found else {
             return;
+        };
+        // Letters for the size that one sees them in, if that is another one
+        let (glyphs, times) = match sharp.and_then(Sharp::glyphs) {
+            Some((glyphs, times)) => (glyphs, times),
+            None => (&info.glyphs[..], 1.0),
         };
         let opacity = self.opacity;
         let section = |i: u32| {
@@ -1332,15 +1355,17 @@ impl NodeItems<'_, '_, '_> {
             || opacity < 1.0
             || self.kept.letters.get(&self.entity).is_none_or(|l| {
                 l.contrast != contrast
-                    || l.glyphs.0.len() != info.glyphs.len()
+                    || l.glyphs.0.len() != glyphs.len()
+                    || l.times != times
                     || l.shadow.as_ref().map(|s| s.0) != shadow.map(|s| s.color)
             })
             || (block.entities().iter())
                 .any(|e| parts.sections.get(e.entity).is_ok_and(|s| s.0.is_changed()));
         if is_new {
             let (mut last, mut of_last) = (u32::MAX, Vec4::ONE);
-            let mut glyphs = Vec::with_capacity(info.glyphs.len());
-            for glyph in &info.glyphs {
+            let all = glyphs;
+            let mut glyphs = Vec::with_capacity(all.len());
+            for glyph in all {
                 let atlas = &glyph.atlas_info;
                 if glyph.section_index != last {
                     last = glyph.section_index;
@@ -1371,6 +1396,7 @@ impl NodeItems<'_, '_, '_> {
             });
             let letters = Letters {
                 contrast,
+                times,
                 glyphs: Arc::new(Glyphs(glyphs)),
                 shadow,
             };
@@ -1397,14 +1423,20 @@ impl NodeItems<'_, '_, '_> {
         let Some(letters) = self.kept.letters.get(&self.entity) else {
             return;
         };
+        let smaller = Affine2::from_scale(Vec2::splat(1.0 / times));
         let (glyphs, shadowed) = (letters.glyphs.clone(), letters.shadow.clone());
         if let (Some((_, glyphs)), Some(shadow)) = (shadowed, shadow) {
             let scale = info.scale_factor;
-            let place = place * Affine2::from_translation(shadow.offset * scale);
+            let place = place * Affine2::from_translation(shadow.offset * scale) * smaller;
             self.put((stack, order::TEXT), place, clip, Look::Glyphs(glyphs));
         }
         if !glyphs.0.is_empty() {
-            self.put((stack, order::TEXT), place, clip, Look::Glyphs(glyphs));
+            self.put(
+                (stack, order::TEXT),
+                place * smaller,
+                clip,
+                Look::Glyphs(glyphs),
+            );
         }
         for run in &info.run_geometry {
             let Some((color, underlined, under, through, over)) = section(run.section_index) else {

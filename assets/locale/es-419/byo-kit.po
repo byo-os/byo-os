@@ -678,6 +678,20 @@ msgstr "El elemento está en uso."
 msgid "The Trash is on another volume."
 msgstr "La papelera está en otro volumen."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "Curvar página"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "Deslizar"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "Desvaído"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "No hay nada que deshacer."

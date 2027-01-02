@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "刪除註解"
 
 #: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "連續捲動"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "單頁"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "雙頁"
+
+#: apps/viewer/src/main.rs
 msgid "Transparency Grid"
 msgstr "透明度格線"
 
@@ -156,6 +172,18 @@ msgstr "實際大小"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "預設縮放"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "文件顯示方式"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "翻頁"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "適用於以單頁或雙頁顯示的文件"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"
