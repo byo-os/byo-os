@@ -16,7 +16,9 @@ use crate::cards;
 use crate::extension::Role;
 use crate::fingers::Fingers;
 use crate::frames::Frames;
+use crate::html;
 use crate::launch::Launch;
+use crate::over::{Over, Picture};
 use crate::place::Place;
 use crate::platform::Pixels;
 use crate::url::Url;
@@ -245,6 +247,8 @@ pub struct View {
     /// What was pressed is for the window, so the page doesn't hear about the rest of it.
     pub is_for_window: bool,
     pub fingers: Fingers,
+    /// What is drawn on top of the page
+    pub over: Over,
     /// What the next page of it gets
     pub launch: Option<Launch>,
     press: Option<(Instant, (f64, f64), i32)>,
@@ -320,6 +324,7 @@ impl View {
             told_bar: None,
             is_for_window: false,
             fingers: Fingers::default(),
+            over: Over::default(),
             launch: None,
             press: None,
             parts: Parts::default(),
@@ -341,7 +346,15 @@ impl View {
     }
 
     /// How much larger the page is than usual
-    fn times(&self) -> f64 {
+    /// Where a link of a document goes, as the app means it
+    pub fn link_of(&self, url: &str) -> Option<String> {
+        match self.settings.html.is_some() && !self.settings.is_untrusted {
+            true => html::own_link_of(url),
+            false => html::link_of(url),
+        }
+    }
+
+    pub fn times(&self) -> f64 {
         if self.zoom > 0.1 { self.zoom } else { 1.0 }
     }
 
@@ -456,7 +469,8 @@ impl View {
         round.collect::<Vec<_>>().join(" ")
     }
 
-    fn page(&self) -> Part {
+    /// `more` is what else is in it.
+    fn page(&self, more: impl FnOnce(&mut Page)) -> Part {
         Part::new("view", format!("page-{}", self.n), |id, page| {
             let class = format!("absolute inset-0 overflow-clip {}", self.corners());
             let mut props = vec![
@@ -495,6 +509,7 @@ impl View {
                     ];
                     page.put("view", &format!("spot-{}", self.n), &props);
                 }
+                more(page);
             });
         })
     }
@@ -558,7 +573,7 @@ impl View {
         if let Some(trouble) = &self.trouble {
             return vec![self.note(trouble)];
         }
-        let mut parts = vec![self.page()];
+        let mut parts = vec![self.page(|_| ())];
         if !self.has_picture {
             parts.push(self.still());
         }
@@ -577,10 +592,15 @@ impl View {
 
     /// All of it, for the answer to `?expand`
     pub fn expand(&mut self, page: &mut Page) {
-        let (root, parts) = (format!("root-{}", self.n), self.parts_now());
+        let (root, mut parts) = (format!("root-{}", self.n), self.parts_now());
         // They are in there now, so only what changes later has to be sent.
         self.parts.clear();
         self.parts.update(&root, parts.clone(), &mut Page::new(()));
+        if self.trouble.is_none() {
+            let mut over = std::mem::take(&mut self.over);
+            parts[0] = self.page(|page| over.make(self.n, page));
+            self.over = over;
+        }
         page.put_with("view", &root, &self.root(), |page| {
             parts.into_iter().for_each(|part| part.draw(page));
         });
@@ -590,6 +610,20 @@ impl View {
     pub fn update(&mut self, page: &mut Page) {
         let parts = self.parts_now();
         self.parts.update(&format!("root-{}", self.n), parts, page);
+        self.update_over(page);
+    }
+
+    /// The same, if only what is on top of the page can be different
+    pub fn update_over(&mut self, page: &mut Page) {
+        if self.trouble.is_some() {
+            return self.over.remove(page);
+        }
+        let picture = self.has_picture.then(|| Picture {
+            image: format!("$buf({})", self.pixels()),
+            size: self.frames.size,
+            ratio: self.frames.ratio,
+        });
+        self.over.draw(self.n, picture.as_ref(), page);
     }
 
     /// What the app gets to know as `!state`, if it is new

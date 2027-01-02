@@ -119,6 +119,10 @@ msgstr ""
 msgid "The web engine quit unexpectedly."
 msgstr ""
 
+#: services/webview/src/over.rs
+msgid "More"
+msgstr ""
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr ""

@@ -27,7 +27,7 @@ To see an arrow instead of the page before, choose *Browser › Settings…*, an
 
 On a phone, the address and the buttons are at the bottom. Press the number for all tabs. They get out of the way while you scroll down, and
 come back when you scroll up. Move a finger right from the left edge to go back, or left from the right edge to go forward. To select text, touch and hold a word, and move the finger to
-select more.
+select more. Then drag the grips to change what is selected, or press Copy above it. In a field, touch to move the caret, and drag its grip to move it exactly.
 
 To have the tabs at the side, choose *View › Show Tabs in Sidebar*.
 

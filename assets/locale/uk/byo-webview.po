@@ -121,6 +121,10 @@ msgstr "Усі файли"
 msgid "The web engine quit unexpectedly."
 msgstr "Вебрушій неочікувано завершив роботу."
 
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Більше"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Не вдалося показати цю сторінку"

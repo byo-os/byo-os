@@ -11,14 +11,17 @@
 //! The compositor decides when a finger scrolls instead (see “Fingers and pens” in `INPUT.md`), and keeps grips at their place in the
 //! text (see “At a caret” in `TEXT.md`). In a window that stands for a phone, the mouse is a finger, and says so.
 
-use std::io::{self, Write};
+use std::io;
 use std::ops::Range;
 use std::time::{Duration, Instant};
 
 use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
-use byo_kit::device;
 use byo_kit::floating::Rect;
+use byo_kit::grips::{
+    At, GAP, Item, Piece, bar, bar_place, grip, loupe as loupe_at, loupe_size, middle, px, replace,
+    union, way_of,
+};
 use byo_kit::mirror::Writing;
 use byo_kit::{tr_later, tr_now};
 
@@ -40,23 +43,6 @@ const BAR_WAITS: &str = "300";
 /// So close to the edge where the next lines are, a finger scrolls, by one line in this time, in milliseconds.
 const ZONE: f64 = 20.0;
 const SCROLLS: &str = "70";
-
-/// A view for a finger, and what one sees of it
-const TOUCHED: f64 = 44.0;
-const KNOB: f64 = 20.0;
-
-/// How large the magnifying glass is along a line and across, and how much larger things are in it
-const LOUPE: (f64, f64) = (112.0, 38.0);
-const LARGER: f64 = 1.25;
-const INSET: f64 = 4.0;
-
-/// Between the text and what is next to it
-const GAP: f64 = 10.0;
-
-/// Above windows and panels, below the keyboard on the screen and menus
-const ORDER: &str = "893000";
-const BAR_ORDER: &str = "893001";
-const LOUPE_ORDER: &str = "893002";
 
 /// Name, label and verb of what is in the bar. The last one shows the menu with everything.
 const ITEMS: [(&str, &str, Option<Verb>); 5] = [
@@ -184,69 +170,6 @@ impl Bar {
     }
 }
 
-/// An object, and what is in it
-#[derive(Debug, Clone, PartialEq)]
-struct Piece {
-    kind: &'static str,
-    id: String,
-    props: Vec<Prop>,
-    inside: Vec<Piece>,
-}
-
-impl Piece {
-    fn new(kind: &'static str, id: String, props: Vec<Prop>, inside: Vec<Piece>) -> Self {
-        Self {
-            kind,
-            id,
-            props,
-            inside,
-        }
-    }
-
-    fn make<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
-        if self.inside.is_empty() {
-            return em.upsert(self.kind, &self.id, &self.props);
-        }
-        em.upsert_with(self.kind, &self.id, &self.props, |em| {
-            self.inside.iter().try_for_each(|piece| piece.make(em))
-        })
-    }
-
-    /// Only say what is different. An object that stays keeps the finger that is on it.
-    fn change<W: Write>(&self, old: &Self, em: &mut Emitter<W>) -> io::Result<()> {
-        if self == old {
-            return Ok(());
-        }
-        let ids = |piece: &Self| {
-            piece
-                .inside
-                .iter()
-                .map(|p| p.id.clone())
-                .collect::<Vec<_>>()
-        };
-        let gone = old.props.iter().filter(|p| {
-            let is_same = |new: &&Prop| new.key() == p.key();
-            !self.props.iter().any(|new| is_same(&new))
-        });
-        let mut props: Vec<Prop> = gone.map(|p| Prop::remove(p.key().to_owned())).collect();
-        let new = self.props.iter().filter(|p| !old.props.contains(p));
-        props.extend(new.cloned());
-        let is_same = ids(self) == ids(old);
-        em.patch_with(self.kind, &self.id, &props, |em| {
-            if is_same {
-                let both = self.inside.iter().zip(&old.inside);
-                return both
-                    .into_iter()
-                    .try_for_each(|(new, old)| new.change(old, em));
-            }
-            for piece in &old.inside {
-                em.destroy(piece.kind, &piece.id)?;
-            }
-            self.inside.iter().try_for_each(|piece| piece.make(em))
-        })
-    }
-}
-
 /// What is in the magnifying glass
 struct Loupe {
     /// The text, and where that and the caret are
@@ -371,171 +294,6 @@ fn distance(a: (f64, f64), b: (f64, f64)) -> f64 {
     (a.0 - b.0).hypot(a.1 - b.1)
 }
 
-fn middle(rect: &Rect) -> (f64, f64) {
-    (rect.x + rect.width / 2.0, rect.y + rect.height / 2.0)
-}
-
-fn px(name: &str, value: f64) -> Prop {
-    Prop::val(name.to_owned(), format!("{value:.1}"))
-}
-
-/// As a place that isn't in front of the first pixel of a screen, nor behind the last one
-fn within(value: f64, size: f64, from: f64, all: f64) -> f64 {
-    let least = from + GAP;
-    value.min(from + all - size - GAP).max(least)
-}
-
-/// The edges of the screen that a point is on. Without one, such as in tests, all fits.
-fn screen(at: (f64, f64)) -> Rect {
-    let place = device::screen_at(at.0, at.1).filter(|p| p.width > 0.0);
-    place.map_or(
-        Rect {
-            x: -1e6,
-            y: -1e6,
-            width: 2e6,
-            height: 2e6,
-        },
-        |p| Rect {
-            x: p.x,
-            y: p.y,
-            width: p.width,
-            height: p.height,
-        },
-    )
-}
-
-/// The way from the end of a line at a caret to the knob of the grip, as signs along x and y. `is_start` is about what one reads
-/// first, and `is_rtl` about the letter there.
-fn way_of(writing: Writing, is_start: bool, is_rtl: bool) -> (f64, f64) {
-    let along = if is_start != is_rtl { -1.0 } else { 1.0 };
-    match writing {
-        Writing::Horizontal => (along, 1.0),
-        // The next line is at the left.
-        Writing::VerticalRl => (-1.0, along),
-        Writing::VerticalLr => (1.0, along),
-    }
-}
-
-/// The corner of a knob that is at the text, as classes have it
-fn corner((x, y): (f64, f64)) -> &'static str {
-    match (x > 0.0, y > 0.0) {
-        (true, true) => "tl",
-        (false, true) => "tr",
-        (true, false) => "bl",
-        (false, false) => "br",
-    }
-}
-
-/// A knob that a finger can move, at a caret
-fn grip(
-    prefix: &str,
-    client: &str,
-    end: End,
-    at: [Prop; 3],
-    way: Option<(f64, f64)>,
-    writing: Writing,
-) -> Piece {
-    // From the caret to the middle of the knob
-    let (by, shape) = match way {
-        Some((x, y)) => (
-            (x * KNOB / 2.0, y * KNOB / 2.0),
-            format!("rounded-{}-none", corner((x, y))),
-        ),
-        // Like a drop, whose tip is turned to the text
-        None => {
-            let far = KNOB * std::f64::consts::FRAC_1_SQRT_2 + 1.0;
-            match writing {
-                Writing::Horizontal => ((0.0, far), "rounded-tl-none rotate-45".to_owned()),
-                Writing::VerticalRl => ((-far, 0.0), "rounded-tr-none rotate-45".to_owned()),
-                Writing::VerticalLr => ((far, 0.0), "rounded-bl-none rotate-45".to_owned()),
-            }
-        }
-    };
-    // It shouldn't take presses from the text, so more of it is at the other side of the knob.
-    let out = |by: f64| by + by.signum() * 6.0 * f64::from(u8::from(by != 0.0));
-    let corner = (out(by.0) - TOUCHED / 2.0, out(by.1) - TOUCHED / 2.0);
-    let id = format!("{prefix}-{}", end.grip());
-    let mut props = vec![
-        Prop::val("class", "absolute"),
-        px("left", corner.0),
-        px("top", corner.1),
-        px("width", TOUCHED),
-        px("height", TOUCHED),
-        Prop::val("order", ORDER),
-        Prop::val("touch-action", "none"),
-        Prop::val(
-            "events",
-            "pointerdown verbose,pointermove verbose,pointerup verbose,pointercancel verbose",
-        ),
-        Prop::val("accent-from", format!("{client}:{prefix}-root")),
-        Prop::val("aria-hidden", "true"),
-    ];
-    props.extend(at);
-    let knob = vec![
-        Prop::val(
-            "class",
-            format!("absolute rounded-full skin-text-grip {shape}"),
-        ),
-        px("left", by.0 - KNOB / 2.0 - corner.0),
-        px("top", by.1 - KNOB / 2.0 - corner.1),
-        px("width", KNOB),
-        px("height", KNOB),
-    ];
-    let knob = Piece::new("view", format!("{id}-knob"), knob, Vec::new());
-    Piece::new("view", id, props, vec![knob])
-}
-
-/// Where the magnifying glass is: above the caret, so that the finger doesn't cover it, or next to the line if those go down.
-/// Returns its corner. `size` is as one sees it.
-fn beside(writing: Writing, caret: &Rect, finger: (f64, f64), size: (f64, f64)) -> (f64, f64) {
-    let screen = screen(finger);
-    let (x, y) = middle(caret);
-    let clear = GAP * 2.0;
-    match writing {
-        Writing::Horizontal => {
-            let top = caret.y.min(finger.1 - clear) - clear - size.1;
-            let x = x - size.0 / 2.0;
-            let x = within(x, size.0, screen.x, screen.width);
-            if top >= screen.y + 2.0 {
-                return (x, top);
-            }
-            // There is no space above it, so it goes to the side that has more.
-            let is_left = finger.0 > screen.x + screen.width / 2.0;
-            let side = size.0 / 2.0 + clear * 2.0;
-            let x = finger.0 + if is_left { -side } else { side } - size.0 / 2.0;
-            let x = within(x, size.0, screen.x, screen.width);
-            (x, within(top, size.1, screen.y, screen.height))
-        }
-        _ => {
-            let left = caret.x.min(finger.0 - clear) - clear - size.0;
-            let right = (caret.x + caret.width).max(finger.0 + clear) + clear;
-            let x = if left >= screen.x + 2.0 { left } else { right };
-            (x, within(y - size.1 / 2.0, size.1, screen.y, screen.height))
-        }
-    }
-}
-
-/// A place for the bar around what is selected: above, or else below the grips, or else on it
-fn bar_place(around: &Rect, seen: &Rect, size: (f64, f64)) -> (f64, f64) {
-    let screen = screen(middle(around));
-    let x = within(
-        middle(around).0 - size.0 / 2.0,
-        size.0,
-        screen.x,
-        screen.width,
-    );
-    let above = around.y - GAP - size.1;
-    if above >= screen.y + GAP / 2.0 {
-        return (x, above);
-    }
-    let below = around.y + around.height + KNOB * 1.5 + GAP;
-    if below + size.1 + GAP <= screen.y + screen.height {
-        return (x, below);
-    }
-    let middle = middle(seen).1 - size.1 / 2.0;
-    (x, within(middle, size.1, screen.y, screen.height))
-}
-
 impl Field {
     fn finger(&mut self, pointer: &str) -> Option<&mut Finger> {
         self.touch.as_mut()?.finger(pointer)
@@ -606,12 +364,7 @@ impl Field {
         let mut text = self.copy_of(&loupe.text)?;
         text.push(Prop::val("aria-hidden", "true"));
         let writing = touch.writing;
-        let (width, height) = match writing.is_vertical() {
-            true => (LOUPE.1, LOUPE.0),
-            false => LOUPE,
-        };
-        let size = (width * LARGER, height * LARGER);
-        let (x, y) = beside(writing, &loupe.caret, loupe.finger, size);
+        let (width, height) = loupe_size(writing);
         let (caret, whole) = (middle(&loupe.caret), loupe.whole);
         let id = format!("{}-loupe", self.prefix);
         let way = match writing {
@@ -621,36 +374,14 @@ impl Field {
         };
         let page = vec![
             Prop::val("class", format!("absolute {way}")),
-            px("left", width / 2.0 - INSET - (caret.0 - whole.x)),
-            px("top", height / 2.0 - INSET - (caret.1 - whole.y)),
+            px("left", width / 2.0 - (caret.0 - whole.x)),
+            px("top", height / 2.0 - (caret.1 - whole.y)),
             px("width", whole.width),
             px("height", whole.height),
         ];
         let text = Piece::new("text", format!("{id}-text"), text, Vec::new());
         let page = Piece::new("view", format!("{id}-page"), page, vec![text]);
-        // Views are cut off at a rectangle, so nothing may get to the round corners.
-        let inner = vec![
-            Prop::val("class", "absolute overflow-clip"),
-            px("left", INSET),
-            px("top", INSET),
-            px("width", width - 2.0 * INSET),
-            px("height", height - 2.0 * INSET),
-        ];
-        let inner = Piece::new("view", format!("{id}-inner"), inner, vec![page]);
-        let glass = vec![
-            Prop::val(
-                "class",
-                "absolute pointer-events-none skin-text-loupe scale-125",
-            ),
-            // It gets larger around its middle.
-            px("left", x + (size.0 - width) / 2.0),
-            px("top", y + (size.1 - height) / 2.0),
-            px("width", width),
-            px("height", height),
-            Prop::val("order", LOUPE_ORDER),
-            Prop::val("aria-hidden", "true"),
-        ];
-        Some(Piece::new("view", id, glass, vec![inner]))
+        Some(loupe_at(id, writing, &loupe.caret, loupe.finger, page))
     }
 
     /// What should stay in sight, which needn't be the caret while there are fingers: where that is, or `None` if nothing should
@@ -1485,69 +1216,20 @@ impl Daemon {
             "all" => range != (0..length),
             _ => true,
         });
-        let items = items.map(|(name, label, verb)| {
-            let id = format!("{prefix}-{name}");
-            let inside = match verb {
-                Some(_) => Piece::new(
-                    "text",
-                    format!("{id}-text"),
-                    vec![
-                        Prop::val("content", tr_now!(label)),
-                        Prop::val(
-                            "class",
-                            "text-sm skin-menu-item-label whitespace-nowrap select-none",
-                        ),
-                    ],
-                    Vec::new(),
-                ),
-                None => Piece::new(
-                    "icon",
-                    format!("{id}-icon"),
-                    vec![
-                        Prop::val("name", "sf:ellipsis fd:view-more-symbolic"),
-                        Prop::val("size", "16"),
-                    ],
-                    Vec::new(),
-                ),
-            };
-            let props = vec![
-                Prop::val(
-                    "class",
-                    "flex items-center justify-center shrink-0 block-9 px-3 skin-menu-item \
-                     active:skin-menu-item-active",
-                ),
-                Prop::val("events", "click"),
-                Prop::val("role", "button"),
-                Prop::val("aria-label", tr_now!(label)),
-            ];
-            Piece::new("view", id, props, vec![inside])
+        let items = items.map(|(name, label, verb)| Item {
+            name,
+            label: tr_now!(label),
+            is_more: verb.is_none(),
         });
-        let items = items.collect();
-        let class = "dir-auto flow-auto flex flex-row items-center skin-menu";
-        let inner = Piece::new(
-            "view",
-            format!("{prefix}-items"),
-            vec![Prop::val("class", class), Prop::val("role", "toolbar")],
-            items,
-        );
-        let mut props = vec![
-            Prop::val("order", BAR_ORDER),
-            Prop::val(
-                "accent-from",
-                format!("{}:{}-root", self.client, field.prefix),
-            ),
-        ];
-        match place {
-            Some(place) => {
-                props.push(Prop::val("class", "absolute"));
-                props.extend(place.iter().cloned());
-            }
-            None => {
-                props.push(Prop::val("class", "absolute opacity-0 pointer-events-none"));
-                props.extend([px("left", 0.0), px("top", 0.0)]);
-            }
-        }
-        Some(Piece::new("view", prefix, props, vec![inner]))
+        let place = place.map(Vec::as_slice);
+        Some(self.like(field, bar(prefix, items, place, None)))
+    }
+
+    /// Something for a field, which has its color
+    fn like(&self, field: &Field, mut piece: Piece) -> Piece {
+        let root = format!("{}:{}-root", self.client, field.prefix);
+        piece.props.push(Prop::val("accent-from", root));
+        piece
     }
 
     // -- what one sees -----------------------------------------------------------
@@ -1587,19 +1269,7 @@ impl Daemon {
         if *old == wanted {
             return Ok(());
         }
-        let find = |all: &[Piece], id: &str| all.iter().position(|p| p.id == id);
-        Emitter::new(&mut self.out).frame(|em| {
-            for piece in old.iter().filter(|p| find(&wanted, &p.id).is_none()) {
-                em.destroy(piece.kind, &piece.id)?;
-            }
-            for piece in &wanted {
-                match find(old, &piece.id) {
-                    Some(i) => piece.change(&old[i], em)?,
-                    None => piece.make(em)?,
-                }
-            }
-            Ok(())
-        })?;
+        Emitter::new(&mut self.out).frame(|em| replace(old, &wanted, em))?;
         if let Some(touch) = self.fields.get_mut(id).and_then(|f| f.touch.as_mut()) {
             touch.drawn = wanted;
         }
@@ -1623,8 +1293,9 @@ impl Daemon {
                 return Vec::new();
             };
             let is_upstream = field.is_upstream(&touch.seat, selection.head);
-            let at = at_text(text, index, is_upstream);
-            return vec![grip(prefix, &self.client, End::Head, at, None, writing)];
+            let at = At::Text(at_text(text, index, is_upstream));
+            let id = format!("{prefix}-{}", End::Head.grip());
+            return vec![self.like(field, grip(id, at, None, writing))];
         }
         let ends = [(End::Anchor, selection.anchor), (End::Head, selection.head)];
         let text = field.editor.text();
@@ -1647,8 +1318,9 @@ impl Daemon {
                 ),
             };
             let way = way_of(writing, is_start, is_rtl);
-            let at = at_text(id, index, !is_start);
-            Some(grip(prefix, &self.client, end, at, Some(way), writing))
+            let at = At::Text(at_text(id, index, !is_start));
+            let id = format!("{prefix}-{}", end.grip());
+            Some(self.like(field, grip(id, at, Some(way), writing)))
         });
         grips.collect()
     }
@@ -1721,14 +1393,4 @@ fn at_text(text: String, index: usize, is_upstream: bool) -> [Prop; 3] {
         Prop::val("at-index", index.to_string()),
         Prop::val("at-upstream", is_upstream),
     ]
-}
-
-fn union(a: &Rect, b: &Rect) -> Rect {
-    let (x, y) = (a.x.min(b.x), a.y.min(b.y));
-    Rect {
-        x,
-        y,
-        width: (a.x + a.width).max(b.x + b.width) - x,
-        height: (a.y + a.height).max(b.y + b.height) - y,
-    }
 }

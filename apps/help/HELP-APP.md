@@ -1,7 +1,8 @@
 # Help
 
 `byo-help` (`org.byo.Help`) shows our pages about apps and topics, and the manual pages of the system. Both look the same, have links to each
-other, and are found with the same search field. It draws them with ordinary views, without the engine of the browser.
+other, and are found with the same search field. A page is shown by the engine of the browser, as a [`web-view`](../../services/webview/WEBVIEW.md#pages-of-an-app), so text can be selected
+and copied as anywhere else.
 
 (The pages about apps are called `HELP.md`, so this file has another name.)
 
@@ -60,21 +61,28 @@ What `man` writes is only data. It is limited in length and time, and control ch
 Which pages there are comes from the names of the files, and what they are about from `man -k .`, in threads of their own. If there is no `man`, the
 page for it offers to [install it](../../services/COMPONENTS.md).
 
+## How a page is shown
+
+`web.rs` writes a page as HTML, with the colors of the theme, and Help gives it to a `web-view`. There are no scripts in it, and a policy says that it can't load
+anything. All text is escaped, as manual pages come from others. Links are only followed if they are [addresses](#addresses) that Help knows.
+
+Without the engine, which is a download, Help draws the same page with ordinary views. That happens as soon as the `web-view` says `error`, and until Help is
+started again. There, text can't be selected, and only the first 120 pieces are there at first, and more come as one scrolls, as some manual pages have thousands.
+
 ## Files
 
 | File | |
 |---|---|
 | `lib.rs` | what happens |
 | `draw.rs` | what one sees |
+| `web.rs` | a page for the engine |
 | `pages.rs` | our pages |
 | `manual.rs`, `man.rs` | which manual pages there are, and reading one |
 | `content.rs` | what a page consists of, whichever it is, and finding something in it |
 | `search.rs`, `place.rs` | searching everything, addresses, and going back |
 
-Only the first 120 pieces of a page are there at first, and more come as one scrolls, as some manual pages have thousands.
-
 ## What isn't there
 
-- Selecting text. “Copy Page” in the menu Edit copies all of a page.
+- The icon of an app at the top of its page, if the engine shows it
 - Translations of our pages
 - Info pages of GNU

@@ -67,10 +67,16 @@ struct Test {
 }
 
 impl Test {
+    /// Without an engine
     fn new(address: &str, has_man: bool) -> Self {
+        Self::with(address, has_man, false)
+    }
+
+    fn with(address: &str, has_man: bool, has_engine: bool) -> Self {
         let (out, take) = test_out();
         let (asks, asked) = mpsc::channel();
         let mut app = App::new(out, asks, topics(), has_man);
+        app.has_engine = has_engine;
         app.start(address);
         Self {
             app,
@@ -216,6 +222,61 @@ fn a_page_and_its_links() {
     t.app.open_address("byo-settings:dock", "c:s");
     has(&(t.take)(), "apps:opener url=byo-settings:dock");
     assert!(!t.app.open_address("javascript:alert(1)", ""));
+}
+
+#[test]
+fn a_page_in_the_engine() {
+    let mut t = Test::with("", true, true);
+    let out = (t.take)();
+    has(&out, "+web-view web html=");
+    has_not(&out, "+scroll-view");
+    has(&out, "<a href=\\\"byo-link:help%3A");
+    // Whatever the page says, it is only followed if our own views would do that, too.
+    has_not(&t.send("!link 0 web url=javascript:alert(1)"), "+");
+    let out = t.send("!link 1 web url=help:org.byo.notes#new-note reason=document");
+    has(&out, "New Note</h2>");
+    has(&out, ".scroll-to web to=piece-1");
+    t.send("!scroll 0 web scroll-x=0 scroll-y=55");
+    has(&t.send("!press 0 do-previous"), "Welcome</h1>");
+    has(&t.send("!press 1 do-next"), ".scroll-to web y=55");
+    // Other colors, at the same place
+    let out =
+        t.send("+theme compositor:light current color-scheme=light fg=\"#123456\" accent=red");
+    has(&out, "--fg:#123456");
+    has(&out, "--accent:#2563eb");
+    has(&out, ".scroll-to web y=55");
+    // Finding something
+    t.send("!press 2 do-find");
+    has(&t.send("!input 0 find value=note"), ".find web text=note");
+    has(&t.send("!found 0 web at=0 total=3"), "content=\"1 of 3\"");
+    has(&t.send("!press 3 do-find-next"), ".next web");
+    has(&t.send("!key 0 web key=Escape"), ".find-end web");
+    // Without it, all is there as before.
+    let out = t.send("!state 0 web error=no-engine");
+    has(&out, "-view web-place");
+    has(&out, "content=\"New Note\"");
+    has(&out, "-scroll y=55");
+}
+
+#[test]
+fn a_page_is_only_text() {
+    let t = Test::new("", true);
+    let text = "# A\n\n<script>x</script> **a *b* & [c](help:notes)** `d\"` [e](javascript:f)\n";
+    let document = Document {
+        title: "<b>".into(),
+        note: String::new(),
+        icon: String::new(),
+        pieces: content::of_markdown(text),
+    };
+    let html = web::write(&t.app, &document);
+    has(&html, "<title>&lt;b&gt;</title>");
+    has(&html, "&lt;script&gt;x&lt;/script&gt;");
+    has(
+        &html,
+        "<b>a </b><b><i>b</i></b><b> &amp; </b><a href=\"byo-link:help%3Anotes\"><b>c</b></a>",
+    );
+    has(&html, "<code>d&quot;</code>");
+    has_not(&html, "javascript");
 }
 
 #[test]

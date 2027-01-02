@@ -121,6 +121,10 @@ msgstr "すべてのファイル"
 msgid "The web engine quit unexpectedly."
 msgstr "ウェブエンジンが予期せず終了しました。"
 
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "その他"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "このページは表示できません"

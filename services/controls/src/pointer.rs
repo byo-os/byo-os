@@ -292,13 +292,13 @@ impl StdinHandler {
                         0.0
                     };
 
-                    let parent = self.scroll_to(source_qid, new_scroll);
+                    let scroller = self.scroll_to(source_qid, new_scroll);
                     let state = self.daemon.get(source_qid).unwrap();
                     let mut em = Emitter::new(&mut self.stdout);
                     return em.frame(|em| {
                         byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
                         emit_visual_patch(em, state)?;
-                        emit_scroll_to(em, parent.as_deref(), is_vertical, new_scroll)
+                        emit_scroll_to(em, &scroller, is_vertical, new_scroll)
                     });
                 }
                 ScrollbarTarget::Arrow(is_more) => {
@@ -320,12 +320,12 @@ impl StdinHandler {
                     let most = (content_size - viewport_size).max(0.0);
                     let position = if is_end { most } else { 0.0 };
                     let is_vertical = state.is_vertical();
-                    let parent = self.scroll_to(source_qid, position);
+                    let scroller = self.scroll_to(source_qid, position);
                     let state = self.daemon.get(source_qid).unwrap();
                     return Emitter::new(&mut self.stdout).frame(|em| {
                         byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
                         emit_visual_patch(em, state)?;
-                        emit_scroll_to(em, parent.as_deref(), is_vertical, position)
+                        emit_scroll_to(em, &scroller, is_vertical, position)
                     });
                 }
                 ScrollbarTarget::Other => {}

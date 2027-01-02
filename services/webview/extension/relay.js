@@ -35,7 +35,9 @@
     }
     const port = ++last;
     pages.set(port, page);
-    const tell = (what) => connect().postMessage({ ...what, port, tab: tab.id, url });
+    // `sight.js`, or else `bridge.js`
+    const by = page.name === "sight" ? { by: "sight" } : {};
+    const tell = (what) => connect().postMessage({ ...what, ...by, port, tab: tab.id, url });
     page.onMessage.addListener((says) => {
       if (typeof says === "string" && says.length <= LONGEST) tell({ says });
     });

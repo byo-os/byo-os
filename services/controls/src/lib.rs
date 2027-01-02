@@ -251,6 +251,14 @@ impl StdinHandler {
                 target,
                 props,
                 ..
+            } if kind.as_str() == "scrolled" => {
+                self.on_scrolled_message(&target, &props)?;
+            }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
             } if matches!(kind.as_str(), "select" | "reveal" | "focus") => {
                 let kind = kind.as_str();
                 let is_source = self
@@ -487,7 +495,13 @@ impl StdinHandler {
             let state = ControlState::new(control_kind, &source_qid, &prop_map);
             self.daemon.register(state);
         }
+        let is_alone = self.daemon.scrollbar_parent(&source_qid).is_none();
         if let Some(state) = self.daemon.get_mut(&source_qid) {
+            // Otherwise, its scroll-view says so.
+            if is_alone && control_kind == ControlKind::Scrollbar {
+                let bars = (self.has_fixed_bars, self.has_left_bars);
+                mark_bars(&mut state.props, bars, self.arrows.as_deref());
+            }
             state.is_native = native::is_widget(&self.native, state);
         }
 
@@ -1072,11 +1086,52 @@ impl StdinHandler {
         let changed: Vec<&ControlState> = views
             .filter_map(|state| mark_bars(&mut state.props, bars, arrows).then_some(&*state))
             .collect();
-        if changed.is_empty() {
-            return Ok(());
+        if !changed.is_empty() {
+            Emitter::new(&mut self.stdout)
+                .frame(|em| changed.iter().try_for_each(|s| emit_visual_patch(em, s)))?;
         }
-        Emitter::new(&mut self.stdout)
-            .frame(|em| changed.iter().try_for_each(|s| emit_visual_patch(em, s)))
+        self.mark_single_bars()
+    }
+
+    /// Scrollbars that are in no scroll-view follow the theme, too. They have other parts then.
+    fn mark_single_bars(&mut self) -> io::Result<()> {
+        let bars = (self.has_fixed_bars, self.has_left_bars);
+        let arrows = self.arrows.as_deref();
+        let all = self.daemon.controls.values();
+        let single = all.filter(|s| s.kind() == ControlKind::Scrollbar);
+        let single = single.filter(|s| self.daemon.scrollbar_parent(&s.source_qid).is_none());
+        let single: Vec<String> = single.map(|s| s.source_qid.clone()).collect();
+        for id in single {
+            let Some(state) = self.daemon.get_mut(&id) else {
+                continue;
+            };
+            let (was_classic, was_native) = (state.scrollbar_style() == "classic", state.is_native);
+            let old = match (expand::has_arrows(state), expand::is_on_knob(state)) {
+                (_, true) => &["start", "way", "end"][..],
+                (true, _) => &["less", "more"],
+                _ => &[],
+            };
+            if !mark_bars(&mut state.props, bars, arrows) {
+                continue;
+            }
+            state.is_native = native::is_widget(&self.native, state);
+            let is_classic = state.scrollbar_style() == "classic";
+            if !is_classic && !was_classic {
+                Emitter::new(&mut self.stdout).frame(|em| emit_visual_patch(em, state))?;
+                continue;
+            }
+            Emitter::new(&mut self.stdout).frame(|em| {
+                // Its root has to stay, as that is what is shown where the scrollbar is.
+                if !was_native && !state.is_native {
+                    let grip = was_classic.then_some("grip");
+                    for part in old.iter().copied().chain(grip) {
+                        em.destroy("view", &format!("{}-{part}", state.id_prefix))?;
+                    }
+                }
+                draw_control(em, state)
+            })?;
+        }
+        Ok(())
     }
 
     fn on_fire(&mut self, seq: u64, id: &str) -> io::Result<()> {
@@ -1268,6 +1323,7 @@ pub fn run(mut io: Io, args: Vec<String>) -> i32 {
                 #handle toolbar?customize, navigation-view?toggle
                 #handle source-list?select, source-list?reveal, source-list?focus
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
+                #handle scrollbar?scrolled
                 #handle list-view?select, list-view?reveal, list-view?focus
                 #handle grid-view?select, grid-view?reveal, grid-view?focus
             )
