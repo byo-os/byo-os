@@ -281,6 +281,100 @@ msgstr "モード"
 msgid "Image"
 msgstr "画像"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "{app}の表示と使用"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "{app}の表示"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "デスクトップ全体の表示と使用"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "デスクトップ全体の表示"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "ウィンドウの配置"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "開いているウィンドウの確認"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "開いているアプリ"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "設定の読み取り"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "“{domain}”の設定の変更"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "画面への描画"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "“{window}”を最前面に移動"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "“{window}”を最大化"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "“{window}”のサイズを復元"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "“{window}”を並べて表示（{place}）"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "“{window}”をフルスクリーンにする"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "“{window}”をしまう"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "“{window}”を別のデスクトップに移動（{desktop}）"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "“{window}”を別の画面に移動（{screen}）"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "“{window}”を閉じる"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "{app}を開く"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "“{domain}”の設定“{key}”を変更"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "デフォルト"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "変更を取り消せませんでした"
+
 #~ msgid "Input"
 #~ msgstr "入力"
 

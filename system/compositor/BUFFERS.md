@@ -131,6 +131,7 @@ there are for a logical one. It can be something such as 1.5, as these are the p
 | `last="x y"` | With `around` and `since`: also answer once the pointer isn't there any more |
 | `alone` | Only the view and what is in it, with its shadow, and nothing around it. The `format` is `argb8888`, with colors multiplied by alpha |
 | `bare` | With `alone`: without the shadow |
+| `without` | IDs of objects, separated by spaces, that are blacked out wherever they can be seen |
 | `since` | See below |
 
 What is typed into fields for passwords is black. While the screen is locked, the `error` is `locked`, and it is

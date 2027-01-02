@@ -51,6 +51,11 @@ msgstr "Sessie"
 msgid "Go to Waiting Session"
 msgstr "Ga naar wachtende sessie"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "Toegang tot computer…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "Volgende sessie"
@@ -97,6 +102,10 @@ msgstr "Nieuwe sessie"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} in {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "Toegang tot computer"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -277,6 +286,38 @@ msgid "Not installed"
 msgstr "Niet geïnstalleerd"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "Toegestaan voor deze sessie"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "De agent mag geen andere apps gebruiken."
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "Totdat de agent klaar is"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "Wijzigingen door de agent"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "Ongedaan gemaakt"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "Kan niet ongedaan worden gemaakt"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "Wis tekeningen"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "Deze link is door de agent geschreven en leidt naar:"
 
@@ -331,6 +372,42 @@ msgstr "Geef een melding als een agent klaar is of wacht"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "Alleen als de sessie niet zichtbaar is"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "Hulpmiddelen voor agents"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "Apps zien en gebruiken"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "Je wordt eerst om toestemming gevraagd voor elke app. Wijzigingen gelden voor nieuwe sessies."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "Op het scherm tekenen"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "Vensters schikken en instellingen wijzigen"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "Je wordt vóór elke wijziging om toestemming gevraagd en kunt die ongedaan maken."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "Eigen vensters tonen"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "Apps die agents nooit zien"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "App-ID’s, gescheiden door spaties"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -522,6 +599,90 @@ msgid "Allow {name} to open a website?"
 msgstr "{name} toestaan om een website te openen?"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "{name} toestaan om een venster te wijzigen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "{name} toestaan om een app te openen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "{name} toestaan om een instelling te wijzigen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "{name} toestaan om {app} te zien en te gebruiken?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "{name} toestaan om {app} te zien?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "{name} toestaan om het hele bureaublad te zien en te gebruiken?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "{name} toestaan om het hele bureaublad te zien?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "{name} toestaan om vensters te schikken?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "{name} toestaan om te zien welke vensters open zijn?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "{name} toestaan om apps te openen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "{name} toestaan om je instellingen te lezen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "{name} toestaan om instellingen te wijzigen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "{name} toestaan om op het scherm te tekenen?"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "De agent ziet alle vensters van deze app en kan erin klikken en typen. De agent kan daar alles doen wat jij kunt doen, zoals iets versturen, verwijderen of uitvoeren."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "De agent ziet alle vensters van deze app en alles wat erin staat."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "De agent ziet alles op je scherm en kan overal klikken en typen. Alleen apps met wachtwoorden en vragen zoals deze zijn buiten bereik."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "De agent ziet alles op je scherm, behalve apps met wachtwoorden en vragen zoals deze."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "De agent ziet de titels van alle vensters. Die kunnen namen van bestanden en websites bevatten."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "De agent ziet de instellingen van het bureaublad en van apps."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "De agent kan pijlen, tekst en vormen boven alle vensters tonen. Je kunt ze op elk moment wissen."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "Reden volgens de agent"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "Commando"
 
@@ -546,6 +707,23 @@ msgstr "Regels"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Variabele"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "App-ID"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "Wijzig"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "Huidige waarde"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "Nieuwe waarde"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -574,6 +752,27 @@ msgstr "Open in browser"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "Open niet"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "Sta deze keer toe"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "Sta toe voor deze sessie"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "Sta alle vensterwijzigingen toe voor deze sessie"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "Sta openen van apps toe voor deze sessie"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "Sta alle wijzigingen in ‘{domain}’ toe voor deze sessie"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

@@ -51,6 +51,11 @@ msgstr "Сесс"
 msgid "Go to Waiting Session"
 msgstr "Хүлээж буй сесс рүү очих"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "Компьютерт хандах эрх…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "Дараагийн сесс"
@@ -97,6 +102,10 @@ msgstr "Шинэ сесс"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent}, “{folder}” хавтаст"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "Компьютерт хандах эрх"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -277,6 +286,38 @@ msgid "Not installed"
 msgstr "Суулгаагүй"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "Энэ сесст зөвшөөрсөн"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "Агентад бусад апп ашиглахыг зөвшөөрөөгүй."
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "Агент дуусах хүртэл"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "Агентын хийсэн өөрчлөлт"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "Буцаасан"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "Буцаах боломжгүй"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "Зургийг арилгах"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "Энэ холбоосыг агент бичсэн. Очих хаяг:"
 
@@ -331,6 +372,42 @@ msgstr "Агент дуусах эсвэл хүлээх үед мэдэгдэх"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "Зөвхөн сесс нь харагдахгүй байвал"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "Агентад зориулсан хэрэгсэл"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "Апп харах, ашиглах"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "Апп бүрийн талаар эхлээд танаас асууна. Өөрчлөлт шинэ сесст үйлчилнэ."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "Дэлгэц дээр зурах"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "Цонх байрлуулах, тохиргоо өөрчлөх"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "Өөрчлөлт бүрийн өмнө танаас асуух бөгөөд та буцааж болно."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "Өөрийн цонхыг харуулах"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "Агентууд хэзээ ч харахгүй апп"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "Зайгаар тусгаарласан аппын ID"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -522,6 +599,90 @@ msgid "Allow {name} to open a website?"
 msgstr "{name} агентад вебсайт нээхийг зөвшөөрөх үү?"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "{name} агентад цонх өөрчлөхийг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "{name} агентад апп нээхийг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "{name} агентад тохиргоо өөрчлөхийг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "{name} агентад {app}-г харах, ашиглахыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "{name} агентад {app}-г харахыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "{name} агентад бүх ажлын талбарыг харах, ашиглахыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "{name} агентад бүх ажлын талбарыг харахыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "{name} агентад цонхнуудыг байрлуулахыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "{name} агентад ямар цонх нээлттэй байгааг харахыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "{name} агентад аппууд нээхийг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "{name} агентад таны тохиргоог уншихыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "{name} агентад тохиргоог өөрчлөхийг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "{name} агентад дэлгэц дээр зурахыг зөвшөөрөх үү?"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "Агент энэ аппын бүх цонхыг харж, дотор нь товшиж, бичиж чадна. Илгээх, устгах, ажиллуулах зэрэг таны тэнд хийж чаддаг бүхнийг хийж чадна."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "Агент энэ аппын бүх цонх болон доторх бүх зүйлийг харна."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Агент таны дэлгэц дээрх бүх зүйлийг харж, хаана ч товшиж, бичиж чадна. Зөвхөн нууц үгтэй апп болон үүнтэй адил асуултад хүрч чадахгүй."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "Агент нууц үгтэй апп болон үүнтэй адил асуултаас бусад таны дэлгэц дээрх бүх зүйлийг харна."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "Агент бүх цонхны гарчгийг харна. Тэдгээрт файл, вэб сайтын нэр байж болно."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "Агент ажлын талбар болон аппуудын тохиргоог харна."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "Агент бүх цонхны дээр сум, текст, дүрс харуулж чадна. Та тэдгээрийг хэдийд ч арилгаж болно."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "Агентын хэлсэн шалтгаан"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "Тушаал"
 
@@ -546,6 +707,23 @@ msgstr "Мөр"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Хувьсагч"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "Аппын ID"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "Өөрчлөх"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "Одоогийн утга"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "Шинэ утга"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -574,6 +752,27 @@ msgstr "Хөтчөөр нээх"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "Нээхгүй"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "Энэ удаад зөвшөөрөх"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "Энэ сесст зөвшөөрөх"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "Энэ сесст цонхны бүх өөрчлөлтийг зөвшөөрөх"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "Энэ сесст апп нээхийг зөвшөөрөх"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "Энэ сесст “{domain}” доторх бүх өөрчлөлтийг зөвшөөрөх"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

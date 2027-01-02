@@ -49,6 +49,11 @@ msgstr ""
 msgid "Go to Waiting Session"
 msgstr ""
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr ""
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr ""
@@ -94,6 +99,10 @@ msgstr ""
 
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
 msgstr ""
 
 #: apps/agents/src/draw.rs
@@ -275,6 +284,38 @@ msgid "Not installed"
 msgstr ""
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr ""
 
@@ -328,6 +369,42 @@ msgstr ""
 
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr ""
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
 msgstr ""
 
 #: apps/agents/src/stage.rs
@@ -520,6 +597,90 @@ msgid "Allow {name} to open a website?"
 msgstr ""
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr ""
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr ""
 
@@ -543,6 +704,23 @@ msgstr ""
 #. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr ""
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "New value"
 msgstr ""
 
 #: apps/agents/src/stage.rs
@@ -571,6 +749,27 @@ msgstr ""
 
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
+msgstr ""
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr ""
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
 msgstr ""
 
 #. Questions of the agent that come after this one

@@ -1084,7 +1084,8 @@ or logs. See [`services/backup/BACKUP.md`](services/backup/BACKUP.md).
 
 `byo-agents` shows sessions with coding agents, which `byo-assistant` starts as programs and talks to over the Agent Client Protocol (`libs/acp`), also without
 the window. What they write is only data, and what they ask for is only done if someone allows it. See
-[`apps/agents/AGENTS-APP.md`](apps/agents/AGENTS-APP.md).
+[`apps/agents/AGENTS-APP.md`](apps/agents/AGENTS-APP.md). They get MCP servers of ours to see and use apps, draw on the screen, arrange windows, change settings and show windows. An app
+that shows secrets or decides who may do what must be denied in the profile `computer-use` of `firewall.toml`, see [`ASSISTANT.md`](services/assistant/ASSISTANT.md#tools-for-agents).
 
 ### Writing tools
 

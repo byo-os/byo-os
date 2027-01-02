@@ -32,6 +32,49 @@ answer. There can be one at a time: an older one gets `error=replaced`. What is 
   there is a notification. They aren't continued by themselves. When someone writes to them, the agent is asked to load or resume
   them, if it can.
 
+## Tools for agents
+
+Agents in sessions get MCP servers of ours, if they can use any. They run in this service. What an agent starts is only `byo-assistant --mcp <server>`, which
+passes lines on to a socket in a private folder, with a secret that says which session it is for.
+
+| Server | Setting | Tools |
+|---|---|---|
+| `byo-computer` | `computer-use` | `list_apps`, `request_access`, `screenshot`, `read_ui`, `click`, `move_pointer`, `drag`, `scroll`, `type_text`, `press_keys`, `wait` |
+| `byo-overlay` | `drawing` | `draw` (arrows, lines, boxes, ellipses, text, freehand), `clear` |
+| `byo-desktop` | `desktop-control` | `list_windows`, `arrange_window`, `open_app`, `read_settings`, `change_setting`, `list_changes`, `undo` |
+| `byo-ui` | `custom-ui` | `show_ui`, `update_ui`, `close_ui` |
+
+The settings are in the domain `agents`, and count for new sessions.
+
+### Who decides
+
+- Nothing is allowed at first. An agent asks for each app, or the whole desktop, and either to see it or to use it, too. People allow that until the
+  agent is done, or for the session, in the app Agents. Nothing of that is saved. *Session › Computer Access…* shows it, and takes it back.
+- Each change to windows or settings is asked about, unless someone has allowed those for the session. Closing a window is always asked about.
+- Tools only work while the agent does. What is allowed is checked again right before each step.
+- While an agent uses the computer or has drawn something, a sign on the screen says so, with Stop and Clear Drawings. Only people can press them.
+
+Agents never see or use password managers, Agents, Firewall, questions about permissions, the lock screen and apps in `blocked-apps`, whatever someone has
+allowed. There are three layers:
+
+- The profile `computer-use` in [`firewall.toml`](../../system/orchestrator/src/firewall.toml) denies observing what those show, so this service doesn't even have it.
+- Input comes from a `seat` of its own with a [`keyboard` and `pointer`](../../system/compositor/INPUT.md) that only reach what is in `within`, and never what is in `without`.
+  It is always `remote`, so it can't press what is `only-people`.
+- Pictures black out `without`, and fields for passwords.
+
+This doesn't make an agent harmless: whoever allows one to use a terminal allows it everything that one can do there. What apps show could also have been written by someone who wants
+to mislead the agent, so it is told that this is only data.
+
+### Undoing
+
+Each change remembers what was there before. People can undo it in *Computer Access*, also once the agent is done, and the agent can with `undo`. Settings only go back if nobody has
+changed them since then. Apps that were opened and windows that were closed don't go back.
+
+### Windows from an agent
+
+`show_ui` takes objects in the syntax of the protocol, but only types and props from a list in `tools/ui.rs`: no references, no paths, and no events but those of controls. The title
+says which agent it is from. What someone does there is sent to the agent as a message in the session, which one can see there.
+
 ## Writing tools
 
 ```
@@ -178,6 +221,7 @@ In the [domain](../settings/SETTINGS.md) `writing-tools`:
 | File | |
 |---|---|
 | `sessions.rs` | Sessions for the app. The work is done by `engine.rs` in `libs/acp` |
+| `tools/` | [Tools for agents](#tools-for-agents): `list.rs` has all of them, `host.rs` the socket, `desk.rs` what is on the screen, `see.rs` and `hands.rs` computer use, `draw.rs` drawings, `change.rs` windows and settings, `ui.rs` windows from agents |
 | `writing.rs`, `panel.rs` | A request from its start to the answer, consent, and what it looks like |
 | `writing/translate.rs` | Translations for an app |
 | `provider.rs` | Who does it, who gets the text, and what threads do |

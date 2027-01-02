@@ -117,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 464] = [
+static KEYS: [Known; 469] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -126,6 +126,16 @@ static KEYS: [Known; 464] = [
         tr_later!("Show the agent’s thoughts.")),
     key("agents", "notify", "true", &[],
         tr_later!("Show a notification when an agent is done or needs a response and its session isn’t visible.")),
+    key("agents", "computer-use", "true", &[],
+        tr_later!("Let agents ask to see and use apps.")),
+    key("agents", "drawing", "true", &[],
+        tr_later!("Let agents ask to draw on the screen.")),
+    key("agents", "desktop-control", "true", &[],
+        tr_later!("Let agents ask to arrange windows, open apps and change settings.")),
+    key("agents", "custom-ui", "true", &[],
+        tr_later!("Let agents show windows of their own.")),
+    key("agents", "blocked-apps", "''", &[],
+        tr_later!("The IDs of apps that agents never see, separated by spaces.")),
     key("appearance", "color-scheme", "'dark'", &["dark", "light"],
         tr_later!("Dark or light appearance.")),
     key("appearance", "accent", "'multicolor'", &["multicolor", "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#71717a"],

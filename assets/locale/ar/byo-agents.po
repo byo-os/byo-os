@@ -51,6 +51,11 @@ msgstr "جلسة"
 msgid "Go to Waiting Session"
 msgstr "الانتقال إلى الجلسة المنتظرة"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "الوصول إلى الكمبيوتر…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "الجلسة التالية"
@@ -97,6 +102,10 @@ msgstr "جلسة جديدة"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} في {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "الوصول إلى الكمبيوتر"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -281,6 +290,38 @@ msgid "Not installed"
 msgstr "غير مثبت"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "مسموح به لهذه الجلسة"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "لا يُسمح للوكيل باستخدام تطبيقات أخرى."
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "حتى ينتهي الوكيل"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "التغييرات التي أجراها الوكيل"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "تم التراجع"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} ← {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "لا يمكن التراجع"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "مسح الرسومات"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "كتب الوكيل هذا الرابط. يؤدي إلى:"
 
@@ -335,6 +376,42 @@ msgstr "الإشعار عندما ينتهي وكيل أو ينتظر"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "فقط إذا كانت جلسته غير مرئية"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "أدوات للوكلاء"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "رؤية التطبيقات واستخدامها"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "يُطلب إذنك لكل تطبيق أولًا. تسري التغييرات على الجلسات الجديدة."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "الرسم على الشاشة"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "ترتيب النوافذ وتغيير الإعدادات"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "يُطلب إذنك قبل كل تغيير، ويمكنك التراجع عنه."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "إظهار نوافذ خاصة بها"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "التطبيقات التي لا يراها الوكلاء أبدًا"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "معرّفات التطبيقات، مفصولة بمسافات"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -538,6 +615,90 @@ msgid "Allow {name} to open a website?"
 msgstr "هل تريد السماح لـ {name} بفتح موقع ويب؟"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "هل تريد السماح لـ {name} بتغيير نافذة؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "هل تريد السماح لـ {name} بفتح تطبيق؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "هل تريد السماح لـ {name} بتغيير إعداد؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "هل تريد السماح لـ {name} برؤية {app} واستخدامه؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "هل تريد السماح لـ {name} برؤية {app}؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "هل تريد السماح لـ {name} برؤية سطح المكتب بالكامل واستخدامه؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "هل تريد السماح لـ {name} برؤية سطح المكتب بالكامل؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "هل تريد السماح لـ {name} بترتيب النوافذ؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "هل تريد السماح لـ {name} برؤية النوافذ المفتوحة؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "هل تريد السماح لـ {name} بفتح التطبيقات؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "هل تريد السماح لـ {name} بقراءة إعداداتك؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "هل تريد السماح لـ {name} بتغيير الإعدادات؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "هل تريد السماح لـ {name} بالرسم على الشاشة؟"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "يرى الوكيل كل نوافذ هذا التطبيق، ويمكنه النقر والكتابة فيها. يمكنه أن يفعل هناك كل ما يمكنك فعله، مثل إرسال شيء أو حذفه أو تشغيله."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "يرى الوكيل كل نوافذ هذا التطبيق وكل ما فيها."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "يرى الوكيل كل ما على شاشتك، ويمكنه النقر والكتابة في أي مكان. لا يمكنه الوصول إلى التطبيقات التي تحتوي على كلمات سر ولا إلى أسئلة كهذا السؤال."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "يرى الوكيل كل ما على شاشتك، باستثناء التطبيقات التي تحتوي على كلمات سر والأسئلة كهذا السؤال."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "يرى الوكيل عناوين كل النوافذ، وقد تحتوي على أسماء ملفات ومواقع ويب."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "يرى الوكيل إعدادات سطح المكتب والتطبيقات."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "يمكن للوكيل إظهار أسهم ونصوص وأشكال فوق كل النوافذ. يمكنك مسحها في أي وقت."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "السبب الذي ذكره الوكيل"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "الأمر"
 
@@ -562,6 +723,23 @@ msgstr "الأسطر"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "المتغير"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "معرّف التطبيق"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "تغيير"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "القيمة الحالية"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "القيمة الجديدة"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -590,6 +768,27 @@ msgstr "فتح في المتصفح"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "عدم الفتح"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "السماح هذه المرة"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "السماح لهذه الجلسة"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "السماح بكل تغييرات النوافذ لهذه الجلسة"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "السماح بفتح التطبيقات لهذه الجلسة"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "السماح بكل التغييرات في “{domain}” لهذه الجلسة"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

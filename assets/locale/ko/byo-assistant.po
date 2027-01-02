@@ -153,6 +153,30 @@ msgstr "텍스트는 {name}에 설정된 제공업체로 전송됩니다."
 msgid "Text is sent to {name}."
 msgstr "텍스트는 {name}에 전송됩니다."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} 에이전트가 이 컴퓨터를 사용하고 있습니다"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} 에이전트가 화면에 그렸습니다"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "그림 지우기"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "{agent} 에이전트가 만들었습니다. 여기에 입력한 내용은 에이전트에게 전송됩니다."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "‘{title}’에서 ‘{name}’ 버튼을 눌렀습니다."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "‘{title}’에서 ‘{name}’ 항목을 변경했습니다."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "서버에 키가 필요하지만 아직 지원되지 않습니다."

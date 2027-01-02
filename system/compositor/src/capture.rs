@@ -207,10 +207,17 @@ impl Secrets<'_, '_> {
     /// Where such fields can be seen, in the pixels that are drawn. If the picture is only of
     /// what is `inside` something, others aren't in front of them.
     pub fn rects(&self, inside: Option<Entity>) -> Vec<Rect> {
+        self.rects_with(inside, &[])
+    }
+
+    /// The same, with more that the picture shouldn't show
+    pub fn rects_with(&self, inside: Option<Entity>, hidden: &[Entity]) -> Vec<Rect> {
         let mut found = Vec::new();
         for (entity, props) in &self.fields {
             let is_secret = props.input_purpose.as_deref() == Some("password");
-            if !is_secret || inside.is_some_and(|i| !self.is_in(entity, i)) {
+            if !(is_secret || hidden.contains(&entity))
+                || inside.is_some_and(|i| !self.is_in(entity, i))
+            {
                 continue;
             }
             let Ok((_, node, transform, visible, index, clip, _)) = self.nodes.get(entity) else {

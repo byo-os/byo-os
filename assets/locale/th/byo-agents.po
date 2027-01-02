@@ -51,6 +51,11 @@ msgstr "เซสชัน"
 msgid "Go to Waiting Session"
 msgstr "ไปที่เซสชันที่กำลังรอ"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "การเข้าถึงคอมพิวเตอร์…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "เซสชันถัดไป"
@@ -97,6 +102,10 @@ msgstr "เซสชันใหม่"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} ใน {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "การเข้าถึงคอมพิวเตอร์"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -276,6 +285,38 @@ msgid "Not installed"
 msgstr "ไม่ได้ติดตั้ง"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "อนุญาตสำหรับเซสชันนี้"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "เอเจนต์ไม่ได้รับอนุญาตให้ใช้แอปอื่น"
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "จนกว่าเอเจนต์จะทำเสร็จ"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "การเปลี่ยนแปลงโดยเอเจนต์"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "เลิกทำแล้ว"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "เลิกทำไม่ได้"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "ล้างภาพวาด"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "เอเจนต์เป็นผู้เขียนลิงก์นี้ ลิงก์นำไปที่:"
 
@@ -330,6 +371,42 @@ msgstr "แจ้งเตือนเมื่อเอเจนต์ทำเ
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "เฉพาะเมื่อไม่ได้แสดงเซสชันของเอเจนต์อยู่"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "เครื่องมือสำหรับเอเจนต์"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "ดูและใช้แอป"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "ระบบจะถามคุณก่อนสำหรับแต่ละแอป การเปลี่ยนแปลงจะมีผลกับเซสชันใหม่"
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "วาดบนหน้าจอ"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "จัดเรียงหน้าต่างและเปลี่ยนการตั้งค่า"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "ระบบจะถามคุณก่อนการเปลี่ยนแปลงแต่ละครั้ง และคุณเลิกทำได้"
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "แสดงหน้าต่างของตัวเอง"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "แอปที่เอเจนต์ไม่มีทางเห็น"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "ID แอป คั่นด้วยช่องว่าง"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -518,6 +595,90 @@ msgid "Allow {name} to open a website?"
 msgstr "อนุญาตให้ {name} เปิดเว็บไซต์หรือไม่"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "อนุญาตให้ {name} เปลี่ยนหน้าต่างหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "อนุญาตให้ {name} เปิดแอปหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "อนุญาตให้ {name} เปลี่ยนการตั้งค่าหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "อนุญาตให้ {name} ดูและใช้ {app} หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "อนุญาตให้ {name} ดู {app} หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "อนุญาตให้ {name} ดูและใช้เดสก์ท็อปทั้งหมดหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "อนุญาตให้ {name} ดูเดสก์ท็อปทั้งหมดหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "อนุญาตให้ {name} จัดเรียงหน้าต่างหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "อนุญาตให้ {name} ดูว่ามีหน้าต่างใดเปิดอยู่หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "อนุญาตให้ {name} เปิดแอปต่างๆ หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "อนุญาตให้ {name} อ่านการตั้งค่าของคุณหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "อนุญาตให้ {name} เปลี่ยนการตั้งค่าต่างๆ หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "อนุญาตให้ {name} วาดบนหน้าจอหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "เอเจนต์เห็นหน้าต่างทั้งหมดของแอปนี้ และสามารถคลิกและพิมพ์ในหน้าต่างเหล่านั้นได้ เอเจนต์ทำได้ทุกอย่างที่คุณทำได้ในแอปนั้น เช่น ส่ง ลบ หรือเรียกใช้บางสิ่ง"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "เอเจนต์เห็นหน้าต่างทั้งหมดของแอปนี้และทุกอย่างที่อยู่ข้างใน"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "เอเจนต์เห็นทุกอย่างบนหน้าจอของคุณ และสามารถคลิกและพิมพ์ได้ทุกที่ มีเพียงแอปที่มีรหัสผ่านและคำถามแบบนี้เท่านั้นที่เอเจนต์เข้าถึงไม่ได้"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "เอเจนต์เห็นทุกอย่างบนหน้าจอของคุณ ยกเว้นแอปที่มีรหัสผ่านและคำถามแบบนี้"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "เอเจนต์เห็นชื่อของหน้าต่างทั้งหมด ซึ่งอาจมีชื่อไฟล์และเว็บไซต์"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "เอเจนต์เห็นการตั้งค่าของเดสก์ท็อปและแอป"
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "เอเจนต์แสดงลูกศร ข้อความ และรูปทรงเหนือหน้าต่างทั้งหมดได้ คุณล้างสิ่งเหล่านี้ได้ทุกเมื่อ"
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "เหตุผลที่เอเจนต์ให้ไว้"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "คำสั่ง"
 
@@ -542,6 +703,23 @@ msgstr "บรรทัด"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "ตัวแปร"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "ID แอป"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "เปลี่ยน"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "ค่าปัจจุบัน"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "ค่าใหม่"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -570,6 +748,27 @@ msgstr "เปิดในเบราว์เซอร์"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "ไม่เปิด"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "อนุญาตครั้งนี้"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "อนุญาตสำหรับเซสชันนี้"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "อนุญาตการเปลี่ยนแปลงหน้าต่างทั้งหมดสำหรับเซสชันนี้"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "อนุญาตการเปิดแอปสำหรับเซสชันนี้"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "อนุญาตการเปลี่ยนแปลงทั้งหมดใน “{domain}” สำหรับเซสชันนี้"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

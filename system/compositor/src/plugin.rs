@@ -310,6 +310,7 @@ pub fn add_pointer_events(app: &mut App) {
         .add_systems(
             PreUpdate,
             (
+                observers::limit_guests,
                 events::drag::update_drags,
                 events::drag::place_held,
                 observers::apply_pointer_captures,

@@ -280,3 +280,97 @@ msgstr "Горим"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "Зураг"
+
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "{app}-г харах, ашиглах"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "{app}-г харах"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Бүх ажлын талбарыг харах, ашиглах"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Бүх ажлын талбарыг харах"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Цонхнуудыг байрлуулах"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Ямар цонх нээлттэй байгааг харах"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Нээлттэй апп"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Тохиргоог унших"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "“{domain}” доторх тохиргоог өөрчлөх"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Дэлгэц дээр зурах"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "“{window}”-г урд гаргах"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "“{window}”-г дэлгэц дүүргэж томруулах"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "“{window}”-н хэмжээг сэргээх"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "“{window}”-г хавтанлах ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "“{window}”-г бүтэн дэлгэцээр харуулах"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "“{window}”-г багасгах"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "“{window}”-г өөр ажлын талбар руу зөөх ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "“{window}”-г өөр дэлгэц рүү зөөх ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "“{window}”-г хаах"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "{app}-г нээх"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "“{domain}” доторх “{key}” тохиргоог өөрчлөх"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Өгөгдмөл"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Өөрчлөлтийг буцааж чадсангүй"

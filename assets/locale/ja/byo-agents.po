@@ -51,6 +51,11 @@ msgstr "セッション"
 msgid "Go to Waiting Session"
 msgstr "待機中のセッションへ移動"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "コンピュータへのアクセス…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "次のセッション"
@@ -97,6 +102,10 @@ msgstr "新規セッション"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{folder}の{agent}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "コンピュータへのアクセス"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -276,6 +285,38 @@ msgid "Not installed"
 msgstr "未インストール"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "このセッションで許可済み"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "エージェントにはほかのアプリの使用が許可されていません。"
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "エージェントが完了するまで"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "エージェントによる変更"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "取り消し済み"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "取り消せません"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "描画を消去"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "このリンクはエージェントが書いたものです。リンク先："
 
@@ -330,6 +371,42 @@ msgstr "エージェントの完了時と待機時に通知"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "セッションが表示されていない場合のみ"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "エージェント用ツール"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "アプリの表示と使用"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "アプリごとに事前に確認されます。変更は新規セッションに適用されます。"
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "画面への描画"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "ウィンドウの配置と設定の変更"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "変更のたびに事前に確認され、取り消すこともできます。"
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "独自のウィンドウの表示"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "エージェントに決して見せないアプリ"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "アプリID（スペース区切り）"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -518,6 +595,90 @@ msgid "Allow {name} to open a website?"
 msgstr "{name}にウェブサイトを開くことを許可しますか？"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "{name}にウィンドウの変更を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "{name}にアプリを開くことを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "{name}に設定の変更を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "{name}に{app}の表示と使用を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "{name}に{app}の表示を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "{name}にデスクトップ全体の表示と使用を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "{name}にデスクトップ全体の表示を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "{name}にウィンドウの配置を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "{name}に開いているウィンドウの確認を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "{name}にさまざまなアプリを開くことを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "{name}に設定の読み取りを許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "{name}にさまざまな設定の変更を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "{name}に画面への描画を許可しますか？"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "エージェントはこのアプリのすべてのウィンドウを見て、その中でクリックや入力ができます。送信、削除、実行など、あなたがそこでできることはすべて行えます。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "エージェントはこのアプリのすべてのウィンドウとその内容を見ることができます。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "エージェントは画面上のすべてを見て、どこでもクリックや入力ができます。パスワードを含むアプリと、このような確認だけは対象外です。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "エージェントは、パスワードを含むアプリとこのような確認を除き、画面上のすべてを見ることができます。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "エージェントはすべてのウィンドウのタイトルを見ることができます。タイトルにはファイルやWebサイトの名前が含まれることがあります。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "エージェントはデスクトップとアプリの設定を見ることができます。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "エージェントはすべてのウィンドウの上に矢印、テキスト、図形を表示できます。いつでも消去できます。"
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "エージェントが示した理由"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "コマンド"
 
@@ -542,6 +703,23 @@ msgstr "行"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "変数"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "アプリID"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "変更"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "現在の値"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "新しい値"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -570,6 +748,27 @@ msgstr "ブラウザで開く"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "開かない"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "今回のみ許可"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "このセッションの間許可"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "このセッションの間ウィンドウの変更をすべて許可"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "このセッションの間アプリを開くことを許可"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "このセッションの間“{domain}”の変更をすべて許可"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

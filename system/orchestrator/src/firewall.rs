@@ -246,8 +246,8 @@ impl Rule {
             None if what.contains(['!', '?']) => return Err(wrong("it only needs a name")),
             None => (what, None),
         };
-        if of.is_some() && !matches!(action, Action::Event | Action::Ask) {
-            return Err(wrong("only events and requests are sent to someone"));
+        if of.is_some() && !matches!(action, Action::Event | Action::Ask | Action::Observe) {
+            return Err(wrong("only 'event', 'ask' and 'observe' can say to whom"));
         }
         let names = |text| Names::parse(text, sets).map_err(|e| wrong(&e));
         Ok(Self {
@@ -393,6 +393,21 @@ impl Access {
             true => last(&self.rules[..self.common.min(at)]),
             false => Some(at),
         }
+    }
+
+    /// Whether there are rules about whose objects it doesn't see, although it observes their type
+    pub fn has_hidden(&self) -> bool {
+        let is_it = |r: &Rule| {
+            let about = r.about.as_ref();
+            !r.allows && about.is_some_and(|a| a.action == Action::Observe && a.of.is_some())
+        };
+        self.is_enforced && self.rules.iter().any(is_it)
+    }
+
+    /// Whether an object of a type, with all that is in it, isn't there for it because of whose it is
+    pub fn hides(&self, kind: &str, owner: &str) -> bool {
+        let rule = self.deciding(Action::Observe, kind, "", owner);
+        rule.is_some_and(|r| !r.allows && r.about.as_ref().is_some_and(|a| a.of.is_some()))
     }
 
     /// Whether the same holds as with another one
@@ -862,6 +877,63 @@ mod tests {
             for name in ["popups", "commands"] {
                 assert!(chooses(&access(name)) && !does(&access(name)), "{name}");
             }
+        }
+    }
+
+    #[test]
+    fn agents_never_see_passwords() {
+        use Action::*;
+        let firewall = firewall("");
+        let ours = include_str!("../config/system.toml");
+        let boot = include_str!("../../boot/system.toml");
+        for config in [ours, boot] {
+            let config: toml::Table = toml::from_str(config).unwrap();
+            let mut all = config["process"].as_array().unwrap().iter();
+            let process = all.find(|p| p["name"].as_str() == Some("assistant"));
+            let process = process.unwrap();
+            let rules = process["rules"].as_array().unwrap().iter();
+            let rules: Vec<String> = rules.map(|r| r.as_str().unwrap().into()).collect();
+            let profile = Profiles::One(process["profile"].as_str().unwrap().into());
+            let access = firewall.access("assistant", &rules, &profile).unwrap();
+            for (action, what, part, of) in [
+                (Observe, "view", "", ""),
+                (Observe, "text", "", "app-notes"),
+                (Observe, "layer", "", "windows"),
+                (Observe, "window-info", "", "windows"),
+                (Observe, "space", "", "windows"),
+                (Observe, "screen", "", "compositor"),
+                (Observe, "application", "", "apps"),
+                (Observe, "settings-domain", "", "settings"),
+                (Observe, "app", "", "app-byo-agents"),
+                (Make, "seat", "", ""),
+                (Make, "keyboard", "", ""),
+                (Make, "pointer", "", ""),
+                (Ask, "app-window", "screenshot", "app-notes"),
+                (Ask, "screen", "screenshot", "compositor"),
+                (Ask, "view", "measure", "app-notes"),
+                (Ask, "view", "reveal", "app-notes"),
+                (Ask, "window-info", "maximize", "windows"),
+                (Ask, "app-window", "maximize", "app-notes"),
+                (Ask, "application", "launch", "apps"),
+                (Ask, "settings", "read", "settings"),
+                (Ask, "settings", "edit", "settings"),
+            ] {
+                let may = access.may("assistant", action, what, part, of);
+                assert!(may, "{action:?} {what} {part} {of}");
+            }
+            let hidden = [
+                "app-byo-keyring",
+                "app-byo-agents-2",
+                "app-byo-rules",
+                "passwords",
+                "permissions",
+                "lock",
+                "network-firewall",
+            ];
+            for of in hidden {
+                assert!(access.hides("view", of) && access.hides("text", of), "{of}");
+            }
+            assert!(access.has_hidden() && !access.hides("view", "app-notes"));
         }
     }
 

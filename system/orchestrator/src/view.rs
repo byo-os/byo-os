@@ -16,6 +16,7 @@ use std::collections::{HashMap, HashSet};
 use byo::parser::MAX_DEPTH;
 use byo::protocol::{Command, Prop};
 
+use crate::firewall::Access;
 use crate::id::QualifiedId;
 use crate::state::{Changes, Kind, Object, ObjectTree, Touch};
 use crate::texts::{TEXT, is_text};
@@ -43,6 +44,8 @@ pub struct View {
     roots: Vec<QualifiedId>,
     /// It has been built for the types that there are now.
     is_settled: bool,
+    /// What says that it doesn't see the objects of some, such as `deny observe @shown to passwords`
+    access: Option<Access>,
 }
 
 impl View {
@@ -58,6 +61,22 @@ impl View {
     pub fn unobserve(&mut self, name: &str) {
         self.types.remove(name);
         self.is_settled = false;
+    }
+
+    /// Other rules hold for it. Returns whether it may have to be built again.
+    pub fn set_access(&mut self, access: &Access) -> bool {
+        let new = access.has_hidden().then(|| access.clone());
+        let is_other = new.is_some() || self.access.is_some();
+        self.access = new;
+        self.is_settled &= !is_other;
+        is_other
+    }
+
+    /// Whether the rules keep an object from it, because of whose it is
+    fn is_hidden(&self, id: &QualifiedId, object: &Object) -> bool {
+        let kind = object.kind.as_type();
+        let hides = |access: &Access| kind.is_some_and(|k| access.hides(k, id.client()));
+        self.access.as_ref().is_some_and(hides)
     }
 
     /// Whether it has to be updated if these types are concerned, see [`ObjectTree::concerned`].
@@ -414,6 +433,9 @@ impl View {
         let Some(obj) = tree.get(id).filter(|_| level < MAX_HIDDEN) else {
             return;
         };
+        if self.is_hidden(id, obj) {
+            return;
+        }
         match &obj.kind {
             Kind::Slot(name) if tree.is_placeholder(obj) => {
                 if let Some(source) = tree.filled_by(id, obj) {
@@ -452,6 +474,9 @@ impl View {
         let mut id = id.clone();
         loop {
             let obj = tree.get(&id).expect("parents exist");
+            if self.is_hidden(&id, obj) {
+                return Anchor::Hidden;
+            }
             if found.is_none()
                 && obj.expansion.is_none()
                 && obj.kind.as_type().is_some_and(|k| self.types.contains(k))

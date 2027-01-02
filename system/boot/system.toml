@@ -363,6 +363,7 @@ rules = ["allow make network-firewall,on-top"]
 [[process]]
 name = "assistant"
 command = "byo-assistant"
+profile = "computer-use"
 rules = ["allow make agent-sessions,writing-tools"]
 
 # Holds what someone drags until they drag it on

@@ -13,6 +13,7 @@ use crate::diff::{self, Kind as Line};
 use crate::session::{Content, Item, Picture, Piece, Plan, Status, Step, Tool, path_of};
 use crate::words;
 use crate::{App, State, Terminal, paths};
+use byo_acp::tools::{self, Access, Deed, Level, Scope};
 
 /// So many items are there at first, and more for each time that someone wants to see earlier ones.
 pub const SHOWN: usize = 60;
@@ -830,6 +831,70 @@ fn title_of(ask: &Ask, name: &str) -> String {
         About::Run { .. } => tr!("Allow {name} to run a command?", name),
         About::Form { .. } => tr!("{name} has a question", name),
         About::Website { .. } => tr!("Allow {name} to open a website?", name),
+        About::Access { access, .. } => may_title(access, name),
+        About::Change { deed, .. } => match deed {
+            Deed::Window { .. } => tr!("Allow {name} to change a window?", name),
+            Deed::Open(_) => tr!("Allow {name} to open an app?", name),
+            Deed::Setting { .. } => tr!("Allow {name} to change a setting?", name),
+        },
+    }
+}
+
+/// Whether an agent may see or use something
+fn may_title(access: &Access, name: &str) -> String {
+    let can_use = access.level == Level::Control;
+    match &access.scope {
+        Scope::App { name: app, .. } if can_use => {
+            tr!("Allow {name} to see and use {app}?", name, app)
+        }
+        Scope::App { name: app, .. } => tr!("Allow {name} to see {app}?", name, app),
+        Scope::Desktop if can_use => tr!("Allow {name} to see and use the whole desktop?", name),
+        Scope::Desktop => tr!("Allow {name} to see the whole desktop?", name),
+        Scope::Windows if can_use => tr!("Allow {name} to arrange windows?", name),
+        Scope::Windows => tr!("Allow {name} to see which windows are open?", name),
+        Scope::Opening => tr!("Allow {name} to open apps?", name),
+        Scope::Settings => tr!("Allow {name} to read your settings?", name),
+        Scope::Domain(_) => tr!("Allow {name} to change settings?", name),
+        Scope::Drawing => tr!("Allow {name} to draw on the screen?", name),
+    }
+}
+
+/// What that means
+fn may_note(access: &Access) -> &'static str {
+    let can_use = access.level == Level::Control;
+    match &access.scope {
+        Scope::App { .. } if can_use => tr!(
+            "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+        ),
+        Scope::App { .. } => {
+            tr!("The agent sees all windows of this app and everything in them.")
+        }
+        Scope::Desktop if can_use => tr!(
+            "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+        ),
+        Scope::Desktop => tr!(
+            "The agent sees everything on your screen, except apps with passwords and questions like this one."
+        ),
+        Scope::Windows => tr!(
+            "The agent sees the titles of all windows, which can contain names of files and websites."
+        ),
+        Scope::Settings => tr!("The agent sees the settings of the desktop and apps."),
+        Scope::Drawing => tr!(
+            "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+        ),
+        Scope::Opening | Scope::Domain(_) => "",
+    }
+}
+
+/// What the agent has said about why, which can be anything
+fn reason(why: &str, page: &mut Page) {
+    if !why.is_empty() {
+        fact(
+            "ask-why",
+            tr!("Reason given by the agent"),
+            &words::reveal(why),
+            page,
+        );
     }
 }
 
@@ -922,6 +987,25 @@ fn details(ask: &Ask, page: &mut Page) {
             long("ask-message", message, class, page);
             fact("ask-address", tr!("Address"), &words::reveal(address), page);
         }
+        About::Access { access, why } => {
+            let class = "text-sm text-fg break-words w-full";
+            long("ask-means", may_note(access), class, page);
+            if let Scope::App { id, .. } = &access.scope {
+                // Several could have the same name.
+                fact("ask-app", tr!("App ID"), &words::reveal(id), page);
+            }
+            reason(why, page);
+        }
+        About::Change { deed, why } => {
+            fact("ask-deed", tr!("Change"), &deed.label(), page);
+            if let Deed::Setting { old, new, .. } = deed {
+                let value = |value: &Option<String>| tools::value_of(value.as_deref());
+                // Translators: The value of a setting that is there now
+                fact("ask-old", tr!("Current value"), &value(old), page);
+                fact("ask-new", tr!("New value"), &value(new), page);
+            }
+            reason(why, page);
+        }
     }
 }
 
@@ -1011,6 +1095,23 @@ fn answers(ask: &Ask) -> Vec<(String, &'static str)> {
         About::Run { .. } => own(tr!("Allow Command for This Session").to_owned()),
         About::Form { .. } => two(tr!("Send"), tr!("Decline")),
         About::Website { .. } => two(tr!("Open in Browser"), tr!("Don’t Open")),
+        About::Access { .. } => vec![
+            // Translators: Until the agent is done with what it does now
+            (tr!("Allow This Time").to_owned(), "primary"),
+            (tr!("Allow for This Session").to_owned(), "default"),
+            (tr!("Don’t Allow").to_owned(), "default"),
+        ],
+        About::Change { deed, .. } => match deed.access().map(|a| a.scope) {
+            Some(Scope::Windows) => {
+                own(tr!("Allow All Window Changes for This Session").to_owned())
+            }
+            Some(Scope::Opening) => own(tr!("Allow Opening Apps for This Session").to_owned()),
+            Some(Scope::Domain(domain)) => own(tr!(
+                "Allow All Changes in “{domain}” for This Session",
+                domain = words::reveal(&domain)
+            )),
+            _ => two(tr!("Allow"), tr!("Don’t Allow")),
+        },
     }
 }
 
