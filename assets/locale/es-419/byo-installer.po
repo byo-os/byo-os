@@ -46,6 +46,10 @@ msgid "Making the disk start up"
 msgstr "Preparando el arranque desde el disco"
 
 #: apps/installer/src/engine.rs
+msgid "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk."
+msgstr "La partición desde la que arranca esta computadora, “{path}”, está casi llena. Se necesitan {needed}, pero solo hay {free} disponibles. Libera espacio desde el otro sistema e inténtalo de nuevo. No se cambió nada en el disco."
+
+#: apps/installer/src/engine.rs
 msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
 msgstr "El sistema se descarga de “{server}”, que no responde. Conéctate a internet e inténtalo de nuevo. No se cambió nada en el disco."
 
