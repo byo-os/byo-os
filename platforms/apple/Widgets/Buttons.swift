@@ -197,7 +197,7 @@ struct ToggleWidget: View {
       Toggle(isOn: isOn) {
         HStack {
           caption
-          if isMixed { Image(systemName: "minus.square").accessibilityLabel(Text("Mixed")) }
+          if isMixed { Image(systemName: "minus.square").accessibilityLabel(Text(verbatim: Words.mixed)) }
         }
       }
       .toggleStyle(.switch)

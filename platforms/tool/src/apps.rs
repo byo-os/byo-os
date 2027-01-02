@@ -123,7 +123,12 @@ pub struct Names {
 
 impl Names {
     pub fn all(root: &Path) -> Vec<Self> {
-        let all = crate::data::matching(root, "assets/locale/*/apps.po", "*");
+        Self::in_catalog(root, "apps")
+    }
+
+    /// Those of a program of ours instead
+    pub fn in_catalog(root: &Path, name: &str) -> Vec<Self> {
+        let all = crate::data::matching(root, &format!("assets/locale/*/{name}.po"), "*");
         let read = |(path, language): (PathBuf, String)| {
             Some(Self {
                 language,
@@ -138,6 +143,14 @@ impl Names {
         let common = self.common.as_ref();
         let own = self.own.find(None, text, None);
         own.or_else(|| common?.find(None, text, None))
+    }
+
+    /// What an app is called, for a file that has it as it is
+    pub fn of_app<'a>(&'a self, app: &'a App) -> &'a str {
+        let found = self.find(&app.name);
+        found
+            .filter(|n| !n.contains(char::is_control))
+            .unwrap_or(&app.name)
     }
 }
 

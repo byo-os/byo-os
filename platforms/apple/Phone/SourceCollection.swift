@@ -292,7 +292,7 @@ private struct FieldContent: UIContentConfiguration {
         image: UIImage(systemName: isClosed ? "chevron.forward" : "chevron.down"))
       arrow.preferredSymbolConfiguration = UIImage.SymbolConfiguration(scale: .small)
       arrow.isAccessibilityElement = true
-      arrow.accessibilityLabel = isClosed ? "Collapsed" : "Expanded"
+      arrow.accessibilityLabel = isClosed ? Words.collapsed : Words.expanded
       add(arrow, .trailing(displayed: .always))
     }
     // On a page of its own, each leads to another page.

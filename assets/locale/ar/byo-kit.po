@@ -475,6 +475,26 @@ msgstr "الإصدار {version}، مبني على {base}"
 msgid "Based on {base}"
 msgstr "مبني على {base}"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "حالة مختلطة"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "موسّعة"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "مطوية"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "المستند"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "تسجيل الشاشة"

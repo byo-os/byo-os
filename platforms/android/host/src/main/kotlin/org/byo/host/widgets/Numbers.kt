@@ -126,7 +126,7 @@ internal fun StepperWidget(widget: Widget, chosen: String?, act: Act) {
         return "%.10f".format(Locale.ROOT, next).trimEnd('0').trimEnd('.')
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Step(widget, "minus", "Less", next(-1), act)
+        Step(widget, "minus", widget.text("less-label"), next(-1), act)
         val text = widget.text("text")
         if (text.isNotEmpty()) {
             Text(
@@ -134,7 +134,7 @@ internal fun StepperWidget(widget: Widget, chosen: String?, act: Act) {
                 maxLines = 1, style = MaterialTheme.typography.bodyLarge,
             )
         }
-        Step(widget, "plus", "More", next(1), act)
+        Step(widget, "plus", widget.text("more-label"), next(1), act)
     }
 }
 
@@ -183,8 +183,8 @@ internal fun ProgressWidget(widget: Widget) {
         Heading(widget.text("label"), widget.text("detail"))
         val modifier = Modifier.fillMaxWidth().semantics {
             contentDescription = widget.spoken
-            if (state == "error") stateDescription = "Error"
-            if (state == "paused") stateDescription = "Paused"
+            val name = widget.text("state-label")
+            if (name.isNotEmpty()) stateDescription = name
             if (value != null) progressBarRangeInfo = ProgressBarRangeInfo(value, 0f..1f)
         }
         if (value == null) LinearProgressIndicator(modifier, color) else LinearProgressIndicator({ value }, modifier, color)

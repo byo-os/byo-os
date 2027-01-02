@@ -106,3 +106,11 @@ msgstr "Tampilkan Semua Tab"
 #: services/controls/src/tabs.rs
 msgid "Close Other Tabs"
 msgstr "Tutup Tab Lain"
+
+#: services/controls/src/widgets.rs
+msgid "Decrease"
+msgstr "Kurangi"
+
+#: services/controls/src/widgets.rs
+msgid "Increase"
+msgstr "Tambah"

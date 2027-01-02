@@ -288,6 +288,7 @@ fn a_stepper_and_a_bar() {
     let mut t = on_a_platform();
     let out = t.send("?expand 0 app:n kind=stepper min=1 max=9 value=2 unit=\" px\"");
     has(&out, "value=2 text=\"2 px\" step=1 min=1 max=9");
+    has(&out, "less-label=Decrease more-label=Increase");
     has(
         &t.send("!change 0 app_-n-root value=12"),
         "!change 0 app:n value=9",
@@ -297,6 +298,9 @@ fn a_stepper_and_a_bar() {
     let out = t.send("?expand 2 app:q kind=progress-bar");
     has(&out, "+native app_-q-root widget=progress-bar");
     has_not(&out, "+timer");
+    has_not(&out, "state-label");
+    let out = t.send("?expand 3 app:r kind=progress-bar value=0 state=paused");
+    has(&out, "state=paused state-label=Paused");
 }
 
 #[test]

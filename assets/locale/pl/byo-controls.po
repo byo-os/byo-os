@@ -106,3 +106,11 @@ msgstr "Pokaż wszystkie karty"
 #: services/controls/src/tabs.rs
 msgid "Close Other Tabs"
 msgstr "Zamknij inne karty"
+
+#: services/controls/src/widgets.rs
+msgid "Decrease"
+msgstr "Zmniejsz"
+
+#: services/controls/src/widgets.rs
+msgid "Increase"
+msgstr "Zwiększ"

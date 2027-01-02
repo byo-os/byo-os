@@ -10,7 +10,7 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
 use super::{Made, Place};
-use crate::apps::{App, folders, name_of};
+use crate::apps::{App, Names, folders, name_of};
 use crate::build::run_command;
 use crate::platforms::{Gradle, Platform};
 use crate::{Result, icon};
@@ -77,15 +77,42 @@ fn escape(text: &str) -> String {
     text.replace('>', "&gt;").replace('"', "&quot;")
 }
 
-/// Text that isn't the name of something else, which begins with one of these
-fn label(text: &str) -> String {
-    let text = text.replace('\\', "\\\\");
+/// Text in a file with resources that isn't the name of something else, which begins with one of these
+fn string(text: &str) -> String {
+    let text = text.replace('\\', "\\\\").replace('\'', "\\'");
+    let text = escape(&text.replace('"', "\\\""));
     let start = if text.starts_with(['@', '?']) {
         "\\"
     } else {
         ""
     };
-    format!("{start}{}", escape(&text))
+    format!("{start}{text}")
+}
+
+/// What a folder for a language is called, whose names are those that Java once had for two of them
+fn folder_of(language: &str) -> String {
+    match language {
+        "he" => "values-iw".into(),
+        "id" => "values-in".into(),
+        _ => format!("values-b+{}", language.replace('-', "+")),
+    }
+}
+
+/// What the app is called, in a file for each language. They also say which languages it has.
+pub fn names(root: &Path, app: &App) -> Vec<(String, String)> {
+    let file = |folder: &str, name: &str| {
+        let text = format!(
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n    \
+             <string name=\"app_name\">{}</string>\n</resources>\n",
+            string(name)
+        );
+        (format!("res/{folder}/strings.xml"), text)
+    };
+    let all = Names::all(root);
+    let translated = all
+        .iter()
+        .map(|names| file(&folder_of(&names.language), names.of_app(app)));
+    translated.chain([file("values", &app.name)]).collect()
 }
 
 /// Text in Kotlin
@@ -143,9 +170,8 @@ pub fn manifest<'a>(
     };
     let _ = write!(
         text,
-        "    <application\n        android:label=\"{}\"{icon}\n        android:theme=\"@style/Start\">\n        \
-         <activity\n            android:name=\"{activity}\"\n            android:exported=\"true\">\n",
-        label(&app.name)
+        "    <application\n        android:label=\"@string/app_name\"{icon}\n        android:theme=\"@style/Start\">\n        \
+         <activity\n            android:name=\"{activity}\"\n            android:exported=\"true\">\n"
     );
     let typed = |types: Vec<String>| -> Vec<(&str, String)> {
         types.into_iter().map(|t| ("mimeType", t)).collect()
@@ -455,6 +481,9 @@ pub fn finish(made: &Made) -> Result<String> {
     let manifest = manifest(platform, app, made.uses.iter(), has_icon)?;
     crate::write(&main.join("AndroidManifest.xml"), manifest)?;
     crate::write(&main.join("res/values/styles.xml"), STYLES)?;
+    for (file, text) in names(made.root, app) {
+        crate::write(&main.join(file), text)?;
+    }
     crate::write(&main.join("assets/share.txt"), list(&place.share)?)?;
 
     let jar = project_folder.join("gradle/wrapper/gradle-wrapper.jar");

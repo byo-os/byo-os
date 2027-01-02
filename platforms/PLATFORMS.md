@@ -132,6 +132,9 @@ around, also what the platform draws: the engine says `rtl` for a widget and `is
 
 - macOS and iOS read what an app is called, and which languages it has, from `<language>.lproj/InfoPlist.strings`, which `byo-native` writes. The host for a Mac has to say
   itself that its windows are turned around, see `turnAround` in [`Host.swift`](apple/Mac/Host.swift).
+- The few words that the host for macOS and iOS says itself are in `Localizable.strings` next to it, from `HOST_WORDS` of `byo_kit::localized`. Everywhere else,
+  hosts say nothing of their own: what a screen reader needs comes from the daemons, translated, such as `less-label` of a `stepper`.
+- On Android, the name of the app is in `res/values-b+<language>/strings.xml`, which `byo-native` writes as well.
 - The title bars on Windows still begin at the left, and so do the menu bars with Win32. Windows only turns them around together with all coordinates of the window
   (`WS_EX_LAYOUTRTL`).
 

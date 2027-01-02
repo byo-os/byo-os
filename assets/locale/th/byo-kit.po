@@ -415,6 +415,26 @@ msgstr "เวอร์ชัน {version} พัฒนาจาก {base}"
 msgid "Based on {base}"
 msgstr "พัฒนาจาก {base}"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "ผสม"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "ขยายอยู่"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "ยุบอยู่"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "เอกสาร"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "การบันทึกหน้าจอ"

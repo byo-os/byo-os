@@ -43,7 +43,7 @@ import UniformTypeIdentifiers
     let files = FileManager.default
     let folder: URL = files.temporaryDirectory.appendingPathComponent(
       UUID().uuidString, isDirectory: true)
-    let whole: String = name.isEmpty ? "Document" : name
+    let whole: String = name.isEmpty ? Words.document : name
     let file: URL = folder.appendingPathComponent(filter?.named(whole) ?? whole)
     do {
       try files.createDirectory(at: folder, withIntermediateDirectories: true)

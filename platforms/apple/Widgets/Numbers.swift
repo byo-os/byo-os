@@ -209,7 +209,7 @@ struct ProgressWidget: View {
           .accessibilityLabel(Text(verbatim: widget.spoken))
         if let state = sign {
           Image(systemName: state).foregroundStyle(tint ?? Color.secondary).imageScale(.small)
-            .accessibilityLabel(Text(verbatim: widget.text("state") == "error" ? "Error" : "Paused"))
+            .accessibilityLabel(Text(verbatim: widget.text("state-label")))
         }
       }
     }

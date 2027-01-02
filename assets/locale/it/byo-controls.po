@@ -106,3 +106,11 @@ msgstr "Mostra tutte le schede"
 #: services/controls/src/tabs.rs
 msgid "Close Other Tabs"
 msgstr "Chiudi altre schede"
+
+#: services/controls/src/widgets.rs
+msgid "Decrease"
+msgstr "Diminuisci"
+
+#: services/controls/src/widgets.rs
+msgid "Increase"
+msgstr "Aumenta"

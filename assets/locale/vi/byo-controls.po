@@ -106,3 +106,11 @@ msgstr "Hiển thị tất cả tab"
 #: services/controls/src/tabs.rs
 msgid "Close Other Tabs"
 msgstr "Đóng các tab khác"
+
+#: services/controls/src/widgets.rs
+msgid "Decrease"
+msgstr "Giảm"
+
+#: services/controls/src/widgets.rs
+msgid "Increase"
+msgstr "Tăng"

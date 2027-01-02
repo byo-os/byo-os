@@ -439,6 +439,26 @@ msgstr "Версия {version}, на основе {base}"
 msgid "Based on {base}"
 msgstr "На основе {base}"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "Смешанное состояние"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "Развернуто"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "Свернуто"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "Документ"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "Запись экрана"

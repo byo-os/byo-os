@@ -106,3 +106,11 @@ msgstr "모든 탭 보기"
 #: services/controls/src/tabs.rs
 msgid "Close Other Tabs"
 msgstr "다른 탭 닫기"
+
+#: services/controls/src/widgets.rs
+msgid "Decrease"
+msgstr "줄이기"
+
+#: services/controls/src/widgets.rs
+msgid "Increase"
+msgstr "늘리기"

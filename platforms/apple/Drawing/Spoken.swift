@@ -133,13 +133,13 @@ struct Aria {
     }
     if role != "radio", let checked = all["aria-checked"] {
       switch checked {
-      case "true": parts.append("On")
-      case "mixed": parts.append("Mixed")
-      default: parts.append("Off")
+      case "true": parts.append(Words.on)
+      case "mixed": parts.append(Words.mixed)
+      default: parts.append(Words.off)
       }
     }
     if let expanded = all["aria-expanded"] {
-      parts.append(expanded == "true" ? "Expanded" : "Collapsed")
+      parts.append(expanded == "true" ? Words.expanded : Words.collapsed)
     }
     return parts.joined(separator: ", ")
   }

@@ -43,14 +43,15 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.byo.host.engine.Four
@@ -184,12 +185,16 @@ internal fun SourceItemWidget(widget: Widget, item: Item) {
         if (!isHeading || widget.has("collapsible")) {
             role = Role.Button
             selected = isSelected
-            onClick {
+            val press = {
                 item.click()
                 true
             }
+            onClick(action = press)
+            // TalkBack says by itself what that means.
+            if (widget.has("collapsible")) {
+                if (widget.has("collapsed")) expand(action = press) else collapse(action = press)
+            }
         }
-        if (widget.has("collapsible")) stateDescription = if (widget.has("collapsed")) "Collapsed" else "Expanded"
     }
     CompositionLocalProvider(LocalContentColor provides content) {
         Box(Modifier.fillMaxSize().then(spoken).then(look)) {

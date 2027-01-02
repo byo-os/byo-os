@@ -4,6 +4,7 @@
 
 use std::path::Path;
 
+use byo_kit::localized::HOST_WORDS;
 use toml::{Table, Value};
 
 use super::{Made, Place, script, write_program};
@@ -127,27 +128,42 @@ pub fn info(platform: &Platform, app: &App, executable: &str) -> String {
     text
 }
 
+/// Text in a file with names and words
+fn quoted(text: &str) -> String {
+    let text = text.replace('\\', "\\\\").replace('"', "\\\"");
+    format!("\"{text}\"")
+}
+
 /// What the app is called in other languages, which is in a file for each. They also say which languages it has: without them, menus,
 /// panels and so on of the system would be in English.
 pub fn names(root: &Path, app: &App) -> Vec<(String, String)> {
-    let quoted = |text: &str| text.replace('\\', "\\\\").replace('"', "\\\"");
     let file = |language: &str, name: &str| {
         let name = quoted(name);
-        let lines =
-            ["CFBundleDisplayName", "CFBundleName"].map(|key| format!("{key} = \"{name}\";\n"));
+        let lines = ["CFBundleDisplayName", "CFBundleName"].map(|key| format!("{key} = {name};\n"));
         (
             format!("{language}.lproj/InfoPlist.strings"),
             lines.concat(),
         )
     };
     let all = Names::all(root);
-    let translated = all.iter().map(|names| {
-        let name = names
-            .find(&app.name)
-            .filter(|n| !n.contains(char::is_control));
-        file(&names.language, name.unwrap_or(&app.name))
-    });
+    let translated = all
+        .iter()
+        .map(|names| file(&names.language, names.of_app(app)));
     translated.chain([file("en", &app.name)]).collect()
+}
+
+/// What the host itself says, in the same folders
+pub fn words(root: &Path) -> Vec<(String, String)> {
+    let file = |names: Names| {
+        let lines = HOST_WORDS.iter().filter_map(|word| {
+            let found = names.find(word)?;
+            Some(format!("{} = {};\n", quoted(word), quoted(found)))
+        });
+        let name = format!("{}.lproj/Localizable.strings", names.language);
+        (name, lines.collect::<String>())
+    };
+    let all = Names::in_catalog(root, "byo-kit");
+    all.into_iter().map(file).collect()
 }
 
 pub fn finish(made: &Made) -> Result<String> {
@@ -172,7 +188,7 @@ pub fn finish(made: &Made) -> Result<String> {
         Programs::Processes => place.config.join("Resources"),
         Programs::Threads => place.config.clone(),
     };
-    for (file, text) in names(root, app) {
+    for (file, text) in names(root, app).into_iter().chain(words(root)) {
         crate::write(&resources.join(file), text)?;
     }
     Ok(format!("{}.app", app.name))

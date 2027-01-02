@@ -427,6 +427,26 @@ msgstr "Versie {version}, gebaseerd op {base}"
 msgid "Based on {base}"
 msgstr "Gebaseerd op {base}"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "Gemengd"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "Uitgevouwen"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "Samengevouwen"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "Document"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "Schermopname"

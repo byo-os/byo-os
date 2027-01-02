@@ -5,6 +5,7 @@ use std::io;
 use byo::protocol::Prop;
 use byo_kit::native::Native;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use super::{Form, Forms, Out, frame, show};
 use crate::native::{common, input, options};
@@ -54,6 +55,9 @@ impl Form {
                 for name in ["min", "max"] {
                     props.extend(self.number(name).map(|value| amount(name, value)));
                 }
+                // What its buttons are called for those who don't see them
+                props.push(Prop::val("less-label", tr!("Decrease")));
+                props.push(Prop::val("more-label", tr!("Increase")));
             }
             "progress-bar" => {
                 props.extend(self.done().map(|done| amount("value", done)));
@@ -61,6 +65,12 @@ impl Form {
                     let value = self.get(name);
                     props.extend((!value.is_empty()).then(|| Prop::val(name, value.to_owned())));
                 }
+                let state = match self.get("state") {
+                    "error" => Some(tr!("Error")),
+                    "paused" => Some(tr!("Paused")),
+                    _ => None,
+                };
+                props.extend(state.map(|name| Prop::val("state-label", name)));
                 // One can do nothing with it.
                 return props;
             }

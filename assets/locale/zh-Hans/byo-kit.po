@@ -415,6 +415,26 @@ msgstr "版本 {version}，基于 {base}"
 msgid "Based on {base}"
 msgstr "基于 {base}"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "混合"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "已展开"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "已折叠"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "文档"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "录屏"

@@ -415,6 +415,26 @@ msgstr "버전 {version}, {base} 기반"
 msgid "Based on {base}"
 msgstr "{base} 기반"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "혼합"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "펼쳐짐"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "접힘"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "문서"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "화면 기록"

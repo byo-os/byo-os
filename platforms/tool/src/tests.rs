@@ -1,5 +1,7 @@
 use std::path::{Path, PathBuf};
 
+use byo_kit::localized::HOST_WORDS;
+
 use crate::apps::App;
 use crate::build::Look;
 use crate::packages::Packages;
@@ -190,6 +192,18 @@ fn apps_have_names_in_other_languages() {
     assert_eq!(of("de"), Some(german));
     assert!(of("en").unwrap().contains("\"Notes\""));
     assert!(of("zh-Hans").is_some());
+
+    // What is in Swift asks for these, and everyone has all of them.
+    let swift = std::fs::read_to_string(root().join("platforms/apple/Engine/Words.swift")).unwrap();
+    assert_eq!(swift.matches("(localized:").count(), HOST_WORDS.len());
+    for word in HOST_WORDS {
+        assert!(swift.contains(&format!("localized: \"{word}\"")), "{word}");
+    }
+    let files = bundle::words(&root());
+    let german = files
+        .iter()
+        .find(|(name, _)| name == "de.lproj/Localizable.strings");
+    assert_eq!(german.unwrap().1.lines().count(), HOST_WORDS.len());
 }
 
 #[test]
@@ -342,7 +356,7 @@ fn a_manifest_says_what_the_app_opens() {
         bundle::manifest(android, app, all.common.uses(app, &services), icon).unwrap()
     };
     let text = manifest(all.app("notes").unwrap(), true);
-    assert!(text.contains("android:label=\"Notes\""));
+    assert!(text.contains("android:label=\"@string/app_name\""));
     assert!(text.contains("android:icon=\"@mipmap/app_icon\""));
     assert!(text.contains("<data android:mimeType=\"text/markdown\" />"));
     assert!(text.contains("<data android:scheme=\"byo-notes\" />"));
@@ -362,11 +376,31 @@ fn a_manifest_says_what_the_app_opens() {
     let text = manifest(all.app("gallery").unwrap(), false);
     assert_eq!(text.matches("uses-permission").count(), 1);
     assert!(text.contains("android.permission.INTERNET"));
+}
 
+#[test]
+fn names_on_android() {
     let mut app = crate::apps::read_all(&root()).unwrap().remove(0);
-    app.name = "@A & \"B\"".into();
-    let text = manifest(&app, true);
-    assert!(text.contains("android:label=\"\\@A &amp; &quot;B&quot;\""));
+    let of = |app: &App, folder: &str| {
+        let files = bundle::names_for_android(&root(), app);
+        let file = format!("res/{folder}/strings.xml");
+        let found = files.into_iter().find(|(name, _)| *name == file);
+        found.unwrap_or_else(|| panic!("{file}")).1
+    };
+    let all = all();
+    let notes = all.app("notes").unwrap();
+    assert!(of(notes, "values").contains(">Notes<"));
+    assert!(of(notes, "values-b+de").contains(">Notizen<"));
+    for folder in [
+        "values-b+zh+Hans",
+        "values-b+es+419",
+        "values-iw",
+        "values-in",
+    ] {
+        of(notes, folder);
+    }
+    app.name = "@A & \"B's\"".into();
+    assert!(of(&app, "values").contains(">\\@A &amp; \\&quot;B\\'s\\&quot;<"));
 }
 
 #[test]

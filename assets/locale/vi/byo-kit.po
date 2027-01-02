@@ -415,6 +415,26 @@ msgstr "Phiên bản {version}, dựa trên {base}"
 msgid "Based on {base}"
 msgstr "Dựa trên {base}"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "Hỗn hợp"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "Đã mở rộng"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "Đã thu gọn"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "Tài liệu"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "Ghi màn hình"

@@ -106,3 +106,11 @@ msgstr "Бүх табыг харуулах"
 #: services/controls/src/tabs.rs
 msgid "Close Other Tabs"
 msgstr "Бусад табыг хаах"
+
+#: services/controls/src/widgets.rs
+msgid "Decrease"
+msgstr "Багасгах"
+
+#: services/controls/src/widgets.rs
+msgid "Increase"
+msgstr "Нэмэгдүүлэх"

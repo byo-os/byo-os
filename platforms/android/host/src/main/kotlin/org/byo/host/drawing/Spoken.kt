@@ -5,8 +5,10 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -99,10 +101,13 @@ private fun SemanticsPropertyReceiver.say(item: Item, aria: Aria) {
             true
         }
     } else if (aria.isPressed) {
-        onClick {
+        val press = {
             item.click()
             true
         }
+        onClick(action = press)
+        // TalkBack says by itself what that means.
+        aria.all["aria-expanded"]?.let { if (it == "true") collapse(action = press) else expand(action = press) }
     }
 }
 
@@ -121,12 +126,7 @@ internal class Aria(val all: Map<String, String>) {
 
     fun number(name: String) = all[name]?.toFloatOrNull()?.takeIf { it.isFinite() }
 
-    /** What Android has no words for itself */
-    val value: String
-        get() = listOfNotNull(
-            all["aria-valuetext"],
-            all["aria-expanded"]?.let { if (it == "true") "Expanded" else "Collapsed" },
-        ).joinToString(", ")
+    val value get() = all["aria-valuetext"].orEmpty()
 
     private companion object {
         val pressed = setOf(

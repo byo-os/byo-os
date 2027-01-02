@@ -269,7 +269,7 @@ struct SourceList: NSViewRepresentable {
       let isClosed: Bool = widget.has("collapsed")
       arrow.image = NSImage(
         systemSymbolName: isClosed ? "chevron.forward" : "chevron.down",
-        accessibilityDescription: isClosed ? "Collapsed" : "Expanded")
+        accessibilityDescription: isClosed ? Words.collapsed : Words.expanded)
     } else {
       arrow.image = nil
     }

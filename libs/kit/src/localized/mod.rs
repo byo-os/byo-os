@@ -43,6 +43,21 @@ pub use pseudo::{ACCENTS, MIRRORED};
 /// The name of the catalog with words that all programs use
 pub const COMMON: &str = "common";
 
+/// What the Swift part of our windows on Apple's platforms says itself. `byo-native` puts the translations into each app, as the system
+/// finds them there.
+pub const HOST_WORDS: [&str; 6] = [
+    crate::tr_later!("On"),
+    crate::tr_later!("Off"),
+    // Translators: what a screen reader says about a checkbox that is neither on nor off
+    crate::tr_later!("Mixed"),
+    // Translators: what a screen reader says about a group whose content is shown
+    crate::tr_later!("Expanded"),
+    // Translators: what a screen reader says about a group whose content is hidden
+    crate::tr_later!("Collapsed"),
+    // Translators: the name of a new file, if there is no better one
+    crate::tr_later!("Document"),
+];
+
 /// The largest file that is read, in bytes
 const LARGEST: u64 = 16 << 20;
 

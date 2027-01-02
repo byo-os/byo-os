@@ -106,3 +106,11 @@ msgstr "Mostrar todas las pestañas"
 #: services/controls/src/tabs.rs
 msgid "Close Other Tabs"
 msgstr "Cerrar las demás pestañas"
+
+#: services/controls/src/widgets.rs
+msgid "Decrease"
+msgstr "Reducir"
+
+#: services/controls/src/widgets.rs
+msgid "Increase"
+msgstr "Aumentar"

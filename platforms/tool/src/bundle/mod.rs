@@ -14,9 +14,9 @@ use crate::platforms::{Kind, Platform, Programs};
 use crate::words::Words;
 
 #[cfg(test)]
-pub use apk::{list, manifest, number_of, project};
+pub use apk::{list, manifest, names as names_for_android, number_of, project};
 #[cfg(test)]
-pub use app_bundle::{info, names};
+pub use app_bundle::{info, names, words};
 
 /// Where files of the system are if nobody says so
 pub const DATA_FOLDERS: &str = "/usr/local/share:/usr/share";

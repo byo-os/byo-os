@@ -427,6 +427,26 @@ msgstr "संस्करण {version}, {base} पर आधारित"
 msgid "Based on {base}"
 msgstr "{base} पर आधारित"
 
+#. what a screen reader says about a checkbox that is neither on nor off
+#: libs/kit/src/localized/mod.rs
+msgid "Mixed"
+msgstr "मिश्रित"
+
+#. what a screen reader says about a group whose content is shown
+#: libs/kit/src/localized/mod.rs
+msgid "Expanded"
+msgstr "विस्तृत"
+
+#. what a screen reader says about a group whose content is hidden
+#: libs/kit/src/localized/mod.rs
+msgid "Collapsed"
+msgstr "संक्षिप्त"
+
+#. the name of a new file, if there is no better one
+#: libs/kit/src/localized/mod.rs
+msgid "Document"
+msgstr "दस्तावेज़"
+
 #: libs/kit/src/permissions.rs
 msgid "Screen recording"
 msgstr "स्क्रीन रिकॉर्डिंग"
