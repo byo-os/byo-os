@@ -16,6 +16,8 @@ pub enum Font {
     Pixel,
     /// Written by hand
     Script,
+    /// Only capital letters, as narrow as on the signs and screens of animated films
+    Narrow,
 }
 
 impl Font {
@@ -25,6 +27,7 @@ impl Font {
             Self::Mono => include_bytes!("../../../assets/fonts/FiraMono-Bold.ttf"),
             Self::Pixel => include_bytes!("../../../assets/fonts/pixel/ByoPixelSans-Bold.ttf"),
             Self::Script => include_bytes!("../../../assets/fonts/Tangerine-Bold.ttf"),
+            Self::Narrow => include_bytes!("../../../assets/fonts/themes/SqueezedCaps.ttf"),
         }
     }
 }

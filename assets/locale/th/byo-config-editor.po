@@ -1088,6 +1088,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "สไตล์ของกลุ่มการตั้งค่า: เป็นแถวบนการ์ด หรือเป็นกลุ่มที่กระชับกว่าพร้อมเส้นขอบ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr "อีกภาษาหนึ่งที่ใช้แสดงป้ายกำกับด้วย เช่น “ja” หรือ “none” หากว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr "ป้ายกำกับใดมีภาษาที่สอง และมีขนาดเท่าใด เช่น “title=lg group=base menu=none” หากว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr "หากใช้ “frame” กรอบหน้าต่างจะแสดงแอป สถานะ และขนาด หากว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr "คำบนปุ่มของหน้าต่างแทนสัญลักษณ์ หากว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "สไตล์ของแท็บในหน้าต่างและกล่องโต้ตอบ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
 

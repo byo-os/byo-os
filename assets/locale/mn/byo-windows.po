@@ -7,6 +7,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Terminate"
+msgstr "Дуусгах"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Maximize"
+msgstr "Томруулах"
+
+#: services/windows/src/controls.rs
 #: services/windows/src/manager.rs
 msgid "Minimize"
 msgstr "Багасгах"
@@ -104,3 +114,11 @@ msgstr "{screen} дэлгэц рүү зөөх"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Ажлын орчин {number}"
+
+#: services/windows/src/window.rs
+msgid "Active"
+msgstr "Идэвхтэй"
+
+#: services/windows/src/window.rs
+msgid "Inactive"
+msgstr "Идэвхгүй"

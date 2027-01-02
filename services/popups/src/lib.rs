@@ -15,7 +15,7 @@ use byo::protocol::Command;
 use byo::tree::ObjectTree;
 use byo::{Prop, byo_write};
 use byo_kit::keys::KeyStyle;
-use byo_kit::localized::is_mirrored;
+use byo_kit::localized::{is_mirrored, second};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -252,6 +252,13 @@ impl Popups {
     fn has_lists(&self) -> bool {
         let all = self.tree.objects_of_type("appearance");
         all.iter().any(|a| text(a, "select-look") == "list")
+    }
+
+    /// The theme may want labels in two languages.
+    fn use_second(&self) {
+        let all = self.tree.objects_of_type("appearance");
+        let get = |name| all.first().map_or("", |a| text(a, name));
+        second::set(get("second-language"), get("second-language-for"));
     }
 
     /// Whether the theme has menus that nothing can be seen through

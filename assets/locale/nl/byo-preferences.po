@@ -1426,6 +1426,7 @@ msgid "Sticks"
 msgstr "Sticks"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "Knoppen"
 
@@ -1725,6 +1726,7 @@ msgid "More space"
 msgstr "Meer ruimte"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "Groter"
 
@@ -2714,6 +2716,7 @@ msgid "Desktop and Dock"
 msgstr "Bureaublad en dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "Menu’s"
 
@@ -4700,6 +4703,16 @@ msgstr "taal vertaling onvolledig vervanging"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr "Tweede taal"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr "leren tweetalig vertaling labels"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "Verticale indeling (bèta)"
 
@@ -5395,6 +5408,7 @@ msgid "Where apps show their sections"
 msgstr "Waar apps hun secties tonen"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "Zijbalken"
 
@@ -6422,6 +6436,35 @@ msgid "{language} (Beta)"
 msgstr "{language} (bèta)"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr "Op basis van thema"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr "Tweede taal"
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr "Venstertitels"
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr "Groepstitels"
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr "Labels van instellingen"
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr "Grote knoppen"
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr "Grootst"
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "Automatisch ({language})"
 
@@ -6485,6 +6528,10 @@ msgstr "Zelfde als systeem ({language})"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "De vertaling is niet volledig en is niet gecontroleerd door mensen die deze taal lezen. Al het andere is in deze taal"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr "Toont labels ook in een andere taal, zoals een taal die je leert"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
@@ -6623,6 +6670,31 @@ msgstr "Mountain View"
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "Werkstations"
+
+#. A group of themes that look like computers people had at home in the 1980s and 1990s
+#: apps/preferences/src/themes.rs
+msgid "Home Computers"
+msgstr "Homecomputers"
+
+#. A group of themes that look like computers in films about the future
+#: apps/preferences/src/themes.rs
+msgid "Science Fiction"
+msgstr "Sciencefiction"
+
+#. A group of themes that look like the menus of old video games
+#: apps/preferences/src/themes.rs
+msgid "Video Games"
+msgstr "Videogames"
+
+#. A group of themes that look like things, such as a music player made of metal or a wooden desk
+#: apps/preferences/src/themes.rs
+msgid "Objects"
+msgstr "Voorwerpen"
+
+#. A group of themes that look as if someone had made them by hand, such as of clay or with crayons
+#: apps/preferences/src/themes.rs
+msgid "Made by Hand"
+msgstr "Handgemaakt"
 
 #: apps/preferences/src/themes.rs
 msgid "Others"

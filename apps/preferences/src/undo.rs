@@ -190,7 +190,7 @@ pub const SEVERAL: &str = tr_later!("Settings");
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 222] = [
+const LABELS: [(&str, &str); 224] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", tr_later!("Accent Color")),
     ("appearance-accent", tr_later!("Accent Color")),
@@ -286,6 +286,8 @@ const LABELS: [(&str, &str); 222] = [
     ("panel-clock-seconds", tr_later!("Clock")),
     ("region-locale", tr_later!("Region")),
     ("region-language", tr_later!("Language")),
+    ("appearance-second-language", tr_later!("Second Language")),
+    ("appearance-second-language-for", tr_later!("Second Language")),
     ("region-vertical", tr_later!("Vertical Layout")),
     ("region-short-date", tr_later!("Short Dates")),
     ("region-numbers", tr_later!("Numbers")),

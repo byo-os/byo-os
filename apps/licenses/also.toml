@@ -148,6 +148,24 @@ summary = "A font made of pixels, for a theme."
 texts = ["assets/fonts/LICENSE-ByoPixelSans.txt"]
 
 [[entry]]
+name = "BYO Pixel Serif (DejaVu Serif)"
+group = "art"
+license = "Bitstream-Vera"
+in = ["byo-compositor"]
+homepage = "https://dejavu-fonts.github.io/"
+summary = "A font made of pixels, for a theme."
+texts = ["assets/fonts/LICENSE-DejaVu.txt"]
+
+[[entry]]
+name = "BYO Squeezed Sans, Squeezed Caps and Crooked (Liberation)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/liberationfonts/liberation-fonts"
+summary = "Narrow and crooked letters, for themes."
+texts = ["assets/fonts/LICENSE-LiberationFonts.txt"]
+
+[[entry]]
 name = "BYO Pixel JP, SC and TC 12 (Fusion Pixel)"
 group = "art"
 license = "OFL-1.1"

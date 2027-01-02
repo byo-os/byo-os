@@ -1094,6 +1094,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠶᠠᠩᠵᠤ᠄ ᠺᠠᠷᠲ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠮᠥᠷ ᠡᠰᠡᠪᠡᠯ ᠬᠦᠷᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠲᠠᠢ᠂ ᠢᠯᠡᠭᠦᠦ ᠨᠢᠭᠲᠠ ᠪᠦᠯᠦᠭ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠣᠯ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ᠃"
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "ᠴᠣᠩᠬᠣ ᠪᠠ ᠬᠠᠷᠢᠯᠴᠠᠬᠤ ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢᠨ ᠶᠠᠩᠵᠤ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠣᠯ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ᠃"
 

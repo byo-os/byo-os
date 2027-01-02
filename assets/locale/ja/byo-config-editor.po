@@ -1088,6 +1088,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "設定グループのスタイル：カード上の行、または輪郭付きのコンパクトなグループ。空の場合はテーマに従います。"
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr "ラベルを併記するもう1つの言語（「ja」など）、または「none」。空の場合はテーマに従います。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr "第2言語を併記するラベルとその大きさ（「title=lg group=base menu=none」など）。空の場合はテーマに従います。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr "「frame」では、ウインドウの枠にアプリ、状態、サイズが表示されます。空の場合はテーマに従います。"
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr "ウインドウのボタンに記号の代わりに表示する言葉。空の場合はテーマに従います。"
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "ウィンドウとダイアログのタブのスタイル。空の場合はテーマに従います。"
 

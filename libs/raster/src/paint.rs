@@ -353,6 +353,7 @@ fn draw_item(
         }),
         Look::Relief(l) => to.shade(&**l),
         Look::Splash(l) => to.shade(l),
+        Look::Matter(l) => to.shade(&**l),
         Look::Picture(l) => to.picture(l),
         Look::Glyphs(l) => to.glyphs(l),
         Look::Group(l) => {

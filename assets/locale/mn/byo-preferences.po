@@ -1426,6 +1426,7 @@ msgid "Sticks"
 msgstr "Стик"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "Товч"
 
@@ -1725,6 +1726,7 @@ msgid "More space"
 msgstr "Илүү их зай"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "Томруулах"
 
@@ -2714,6 +2716,7 @@ msgid "Desktop and Dock"
 msgstr "Ажлын талбар ба Dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "Цэс"
 
@@ -4700,6 +4703,16 @@ msgstr "хэл орчуулга дутуу орлуулах"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr "Хоёр дахь хэл"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr "сурах хоёр хэл орчуулга шошго"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "Босоо байрлал (Бета)"
 
@@ -5395,6 +5408,7 @@ msgid "Where apps show their sections"
 msgstr "Аппууд хэсгүүдээ хаана харуулах"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "Хажуугийн самбар"
 
@@ -6422,6 +6436,35 @@ msgid "{language} (Beta)"
 msgstr "{language} (Бета)"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr "Загвараас хамаарна"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr "Хоёр дахь хэл"
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr "Цонхны гарчиг"
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr "Бүлгийн гарчиг"
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr "Тохиргооны шошго"
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr "Том товчлуур"
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr "Хамгийн том"
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "Автомат ({language})"
 
@@ -6485,6 +6528,10 @@ msgstr "Системтэй ижил ({language})"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "Орчуулга бүрэн биш бөгөөд энэ бичгийг уншдаг хүмүүс шалгаагүй. Бусад бүх зүйл энэ хэлээр харагдана"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr "Шошгыг таны сурч буй хэл зэрэг өөр хэлээр мөн харуулна"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
@@ -6623,6 +6670,31 @@ msgstr "Mountain View"
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "Ажлын станц"
+
+#. A group of themes that look like computers people had at home in the 1980s and 1990s
+#: apps/preferences/src/themes.rs
+msgid "Home Computers"
+msgstr "Гэрийн компьютер"
+
+#. A group of themes that look like computers in films about the future
+#: apps/preferences/src/themes.rs
+msgid "Science Fiction"
+msgstr "Шинжлэх ухааны зөгнөлт"
+
+#. A group of themes that look like the menus of old video games
+#: apps/preferences/src/themes.rs
+msgid "Video Games"
+msgstr "Видео тоглоом"
+
+#. A group of themes that look like things, such as a music player made of metal or a wooden desk
+#: apps/preferences/src/themes.rs
+msgid "Objects"
+msgstr "Эд зүйлс"
+
+#. A group of themes that look as if someone had made them by hand, such as of clay or with crayons
+#: apps/preferences/src/themes.rs
+msgid "Made by Hand"
+msgstr "Гар хийцийн"
 
 #: apps/preferences/src/themes.rs
 msgid "Others"

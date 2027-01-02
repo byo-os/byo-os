@@ -229,11 +229,52 @@ pub enum Moving {
     Frame,
 }
 
+/// What is written on the buttons of windows, instead of signs
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Words {
+    #[default]
+    None,
+    /// What they are called everywhere
+    Usual,
+    /// As the computer of a film would say it
+    Stern,
+}
+
+/// How wide a letter on a button is at most, and the space around a word
+const LETTER: f64 = 6.5;
+const AROUND_WORD: f64 = 12.0;
+
+impl Words {
+    pub fn on(self, button: &str) -> Option<&'static str> {
+        let text = match (self, button) {
+            (Self::None, _) | (_, "menu") => return None,
+            (Self::Stern, "close") => trc!("window", "Terminate"),
+            (Self::Stern, "maximize") => trc!("window", "Maximize"),
+            _ => spoken(button),
+        };
+        Some(text)
+    }
+
+    /// How wide a button with one of them is. Chinese characters and so on are twice as wide as letters.
+    fn width(self, button: &str) -> Option<f64> {
+        let wide = |c: char| {
+            if c >= '\u{1100}' {
+                2.0 * LETTER
+            } else {
+                LETTER
+            }
+        };
+        let width: f64 = self.on(button)?.chars().map(wide).sum();
+        Some((width + AROUND_WORD).round().min(110.0))
+    }
+}
+
 /// What is the same for the controls of all windows
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Look {
     pub buttons: Buttons,
     pub signs: Signs,
+    pub words: Words,
     pub corners: Corners,
     pub sheets: Sheets,
     /// On a phone, a page stays as large as it is behind a sheet. Otherwise, it goes back a bit, as if it was a card below it.
@@ -243,6 +284,8 @@ pub struct Look {
     pub zoom: Zoom,
     /// The title is on the left, after the icon of the app.
     pub title_left: bool,
+    /// The frame says something about the window below it.
+    pub has_labels: bool,
     /// People read from right to left, so all in a title bar is at the other side: its parts are `dir-auto`, and left and right
     /// are where lines begin and end here.
     pub is_mirrored: bool,
@@ -376,7 +419,7 @@ impl Sizes {
         );
         let width = size("window-button-width", usual.button.0, 11.0, 48.0);
         let height = size("window-button-height", usual.button.1, 11.0, 32.0);
-        let frame = size("window-frame-width", usual.frame, 1.0, 8.0);
+        let frame = size("window-frame-width", usual.frame, 1.0, 40.0);
         // Some of them are as high as the title bar.
         let space = if signs.is_flush() { 0 } else { 2 };
         Self {
@@ -385,9 +428,9 @@ impl Sizes {
             gap: number("window-button-gap").map(|n| n.clamp(0.0, 12.0).round() as u16),
             close: number("window-close-width").map(|n| n.clamp(11.0, 64.0).round() as u16),
             frame,
-            frame_top: size("window-frame-top", frame, 1.0, 8.0),
-            frame_bottom: size("window-frame-bottom", frame, 1.0, 12.0),
-            frame_box: size("window-box-width", frame, 1.0, 8.0),
+            frame_top: size("window-frame-top", frame, 1.0, 40.0),
+            frame_bottom: size("window-frame-bottom", frame, 1.0, 40.0),
+            frame_box: size("window-box-width", frame, 1.0, 40.0),
             raise: size("titlebar-raise", usual.raise, 0.0, 10.0),
             menus: size(
                 "menu-bar-height",
@@ -439,6 +482,8 @@ impl Look {
         Self {
             shape: BarShape::Bar,
             corners: Corners::Plain,
+            // There is no space for them.
+            words: Words::None,
             menus: Menus::Elsewhere,
             sizes,
             ..self
@@ -502,6 +547,12 @@ impl Look {
                 "arms" => Corners::Arms,
                 _ => Corners::Plain,
             },
+            words: match value("window-words") {
+                _ if signs == Signs::Dots => Words::None,
+                "usual" => Words::Usual,
+                "stern" => Words::Stern,
+                _ => Words::None,
+            },
             sheets: match value("sheet-look") {
                 "window" => Sheets::Window,
                 "box" => Sheets::Box,
@@ -538,6 +589,7 @@ impl Look {
             },
             plain_toolbars,
             title_left: value("window-title") == "left",
+            has_labels: value("window-labels") == "frame",
             is_mirrored: byo_kit::localized::is_mirrored(),
             // Menus are below one.
             has_titlebars: value("titlebars") == "always" || menus == Menus::Rows,
@@ -568,6 +620,9 @@ impl Look {
 
     /// The one that closes the window can be wider than the others.
     pub fn button_width(&self, button: &str) -> f64 {
+        if let Some(width) = self.words.width(button) {
+            return width;
+        }
         let own = self.sizes.close.filter(|_| button == "close");
         own.unwrap_or(self.sizes.button.0).into()
     }
@@ -626,8 +681,8 @@ impl Look {
             (
                 look.signs,
                 look.sheets,
-                look.corners,
-                (look.title_left, look.is_mirrored),
+                (look.corners, look.words),
+                (look.title_left, look.is_mirrored, look.has_labels),
                 look.has_titlebars,
                 (split, look.has_menu_button(), look.shape, look.menus),
                 (look.sizes, look.says_device),
@@ -1345,11 +1400,11 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
 }
 
 /// What a button is called for those who don't see it
-fn spoken(action: &str) -> &str {
+fn spoken(action: &str) -> &'static str {
     match action {
         "close" => tr!("Close"),
         "minimize" => tr!("Minimize"),
         "maximize" => trc!("window", "Zoom"),
-        _ => action,
+        _ => "",
     }
 }

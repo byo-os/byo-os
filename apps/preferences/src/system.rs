@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::formats::{self, Units, country_of};
 use byo_kit::language;
 use byo_kit::localized::numbers::Digits;
+use byo_kit::localized::second::{self, Kind};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
@@ -76,6 +77,51 @@ fn languages(now: &str, auto: String) -> String {
     all.dedup();
     let all = all.iter().map(|(name, code)| format!("\n{code}={name}"));
     format!("auto={auto}{}", all.collect::<String>())
+}
+
+fn or_auto(now: &str) -> &str {
+    if now.is_empty() { "auto" } else { now }
+}
+
+/// What labels can also be in, next to the language that one has chosen
+fn seconds(now: &str) -> String {
+    let mut all = byo_kit::localized::languages();
+    all.push("en".to_owned());
+    all.extend(Some(now.to_owned()).filter(|l| !matches!(&**l, "" | "none")));
+    let mut all: Vec<_> = all.iter().map(|l| (language::own_name(l), l)).collect();
+    all.sort();
+    all.dedup();
+    let all = all.iter().map(|(name, code)| format!("\n{code}={name}"));
+    options(&[("auto", tr!("Based on theme")), ("none", tr!("None"))]) + &all.collect::<String>()
+}
+
+/// How large the labels in the second language are, for each kind of control
+fn draw_sizes(now: &str, page: &mut Page) {
+    card("second", tr!("Second Language"), page, |page| {
+        for kind in Kind::ALL {
+            let label = match kind {
+                Kind::Title => tr!("Window titles"),
+                Kind::Group => tr!("Group titles"),
+                Kind::Label => tr!("Labels of settings"),
+                Kind::Sidebar => tr!("Sidebars"),
+                Kind::Button => tr!("Buttons"),
+                Kind::LargeButton => tr!("Large buttons"),
+                Kind::Menu => tr!("Menus"),
+            };
+            let choices = options(&[
+                ("none", tr!("Off")),
+                ("xs", tr!("Small")),
+                ("sm", tr!("Medium")),
+                ("base", tr!("Large")),
+                ("lg", tr!("Larger")),
+                ("xl", tr!("Largest")),
+            ]);
+            let id = format!("second-size-{}", kind.name());
+            row(&format!("{id}-r"), label, "", page, |page| {
+                select(&id, &choices, second::size_in(now, kind), page);
+            });
+        }
+    });
 }
 
 /// What can be instead of texts that the language doesn't have yet. Each of these is the whole setting, as that is a list.
@@ -211,6 +257,18 @@ impl Hardware {
                     },
                 );
             }
+            let now = settings.get("appearance-second-language");
+            let note =
+                tr!("Shows labels in another language, too, such as one that you are learning");
+            row(
+                "second-language-r",
+                tr!("Second language"),
+                note,
+                page,
+                |page| {
+                    select("second-language", &seconds(now), or_auto(now), page);
+                },
+            );
             let note = tr!(
                 "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
             );
@@ -225,6 +283,9 @@ impl Hardware {
                 select("opt-region-vertical", &choices, now, page);
             });
         });
+        if !matches!(settings.get("appearance-second-language"), "" | "none") {
+            draw_sizes(settings.get("appearance-second-language-for"), page);
+        }
         if let Some(language) = self.first("system-language") {
             let now = text(language, "language");
             card("language", tr!("System"), page, |page| {

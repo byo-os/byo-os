@@ -6,10 +6,11 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::localized::second;
 
 use crate::aria;
 use crate::bars::Place;
-use crate::expand::sign_of;
+use crate::expand::{STACKED, is_stacked, patch_second, sign_of};
 use crate::keys;
 use crate::native;
 use crate::signs::Sign;
@@ -305,7 +306,7 @@ fn is_labeled(state: &ControlState) -> bool {
 }
 
 /// The view that looks like a button or group. In a toolbar, it is in another one, together with its name.
-fn look_part(state: &ControlState) -> String {
+pub fn look_part(state: &ControlState) -> String {
     let is_inside = state.props.contains_key(IN_BAR);
     part(state, if is_inside { "look" } else { "root" })
 }
@@ -605,8 +606,9 @@ pub fn root_class(button: &ControlState) -> String {
         true => props.get("class").map_or("", String::as_str),
         false => "",
     };
+    let stacked = if is_stacked(button) { STACKED } else { "" };
     format!(
-        "relative flex-row {size} shrink-0 items-center justify-center {skins} {class} {}",
+        "relative flex-row {size} shrink-0 items-center justify-center {skins}{stacked} {class} {}",
         shown(button, large.unwrap_or_else(|| HEIGHT.get()))
     )
 }
@@ -712,7 +714,28 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
     root.extend(aria::disabled(button.disabled));
     draw_placed(em, button, root, vec![class(root_class(button))], |em| {
         draw_inside(em, button)
-    })
+    })?;
+    if second::is_on() {
+        patch_second(em, button)
+    } else {
+        Ok(())
+    }
+}
+
+/// Whether there can be a second label in it. In toolbars and groups, there is no space for that.
+pub fn has_space(button: &ControlState) -> bool {
+    !button.props.contains_key(IN_BAR) && !button.props.contains_key(GROUP_SIZE)
+}
+
+/// What its label looks like
+pub fn label_skins(button: &ControlState) -> String {
+    let color = match tone(button) {
+        Some("accent") => "skin-bubble-accent-label",
+        Some("danger") => "skin-bubble-danger-label",
+        _ if button.disabled => "skin-bubble-label-disabled",
+        _ => "",
+    };
+    format!("skin-bubble-label {color}")
 }
 
 fn draw_inside<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
@@ -762,14 +785,16 @@ fn draw_inside<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Resu
         Some("xl") => "text-xl",
         _ => "text-sm",
     };
-    let color = match tone(button) {
-        Some("accent") => "skin-bubble-accent-label",
-        Some("danger") => "skin-bubble-danger-label",
-        _ if button.disabled => "skin-bubble-label-disabled",
-        _ => "",
+    // Large ones stay larger than what a theme has for the others.
+    let larger = if size == "text-base" || size == "text-xl" {
+        size
+    } else {
+        ""
     };
-    let look =
-        format!("relative {size} whitespace-nowrap pointer-events-none skin-bubble-label {color}");
+    let look = format!(
+        "relative {size} whitespace-nowrap pointer-events-none {} {larger}",
+        label_skins(button)
+    );
     let label = [Prop::val("content", label), class(look)];
     em.upsert("text", &part(button, "label"), &label)
 }

@@ -1424,6 +1424,7 @@ msgid "Sticks"
 msgstr "搖桿"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "按鈕"
 
@@ -1723,6 +1724,7 @@ msgid "More space"
 msgstr "更多空間"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "放大"
 
@@ -2710,6 +2712,7 @@ msgid "Desktop and Dock"
 msgstr "桌面與 Dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "選單"
 
@@ -4693,6 +4696,16 @@ msgstr "語言 翻譯 不完整 未翻譯 替代"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr "第二語言"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr "學習 雙語 翻譯 標籤"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "直向佈局（測試版）"
 
@@ -5384,6 +5397,7 @@ msgid "Where apps show their sections"
 msgstr "App 顯示區段的位置"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "側邊欄"
 
@@ -6409,6 +6423,35 @@ msgid "{language} (Beta)"
 msgstr "{language}（測試版）"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr "依據佈景主題"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr "第二語言"
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr "視窗標題"
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr "群組標題"
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr "設定的標籤"
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr "大型按鈕"
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr "最大"
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "自動（{language}）"
 
@@ -6472,6 +6515,10 @@ msgstr "與系統相同（{language}）"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "翻譯尚未完成，也沒有經過使用者檢查。其餘內容以此語言顯示"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr "同時以另一種語言顯示標籤，例如你正在學習的語言"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
@@ -6610,6 +6657,31 @@ msgstr "Mountain View"
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "工作站"
+
+#. A group of themes that look like computers people had at home in the 1980s and 1990s
+#: apps/preferences/src/themes.rs
+msgid "Home Computers"
+msgstr "家用電腦"
+
+#. A group of themes that look like computers in films about the future
+#: apps/preferences/src/themes.rs
+msgid "Science Fiction"
+msgstr "科幻"
+
+#. A group of themes that look like the menus of old video games
+#: apps/preferences/src/themes.rs
+msgid "Video Games"
+msgstr "電玩遊戲"
+
+#. A group of themes that look like things, such as a music player made of metal or a wooden desk
+#: apps/preferences/src/themes.rs
+msgid "Objects"
+msgstr "物品"
+
+#. A group of themes that look as if someone had made them by hand, such as of clay or with crayons
+#: apps/preferences/src/themes.rs
+msgid "Made by Hand"
+msgstr "手工製作"
 
 #: apps/preferences/src/themes.rs
 msgid "Others"

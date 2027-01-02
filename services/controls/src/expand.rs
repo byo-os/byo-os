@@ -5,6 +5,7 @@ use std::io;
 use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::localized::second::{self, Kind};
 
 use std::collections::HashMap;
 
@@ -12,6 +13,7 @@ use crate::aria;
 use crate::keys;
 use crate::phone;
 use crate::refresh;
+use crate::rows::draw_second_in;
 use crate::signs::Sign;
 use crate::state::{ControlState, KindState};
 
@@ -118,6 +120,9 @@ pub fn button_root_class(state: &ControlState) -> String {
     };
     let skins = button_skins(state, "");
     let mut class = format!("inline-flex items-center justify-center {pad} {skins}");
+    if is_stacked(state) {
+        class.push_str(STACKED);
+    }
     if state.shows_focus() {
         class.push_str(" skin-button-focus");
     }
@@ -175,7 +180,74 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
             if !icon.is_empty() { +icon {format!("{id}-icon")} name={icon} size={size} class={look} }
             +text {format!("{id}-label")} content={label} class={text_class}
         }
-    )
+    )?;
+    if second::is_on() {
+        patch_second(em, state)
+    } else {
+        Ok(())
+    }
+}
+
+/// Whether it has a label that one sees
+fn shows_text(state: &ControlState) -> bool {
+    let has = |name: &str| state.props.get(name).is_some_and(|v| !v.is_empty());
+    let is_bubble = crate::toolbar::is_ours(state);
+    has("label") && sign_of(state).is_none() && !(is_bubble && has("icon"))
+}
+
+/// What a button with two labels above each other has
+pub const STACKED: &str = " flex-col gap-px";
+
+/// Whether a large button has both of its labels above each other. Next to an icon, they stay in one line.
+pub fn is_stacked(state: &ControlState) -> bool {
+    let get = |name: &str| state.props.get(name).map_or("", String::as_str);
+    let is_large = matches!(get("size"), "lg" | "xl");
+    let has_space = !crate::toolbar::is_ours(state) || crate::toolbar::has_space(state);
+    let can = is_large && has_space && shows_text(state) && get("icon").is_empty();
+    can && second::of(Kind::LargeButton, get("second"), get("label")).is_some()
+}
+
+/// The label of a button in the second language, next to the other one
+pub fn patch_second<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
+    let get = |name: &str| state.props.get(name).map_or("", String::as_str);
+    let id = format!("{}-second", state.id_prefix);
+    let kind = match get("size") {
+        "lg" | "xl" => Kind::LargeButton,
+        _ => Kind::Button,
+    };
+    let is_bubble = crate::toolbar::is_ours(state);
+    if state.is_native || !shows_text(state) || is_bubble && !crate::toolbar::has_space(state) {
+        return Ok(());
+    }
+    let root = match is_bubble {
+        true => crate::toolbar::look_part(state),
+        false => format!("{}-root", state.id_prefix),
+    };
+    // It can be there already, and have had another shape.
+    let look = match is_bubble {
+        true => crate::toolbar::root_class(state),
+        false => button_root_class(state),
+    };
+    let look = [Prop::val("class", look)];
+    if !second::is_on() {
+        em.patch("view", &root, &look)?;
+        return em.destroy("text", &id);
+    }
+    em.patch_with("view", &root, &look, |em| {
+        // The colors of its label fit to what is behind it.
+        let skins = match is_bubble {
+            true => crate::toolbar::label_skins(state),
+            false => button_skins(state, "-label"),
+        };
+        let skins = format!("skin-second-label {skins}");
+        let place = if is_stacked(state) {
+            "leading-none"
+        } else {
+            "ms-1.5"
+        };
+        let skins = format!("{place} {skins}");
+        draw_second_in(em, &id, kind, get("second"), get("label"), &skins)
+    })
 }
 
 fn expand_sign<W: io::Write>(

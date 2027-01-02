@@ -91,6 +91,11 @@ make_root() {
   # shellcheck disable=SC2046
   inside apt-mark auto byo-os byo-os-data $(names "$DISTRO/ubuntu/desktop.list" recommended) $(cat "$WORK/optional.list") >/dev/null
 
+  # Until someone chooses a language, as in the installer
+  sed -i 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' "$root/etc/locale.gen"
+  inside locale-gen
+  inside update-locale LANG=en_US.UTF-8
+
   # What is different in each computer, or only for making it
   rm -f "${root:?}/usr/sbin/policy-rc.d" "${root:?}/etc/apt/sources.list.d/packages.list" "${root:?}/etc/ssh/"ssh_host_* \
     "${root:?}/var/lib/systemd/random-seed" "${root:?}/var/lib/dbus/machine-id" "${root:?}/etc/hostname"

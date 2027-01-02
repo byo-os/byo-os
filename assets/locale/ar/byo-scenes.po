@@ -766,6 +766,16 @@ msgstr "هادئة"
 msgid "Playful"
 msgstr "مرحة"
 
+#. The border around a place that is defended
+#: libs/scenes/src/walls/alarm.rs
+msgid "Outer Perimeter"
+msgstr "المحيط الخارجي"
+
+#. A net of stations that pass on signals
+#: libs/scenes/src/walls/alarm.rs
+msgid "Relay Net"
+msgstr "شبكة الترحيل"
+
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
 msgstr "حروف متراكمة"
@@ -1085,6 +1095,26 @@ msgstr "حروف صغيرة"
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lost Pointers"
 msgstr "مؤشرات تائهة"
+
+#. The map of a game, seen from above
+#: libs/scenes/src/walls/worlds.rs
+msgid "Overworld"
+msgstr "خريطة العالم"
+
+#. The characters that programs filled the screen with before there were windows
+#: libs/scenes/src/walls/worlds.rs
+msgid "Character Cells"
+msgstr "خلايا المحارف"
+
+#. A planet drawn with lines, as on old screens
+#: libs/scenes/src/walls/worlds.rs
+msgid "Wireframe Planet"
+msgstr "كوكب سلكي"
+
+#. A tower of steps in Mesopotamia
+#: libs/scenes/src/walls/worlds.rs
+msgid "Ziggurat"
+msgstr "زقورة"
 
 #. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs

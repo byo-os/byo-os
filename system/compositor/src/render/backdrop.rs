@@ -41,6 +41,7 @@ use super::detail::{Drawing, Raster};
 use super::edges::EdgesMaterial;
 use super::group::{Backdrop, GroupMaterial, ShadowBlur, blur_step};
 use super::keep::{Changed, Damage};
+use super::matter::MatterMaterial;
 use super::mirror::draw::{self as mirror, Mirrors};
 use super::relief::ReliefMaterial;
 use super::splash::SplashMaterial;
@@ -59,11 +60,13 @@ impl Plugin for GroupPlugin {
         embedded_asset!(app, "turn.wgsl");
         embedded_asset!(app, "relief.wgsl");
         embedded_asset!(app, "edges.wgsl");
+        embedded_asset!(app, "matter.wgsl");
         embedded_asset!(app, "splash.wgsl");
         app.add_plugins((
             UiMaterialPlugin::<GroupMaterial>::default(),
             UiMaterialPlugin::<ReliefMaterial>::default(),
             UiMaterialPlugin::<EdgesMaterial>::default(),
+            UiMaterialPlugin::<MatterMaterial>::default(),
             UiMaterialPlugin::<SplashMaterial>::default(),
         ));
 

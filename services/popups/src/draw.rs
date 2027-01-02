@@ -1,5 +1,6 @@
 //! What menus look like.
 
+use byo_kit::localized::second::{self, Kind};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::trc;
@@ -161,6 +162,7 @@ fn draw_level(
         false => screen.h - 2.0 * EDGE,
     }
     .max(60.0);
+    popups.use_second();
     let is_plain = popups.is_plain();
     let plain = match (is_plain, is_list) {
         (_, true) => "skin-menu-plain skin-select-list",
@@ -400,6 +402,18 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         };
         let label = cut(text(item, "label"), 60);
         page.text(&format!("{id}-label"), &label, &class);
+        if let Some(second) = second::of(Kind::Menu, text(item, "second"), &label) {
+            let class = format!(
+                "whitespace-nowrap shrink-0 opacity-70 {color} {}",
+                second.size
+            );
+            let props = [
+                val("content", second.text),
+                val("lang", second.language),
+                val("class", class),
+            ];
+            page.put("text", &format!("{id}-second"), &props);
+        }
         page.view(&format!("{id}-space"), "grow", |_| ());
         if is_plain && has_more(item) {
             let state = match is_disabled {

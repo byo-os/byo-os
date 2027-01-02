@@ -301,7 +301,7 @@ fn requests() {
     has(&out, "folder=");
 
     let out = daemon.send("?fonts 0 all category=monospace");
-    has(&out, ".fonts 0 count=5 total=5");
+    has(&out, ".fonts 0 count=8 total=8");
     has(
         &out,
         "\\nGeist Mono\\t18\\t100-900\\twght\\tmonospace\\titalic variable\\tLatn Cyrl\\tbyo\\t",

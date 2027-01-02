@@ -165,7 +165,8 @@ pub fn take_alone(
             radius.bottom_right.x,
             radius.bottom_left.x,
         ],
-        shadow: effects.drop_shadow,
+        // The light around it belongs to the screen.
+        shadow: effects.drop_shadow.filter(|s| s.glow <= 0.0),
         is_bare: request.is_bare,
     };
     let hidden: Vec<Entity> = { request.without.iter() }
@@ -842,6 +843,7 @@ mod tests {
             offset: Vec2::new(0.0, 4.0),
             blur: 3.0,
             color: Color::srgba(0.0, 0.0, 0.0, 0.5),
+            glow: 0.0,
         };
         let size = UVec2::new(40, 40);
         let data = [10, 20, 30, 255].repeat(1600);

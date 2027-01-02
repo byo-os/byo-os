@@ -1096,6 +1096,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "Стиль групп настроек: строки на карточке или более компактная группа с контуром. Если пусто, решает тема."
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr "Ещё один язык, на котором показываются подписи, например «ja», или «none». Если пусто, решает тема."
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr "У каких подписей есть второй язык и какого он размера, например «title=lg group=base menu=none». Если пусто, решает тема."
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr "При значении «frame» рамка окна показывает его приложение, состояние и размер. Если пусто, решает тема."
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr "Слова на кнопках окон вместо символов. Если пусто, решает тема."
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "Стиль вкладок в окнах и диалоговых окнах. Если пусто, решает тема."
 

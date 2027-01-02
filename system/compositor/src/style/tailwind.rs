@@ -1430,6 +1430,15 @@ fn apply_class(props: &mut ViewFields, class: &str) {
         return;
     }
 
+    // Light that spreads from what is bright: bloom-[8px_15%], bloom-none
+    if let Some(rest) = class.strip_prefix("bloom-") {
+        props.bloom = match rest {
+            "none" => None,
+            _ => bracketed(rest).or(props.bloom.take()),
+        };
+        return;
+    }
+
     // Of what is drawn in it, whatever shape that has: drop-shadow-[1px_1px_0_white]
     if let Some(rest) = class.strip_prefix("drop-shadow-") {
         let none = (rest == "none").then(|| rest.to_owned());
@@ -1510,6 +1519,15 @@ fn apply_class(props: &mut ViewFields, class: &str) {
         props.has_dotted_edge &= rest != "none";
         let named = crate::style::edges::named(rest).map(str::to_owned);
         props.edges = named.or_else(|| bracketed(rest)).or(props.edges.take());
+        return;
+    }
+
+    // What something is made of: matter-[clay_rough_3px,#c49a6c_#a87c50], matter-none
+    if let Some(rest) = class.strip_prefix("matter-") {
+        props.matter = match rest {
+            "none" => None,
+            _ => bracketed(rest).or(props.matter.take()),
+        };
         return;
     }
 

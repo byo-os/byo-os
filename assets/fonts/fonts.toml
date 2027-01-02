@@ -332,6 +332,91 @@ weight = 700
 
 # ---
 
+# Only for themes, see themes/make.py
+[[family]]
+name = "BYO Pixel Mono"
+pixel-size = 16
+
+[[family.variant]]
+file = "fonts/themes/PixelMono.ttf"
+weight = 400
+
+# ---
+
+[[family]]
+name = "BYO Pixel Tall"
+pixel-size = 16
+
+[[family.variant]]
+file = "fonts/themes/PixelTall.ttf"
+weight = 400
+
+# ---
+
+[[family]]
+name = "BYO Pixel Square"
+pixel-size = 8
+
+[[family.variant]]
+file = "fonts/themes/PixelSquare.ttf"
+weight = 400
+
+# ---
+
+[[family]]
+name = "BYO Pixel Serif"
+pixel-size = 12
+
+[[family.variant]]
+file = "fonts/themes/PixelSerif-Regular.ttf"
+weight = 400
+
+[[family.variant]]
+file = "fonts/themes/PixelSerif-Bold.ttf"
+weight = 700
+
+# ---
+
+[[family]]
+name = "BYO Squeezed Caps"
+
+[[family.variant]]
+file = "fonts/themes/SqueezedCaps.ttf"
+weight = 700
+
+# ---
+
+[[family]]
+name = "BYO Squeezed Sans"
+
+[[family.variant]]
+file = "fonts/themes/SqueezedSans-Regular.ttf"
+weight = 400
+
+[[family.variant]]
+file = "fonts/themes/SqueezedSans-Bold.ttf"
+weight = 700
+
+# ---
+
+[[family]]
+name = "BYO Crooked"
+
+[[family.variant]]
+file = "fonts/themes/Crooked.ttf"
+weight = 400
+
+# ---
+
+[[family]]
+name = "BYO Wedge"
+
+[[family.variant]]
+file = "fonts/themes/Wedge.ttf"
+weight = 400
+
+# ---
+
 [[family]]
 name = "Signika"
 

@@ -7,6 +7,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Terminate"
+msgstr "Terminar"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Maximize"
+msgstr "Maximizar"
+
+#: services/windows/src/controls.rs
 #: services/windows/src/manager.rs
 msgid "Minimize"
 msgstr "Minimizar"
@@ -104,6 +114,14 @@ msgstr "Mover para {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Espaço de trabalho {number}"
+
+#: services/windows/src/window.rs
+msgid "Active"
+msgstr "Ativa"
+
+#: services/windows/src/window.rs
+msgid "Inactive"
+msgstr "Inativa"
 
 #~ msgid "Edited"
 #~ msgstr "Editada"

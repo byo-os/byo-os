@@ -555,17 +555,23 @@ fn buttons(page: &mut Page) {
             let class = "w-full flex-row flex-wrap gap-3 p-3";
             page.view("stretched-in", class, |page| {
                 let fills = val("class", "flex-1 basis-28 h-14");
+                let large = val("size", "lg");
                 put(
                     "button-tall",
                     tr!("Ordinary"),
-                    std::slice::from_ref(&fills),
+                    &[large.clone(), fills.clone()],
                     page,
                 );
-                let primary = [val("variant", "primary"), fills.clone()];
+                let primary = [val("variant", "primary"), large.clone(), fills.clone()];
                 put("button-tall-primary", tr!("Most Important"), &primary, page);
-                let bubble = [val("variant", "bubble"), fills.clone()];
+                let bubble = [val("variant", "bubble"), large.clone(), fills.clone()];
                 put("button-tall-bubble", tr!("Bubble"), &bubble, page);
-                let accent = [val("variant", "bubble"), val("tone", "accent"), fills];
+                let accent = [
+                    val("variant", "bubble"),
+                    val("tone", "accent"),
+                    large,
+                    fills,
+                ];
                 put("button-tall-accent", tr!("Bubble"), &accent, page);
             });
         });

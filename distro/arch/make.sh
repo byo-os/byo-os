@@ -48,6 +48,10 @@ make_root() {
   arch-chroot "$root" pacman -D --asdeps byo-os $(cat "$WORK/packages/optional") >/dev/null
   grep -h '^Server' /etc/pacman.d/mirrorlist | head -n 3 >"$root/etc/pacman.d/mirrorlist"
   arch-chroot "$root" sh -c 'pacman-key --init && pacman-key --populate archlinux' >/dev/null 2>&1
+  # Until someone chooses a language, as in the installer
+  sed -i 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' "$root/etc/locale.gen"
+  arch-chroot "$root" locale-gen >/dev/null
+  echo 'LANG=en_US.UTF-8' >"$root/etc/locale.conf"
   : >"$root/etc/machine-id"
   ln -sf ../run/systemd/resolve/stub-resolv.conf "$root/etc/resolv.conf"
 }

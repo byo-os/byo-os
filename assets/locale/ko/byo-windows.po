@@ -7,6 +7,16 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Terminate"
+msgstr "종료"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Maximize"
+msgstr "최대화"
+
+#: services/windows/src/controls.rs
 #: services/windows/src/manager.rs
 msgid "Minimize"
 msgstr "최소화"
@@ -104,6 +114,14 @@ msgstr "{screen} 화면으로 이동"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "바탕 화면 {number}"
+
+#: services/windows/src/window.rs
+msgid "Active"
+msgstr "활성"
+
+#: services/windows/src/window.rs
+msgid "Inactive"
+msgstr "비활성"
 
 #~ msgid "Edited"
 #~ msgstr "편집됨"

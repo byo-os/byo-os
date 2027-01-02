@@ -762,6 +762,16 @@ msgstr "Sakin"
 msgid "Playful"
 msgstr "Eğlenceli"
 
+#. The border around a place that is defended
+#: libs/scenes/src/walls/alarm.rs
+msgid "Outer Perimeter"
+msgstr "Dış Çember"
+
+#. A net of stations that pass on signals
+#: libs/scenes/src/walls/alarm.rs
+msgid "Relay Net"
+msgstr "Röle Ağı"
+
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
 msgstr "Üst Üste Harfler"
@@ -1081,6 +1091,26 @@ msgstr "Minik Harfler"
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lost Pointers"
 msgstr "Kayıp İmleçler"
+
+#. The map of a game, seen from above
+#: libs/scenes/src/walls/worlds.rs
+msgid "Overworld"
+msgstr "Dünya Haritası"
+
+#. The characters that programs filled the screen with before there were windows
+#: libs/scenes/src/walls/worlds.rs
+msgid "Character Cells"
+msgstr "Karakter Hücreleri"
+
+#. A planet drawn with lines, as on old screens
+#: libs/scenes/src/walls/worlds.rs
+msgid "Wireframe Planet"
+msgstr "Tel Kafes Gezegen"
+
+#. A tower of steps in Mesopotamia
+#: libs/scenes/src/walls/worlds.rs
+msgid "Ziggurat"
+msgstr "Ziggurat"
 
 #. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs

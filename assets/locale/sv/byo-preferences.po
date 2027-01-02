@@ -1426,6 +1426,7 @@ msgid "Sticks"
 msgstr "Spakar"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "Knappar"
 
@@ -1725,6 +1726,7 @@ msgid "More space"
 msgstr "Mer utrymme"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "Större"
 
@@ -2714,6 +2716,7 @@ msgid "Desktop and Dock"
 msgstr "Skrivbord och Dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "Menyer"
 
@@ -4700,6 +4703,16 @@ msgstr "språk översättning ofullständig ersättning"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr "Andra språk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr "lära tvåspråkig översättning etiketter"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "Vertikal layout (beta)"
 
@@ -5395,6 +5408,7 @@ msgid "Where apps show their sections"
 msgstr "Var appar visar sina avsnitt"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "Sidofält"
 
@@ -6422,6 +6436,35 @@ msgid "{language} (Beta)"
 msgstr "{language} (beta)"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr "Baserat på tema"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr "Andra språk"
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr "Fönstertitlar"
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr "Grupptitlar"
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr "Inställningarnas etiketter"
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr "Stora knappar"
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr "Störst"
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "Automatiskt ({language})"
 
@@ -6485,6 +6528,10 @@ msgstr "Samma som systemet ({language})"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "Översättningen är inte fullständig och har inte granskats av personer som läser språket. Allt annat visas på det här språket"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr "Visar etiketter även på ett annat språk, till exempel ett som du lär dig"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
@@ -6623,6 +6670,31 @@ msgstr "Mountain View"
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "Arbetsstationer"
+
+#. A group of themes that look like computers people had at home in the 1980s and 1990s
+#: apps/preferences/src/themes.rs
+msgid "Home Computers"
+msgstr "Hemdatorer"
+
+#. A group of themes that look like computers in films about the future
+#: apps/preferences/src/themes.rs
+msgid "Science Fiction"
+msgstr "Science fiction"
+
+#. A group of themes that look like the menus of old video games
+#: apps/preferences/src/themes.rs
+msgid "Video Games"
+msgstr "Tv-spel"
+
+#. A group of themes that look like things, such as a music player made of metal or a wooden desk
+#: apps/preferences/src/themes.rs
+msgid "Objects"
+msgstr "Föremål"
+
+#. A group of themes that look as if someone had made them by hand, such as of clay or with crayons
+#: apps/preferences/src/themes.rs
+msgid "Made by Hand"
+msgstr "Handgjort"
 
 #: apps/preferences/src/themes.rs
 msgid "Others"

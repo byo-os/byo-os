@@ -58,9 +58,30 @@ pub fn parse_drop_shadow(value: &str) -> Option<DropShadow> {
     };
     Some(DropShadow {
         offset: Vec2::new(px(shadow.x_offset), px(shadow.y_offset)),
-        blur: px(shadow.blur_radius).clamp(0.0, 200.0) / 2.0,
+        blur: px(shadow.blur_radius).clamp(0.0, 100.0) / 2.0,
         color: shadow.color,
         atop,
+        glow: 0.0,
+    })
+}
+
+/// Parse `bloom`: how far light spreads from what is bright in a view, and how much of it, such as `8px 15%`.
+pub fn parse_bloom(value: &str) -> Option<DropShadow> {
+    let (mut far, mut glow) = (8.0, 0.15);
+    for word in value.split_whitespace() {
+        let number = |n: &str| n.parse::<f32>().ok().filter(|n| n.is_finite());
+        if let Some(n) = word.strip_suffix("px").and_then(number) {
+            far = n.clamp(0.0, 40.0);
+        } else {
+            glow = word.strip_suffix('%').and_then(number)?.clamp(0.0, 200.0) / 100.0;
+        }
+    }
+    (far > 0.0 && glow > 0.0).then_some(DropShadow {
+        offset: Vec2::ZERO,
+        blur: far,
+        color: Color::NONE,
+        atop: false,
+        glow,
     })
 }
 
@@ -234,6 +255,17 @@ mod tests {
         assert_eq!(Some(shade.color), parse_color("red"));
         assert_eq!(parse_text_shadow("none"), None);
         assert_eq!(parse_text_shadow("inset 0 1px red"), None);
+    }
+
+    #[test]
+    fn bloom() {
+        let of = |value| parse_bloom(value).map(|b| (b.blur, b.glow));
+        assert_eq!(of("6px 50%"), Some((6.0, 0.5)));
+        assert_eq!(of("20%"), Some((8.0, 0.2)));
+        assert_eq!(of("1000px"), Some((40.0, 0.15)));
+        for none in ["none", "0px", "0%", "6", "much"] {
+            assert_eq!(of(none), None, "{none}");
+        }
     }
 
     #[test]

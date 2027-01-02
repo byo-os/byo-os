@@ -761,6 +761,16 @@ msgstr "寧靜"
 msgid "Playful"
 msgstr "趣味"
 
+#. The border around a place that is defended
+#: libs/scenes/src/walls/alarm.rs
+msgid "Outer Perimeter"
+msgstr "外圍防線"
+
+#. A net of stations that pass on signals
+#: libs/scenes/src/walls/alarm.rs
+msgid "Relay Net"
+msgstr "中繼網"
+
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
 msgstr "堆疊字母"
@@ -1080,6 +1090,26 @@ msgstr "小小字母"
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lost Pointers"
 msgstr "迷路的指標"
+
+#. The map of a game, seen from above
+#: libs/scenes/src/walls/worlds.rs
+msgid "Overworld"
+msgstr "世界地圖"
+
+#. The characters that programs filled the screen with before there were windows
+#: libs/scenes/src/walls/worlds.rs
+msgid "Character Cells"
+msgstr "字元格"
+
+#. A planet drawn with lines, as on old screens
+#: libs/scenes/src/walls/worlds.rs
+msgid "Wireframe Planet"
+msgstr "線框行星"
+
+#. A tower of steps in Mesopotamia
+#: libs/scenes/src/walls/worlds.rs
+msgid "Ziggurat"
+msgstr "塔廟"
 
 #. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
