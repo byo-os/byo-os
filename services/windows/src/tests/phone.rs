@@ -356,6 +356,21 @@ fn questions_belong_to_what_one_sees_of_an_app() {
 }
 
 #[test]
+fn pages_that_stay_where_they_are_behind_a_sheet() {
+    let sheet = "width=300 height=600 parent=a sheet modal";
+    for (look, is_still) in [("", false), (" sheet-backdrop=still", true)] {
+        let mut t = phone();
+        t.send(&format!("+appearance s:look device=phone{look}"));
+        t.open("a", OVERLAY);
+        t.open("s", sheet);
+        t.later(1000);
+        assert_eq!(t.window("a").shift.scale == 1.0, is_still);
+        // It is darker either way.
+        assert_eq!(t.0.covered_part("app:a").0, 1.0);
+    }
+}
+
+#[test]
 fn questions_in_the_middle_of_the_screen() {
     let mut t = phone();
     t.send("+appearance s:look device=phone sheet-look=box");

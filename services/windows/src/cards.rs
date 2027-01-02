@@ -1218,7 +1218,7 @@ impl Daemon {
         let window = &self.windows[id];
         let Some(on) = window.phone.as_ref().filter(|_| page != id) else {
             // It gets out of the way of a sheet.
-            let (part, is_held) = match self.waits_behind(id) {
+            let (part, is_held) = match window.look.stays_behind_sheets || self.waits_behind(id) {
                 true => (0.0, false),
                 false => self.covered_part(id),
             };

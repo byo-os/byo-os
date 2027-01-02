@@ -236,6 +236,8 @@ pub struct Look {
     pub signs: Signs,
     pub corners: Corners,
     pub sheets: Sheets,
+    /// On a phone, a page stays as large as it is behind a sheet. Otherwise, it goes back a bit, as if it was a card below it.
+    pub stays_behind_sheets: bool,
     pub opening: Opening,
     pub moving: Moving,
     pub zoom: Zoom,
@@ -505,6 +507,7 @@ impl Look {
                 "box" => Sheets::Box,
                 _ => Sheets::Sheet,
             },
+            stays_behind_sheets: value("sheet-backdrop") == "still",
             // Until it is known what someone wants, nothing moves.
             opening: match value("window-animation") {
                 _ if appearance.is_none() => Opening::None,

@@ -26,6 +26,7 @@ window-button-height = 32
 window-title = "left"
 window-animation = "zoom"
 sheet-look = "box"
+sheet-backdrop = "still"
 panel-look = "bar"
 dock-look = "dock"
 launcher-look = "full-screen"

@@ -62,7 +62,7 @@ static DOMAINS: [Domain; 68] = [
          colors-mountain-view-studio colors-workstation-classic colors-redwood-classic colors-menlo-classic colors-ceramic \
          titlebars toolbar-look window-buttons titlebar-shape titlebar-raise menu-bar menu-bar-style menu-bar-height panel-look \
          launcher-look scroll-bar-side window-frame-bottom dock-side window-title search-sign panel-logo window-signs \
-         window-frame-corners sheet-look button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
+         window-frame-corners sheet-look sheet-backdrop button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
          window-close-width window-button-height window-frame-width window-frame-top window-box-width scroll-bars overscroll \
          scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look dial-look",
         "text-scale text-smoothing text-contrast text-sharpness pointer-size", "device"),

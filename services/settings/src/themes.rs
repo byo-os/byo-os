@@ -29,7 +29,7 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 42] = [
+const STRUCTURE: [(&str, &[&str]); 43] = [
     (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
@@ -79,6 +79,7 @@ const STRUCTURE: [(&str, &[&str]); 42] = [
     ),
     ("window-frame-corners", &["plain", "notches", "arms"]),
     ("sheet-look", &["sheet", "window", "box"]),
+    ("sheet-backdrop", &["recede", "still"]),
     ("button-order", &["cancel-first", "confirm-first"]),
     ("dialog-buttons", &["row", "bar"]),
     (
