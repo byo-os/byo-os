@@ -70,7 +70,7 @@ msgid "Show in Menu Bar"
 msgstr "在菜单栏中显示"
 
 #: apps/forecast/src/draw.rs
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather"
 msgstr "天气"
 
@@ -181,43 +181,43 @@ msgstr "地点"
 msgid "Results"
 msgstr "结果"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
 msgstr "天气服务未运行，或“天气”未获准使用该服务。"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "This is no longer allowed in Settings."
 msgstr "已在“设置”中不再允许此操作。"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "无法完成此操作"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Next update at {time}."
 msgstr "下次更新时间：{time}。"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Allowed"
 msgstr "已允许"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The forecast is up to date. {next}"
 msgstr "预报已是最新。{next}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "没有“{text}”的结果"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No server is configured for this."
 msgstr "未为此配置服务器。"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Nothing was sent."
 msgstr "未发送任何内容。"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather in {place}"
 msgstr "{place}的天气"
 

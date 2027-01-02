@@ -70,7 +70,7 @@ msgid "Show in Menu Bar"
 msgstr "Toon in menubalk"
 
 #: apps/forecast/src/draw.rs
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather"
 msgstr "Weer"
 
@@ -181,43 +181,43 @@ msgstr "Plaats"
 msgid "Results"
 msgstr "Resultaten"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
 msgstr "De weerservice is niet actief, of Weer heeft geen toestemming om deze te gebruiken."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "This is no longer allowed in Settings."
 msgstr "Dit is niet meer toegestaan in Instellingen."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "De handeling kon niet worden voltooid"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Next update at {time}."
 msgstr "Volgende update om {time}."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Allowed"
 msgstr "Toegestaan"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The forecast is up to date. {next}"
 msgstr "De verwachting is actueel. {next}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "Geen resultaten voor ‘{text}’"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No server is configured for this."
 msgstr "Hiervoor is geen server ingesteld."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Nothing was sent."
 msgstr "Er is niets verstuurd."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather in {place}"
 msgstr "Weer in {place}"
 

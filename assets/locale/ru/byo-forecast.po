@@ -70,7 +70,7 @@ msgid "Show in Menu Bar"
 msgstr "Показывать в строке меню"
 
 #: apps/forecast/src/draw.rs
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather"
 msgstr "Погода"
 
@@ -181,43 +181,43 @@ msgstr "Место"
 msgid "Results"
 msgstr "Результаты"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
 msgstr "Служба погоды не запущена, или «Погоде» не разрешено ее использовать."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "This is no longer allowed in Settings."
 msgstr "Это больше не разрешено в настройках."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Не удалось завершить действие"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Next update at {time}."
 msgstr "Следующее обновление в {time}."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Allowed"
 msgstr "Разрешено"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The forecast is up to date. {next}"
 msgstr "Прогноз актуален. {next}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "По запросу «{text}» ничего не найдено"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No server is configured for this."
 msgstr "Сервер для этого не настроен."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Nothing was sent."
 msgstr "Ничего не отправлено."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather in {place}"
 msgstr "Погода: {place}"
 

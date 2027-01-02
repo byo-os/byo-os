@@ -6,26 +6,26 @@ msgstr ""
 "Language: zh_Hant\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: services/dictionary/src/library.rs
-msgid "{language} Thesaurus"
-msgstr "{language}同義詞辭典"
-
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 #: services/dictionary/src/panel.rs
 msgid "Dictionary"
 msgstr "辭典"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary doesn’t exist."
 msgstr "辭典不存在。"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "This dictionary was installed by your system’s package manager."
 msgstr "此辭典由系統的套件管理程式安裝。"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary couldn’t be removed: {error}"
 msgstr "無法移除辭典：{error}"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "{language}同義詞辭典"
 
 #: services/dictionary/src/panel.rs
 msgid "No dictionaries installed"

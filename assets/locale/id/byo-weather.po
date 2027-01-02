@@ -6,51 +6,51 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "Server telah berubah. Coba lagi."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "Server tidak dapat dijangkau."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "Server mengirim respons yang tidak valid."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "Server menolak permintaan."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "Server sedang sibuk. Coba lagi nanti."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "Server melaporkan kesalahan."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "Tidak ada tempat."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The place doesn’t exist."
 msgstr "Tempat tidak ada."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "Tidak ada yang dapat diurungkan."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "Koordinat tidak valid."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "Nama belum diisi."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "Teks pencarian belum diisi."
 

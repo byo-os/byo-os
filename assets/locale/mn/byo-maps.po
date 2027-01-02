@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Өмнөх алхам"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Одоогийн байршил"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Автомат"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Газрын зураг"
 
@@ -279,11 +279,11 @@ msgstr "Сервер буруу хариу илгээлээ"
 msgid "Your places can’t be saved"
 msgstr "Таны газруудыг хадгалах боломжгүй"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Дараа нь {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Таны байршлыг олж байна…"
 

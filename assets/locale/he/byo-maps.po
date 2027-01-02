@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "השלב הקודם"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "המיקום הנוכחי"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "אוטומטי"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "מפות"
 
@@ -279,11 +279,11 @@ msgstr "השרת שלח תגובה לא תקינה"
 msgid "Your places can’t be saved"
 msgstr "לא ניתן לשמור את המקומות שלכם"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "לאחר מכן {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "באיתור המיקום שלכם…"
 

@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "पिछला चरण"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "मौजूदा स्थान"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "स्वचालित"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "मानचित्र"
 
@@ -279,11 +279,11 @@ msgstr "सर्वर ने अमान्य जवाब भेजा"
 msgid "Your places can’t be saved"
 msgstr "आपकी जगहें सेव नहीं की जा सकतीं"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "फिर {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "आपका स्थान पता किया जा रहा है…"
 

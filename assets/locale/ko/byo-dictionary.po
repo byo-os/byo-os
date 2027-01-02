@@ -6,26 +6,26 @@ msgstr ""
 "Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: services/dictionary/src/library.rs
-msgid "{language} Thesaurus"
-msgstr "{language} 유의어 사전"
-
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 #: services/dictionary/src/panel.rs
 msgid "Dictionary"
 msgstr "사전"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary doesn’t exist."
 msgstr "사전이 존재하지 않습니다."
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "This dictionary was installed by your system’s package manager."
 msgstr "이 사전은 시스템의 패키지 관리자로 설치되었습니다."
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary couldn’t be removed: {error}"
 msgstr "사전을 제거할 수 없습니다: {error}"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "{language} 유의어 사전"
 
 #: services/dictionary/src/panel.rs
 msgid "No dictionaries installed"

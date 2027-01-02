@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "مرحلهٔ قبلی"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "مکان کنونی"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "خودکار"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "نقشه"
 
@@ -279,11 +279,11 @@ msgstr "سرور پاسخ نامعتبری فرستاد"
 msgid "Your places can’t be saved"
 msgstr "نمی‌توان مکان‌های شما را ذخیره کرد"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "سپس {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "در حال یافتن مکان شما…"
 

@@ -161,11 +161,11 @@ impl Request {
     /// Whether the answer can be compressed. Not if someone has said how it should come, and a part of something that is
     /// compressed is no use.
     fn wants_packed(&self) -> bool {
-        self.from == 0 && !self.headers.iter().any(is_about_packing)
+        self.from == 0 && !self.headers.iter().any(|h| is_about_packing(h))
     }
 }
 
-fn is_about_packing(header: &String) -> bool {
+fn is_about_packing(header: &str) -> bool {
     let name = header.split(':').next().unwrap_or_default();
     name.trim().eq_ignore_ascii_case("accept-encoding")
 }
@@ -374,7 +374,7 @@ fn follow<T>(
         // Whatever was sent is only for the first one.
         request.body = None;
         if request.hosts == Hosts::Any && Server::of(&next) != Server::of(&request.url) {
-            request.headers.retain(is_about_packing);
+            request.headers.retain(|h| is_about_packing(h));
         }
         request.url = next;
         moves += 1;
