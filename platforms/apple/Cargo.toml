@@ -10,3 +10,4 @@ byo-engine = { path = "../engine-c" }
 [target.'cfg(target_os = "ios")'.dependencies]
 byo = { path = "../../libs/byo" }
 byo-orchestrator = { path = "../../system/orchestrator" }
+libc = "0.2"

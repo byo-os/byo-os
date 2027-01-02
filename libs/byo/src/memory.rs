@@ -125,11 +125,11 @@ pub fn path_of(file: &File) -> String {
     format!("/proc/{}/fd/{}", std::process::id(), file.as_raw_fd())
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(target_vendor = "apple")]
 pub use named::{anonymous, path_of};
 
 /// They are on one already.
-#[cfg(target_os = "macos")]
+#[cfg(target_vendor = "apple")]
 fn on_disk() -> io::Result<File> {
     Err(io::ErrorKind::Unsupported.into())
 }
@@ -146,7 +146,7 @@ fn on_disk() -> io::Result<File> {
 #[cfg(not(any(
     target_os = "linux",
     target_os = "android",
-    target_os = "macos",
+    target_vendor = "apple",
     windows
 )))]
 pub fn anonymous() -> io::Result<File> {
@@ -156,7 +156,7 @@ pub fn anonymous() -> io::Result<File> {
 #[cfg(not(any(
     target_os = "linux",
     target_os = "android",
-    target_os = "macos",
+    target_vendor = "apple",
     windows
 )))]
 fn on_disk() -> io::Result<File> {
@@ -166,14 +166,14 @@ fn on_disk() -> io::Result<File> {
 #[cfg(not(any(
     target_os = "linux",
     target_os = "android",
-    target_os = "macos",
+    target_vendor = "apple",
     windows
 )))]
 pub fn path_of(_: &File) -> String {
     String::new()
 }
 
-/// Memory for the pixels of a `buffer`. It never goes to a disk.
+/// Memory for the pixels of a `buffer`. It never goes to a disk, except on iOS, where apps can't give memory a name.
 #[cfg(target_os = "macos")]
 pub use named::Shared;
 
@@ -199,16 +199,18 @@ impl Shared {
     }
 }
 
-/// For macOS, where all that others can open has a name.
+/// For macOS and iOS, where all that others can open has a name.
 ///
 /// Names stay after a crash. So each is a file that whoever needs it has locked, which ends with
 /// them, and whoever makes a new one removes those that nobody has locked.
-#[cfg(any(target_os = "macos", all(test, target_os = "linux")))]
+#[cfg(any(target_vendor = "apple", all(test, target_os = "linux")))]
 mod named {
     use std::ffi::CString;
     use std::fs::{DirBuilder, File};
     use std::io;
-    use std::os::fd::{AsRawFd as _, FromRawFd as _};
+    use std::os::fd::AsRawFd as _;
+    #[cfg(not(target_os = "ios"))]
+    use std::os::fd::FromRawFd as _;
     use std::os::unix::fs::{DirBuilderExt as _, MetadataExt as _, OpenOptionsExt as _};
     use std::path::{Path, PathBuf};
     use std::sync::atomic::{AtomicU32, Ordering};
@@ -272,7 +274,7 @@ mod named {
             let mut options = File::options();
             options.read(true).write(true).create_new(true).mode(0o600);
             // Otherwise, someone could remove it before it is locked.
-            #[cfg(target_os = "macos")]
+            #[cfg(target_vendor = "apple")]
             options.custom_flags(libc::O_EXLOCK);
             match options.open(folder.join(&name)) {
                 Ok(file) => {
@@ -291,7 +293,7 @@ mod named {
     }
 
     /// Where others can open it for as long as this process has it open.
-    #[cfg(target_os = "macos")]
+    #[cfg(target_vendor = "apple")]
     pub fn path_of(file: &File) -> String {
         let mut path = [0_u8; libc::PATH_MAX as usize];
         // SAFETY: There is as much space as that needs.
@@ -301,6 +303,7 @@ mod named {
     }
 
     /// Memory with a name, for the pixels of a `buffer`
+    #[cfg(not(target_os = "ios"))]
     pub struct Shared {
         file: File,
         name: String,
@@ -309,6 +312,7 @@ mod named {
         _lock: File,
     }
 
+    #[cfg(not(target_os = "ios"))]
     impl Shared {
         pub fn new(length: u64) -> io::Result<Self> {
             let folder = folder()?;
@@ -346,6 +350,7 @@ mod named {
         }
     }
 
+    #[cfg(not(target_os = "ios"))]
     impl Drop for Shared {
         fn drop(&mut self) {
             unlink(&self.name);

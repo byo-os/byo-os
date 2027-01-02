@@ -64,6 +64,24 @@ mod one {
         Ok(())
     }
 
+    /// The system allows 256 open files, which is for a program, and not for all of them in one.
+    fn allow_more_files() {
+        let mut limit = libc::rlimit {
+            rlim_cur: 0,
+            rlim_max: 0,
+        };
+        // SAFETY: Both only use the struct while they run.
+        unsafe {
+            if libc::getrlimit(libc::RLIMIT_NOFILE, &mut limit) != 0 {
+                return;
+            }
+            limit.rlim_cur = limit.rlim_max.min(10240);
+            if libc::setrlimit(libc::RLIMIT_NOFILE, &limit) != 0 {
+                eprintln!("byo-apple: {}", io::Error::last_os_error());
+            }
+        }
+    }
+
     /// Returns what the engine reads and writes.
     pub fn start(
         session: &str,
@@ -73,6 +91,7 @@ mod one {
         let mut config = Config::parse(session).map_err(|e| e.to_string())?;
         config.pass_arguments(std::env::args().skip(1).collect());
         say_where(look).map_err(|e| e.to_string())?;
+        allow_more_files();
         let (input, to_engine) = io::pipe().map_err(|e| e.to_string())?;
         let (from_engine, output) = io::pipe().map_err(|e| e.to_string())?;
         let from_engine = File::from(OwnedFd::from(from_engine));
