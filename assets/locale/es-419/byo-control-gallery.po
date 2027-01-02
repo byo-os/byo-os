@@ -117,6 +117,119 @@ msgstr "Progreso"
 msgid "Nobody knows how long"
 msgstr "No se sabe cuánto tardará"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Indicador de actividad"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Diales"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Volumen"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Balance"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Indicadores, enlaces y ayuda"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Indicadores de estado"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Lento"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Con error"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Enlaces"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Sitio web"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Visitado"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Término"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Botón de ayuda"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Número"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Moneda"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Porcentaje"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Con formato"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Número de tarjeta"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "Dirección IP"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "Dirección MAC"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Número de serie"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Con opciones"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Cuadro combinado"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Campo de fichas"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Normal"
@@ -263,6 +376,32 @@ msgid "Show…"
 msgstr "Mostrar…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Mapa"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Plan"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Fijo"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Silenciado"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "Edificios en 3D"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Ubicación"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Almuerzo"
 
@@ -282,6 +421,10 @@ msgstr "Botones"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Listas"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Mapas"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

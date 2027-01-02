@@ -516,6 +516,10 @@ msgid "Reduce animations to a minimum."
 msgstr "הפחתת ההנפשות למינימום."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "הצגה גם באמצעות צורות של מה שהיה מוצג רק באמצעות צבע, כמו בנורות מצב."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "הצגת הכול כמו במחשב שולחני או כמו בטלפון. עם ״auto״, הדבר תלוי בגודל המסך."
 
@@ -774,6 +778,10 @@ msgstr "הסגנון של ״חזרה״ ו״קדימה״ בסרגלי כלים: �
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "המיקום של הכפתורים לשינוי ערך בצעדים. אם ריק, ערכת הנושא מחליטה."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "הסקאלה סביב חוגות: קשת או קווים. אם השדה ריק, ערכת הנושא מחליטה."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

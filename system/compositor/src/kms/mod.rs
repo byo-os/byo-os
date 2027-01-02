@@ -22,7 +22,7 @@ use std::time::{Duration, Instant};
 use bevy::app::{AppExit, PluginsState};
 use bevy::prelude::*;
 use bevy::tasks::tick_global_task_pools_on_main_thread;
-use bevy::window::{CursorIcon, CursorOptions, Monitor, PrimaryWindow, RequestRedraw};
+use bevy::window::{CursorIcon, CursorOptions, Monitor, PrimaryWindow, RequestRedraw, WindowMode};
 
 use crate::pointer::Pointer;
 use crate::screens::{
@@ -420,6 +420,9 @@ impl Kms {
                 seen.monitor = world.spawn(monitor).id();
                 let mut window = full_window(MonitorSelection::Entity(seen.monitor));
                 window.focused = i == 0;
+                // It is the screen itself, also if that is the one of a phone.
+                window.mode =
+                    WindowMode::BorderlessFullscreen(MonitorSelection::Entity(seen.monitor));
                 let on = ForMonitor::new(seen.monitor, name);
                 seen.window = world.spawn((window, on)).id();
                 let mut primary = world.query_filtered::<(), With<PrimaryWindow>>();

@@ -11,7 +11,7 @@ arguments = "%U"
 types = ["text/calendar"]
 schemes = ["byo-calendar"]
 
-services = ["calendar", "files", "share"]
+services = ["calendar", "files", "places", "share"]
 needs = ["own-files"]
 
 [[action]]

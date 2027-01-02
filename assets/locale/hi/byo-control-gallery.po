@@ -117,6 +117,119 @@ msgstr "प्रगति"
 msgid "Nobody knows how long"
 msgstr "किसी को नहीं पता कितनी देर"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "स्पिनर"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "डायल"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "बैलेंस"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "लाइट, लिंक और सहायता"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "स्टेटस लाइट"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "धीमा"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "विफल"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "लिंक"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "देखा गया"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "शब्द"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "सहायता बटन"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "संख्या"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "मुद्रा"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "लेखांकन"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "प्रतिशत"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "फ़ॉर्मैट के साथ"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "कार्ड नंबर"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP पता"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC पता"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "सीरियल नंबर"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "विकल्पों के साथ"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "कॉम्बो बॉक्स"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "टोकन फ़ील्ड"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "साधारण"
@@ -263,6 +376,32 @@ msgid "Show…"
 msgstr "दिखाएँ…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "मानचित्र"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "योजना"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "स्थिर"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "म्यूट किया गया"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3D इमारतें"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "स्थान"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "दोपहर का खाना"
 
@@ -282,6 +421,10 @@ msgstr "बटन"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "सूचियाँ"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "मानचित्र"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

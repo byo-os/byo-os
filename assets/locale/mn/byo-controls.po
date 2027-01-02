@@ -54,6 +54,19 @@ msgstr "Хэсгийн жагсаалт"
 msgid "Reorder {name}"
 msgstr "“{name}” гэсний байрыг өөрчлөх"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "Явагдаж байна"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "Мэдээлэл"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "Идэвхгүй"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "Таб хайх"

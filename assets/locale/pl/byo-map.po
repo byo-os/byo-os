@@ -1,0 +1,317 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "Kompas"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, serwer prowadzony przez OpenStreetMap Foundation"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, serwer prowadzony przez FOSSGIS, niemieckie stowarzyszenie OpenStreetMap. Zapisuje on żądania w dzienniku"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "Szukać online?"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "Wyznaczyć trasę online?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "Tekst „{text}” jest wysyłany do: {server}. Nic nie zostanie wysłane bez Twojej zgody."
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "Tekst „{text}” i przybliżony obszar oglądanej mapy są wysyłane do: {server}. Nic nie zostanie wysłane bez Twojej zgody."
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "To dokładne położenie jest wysyłane do: {server}. Nic nie zostanie wysłane bez Twojej zgody."
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Dokładny początek i cel są wysyłane do: {server}. Nic nie zostanie wysłane bez Twojej zgody."
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "Dokładne położenie {count} miejsca jest wysyłane do: {server}. Nic nie zostanie wysłane bez Twojej zgody."
+msgstr[1] "Dokładne położenia wszystkich {count} miejsc są wysyłane do: {server}. Nic nie zostanie wysłane bez Twojej zgody."
+msgstr[2] "Dokładne położenia wszystkich {count} miejsc są wysyłane do: {server}. Nic nie zostanie wysłane bez Twojej zgody."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Jeśli się zgodzisz, do tego serwera będą wysyłane także kolejne wyszukiwania oraz dokładne położenie dla „Co tu jest?”. Każde żądanie zawiera Twoje języki, obszar mapy w pełnych stopniach, nazwę tej aplikacji i adres IP komputera. Podczas pisania nic nie jest wysyłane."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Jeśli się zgodzisz, do tego serwera będą wysyłane także miejsca kolejnych tras. Każde żądanie zawiera sposób podróżowania, nazwę tej aplikacji i adres IP komputera. Nazwy miejsc nie są wysyłane."
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Szukaj"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "Wyznacz trasę"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mi"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} godz."
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} godz. {minutes} min"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Serwer map jest nieosiągalny"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "Serwer map jest zajęty"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Serwer map odmówił dostępu tej aplikacji"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "W tym systemie Twoje położenie jest niedostępne dla tej aplikacji"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Nie można określić Twojego położenia"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Ta aplikacja nie ma pozwolenia na używanie Twojego położenia"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Określanie położenia wymaga GeoClue, który nie jest zainstalowany lub nie działa"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Standardowa mapa jest niedostępna, więc pokazywana jest klasyczna"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "Adres serwera nie jest szyfrowany"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "Serwer jest nieosiągalny"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "Serwera nie ma już pod tym adresem"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "Serwer odmówił dostępu tej aplikacji"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "Serwer jest zajęty. Spróbuj ponownie później."
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "Serwer zgłosił błąd ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "Lotnisko"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "Lądowisko"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "Stacja"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "Dworzec autobusowy"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "Prom"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "Szpital"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "Muzeum"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "Zamek"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "Pomnik"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "Atrakcja"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "Punkt widokowy"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "Stadion"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "Teatr"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "Góra"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "Przystanek autobusowy"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "Przystanek tramwajowy"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Biblioteka"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "Urząd"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "Miejsce kultu"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "Szkoła"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "Policja"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "Straż pożarna"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "Apteka"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "Lekarz"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "Kino"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "Galeria sztuki"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "Hotel"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "Restauracja"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "Kawiarnia"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "Sklep spożywczy"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "Sklep"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "Poczta"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "Bank"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "Stacja paliw"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "Parking"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "Sport"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "Pływalnia"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "Plac zabaw"

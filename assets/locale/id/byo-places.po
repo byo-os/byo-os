@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Tidak ada server yang diatur untuk ini di pengaturan"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Tidak ada yang dikirim"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "Server mengirim respons yang tidak valid"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "Lokasi Saat Ini"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "Cari tempat atau alamat"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "Tempat"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "Klik peta untuk menaruh pin"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "Cari Alamat"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "Radius"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "Lokasi"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "Pilih lokasi"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "Pilih"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "Peta"

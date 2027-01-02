@@ -508,6 +508,10 @@ msgid "Reduce animations to a minimum."
 msgstr "将动画减到最少。"
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "对于状态指示灯等仅用颜色表示的内容，也用形状表示。"
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "按桌面或手机的方式显示所有内容。“auto”表示取决于屏幕大小。"
 
@@ -766,6 +770,10 @@ msgstr "工具栏中“返回”和“前进”的样式：与其他按钮相同
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "步进器按钮的位置。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "旋钮周围的刻度：弧线或线条。如果为空，则由主题决定。"
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

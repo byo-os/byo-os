@@ -54,6 +54,7 @@ pub mod order;
 pub mod out;
 pub mod pace;
 pub mod page;
+pub mod panels;
 #[cfg(feature = "paper")]
 pub mod paper;
 pub mod pieces;

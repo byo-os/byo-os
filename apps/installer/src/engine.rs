@@ -165,6 +165,7 @@ impl<'a> Engine<'a> {
 
     fn do_all(&mut self) -> Done {
         self.step(tr!("Preparing the disk"), 0);
+        self.look_for_server()?;
         let parts = self.partition()?;
         self.format_and_mount(&parts)?;
         let swap = self.make_swap()?;
@@ -188,6 +189,22 @@ impl<'a> Engine<'a> {
         self.step(tr!("Making the disk start up"), 88);
         self.finish(&variables)?;
         self.take_along()
+    }
+
+    /// Without the internet, it would only fail after the disk has been changed.
+    fn look_for_server(&mut self) -> Done {
+        let Some(address) = self.flavor.downloads_from.clone() else {
+            return Ok(());
+        };
+        let server = byo_kit::web::host(&address).unwrap_or_else(|| address.clone());
+        let how =
+            "--silent --show-error --fail --location --max-time 20 --retry 2 --output /dev/null";
+        let arguments: Vec<&str> = how.split(' ').chain(["--", &address]).collect();
+        let why = tr!(
+            "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk.",
+            server
+        );
+        self.run("curl", &arguments).map_err(|_| why).map(|_| ())
     }
 
     fn step(&mut self, name: &'static str, percent: u8) {
@@ -841,6 +858,21 @@ mod tests {
         assert!(greetd.starts_with("[default_session]") && greetd.ends_with("user = \"ana\"\n"));
         // Once more changes nothing.
         assert_eq!(with_login(greetd, "ana"), greetd);
+    }
+
+    #[test]
+    fn nothing_changes_without_the_server() {
+        let text = "install = '/install'\ndownloads-from = 'https://packages.example/info'";
+        let flavor = crate::flavor::read(text).unwrap();
+        let plan = plan();
+        let mut system = Invented {
+            bad: "https://packages.example/info",
+            ..Invented::default()
+        };
+        let why = Engine::new(&mut system, &plan, &flavor, &mut |_| ()).install();
+        assert!(why.unwrap_err().contains("“packages.example”"));
+        let log = system.log.join("\n");
+        assert!(!log.contains("sfdisk") && !log.contains("wipefs"), "{log}");
     }
 
     #[test]

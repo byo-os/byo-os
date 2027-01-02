@@ -31,7 +31,7 @@ there after it was handed over.
 To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`), and
 `./run.sh --phone-and-desktop` one more for a desktop next to it. ⌃⇧F7 turns the phone, see [On its side](#on-its-side).
 The mouse is a finger in such a window, so it is a circle there, whatever it is over. A mouse that is connected to a real phone, where the compositor
-has the whole display (`--fullscreen`), is an arrow as usual, as is the pointer of the keyboard's trackpad.
+has the whole display (`--fullscreen` or `--kms`), is an arrow as usual and a mouse for everything, as is the pointer of the keyboard's trackpad.
 
 ## What apps can do
 
@@ -85,7 +85,8 @@ afterwards. It counts while one sees that window, also if the rotation is locked
 
 ## With a mouse or a touchpad
 
-In a window on a computer, the mouse does what a finger does: dragging scrolls, also websites, and holding the button opens the context menu. Two fingers on a
+In a window on a computer, the mouse does what a finger does: dragging scrolls, also websites, holding the button opens the context menu, and text is selected
+[as with fingers](../system/compositor/INPUT.md#text-fields-and-fingers). Two fingers on a
 touchpad do so as well, but press nothing: they move the pages of the home screen, pull it down to search, move the cards of the open apps, and push one up to close it. A wheel goes from one page or card to the next. Apps that move something with fingers
 by themselves get both with `byo_kit::scrolls`.
 

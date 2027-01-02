@@ -54,6 +54,19 @@ msgstr "ดัชนีส่วน"
 msgid "Reorder {name}"
 msgstr "จัดลำดับ {name} ใหม่"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "กำลังดำเนินการ"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "ข้อมูล"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "ไม่ใช้งาน"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "ค้นหาแท็บ"

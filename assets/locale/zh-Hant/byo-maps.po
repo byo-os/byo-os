@@ -22,62 +22,6 @@ msgstr "正在取得路線…"
 msgid "Nothing was sent"
 msgstr "未傳送任何內容"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}（由 OpenStreetMap Foundation 營運的伺服器）"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}（由德國 OpenStreetMap 協會 FOSSGIS 營運的伺服器，會記錄要求）"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "要在線上搜尋嗎？"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "要在線上取得路線嗎？"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "「{text}」會傳送到 {server}。在你同意之前不會傳送任何內容。"
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "「{text}」和你正在檢視的大致地圖範圍會傳送到 {server}。在你同意之前不會傳送任何內容。"
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "此確切位置會傳送到 {server}。在你同意之前不會傳送任何內容。"
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "確切的起點和目的地會傳送到 {server}。在你同意之前不會傳送任何內容。"
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "{count} 個地點的確切位置會傳送到 {server}。在你同意之前不會傳送任何內容。"
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "如果你同意，之後的搜尋也會傳送到此伺服器，使用「這是哪裡？」時還會傳送確切位置。每個要求都包含你的語言、以整數度數表示的地圖範圍、此 App 的名稱和你電腦的 IP 位址。輸入時不會傳送任何內容。"
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "如果你同意，之後路線中的地點也會傳送到此伺服器。每個要求都包含你的交通方式、此 App 的名稱和你電腦的 IP 位址。不會傳送地點的名稱。"
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "搜尋"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "取得路線"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "加入喜好項目"
@@ -132,6 +76,10 @@ msgstr "建築物"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "標示"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "取得路線"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -295,10 +243,6 @@ msgid "End Navigation"
 msgstr "結束導航"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "指南針"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "這是哪裡？"
 
@@ -334,66 +278,6 @@ msgstr "伺服器傳回無效的回應"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "無法儲存你的地點"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} 英尺"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} 公尺"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} 英里"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} 公里"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} 分鐘"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} 小時"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} 小時 {minutes} 分鐘"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "無法連接地圖伺服器"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "地圖伺服器忙碌中"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "地圖伺服器拒絕此 App 取用"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "此 App 無法在此系統上取得你的位置"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "無法判定你的位置"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "不允許此 App 使用你的位置"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "尋找你的位置需要 GeoClue，但它未安裝或未運作"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "無法使用標準地圖，因此顯示經典地圖"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -496,171 +380,6 @@ msgstr "線上路線"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "將確切位置傳送到伺服器"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "機場"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "小型機場"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "車站"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "公車總站"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "渡輪"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "醫院"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "博物館"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "城堡"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "紀念碑"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "觀光景點"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "觀景點"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "體育場"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "劇院"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "山"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "公車站"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "路面電車站"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "圖書館"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "政府機關"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "宗教場所"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "學校"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "警察局"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "消防局"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "藥局"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "診所"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "電影院"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "美術館"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "飯店"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "餐廳"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "咖啡廳"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "酒吧"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "超市"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "商店"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "郵局"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "銀行"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "加油站"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "停車場"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "運動"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "游泳"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "遊樂場"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -935,29 +654,227 @@ msgstr "找不到路線"
 msgid "The route is too long for the server"
 msgstr "路線太長，伺服器無法處理"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "伺服器位址未加密"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}（由 OpenStreetMap Foundation 營運的伺服器）"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "無法連接伺服器"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}（由德國 OpenStreetMap 協會 FOSSGIS 營運的伺服器，會記錄要求）"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "伺服器已不在此位址"
+#~ msgid "Search online?"
+#~ msgstr "要在線上搜尋嗎？"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "伺服器拒絕此 App 取用"
+#~ msgid "Get directions online?"
+#~ msgstr "要在線上取得路線嗎？"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "伺服器忙碌中。請稍後再試一次。"
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "「{text}」會傳送到 {server}。在你同意之前不會傳送任何內容。"
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "伺服器回報錯誤（{status}）"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "「{text}」和你正在檢視的大致地圖範圍會傳送到 {server}。在你同意之前不會傳送任何內容。"
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "此確切位置會傳送到 {server}。在你同意之前不會傳送任何內容。"
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "確切的起點和目的地會傳送到 {server}。在你同意之前不會傳送任何內容。"
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "{count} 個地點的確切位置會傳送到 {server}。在你同意之前不會傳送任何內容。"
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "如果你同意，之後的搜尋也會傳送到此伺服器，使用「這是哪裡？」時還會傳送確切位置。每個要求都包含你的語言、以整數度數表示的地圖範圍、此 App 的名稱和你電腦的 IP 位址。輸入時不會傳送任何內容。"
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "如果你同意，之後路線中的地點也會傳送到此伺服器。每個要求都包含你的交通方式、此 App 的名稱和你電腦的 IP 位址。不會傳送地點的名稱。"
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "搜尋"
+
+#~ msgid "Compass"
+#~ msgstr "指南針"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} 英尺"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} 公尺"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} 英里"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} 公里"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} 分鐘"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} 小時"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} 小時 {minutes} 分鐘"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "無法連接地圖伺服器"
+
+#~ msgid "The map server is busy"
+#~ msgstr "地圖伺服器忙碌中"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "地圖伺服器拒絕此 App 取用"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "此 App 無法在此系統上取得你的位置"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "無法判定你的位置"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "不允許此 App 使用你的位置"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "尋找你的位置需要 GeoClue，但它未安裝或未運作"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "無法使用標準地圖，因此顯示經典地圖"
+
+#~ msgid "Airport"
+#~ msgstr "機場"
+
+#~ msgid "Airfield"
+#~ msgstr "小型機場"
+
+#~ msgid "Station"
+#~ msgstr "車站"
+
+#~ msgid "Bus station"
+#~ msgstr "公車總站"
+
+#~ msgid "Ferry"
+#~ msgstr "渡輪"
+
+#~ msgid "Hospital"
+#~ msgstr "醫院"
+
+#~ msgid "Museum"
+#~ msgstr "博物館"
+
+#~ msgid "Castle"
+#~ msgstr "城堡"
+
+#~ msgid "Monument"
+#~ msgstr "紀念碑"
+
+#~ msgid "Attraction"
+#~ msgstr "觀光景點"
+
+#~ msgid "Viewpoint"
+#~ msgstr "觀景點"
+
+#~ msgid "Stadium"
+#~ msgstr "體育場"
+
+#~ msgid "Theater"
+#~ msgstr "劇院"
+
+#~ msgid "Mountain"
+#~ msgstr "山"
+
+#~ msgid "Bus stop"
+#~ msgstr "公車站"
+
+#~ msgid "Tram stop"
+#~ msgstr "路面電車站"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "圖書館"
+
+#~ msgid "Government building"
+#~ msgstr "政府機關"
+
+#~ msgid "Place of worship"
+#~ msgstr "宗教場所"
+
+#~ msgid "School"
+#~ msgstr "學校"
+
+#~ msgid "Police"
+#~ msgstr "警察局"
+
+#~ msgid "Fire station"
+#~ msgstr "消防局"
+
+#~ msgid "Pharmacy"
+#~ msgstr "藥局"
+
+#~ msgid "Doctor"
+#~ msgstr "診所"
+
+#~ msgid "Movie theater"
+#~ msgstr "電影院"
+
+#~ msgid "Art gallery"
+#~ msgstr "美術館"
+
+#~ msgid "Hotel"
+#~ msgstr "飯店"
+
+#~ msgid "Restaurant"
+#~ msgstr "餐廳"
+
+#~ msgid "Café"
+#~ msgstr "咖啡廳"
+
+#~ msgid "Bar"
+#~ msgstr "酒吧"
+
+#~ msgid "Groceries"
+#~ msgstr "超市"
+
+#~ msgid "Shop"
+#~ msgstr "商店"
+
+#~ msgid "Post office"
+#~ msgstr "郵局"
+
+#~ msgid "Bank"
+#~ msgstr "銀行"
+
+#~ msgid "Gas station"
+#~ msgstr "加油站"
+
+#~ msgid "Parking"
+#~ msgstr "停車場"
+
+#~ msgid "Sports"
+#~ msgstr "運動"
+
+#~ msgid "Swimming"
+#~ msgstr "游泳"
+
+#~ msgid "Playground"
+#~ msgstr "遊樂場"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "伺服器位址未加密"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "無法連接伺服器"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "伺服器已不在此位址"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "伺服器拒絕此 App 取用"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "伺服器忙碌中。請稍後再試一次。"
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "伺服器回報錯誤（{status}）"
 
 #~ msgid "Standard"
 #~ msgstr "標準"

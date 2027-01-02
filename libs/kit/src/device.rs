@@ -5,7 +5,7 @@
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 
-use byo::screens::{Colors, Screens};
+use byo::screens::{Colors, Place, Screens};
 use byo::{Command, Prop};
 
 use crate::props::{get, number};
@@ -69,6 +69,11 @@ pub fn is_finger(window: &str, props: &[Prop]) -> bool {
 /// about one.
 pub fn learn_screen(command: &Command) -> bool {
     SCREENS.with_borrow_mut(|all| all.apply(command))
+}
+
+/// Where the screen is that shows a point of the plane, for what has to fit on it. It needs the same as [`from_edge`].
+pub fn screen_at(x: f64, y: f64) -> Option<Place> {
+    SCREENS.with_borrow(|all| all.at(x, y).map(|s| s.place))
 }
 
 /// How far an event is from the edge of the screen that it was on where one begins to read, and where fingers go back from:

@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠡᠭᠦᠨ᠎ᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠢᠯᠡᠭᠡᠪᠡ"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "ᠣᠳᠣ᠎ᠶᠢᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "ᠭᠠᠵᠠᠷ ᠪᠤᠶᠤ ᠬᠠᠶᠢᠭ ᠬᠠᠢᠬᠤ"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "ᠭᠠᠵᠠᠷ"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr ""
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr ""
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr ""
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr ""
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"

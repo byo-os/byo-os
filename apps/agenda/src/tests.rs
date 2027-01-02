@@ -297,3 +297,27 @@ fn days_have_an_address() {
     t.send("!navigate 2 split route=\"/\"");
     assert_eq!(t.0.route(), "/day/2026-12-24");
 }
+
+#[test]
+fn a_place_from_the_map() {
+    let mut t = Test::new();
+    t.send("!pointerdown 0 days x=350 y=340 button=0 !pointerup 0 days x=350 y=340");
+    let out = t.send(
+        ".event 2 id=b at=20261224T180000 calendar=in-x title=Dinner place=Ana \
+         start=\"2026-12-24T18:00\" end=\"2026-12-24T21:00\" notes=N url=\"\" repeat=\"\" remind=10",
+    );
+    assert!(out.contains("+button do-place"), "{out}");
+    let out = t.send("!press 0 do-place");
+    assert!(out.contains("+location-dialog where"), "{out}");
+    let out = t.send("!close 0 where");
+    assert!(out.contains("-location-dialog where"), "{out}");
+    assert!(!out.contains("place="), "{out}");
+    t.send("!press 1 do-place");
+    let out = t.send(
+        "!select 0 where latitude=38.7 longitude=-9.1 name=Rossio address=\"Lisboa, Portugal\"",
+    );
+    assert!(out.contains("place=\"Rossio, Lisboa, Portugal\""), "{out}");
+    t.send("!press 2 do-place");
+    let out = t.send("!select 1 where latitude=38.7 longitude=-9.1 name=\"\" address=\"\"");
+    assert!(out.contains("place=\"38.7, -9.1\""), "{out}");
+}

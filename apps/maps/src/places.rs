@@ -4,13 +4,12 @@ use super::{Asked, CLOSE, Maps, STOPS, Shelf, Wish, from_here};
 use crate::follow::Way;
 use crate::geo;
 use crate::geo::{Area, Camera, Place, Wanted};
-use crate::web::{Question, Spot};
+use crate::search::{Question, Spot};
 use byo_kit::tr;
 
 impl Maps {
     pub(super) fn ask(&mut self, asked: Asked, url: String, note: &str) {
-        self.requests += 1;
-        let id = self.requests;
+        let id = self.map.number();
         self.asked = Some((id, asked));
         note.clone_into(&mut self.note);
         if self.web.send(Question { id, url }).is_err() {
@@ -21,15 +20,15 @@ impl Maps {
     }
 
     pub(super) fn view_area(&self) -> Option<Area> {
-        let size = self.mover.size;
-        let corner = |at| self.mover.camera.to_world(at, size).place();
-        let (from, to) = self.mover.corners();
+        let size = self.map.mover.size;
+        let corner = |at| self.map.mover.camera.to_world(at, size).place();
+        let (from, to) = self.map.mover.corners();
         let area = Area {
             from: corner((from.0, to.1)),
             to: corner((to.0, from.1)),
         };
         // All of the world, or across the date line, says nothing.
-        (area.from.lon < area.to.lon && self.mover.camera.zoom > 4.0).then_some(area)
+        (area.from.lon < area.to.lon && self.map.mover.camera.zoom > 4.0).then_some(area)
     }
 
     /// Something that was typed, which can also be coordinates or a link
@@ -88,15 +87,15 @@ impl Maps {
     }
 
     pub(super) fn show(&mut self, area: Area) {
-        self.mover.show(area, CLOSE + 1.0);
+        self.map.mover.show(area, CLOSE + 1.0);
     }
 
     pub(super) fn show_spot(&mut self, spot: &Spot) {
         match spot.area {
             Some(area) => self.show(area),
             None => {
-                let zoom = self.mover.camera.zoom.max(CLOSE);
-                self.mover.look_at(Camera::at(spot.place, zoom));
+                let zoom = self.map.mover.camera.zoom.max(CLOSE);
+                self.map.mover.look_at(Camera::at(spot.place, zoom));
             }
         }
     }
@@ -143,8 +142,7 @@ impl Maps {
     }
 
     pub(super) fn set_line(&mut self, line: Vec<geo::Point>) {
-        self.stage.set_route(line.clone());
-        self.canvas.set_line(line);
+        self.map.set_line(line);
     }
 
     pub(super) fn find_route(&mut self) {

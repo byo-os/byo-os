@@ -29,7 +29,7 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 41] = [
+const STRUCTURE: [(&str, &[&str]); 42] = [
     (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
@@ -106,6 +106,7 @@ const STRUCTURE: [(&str, &[&str]); 41] = [
     ),
     ("tab-look", &["pill", "wide", "folder"]),
     ("stepper-look", &["sides", "stacked"]),
+    ("dial-look", &["arc", "ticks"]),
     ("select-look", &["menu", "list"]),
     ("navigation-look", &["group", "round"]),
     // `true` is the same as `ends`.
@@ -1439,7 +1440,10 @@ const WORDS_ALONE: [&str; 16] = [
 ];
 
 /// Those that have only a little in them that someone could miss, so they can be small
-const SMALL: [&str; 27] = [
+const SMALL: [&str; 30] = [
+    "dial-",
+    "spinner-",
+    "status-light",
     "pulldown-sign",
     "form-separator",
     "scroll-",

@@ -240,6 +240,10 @@ font-well = "rounded-control border border-control-line bg-[linear-gradient(to_b
 font-well-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
 font-well-active = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
 font-well-disabled = "opacity-60"
+location-well = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4] inside-fg-normal"
+location-well-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+location-well-active = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+location-well-disabled = "opacity-60"
 control-label = "text-fg"
 control-label-disabled = "text-fg-faint"
 control-disabled = "opacity-60"
@@ -297,6 +301,31 @@ progress-track = "h-[15px] p-[1px] rounded-control border border-[#7f9db9] bg-[l
 progress-fill = "bg-[linear-gradient(to_bottom,#bcefbd,#4fd453_40%,#2ec632_60%,#97e399)]"
 progress-fill-error = "bg-[linear-gradient(to_bottom,#f7a8a0,#ee7468_40%,#d7392a_40%,#e4695c)]"
 progress-fill-paused = "bg-[linear-gradient(to_bottom,#f8f0a4,#eee05e_40%,#d9c71c_40%,#e6d850)]"
+
+# As in the blue boxes at the side of folders
+link = "text-[#215dc6] no-underline"
+link-visited = "text-[#700070] dark:text-[#d090d0]"
+link-hover = "text-[#2a6ae0] underline"
+link-pressed = "text-[#215dc6] underline"
+link-disabled = "text-fg-faint no-underline"
+link-term = "text-fg underline"
+link-term-hover = "text-accent"
+
+# Dials, lights, spinners and the button for help
+help-button = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4] inside-fg-normal"
+help-button-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#fff0cf_#e5a01a,#fdd889_#fbc761]"
+help-button-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+help-button-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+help-button-label = "font-bold text-fg"
+help-button-label-disabled = "text-fg-faint"
+dial-knob = "rounded-full rounded-always border border-control-line bg-linear-to-b from-white to-control-pressed"
+dial-value = "text-fg"
+status-light = "rounded-full rounded-always border border-black/50"
+status-light-good = "bg-[#28c028]"
+status-light-warning = "bg-[#f0c000]"
+status-light-bad = "bg-[#e02020]"
+status-light-info = "bg-[#3878e0]"
+status-light-off = "bg-edge-dark"
 
 # One of several
 segmented = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] inside-fg-normal"

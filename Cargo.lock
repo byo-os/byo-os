@@ -3288,7 +3288,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "byo-maps"
+name = "byo-map"
 version = "0.1.0"
 dependencies = [
  "ash",
@@ -3302,9 +3302,30 @@ dependencies = [
  "tiny-skia 0.12.0",
  "tokio",
  "tracing",
- "tracing-subscriber",
  "wgpu",
  "zbus",
+]
+
+[[package]]
+name = "byo-maps"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "byo-map",
+ "jiff",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-masks"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "toml 0.8.23",
+ "unicode-normalization",
 ]
 
 [[package]]
@@ -3543,6 +3564,17 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "ttf-parser",
+]
+
+[[package]]
+name = "byo-places"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "byo-map",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -3960,6 +3992,7 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "byo-masks",
  "tracing",
  "tracing-subscriber",
  "unicode-segmentation",

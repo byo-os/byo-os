@@ -4,16 +4,16 @@ use byo::Prop;
 use byo_kit::consent as question;
 use byo_kit::tr;
 
-use super::{Asked, Maps, Wish};
+use super::{APP, Asked, Maps, Wish};
 use crate::consent::{About, Consent, Service};
 use crate::geo::Place;
-use crate::web;
+use crate::{search, web};
 
 impl Maps {
     /// The computer that is asked, if there is one
     pub(super) fn host(&self, service: Service) -> Option<String> {
-        web::host(match service {
-            Service::Search => &self.search_server,
+        search::host(match service {
+            Service::Search => &self.sources.search,
             Service::Routes => &self.route_server,
         })
     }
@@ -70,7 +70,7 @@ impl Maps {
             return self.send(wish);
         }
         consent.host = host;
-        self.page(|page| consent.ask(page, true));
+        self.page(|page| consent.ask(APP, page, true));
         self.consent = Some(consent);
         self.wish = Some(wish);
     }
@@ -81,12 +81,12 @@ impl Maps {
                 self.chosen = None;
                 self.asks_end = end;
                 let area = self.view_area();
-                let url = web::search_url(&self.search_server, &text, area, &self.language);
+                let url = search::search_url(&self.sources.search, &text, area, &self.language);
                 self.ask(Asked::Search(end), url, tr!("Searching…"));
             }
             Wish::What(place) => {
                 self.leave();
-                let url = web::reverse_url(&self.search_server, place, &self.language);
+                let url = search::reverse_url(&self.sources.search, place, &self.language);
                 self.ask(Asked::What(place), url, tr!("Searching…"));
             }
             Wish::Route => {
@@ -128,7 +128,7 @@ impl Maps {
             Some(question::Answer::More) => {
                 if let Some(mut consent) = self.consent.take() {
                     consent.shows_more = !consent.shows_more;
-                    self.page(|page| consent.ask(page, false));
+                    self.page(|page| consent.ask(APP, page, false));
                     self.consent = Some(consent);
                 }
             }

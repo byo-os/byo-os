@@ -54,6 +54,19 @@ msgstr "섹션 색인"
 msgid "Reorder {name}"
 msgstr "{name} 순서 변경"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "진행 중"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "정보"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "비활성"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "탭 검색"

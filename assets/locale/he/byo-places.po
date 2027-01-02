@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "לא הוגדר לכך שרת בהגדרות"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "דבר לא נשלח"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "השרת שלח תגובה לא תקינה"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "המיקום הנוכחי"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "חיפוש מקום או כתובת"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "מקומות"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "יש ללחוץ על המפה כדי להציב נעץ"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "חיפוש הכתובת"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "רדיוס"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "מיקום"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "בחירת מיקום"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "בחירה"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "מפה"

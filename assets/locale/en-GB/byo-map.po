@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "Theatre"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "Cinema"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "Petrol station"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "Car park"

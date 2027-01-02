@@ -1,4 +1,5 @@
 # See apps/installer/INSTALLER.md
 # Only the disc has it, see live.nix.
 install = "/etc/byo-os/install-nixos"
-needs-network = true
+# All packages that aren't on the disc
+downloads-from = "https://cache.nixos.org/nix-cache-info"

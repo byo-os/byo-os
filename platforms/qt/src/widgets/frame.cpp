@@ -36,6 +36,12 @@ protected:
         if (!isHigh) {
             option.features = QStyleOptionFrame::None;
             style()->drawPrimitive(QStyle::PE_PanelLineEdit, &option, &painter);
+            // Styles have nothing for that. This is the red of Breeze.
+            if (is("invalid")) {
+                painter.setRenderHint(QPainter::Antialiasing);
+                painter.setPen(QPen(QColor(0xda, 0x44, 0x53), 1.5));
+                painter.drawRoundedRect(QRectF(option.rect).adjusted(1, 1, -1, -1), 3, 3);
+            }
             return;
         }
         // The text is on something of its own, which the frame is around.

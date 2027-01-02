@@ -64,8 +64,8 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 
 ## What is missing
 
-- `switch`: Qt has none, so we draw it.
-- `variant=danger` looks like an ordinary button, and `from` of a slider and `size` do nothing, as no style has anything for these.
+- `switch`, `spinner`, `hyperlink`, `help-button` and `status-light`: Qt has none that a style draws, so we do. A `dial` turns to where the pointer is, as a `QDial` does.
+- `variant=danger` looks like an ordinary button, and `from` of a slider or dial and `size` of most controls do nothing, as no style has anything for these.
 - `tone` of a button in a toolbar does nothing, as no style has anything for it. With `solid`, it has a frame, and the toolbar has no background.
 - `multiple` does nothing in dialogs for folders, as Qt can only choose one.
 - `danger` and pictures such as `$img(3)` in menus do nothing. In a menu bar outside of the window, items don't show their keys.

@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "कम्पास"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, OpenStreetMap Foundation का सर्वर"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, OpenStreetMap के जर्मन संगठन FOSSGIS का सर्वर। यह अनुरोधों का लॉग रखता है"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "ऑनलाइन खोजें?"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "दिशा-निर्देश ऑनलाइन पाएँ?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” को यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” और मोटे तौर पर यह कि आप मानचित्र का कौन-सा हिस्सा देख रहे हैं, यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "यह सटीक स्थान यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "सटीक शुरुआत और मंज़िल यहाँ भेजी जाती हैं: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "{count} जगह का सटीक स्थान यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+msgstr[1] "सभी {count} जगहों के सटीक स्थान यहाँ भेजे जाते हैं: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "अगर आप सहमत होते हैं, तो बाद की खोजें भी इस सर्वर को भेजी जाएँगी, और “यहाँ क्या है?” के लिए सटीक स्थान भी। हर अनुरोध में आपकी भाषाएँ, मानचित्र का हिस्सा पूर्ण डिग्री में, इस ऐप का नाम और आपके कंप्यूटर का IP पता होता है। टाइप करते समय कुछ नहीं भेजा जाता।"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "अगर आप सहमत होते हैं, तो बाद के दिशा-निर्देशों की जगहें भी इस सर्वर को भेजी जाएँगी। हर अनुरोध में आपके यात्रा करने का तरीक़ा, इस ऐप का नाम और आपके कंप्यूटर का IP पता होता है। जगहों के नाम नहीं भेजे जाते।"
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "खोजें"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "दिशा-निर्देश पाएँ"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} फ़ीट"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} मी॰"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} मील"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} कि॰मी॰"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} मिनट"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} घं॰"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} घं॰ {minutes} मि॰"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "मानचित्र सर्वर से संपर्क नहीं हो सका"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "मानचित्र सर्वर व्यस्त है"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "मानचित्र सर्वर ने इस ऐप को ऐक्सेस नहीं दिया"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "इस सिस्टम पर आपका स्थान इस ऐप के लिए उपलब्ध नहीं है"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "आपके स्थान का पता नहीं लगाया जा सकता"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "इस ऐप को आपके स्थान का उपयोग करने की अनुमति नहीं है"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "आपका स्थान पता करने के लिए GeoClue ज़रूरी है, जो इंस्टॉल नहीं है या काम नहीं कर रहा है"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "मानक मानचित्र उपलब्ध नहीं है, इसलिए क्लासिक मानचित्र दिखाया गया है"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "सर्वर का पता एन्क्रिप्ट किया हुआ नहीं है"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "सर्वर से संपर्क नहीं हो सका"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "सर्वर अब इस पते पर नहीं है"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "सर्वर ने इस ऐप को ऐक्सेस नहीं दिया"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "सर्वर व्यस्त है। बाद में फिर से कोशिश करें।"
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "सर्वर ने त्रुटि बताई ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "हवाई अड्डा"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "हवाई पट्टी"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "स्टेशन"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "बस अड्डा"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "फ़ेरी"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "अस्पताल"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "संग्रहालय"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "क़िला"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "स्मारक"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "दर्शनीय जगह"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "व्यूपॉइंट"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "स्टेडियम"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "थिएटर"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "पहाड़"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "बस स्टॉप"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "ट्राम स्टॉप"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "पुस्तकालय"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "सरकारी इमारत"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "पूजा स्थल"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "स्कूल"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "पुलिस"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "फ़ायर स्टेशन"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "दवा की दुकान"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "डॉक्टर"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "सिनेमाघर"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "आर्ट गैलरी"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "होटल"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "रेस्टोरेंट"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "कैफ़े"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "बार"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "किराना"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "दुकान"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "डाकघर"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "बैंक"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "पेट्रोल पंप"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "पार्किंग"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "खेलकूद"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "तैराकी"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "खेल का मैदान"

@@ -37,7 +37,7 @@ What is different between them is in `share/byo-os/installer/flavor.toml`, next 
 | `finish` | a program in the new system that makes it start |
 | `groups` | those of the account, if they exist. One of them should be for `sudo` |
 | `install` | instead of `image` and `finish`: a program that installs everything into `$TARGET`, as NixOS does. It gets `account:password` as its input |
-| `needs-network` | something has to be downloaded for that |
+| `downloads-from` | an address that has to answer before the disk is changed, as the system is downloaded from there |
 
 `finish` and `install` have these variables:
 

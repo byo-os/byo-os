@@ -508,6 +508,10 @@ msgid "Reduce animations to a minimum."
 msgstr "ลดภาพเคลื่อนไหวให้เหลือน้อยที่สุด"
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "แสดงด้วยรูปร่างด้วย สำหรับสิ่งที่ปกติแสดงด้วยสีเท่านั้น เช่น ไฟสถานะ"
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "แสดงทุกอย่างแบบเดสก์ท็อปหรือแบบโทรศัพท์ หากใช้ “auto” จะขึ้นอยู่กับขนาดหน้าจอ"
 
@@ -766,6 +770,10 @@ msgstr "สไตล์ของปุ่มย้อนกลับและไ
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "ตำแหน่งของปุ่มเพิ่มลดค่า หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "สเกลรอบปุ่มหมุน: ส่วนโค้งหรือเส้น หากว่างไว้ ธีมจะเป็นผู้กำหนด"
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

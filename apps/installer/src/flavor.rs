@@ -22,9 +22,9 @@ pub struct Flavor {
     /// What whoever installs it is a member of, if these groups are there
     #[serde(default)]
     pub groups: Vec<String>,
-    /// Something has to be downloaded for it.
+    /// An address that has to answer before anything is changed, as the system is downloaded from there
     #[serde(default)]
-    pub needs_network: bool,
+    pub downloads_from: Option<String>,
 }
 
 pub fn read(text: &str) -> Result<Flavor, String> {
@@ -56,11 +56,9 @@ mod tests {
     fn files() {
         let all = "image = '/a'\nfinish = '/b'\ngroups = ['sudo']";
         assert_eq!(read(all).unwrap().groups, ["sudo"]);
-        assert!(
-            read("install = '/c'\nneeds-network = true")
-                .unwrap()
-                .needs_network
-        );
+        // The one of NixOS, as its name isn't checked anywhere else before a disc is made
+        let nix = read(include_str!("../../../distro/nix/flavor.toml")).unwrap();
+        assert!(byo_kit::web::host(&nix.downloads_from.unwrap()).is_some());
         assert!(read("image = '/a'").is_err());
         assert!(read("image = 'a'\nfinish = 'b'").is_err());
         assert!(read(&format!("{all}\nodd = 1")).is_err());

@@ -1661,6 +1661,15 @@ msgstr "대비 증가"
 msgid "Reduce motion"
 msgstr "동작 줄이기"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "색상 없이 구별"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "상태 표시등의 모양이 서로 다릅니다."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "byo-settings가 실행 중이 아니어서 설정을 사용할 수 없습니다"
@@ -2102,6 +2111,7 @@ msgstr "저장 위치"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "클립보드"
 
@@ -2198,6 +2208,7 @@ msgid "Lock before sleep"
 msgstr "잠자기 전에 잠금"
 
 #: apps/preferences/src/others.rs
+#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "암호"
 
@@ -2602,6 +2613,7 @@ msgid "recordings videos screen capture"
 msgstr "화면 기록 녹화 동영상 화면 캡처"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "글쓰기 도구"
@@ -2786,6 +2798,11 @@ msgstr "더 높게 고대비 접근성"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "적게 애니메이션 접근성"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "색맹 색약 색상 모양 상태 표시등 손쉬운 사용"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4213,6 +4230,129 @@ msgstr[0] "{count}시간 전에 사용함"
 msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "{count}일 전에 사용함"
+
+#: apps/preferences/src/privacy.rs
+msgid "Screen recording"
+msgstr "화면 기록"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "Control other apps"
+msgstr "다른 앱 제어"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "Scanning codes"
+msgstr "코드 스캔"
+
+#: apps/preferences/src/privacy.rs
+msgid "Contacts"
+msgstr "연락처"
+
+#: apps/preferences/src/privacy.rs
+msgid "Mail"
+msgstr "메일"
+
+#: apps/preferences/src/privacy.rs
+msgid "Messages"
+msgstr "메시지"
+
+#: apps/preferences/src/privacy.rs
+msgid "Reminders"
+msgstr "미리 알림"
+
+#: apps/preferences/src/privacy.rs
+msgid "Calendars"
+msgstr "캘린더"
+
+#: apps/preferences/src/privacy.rs
+msgid "Global keyboard shortcuts"
+msgstr "전역 키보드 단축키"
+
+#: apps/preferences/src/privacy.rs
+msgid "Nearby networks and devices"
+msgstr "주변 네트워크 및 기기"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "When widgets are visible"
+msgstr "위젯이 보이는 시점"
+
+#: apps/preferences/src/privacy.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/preferences/src/privacy.rs
+msgid "Internet and local network"
+msgstr "인터넷 및 로컬 네트워크"
+
+#: apps/preferences/src/privacy.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "다른 앱을 포함하여 화면에 표시되는 모든 내용을 볼 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "다른 앱에서 사용자처럼 입력하고 클릭할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "QR 코드를 읽기 위해 카메라를 켤 수 있습니다. 코드의 텍스트만 받고 사진은 받지 않습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change everyone in your address books."
+msgstr "주소록에 있는 모든 사람의 정보를 읽고 변경할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "모든 메일을 읽고 사용자의 이름으로 메일을 보낼 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "모든 메시지를 읽고 사용자의 이름으로 메시지를 보낼 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change all of your reminders."
+msgstr "모든 미리 알림을 읽고 변경할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change all of your events."
+msgstr "모든 이벤트를 읽고 변경할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "설정에서 선택한 제공업체를 통해 텍스트를 재작성, 번역 및 요약할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "암호가 잠금 해제되어 있는 동안 모든 암호를 읽을 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can show notifications while you use other apps."
+msgstr "다른 앱을 사용하는 동안 알림을 표시할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "다른 앱을 사용하는 동안 특정 키에 반응할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "붙여넣지 않더라도 복사한 내용을 읽을 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "네트워크와 기기의 이름을 볼 수 있으며, 이를 통해 사용자의 위치가 드러날 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "위젯이 표시되는 즉시 업데이트될 수 있습니다. 사용자가 위젯을 언제 보는지 앱이 알게 됩니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "홈 폴더와 다른 디스크에 있는 모든 항목을 읽고 변경할 수 있습니다."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can send any data it has access to over the network."
+msgstr "접근할 수 있는 모든 데이터를 네트워크로 보낼 수 있습니다."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -5675,6 +5815,10 @@ msgstr "대비"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "동작 줄이기"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "색상 없이 구별"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

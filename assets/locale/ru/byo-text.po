@@ -6,6 +6,10 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "Показать варианты"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "Варианты не найдены"
@@ -13,6 +17,10 @@ msgstr "Варианты не найдены"
 #: services/text/src/menu.rs
 msgid "Learn Spelling"
 msgstr "Запомнить написание"
+
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "Еще"
 
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs

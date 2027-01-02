@@ -54,6 +54,19 @@ msgstr "Indice delle sezioni"
 msgid "Reorder {name}"
 msgstr "Riordina {name}"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "In corso"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "Informazioni"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "Inattiva"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "Cerca nelle schede"

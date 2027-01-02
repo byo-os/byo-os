@@ -45,6 +45,10 @@ msgstr "Настройка учетной записи"
 msgid "Making the disk start up"
 msgstr "Подготовка диска к загрузке"
 
+#: apps/installer/src/engine.rs
+msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
+msgstr "Система загружается с «{server}», но этот сервер не отвечает. Подключитесь к интернету и повторите попытку. На диске ничего не изменено."
+
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
 msgstr "Введите имя учетной записи"

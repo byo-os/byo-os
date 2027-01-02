@@ -6,6 +6,10 @@ msgstr ""
 "Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "선택 항목 보기"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "추천 단어 없음"
@@ -13,6 +17,10 @@ msgstr "추천 단어 없음"
 #: services/text/src/menu.rs
 msgid "Learn Spelling"
 msgstr "맞춤법 학습"
+
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "더 보기"
 
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs

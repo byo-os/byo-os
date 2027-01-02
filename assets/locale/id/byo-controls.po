@@ -54,6 +54,19 @@ msgstr "Indeks bagian"
 msgid "Reorder {name}"
 msgstr "Ubah urutan {name}"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "Sedang berlangsung"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "Informasi"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "Tidak aktif"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "Cari tab"

@@ -1665,6 +1665,15 @@ msgstr "Kontrastı artır"
 msgid "Reduce motion"
 msgstr "Hareketi azalt"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "Renksiz ayırt et"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "Durum ışıklarının şekilleri farklıdır."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "byo-settings çalışmadığı için ayarlar kullanılamıyor"
@@ -2107,6 +2116,7 @@ msgstr "Kaydetme yeri"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Pano"
 
@@ -2204,6 +2214,7 @@ msgid "Lock before sleep"
 msgstr "Uykudan önce kilitle"
 
 #: apps/preferences/src/others.rs
+#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Parolalar"
 
@@ -2609,6 +2620,7 @@ msgid "recordings videos screen capture"
 msgstr "kayıtlar videolar ekran görüntüsü yakalama"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Yazma Araçları"
@@ -2793,6 +2805,11 @@ msgstr "daha fazla yüksek erişilebilirlik"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "daha az animasyon erişilebilirlik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "renk körü renk körlüğü şekiller durum ışıkları erişilebilirlik"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4223,6 +4240,129 @@ msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "{count} gün önce kullanıldı"
 msgstr[1] "{count} gün önce kullanıldı"
+
+#: apps/preferences/src/privacy.rs
+msgid "Screen recording"
+msgstr "Ekran kaydı"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "Control other apps"
+msgstr "Diğer uygulamaları denetleme"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "Scanning codes"
+msgstr "Kod tarama"
+
+#: apps/preferences/src/privacy.rs
+msgid "Contacts"
+msgstr "Kişiler"
+
+#: apps/preferences/src/privacy.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: apps/preferences/src/privacy.rs
+msgid "Messages"
+msgstr "Mesajlar"
+
+#: apps/preferences/src/privacy.rs
+msgid "Reminders"
+msgstr "Anımsatıcılar"
+
+#: apps/preferences/src/privacy.rs
+msgid "Calendars"
+msgstr "Takvimler"
+
+#: apps/preferences/src/privacy.rs
+msgid "Global keyboard shortcuts"
+msgstr "Genel klavye kısayolları"
+
+#: apps/preferences/src/privacy.rs
+msgid "Nearby networks and devices"
+msgstr "Yakındaki ağlar ve aygıtlar"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "When widgets are visible"
+msgstr "Araç takımlarının görünürlüğü"
+
+#: apps/preferences/src/privacy.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/preferences/src/privacy.rs
+msgid "Internet and local network"
+msgstr "İnternet ve yerel ağ"
+
+#: apps/preferences/src/privacy.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "Diğer uygulamalar da dahil ekranınızdaki her şeyi görebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "Diğer uygulamalarda sizin yerinize yazabilir ve tıklayabilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "QR kodlarını okumak için kamerayı açabilir. Kodların metnini alır, görüntü almaz."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change everyone in your address books."
+msgstr "Adres defterlerinizdeki herkesi okuyabilir ve değiştirebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "Tüm e-postalarınızı okuyabilir ve sizin adınıza e-posta gönderebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "Tüm mesajlarınızı okuyabilir ve sizin adınıza mesaj gönderebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change all of your reminders."
+msgstr "Tüm anımsatıcılarınızı okuyabilir ve değiştirebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change all of your events."
+msgstr "Tüm etkinliklerinizi okuyabilir ve değiştirebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "Metinleri, Ayarlar’da seçtiğiniz sağlayıcıya yeniden yazdırabilir, çevirtebilir ve özetletebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "Kilitleri açıkken tüm parolalarınızı okuyabilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can show notifications while you use other apps."
+msgstr "Siz diğer uygulamaları kullanırken bildirim gösterebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "Siz diğer uygulamaları kullanırken belirli tuşlara yanıt verebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "Yapıştırmasanız bile kopyaladıklarınızı okuyabilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "Adlarını görebilir. Bu adlar konumunuzu ele verebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Araç takımları siz onları görür görmez güncellenebilir. Uygulama onlara ne zaman baktığınızı öğrenir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "Ana klasörünüzdeki ve diğer disklerdeki her şeyi okuyabilir ve değiştirebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can send any data it has access to over the network."
+msgstr "Erişebildiği tüm verileri ağ üzerinden gönderebilir."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -5688,6 +5828,10 @@ msgstr "Kontrast"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "Azaltılmış Hareket"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "Renksiz ayırt et"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

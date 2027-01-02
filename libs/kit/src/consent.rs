@@ -55,13 +55,23 @@ pub fn answer(kind: &str, id: &str, props: &[Prop]) -> Option<Answer> {
 impl Question<'_> {
     /// Show it, with the focus of `seat`, or of all if that is empty.
     pub fn open<I>(&self, page: &mut Page<I>, seat: &str) {
-        self.draw(page);
-        page.focus(BODY, seat);
+        self.open_in("w", page, seat);
     }
 
     pub fn draw<I>(&self, page: &mut Page<I>) {
+        self.draw_in("w", page);
+    }
+
+    /// The same for another window than `w`, such as a panel of a service
+    pub fn open_in<I>(&self, window: &str, page: &mut Page<I>, seat: &str) {
+        self.draw_in(window, page);
+        page.focus(BODY, seat);
+    }
+
+    pub fn draw_in<I>(&self, window: &str, page: &mut Page<I>) {
         let sheet = page::Sheet {
             id: SHEET,
+            parent: window,
             is_fixed: true,
             // Another program can't answer for them.
             only_people: true,

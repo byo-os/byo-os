@@ -1038,3 +1038,33 @@ fn a_menu_bar_of_the_platform() {
     // It is only in one of both.
     has_not(&out, "a_-set");
 }
+
+#[test]
+fn a_list_while_someone_types() {
+    let mut t = start();
+    let out = t.send(
+        "+popup a:p at=a:field match-width passive current=two { +menu-item a:one label=One +menu-item a:two label=Two }",
+    );
+    // The keys stay in the field.
+    has_not(&out, ".focus");
+    has_not(&out, "-title");
+    has(&out, "pointer-events-none");
+    has(&out, "role=listbox");
+    has(&out, ".reveal p1-l0-i1");
+    assert_eq!(t.at(), [Some(1)]);
+    t.send(".measure 0 x=100 y=100 width=300 height=24");
+    let out = t.send("!resize 0 p1-l0 width=300 height=80");
+    has(&out, "left-[100px] top-[128px]");
+    t.send("@popup a:p current=one");
+    assert_eq!(t.at(), [Some(0)]);
+    t.send("@popup a:p ~current");
+    assert_eq!(t.at(), [None]);
+    let out = t.send("!click 0 p1-l0-i1 seat=c:s");
+    has(&out, "!activate 0 a:two seat=c:s");
+    has_not(&out, "!close");
+    // It can't stay where it is if the screen is another one.
+    has(
+        &t.send("!resize 1 screen width=500 height=800"),
+        "!close 0 a:p",
+    );
+}

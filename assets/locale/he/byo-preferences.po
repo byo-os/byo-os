@@ -1669,6 +1669,15 @@ msgstr "הגברת הניגודיות"
 msgid "Reduce motion"
 msgstr "הפחתת תנועה"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "הבחנה ללא צבע"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "לנורות מצב יש צורות שונות."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "ההגדרות לא זמינות כי byo-settings אינו פועל"
@@ -2112,6 +2121,7 @@ msgstr "שמירה אל"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "לוח העריכה"
 
@@ -2210,6 +2220,7 @@ msgid "Lock before sleep"
 msgstr "נעילה לפני שינה"
 
 #: apps/preferences/src/others.rs
+#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "סיסמאות"
 
@@ -2616,6 +2627,7 @@ msgid "recordings videos screen capture"
 msgstr "הקלטות סרטונים וידאו מסך צילום"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "כלי הכתיבה"
@@ -2800,6 +2812,11 @@ msgstr "יותר גבוהה נגישות"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "פחות הנפשות אנימציות נגישות"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "עיוור צבעים עיוורון צבע צורות נורות מצב נגישות"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4233,6 +4250,129 @@ msgid_plural "Used {count} days ago"
 msgstr[0] "בשימוש לפני יום"
 msgstr[1] "בשימוש לפני יומיים"
 msgstr[2] "בשימוש לפני {count} ימים"
+
+#: apps/preferences/src/privacy.rs
+msgid "Screen recording"
+msgstr "הקלטת מסך"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "Control other apps"
+msgstr "שליטה ביישומים אחרים"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "Scanning codes"
+msgstr "סריקת קודים"
+
+#: apps/preferences/src/privacy.rs
+msgid "Contacts"
+msgstr "אנשי קשר"
+
+#: apps/preferences/src/privacy.rs
+msgid "Mail"
+msgstr "דואר"
+
+#: apps/preferences/src/privacy.rs
+msgid "Messages"
+msgstr "הודעות"
+
+#: apps/preferences/src/privacy.rs
+msgid "Reminders"
+msgstr "תזכורות"
+
+#: apps/preferences/src/privacy.rs
+msgid "Calendars"
+msgstr "לוחות שנה"
+
+#: apps/preferences/src/privacy.rs
+msgid "Global keyboard shortcuts"
+msgstr "קיצורי מקשים כלליים"
+
+#: apps/preferences/src/privacy.rs
+msgid "Nearby networks and devices"
+msgstr "רשתות ומכשירים בקרבת מקום"
+
+#. The name of a permission for apps, in a list and as a heading
+#: apps/preferences/src/privacy.rs
+msgid "When widgets are visible"
+msgstr "מתי הווידג׳טים גלויים"
+
+#: apps/preferences/src/privacy.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/preferences/src/privacy.rs
+msgid "Internet and local network"
+msgstr "אינטרנט ורשת מקומית"
+
+#: apps/preferences/src/privacy.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "היישום יכול לראות את כל מה שמוצג במסך, כולל יישומים אחרים."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "היישום יכול להקליד וללחוץ ביישומים אחרים כאילו עשיתם זאת בעצמכם."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "היישום יכול להפעיל את המצלמה כדי לקרוא קודי QR. הוא מקבל את הטקסט של הקודים, אבל לא תמונות."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change everyone in your address books."
+msgstr "היישום יכול לקרוא ולשנות את כל אנשי הקשר בספרי הכתובות שלכם."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "היישום יכול לקרוא את כל הדואר שלכם ולשלוח דואר בשמכם."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "היישום יכול לקרוא את כל ההודעות שלכם ולשלוח הודעות בשמכם."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change all of your reminders."
+msgstr "היישום יכול לקרוא ולשנות את כל התזכורות שלכם."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change all of your events."
+msgstr "היישום יכול לקרוא ולשנות את כל האירועים שלכם."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "היישום יכול לבקש שכתוב, תרגום וסיכום של טקסט מהספק שבחרתם בהגדרות."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "היישום יכול לקרוא את כל הסיסמאות שלכם כשהן לא נעולות."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can show notifications while you use other apps."
+msgstr "היישום יכול להציג עדכונים בזמן שאתם משתמשים ביישומים אחרים."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "היישום יכול להגיב למקשים מסוימים בזמן שאתם משתמשים ביישומים אחרים."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "היישום יכול לקרוא את מה שהעתקתם, גם אם לא תדביקו אותו."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "היישום יכול לראות את השמות שלהם, והם עלולים לחשוף את המיקום שלכם."
+
+#: apps/preferences/src/privacy.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "הווידג׳טים שלו יכולים להתעדכן ברגע שרואים אותם. היישום יידע מתי מסתכלים עליהם."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "היישום יכול לקרוא ולשנות את כל מה שנמצא בתיקיית הבית שלכם ובדיסקים אחרים."
+
+#: apps/preferences/src/privacy.rs
+msgid "It can send any data it has access to over the network."
+msgstr "היישום יכול לשלוח דרך הרשת כל מידע שיש לו גישה אליו."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -5701,6 +5841,10 @@ msgstr "ניגודיות"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "תנועה מופחתת"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "הבחנה ללא צבע"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

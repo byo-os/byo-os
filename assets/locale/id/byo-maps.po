@@ -22,62 +22,6 @@ msgstr "Mencari petunjuk arah…"
 msgid "Nothing was sent"
 msgstr "Tidak ada yang dikirim"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}, server yang dikelola oleh OpenStreetMap Foundation"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}, server yang dikelola oleh FOSSGIS, asosiasi OpenStreetMap Jerman. Permintaan dicatat dalam log"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "Cari secara daring?"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "Dapatkan petunjuk arah secara daring?"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "“{text}” dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "“{text}” dan perkiraan bagian peta yang Anda lihat dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "Lokasi persis ini dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "Lokasi awal dan tujuan yang persis dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "Lokasi persis dari {count} tempat dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "Jika Anda setuju, pencarian berikutnya juga dikirim ke server ini, serta lokasi persis untuk “Apa yang Ada di Sini?”. Setiap permintaan menyertakan bahasa Anda, bagian peta dalam derajat penuh, nama aplikasi ini, dan alamat IP komputer Anda. Tidak ada yang dikirim saat Anda mengetik."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "Jika Anda setuju, tempat-tempat dalam petunjuk arah berikutnya juga dikirim ke server ini. Setiap permintaan menyertakan cara Anda bepergian, nama aplikasi ini, dan alamat IP komputer Anda. Nama tempat tidak dikirim."
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "Cari"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "Dapatkan Petunjuk Arah"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "Tambah ke Favorit"
@@ -132,6 +76,10 @@ msgstr "Bangunan"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "Label"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Dapatkan Petunjuk Arah"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -295,10 +243,6 @@ msgid "End Navigation"
 msgstr "Akhiri Navigasi"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "Kompas"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "Apa yang Ada di Sini?"
 
@@ -334,66 +278,6 @@ msgstr "Server mengirim respons yang tidak valid"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "Tempat Anda tidak dapat disimpan"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} kaki"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} m"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} mil"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} km"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} mnt"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} jam"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} jam {minutes} mnt"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "Server peta tidak dapat dijangkau"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "Server peta sedang sibuk"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "Server peta menolak akses untuk aplikasi ini"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "Lokasi Anda tidak tersedia untuk aplikasi ini di sistem ini"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "Lokasi Anda tidak dapat ditentukan"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "Aplikasi ini tidak diizinkan menggunakan lokasi Anda"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "Menemukan lokasi Anda memerlukan GeoClue, yang belum diinstal atau tidak berfungsi"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "Peta standar tidak tersedia, jadi peta klasik ditampilkan"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -496,171 +380,6 @@ msgstr "Petunjuk arah daring"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "Mengirim lokasi persis ke server"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "Bandara"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "Lapangan terbang"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "Stasiun"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "Terminal bus"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "Feri"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "Rumah sakit"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "Museum"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "Kastel"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "Monumen"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "Objek wisata"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "Titik pandang"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "Stadion"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "Teater"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "Gunung"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "Halte bus"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "Halte trem"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "Perpustakaan"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "Gedung pemerintah"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "Tempat ibadah"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "Sekolah"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "Polisi"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "Pemadam kebakaran"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "Apotek"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "Dokter"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "Bioskop"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "Galeri seni"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "Hotel"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "Restoran"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "Kafe"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "Bar"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "Toko bahan makanan"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "Toko"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "Kantor pos"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "Bank"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "SPBU"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "Parkir"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "Olahraga"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "Renang"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "Taman bermain"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -935,29 +654,227 @@ msgstr "Rute tidak ditemukan"
 msgid "The route is too long for the server"
 msgstr "Rute terlalu panjang untuk server"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "Alamat server tidak dienkripsi"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}, server yang dikelola oleh OpenStreetMap Foundation"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "Server tidak dapat dijangkau"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}, server yang dikelola oleh FOSSGIS, asosiasi OpenStreetMap Jerman. Permintaan dicatat dalam log"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "Server tidak lagi berada di alamat ini"
+#~ msgid "Search online?"
+#~ msgstr "Cari secara daring?"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "Server menolak akses untuk aplikasi ini"
+#~ msgid "Get directions online?"
+#~ msgstr "Dapatkan petunjuk arah secara daring?"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "Server sedang sibuk. Coba lagi nanti."
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "“{text}” dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "Server melaporkan kesalahan ({status})"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "“{text}” dan perkiraan bagian peta yang Anda lihat dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Lokasi persis ini dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Lokasi awal dan tujuan yang persis dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "Lokasi persis dari {count} tempat dikirim ke {server}. Tidak ada yang dikirim sebelum Anda setuju."
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "Jika Anda setuju, pencarian berikutnya juga dikirim ke server ini, serta lokasi persis untuk “Apa yang Ada di Sini?”. Setiap permintaan menyertakan bahasa Anda, bagian peta dalam derajat penuh, nama aplikasi ini, dan alamat IP komputer Anda. Tidak ada yang dikirim saat Anda mengetik."
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "Jika Anda setuju, tempat-tempat dalam petunjuk arah berikutnya juga dikirim ke server ini. Setiap permintaan menyertakan cara Anda bepergian, nama aplikasi ini, dan alamat IP komputer Anda. Nama tempat tidak dikirim."
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "Cari"
+
+#~ msgid "Compass"
+#~ msgstr "Kompas"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} kaki"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} m"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} mil"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} km"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} mnt"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} jam"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} jam {minutes} mnt"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "Server peta tidak dapat dijangkau"
+
+#~ msgid "The map server is busy"
+#~ msgstr "Server peta sedang sibuk"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "Server peta menolak akses untuk aplikasi ini"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "Lokasi Anda tidak tersedia untuk aplikasi ini di sistem ini"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "Lokasi Anda tidak dapat ditentukan"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "Aplikasi ini tidak diizinkan menggunakan lokasi Anda"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "Menemukan lokasi Anda memerlukan GeoClue, yang belum diinstal atau tidak berfungsi"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "Peta standar tidak tersedia, jadi peta klasik ditampilkan"
+
+#~ msgid "Airport"
+#~ msgstr "Bandara"
+
+#~ msgid "Airfield"
+#~ msgstr "Lapangan terbang"
+
+#~ msgid "Station"
+#~ msgstr "Stasiun"
+
+#~ msgid "Bus station"
+#~ msgstr "Terminal bus"
+
+#~ msgid "Ferry"
+#~ msgstr "Feri"
+
+#~ msgid "Hospital"
+#~ msgstr "Rumah sakit"
+
+#~ msgid "Museum"
+#~ msgstr "Museum"
+
+#~ msgid "Castle"
+#~ msgstr "Kastel"
+
+#~ msgid "Monument"
+#~ msgstr "Monumen"
+
+#~ msgid "Attraction"
+#~ msgstr "Objek wisata"
+
+#~ msgid "Viewpoint"
+#~ msgstr "Titik pandang"
+
+#~ msgid "Stadium"
+#~ msgstr "Stadion"
+
+#~ msgid "Theater"
+#~ msgstr "Teater"
+
+#~ msgid "Mountain"
+#~ msgstr "Gunung"
+
+#~ msgid "Bus stop"
+#~ msgstr "Halte bus"
+
+#~ msgid "Tram stop"
+#~ msgstr "Halte trem"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "Perpustakaan"
+
+#~ msgid "Government building"
+#~ msgstr "Gedung pemerintah"
+
+#~ msgid "Place of worship"
+#~ msgstr "Tempat ibadah"
+
+#~ msgid "School"
+#~ msgstr "Sekolah"
+
+#~ msgid "Police"
+#~ msgstr "Polisi"
+
+#~ msgid "Fire station"
+#~ msgstr "Pemadam kebakaran"
+
+#~ msgid "Pharmacy"
+#~ msgstr "Apotek"
+
+#~ msgid "Doctor"
+#~ msgstr "Dokter"
+
+#~ msgid "Movie theater"
+#~ msgstr "Bioskop"
+
+#~ msgid "Art gallery"
+#~ msgstr "Galeri seni"
+
+#~ msgid "Hotel"
+#~ msgstr "Hotel"
+
+#~ msgid "Restaurant"
+#~ msgstr "Restoran"
+
+#~ msgid "Café"
+#~ msgstr "Kafe"
+
+#~ msgid "Bar"
+#~ msgstr "Bar"
+
+#~ msgid "Groceries"
+#~ msgstr "Toko bahan makanan"
+
+#~ msgid "Shop"
+#~ msgstr "Toko"
+
+#~ msgid "Post office"
+#~ msgstr "Kantor pos"
+
+#~ msgid "Bank"
+#~ msgstr "Bank"
+
+#~ msgid "Gas station"
+#~ msgstr "SPBU"
+
+#~ msgid "Parking"
+#~ msgstr "Parkir"
+
+#~ msgid "Sports"
+#~ msgstr "Olahraga"
+
+#~ msgid "Swimming"
+#~ msgstr "Renang"
+
+#~ msgid "Playground"
+#~ msgstr "Taman bermain"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "Alamat server tidak dienkripsi"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "Server tidak dapat dijangkau"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "Server tidak lagi berada di alamat ini"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "Server menolak akses untuk aplikasi ini"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "Server sedang sibuk. Coba lagi nanti."
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "Server melaporkan kesalahan ({status})"
 
 #~ msgid "Standard"
 #~ msgstr "Standar"

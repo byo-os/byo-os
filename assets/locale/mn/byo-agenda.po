@@ -110,8 +110,13 @@ msgid "All"
 msgstr "Бүгд"
 
 #: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
 msgid "Location"
 msgstr "Байршил"
+
+#: apps/agenda/src/draw.rs
+msgid "Choose on Map"
+msgstr "Газрын зураг дээр сонгох"
 
 #: apps/agenda/src/draw.rs
 msgid "All day"

@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "コンパス"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}（OpenStreetMap Foundationが運営するサーバー）"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}（ドイツのOpenStreetMap団体FOSSGISが運営するサーバー）。リクエストは記録されます"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "オンラインで検索しますか？"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "経路をオンラインで取得しますか？"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "「{text}」が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "「{text}」と、表示中の地図のおおよその範囲が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "この正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "正確な出発地と目的地が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "{count}か所の正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "同意すると、今後の検索と、「この場所について」で調べる正確な位置もこのサーバーに送信されます。各リクエストには、使用言語、地図の範囲（1度単位）、このアプリの名前、コンピューターのIPアドレスが含まれます。入力中は何も送信されません。"
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "同意すると、今後調べる経路の地点もこのサーバーに送信されます。各リクエストには、移動手段、このアプリの名前、コンピューターのIPアドレスが含まれます。地点の名前は送信されません。"
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "検索"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "経路を調べる"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length}フィート"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length}マイル"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours}時間"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours}時間{minutes}分"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "地図サーバーに接続できません"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "地図サーバーが混み合っています"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "地図サーバーがこのアプリのアクセスを拒否しました"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "このシステムでは、このアプリで位置情報を利用できません"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "現在地を特定できません"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "このアプリには位置情報の使用が許可されていません"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "現在地の検出にはGeoClueが必要ですが、インストールされていないか、動作していません"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "標準の地図を利用できないため、クラシックの地図を表示しています"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "サーバーのアドレスが暗号化に対応していません"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "サーバーに接続できません"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "サーバーはこのアドレスから移動しました"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "サーバーがこのアプリのアクセスを拒否しました"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "サーバーが混み合っています。後でもう一度試してください。"
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "サーバーがエラーを報告しました（{status}）"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "空港"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "飛行場"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "駅"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "バスターミナル"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "フェリー"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "病院"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "博物館"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "城"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "記念碑"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "観光名所"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "展望スポット"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "スタジアム"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "劇場"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "山"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "バス停"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "路面電車の停留所"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "図書館"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "官公庁"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "宗教施設"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "学校"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "警察署"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "消防署"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "薬局"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "医院"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "映画館"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "ギャラリー"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "ホテル"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "レストラン"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "カフェ"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "バー"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "食料品店"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "店舗"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "郵便局"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "銀行"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "ガソリンスタンド"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "駐車場"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "スポーツ"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "プール"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "遊び場"
