@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "Webbmotorn avslutades oväntat."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Avmarkera"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "Mer"
 

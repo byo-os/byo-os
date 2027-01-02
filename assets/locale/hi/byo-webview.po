@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "वेब इंजन अचानक बंद हो गया।"
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "चयन हटाएँ"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "अधिक"
 

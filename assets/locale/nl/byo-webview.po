@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "De webengine is onverwacht gestopt."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Deselecteer"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "Meer"
 

@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo_kit::floating::Rect;
-use byo_kit::grips::{self, At, Item, Piece, px, union, way_of};
+use byo_kit::grips::{self, At, Item, Piece, px, union};
 use byo_kit::mirror::Writing;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
@@ -19,7 +19,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::tr;
 use serde_json::{Value, json};
 
-use crate::fingers::{Fingers, Step, right};
+use crate::fingers::{Fingers, Step, press, right};
 use crate::sight::{Mark, Marks, Scroll, Sight};
 use crate::theme::Look;
 use crate::wire;
@@ -70,7 +70,10 @@ pub enum Part {
 }
 
 /// What is in the bar
-const ITEMS: [&str; 5] = ["cut", "copy", "paste", "select-all", "more"];
+const ITEMS: [&str; 6] = ["cut", "copy", "paste", "select-all", "deselect", "more"];
+
+/// What is only in the menu if the screen is too narrow for all of it: the first one first
+const LESS: [&str; 3] = ["select-all", "deselect", "paste"];
 
 fn label(name: &str) -> &'static str {
     match name {
@@ -78,6 +81,7 @@ fn label(name: &str) -> &'static str {
         "copy" => tr!("Copy"),
         "paste" => tr!("Paste"),
         "select-all" => tr!("Select All"),
+        "deselect" => tr!("Deselect"),
         _ => tr!("More"),
     }
 }
@@ -118,6 +122,8 @@ struct Held {
     has_moved: bool,
     /// There was a bar when it was put down, so a tap takes that away.
     had_bar: bool,
+    /// It was put on the caret, so it can still be meant for the page below.
+    is_on_caret: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -180,6 +186,8 @@ pub struct Over {
     unsure: Option<u64>,
     has_bar: bool,
     bar_size: Option<(f64, f64)>,
+    /// So many of [`LESS`] don't fit into it.
+    left_out: usize,
     /// The next menu is that of the bar, and not because a finger was held.
     wants_menu: bool,
     later: Option<Later>,
@@ -307,6 +315,16 @@ impl Over {
             y: self.origin.1 + mark.y,
             width: 0.0,
             height: mark.height,
+        }
+    }
+
+    /// The page, on the screen
+    fn seen(&self) -> Rect {
+        Rect {
+            x: self.origin.0,
+            y: self.origin.1,
+            width: self.space.0,
+            height: self.space.1,
         }
     }
 
@@ -489,6 +507,7 @@ impl Over {
             at,
             has_moved: false,
             had_bar: false,
+            is_on_caret: false,
         });
         self.ask(json!({ "kind": "unit", "x": x, "y": y, "size": size }))
     }
@@ -501,7 +520,7 @@ impl Over {
             "pointermove" => {
                 held.at = at;
                 let least = match held.does {
-                    Does::Moves(..) => STILL_ON_GRIP,
+                    Does::Moves(..) if !held.is_on_caret => STILL_ON_GRIP,
                     _ => STILL,
                 };
                 held.has_moved |= distance(held.start, at) > least;
@@ -523,15 +542,49 @@ impl Over {
                 }
                 wants.extend(self.ask(json!({ "kind": "rest" })));
                 self.held = None;
+                if held.is_on_caret && !held.has_moved {
+                    if kind == "pointerup" {
+                        let caret = self.marks.map(|m| m.ends[1]).filter(|_| !held.had_bar);
+                        wants.push(Want::Steps(press(&self.mouse_at(held.start))));
+                        self.wait(Later::Tap(held.start, caret));
+                    }
+                    return Some(wants);
+                }
                 if held.does != Does::Nothing && (held.has_moved || !held.had_bar) {
                     self.has_bar = true;
                 }
+            }
+            // It is held on the caret, which is for the word there.
+            "pointerdown" if is_right && held.is_on_caret && !held.has_moved => {
+                wants.extend(self.select(held.start, 1));
             }
             // The right button comes at once after a finger was held, and is released at once.
             "pointerdown" | "pointerup" => {}
             _ => return None,
         }
         Some(wants)
+    }
+
+    /// How many taps this is in a row
+    fn count(&mut self, at: (f64, f64)) -> u8 {
+        let now = Instant::now();
+        let is_again = |t: &Tap| now - t.when < AGAIN && distance(t.at, at) < CLOSE;
+        let count = self.tap.filter(is_again).map_or(1, |t| t.count.min(4) + 1);
+        self.tap = Some(Tap {
+            at,
+            when: now,
+            count,
+        });
+        count
+    }
+
+    /// What a mouse would say at a place in the view
+    fn mouse_at(&self, at: (f64, f64)) -> [Prop; 3] {
+        [
+            px("x", at.0),
+            px("y", at.1),
+            val("seat", self.seat.as_str()),
+        ]
     }
 
     /// What an event of a pointer on the page means. Without an answer, it is an ordinary one of a mouse. Whether a menu that
@@ -566,14 +619,7 @@ impl Over {
         match kind {
             "pointerdown" if is_primary => {
                 wants.extend(self.begin(props));
-                let now = Instant::now();
-                let is_again = |t: &Tap| now - t.when < AGAIN && distance(t.at, at) < CLOSE;
-                let count = self.tap.filter(is_again).map_or(1, |t| t.count.min(4) + 1);
-                self.tap = Some(Tap {
-                    at,
-                    when: now,
-                    count,
-                });
+                let count = self.count(at);
                 // A page may count taps for something else, such as in a game.
                 if count > 2 && self.marks.is_some_and(|m| m.has_some) {
                     fingers.forget();
@@ -627,6 +673,8 @@ impl Over {
             return None;
         }
         fingers.forget();
+        // That was no tap.
+        self.tap = None;
         let mut wants: Vec<Want> = self.select(at, 1).into_iter().collect();
         self.unsure = Some(self.asked);
         if !is_down {
@@ -644,6 +692,12 @@ impl Over {
             (Part::Anchor | Part::Head, _) => self.grip_event(part, kind, props),
             (Part::Bar, "resize") => {
                 self.bar_size = place(props, ["width", "height"]).filter(|s| s.0 > 0.0);
+                let is_too_wide =
+                    (self.bar_size).is_some_and(|size| grips::is_too_wide(size.0, &self.seen()));
+                if is_too_wide && self.left_out < LESS.len() {
+                    self.left_out += 1;
+                    self.bar_size = None;
+                }
                 (Vec::new(), answer(false))
             }
             (Part::Item(name), "click") => {
@@ -694,6 +748,20 @@ impl Over {
             self.origin = (on.0 - inner.0 - corner.0, on.1 - inner.1 - corner.1);
         }
         let at = (on.0 - self.origin.0, on.1 - self.origin.1);
+        if self.later.take().is_some() {
+            self.timer = Some(false);
+        }
+        // It is where someone has just tapped, and goes on tapping.
+        let count = self.count(at);
+        if count > 1 {
+            return (
+                self.select(at, count - 1).into_iter().collect(),
+                answer(true),
+            );
+        }
+        if marks.has_some {
+            self.tap = None;
+        }
         let mark = self.of_view(marks.ends[end]);
         self.held = Some(Held {
             does: Does::Moves(end, (at.0 - mark.x, at.1 - mark.y - mark.height / 2.0)),
@@ -701,11 +769,8 @@ impl Over {
             at,
             has_moved: false,
             had_bar: std::mem::take(&mut self.has_bar),
+            is_on_caret: !marks.has_some,
         });
-        self.tap = None;
-        if self.later.take().is_some() {
-            self.timer = Some(false);
-        }
         let name = match (marks.has_some, part) {
             (false, _) => "caret",
             (_, Part::Anchor) => "anchor",
@@ -718,6 +783,9 @@ impl Over {
     /// Something in the bar was chosen.
     fn choose(&mut self, name: &'static str) -> Vec<Want> {
         self.has_bar = name == "select-all";
+        if name == "deselect" {
+            return self.deselect().into_iter().collect();
+        }
         if name != "more" {
             return vec![Want::Edit(name)];
         }
@@ -732,12 +800,19 @@ impl Over {
         };
         let by = if marks.has_some { by } else { 0.0 };
         self.wants_menu = true;
-        let props = [
-            val("x", format!("{:.1}", mark.x + by)),
-            val("y", format!("{:.1}", mark.y + mark.height / 2.0)),
-            val("seat", self.seat.as_str()),
-        ];
-        vec![Want::Steps(right(&props))]
+        let at = (mark.x + by, mark.y + mark.height / 2.0);
+        vec![Want::Steps(right(&self.mouse_at(at)))]
+    }
+
+    /// Whether something is selected, as far as that is known: only while there are grips
+    pub fn has_some(&self) -> bool {
+        self.is_shown && self.marks.is_some_and(|m| m.has_some)
+    }
+
+    /// Nothing is selected any more, and the caret is where that was moved to.
+    pub fn deselect(&mut self) -> Option<Want> {
+        self.has_bar = false;
+        self.ask(json!({ "kind": "deselect" }))
     }
 
     fn fire(&mut self) {
@@ -795,13 +870,13 @@ impl Over {
         let ends = marks.ends.map(|mark| self.of_view(mark));
         let holds =
             |end| matches!(self.held, Some(Held { does: Does::Moves(e, _), .. }) if e == end);
-        let grip = |end: usize, way| {
+        let grip = |end: usize, is_start| {
             let mark = ends[end];
             let name = ["anchor", "head"][end];
-            let at = At::Point(mark.x, mark.y + mark.height);
+            let at = At::Line(mark.x, mark.y, mark.height);
             // What a finger has must not go.
             (mark.is_seen || holds(end))
-                .then(|| grips::grip(format!("top-{n}-{name}"), at, way, Writing::Horizontal))
+                .then(|| grips::grip(format!("top-{n}-{name}"), at, is_start, Writing::Horizontal))
         };
         if !marks.has_some {
             return match marks.can_edit {
@@ -809,13 +884,9 @@ impl Over {
                 false => Vec::new(),
             };
         }
-        let way = |end: usize| {
-            let is_start = (end == 0) != marks.is_back;
-            Some(way_of(Writing::Horizontal, is_start, ends[end].is_rtl))
-        };
         [0, 1]
             .into_iter()
-            .filter_map(|end| grip(end, way(end)))
+            .filter_map(|end| grip(end, Some((end == 0) != marks.is_back)))
             .collect()
     }
 
@@ -828,19 +899,19 @@ impl Over {
             "copy" => marks.has_some && !marks.is_secret,
             "paste" => marks.can_edit,
             "select-all" => !marks.is_all,
+            "deselect" => marks.has_some,
             _ => true,
         };
-        let items = ITEMS.into_iter().filter(|name| can(name)).map(|name| Item {
+        let left_out = &LESS[..self.left_out];
+        let items = ITEMS
+            .into_iter()
+            .filter(|name| can(name) && !left_out.contains(name));
+        let items = items.map(|name| Item {
             name,
             label: label(name),
             is_more: name == "more",
         });
-        let seen = Rect {
-            x: self.origin.0,
-            y: self.origin.1,
-            width: self.space.0,
-            height: self.space.1,
-        };
+        let seen = self.seen();
         let ends = marks.ends.iter().filter(|mark| mark.is_seen);
         let around = ends.map(|mark| self.on_screen(*mark));
         let around = around.reduce(|a, b| union(&a, &b));
@@ -854,7 +925,7 @@ impl Over {
             ..seen
         });
         let place = self.bar_size.map(|size| {
-            let (x, y) = grips::bar_place(&around, &seen, size);
+            let (x, y) = grips::bar_place(&around, &seen, size, marks.has_some);
             [px("left", x), px("top", y)]
         });
         let place = place.as_ref().map(|p| p.as_slice());
@@ -943,6 +1014,7 @@ impl Over {
         let bar = format!("top-{n}-bar");
         if !self.outside.iter().any(|piece| piece.id == bar) {
             self.bar_size = None;
+            self.left_out = 0;
         }
         self.tell_bars(n, page);
     }

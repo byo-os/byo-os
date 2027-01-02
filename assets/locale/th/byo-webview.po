@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "เอนจินของเว็บหยุดทำงานกะทันหัน"
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "เลิกเลือก"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "เพิ่มเติม"
 

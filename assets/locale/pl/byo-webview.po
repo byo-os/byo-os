@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "Silnik internetowy nieoczekiwanie zakończył działanie."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Usuń zaznaczenie"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "Więcej"
 

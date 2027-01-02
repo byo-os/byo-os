@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "선택 항목 보기"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "선택 해제"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "추천 단어 없음"
 

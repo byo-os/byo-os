@@ -27,7 +27,7 @@ pub struct Menu {
 }
 
 /// Name, label, shortcut and verb of what is always there
-const ITEMS: [(&str, &str, &str, Verb); 4] = [
+const ITEMS: [(&str, &str, &str, Verb); 5] = [
     ("cut", tr_later!("Cut"), "Ctrl+X", Verb::Cut),
     ("copy", tr_later!("Copy"), "Ctrl+C", Verb::Copy),
     ("paste", tr_later!("Paste"), "Ctrl+V", Verb::Paste),
@@ -37,6 +37,7 @@ const ITEMS: [(&str, &str, &str, Verb); 4] = [
         "Ctrl+A",
         Verb::Select(crate::edit::Step::All),
     ),
+    ("deselect", tr_later!("Deselect"), "", Verb::Deselect),
 ];
 
 /// The start of the IDs of a menu, and what follows
@@ -72,6 +73,9 @@ impl Daemon {
             true => text_tools::words_at(field.editor.text(), range.clone()),
             false => 0..0,
         };
+        // Tokens aren't secret.
+        let has_tokens = field.tokens.has_picked();
+        let has_some = has_tokens || !range.is_empty() && !is_secret;
         let can = Can {
             speak: !is_secret && !is_empty,
             has_selected: !range.is_empty() && !is_guess,
@@ -113,14 +117,16 @@ impl Daemon {
                 for (name, label, shortcut, _) in ITEMS {
                     let label = tr_now!(label);
                     let is_on = match name {
-                        "cut" => can_change && !range.is_empty() && !is_secret,
-                        "copy" => !range.is_empty() && !is_secret,
+                        "cut" => can_change && has_some,
+                        "copy" => has_some,
                         "paste" => can_change && can_paste,
+                        "deselect" => has_tokens || !range.is_empty(),
                         _ => !is_empty,
                     };
                     let id = format!("{popup}-{name}");
                     byo_write!(em,
-                        +menu-item {id.as_str()} label={label} shortcut={shortcut}
+                        +menu-item {id.as_str()} label={label}
+                            if !shortcut.is_empty() { shortcut={shortcut} }
                             if !is_on { disabled }
                     )?;
                 }
@@ -189,6 +195,8 @@ impl Daemon {
             return self.look_up(&id, &seat, about).map(|()| true);
         } else if let Some(tool) = name.strip_prefix("write-") {
             self.choose_tool(tool, &id, &seat, is_guess)?;
+        } else if field.tokens.has_picked() && matches!(name, "cut" | "copy" | "deselect") {
+            self.take_picked(&id, &seat, name)?;
         } else if let Some((.., verb)) = ITEMS.iter().find(|(n, ..)| *n == name) {
             self.perform(*verb, &id, &seat, None)?;
         } else if !self.choose_speech(name, &id, &seat, is_guess)? {

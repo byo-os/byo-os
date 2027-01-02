@@ -510,6 +510,14 @@
       }
       tellMarks(n);
     },
+    /// Only the caret is left, where that is.
+    deselect({ n }) {
+      rest();
+      const place = current();
+      const ends = place?.get() ?? null;
+      if (ends !== null) place.set(ends[1], ends[1]);
+      tellMarks(n);
+    },
     /// A finger takes one end of what is selected, or the caret.
     take({ end, n }) {
       rest();

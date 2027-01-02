@@ -1381,6 +1381,11 @@ impl Browser {
             self.focus_page(t, seat);
             return true;
         }
+        if name == "deselect" {
+            let want = self.tabs.get_mut(&t).and_then(|tab| tab.over.deselect());
+            self.carry(t, want.into_iter().collect());
+            return true;
+        }
         let (message, values) = match name {
             "back" => ("view_traverse_the_history_by_delta", record! { delta: -1 }),
             "forward" => ("view_traverse_the_history_by_delta", record! { delta: 1 }),

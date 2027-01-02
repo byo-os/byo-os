@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "توقف محرك الويب بشكل غير متوقع."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "إلغاء التحديد"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "المزيد"
 

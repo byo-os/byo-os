@@ -19,15 +19,15 @@ use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::floating::Rect;
 use byo_kit::grips::{
-    At, GAP, Item, Piece, bar, bar_place, grip, loupe as loupe_at, loupe_size, middle, px, replace,
-    union, way_of,
+    At, GAP, Item, Piece, bar, bar_place, grip, is_too_wide, loupe as loupe_at, loupe_size, middle,
+    px, replace, union,
 };
 use byo_kit::mirror::Writing;
 use byo_kit::{tr_later, tr_now};
 
 use crate::edit::Step;
 use crate::field::Field;
-use crate::verb::{Side, Verb, is_from_right};
+use crate::verb::Verb;
 use crate::{Daemon, Handled, flag, number, place, prop};
 
 /// How far a finger moves by accident, as in the compositor
@@ -45,7 +45,7 @@ const ZONE: f64 = 20.0;
 const SCROLLS: &str = "70";
 
 /// Name, label and verb of what is in the bar. The last one shows the menu with everything.
-const ITEMS: [(&str, &str, Option<Verb>); 5] = [
+const ITEMS: [(&str, &str, Option<Verb>); 6] = [
     ("cut", tr_later!("Cut"), Some(Verb::Cut)),
     ("copy", tr_later!("Copy"), Some(Verb::Copy)),
     ("paste", tr_later!("Paste"), Some(Verb::Paste)),
@@ -54,8 +54,12 @@ const ITEMS: [(&str, &str, Option<Verb>); 5] = [
         tr_later!("Select All"),
         Some(Verb::Select(Step::All)),
     ),
+    ("deselect", tr_later!("Deselect"), Some(Verb::Deselect)),
     ("more", tr_later!("More"), None),
 ];
+
+/// What is only in the menu if the screen is too narrow for all of it, as with long words: the first one first
+const LESS: [&str; 3] = ["all", "deselect", "paste"];
 
 /// One of the two ends of a selection. The caret is the head.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -191,6 +195,8 @@ pub struct Touch {
     /// Someone has begun to select, so the caret isn't moved, but one end of nothing yet.
     is_selecting: bool,
     bar: Option<Bar>,
+    /// So many of [`LESS`] don't fit into it.
+    left_out: usize,
     /// The bar is for this selection.
     bar_is_for: (usize, usize),
     /// There was one when a grip was pressed, so a tap on that takes it away.
@@ -213,6 +219,7 @@ impl Touch {
             is_shown: false,
             is_selecting: false,
             bar: None,
+            left_out: 0,
             bar_is_for: (0, 0),
             had_bar: false,
             loupe: None,
@@ -346,6 +353,10 @@ impl Field {
         else {
             return;
         };
+        // There is only a placeholder.
+        if self.editor.text().is_empty() {
+            return;
+        }
         let text = text.split_once(':').map_or(text, |(_, id)| id).to_owned();
         let Some(touch) = &mut self.touch else {
             return;
@@ -772,6 +783,14 @@ impl Daemon {
                 if field.touch.as_ref().is_some_and(|t| t.is_again(at)) {
                     return self.finger_down(&id, on, &seat, &pointer, props).map(Some);
                 }
+                // It is only there so that one can take the caret up and down. Anything else is for the text.
+                let is_caret = field.editor.seat(&seat).range().is_empty();
+                let is_busy =
+                    (field.touch.as_ref()).is_some_and(|t| t.fingers.iter().any(Finger::is_moving));
+                if is_caret && !is_busy {
+                    self.finger_down(&id, on, &seat, &pointer, props)?;
+                    return Ok(Some(Handled::Yes));
+                }
                 let had_bar =
                     (field.touch.as_ref()).is_some_and(|t| matches!(t.bar, Some(Bar::Shown(_))));
                 field.put_finger(on, &seat, &pointer, props);
@@ -788,7 +807,6 @@ impl Daemon {
                 self.take_hold(&id, &pointer, does, Grabs::Unknown)?;
                 Ok(Some(Handled::Yes))
             }
-            EventKind::PointerDown => Ok(Some(Handled::No)),
             _ => {
                 let kind = self.finger_event(kind, &id, &seat, props)?;
                 Ok(Some(kind.unwrap_or(Handled::No)))
@@ -901,6 +919,8 @@ impl Daemon {
         let Some(position) = target.and_then(|t| field.position(t, index)) else {
             return Ok(());
         };
+        // Either tokens or text can be selected.
+        field.tokens.leave();
         let is_upstream = flag(props, "upstream");
         let is_secret = field.is_secret();
         let selection = field.editor.seat(seat).clone();
@@ -1048,6 +1068,10 @@ impl Daemon {
 
     /// Show what can be done with what is selected, once it is known where there is space.
     fn show_bar(&mut self, id: &str) -> io::Result<()> {
+        self.show_bar_without(id, 0)
+    }
+
+    fn show_bar_without(&mut self, id: &str, left_out: usize) -> io::Result<()> {
         let client = self.client.clone();
         let Some(field) = self.fields.get_mut(id).filter(|f| !f.has_no_menu()) else {
             return Ok(());
@@ -1061,6 +1085,7 @@ impl Daemon {
         self.next_hit += 4;
         if let Some(touch) = &mut field.touch {
             touch.bar = Some(Bar::New(first, Measured::default()));
+            touch.left_out = left_out;
             touch.bar_is_for = (range.start, range.end);
             touch.is_shown = true;
         }
@@ -1111,6 +1136,10 @@ impl Daemon {
             touch.bar = None;
             return self.show_touch(id);
         };
+        let left_out = touch.left_out;
+        if is_too_wide(own.width, &seen) && left_out < LESS.len() {
+            return self.show_bar_without(id, left_out + 1);
+        }
         let is_seen = |rect: &Rect| {
             let (x, y) = middle(rect);
             let far = 4.0;
@@ -1129,7 +1158,8 @@ impl Daemon {
                 ..seen
             },
         };
-        let (x, y) = bar_place(&around, &seen, (own.width, own.height));
+        let has_dots = touch.bar_is_for.0 != touch.bar_is_for.1;
+        let (x, y) = bar_place(&around, &seen, (own.width, own.height), has_dots);
         let writing = touch.writing;
         let range = touch.bar_is_for;
         let end = match ends {
@@ -1209,11 +1239,14 @@ impl Daemon {
         let can_paste = self.clipboards.contains_key(&(touch.seat.clone(), false));
         let has_some = !range.is_empty() && !field.is_secret();
         let prefix = format!("{}-bar", field.prefix);
-        let items = ITEMS.iter().filter(|(name, ..)| match *name {
+        let left_out = &LESS[..touch.left_out];
+        let items = ITEMS.iter().filter(|(name, ..)| !left_out.contains(name));
+        let items = items.filter(|(name, ..)| match *name {
             "cut" => can_change && has_some,
             "copy" => has_some,
             "paste" => can_change && can_paste,
             "all" => range != (0..length),
+            "deselect" => !range.is_empty(),
             _ => true,
         });
         let items = items.map(|(name, label, verb)| Item {
@@ -1265,6 +1298,11 @@ impl Daemon {
             });
             wanted.extend(field.loupe_piece(touch));
         }
+        let seat = Some(touch.seat.clone()).filter(|_| is_here && touch.is_shown);
+        self.draw_for(id, seat)?;
+        let Some(touch) = self.fields.get(id).and_then(|f| f.touch.as_ref()) else {
+            return Ok(());
+        };
         let old = &touch.drawn;
         if *old == wanted {
             return Ok(());
@@ -1298,35 +1336,34 @@ impl Daemon {
             return vec![self.like(field, grip(id, at, None, writing))];
         }
         let ends = [(End::Anchor, selection.anchor), (End::Head, selection.head)];
-        let text = field.editor.text();
         let grips = ends.into_iter().filter_map(|(end, position)| {
             let is_start = position == range.start;
             let (id, index) = field.place_of(position)?;
-            // The letter that is selected there
-            let inside = &text[range.clone()];
-            let letter = match is_start {
-                true => inside.chars().next(),
-                false => inside.chars().next_back(),
-            };
-            let letter = letter.filter(|c| c.is_alphanumeric() && !field.is_secret());
-            let is_rtl = match letter {
-                Some(letter) => is_from_right(letter),
-                None if field.is_secret() => false,
-                None => matches!(
-                    Side::of(&text[field.editor.paragraph(position)]),
-                    Side::Right | Side::Mixed { is_right: true }
-                ),
-            };
-            let way = way_of(writing, is_start, is_rtl);
             let at = At::Text(at_text(id, index, !is_start));
             let id = format!("{prefix}-{}", end.grip());
-            Some(self.like(field, grip(id, at, Some(way), writing)))
+            Some(self.like(field, grip(id, at, Some(is_start), writing)))
         });
         grips.collect()
     }
 
+    /// The caret and what is selected look different while someone uses fingers.
+    fn draw_for(&mut self, id: &str, seat: Option<String>) -> io::Result<()> {
+        let field = self.fields.get_mut(id).filter(|f| f.touched_by != seat);
+        let Some(field) = field else {
+            return Ok(());
+        };
+        field.touched_by = seat;
+        Emitter::new(&mut self.out).frame(|em| field.update(em))
+    }
+
     /// Something else than a finger is used, or nobody is there any more.
     pub fn end_touch(&mut self, id: &str) -> io::Result<()> {
+        self.remove_touch(id)?;
+        self.draw_for(id, None)
+    }
+
+    /// The same for a field that is gone
+    pub fn remove_touch(&mut self, id: &str) -> io::Result<()> {
         let Some(touch) = self.fields.get_mut(id).and_then(|f| f.touch.take()) else {
             return Ok(());
         };

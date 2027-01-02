@@ -314,6 +314,10 @@ msgid "Search the Web for “{words}”"
 msgstr "جستجوی «{words}» در وب"
 
 #: apps/browser/src/draw.rs
+msgid "Deselect"
+msgstr "لغو انتخاب"
+
+#: apps/browser/src/draw.rs
 msgid "Look Up Selection"
 msgstr "جستجوی معنی متن انتخاب‌شده"
 

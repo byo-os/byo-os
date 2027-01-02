@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "웹 엔진이 예기치 않게 종료되었습니다."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "선택 해제"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "더 보기"
 

@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "Вебрушій неочікувано завершив роботу."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Зняти виділення"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "Більше"
 

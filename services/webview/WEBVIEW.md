@@ -303,9 +303,11 @@ sight.js  -- how far, where the selection is --->  relay.js -- engine -- socket 
 It works as in a [`text-field`](../../system/compositor/INPUT.md#text-fields-and-fingers), with the same views from `byo_kit::grips`:
 
 - Holding a word selects it, and moving on selects more words. Two taps select a word, as the page sees them, too; three a sentence and four a paragraph.
-- The grips move one end each, with the magnifying glass above them, which shows a part of the picture of the page. They can change sides.
-- In a field, a tap puts the caret somewhere, and it has a grip. A tap on the caret brings the bar.
-- The bar has Cut, Copy, Paste and Select All, as far as they make sense, and a button for the [menu](#text-in-pages) with everything else.
+- Each end has a line with a dot, which moves it, with the magnifying glass above, which shows a part of the picture of the page. They can change sides. The
+  line is ours here, as the engine draws none.
+- In a field, a tap puts the caret somewhere, and the caret itself can be dragged. A tap on it is also one for the page, and brings the bar.
+- The bar has Cut, Copy, Paste, Select All and Deselect, as far as they make sense, and a button for the [menu](#text-in-pages) with everything else. What
+  doesn't fit on a narrow screen is only there.
 - All of it goes as soon as someone uses a mouse or a keyboard, or the page is another one.
 
 ### Scroll bars

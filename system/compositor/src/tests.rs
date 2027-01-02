@@ -2763,7 +2763,9 @@ fn views_stay_at_a_caret() {
             "{at_x} {at_y}"
         );
     }
-    let [moved, ..] = ask(&mut app, "@view a:g at-index=3 ?measure 0 a:g");
+    let [_, above, _] = ask(&mut app, "@view a:g at-start ?measure 0 a:g");
+    assert!(close(above, y + 2.0), "{above}");
+    let [moved, ..] = ask(&mut app, "@view a:g at-index=3 ~at-start ?measure 0 a:g");
     assert!(moved > x - 3.0, "{moved}");
     // Nobody finds out with this where the text of others is.
     assert!(ask(&mut app, "?measure 0 b:g")[0] < -1e5);

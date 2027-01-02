@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "網頁引擎意外結束。"
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "取消選取"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "更多"
 

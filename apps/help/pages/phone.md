@@ -64,6 +64,7 @@ This works wherever you type, also with a touchscreen on a computer.
 | Change what is selected | Drag the handles at both ends. You can move both at the same time |
 | Select from the cursor | While you move the cursor with one finger, tap with another one. Tap again to stop |
 | Cut, copy or paste | Tap the selected text or the cursor. Press “…” for more commands |
+| Select nothing any more | Tap the selected text, and press Deselect. If you don’t see it, press “…” |
 
 While you move the cursor or a handle, a magnifying glass shows the text below your finger. To select more than what fits, drag to the edge of the field.
 

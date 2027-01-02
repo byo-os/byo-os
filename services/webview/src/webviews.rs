@@ -1626,6 +1626,11 @@ impl WebViews {
         let Some(about) = about else {
             return false;
         };
+        if name == "deselect" {
+            let want = self.views.get_mut(&n).and_then(|v| v.over.deselect());
+            self.carry(n, want.into_iter().collect());
+            return true;
+        }
         if name == "search" {
             let url = address::search(&self.search, &about.get("selected_text").text());
             self.open_outside(&[val("url", url)], None);
@@ -1899,6 +1904,11 @@ fn menu(view: &View, request: &Value) -> Vec<Vec<(&'static str, &'static str)>> 
         ]);
     } else if !selected.trim().is_empty() {
         groups.push(vec![("copy", tr!("Copy"))]);
+    }
+    if view.over.has_some()
+        && let Some(edit) = (groups.iter_mut()).find(|g| g.iter().any(|(name, _)| *name == "copy"))
+    {
+        edit.push(("deselect", tr!("Deselect")));
     }
     groups.retain(|group: &Vec<_>| !group.is_empty());
     if groups.is_empty() {

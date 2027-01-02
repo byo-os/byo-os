@@ -638,8 +638,8 @@ const WIDGETS: &[(&str, &str)] = &[
          backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
          dark:film-40 ripple shadow-xl",
     ),
-    // What fingers move the caret and the ends of a selection with, and what shows the text below them
-    ("text-grip", "bg-accent shadow-sm"),
+    // What fingers move the ends of a selection with, and what shows the text below them
+    ("text-grip", "bg-accent"),
     (
         "text-loupe",
         "rounded-2xl bg-surface border border-line shadow-lg",

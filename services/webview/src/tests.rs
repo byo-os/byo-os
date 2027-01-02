@@ -1154,6 +1154,146 @@ mod over_a_page {
         assert!(out.contains("-view top-1-down-place"), "{out}");
     }
 
+    /// A finger on a grip, which is at the left of the page with its corner at (80, 80)
+    fn on_grip(page: &mut Page, kind: &str, which: &str, at: (f64, f64), button: u8) -> String {
+        page.test.send(&format!(
+            "!{kind} 0 top-1-{which} client-x={} client-y={} button={button} pointer-type=touch seat=c:s",
+            at.0 + 50.0,
+            at.1 + 100.0
+        ))
+    }
+
+    /// The caret is at 100, in something that one can type into.
+    fn with_caret() -> Page {
+        let mut page = Page::new(PHONE);
+        page.touch("pointerdown", (100.0, 100.0), 0);
+        page.touch("pointerup", (100.0, 100.0), 0);
+        let caret = Marks {
+            can_edit: true,
+            ..marks(100.0, 100.0, false)
+        };
+        let out = page.says(Sight::Marks(0, Some(caret)));
+        assert!(out.contains("+view top-1-head"), "{out}");
+        // The page shows it itself.
+        assert!(
+            !out.contains("top-1-head-knob") && !out.contains("top-1-head-line"),
+            "{out}"
+        );
+        page.told();
+        page
+    }
+
+    #[test]
+    fn each_end_has_a_line_and_a_dot() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((120.0, 100.0));
+        let out = page.says(Sight::Marks(n, Some(marks(100.0, 140.0, true))));
+        // The first one is above the line of text, and the second one below.
+        for (which, top, line, dot) in [
+            ("anchor", "top=57.0", "top=33.0", "top=22.0"),
+            ("head", "top=99.0", "top=-9.0", "top=10.0"),
+        ] {
+            let of = |part: &str| {
+                let start = format!("+view top-1-{which}{part} ");
+                let found = out
+                    .split_once(&start)
+                    .unwrap_or_else(|| panic!("{start}: {out}"))
+                    .1;
+                found.split(['{', '}', '\n']).next().unwrap().to_owned()
+            };
+            assert!(of("").contains(top), "{out}");
+            assert!(
+                of("-line").contains(line) && of("-line").contains("height=20.0"),
+                "{out}"
+            );
+            assert!(of("-knob").contains(dot), "{out}");
+        }
+    }
+
+    #[test]
+    fn nothing_is_selected_any_more() {
+        let mut page = Page::new(PHONE);
+        let n = page.hold((120.0, 100.0));
+        page.says(Sight::Marks(n, Some(marks(100.0, 140.0, true))));
+        let out = page.touch("pointerup", (120.0, 100.0), 0);
+        assert!(out.contains("+view top-1-bar-deselect"), "{out}");
+        page.told();
+        let out = page.test.send("!click 0 top-1-bar-deselect seat=c:s");
+        assert!(out.contains("-view top-1-bar"), "{out}");
+        assert_eq!(page.told()[0]["kind"], "deselect");
+        let out = page.says(Sight::Marks(0, Some(marks(140.0, 140.0, false))));
+        assert!(
+            out.contains("-view top-1-anchor") && out.contains("-view top-1-head"),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn a_narrow_screen_has_less_in_the_bar() {
+        let mut page = Page::new(PHONE);
+        page.test.send("+screen c:one x=0 y=0 width=300 height=700");
+        let n = page.hold((120.0, 100.0));
+        page.says(Sight::Marks(n, Some(marks(100.0, 140.0, true))));
+        let out = page.touch("pointerup", (120.0, 100.0), 0);
+        assert!(out.contains("+view top-1-bar-select-all"), "{out}");
+        let out = page.test.send("!resize 0 top-1-bar width=310 height=40");
+        assert!(out.contains("-view top-1-bar-select-all"), "{out}");
+        assert!(out.contains("top-1-bar-deselect"), "{out}");
+        let out = page.test.send("!resize 1 top-1-bar width=200 height=40");
+        assert!(out.contains("left="), "{out}");
+    }
+
+    #[test]
+    fn taps_on_the_caret_are_for_the_page() {
+        let mut page = with_caret();
+        page.test.sent();
+        // The second one in a row selects the word.
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        let told = page.told();
+        assert!(
+            told.iter().any(|m| m["kind"] == "unit" && m["size"] == 1),
+            "{told:?}"
+        );
+
+        // A single one is a click, and moving it takes the caret along.
+        let mut page = with_caret();
+        page.test.sent();
+        std::thread::sleep(std::time::Duration::from_millis(450));
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        on_grip(&mut page, "pointerup", "head", (102.0, 100.0), 0);
+        let sent = page.test.sent();
+        assert_eq!(
+            sent.iter().filter(|s| s.0.contains("mouse")).count(),
+            2,
+            "{sent:?}"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(450));
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        on_grip(&mut page, "pointermove", "head", (122.0, 100.0), 0);
+        on_grip(&mut page, "pointerup", "head", (122.0, 100.0), 0);
+        let told = page.told();
+        assert!(
+            told.iter()
+                .any(|m| m["kind"] == "take" && m["end"] == "caret"),
+            "{told:?}"
+        );
+        assert!(page.test.sent().is_empty());
+    }
+
+    #[test]
+    fn the_caret_can_be_held() {
+        let mut page = with_caret();
+        std::thread::sleep(std::time::Duration::from_millis(450));
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
+        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 2);
+        on_grip(&mut page, "pointerup", "head", (102.0, 100.0), 2);
+        let told = page.told();
+        assert!(
+            told.iter().any(|m| m["kind"] == "unit" && m["size"] == 1),
+            "{told:?}"
+        );
+    }
+
     #[test]
     fn an_app_can_scroll_it() {
         let test = Test::new();

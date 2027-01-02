@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "מנוע האינטרנט נסגר באופן לא צפוי."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "ביטול הבחירה"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "עוד"
 

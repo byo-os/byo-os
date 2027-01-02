@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "Hiển thị lựa chọn"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "Bỏ chọn"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "Không tìm thấy gợi ý"
 

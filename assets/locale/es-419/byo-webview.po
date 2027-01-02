@@ -122,6 +122,11 @@ msgid "The web engine quit unexpectedly."
 msgstr "El motor web se cerró inesperadamente."
 
 #: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Anular selección"
+
+#: services/webview/src/over.rs
 msgid "More"
 msgstr "Más"
 

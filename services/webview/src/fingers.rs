@@ -231,6 +231,13 @@ impl Fingers {
     }
 }
 
+/// A press of the left button
+pub fn press(props: &[Prop]) -> Vec<Step> {
+    ["pointerdown", "pointerup"]
+        .map(|kind| Step::new(kind, props, 0, None))
+        .into()
+}
+
 /// A press of the right button
 pub fn right(props: &[Prop]) -> Vec<Step> {
     ["pointerdown", "pointerup"]
