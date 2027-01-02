@@ -5356,6 +5356,27 @@ fn larger_pixels() {
     assert!(screens.plane().is_none());
 }
 
+/// Bevy quits if a camera that it has drawn with has no size anymore.
+#[test]
+fn the_camera_keeps_its_size_without_screens() {
+    let mut app = app();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera>>();
+    let camera = cameras.iter(world).next().unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    send(&mut app, "+display-settings d pixel-size=2");
+    app.update();
+    let world = app.world_mut();
+    let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+    let window = windows.single(world).unwrap();
+    world.despawn(window);
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    assert!(screens.main().is_none() && screens.plane().is_none());
+    let size = app.world().get::<Camera>(camera).unwrap();
+    assert_eq!(size.physical_target_size(), Some(UVec2::new(640, 360)));
+}
+
 fn second_screen(app: &mut App) -> Entity {
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
