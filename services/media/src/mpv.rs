@@ -13,10 +13,31 @@ use byo::memory::Shared;
 use byo_kit::component::{Component, list};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::tr;
-use libloading::Library;
 use memmap2::{MmapMut, MmapOptions};
 
 use crate::view::{Chapter, Light, Track};
+use library::Library;
+
+#[cfg(not(target_family = "wasm"))]
+mod library {
+    pub use libloading::Library;
+}
+
+/// A browser can't load any, so people get told that it isn't there.
+#[cfg(target_family = "wasm")]
+mod library {
+    pub enum Library {}
+
+    impl Library {
+        pub unsafe fn new(_: &str) -> Result<Self, String> {
+            Err(String::new())
+        }
+
+        pub unsafe fn get<T>(&self, _: &[u8]) -> Result<&T, String> {
+            match *self {}
+        }
+    }
+}
 
 /// The project itself has no builds for Linux, and on macOS only those of others.
 static MPV: LazyLock<&Component> = LazyLock::new(|| list::component("mpv"));
