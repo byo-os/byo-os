@@ -2148,6 +2148,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-access"
+version = "0.1.0"
+dependencies = [
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "byo-acp"
 version = "0.1.0"
 dependencies = [
