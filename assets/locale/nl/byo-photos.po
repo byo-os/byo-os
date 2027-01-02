@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "Nieuw album"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "Voeg map toe…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "Verwijder album"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "Foto’s"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "Verwijder uit favorieten"
 
@@ -257,6 +257,160 @@ msgstr "Er is onvoldoende vrije ruimte."
 msgid "“{name}” can’t be copied. {why}"
 msgstr "‘{name}’ kan niet worden gekopieerd. {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "Bibliotheek"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "Bewerkt"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "Plaatsen"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "Verberg info"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "{count} onderdeel exporteren…"
+msgstr[1] "{count} onderdelen exporteren…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "Importeren…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Foto’s laden: {done, number} van {all, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "De map ‘{folder}’ is niet beschikbaar."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "Geen foto’s op dit apparaat"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Voeg een map met foto’s toe of importeer ze van een camera."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "Geen foto’s"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "Geen favorieten"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Selecteer een foto en druk op het hart om die hier toe te voegen."
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "Geen video’s"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "Geen gewijzigde foto’s"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "Geen plaatsen"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "Foto’s met een locatie verschijnen hier."
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Sleep foto’s hierheen om ze aan dit album toe te voegen."
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "De foto’s konden niet worden geïmporteerd"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "{count} onderdeel importeren"
+msgstr[1] "{count} onderdelen importeren"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "Sommige onderdelen konden niet worden geïmporteerd"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "‘{name}’ is er nog. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Sommige onderdelen konden niet naar de prullenmand worden verplaatst"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "‘{name}’ staat nog in de prullenmand. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "Sommige onderdelen konden niet worden teruggezet"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "De foto kon niet worden gewijzigd"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "Je wijzigingen in deze foto bewaren?"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "De originele foto wordt niet gewijzigd."
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Probeer het zo meteen opnieuw. Als dat niet helpt, zet je de foto’s die niet konden worden gewijzigd terug naar het origineel."
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Sommige wijzigingen zijn nog niet klaar"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "Voeg een map toe aan Foto’s"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "Kies waaruit je wilt importeren"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "Kies"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "Exporteer naar"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "Exporteer"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "Wijzig naam van deze plaats"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "Sommige onderdelen konden niet worden geëxporteerd"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "Maak favoriet ongedaan"
@@ -386,160 +540,6 @@ msgstr "Noir"
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr "Sepia"
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "Bibliotheek"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "Bewerkt"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "Plaatsen"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "Verberg info"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "{count} onderdeel exporteren…"
-msgstr[1] "{count} onderdelen exporteren…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "Importeren…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "Foto’s laden: {done, number} van {all, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "De map ‘{folder}’ is niet beschikbaar."
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "Geen foto’s op dit apparaat"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Voeg een map met foto’s toe of importeer ze van een camera."
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "Geen foto’s"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "Geen favorieten"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "Selecteer een foto en druk op het hart om die hier toe te voegen."
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "Geen video’s"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "Geen gewijzigde foto’s"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "Geen plaatsen"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "Foto’s met een locatie verschijnen hier."
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "Sleep foto’s hierheen om ze aan dit album toe te voegen."
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "De foto’s konden niet worden geïmporteerd"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "{count} onderdeel importeren"
-msgstr[1] "{count} onderdelen importeren"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "Sommige onderdelen konden niet worden geïmporteerd"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "‘{name}’ is er nog. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "Sommige onderdelen konden niet naar de prullenmand worden verplaatst"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "‘{name}’ staat nog in de prullenmand. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "Sommige onderdelen konden niet worden teruggezet"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "De foto kon niet worden gewijzigd"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "Je wijzigingen in deze foto bewaren?"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "De originele foto wordt niet gewijzigd."
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "Probeer het zo meteen opnieuw. Als dat niet helpt, zet je de foto’s die niet konden worden gewijzigd terug naar het origineel."
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "Sommige wijzigingen zijn nog niet klaar"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "Voeg een map toe aan Foto’s"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "Kies waaruit je wilt importeren"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "Kies"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "Exporteer naar"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "Exporteer"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "Wijzig naam van deze plaats"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "Sommige onderdelen konden niet worden geëxporteerd"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

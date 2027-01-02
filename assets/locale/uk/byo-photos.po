@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "Новий альбом"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "Додати папку…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "Видалити альбом"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "Фото"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "Прибрати з обраного"
 
@@ -258,6 +258,162 @@ msgstr "Недостатньо вільного місця."
 msgid "“{name}” can’t be copied. {why}"
 msgstr "Не вдалося скопіювати «{name}». {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "Бібліотека"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "Змінені"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "Місця"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "Сховати інформацію"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Експорт {count} елемента…"
+msgstr[1] "Експорт {count} елементів…"
+msgstr[2] "Експорт {count} елементів…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "Імпорт…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Завантаження фото: {done, number} із {all, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "Папка «{folder}» недоступна."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "На цьому пристрої немає фото"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Додайте папку з фотографіями або імпортуйте їх із камери."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "Немає фото"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "Немає обраного"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Виберіть фото й натисніть сердечко, щоб додати його сюди."
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "Немає відео"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "Немає відредагованих фото"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "Немає місць"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "Тут з’являються фотографії, що містять дані про місце."
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Перетягніть сюди фотографії, щоб додати їх до цього альбому."
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "Не вдалося імпортувати фотографії"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Імпорт {count} елемента"
+msgstr[1] "Імпорт {count} елементів"
+msgstr[2] "Імпорт {count} елементів"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "Деякі елементи не вдалося імпортувати"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "«{name}» досі на місці. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Деякі елементи не вдалося перемістити у Смітник"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "«{name}» досі у Смітнику. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "Деякі елементи не вдалося повернути на місце"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "Не вдалося відредагувати фото"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "Зберегти зміни в цьому фото?"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "Оригінал фото не змінюється."
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Спробуйте ще раз за мить. Якщо це не допоможе, поверніть оригінали фотографій, які не вдалося відредагувати."
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Деякі зміни ще не завершено"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "Додавання папки у Фото"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "Виберіть, звідки імпортувати"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "Вибрати"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "Експорт до"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "Експортувати"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "Перейменування цього місця"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "Деякі елементи не вдалося експортувати"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "Відмінити зміну обраного"
@@ -387,162 +543,6 @@ msgstr "Нуар"
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr "Сепія"
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "Бібліотека"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "Змінені"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "Місця"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "Сховати інформацію"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "Експорт {count} елемента…"
-msgstr[1] "Експорт {count} елементів…"
-msgstr[2] "Експорт {count} елементів…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "Імпорт…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "Завантаження фото: {done, number} із {all, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "Папка «{folder}» недоступна."
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "На цьому пристрої немає фото"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Додайте папку з фотографіями або імпортуйте їх із камери."
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "Немає фото"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "Немає обраного"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "Виберіть фото й натисніть сердечко, щоб додати його сюди."
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "Немає відео"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "Немає відредагованих фото"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "Немає місць"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "Тут з’являються фотографії, що містять дані про місце."
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "Перетягніть сюди фотографії, щоб додати їх до цього альбому."
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "Не вдалося імпортувати фотографії"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "Імпорт {count} елемента"
-msgstr[1] "Імпорт {count} елементів"
-msgstr[2] "Імпорт {count} елементів"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "Деякі елементи не вдалося імпортувати"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "«{name}» досі на місці. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "Деякі елементи не вдалося перемістити у Смітник"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "«{name}» досі у Смітнику. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "Деякі елементи не вдалося повернути на місце"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "Не вдалося відредагувати фото"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "Зберегти зміни в цьому фото?"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "Оригінал фото не змінюється."
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "Спробуйте ще раз за мить. Якщо це не допоможе, поверніть оригінали фотографій, які не вдалося відредагувати."
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "Деякі зміни ще не завершено"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "Додавання папки у Фото"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "Виберіть, звідки імпортувати"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "Вибрати"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "Експорт до"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "Експортувати"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "Перейменування цього місця"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "Деякі елементи не вдалося експортувати"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

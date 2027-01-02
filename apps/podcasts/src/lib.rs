@@ -25,6 +25,7 @@ use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
+use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_feeds::transcript::Line;
 use byo_kit::alert::{Alert, Answer};
@@ -1342,11 +1343,9 @@ fn now() -> i64 {
     Timestamp::now().as_second()
 }
 
-fn main() {
-    tracing_subscriber::fmt().with_writer(io::stderr).init();
-    if std::env::args().nth(1).is_some_and(|a| a == "--widgets") {
-        let io = byo::pipes::Io::of_process("podcasts");
-        std::process::exit(byo_kit::widgets::run(io, "podcasts", widgets::Widgets));
+pub fn run(io: Io, args: Vec<String>) -> i32 {
+    if args.first().is_some_and(|a| a == "--widgets") {
+        return byo_kit::widgets::run(io, "podcasts", widgets::Widgets);
     }
     let (sender, inputs) = mpsc::channel();
     let news = sender.clone();
@@ -1361,24 +1360,26 @@ fn main() {
         covers,
     );
     let mut app = App::new(
-        SharedOut::new(io::stdout()),
+        SharedOut::new(io.output),
         kept,
         Box::new(online),
         Downloads::new(Box::new(loader)),
         (TimeZone::system(), now()),
     );
     std::thread::spawn(move || {
-        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        byo_kit::input::read_from(io.input, |commands| {
+            drop(sender.send(Input::Commands(commands)))
+        });
         drop(sender.send(Input::End));
     });
-    app.in_background = std::env::args().skip(1).any(|a| a == "--background");
+    app.in_background = args.iter().any(|a| a == "--background");
     app.tidy();
     if !app.in_background {
         app.check_covers();
         app.show();
         app.scan();
     }
-    for arg in std::env::args().skip(1) {
+    for arg in args {
         match arg.as_str() {
             "--background" => {}
             "--settings" => drop(app.act("settings", "")),
@@ -1412,6 +1413,7 @@ fn main() {
     for download in app.downloads.cancel_all() {
         feeds::forget(&download);
     }
+    0
 }
 
 #[cfg(test)]

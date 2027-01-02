@@ -69,15 +69,15 @@ msgstr "Збільшити гучність"
 msgid "Volume Down"
 msgstr "Зменшити гучність"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Програвач"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Відео та музика"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Усі файли"
 

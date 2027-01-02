@@ -63,7 +63,7 @@ msgstr "Соединение прервано."
 
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/feeds.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/play.rs
@@ -85,7 +85,7 @@ msgid "Up Next"
 msgstr "На очереди"
 
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/settings.rs
@@ -216,43 +216,43 @@ msgstr "Не удалось сохранить аудиокнигу"
 msgid "Its folder couldn’t be renamed."
 msgstr "Не удалось переименовать ее папку."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Allowed"
 msgstr "Разрешено"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Your changes couldn’t be saved"
 msgstr "Не удалось сохранить изменения"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "There may not be enough space on the disk."
 msgstr "Возможно, на диске недостаточно места."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Import Podcasts"
 msgstr "Импорт подкастов"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Export Podcasts"
 msgstr "Экспорт подкастов"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Open Audiobook"
 msgstr "Открытие аудиокниги"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "All files"
 msgstr "Все файлы"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow “{podcast}”?"
 msgstr "Отменить подписку на «{podcast}»?"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Its downloads and your place in its episodes are removed."
 msgstr "Загруженные выпуски и место, на котором вы остановились, будут удалены."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow"
 msgstr "Отменить подписку"
 

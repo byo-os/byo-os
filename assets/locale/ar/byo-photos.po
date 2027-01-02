@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "ألبوم جديد"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "إضافة مجلد…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "حذف الألبوم"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "الصور"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "إزالة من المفضلة"
 
@@ -261,6 +261,168 @@ msgstr "لا توجد مساحة متاحة كافية."
 msgid "“{name}” can’t be copied. {why}"
 msgstr "تعذر نسخ \"{name}\". {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "المكتبة"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "المحررة"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "الأماكن"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "إخفاء المعلومات"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "لا توجد عناصر للتصدير…"
+msgstr[1] "جارٍ تصدير عنصر واحد…"
+msgstr[2] "جارٍ تصدير عنصرين…"
+msgstr[3] "جارٍ تصدير {count} عناصر…"
+msgstr[4] "جارٍ تصدير {count} عنصرًا…"
+msgstr[5] "جارٍ تصدير {count} عنصر…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "جارٍ الاستيراد…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "جارٍ تحميل الصور: {done, number} من {all, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "المجلد \"{folder}\" غير متوفر."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "لا توجد صور على هذا الجهاز"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "أضف مجلدًا يحتوي على صور، أو استوردها من كاميرا."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "لا توجد صور"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "لا توجد مفضلات"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "حدد صورة واضغط على القلب لإضافتها هنا."
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "لا توجد فيديوهات"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "لا توجد صور محررة"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "لا توجد أماكن"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "تظهر هنا الصور التي تحتوي على موقع."
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "اسحب الصور إلى هنا لإضافتها إلى هذا الألبوم."
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "تعذر استيراد الصور"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "لا توجد عناصر للاستيراد"
+msgstr[1] "جارٍ استيراد عنصر واحد"
+msgstr[2] "جارٍ استيراد عنصرين"
+msgstr[3] "جارٍ استيراد {count} عناصر"
+msgstr[4] "جارٍ استيراد {count} عنصرًا"
+msgstr[5] "جارٍ استيراد {count} عنصر"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "تعذر استيراد بعض العناصر"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "لا يزال \"{name}\" في مكانه. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "تعذر نقل بعض العناصر إلى سلة المهملات"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "لا يزال \"{name}\" في سلة المهملات. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "تعذرت إعادة بعض العناصر إلى مكانها"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "تعذر تحرير الصورة"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "هل تريد حفظ تغييراتك على هذه الصورة؟"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "لا تتغير الصورة الأصلية."
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "أعد المحاولة بعد قليل. إذا لم يساعد ذلك، فاسترجع أصل الصور التي تعذر تحريرها."
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "بعض عمليات التحرير لم تنتهِ بعد"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "إضافة مجلد إلى الصور"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "اختيار مصدر الاستيراد"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "اختيار"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "التصدير إلى"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "تصدير"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "إعادة تسمية هذا المكان"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "تعذر تصدير بعض العناصر"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "تراجع عن التفضيل"
@@ -390,168 +552,6 @@ msgstr "نوار"
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr "بني داكن"
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "المكتبة"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "المحررة"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "الأماكن"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "إخفاء المعلومات"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "لا توجد عناصر للتصدير…"
-msgstr[1] "جارٍ تصدير عنصر واحد…"
-msgstr[2] "جارٍ تصدير عنصرين…"
-msgstr[3] "جارٍ تصدير {count} عناصر…"
-msgstr[4] "جارٍ تصدير {count} عنصرًا…"
-msgstr[5] "جارٍ تصدير {count} عنصر…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "جارٍ الاستيراد…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "جارٍ تحميل الصور: {done, number} من {all, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "المجلد \"{folder}\" غير متوفر."
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "لا توجد صور على هذا الجهاز"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "أضف مجلدًا يحتوي على صور، أو استوردها من كاميرا."
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "لا توجد صور"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "لا توجد مفضلات"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "حدد صورة واضغط على القلب لإضافتها هنا."
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "لا توجد فيديوهات"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "لا توجد صور محررة"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "لا توجد أماكن"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "تظهر هنا الصور التي تحتوي على موقع."
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "اسحب الصور إلى هنا لإضافتها إلى هذا الألبوم."
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "تعذر استيراد الصور"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "لا توجد عناصر للاستيراد"
-msgstr[1] "جارٍ استيراد عنصر واحد"
-msgstr[2] "جارٍ استيراد عنصرين"
-msgstr[3] "جارٍ استيراد {count} عناصر"
-msgstr[4] "جارٍ استيراد {count} عنصرًا"
-msgstr[5] "جارٍ استيراد {count} عنصر"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "تعذر استيراد بعض العناصر"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "لا يزال \"{name}\" في مكانه. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "تعذر نقل بعض العناصر إلى سلة المهملات"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "لا يزال \"{name}\" في سلة المهملات. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "تعذرت إعادة بعض العناصر إلى مكانها"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "تعذر تحرير الصورة"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "هل تريد حفظ تغييراتك على هذه الصورة؟"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "لا تتغير الصورة الأصلية."
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "أعد المحاولة بعد قليل. إذا لم يساعد ذلك، فاسترجع أصل الصور التي تعذر تحريرها."
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "بعض عمليات التحرير لم تنتهِ بعد"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "إضافة مجلد إلى الصور"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "اختيار مصدر الاستيراد"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "اختيار"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "التصدير إلى"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "تصدير"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "إعادة تسمية هذا المكان"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "تعذر تصدير بعض العناصر"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

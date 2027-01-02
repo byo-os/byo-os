@@ -63,7 +63,7 @@ msgstr "Połączenie zostało przerwane."
 
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/feeds.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/play.rs
@@ -85,7 +85,7 @@ msgid "Up Next"
 msgstr "Następne"
 
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/settings.rs
@@ -216,43 +216,43 @@ msgstr "Nie udało się zachować audiobooka"
 msgid "Its folder couldn’t be renamed."
 msgstr "Nie udało się zmienić nazwy folderu."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Allowed"
 msgstr "Dozwolone"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Your changes couldn’t be saved"
 msgstr "Nie udało się zachować zmian"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "There may not be enough space on the disk."
 msgstr "Być może brakuje miejsca na dysku."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Import Podcasts"
 msgstr "Importuj podcasty"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Export Podcasts"
 msgstr "Eksportuj podcasty"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Open Audiobook"
 msgstr "Otwórz audiobook"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "All files"
 msgstr "Wszystkie pliki"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow “{podcast}”?"
 msgstr "Przestać obserwować „{podcast}”?"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Its downloads and your place in its episodes are removed."
 msgstr "Pobrane pliki i miejsca zatrzymania w odcinkach zostaną usunięte."
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow"
 msgstr "Przestań obserwować"
 

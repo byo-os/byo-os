@@ -63,7 +63,7 @@ msgstr "कनेक्शन में रुकावट आई।"
 
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/feeds.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/play.rs
@@ -85,7 +85,7 @@ msgid "Up Next"
 msgstr "आगे"
 
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 #: apps/podcasts/src/settings.rs
@@ -215,43 +215,43 @@ msgstr "ऑडियोबुक सेव नहीं की जा सकी"
 msgid "Its folder couldn’t be renamed."
 msgstr "इसके फ़ोल्डर का नाम नहीं बदला जा सका।"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Allowed"
 msgstr "अनुमति है"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Your changes couldn’t be saved"
 msgstr "आपके बदलाव सेव नहीं किए जा सके"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "There may not be enough space on the disk."
 msgstr "हो सकता है कि डिस्क में पर्याप्त जगह न हो।"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Import Podcasts"
 msgstr "पॉडकास्ट इंपोर्ट करें"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Export Podcasts"
 msgstr "पॉडकास्ट एक्सपोर्ट करें"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Open Audiobook"
 msgstr "ऑडियोबुक खोलें"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "All files"
 msgstr "सभी फ़ाइलें"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow “{podcast}”?"
 msgstr "“{podcast}” को अनफ़ॉलो करें?"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Its downloads and your place in its episodes are removed."
 msgstr "इसके डाउनलोड हट जाते हैं, और यह भी कि आप इसके एपिसोड में कहाँ तक पहुँचे थे।"
 
-#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/lib.rs
 msgid "Unfollow"
 msgstr "अनफ़ॉलो करें"
 

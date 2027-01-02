@@ -69,15 +69,15 @@ msgstr "음량 크게"
 msgid "Volume Down"
 msgstr "음량 작게"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "플레이어"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "동영상 및 음악"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "모든 파일"
 

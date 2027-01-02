@@ -26,7 +26,7 @@ env:
   # What to show in the pictures, with the page that it begins with
   SHOWN: gallery calculator reminders notes gallery/numbers gallery/buttons gallery/fields gallery/lists gallery/maps gallery/dialogs
   # Those that have more to do on phones, where all programs of an app are one
-  PHONE: forecast maps stocks lexicon viewer paint feedback config-editor contacts keyring character-map translate translations
+  PHONE: forecast maps stocks lexicon viewer paint feedback config-editor contacts keyring character-map translate translations player podcasts photos
 
 permissions:
   contents: read

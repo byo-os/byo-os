@@ -69,15 +69,15 @@ msgstr "افزایش بلندی صدا"
 msgid "Volume Down"
 msgstr "کاهش بلندی صدا"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "پخش‌کننده"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "ویدیو و موسیقی"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "همهٔ پرونده‌ها"
 

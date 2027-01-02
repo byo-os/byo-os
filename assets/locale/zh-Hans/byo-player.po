@@ -69,15 +69,15 @@ msgstr "提高音量"
 msgid "Volume Down"
 msgstr "降低音量"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "播放器"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "视频和音乐"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "所有文件"
 

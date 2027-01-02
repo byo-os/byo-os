@@ -69,15 +69,15 @@ msgstr "Naikkan Volume"
 msgid "Volume Down"
 msgstr "Turunkan Volume"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Pemutar"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Video dan musik"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Semua file"
 

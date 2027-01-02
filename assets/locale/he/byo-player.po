@@ -69,15 +69,15 @@ msgstr "הגברת עוצמת השמע"
 msgid "Volume Down"
 msgstr "הנמכת עוצמת השמע"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "נגן"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "סרטונים ומוזיקה"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "כל הקבצים"
 

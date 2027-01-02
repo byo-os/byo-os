@@ -61,7 +61,7 @@ msgid "New Album"
 msgstr "새 앨범"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Add Folder…"
 msgstr "폴더 추가…"
 
@@ -116,12 +116,12 @@ msgid "Delete Album"
 msgstr "앨범 삭제"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Photos"
 msgstr "사진"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/main.rs
+#: apps/photos/src/lib.rs
 msgid "Remove from Favorites"
 msgstr "즐겨찾기에서 제거"
 
@@ -256,6 +256,158 @@ msgstr "여유 공간이 부족합니다."
 msgid "“{name}” can’t be copied. {why}"
 msgstr "‘{name}’ 항목을 복사할 수 없습니다. {why}"
 
+#. All photos and videos that there are
+#: apps/photos/src/lib.rs
+msgid "Library"
+msgstr "보관함"
+
+#: apps/photos/src/lib.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "편집됨"
+
+#: apps/photos/src/lib.rs
+msgid "Places"
+msgstr "장소"
+
+#: apps/photos/src/lib.rs
+msgid "Hide Info"
+msgstr "정보 가리기"
+
+#: apps/photos/src/lib.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "항목 {count}개 내보내는 중…"
+
+#: apps/photos/src/lib.rs
+msgid "Importing…"
+msgstr "가져오는 중…"
+
+#: apps/photos/src/lib.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "사진 로드 중: {all, number} 중 {done, number}"
+
+#: apps/photos/src/lib.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "‘{folder}’ 폴더를 사용할 수 없습니다."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos on This Device"
+msgstr "이 기기에 사진 없음"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "사진이 있는 폴더를 추가하거나 카메라에서 가져오세요."
+
+#: apps/photos/src/lib.rs
+msgid "No Photos"
+msgstr "사진 없음"
+
+#: apps/photos/src/lib.rs
+msgid "No Favorites"
+msgstr "즐겨찾기 없음"
+
+#: apps/photos/src/lib.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "사진을 선택하고 하트를 누르면 여기에 추가됩니다."
+
+#: apps/photos/src/lib.rs
+msgid "No Videos"
+msgstr "동영상 없음"
+
+#: apps/photos/src/lib.rs
+msgid "No Edited Photos"
+msgstr "편집한 사진 없음"
+
+#: apps/photos/src/lib.rs
+msgid "No Places"
+msgstr "장소 없음"
+
+#: apps/photos/src/lib.rs
+msgid "Photos that contain a location appear here."
+msgstr "위치가 포함된 사진이 여기에 표시됩니다."
+
+#: apps/photos/src/lib.rs
+msgid "Drag photos here to add them to this album."
+msgstr "사진을 여기로 드래그하여 이 앨범에 추가하세요."
+
+#: apps/photos/src/lib.rs
+msgid "The photos couldn’t be imported"
+msgstr "사진을 가져올 수 없습니다"
+
+#: apps/photos/src/lib.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "항목 {count}개 가져오는 중"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be imported"
+msgstr "일부 항목을 가져올 수 없습니다"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still there. {why}"
+msgstr "‘{name}’ 항목이 그대로 남아 있습니다. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "일부 항목을 휴지통으로 이동할 수 없습니다"
+
+#: apps/photos/src/lib.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "‘{name}’ 항목이 아직 휴지통에 있습니다. {why}"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be put back"
+msgstr "일부 항목을 되돌려 놓을 수 없습니다"
+
+#: apps/photos/src/lib.rs
+msgid "The photo couldn’t be edited"
+msgstr "사진을 편집할 수 없습니다"
+
+#: apps/photos/src/lib.rs
+msgid "Save your changes to this photo?"
+msgstr "이 사진의 변경 사항을 저장하겠습니까?"
+
+#: apps/photos/src/lib.rs
+msgid "The original photo isn’t changed."
+msgstr "원본 사진은 변경되지 않습니다."
+
+#: apps/photos/src/lib.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "잠시 후 다시 시도하세요. 그래도 해결되지 않으면 편집할 수 없는 사진을 되돌리세요."
+
+#: apps/photos/src/lib.rs
+msgid "Some edits aren’t finished yet"
+msgstr "일부 편집이 아직 완료되지 않았습니다"
+
+#: apps/photos/src/lib.rs
+msgid "Add a Folder to Photos"
+msgstr "사진 앱에 폴더 추가"
+
+#: apps/photos/src/lib.rs
+msgid "Choose Where to Import From"
+msgstr "가져올 위치 선택"
+
+#: apps/photos/src/lib.rs
+msgid "Choose"
+msgstr "선택"
+
+#: apps/photos/src/lib.rs
+msgid "Export To"
+msgstr "내보낼 위치"
+
+#: apps/photos/src/lib.rs
+msgid "Export"
+msgstr "내보내기"
+
+#: apps/photos/src/lib.rs
+msgid "Rename this place"
+msgstr "이 장소의 이름 변경"
+
+#: apps/photos/src/lib.rs
+msgid "Some items couldn’t be exported"
+msgstr "일부 항목을 내보낼 수 없습니다"
+
 #: apps/photos/src/library.rs
 msgid "Undo Favorite"
 msgstr "즐겨찾기 실행 취소"
@@ -385,158 +537,6 @@ msgstr "누아르"
 #: apps/photos/src/look.rs
 msgid "Sepia"
 msgstr "세피아"
-
-#. All photos and videos that there are
-#: apps/photos/src/main.rs
-msgid "Library"
-msgstr "보관함"
-
-#: apps/photos/src/main.rs
-msgctxt "photos"
-msgid "Edited"
-msgstr "편집됨"
-
-#: apps/photos/src/main.rs
-msgid "Places"
-msgstr "장소"
-
-#: apps/photos/src/main.rs
-msgid "Hide Info"
-msgstr "정보 가리기"
-
-#: apps/photos/src/main.rs
-msgid "Exporting {count} item…"
-msgid_plural "Exporting {count} items…"
-msgstr[0] "항목 {count}개 내보내는 중…"
-
-#: apps/photos/src/main.rs
-msgid "Importing…"
-msgstr "가져오는 중…"
-
-#: apps/photos/src/main.rs
-msgid "Loading photos: {done, number} of {all, number}"
-msgstr "사진 로드 중: {all, number} 중 {done, number}"
-
-#: apps/photos/src/main.rs
-msgid "The folder “{folder}” isn’t available."
-msgstr "‘{folder}’ 폴더를 사용할 수 없습니다."
-
-#: apps/photos/src/main.rs
-msgid "No Photos on This Device"
-msgstr "이 기기에 사진 없음"
-
-#: apps/photos/src/main.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "사진이 있는 폴더를 추가하거나 카메라에서 가져오세요."
-
-#: apps/photos/src/main.rs
-msgid "No Photos"
-msgstr "사진 없음"
-
-#: apps/photos/src/main.rs
-msgid "No Favorites"
-msgstr "즐겨찾기 없음"
-
-#: apps/photos/src/main.rs
-msgid "Select a photo and press the heart to add it here."
-msgstr "사진을 선택하고 하트를 누르면 여기에 추가됩니다."
-
-#: apps/photos/src/main.rs
-msgid "No Videos"
-msgstr "동영상 없음"
-
-#: apps/photos/src/main.rs
-msgid "No Edited Photos"
-msgstr "편집한 사진 없음"
-
-#: apps/photos/src/main.rs
-msgid "No Places"
-msgstr "장소 없음"
-
-#: apps/photos/src/main.rs
-msgid "Photos that contain a location appear here."
-msgstr "위치가 포함된 사진이 여기에 표시됩니다."
-
-#: apps/photos/src/main.rs
-msgid "Drag photos here to add them to this album."
-msgstr "사진을 여기로 드래그하여 이 앨범에 추가하세요."
-
-#: apps/photos/src/main.rs
-msgid "The photos couldn’t be imported"
-msgstr "사진을 가져올 수 없습니다"
-
-#: apps/photos/src/main.rs
-msgid "Importing {count} item"
-msgid_plural "Importing {count} items"
-msgstr[0] "항목 {count}개 가져오는 중"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be imported"
-msgstr "일부 항목을 가져올 수 없습니다"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still there. {why}"
-msgstr "‘{name}’ 항목이 그대로 남아 있습니다. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be moved to the Trash"
-msgstr "일부 항목을 휴지통으로 이동할 수 없습니다"
-
-#: apps/photos/src/main.rs
-msgid "“{name}” is still in the Trash. {why}"
-msgstr "‘{name}’ 항목이 아직 휴지통에 있습니다. {why}"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be put back"
-msgstr "일부 항목을 되돌려 놓을 수 없습니다"
-
-#: apps/photos/src/main.rs
-msgid "The photo couldn’t be edited"
-msgstr "사진을 편집할 수 없습니다"
-
-#: apps/photos/src/main.rs
-msgid "Save your changes to this photo?"
-msgstr "이 사진의 변경 사항을 저장하겠습니까?"
-
-#: apps/photos/src/main.rs
-msgid "The original photo isn’t changed."
-msgstr "원본 사진은 변경되지 않습니다."
-
-#: apps/photos/src/main.rs
-msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
-msgstr "잠시 후 다시 시도하세요. 그래도 해결되지 않으면 편집할 수 없는 사진을 되돌리세요."
-
-#: apps/photos/src/main.rs
-msgid "Some edits aren’t finished yet"
-msgstr "일부 편집이 아직 완료되지 않았습니다"
-
-#: apps/photos/src/main.rs
-msgid "Add a Folder to Photos"
-msgstr "사진 앱에 폴더 추가"
-
-#: apps/photos/src/main.rs
-msgid "Choose Where to Import From"
-msgstr "가져올 위치 선택"
-
-#: apps/photos/src/main.rs
-msgid "Choose"
-msgstr "선택"
-
-#: apps/photos/src/main.rs
-msgid "Export To"
-msgstr "내보낼 위치"
-
-#: apps/photos/src/main.rs
-msgid "Export"
-msgstr "내보내기"
-
-#: apps/photos/src/main.rs
-msgid "Rename this place"
-msgstr "이 장소의 이름 변경"
-
-#: apps/photos/src/main.rs
-msgid "Some items couldn’t be exported"
-msgstr "일부 항목을 내보낼 수 없습니다"
 
 #: apps/photos/src/painter.rs
 msgid "There isn’t enough memory to edit this photo."

@@ -69,15 +69,15 @@ msgstr "Дууг чангаруулах"
 msgid "Volume Down"
 msgstr "Дууг намсгах"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Тоглуулагч"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Видео ба хөгжим"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Бүх файл"
 

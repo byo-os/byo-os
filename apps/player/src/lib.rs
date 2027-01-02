@@ -7,9 +7,9 @@
 mod draw;
 mod settings;
 
-use std::io;
 use std::path::{Path, PathBuf};
 
+use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -664,11 +664,10 @@ impl Player {
     }
 }
 
-fn main() {
-    tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let mut player = Player::new(SharedOut::new(io::stdout()));
-    let wants_settings = std::env::args().any(|a| a == "--settings");
-    let args = std::env::args().skip(1).filter(|a| a != "--settings");
+pub fn run(io: Io, args: Vec<String>) -> i32 {
+    let mut player = Player::new(SharedOut::new(io.output));
+    let wants_settings = args.iter().any(|a| a == "--settings");
+    let args = args.into_iter().filter(|a| a != "--settings");
     let files: Vec<String> = args
         .map(|arg| match arg.contains("://") {
             true => arg,
@@ -680,16 +679,17 @@ fn main() {
         true => player.ask(),
         false => player.open(files.into_iter()),
     }
-    byo_kit::input::read(|commands| {
+    byo_kit::input::read_from(io.input, |commands| {
         if byo_kit::formats::is_new(&commands) && player.is_open {
             player.draw();
         }
         for command in commands {
             if !player.command(command) {
-                std::process::exit(0);
+                byo::pipes::exit(0);
             }
         }
     });
+    0
 }
 
 #[cfg(test)]

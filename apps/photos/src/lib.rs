@@ -21,13 +21,13 @@ mod show;
 mod words;
 
 use std::collections::{BTreeSet, HashMap, HashSet};
-use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
+use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::device;
@@ -2279,25 +2279,26 @@ fn title_of(level: Level, photo: &Photo) -> String {
     }
 }
 
-fn main() {
-    tracing_subscriber::fmt().with_writer(io::stderr).init();
+pub fn run(io: Io, args: Vec<String>) -> i32 {
     let (sender, inputs) = mpsc::channel();
-    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "photos".into());
     let library = Library::open(folders::data().join("byo-os/photos"));
     let index = folders::cache().join("byo-os/photos/index");
-    let out = SharedOut::new(io::stdout());
-    let mut app = App::new(out, client, sender.clone(), library, Some(index));
+    let out = SharedOut::new(io.output);
+    let mut app = App::new(out, io.client, sender.clone(), library, Some(index));
     let tell = sender.clone();
     std::thread::spawn(move || {
-        byo_kit::input::read(|commands| drop(tell.send(Input::Commands(commands))));
+        byo_kit::input::read_from(io.input, |commands| {
+            drop(tell.send(Input::Commands(commands)))
+        });
         drop(tell.send(Input::Gone));
     });
     std::thread::spawn(move || import::watch(|cards| sender.send(Input::Cards(cards)).is_ok()));
     app.open();
-    if std::env::args().any(|a| a == "--settings") {
+    if args.iter().any(|a| a == "--settings") {
         app.act("settings", "");
     }
     app.run(&inputs);
+    0
 }
 
 #[cfg(test)]

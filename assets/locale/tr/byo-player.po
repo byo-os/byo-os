@@ -69,15 +69,15 @@ msgstr "Sesi Artır"
 msgid "Volume Down"
 msgstr "Sesi Azalt"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Player"
 msgstr "Oynatıcı"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "Videos and music"
 msgstr "Videolar ve müzik"
 
-#: apps/player/src/main.rs
+#: apps/player/src/lib.rs
 msgid "All files"
 msgstr "Tüm dosyalar"
 
