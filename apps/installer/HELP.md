@@ -10,7 +10,7 @@ Nothing on the computer changes while you try the system. All that you do is los
 ## Install it
 
 1. Back up the files on the computer that you need.
-2. Connect the computer to power.
+2. Connect the computer to power, and to the internet if the system is based on NixOS, which downloads most of itself.
 3. Choose your language, keyboard layout and time zone. If you choose another layout, the desktop starts again with it, so that you type your password with the right keys.
 4. Choose a disk. **Erasing deletes everything on it, and can’t be undone.**
 5. Enter your name and a password.

@@ -45,6 +45,10 @@ msgstr "계정 설정 중"
 msgid "Making the disk start up"
 msgstr "디스크로 시동할 수 있도록 설정 중"
 
+#: apps/installer/src/engine.rs
+msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
+msgstr "시스템은 ‘{server}’에서 다운로드되는데, 응답이 없습니다. 인터넷에 연결한 다음 다시 시도하십시오. 디스크에서 아무것도 변경되지 않았습니다."
+
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
 msgstr "계정 이름을 입력하세요"

@@ -45,6 +45,10 @@ msgstr "Configurando tu cuenta"
 msgid "Making the disk start up"
 msgstr "Preparando el arranque desde el disco"
 
+#: apps/installer/src/engine.rs
+msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
+msgstr "El sistema se descarga de “{server}”, que no responde. Conéctate a internet e inténtalo de nuevo. No se cambió nada en el disco."
+
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
 msgstr "Ingresa un nombre de cuenta"
