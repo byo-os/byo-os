@@ -3,6 +3,7 @@ use super::*;
 mod containers;
 mod dialogs;
 mod phones;
+mod small;
 mod widgets;
 
 struct Test(StdinHandler, Gathered);

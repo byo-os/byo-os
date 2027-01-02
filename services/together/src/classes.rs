@@ -44,7 +44,7 @@ const fn domain(
 static DOMAINS: [Domain; 67] = [
     domain("agents", "thoughts notify", "", "agent folder"),
     domain("appearance",
-        "color-scheme accent app-accents icon-colors contrast reduced-motion icon-theme app-icon-shape app-icon-background \
+        "color-scheme accent app-accents icon-colors contrast reduced-motion differentiate-without-color icon-theme app-icon-shape app-icon-background \
          app-icon-shading symbol-theme pointer-color pointer-shake pointer-theme theme theme-accent colors-redmond-classic \
          colors-cupertino-classic colors-redmond-vintage colors-cupertino-vintage colors-mountain-view-classic \
          colors-mountain-view-studio colors-workstation-classic colors-redwood-classic colors-menlo-classic colors-ceramic \
@@ -52,7 +52,7 @@ static DOMAINS: [Domain; 67] = [
          launcher-look scroll-bar-side window-frame-bottom dock-side window-title search-sign panel-logo window-signs \
          window-frame-corners sheet-look button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
          window-close-width window-button-height window-frame-width window-frame-top window-box-width scroll-bars overscroll \
-         scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look",
+         scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look dial-look",
         "text-scale text-smoothing pointer-size", "device"),
     domain("audio-recorder", "quality", "", "input folder"),
     // Turned off on one device, it must not end the backups of the others.

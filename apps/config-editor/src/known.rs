@@ -117,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 458] = [
+static KEYS: [Known; 460] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -138,6 +138,8 @@ static KEYS: [Known; 458] = [
         tr_later!("With “high”, lines and text stand out more.")),
     key("appearance", "reduced-motion", "false", &[],
         tr_later!("Reduce animations to a minimum.")),
+    key("appearance", "differentiate-without-color", "false", &[],
+        tr_later!("Show by shapes, too, what would only be shown by a color, such as in status lights.")),
     key("appearance", "device", "'auto'", &["auto", "desktop", "phone"],
         tr_later!("Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen.")),
     key("appearance", "text-scale", "1", &[],
@@ -268,6 +270,8 @@ static KEYS: [Known; 458] = [
         tr_later!("The style of Back and Forward in toolbars: buttons like all others, or two round ones. If empty, the theme decides.")),
     key("appearance", "stepper-look", "''", &["", "sides", "stacked"],
         tr_later!("The position of the buttons of steppers. If empty, the theme decides.")),
+    key("appearance", "dial-look", "''", &["", "arc", "ticks"],
+        tr_later!("The scale around dials: an arc, or lines. If empty, the theme decides.")),
     key("appearance", "switch-look", "''", &["", "slide", "button", "radio", "segmented", "check"],
         tr_later!("What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides.")),
     key("audio-recorder", "input", "'default'", &[],

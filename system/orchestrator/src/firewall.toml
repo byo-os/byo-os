@@ -13,7 +13,7 @@ hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlig
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
-controls = "share,alert,dialog,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view,code-scanner,text-edit,native,native-window,native-menu,native-dialog,native-item"
+controls = "share,alert,dialog,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,dial,spinner,status-light,help-button,link,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view,code-scanner,text-edit,native,native-window,native-menu,native-dialog,native-item"
 # What people work in, and what does something there if it is told to, such as `.paste` and `.do`
 contents = "web-view,file-view,file-browser,annotation-view,character-view,media-view"
 # What people have decided about apps
@@ -696,7 +696,7 @@ rules = [
   "deny  set     *",
   "allow make    view,text,layer,window,tty,state,app,app-window,document-title,app-actions,command,commands",
   "allow make    menu,menu-*,popup,alert,dialog,icon,text-field,button,button-group,checkbox,slider,scrollbar,scroll-view",
-  "allow make    list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper",
+  "allow make    list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,dial,spinner,status-light,help-button,link",
   "allow make    progress-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-*",
   "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",
   "allow make    color-*,font-well,font-dialog,font-view,character-view",

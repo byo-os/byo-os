@@ -85,6 +85,7 @@ members = [
     "libs/codes",
     "libs/faces",
     "libs/kit",
+    "libs/masks",
     "libs/words",
     "libs/conversion",
     "libs/feeds",
@@ -178,6 +179,7 @@ byo-kit = { path = "libs/kit" }
 byo-widgets = { path = "services/widgets" }
 byo-scenes = { path = "libs/scenes" }
 byo-symbols = { path = "libs/symbols" }
+byo-masks = { path = "libs/masks" }
 byo-words = { path = "libs/words" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }

@@ -1,0 +1,2679 @@
+# What the formats in formats.toml are for, where that is from, and examples, which are all tested. None of the numbers of people belongs to anyone
+# as far as we know: they are from official texts, or computed. `read` is `ok` if the source itself could be read, `secondary` if only others that
+# say so, and `unread` if neither.
+
+[[format]]
+id = "br.cpf"
+what = "Number of each taxpayer, also used as the number of a person"
+valid = ["390.533.447-05", "123.456.789-09"]
+invalid = ["390.533.447-06", "123.456.789-00"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/brazil-tin.pdf"
+read = "ok"
+note = "Eleven equal digits such as 111.111.111-11 satisfy the check digits, but are never issued, so refuse them. The source says that there are two check digits, not how they are computed."
+
+[[format]]
+id = "br.cnpj"
+what = "Number of companies and their branches"
+valid = ["12.ABC.345/01DE-35", "16.727.230/0001-97", "00.000.000/E08G-12"]
+invalid = ["12.ABC.345/01DE-36", "16.727.230/0001-79"]
+since = "2026-07"
+source = "https://serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf"
+read = "ok"
+note = "The first 12 characters can be letters A-Z as well as digits, in new registrations since 31 July 2026. Existing numbers don't change, and numeric ones are still issued. The last two are always digits. All 26 letters are allowed. 12.ABC.345/01DE-35 is the example of the Receita Federal, 00.000.000/E08G-12 the first one issued (a branch of Banco do Brasil)."
+
+[[format]]
+id = "br.postal-code"
+what = "Postal code"
+valid = ["01310-100", "70002-900"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/braEn.pdf"
+read = "ok"
+
+[[format]]
+id = "pt.nif"
+what = "Tax number of people and companies"
+valid = ["999999990", "501 964 843", "300000006"]
+invalid = ["999999991", "501 964 844"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/portugal-tin.pdf"
+read = "ok"
+note = "NIPC is the same number, of a company. First digits: 1, 2, 3 for people, 45 for non-residents, 5 for companies, 6 public bodies, 70-72, 74, 75, 77-79, 8, 90, 91, 98, 99 others. New numbers of people start with 3 by now (lookuptax.com quotes the tax authority's leaflet of July 2025), though the OECD sheet of 2023 still says that 3 isn't used, so never refuse a first digit."
+
+[[format]]
+id = "pt.vat"
+what = "VAT number"
+valid = ["PT502757191", "PT501964843"]
+invalid = ["PT502757192", "PT501964844"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+note = "PT and the NIF."
+
+[[format]]
+id = "pt.postal-code"
+what = "Postal code"
+valid = ["1000-205", "4000-322"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/prtEn.pdf"
+read = "ok"
+
+[[format]]
+id = "us.ssn"
+what = "Social security number, also the tax number of most people"
+valid = ["219-09-9999", "123-45-6789"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/united-states-tin.pdf"
+read = "secondary"
+note = "No check digit. The first three digits are never 000, 666 or 900-999, the middle ones never 00, the last four never 0000. Numbers given out since June 2011 are random, so the first digits say nothing. The page of the SSA about that refuses automated access (403), and was only seen quoted in search results; the OECD sheet names the number without its format. 219-09-9999 is one that the SSA printed in a leaflet, and 123-45-6789 the usual dummy: neither belongs to anyone."
+
+[[format]]
+id = "us.itin"
+what = "Tax number of people without a social security number"
+valid = ["900-70-0000", "912-90-1234"]
+source = "https://www.irs.gov/irm/part3/irm_03-021-263r"
+read = "ok"
+note = "No check digit. Starts with 9, and digits 4-5 are 50-65, 70-88, 90-92 or 94-99."
+
+[[format]]
+id = "us.ein"
+what = "Number of employers and companies"
+valid = ["12-3456789", "98-7654321"]
+source = "https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes"
+read = "ok"
+note = "No check digit. Not all first two digits are used: the source has the list, which grows, so better don't refuse others."
+
+[[format]]
+id = "us.postal-code"
+what = "Postal code"
+valid = ["20500", "10118-0110"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/usaEn.pdf"
+read = "ok"
+
+[[format]]
+id = "gb.nino"
+what = "Number for tax and social security"
+valid = ["AA 12 34 56 A", "AB 12 34 56 C"]
+source = "https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110"
+read = "ok"
+note = "No check digit. D, F, I, Q, U and V aren't used as the first or second letter, O not as the second, and BG, GB, KN, NK, NT, TN and ZZ not at all. The usual example QQ 12 34 56 C is therefore invalid on purpose."
+
+[[format]]
+id = "gb.utr"
+what = "Tax number for Self Assessment and Corporation Tax"
+valid = ["19558 39661", "11234 56789"]
+invalid = ["19558 39662", "11234 56780"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/uk-tin.pdf"
+read = "ok"
+note = "The source has the 10 digits, but not the check digit. Some letters have 13 digits, of which the last 10 are the UTR, or a K at the end: leave those out."
+
+[[format]]
+id = "gb.company-number"
+what = "Number at Companies House"
+valid = ["01234567", "SC123456"]
+source = "https://forum.companieshouse.gov.uk/t/company-number-format-and-suffixed-letters/4922"
+read = "secondary"
+note = "No check digit. Two letters at the start say where or what: SC Scotland, NI Northern Ireland, OC, SO and NC partnerships, and so on. Fill with zeros to 8 characters. A few old societies end with a letter. The source is the forum of Companies House."
+
+[[format]]
+id = "gb.vat"
+what = "VAT number"
+valid = ["GB 980 7806 84", "434 0314 94", "GB 434 0314 94 001", "GB GD001", "GB HA500", "XI 434 0314 94"]
+invalid = ["GB 980 7806 85", "434 0314 95", "GB GD500"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+note = "XI instead of GB is for trade in goods of Northern Ireland with the EU, since 2021. 12 digits are for branches, GD000-GD499 government departments, HA500-HA999 health authorities."
+
+[[format]]
+id = "gb.postcode"
+what = "Postal code"
+valid = ["DN16 9AA", "CR0 2YR", "M34 4AB", "M2 5BQ", "W1A 4WW", "EC1A 1HQ", "GIR 0AA"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/gbrEn.pdf"
+read = "ok"
+note = "The space is before the last three characters. The last two letters are never C, I, K, M, O or V."
+
+[[format]]
+id = "ca.sin"
+what = "Social insurance number, also the tax number of people"
+valid = ["123 456 782", "900-000-001"]
+invalid = ["123 456 783", "900-000-002"]
+source = "https://en.wikipedia.org/wiki/Social_insurance_number"
+read = "secondary"
+note = "9 at the start is for temporary residents. 0 isn't used for real people, and 8 is for business numbers. canada.ca couldn't be opened."
+
+[[format]]
+id = "ca.bn"
+what = "Tax number of companies, and the GST/HST number"
+valid = ["123026635", "123026635 RT0001"]
+invalid = ["123026636", "123026636 RT0001"]
+source = "https://en.wikipedia.org/wiki/Social_insurance_number"
+read = "secondary"
+note = "With RT0001 and so on it is an account, such as RT for GST/HST, RC for corporate tax and RP for payroll. Business numbers started with 8 or 1, and by now with 7, too. The steps of the check are from python-stdnum; canada.ca couldn't be opened."
+
+[[format]]
+id = "ca.postal-code"
+what = "Postal code"
+valid = ["K1A 0B1", "H3Z 2Y7"]
+source = "https://www.canadapost-postescanada.ca/cpc/en/support/articles/addressing-guidelines/postal-codes.page"
+read = "ok"
+note = "D, F, I, O, Q and U are never used, and W and Z not as the first letter."
+
+[[format]]
+id = "au.tfn"
+what = "Tax number of people and companies"
+valid = ["123 456 782", "876 543 210"]
+invalid = ["123 456 783", "876 543 211"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/australia-tin.pdf"
+read = "ok"
+note = "Some old ones have 8 digits, which this check says nothing about. The source says 8 or 9 digits with a check digit, not how it is computed."
+
+[[format]]
+id = "au.abn"
+what = "Number of businesses"
+valid = ["51 824 753 556", "83 914 571 673"]
+invalid = ["51 824 753 557", "83 914 571 674"]
+source = "https://abr.business.gov.au/Help/AbnFormat"
+read = "ok"
+note = "With GST, it is also the number for that. For companies, it is the ACN with two digits before it."
+
+[[format]]
+id = "au.acn"
+what = "Number of companies"
+valid = ["004 085 616", "010 499 966"]
+invalid = ["004 085 617", "010 499 967"]
+source = "https://asic.gov.au/"
+read = "secondary"
+note = "The steps of the check are from python-stdnum, as the page of ASIC didn't show them."
+
+[[format]]
+id = "au.postal-code"
+what = "Postal code"
+valid = ["2000", "3000", "0800"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/ausEn.pdf"
+read = "ok"
+
+[[format]]
+id = "in.aadhaar"
+what = "Number of a person"
+valid = ["2341 2341 2346", "9999 9999 0019"]
+invalid = ["2341 2341 2347", "9999 9999 0010"]
+source = "https://en.wikipedia.org/wiki/Aadhaar"
+read = "secondary"
+note = "Starts with 2-9. Usually all but the last four digits are hidden. There is also a virtual ID with 16 digits."
+
+[[format]]
+id = "in.pan"
+what = "Tax number of people and companies"
+valid = ["AFZPK7190K", "AAACA1234A"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/india-tin.pdf"
+read = "ok"
+note = "The 4th letter says who: P person, C company, H family, F firm, A, T, B, L, J and G others. The last letter is a check letter, but nobody has published how it is computed, so it can't be checked. AFZPK7190K is the example of the source."
+
+[[format]]
+id = "in.gstin"
+what = "Tax number for GST"
+valid = ["27AAPFU0939F1ZV", "07AJIPA1572EXFW", "2921IND00009NRI"]
+invalid = ["27AAPFU0939F1ZW", "27AABCU9603R1ZM"]
+source = "https://lookuptax.com/docs/tax-identification-number/india-tax-id-guide"
+read = "secondary"
+note = "2 digits of the state, the PAN, the number of the registration, usually Z, and a check character. The others are for special registrations: who deducts tax (with a TAN instead of the PAN) and non-residents. The source quotes the script of the GST portal, which couldn't be opened itself. The often copied 27AABCU9603R1ZM is wrong."
+
+[[format]]
+id = "in.postal-code"
+what = "Postal code"
+valid = ["110001", "400 001"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/indEn.pdf"
+read = "ok"
+note = "DIGIPIN (since 2025) is a grid of the whole country that exists next to it, with 10 characters, and doesn't replace it; its page couldn't be opened."
+
+[[format]]
+id = "de.steuer-id"
+what = "Tax number of a person, for life"
+valid = ["36 574 261 809", "86095742719"]
+invalid = ["36 574 261 800", "86095742710"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/germany-tin.pdf"
+read = "ok"
+note = "Not the Steuernummer, which changes with the tax office, and looks different in each state."
+
+[[format]]
+id = "de.w-idnr"
+what = "Number of businesses"
+valid = ["DE123456789-00001", "DE136695976"]
+since = "2024-11"
+source = "https://www.bzst.de/DE/Unternehmen/Identifikationsnummern/Wirtschafts-Identifikationsnummer/wirtschaftsidentifikationsnummer_node.html"
+read = "ok"
+note = "New: given out in steps since November 2024, to corporations from the end of 2026, and to others until after the end of 2027, so a form can't require it yet. It is the number for VAT if there was one before 30 November 2024, and the five digits after the dash are for each activity (now always 00001). The example of the source, DE123456789-00001, doesn't satisfy the check digit of the VAT number, and the source says nothing about one, so none is checked here."
+
+[[format]]
+id = "de.vat"
+what = "VAT number"
+valid = ["DE111111125", "DE 136 695 976"]
+invalid = ["DE111111126", "DE 136 695 977"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+
+[[format]]
+id = "de.postal-code"
+what = "Postal code"
+valid = ["10117", "01067"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/deuEn.pdf"
+read = "ok"
+
+[[format]]
+id = "at.svnr"
+what = "Social insurance number"
+valid = ["1237 010180", "7829 28 07 55"]
+invalid = ["1237 010181", "7829 28 07 56"]
+source = "https://www.sozialversicherung.at/cdscontent/?contentid=10007.820902&portal=svportal"
+read = "ok"
+note = "The last six digits are the birthday (DDMMYY), but the month can be 13 or more if the numbers of that day have run out, so never check the date."
+
+[[format]]
+id = "at.steuernummer"
+what = "Tax number of people and companies"
+valid = ["59-119/9013", "09-123/4567"]
+invalid = ["59-119/9014", "09-123/4568"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/austria-tin.pdf"
+read = "ok"
+note = "The first two digits are the tax office. The source only has the format, not the check digit."
+
+[[format]]
+id = "at.vat"
+what = "VAT number"
+valid = ["ATU10223006", "ATU13585627"]
+invalid = ["ATU10223007", "ATU13585628"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+
+[[format]]
+id = "at.postal-code"
+what = "Postal code"
+valid = ["1010", "5020"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/autEn.pdf"
+read = "ok"
+
+[[format]]
+id = "ch.ahv"
+what = "Social insurance number (AVS, AHV)"
+valid = ["756.9217.0769.85", "756.1234.5678.97"]
+invalid = ["756.9217.0769.86", "756.1234.5678.98"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/switzerland-tin.pdf"
+read = "ok"
+note = "756.1234.5678.97 is the example of the source."
+
+[[format]]
+id = "ch.uid"
+what = "Number of businesses"
+valid = ["CHE-100.155.212", "CHE-123.456.788"]
+invalid = ["CHE-100.155.213", "CHE-123.456.789"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/switzerland-tin.pdf"
+read = "ok"
+
+[[format]]
+id = "ch.vat"
+what = "VAT number"
+valid = ["CHE-107.787.577 IVA", "CHE-100.155.212 MWST", "CHE-100.155.212 TVA"]
+invalid = ["CHE-107.787.578 IVA", "CHE-100.155.213 MWST"]
+source = "https://en.wikipedia.org/wiki/VAT_identification_number"
+read = "secondary"
+note = "The UID, and what the tax is called in German, French or Italian."
+
+[[format]]
+id = "ch.postal-code"
+what = "Postal code"
+valid = ["3003", "8001"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/cheEn.pdf"
+read = "ok"
+note = "Liechtenstein has them from 9485 to 9498."
+
+[[format]]
+id = "fr.nir"
+what = "Social security number"
+valid = ["2 95 10 99 126 111 93", "1 01 01 2A 004 001 59", "1 01 01 2B 004 001 86"]
+invalid = ["2 95 10 99 126 111 94", "1 01 01 2A 004 001 50"]
+source = "https://www.insee.fr/fr/metadonnees/definition/c1409"
+read = "ok"
+note = "1 or 2 is the sex, then year and month of birth, département, commune, a number and the key. 2A and 2B are Corsica. The month isn't always 01-12. Many forms ask for the key (the last two digits) in a field of its own."
+
+[[format]]
+id = "fr.spi"
+what = "Tax number of a person"
+valid = ["30 23 217 600 053", "0701987765493"]
+invalid = ["30 23 217 600 054", "0701987765494"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/france-tin.pdf"
+read = "ok"
+note = "The source has the 13 digits, which start with 0, 1, 2 or 3, but not the check."
+
+[[format]]
+id = "fr.siren"
+what = "Number of companies"
+valid = ["404 833 048", "732 829 320"]
+invalid = ["404 833 049", "732 829 321"]
+source = "https://www.insee.fr/fr/metadonnees/definition/c2047"
+read = "ok"
+
+[[format]]
+id = "fr.siret"
+what = "Number of a place of a company"
+valid = ["732 829 320 00074", "404 833 048 00006"]
+invalid = ["732 829 320 00075", "404 833 048 00007"]
+source = "https://www.insee.fr/fr/metadonnees/definition/c1841"
+read = "ok"
+note = "The SIREN and five digits."
+
+[[format]]
+id = "fr.vat"
+what = "VAT number"
+valid = ["FR 83 404 833 048", "FR44732829320"]
+invalid = ["FR 83 404 833 049", "FR44732829321"]
+source = "https://entreprendre.service-public.gouv.fr/vosdroits/F23570"
+read = "ok"
+note = "FR, a key and the SIREN. Keys with letters are possible, but can't be checked."
+
+[[format]]
+id = "fr.postal-code"
+what = "Postal code"
+valid = ["75001", "20000"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/fraEn.pdf"
+read = "ok"
+
+[[format]]
+id = "be.nrn"
+what = "Number of a person"
+valid = ["85.07.30-033.28", "17.07.30-033.84"]
+invalid = ["85.07.30-033.29", "17.07.30-033.85"]
+source = "https://fr.wikipedia.org/wiki/Num%C3%A9ro_de_registre_national"
+read = "secondary"
+note = "Starts with the birthday (YYMMDD). BIS numbers, for people who aren't registered, have 20 or 40 added to the month, so never check the date. 85.07.30-033.28 is the usual example in public documents, 17.07.30-033.84 was computed."
+
+[[format]]
+id = "be.kbo"
+what = "Number of companies"
+valid = ["0776.091.951", "1234.567.894"]
+invalid = ["0776.091.952", "1234.567.895"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+note = "The first digit can be 1, not only 0."
+
+[[format]]
+id = "be.vat"
+what = "VAT number"
+valid = ["BE 0776.091.951", "BE1234567894"]
+invalid = ["BE 0776.091.952", "BE1234567895"]
+since = "2020-01"
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+note = "BE and the number of the company. Numbers that start with 1 are possible since 2020, which older checks refuse."
+
+[[format]]
+id = "be.postal-code"
+what = "Postal code"
+valid = ["1000", "9000"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/belEn.pdf"
+read = "ok"
+
+[[format]]
+id = "nl.bsn"
+what = "Number of a person, also for tax"
+valid = ["111222333", "1234.56.782"]
+invalid = ["111222334", "1234.56.783"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/netherlands-tin.pdf"
+read = "ok"
+
+[[format]]
+id = "nl.vat"
+what = "VAT number"
+valid = ["NL000099998B57", "NL010000446B01"]
+invalid = ["NL000099998B58", "NL010000447B01"]
+since = "2020-01"
+source = "https://business.gov.nl/regulations/using-checking-vat-numbers/"
+read = "ok"
+note = "Since 2020, those of sole traders aren't made from their BSN, and have another check (mod 97), so the old one alone refuses valid numbers."
+
+[[format]]
+id = "nl.postal-code"
+what = "Postal code"
+valid = ["1012 JS", "2511 CB"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/nldEn.pdf"
+read = "ok"
+
+[[format]]
+id = "es.nif"
+what = "Number of a person (DNI or NIE), also for tax"
+valid = ["12345678Z", "X1234567L", "K0000001R"]
+invalid = ["12345679Z", "X1234568L"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/spain-tin.pdf"
+read = "ok"
+note = "8 digits for Spaniards, X, Y or Z for foreigners (NIE), K, L and M for a few without either. Often written with a dash before the letter."
+
+[[format]]
+id = "es.cif"
+what = "Tax number of companies and other entities"
+valid = ["A12345674", "P2807900B"]
+invalid = ["A12345675", "P2807901B"]
+source = "https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580"
+read = "ok"
+note = "Officially, this is a NIF, too, since 2008, but people still say CIF. The first letter is the kind: A for S.A., B for S.L., and so on. The source has the letters, not the computation."
+
+[[format]]
+id = "es.vat"
+what = "VAT number"
+valid = ["ESA12345674", "ESP2807900B", "ES12345678Z", "ESX1234567L"]
+invalid = ["ESA12345675", "ESP2807901B"]
+source = "https://en.wikipedia.org/wiki/VAT_identification_number"
+read = "secondary"
+note = "ES and the NIF."
+
+[[format]]
+id = "es.postal-code"
+what = "Postal code"
+valid = ["28013", "08001"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/espEn.pdf"
+read = "ok"
+
+[[format]]
+id = "it.cf"
+what = "Tax number of people, also used as the number of a person"
+valid = ["RSSMRA85T10A562S", "MRTMTT25D09F205Z", "00000010215"]
+invalid = ["RSSMRA85T10A563S", "MRTMTT25D09F206Z"]
+source = "https://it.wikipedia.org/wiki/Codice_fiscale"
+read = "secondary"
+note = "Digits can be letters (L M N P Q R S T U V for 0-9) if two people would have the same one (omocodia). Companies and some foreigners have 11 digits. Both people are made up. The pages of the Agenzia delle Entrate couldn't be opened."
+
+[[format]]
+id = "it.piva"
+what = "Tax number of businesses"
+valid = ["00000010215", "12345670017"]
+invalid = ["00000010216", "12345670018"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+note = "Digits 8-10 are an office: 001-100, 120, 121, 888 or 999, according to the source, which isn't checked here."
+
+[[format]]
+id = "it.vat"
+what = "VAT number"
+valid = ["IT00000010215", "IT12345670017"]
+invalid = ["IT00000010216", "IT12345670018"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+
+[[format]]
+id = "it.postal-code"
+what = "Postal code"
+valid = ["00187", "20121"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/itaEn.pdf"
+read = "ok"
+
+[[format]]
+id = "mx.curp"
+what = "Number of a person"
+valid = ["BOXW310820HNERXN09", "PXXX010101MDFXXXA2"]
+invalid = ["BOXW310820HNERXN00", "PXXX010101MDFXXXA3"]
+since = "2025-07"
+source = "https://sidof.segob.gob.mx/notas/docFuente/5526717"
+read = "ok"
+note = "Since July 2025 there can also be one with a photo and fingerprints (CURP biométrica), but the 18 characters are the same. The source gives H and M; X is for those who are neither, and wasn't confirmed by an official page. The source says that there is a check digit, not how it is computed."
+
+[[format]]
+id = "mx.rfc"
+what = "Tax number of people and companies"
+valid = ["GODE561231GR8", "XAXX010101000", "MAB9307148T4"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/mexico-tin.pdf"
+read = "ok"
+note = "13 characters for people, 12 for companies. The last one is a check character, but a part of the real ones don't satisfy the known computation (python-stdnum says about 1.5%), so don't refuse any. XAXX010101000 stands for customers without one, and XEXX010101000 for foreigners."
+
+[[format]]
+id = "mx.postal-code"
+what = "Postal code"
+valid = ["06000", "64000"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mexEn.pdf"
+read = "ok"
+
+[[format]]
+id = "ar.cuit"
+what = "Tax and work number of people and companies"
+valid = ["20-05536168-2", "30-12345678-1"]
+invalid = ["20-05536168-3", "30-12345678-2"]
+source = "https://es.wikipedia.org/wiki/Clave_%C3%9Anica_de_Identificaci%C3%B3n_Tributaria"
+read = "secondary"
+note = "20, 23, 24, 25, 26 and 27 at the start are people, 30, 33 and 34 companies. For people, the middle is the DNI."
+
+[[format]]
+id = "ar.dni"
+what = "Number of a person"
+valid = ["12.345.678", "1.234.567"]
+source = "https://es.wikipedia.org/wiki/Clave_%C3%9Anica_de_Identificaci%C3%B3n_Tributaria"
+read = "secondary"
+note = "No check digit. 7 or 8 digits. The source only has it as a part of the CUIT; an official page wasn't opened."
+
+[[format]]
+id = "ar.postal-code"
+what = "Postal code"
+valid = ["C1002AAN", "1002"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/argEn.pdf"
+read = "ok"
+note = "Most people still type only the 4 digits. The first letter is the province."
+
+[[format]]
+id = "co.nit"
+what = "Tax number of companies and people"
+valid = ["213.123.432-1", "1.234.567.890-2", "12.345.678-8"]
+invalid = ["213.123.432-2", "1.234.567.890-3"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/colombia-tin.pdf"
+read = "ok"
+note = "Companies have 9 digits that start with 8 or 9, people the number of their cédula, and then a check digit, which some forms have in a field of its own (DV)."
+
+[[format]]
+id = "co.cedula"
+what = "Number of a person"
+valid = ["1.234.567.890", "12.345.678", "1.234.567", "1234567890"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/colombia-tin.pdf"
+read = "ok"
+note = "No check digit. 10 digits from 1.000.000.000 for newer ones, and up to 8 for older ones."
+
+[[format]]
+id = "co.postal-code"
+what = "Postal code"
+valid = ["110111", "050001"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/colEn.pdf"
+read = "ok"
+
+[[format]]
+id = "cl.rut"
+what = "Number of a person or company, also for tax"
+valid = ["76.086.428-5", "12.531.909-2", "1.000.005-K"]
+invalid = ["76.086.428-6", "12.531.909-3"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/chile-tin.pdf"
+read = "ok"
+note = "Also typed without dots. People have numbers below about 50 million, companies above."
+
+[[format]]
+id = "cl.postal-code"
+what = "Postal code"
+valid = ["8340456", "834-0456"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/chlEn.pdf"
+read = "ok"
+note = "Hardly anybody knows their own, so never require it."
+
+[[format]]
+id = "pl.pesel"
+what = "Number of a person"
+valid = ["02070803628", "44051401359"]
+invalid = ["02070803629", "44051401350"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/poland-tin.pdf"
+read = "ok"
+note = "Starts with the birthday (YYMMDD), with 20 added to the month from 2000 on. 02070803628 is the example of the source."
+
+[[format]]
+id = "pl.nip"
+what = "Tax number of businesses"
+valid = ["856-734-62-15", "2234567895"]
+invalid = ["856-734-62-16", "2234567896"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/poland-tin.pdf"
+read = "ok"
+note = "People without a business use their PESEL instead."
+
+[[format]]
+id = "pl.vat"
+what = "VAT number"
+valid = ["PL5260001246", "PL2234567895"]
+invalid = ["PL5260001247", "PL2234567896"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+
+[[format]]
+id = "pl.postal-code"
+what = "Postal code"
+valid = ["00-950", "30-001"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/polEn.pdf"
+read = "ok"
+
+[[format]]
+id = "se.personnummer"
+what = "Number of a person"
+valid = ["880320-0016", "19010101-0007", "010101+0007"]
+invalid = ["880320-0017", "19010101-0008"]
+source = "https://www.skatteverket.se/privat/folkbokforing/personnummer"
+read = "ok"
+note = "The birthday (YYMMDD), 3 digits and a check digit. + instead of - from the year in which someone turns 100. Many forms want the year with 4 digits. The day can be up to some days off if the numbers have run out. In a samordningsnummer, for those who aren't registered, the day is 60 higher."
+
+[[format]]
+id = "se.orgnr"
+what = "Number of companies"
+valid = ["123456-7897", "556188-8404"]
+invalid = ["123456-7898", "556188-8405"]
+source = "https://data.riksdagen.se/dokument/sfs-1974-174.text"
+read = "ok"
+note = "Sole traders use their personnummer. The third digit is 2 or more."
+
+[[format]]
+id = "se.vat"
+what = "VAT number"
+valid = ["SE556188840401", "SE123456789701"]
+invalid = ["SE556188840501", "SE123456789801"]
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+read = "ok"
+note = "SE, the organisationsnummer and 01. The source allows 01-94 at the end, but it is practically always 01."
+
+[[format]]
+id = "se.postal-code"
+what = "Postal code"
+valid = ["111 52", "903 26"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sweEn.pdf"
+read = "ok"
+
+[[format]]
+id = "ru.inn"
+what = "Tax number of people (12 digits) and companies (10 digits)"
+valid = ["123456789047", "1234567894"]
+invalid = ["123456789048", "1234567895"]
+since = "2026-01"
+source = "https://www.garant.ru/products/ipo/prime/doc/413493648/"
+read = "ok"
+note = "New rules since 1 January 2026 (order ЕД-7-14/559@): digits 3-4 are no longer a tax office but an index. Length and check digits stay the same. The source says that, without the steps."
+
+[[format]]
+id = "ru.snils"
+what = "Number for social insurance"
+valid = ["112-233-445 95", "123-456-789-64"]
+invalid = ["112-233-445 96", "123-456-789-65"]
+source = "https://pypi.org/project/python-stdnum/2.2/"
+read = "secondary"
+note = "Only sources that aren't official could be read."
+
+[[format]]
+id = "ru.postal-code"
+what = "Postal code"
+valid = ["101000", "190000"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/rusEn.pdf"
+read = "ok"
+
+[[format]]
+id = "ua.rnokpp"
+what = "Tax number of a person"
+valid = ["1759013776", "0000000000"]
+invalid = ["1759013777", "0000000001"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ukraine-tin.pdf"
+read = "ok"
+note = "People who refuse one for religious reasons use the number of their passport. The source says that there is a check digit, and that only the tax service knows how it is computed; the known steps fit published numbers, so better warn than refuse."
+
+[[format]]
+id = "ua.edrpou"
+what = "Number of companies"
+valid = ["32855961", "14360570"]
+invalid = ["32855962", "14360571"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ukraine-tin.pdf"
+read = "ok"
+note = "14360570 is PrivatBank, which publishes it. The steps of the check aren't official."
+
+[[format]]
+id = "ua.postal-code"
+what = "Postal code"
+valid = ["01001", "79000"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/ukrEn.pdf"
+read = "ok"
+
+[[format]]
+id = "tr.tckn"
+what = "Number of a person, also for tax"
+valid = ["10000000146", "12345678950"]
+invalid = ["10000000147", "12345678951"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/turkiye-tin.pdf"
+read = "ok"
+note = "Numbers of foreigners start with 99. The source has the 11 digits, not the check."
+
+[[format]]
+id = "tr.vkn"
+what = "Tax number of companies"
+valid = ["4540536920", "1234567890"]
+invalid = ["4540536921", "1234567891"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/turkiye-tin.pdf"
+read = "ok"
+note = "The source has the 10 digits with one for control, not how that is computed."
+
+[[format]]
+id = "tr.postal-code"
+what = "Postal code"
+valid = ["06100", "34110"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/turEn.pdf"
+read = "ok"
+
+[[format]]
+id = "il.id"
+what = "Number of a person, also for tax"
+valid = ["039337423", "000000018"]
+invalid = ["039337424", "000000019"]
+source = "https://en.wikipedia.org/wiki/Israeli_identity_card"
+read = "secondary"
+note = "Fill shorter ones with zeros on the left to 9 digits."
+
+[[format]]
+id = "il.company"
+what = "Number of companies"
+valid = ["516179157", "51-234567-9"]
+invalid = ["516179158", "51-234567-0"]
+source = "https://pypi.org/project/python-stdnum/2.2/"
+read = "secondary"
+note = "Starts with 5, and is also the number for VAT."
+
+[[format]]
+id = "il.postal-code"
+what = "Postal code"
+valid = ["9414501", "6701201"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/isrEn.pdf"
+read = "ok"
+note = "7 digits since 2013, 5 before."
+
+[[format]]
+id = "sa.id"
+what = "Number of a person"
+valid = ["1000000008", "2000000006"]
+invalid = ["1000000009", "2000000007"]
+source = "https://my.gov.sa/en/content/national-identity"
+read = "unread"
+note = "1 at the start for Saudis, 2 for residents (Iqama). The page couldn't be opened (403), so all of this is from memory, as is the check, which many programs use but no authority was seen to confirm. Better warn than refuse."
+
+[[format]]
+id = "sa.unified-number"
+what = "Number of companies"
+valid = ["7000000001", "7012345678"]
+since = "2025-04"
+source = "https://rulebook.sama.gov.sa/en/node/10428"
+read = "ok"
+note = "10 digits that start with 7. It is the only number of companies under the new Commercial Register Law of 2025, instead of the commercial registration number (CR), which is also 10 digits and still on older papers. A check digit isn't documented."
+
+[[format]]
+id = "sa.vat"
+what = "VAT number"
+valid = ["300000000000003", "312345678900003"]
+source = "https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/20230519_ZATCA_Electronic_Invoice_XML_Implementation_Standard_%20vF.pdf"
+read = "ok"
+note = "15 digits. The mask starts and ends with 3, as ZATCA's rules for invoices say. There is a check digit at position 10, but how it is computed isn't published."
+
+[[format]]
+id = "sa.postal-code"
+what = "Postal code"
+valid = ["12233", "11564-1234"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sauEn.pdf"
+read = "ok"
+note = "The source has 5 digits, and a four-digit additional number that is a part of the address of its own, which some write after it. A short address has 4 letters and 4 digits, such as RRRD2929."
+
+[[format]]
+id = "eg.national-id"
+what = "Number of a person"
+valid = ["29001010100013", "30101010100018"]
+source = "https://en.wikipedia.org/wiki/Egyptian_National_Identity_Card"
+read = "secondary"
+note = "14 digits: 2 or 3 for the century, YYMMDD, 2 for the governorate, 4, and a check digit, whose computation isn't published, so it can't be checked. The examples only have the right shape."
+
+[[format]]
+id = "eg.tax-number"
+what = "Tax number of people and companies"
+valid = ["123-456-789", "123456789"]
+source = "https://lookuptax.com/docs/tax-identification-number/egypt-tax-id-guide"
+read = "secondary"
+note = "9 digits. No check is published. The source quotes forms of the tax authority."
+
+[[format]]
+id = "eg.postal-code"
+what = "Postal code"
+valid = ["3759914", "1234567", "11511"]
+since = "2023-07"
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/egyEn.pdf"
+read = "ok"
+note = "7 digits by now, according to the sheet of July 2023. Many still use the older 5, such as 11511, so accept both."
+
+[[format]]
+id = "ae.emirates-id"
+what = "Number of a person"
+valid = ["784-1990-1234567-1", "784-2001-7654321-5"]
+source = "https://en.wikipedia.org/wiki/Emirates_ID"
+read = "secondary"
+note = "784 is the country, then the year of birth, 7 digits and a check digit, which many check with Luhn, but no authority was seen to confirm that. The examples only have the right shape."
+
+[[format]]
+id = "ae.trn"
+what = "VAT number"
+valid = ["100-1234-5678-9003", "100123456789003"]
+source = "https://lookuptax.com/docs/tax-identification-number/uae-tax-id-guide"
+read = "secondary"
+note = "15 digits. The source has the length; that they start with 100 is only seen in examples. tax.gov.ae couldn't be opened. There are no postal codes in the United Arab Emirates, so forms must not ask for one."
+
+[[format]]
+id = "ir.national-id"
+what = "Number of a person"
+valid = ["1234567891", "001-000000-3"]
+invalid = ["1234567892", "001-000000-4"]
+source = "https://gist.github.com/ebraminio/5292017"
+read = "secondary"
+note = "Fill with zeros on the left to 10 digits. Ten equal digits are refused. People often type Persian digits (۰-۹), which have to be taken as well."
+
+[[format]]
+id = "ir.legal-id"
+what = "Number of companies"
+valid = ["10100000006", "14001234562"]
+invalid = ["10100000007", "14001234563"]
+source = "https://docs.rs/crate/parsitext/0.1.3/source/src/validators/legal_id.rs"
+read = "secondary"
+note = "Only open source programs were found, nothing official."
+
+[[format]]
+id = "ir.postal-code"
+what = "Postal code"
+valid = ["11936-54471", "1193654471"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/irnEn.pdf"
+read = "ok"
+
+[[format]]
+id = "id.nik"
+what = "Number of a person, also for tax"
+valid = ["3171010101900001", "3273014101010002"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/indonesia-tin.pdf"
+read = "ok"
+note = "16 digits: 6 for the region, the birthday (DDMMYY, with 40 added to the day for women) and 4. No check digit."
+
+[[format]]
+id = "id.npwp"
+what = "Tax number"
+valid = ["0012345678901000", "3171010101900001", "01.234.567.8-901.000"]
+since = "2024-07"
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/indonesia-tin.pdf"
+read = "ok"
+note = "16 digits without dots now: the NIK for citizens, 0 and the old number for others, or a new one. The 15 digits with dots are no longer valid by themselves, but are on old papers. Branches have a NITKU with 22 digits. No check, as new ones don't contain the old check digit."
+
+[[format]]
+id = "id.postal-code"
+what = "Postal code"
+valid = ["10110", "40111"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/idnEn.pdf"
+read = "ok"
+
+[[format]]
+id = "jp.my-number"
+what = "Number of a person"
+valid = ["6214 9832 0257", "1234 5678 9018"]
+invalid = ["6214 9832 0258", "1234 5678 9019"]
+source = "https://laws.e-gov.go.jp/api/1/lawdata/426M60000008085"
+read = "ok"
+note = "By law, only those who need it for tax, social security and so on may ask for it."
+
+[[format]]
+id = "jp.corporate-number"
+what = "Number of companies"
+valid = ["8700110005901", "5-8356-7825-6246"]
+invalid = ["8700110005902", "5-8356-7825-6247"]
+source = "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf"
+read = "ok"
+note = "With a T before it, it is the number on invoices for the consumption tax since October 2023. 8700110005901 is the example of the source."
+
+[[format]]
+id = "jp.postal-code"
+what = "Postal code"
+valid = ["100-0001", "530-0001"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/jpnEn.pdf"
+read = "ok"
+note = "Often with 〒 before it."
+
+[[format]]
+id = "jp.digital-address"
+what = "Code that stands for a whole address"
+valid = ["ABC-12D6", "XYZ-34E7"]
+since = "2025-05"
+source = "https://lp.da.pf.japanpost.jp/"
+read = "ok"
+note = "New from Japan Post: 7 letters and digits that someone gets for their address, also for companies since March 2026. It exists next to the postal code, and doesn't replace it, so a field for that can take both. Which letters are used isn't said."
+
+[[format]]
+id = "kr.rrn"
+what = "Number of a person"
+valid = ["900101-1234567", "010101-3456789"]
+since = "2020-10"
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/korea-tin.pdf"
+read = "ok"
+note = "The birthday (YYMMDD), 1-8 for sex, century and foreigners, and 6 digits, which are random since October 2020. So the old check digit is no longer one, and must not be checked (that is from ko.wikipedia). The last 7 are usually hidden. By law, one may hardly ever ask for it."
+
+[[format]]
+id = "kr.brn"
+what = "Tax number of businesses"
+valid = ["116-82-00276", "123-45-67891"]
+invalid = ["116-82-00277", "123-45-67892"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/korea-tin.pdf"
+read = "ok"
+note = "The source has the format, not the check digit."
+
+[[format]]
+id = "kr.corporate-number"
+what = "Number of companies in the register"
+valid = ["110111-1234567", "110111-7654321"]
+since = "2024-11"
+source = "https://www.taxcanvas.kr/core/law/0058612025103103230/history/2025-11-03"
+read = "ok"
+note = "The rule was changed on 29 November 2024: the last 7 digits are all a serial number now, without a check digit, so the old one must not be checked. From which day new ones are given out like that wasn't seen."
+
+[[format]]
+id = "kr.postal-code"
+what = "Postal code"
+valid = ["04524", "63122", "100-745"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/korEn.pdf"
+read = "ok"
+note = "5 digits since August 2015."
+
+[[format]]
+id = "cn.resident-id"
+what = "Number of a person, also for tax"
+valid = ["11010219840406970X", "11010519000101001X"]
+invalid = ["11010219840406971X", "11010519000101002X"]
+source = "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E6%B0%91%E8%BA%AB%E4%BB%BD%E5%8F%B7%E7%A0%81"
+read = "secondary"
+note = "6 digits of a region, the birthday (YYYYMMDD), 3 digits and a check character. Standard GB 11643-1999, for which no newer version was found. The older cards with 15 digits are no longer valid."
+
+[[format]]
+id = "cn.uscc"
+what = "Number of companies, also for tax"
+valid = ["91110000600037341L", "91350100M000100Y43"]
+invalid = ["91110000600037342L", "91350100M000100Y44"]
+source = "https://zh.wikipedia.org/wiki/%E7%BB%9F%E4%B8%80%E7%A4%BE%E4%BC%9A%E4%BF%A1%E7%94%A8%E4%BB%A3%E7%A0%81"
+read = "secondary"
+note = "Standard GB 32100-2015. I, O, S, V and Z aren't used."
+
+[[format]]
+id = "cn.postal-code"
+what = "Postal code"
+valid = ["100000", "200001"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/chnEn.pdf"
+read = "ok"
+
+[[format]]
+id = "tw.national-id"
+what = "Number of a person"
+valid = ["A123456789", "A800000014", "AC01234567"]
+invalid = ["A123456780", "A800000015"]
+since = "2021-01"
+source = "https://www.immigration.gov.tw/5385/12162/238449/240415/"
+read = "ok"
+note = "1 and 2 as the first digit for citizens. Since 2 January 2021, foreigners (統一證號) get 8 or 9 there, and the same check. Their older numbers have two letters. A123456789 is the usual example."
+
+[[format]]
+id = "tw.ubn"
+what = "Tax number of companies"
+valid = ["00501503", "04595252", "10458570"]
+invalid = ["00501504", "04595253"]
+since = "2023-04"
+source = "https://www.fia.gov.tw/singlehtml/3?cntId=c4d9cff38c8642ef8872774ee9987283"
+read = "ok"
+note = "The sum now has to be divisible by 5 instead of 10, and new numbers only satisfy that. 04595252 and 10458570 are for testing that."
+
+[[format]]
+id = "tw.postal-code"
+what = "Postal code"
+valid = ["100006", "100", "10048"]
+since = "2020-03"
+source = "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=208"
+read = "ok"
+note = "3+3 digits by now. 3 digits are enough on letters, and the older 3+2 are still in use. When it began is from memory."
+
+[[format]]
+id = "hk.hkid"
+what = "Number of a person, also for tax"
+valid = ["A123456(3)", "AB987654(3)"]
+invalid = ["A123456(4)", "AB987654(4)"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/hong-kong-tin.pdf"
+read = "ok"
+note = "The character in brackets is the check digit. The source has the format. There are no postal codes in Hong Kong, so forms must not ask for one."
+
+[[format]]
+id = "hk.brn"
+what = "Number of companies"
+valid = ["12345678", "12345678-000-01-23-4"]
+since = "2023-12"
+source = "https://www.ird.gov.hk/eng/tax/bre_ubi.htm"
+read = "ok"
+note = "The only number of companies (Unique Business Identifier) since 27 December 2023, instead of the one of the Companies Registry. It is the first 8 digits of the certificate. Some that have none get one with a letter, such as C0012345. No check digit is published."
+
+[[format]]
+id = "th.national-id"
+what = "Number of a person, also for tax"
+valid = ["1-2345-67890-12-1", "3-1000-00000-00-4"]
+invalid = ["1-2345-67890-12-2", "3-1000-00000-00-5"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/thailand-tin.pdf"
+read = "ok"
+note = "13 digits."
+
+[[format]]
+id = "th.tax-id"
+what = "Tax number, also for VAT"
+valid = ["0991000000003", "0105500000003"]
+invalid = ["0991000000004", "0105500000004"]
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/thailand-tin.pdf"
+read = "ok"
+note = "The number of a person, or 13 digits that start with 099 or so for others, and with 0 for companies. The check is the same."
+
+[[format]]
+id = "th.postal-code"
+what = "Postal code"
+valid = ["10200", "50000"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/thaEn.pdf"
+read = "ok"
+
+[[format]]
+id = "vn.personal-id"
+what = "Number of a person, also for tax"
+valid = ["001090000001", "079201123456", "012345678"]
+since = "2025-07"
+source = "https://luatvietnam.vn/tin-van-ban-moi/cuc-thue-gioi-thieu-diem-moi-tai-thong-tu-90-2026-tt-btc-ve-dang-ky-thue-186-110479-article.html"
+read = "secondary"
+note = "12 digits. Also the tax number of citizens and households since 1 July 2025. The older cards (CMND) with 9 digits are no longer valid, but still on papers. No check digit."
+
+[[format]]
+id = "vn.mst"
+what = "Tax number of companies"
+valid = ["0100100008", "0312345673-001"]
+invalid = ["0100100009", "0312345674-001"]
+since = "2026-07"
+source = "https://luatvietnam.vn/tin-van-ban-moi/cuc-thue-gioi-thieu-diem-moi-tai-thong-tu-90-2026-tt-btc-ve-dang-ky-thue-186-110479-article.html"
+read = "secondary"
+note = "10 digits, and 3 more for branches. Circular 90/2026/TT-BTC, which is in force since 1 July 2026, kept that, and people use their personal number. The text of the circular couldn't be opened, only a page about it."
+
+[[format]]
+id = "vn.postal-code"
+what = "Postal code"
+valid = ["11000", "70000"]
+since = "2025-08"
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/vnmEn.pdf"
+read = "ok"
+note = "5 digits since 2017 or so, 6 before. The codes themselves were changed on 24 August 2025 with the new provinces, so old lists are wrong, but the format isn't."
+
+[[format]]
+id = "mn.register-number"
+what = "Number of a person, which starts with two letters"
+valid = ["УБ90010112", "ӨҮ01210134"]
+source = "https://legalinfo.mn/mn/detail/13540"
+read = "ok"
+note = "Two Cyrillic letters (with Ө and Ү) and 8 digits: the birthday (YYMMDD, with 20 added to the month from 2000 on) and 2. The meaning of the digits, and that the last one may be for checking, isn't in the source."
+
+[[format]]
+id = "mn.civil-number"
+what = "Number of a person, which is only digits"
+valid = ["123456789012", "110000000001"]
+since = "2022-12"
+source = "https://legalinfo.mn/mn/detail/13540"
+read = "ok"
+note = "12 digits. It is what newer identity cards show instead of the register number, which most forms still ask for. That is from a news site (ikon.mn), the number itself from the law."
+
+[[format]]
+id = "mn.company-number"
+what = "Number of companies, also for VAT"
+valid = ["1234567", "2000001"]
+source = "https://mta.gov.mn/files/pdf/pqw1d68akoi/6576bcd3bc0423573f2e6bd6.pdf"
+read = "ok"
+note = "7 digits. The tax office also has a taxpayer number (ТТД) by now, whose length couldn't be confirmed, so it isn't here."
+
+[[format]]
+id = "mn.postal-code"
+what = "Postal code"
+valid = ["14201", "15160-0065"]
+source = "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mngEn.pdf"
+read = "ok"
+
+[[format]]
+id = "br.plate"
+what = "License plate of a car"
+valid = ["ABC1D23", "ABC-1234"]
+since = "2018-09"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil"
+read = "secondary"
+note = "Mercosur format, all new plates. The old ones stay valid until the plate is replaced; converting turns the second digit into a letter (0=A … 9=J). Resolution 969/2022 of Contran could not be opened (404)."
+
+[[format]]
+id = "pt.plate"
+what = "License plate of a car"
+valid = ["AA 00 AA", "00-AA-00", "00-00-AA", "AA-00-00"]
+since = "2020-03"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal"
+read = "secondary"
+note = "Since March 2020, written without dashes on the plate; K, W and Y are used since then."
+
+[[format]]
+id = "us.plate"
+what = "License plate of a car"
+valid = ["123ABC1", "1ABC123", "ABC-1234"]
+since = "2026-03"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_States"
+read = "secondary"
+note = "No single format: each state has its own, several at a time, and personalized ones. Accept up to 8 letters, digits, spaces and dashes. California began 123ABC1 in March 2026, as 1ABC123 had run out."
+
+[[format]]
+id = "ca.plate"
+what = "License plate of a car"
+valid = ["ABCD 123", "AB1 23C"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Canada"
+read = "secondary"
+note = "No single format: each province and territory has its own. Accept up to 8 letters, digits, spaces and dashes."
+
+[[format]]
+id = "au.plate"
+what = "License plate of a car"
+valid = ["DT 00 PE", "000 SG2", "S000 DPK"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia"
+read = "secondary"
+note = "No single format: each state and territory has its own (New South Wales AA 00 AA, Queensland 000 AA0, South Australia S000 AAA, and so on). Accept letters, digits, spaces and dashes."
+
+[[format]]
+id = "gb.plate"
+what = "License plate of a car"
+valid = ["AB51 DVL", "A123 ABC", "ABC 123A", "AIZ 1234", "ABC 123"]
+source = "https://www.gov.uk/displaying-number-plates"
+read = "ok"
+note = "Current style since September 2001: area (2 letters), age (2 digits), 3 letters. gov.uk gives that shape; which letters are left out (I, Q and Z in the area, I and Q at the end) and the older ones are from Wikipedia, as INF104 of the DVLA could not be opened (404). The last older mask is Northern Ireland, whose marks are still issued that way (AIZ 1234), and marks from before 1963, which can also be turned around (1234 AB)."
+
+[[format]]
+id = "in.plate"
+what = "License plate of a car"
+valid = ["MH 12 AB 1234", "22 BH 1234 AA", "DL 3 CAB 1234", "MH 12 1234", "DL VA AA 1234"]
+since = "2021-08"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India"
+read = "secondary"
+note = "BH (Bharat series, year + BH + number + 1–2 letters) since August 2021, for people who move between states. Delhi writes its office without a leading zero (DL 3 CAB 1234), also today. VA is for vintage vehicles, since July 2021."
+
+[[format]]
+id = "de.plate"
+what = "License plate of a car"
+valid = ["B-AB 1234", "M-XY 123E", "WÜ-A 99H"]
+invalid = ["WOB-AB 1234", "HH-AB 1234E"]
+source = "https://www.buzer.de/Anlage_4_FZV.htm"
+read = "ok"
+note = "Area (1–3 letters) – 1–2 letters, 1–4 digits; E at the end for electric cars, H for classic ones. Not more than 8 letters and digits altogether, with E or H (FZV, Anlage 4, sections 2, 4 and 5a). On the plate, there is a seal instead of the dash. Seasonal plates have months next to the number, which are not part of it. Federal and state bodies, diplomats and so on have other numbers."
+
+[[format]]
+id = "at.plate"
+what = "License plate of a car"
+valid = ["W 12345 A", "GU 123 AB", "W ABC 1", "W 123.456"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
+read = "secondary"
+note = "District (1–2 letters), then at most 5 digits and letters, or 6 in Vienna and the cities with one letter. The second mask is for chosen plates, which begin with letters. Never Q. The older ones are black plates from before 1990."
+
+[[format]]
+id = "ch.plate"
+what = "License plate of a car"
+valid = ["ZH 123456", "AI 1"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland"
+read = "secondary"
+note = "Canton and up to 6 digits; a plate belongs to its holder, not to the car. The federal law (Fedlex) only opens with JavaScript, so it was not read."
+
+[[format]]
+id = "fr.plate"
+what = "License plate of a car"
+valid = ["AB-123-CD", "1234 AB 75", "123 ABC 2A"]
+source = "https://www.service-public.fr/particuliers/vosdroits/F20319"
+read = "ok"
+note = "Since 2009, without I, O, U and SS. The older ones end with the department, such as 75, 2A or 971. The excluded letters are from Wikipedia."
+
+[[format]]
+id = "be.plate"
+what = "License plate of a car"
+valid = ["1-ABC-123", "ABC-123", "123-ABC"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium"
+read = "secondary"
+note = "Since November 2010. The digit in front is 1 or 2 for ordinary cars, 8 and 9 have special uses, O is for classic ones (O-AAA-000). People can choose others for a fee."
+
+[[format]]
+id = "nl.plate"
+what = "License plate of a car"
+valid = ["GBB-01-B", "G-001-BB", "GB-001-B", "1-KBB-00", "00-GBB-1", "V-01-BBB", "1-VB-001", "001-VB-1", "AB-12-34", "12-34-AB", "12-AB-34", "AB-12-CD", "AB-CD-12", "12-AB-CD"]
+since = "2024-06"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
+read = "secondary"
+note = "Each shape is a “sidecode”. New cars get number 11 (AAA-00-A) since 4 June 2024. Masks 2 to 5 are 10, 9, 8 and 7, which are on most cars; the last three (12, 13, 14) are mostly for vans and others. Older ones are 1 to 6. Current letters are without vowels, C, M, Q, W and Y. The page of the RDW could not be opened (404)."
+
+[[format]]
+id = "es.plate"
+what = "License plate of a car"
+valid = ["1234 BBB", "M-1234-AB", "M-123456"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
+read = "secondary"
+note = "Since September 2000, without vowels, Ñ and Q. The older ones begin with the province. The BOE could not be opened."
+
+[[format]]
+id = "it.plate"
+what = "License plate of a car"
+valid = ["AB 123 CD", "MI 123456"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
+read = "secondary"
+note = "Since 1994, without I, O, Q and U. The older ones are province and up to 6 characters."
+
+[[format]]
+id = "mx.plate"
+what = "License plate of a car"
+valid = ["ABC-123-A", "A12-ABC", "ABC-12-34", "123-ABC"]
+since = "2016-06"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico"
+read = "secondary"
+note = "Private cars have AAA-000-A since NOM-001-SCT-2-2016, those of Mexico City A00-AAA. No I, O, Q and Ñ."
+
+[[format]]
+id = "ar.plate"
+what = "License plate of a car"
+valid = ["AB 123 CD", "ABC 123"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina"
+read = "secondary"
+note = "Mercosur format since April 2016. The older ones are from 1995 on."
+
+[[format]]
+id = "co.plate"
+what = "License plate of a car"
+valid = ["ABC 123", "ABC-123"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia"
+read = "secondary"
+note = "The same since 1990; the plate has a dot or a seal in between. The mask with a dash is only another way to write it."
+
+[[format]]
+id = "cl.plate"
+what = "License plate of a car"
+valid = ["BBBB-10", "AB-1234"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile"
+read = "secondary"
+note = "Since September 2007, without vowels, M, N, Ñ and Q; printed as BB·BB-10. Once they run out (estimated for about 2029), five letters and a digit are to follow, which was decreed but is not issued yet. New electric and plug-in cars have green plates since July 2026, with the same numbers."
+
+[[format]]
+id = "pl.plate"
+what = "License plate of a car"
+valid = ["WX 12345", "WX 1234J", "WX 123JK", "WX 1J345", "WX 1JK45", "WPI J234", "WPI 12JK", "WPI 1J34", "WPI 12J4", "WPI 1JK4", "WPI JK34", "WPI 12345", "WPI 1234J", "WPI 123JK", "ABC 1234", "ABC 123D"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland"
+read = "secondary"
+note = "District (2 or 3 letters) and 4 or 5 characters, whose letters are never B, D, I, O, Q and Z. Chosen plates are a letter, a digit and 3 to 5 characters. The older ones are from 1976 to 2000."
+
+[[format]]
+id = "se.plate"
+what = "License plate of a car"
+valid = ["ABC 123", "ABC 12D"]
+since = "2019-01"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sweden"
+read = "secondary"
+note = "The last character can be a letter since 16 January 2019 (no O there, and never I, Q and V, or Å, Ä and Ö). Personal plates have 2 to 7 characters."
+
+[[format]]
+id = "ru.plate"
+what = "License plate of a car"
+valid = ["А123ВС 77", "М001ТТ 799"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia"
+read = "secondary"
+note = "GOST R 50577-2018. Only the 12 Cyrillic letters that look like Latin ones. The region has 2 or 3 digits. The flag is required on new plates since 2025, which does not change the number. If someone types Latin letters, turn them into the Cyrillic ones."
+
+[[format]]
+id = "ua.plate"
+what = "License plate of a car"
+valid = ["АА 1234 ВВ", "123-45 КА"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ukraine"
+read = "secondary"
+note = "Since 2004. Only the 12 Cyrillic letters that look like Latin ones, so turn Latin ones into these. New region prefixes came in 2021 to 2023 (such as KK and TT for Kyiv), with the same shape."
+
+[[format]]
+id = "tr.plate"
+what = "License plate of a car"
+valid = ["34 ABC 123", "34 AB 1234", "06 A 1234", "06 A 12345", "34 AB 123"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey"
+read = "secondary"
+note = "Province 01 to 81; no Ç, Ğ, İ, Ö, Ş, Ü, Q, W and X. A new typeface is required on plates since 1 January 2027, with the same numbers."
+
+[[format]]
+id = "il.plate"
+what = "License plate of a car"
+valid = ["123-45-678", "12-345-67"]
+since = "2017-07"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+read = "secondary"
+note = "8 digits since July 2017, 7 before. Only digits, from left to right also in Hebrew."
+
+[[format]]
+id = "sa.plate"
+what = "License plate of a car"
+valid = ["ا ب ح 1234", "1234 ABJ"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saudi_Arabia"
+read = "secondary"
+note = "17 letters, each Arabic one with a Latin one: ا A, ب B, ح J, د D, ر R, س S, ص X, ط T, ع E, ق G, ك K, ل L, م Z, ن N, ه H, و U, ى V. Both are on the plate, as are both kinds of digits (١٢٣٤ and 1234), so accept ٠–٩ and turn them into 0–9. Arabic letters are written with spaces, so that they do not join."
+
+[[format]]
+id = "eg.plate"
+what = "License plate of a car"
+valid = ["أ ب ج 123", "س ص 1234"]
+since = "2008-08"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Egypt"
+read = "secondary"
+note = "Cairo has 3 letters and 3 digits, Giza 2 and 4, others 3 and 4. Digits are ٠–٩ on the plate, without zeros: accept both kinds. Accept ا for أ and ي for ى, too. Plates from before 2008 had a number and the name of the governorate."
+
+[[format]]
+id = "ae.plate"
+what = "License plate of a car"
+valid = ["A 12345", "AA 12345", "17 12345", "5 1234"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates"
+read = "secondary"
+note = "A code and up to 5 digits; the emirate has to be asked for, too, as the same number can be in several. Abu Dhabi has codes of digits (1, 4–22, 50), Sharjah 1–5, Dubai A–Z and AA to EE, and the others letters. Codes are added all the time, so do not check them."
+
+[[format]]
+id = "ir.plate"
+what = "License plate of a car"
+valid = ["12 ب 345 - 67", "12 د 345 ایران 11"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran"
+read = "secondary"
+note = "Two digits, a letter, three digits, and the region on the right (ایران). Private cars have ب ج د س ص ط ق ل م ن و ه ی, those of people with disabilities ژ, taxis ت, public ones ع, D and S are diplomats and so on. Digits are ۰–۹ on the plate: accept them and ٠–٩, too. The source is the Persian and English Wikipedia."
+
+[[format]]
+id = "id.plate"
+what = "License plate of a car"
+valid = ["B 1234 ABC", "AB 1 C"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia"
+read = "secondary"
+note = "Region, number, series. Plates are white since June 2022, with the same numbers."
+
+[[format]]
+id = "jp.plate"
+what = "License plate of a car"
+valid = ["品川 300 さ 12-34", "品川 30A さ 12-34", "なにわ 500 た ・123", "横浜 330 る ・・12", "富士山 50 に ・・・1"]
+since = "2018-01"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan"
+read = "secondary"
+note = "Office, class, a hiragana letter and 4 digits, with ・ for leading zeros. Since January 2018, the last two of the class can also be A C F H K L M P X Y. Private: さすせそたちつてとなにぬねのはひふほまみむめもやゆよらりるろ, rented: れわ, business: あいうえかきくけこを; never お, し, へ and ん. Motorcycles get a new shape from October 2026 on (press release of the MLIT, which was read)."
+
+[[format]]
+id = "kr.plate"
+what = "License plate of a car"
+valid = ["123가 4567", "서울 12바 3456", "12가 3456"]
+since = "2019-09"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea"
+read = "secondary"
+note = "Three digits in front for private cars since September 2019. 하, 허 and 호 are rented cars. Commercial ones have the region in front. Company cars above a price have bright green plates since January 2024, with the same numbers."
+
+[[format]]
+id = "cn.plate"
+what = "License plate of a car"
+valid = ["京A·12345", "京A·D12345", "京A·12345D"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
+read = "secondary"
+note = "GA 36-2018. Province, letter of the city, and 5 characters with at most 2 letters, never I and O. New energy vehicles have 6: small ones with a letter in front, large ones with it at the end; D, A, B, C and E are fully electric, F, G, H, J and K the others. Let people leave out the dot. Special ones end with 警, 学, 挂, 港 or 澳. The standard itself was not read."
+
+[[format]]
+id = "tw.plate"
+what = "License plate of a car"
+valid = ["ABC-1235", "AB-1234", "1234-AB"]
+since = "2012-12"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Taiwan"
+read = "secondary"
+note = "Since 17 December 2012, without the digit 4. Electric cars begin with E."
+
+[[format]]
+id = "hk.plate"
+what = "License plate of a car"
+valid = ["AB 1234", "AB 1", "HELL0 HK"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hong_Kong"
+read = "secondary"
+note = "2 letters without I, O and Q, and up to 4 digits without leading zeros. Personal ones have up to 8 letters, digits and spaces. Some old ones have only digits."
+
+[[format]]
+id = "th.plate"
+what = "License plate of a car"
+valid = ["1กก 1234", "กก 1234"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand"
+read = "secondary"
+note = "2 consonants, in Bangkok and large provinces with a digit in front, and up to 4 digits. The province is part of the number and has to be asked for, too. Pickups, vans and taxis use other letters, some also with digits only."
+
+[[format]]
+id = "vn.plate"
+what = "License plate of a car"
+valid = ["51F-123.45", "30LD-123.45", "51F-1234"]
+since = "2025-07"
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+read = "secondary"
+note = "Province (2 digits), series, 5 digits. Since 1 July 2025, provinces that were merged share their codes (Circular 51/2025/TT-BCA), with the same shape. R is for trailers."
+
+[[format]]
+id = "mn.plate"
+what = "License plate of a car"
+valid = ["1234 УБА", "0001 УНА"]
+source = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mongolia"
+read = "secondary"
+note = "4 digits and 3 Cyrillic letters, of which the first two are the province (УБ, УН and others for Ulaanbaatar)."
+
+[[format]]
+id = "ie.plate"
+what = "License plate of a car"
+valid = ["131-D-1234", "12-D-12345"]
+since = "2013-01"
+source = "https://www.irishstatutebook.ie/eli/2012/si/542/made/en/print"
+read = "ok"
+note = "Year, half of the year (1 or 2), county and number, since 1 January 2013 (S.I. No. 542/2012). Before, the year had only 2 digits. Counties are C, CE, CN, CW, D, DL, G, KE, KK, KY, L, LD, LH, LK, LM, LS, MH, MN, MO, OY, RN, SO, T, W, WH, WW, WX, and LK, TN, TS and WD until 2013."
+
+[[format]]
+id = "br.phone"
+what = "Phone number, as written in the country"
+valid = ["(11) 96123-4567", "(11) 2345-6789"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +55. Mobile (9 digits, the first is 9) and landline. Abroad without brackets."
+
+[[format]]
+id = "pt.phone"
+what = "Phone number, as written in the country"
+valid = ["912 345 678", "21 234 5678", "234 123 456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +351. Landlines of Lisbon and Porto have 2 digits in front, others 3."
+
+[[format]]
+id = "us.phone"
+what = "Phone number, as written in the country"
+valid = ["(201) 555-0123", "(202) 555-0143"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +1. Mobile and landline are the same. The area code and the next part begin with 2–9. 555-01xx is for examples."
+
+[[format]]
+id = "ca.phone"
+what = "Phone number, as written in the country"
+valid = ["(506) 234-5678", "(613) 555-0123"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +1. As in the United States."
+
+[[format]]
+id = "gb.phone"
+what = "Phone number, as written in the country"
+valid = ["07400 123456", "020 7946 0000", "0121 234 5678", "01632 960001", "0300 123 4567"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +44. Abroad without the 0. A few landlines have only 9 digits after the 0 or less. 020 7946 0xxx and 01632 960xxx are for examples by Ofcom, though libphonenumber says that the latter is not valid."
+
+[[format]]
+id = "au.phone"
+what = "Phone number, as written in the country"
+valid = ["0412 345 678", "(02) 1234 5678"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +61. Abroad without the 0."
+
+[[format]]
+id = "in.phone"
+what = "Phone number, as written in the country"
+valid = ["81234 56789", "081234 56789", "011 2345 6789", "0141 234 5678", "07410 410 123"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +91. Mobile numbers begin with 6–9, and are written without the 0 that the metadata has in front (0XXXXX XXXXX)."
+
+[[format]]
+id = "de.phone"
+what = "Phone number, as written in the country"
+valid = ["0151 23456789", "01512 3456789", "030 123456", "0221 1234567", "06221 123456", "033701 12345"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +49. Lengths vary: 2–5 digits for the area after the 0, and 11 digits altogether at most for new numbers (15 in theory). Abroad without the 0."
+
+[[format]]
+id = "at.phone"
+what = "Phone number, as written in the country"
+valid = ["0664 123456", "01 234567890", "0316 123456", "05572 12345"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +43. Lengths vary, and there is no fixed grouping. Abroad without the 0."
+
+[[format]]
+id = "ch.phone"
+what = "Phone number, as written in the country"
+valid = ["078 123 45 67", "021 234 56 78"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +41. Mobile numbers begin with 074–079. Abroad without the 0."
+
+[[format]]
+id = "fr.phone"
+what = "Phone number, as written in the country"
+valid = ["06 12 34 56 78", "01 23 45 67 89"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +33. Mobile numbers begin with 06 and 07. Abroad without the 0."
+
+[[format]]
+id = "be.phone"
+what = "Phone number, as written in the country"
+valid = ["0470 12 34 56", "012 34 56 78", "02 345 67 89"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +32. Abroad without the 0."
+
+[[format]]
+id = "nl.phone"
+what = "Phone number, as written in the country"
+valid = ["06 12345678", "010 123 4567", "0111 123 456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +31. Abroad without the 0."
+
+[[format]]
+id = "es.phone"
+what = "Phone number, as written in the country"
+valid = ["612 34 56 78", "810 12 34 56", "912 345 678"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +34. Mobile numbers begin with 6 and 7. The second grouping is common, too, but not in the metadata."
+
+[[format]]
+id = "it.phone"
+what = "Phone number, as written in the country"
+valid = ["312 345 6789", "02 1234 5678", "051 123 4567", "0461 123456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +39. Lengths of landlines vary. The 0 in front stays, also abroad."
+
+[[format]]
+id = "mx.phone"
+what = "Phone number, as written in the country"
+valid = ["55 1234 5678", "222 123 4567"]
+since = "2019-08"
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +52. 10 digits everywhere since 2019, without 01, 044 and 045, and without a 1 after +52. 2 digits in front for Mexico City (55, 56), Guadalajara (33) and Monterrey (81), 3 for others."
+
+[[format]]
+id = "ar.phone"
+what = "Phone number, as written in the country"
+valid = ["011 15-2345-6789", "0221 15-234-5678", "02954 15-42-5131", "011 2345-6789", "0221 423-4567", "02954 42-5131"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +54. Mobile numbers have 15 within the country, and from abroad a 9 after +54 instead (+54 9 11 2345-6789)."
+
+[[format]]
+id = "co.phone"
+what = "Phone number, as written in the country"
+valid = ["321 1234567", "(601) 2345678"]
+since = "2021-09"
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +57. All have 10 digits since September 2021: landlines begin with 60 and the region."
+
+[[format]]
+id = "cl.phone"
+what = "Phone number, as written in the country"
+valid = ["9 6123 4567", "(2) 2123 4567", "(32) 212 3456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +56. All have 9 digits."
+
+[[format]]
+id = "pl.phone"
+what = "Phone number, as written in the country"
+valid = ["512 345 678", "12 345 67 89"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +48. Mobile and landline have 9 digits, without a 0 in front."
+
+[[format]]
+id = "se.phone"
+what = "Phone number, as written in the country"
+valid = ["070-123 45 67", "073-123 45 67", "08-123 456 78", "08-123 45 67", "08-12 34 56", "031-123 45 67", "031-12 34 56", "0140-123 45", "0303-12 34 56"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +46. Areas have 2 to 4 digits with the 0. Abroad without the 0."
+
+[[format]]
+id = "ru.phone"
+what = "Phone number, as written in the country"
+valid = ["8 (912) 345-67-89", "8 (301) 123-45-67"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +7. Mobile and landline are the same. Abroad +7 instead of the 8."
+
+[[format]]
+id = "ua.phone"
+what = "Phone number, as written in the country"
+valid = ["050 123 4567", "03112 34567", "0412 123 456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +380. Abroad without the 0, so +380 50 123 4567."
+
+[[format]]
+id = "tr.phone"
+what = "Phone number, as written in the country"
+valid = ["0501 234 56 78", "(0212) 345 67 89"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +90. Abroad without the 0."
+
+[[format]]
+id = "il.phone"
+what = "Phone number, as written in the country"
+valid = ["050-234-5678", "02-123-4567", "072-234-5678"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +972. Abroad without the 0. Written from left to right, also in Hebrew."
+
+[[format]]
+id = "sa.phone"
+what = "Phone number, as written in the country"
+valid = ["051 234 5678", "011 234 5678"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +966. Abroad without the 0. Accept ٠–٩, too."
+
+[[format]]
+id = "eg.phone"
+what = "Phone number, as written in the country"
+valid = ["010 01234567", "02 34567890", "040 1234567"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +20. Mobile numbers begin with 010, 011, 012 and 015. Abroad without the 0. Accept ٠–٩, too."
+
+[[format]]
+id = "ae.phone"
+what = "Phone number, as written in the country"
+valid = ["050 123 4567", "02 234 5678"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +971. Abroad without the 0. Accept ٠–٩, too."
+
+[[format]]
+id = "ir.phone"
+what = "Phone number, as written in the country"
+valid = ["0912 345 6789", "021 2345 6789"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +98. Abroad without the 0. Accept ۰–۹ and ٠–٩, too."
+
+[[format]]
+id = "id.phone"
+what = "Phone number, as written in the country"
+valid = ["0812-3456-7890", "0812-3456-789", "0812-3456-78901", "0812-345-678", "(021) 8350123", "(0251) 1234567"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +62. Mobile numbers have 9 to 12 digits after the 0. Abroad without the 0."
+
+[[format]]
+id = "jp.phone"
+what = "Phone number, as written in the country"
+valid = ["090-1234-5678", "060-1234-5678", "03-1234-5678", "045-123-4567", "0467-12-3456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +81. Mobile numbers begin with 090, 080, 070, and also 060. Abroad without the 0."
+
+[[format]]
+id = "kr.phone"
+what = "Phone number, as written in the country"
+valid = ["010-2000-0000", "02-212-3456", "02-2123-4567", "031-212-3456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +82. Abroad without the 0."
+
+[[format]]
+id = "cn.phone"
+what = "Phone number, as written in the country"
+valid = ["131 2345 6789", "010 1234 5678", "0755 1234 5678", "0310 123 4567"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +86. Areas have 3 or 4 digits with the 0. Abroad without the 0."
+
+[[format]]
+id = "tw.phone"
+what = "Phone number, as written in the country"
+valid = ["0912 345 678", "02 2123 4567", "03 245 1643", "037 123 456", "049 212 3456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +886. People also write 0912-345-678 and (02) 2123-4567. Abroad without the 0."
+
+[[format]]
+id = "hk.phone"
+what = "Phone number, as written in the country"
+valid = ["5123 4567", "2123 4567"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +852. Mobile and landline are the same."
+
+[[format]]
+id = "th.phone"
+what = "Phone number, as written in the country"
+valid = ["081 234 5678", "02 123 4567", "053 123 456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +66. People also write dashes instead of spaces. Abroad without the 0."
+
+[[format]]
+id = "vn.phone"
+what = "Phone number, as written in the country"
+valid = ["0912 345 678", "024 3123 4567", "0210 1234 567"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +84. Mobile numbers have 10 digits since 2018. Abroad without the 0."
+
+[[format]]
+id = "mn.phone"
+what = "Phone number, as written in the country"
+valid = ["8812 3456", "5312 3456"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +976. Areas follow the metadata; landlines in the provinces also have longer numbers that begin with 01 and 02."
+
+[[format]]
+id = "ie.phone"
+what = "Phone number, as written in the country"
+valid = ["085 012 3456", "(01) 234 5678", "(021) 234 5678", "(022) 12345", "(051) 234 567"]
+source = "https://github.com/google/libphonenumber/blob/v9.0.46/resources/PhoneNumberMetadata.xml"
+read = "ok"
+note = "Calling code +353. Abroad without the 0."
+
+[[format]]
+id = "ipv4"
+what = "Address of a device in a network"
+valid = ["192.0.2.1", "198.51.100.255"]
+invalid = ["192.0.2.256", "192.0.2.01"]
+source = "https://www.rfc-editor.org/rfc/rfc1123.html"
+read = "ok"
+note = "RFC 791 has no text form; RFC 1123, section 2.1, has “dotted decimal”. No leading zeros, as some programs read those as octal. 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 are for examples (RFC 5737)."
+
+[[format]]
+id = "ipv4-cidr"
+what = "Range of addresses"
+valid = ["192.0.2.0/24", "198.51.100.128/25"]
+invalid = ["192.0.2.0/33"]
+source = "https://www.rfc-editor.org/rfc/rfc4632.html"
+read = "ok"
+note = "RFC 4632 replaced RFC 1519. That bits after the prefix are 0 is only needed for a network, not for the address of an interface, so warn instead of refusing."
+
+[[format]]
+id = "ipv6"
+what = "Address of a device in a network"
+valid = ["2001:db8::1", "2001:DB8:0:0:8:800:200C:417A", "::", "::ffff:192.0.2.1", "3fff::1"]
+invalid = ["2001:db8::1::2", "2001:db8:1:2:3:4:5", "2001:db8::12345"]
+since = "2024-08"
+source = "https://www.rfc-editor.org/rfc/rfc4291.html"
+read = "ok"
+note = "All text forms of RFC 4291, section 2.2, which is still the current one. Write it as in ipv6-canonical once it is complete. 3fff::/20 is for examples, too, since August 2024 (RFC 9637), next to 2001:db8::/32."
+
+[[format]]
+id = "ipv6-canonical"
+what = "The one way to write an IPv6 address"
+valid = ["2001:db8::1", "2001:db8:0:1:1:1:1:1", "2001:db8::1:0:0:1"]
+invalid = ["2001:db8:0:0:0::1", "2001:0db8::1", "2001:db8::1:1:1:1:1"]
+source = "https://www.rfc-editor.org/rfc/rfc5952.html"
+read = "ok"
+note = "RFC 5952 still has no successor."
+
+[[format]]
+id = "ipv6-zone"
+what = "Link-local address with a network interface"
+valid = ["fe80::1234%eth0", "fe80::1%1"]
+invalid = ["fe80::1::2%eth0"]
+since = "2025-08"
+source = "https://www.rfc-editor.org/rfc/rfc4007.html"
+read = "ok"
+note = "RFC 4007, section 11. RFC 9844 (August 2025) says how programs should let people enter zones, and made RFC 6874 obsolete, so a zone in a URL (http://[fe80::1%25eth0]/) is no longer a standard, and browsers refuse it. 32 characters is our limit; an interface of Linux has 15 at most."
+
+[[format]]
+id = "ipv6-cidr"
+what = "Range of addresses"
+valid = ["2001:db8::/32", "3fff::/20"]
+invalid = ["2001:db8::/129"]
+source = "https://www.rfc-editor.org/rfc/rfc4291.html"
+read = "ok"
+note = "RFC 4291, section 2.3."
+
+[[format]]
+id = "mac"
+what = "Hardware address of a network interface (EUI-48)"
+valid = ["00:00:5E:00:53:01", "00-00-5E-00-53-01", "0000.5e00.5301"]
+since = "2024-04"
+source = "https://www.rfc-editor.org/rfc/rfc9542.html"
+read = "ok"
+note = "IEEE 802 writes dashes and capital letters, Linux and macOS colons and small ones, Cisco three groups with dots. RFC 9542 (April 2024) replaced RFC 7042; 00-00-5E-00-53-00 to -FF are for examples."
+
+[[format]]
+id = "eui64"
+what = "Hardware address with 64 bits"
+valid = ["02-00-5E-10-00-00-00-01", "02:00:5e:10:00:00:00:01", "0200.5e10.0000.0001"]
+source = "https://www.rfc-editor.org/rfc/rfc9542.html"
+read = "ok"
+note = "As for Zigbee, Thread, FireWire and InfiniBand."
+
+[[format]]
+id = "port"
+what = "Number of a service on a computer"
+valid = ["443", "49152"]
+invalid = ["65536", "0"]
+source = "https://www.rfc-editor.org/rfc/rfc6335.html"
+read = "ok"
+note = "1–1023 are system ports, 1024–49151 user ports, 49152–65535 dynamic ones. 0 is reserved."
+
+[[format]]
+id = "hostname"
+what = "Name of a computer or domain"
+valid = ["www.example.com", "bücher.example", "xn--bcher-kva.example", "localhost", "3com.example"]
+invalid = ["-a.example", "a..example", "my_host.example", "192.0.2.300"]
+source = "https://www.rfc-editor.org/rfc/rfc1123.html"
+read = "ok"
+note = "RFC 1123, section 2.1, and IDNA 2008 (RFC 5890 to 5894) for other scripts; browsers use UTS #46 to turn what people type into that. Underscores are allowed in DNS, but not in host names."
+
+[[format]]
+id = "email"
+what = "Address for email"
+valid = ["john.q.public@example.com", "user+tag@sub.example.org", "josé@bücher.example", "\"john smith\"@example.com", "postmaster@[192.0.2.1]", "postmaster@[IPv6:2001:db8::1]"]
+invalid = ["a..b@example.com", ".a@example.com", "a@-example.com"]
+source = "https://www.rfc-editor.org/rfc/rfc5321.html"
+read = "ok"
+note = "RFC 5321 and 5322 are still the current ones: their successors (draft-ietf-emailcore-rfc5321bis and -rfc5322bis) were approved, but were still in the queue of the RFC Editor in December 2026. RFC 6531 allows other scripts before the @. Only a message can tell whether an address exists, so be lenient, never change the part before the @, and only warn about quotes and addresses in brackets."
+
+[[format]]
+id = "url"
+what = "Address of a page or file"
+valid = ["https://example.com/", "https://[2001:db8::1]:8443/path?q=1#top", "mailto:a@example.com", "file:///tmp/a.txt", "https://bücher.example/ä"]
+invalid = ["https://example.com:99999/", "https:///path", "//example.com/", "https://[::1/"]
+source = "https://url.spec.whatwg.org/"
+read = "ok"
+note = "The WHATWG standard, which changes all the time and replaces RFC 3986 for browsers. The check is for what people should write (a “valid URL string”), and refuses user names, as the standard does; the parser takes much more. Offer https:// if there is no scheme. 2048 is our limit."
+
+[[format]]
+id = "uuid"
+what = "Unique identifier"
+valid = ["f81d4fae-7dec-11d0-a765-00a0c91e6bf6", "017F22E2-79B0-7CC3-98C4-DC0C0C07398F", "919108f7-52d1-4320-9bac-f847db4148a8"]
+since = "2024-05"
+source = "https://www.rfc-editor.org/rfc/rfc9562.html"
+read = "ok"
+note = "RFC 9562 (May 2024) replaced RFC 4122, and added versions 6, 7 and 8, and the Max UUID. Read both cases, write small letters. The version is the first digit of the third group; do not refuse unknown ones."
+
+[[format]]
+id = "semver"
+what = "Semantic version of a program"
+valid = ["1.0.0", "1.0.0-alpha.1", "1.0.0-beta+exp.sha.5114f85", "1.0.0+20130313144700"]
+invalid = ["1.01.0", "1.0.0-01", "1.0.0-a..b"]
+source = "https://semver.org/spec/v2.0.0.html"
+read = "ok"
+note = "Still version 2.0.0 of the specification. A “v” in front is not part of it."
+
+[[format]]
+id = "hex-color"
+what = "Color as red, green and blue"
+valid = ["#3366FF", "#36f", "#3366ff80", "#36f8"]
+source = "https://www.w3.org/TR/css-color-4/"
+read = "ok"
+note = "CSS Color 4: with 4 and 8 digits, the last part is the opacity."
+
+[[format]]
+id = "asn"
+what = "Number of a network in the internet (BGP)"
+valid = ["AS64496", "65551", "1.10"]
+invalid = ["AS4294967296", "1.65536"]
+source = "https://www.rfc-editor.org/rfc/rfc5396.html"
+read = "ok"
+note = "“asplain” is the standard form, without a prefix; AS in front is only how people write it, and 1.10 (“asdot”, 65546) is from older routers. 64496–64511 and 65536–65551 are for examples (RFC 5398)."
+
+[[format]]
+id = "imei"
+what = "Number of a phone"
+valid = ["260531793113837", "49-015420-323751-8"]
+invalid = ["260531793113838"]
+source = "https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/18.08.00_60/ts_123003v180800p.pdf"
+read = "ok"
+note = "3GPP TS 23.003, section 6.2 and annex B, whose example is the first one. 8 digits for the model (TAC), 6 for the device, 1 check digit. The IMEISV has 16 digits without a check digit. The page of the GSMA could not be opened (403)."
+
+[[format]]
+id = "iccid"
+what = "Number of a SIM card or eSIM profile"
+valid = ["8949 0000 0000 0000 018", "89010000000000000128"]
+invalid = ["8949 0000 0000 0000 019"]
+since = "2025-09"
+source = "https://en.wikipedia.org/wiki/SIM_card"
+read = "secondary"
+note = "ITU-T E.118 has a new edition of September 2025, which could only be seen in the list of the ITU, not read. Up to 19 digits with a check digit (Luhn); many cards have 20, for some of which the check digit does not fit, so only warn. Begins with 89 and the calling code. Examples are computed."
+
+[[format]]
+id = "card"
+what = "Number of a payment card, of any brand"
+valid = ["4111 1111 1111 1111", "3782 822463 10005", "3056 930902 5904"]
+invalid = ["4111 1111 1111 1112"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "ISO/IEC 7812-1:2017, which is not free and was not read. The brand follows from `prefixes` of the card.* formats, where the longest one that fits wins; change the grouping once it is known. Since the edition of 2017, the first 8 digits say who issued it, instead of 6. Numbers are test numbers of payment providers or computed. Show only the last 4 digits once it is entered."
+
+[[format]]
+id = "card.visa"
+what = "Number of a payment card"
+valid = ["4111 1111 1111 1111", "4000 0000 0000 0000 006", "4222 222 222 222"]
+invalid = ["4111 1111 1111 1112"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "13 digits are no longer issued."
+
+[[format]]
+id = "card.mastercard"
+what = "Number of a payment card"
+valid = ["5555 5555 5555 4444", "2223 0031 2200 3222"]
+invalid = ["5555 5555 5555 4445"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "The range that begins with 2 is in use since 2017."
+
+[[format]]
+id = "card.amex"
+what = "Number of a payment card"
+valid = ["3782 822463 10005", "3714 496353 98431"]
+invalid = ["3782 822463 10006"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+
+[[format]]
+id = "card.discover"
+what = "Number of a payment card"
+valid = ["6011 1111 1111 1117", "6011 0009 9013 9424"]
+invalid = ["6011 1111 1111 1118"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "622126–622925 are cards of UnionPay that Discover accepts."
+
+[[format]]
+id = "card.jcb"
+what = "Number of a payment card"
+valid = ["3530 1113 3330 0000", "3566 0020 2036 0505"]
+invalid = ["3530 1113 3330 0001"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+
+[[format]]
+id = "card.unionpay"
+what = "Number of a payment card"
+valid = ["6200 0000 0000 0005", "6200 0000 0000 0000 000", "8100 0000 0000 0002"]
+invalid = ["6200 0000 0000 0006"]
+source = "https://github.com/braintree/credit-card-type/blob/main/src/lib/card-types.ts"
+read = "secondary"
+note = "Ranges that begin with 81 are from the library of Braintree, and not in Wikipedia."
+
+[[format]]
+id = "card.diners"
+what = "Number of a payment card"
+valid = ["3056 930902 5904", "3852 000002 3237", "3000 0000 0000 0004", "3600 0000 0000 0000 004"]
+invalid = ["3056 930902 5905"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+
+[[format]]
+id = "card.maestro"
+what = "Number of a payment card"
+valid = ["6759 6498 2643 8453", "5018 0000 0009", "6761 0000 0000 0000 001"]
+invalid = ["6759 6498 2643 8454"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "No new cards since July 2023; Mastercard replaces them with Debit Mastercard. That is from memory, not from a source that was read. Those out there are valid until they expire."
+
+[[format]]
+id = "card.elo"
+what = "Number of a payment card"
+valid = ["6362 9700 0045 7013", "6500 3100 0000 0005"]
+invalid = ["6362 9700 0045 7014"]
+source = "https://github.com/braintree/credit-card-type/blob/main/src/lib/card-types.ts"
+read = "secondary"
+note = "The ranges are from the library of Braintree; Elo does not publish them where we could read them. They are inside those of Visa, Discover and others, so look for Elo first."
+
+[[format]]
+id = "card.hipercard"
+what = "Number of a payment card"
+valid = ["6062 8288 8866 6688", "6062 8200 0000 0003"]
+invalid = ["6062 8288 8866 6689"]
+source = "https://github.com/braintree/credit-card-type/blob/main/src/lib/card-types.ts"
+read = "secondary"
+note = "Issued by Itaú in Brazil. Hiper is another brand of it (637095, 637568, 637599, 637609, 637612)."
+
+[[format]]
+id = "card.mir"
+what = "Number of a payment card"
+valid = ["2200 0000 0000 0004", "2200 0000 0000 0000 004"]
+invalid = ["2200 0000 0000 0005"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+
+[[format]]
+id = "card.rupay"
+what = "Number of a payment card"
+valid = ["6081 0000 0000 0009", "8200 0000 0000 0001"]
+invalid = ["6081 0000 0000 0000"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "353 and 356 are shared with JCB, 60 and 65 with Discover."
+
+[[format]]
+id = "card.troy"
+what = "Number of a payment card"
+valid = ["9792 0000 0000 0003", "6500 8200 0000 0003"]
+invalid = ["9792 0000 0000 0004"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "Cards with 65 are shared with Discover. Braintree lists which ones."
+
+[[format]]
+id = "card.expiry"
+what = "Month and year until which a card is valid"
+valid = ["12/30", "01/2031"]
+invalid = ["13/30", "00/30"]
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+read = "secondary"
+note = "Valid until the last day of that month. ISO/IEC 7813 writes it the other way round on the magnetic stripe, but people read MM/YY on the card. Turn 1/30 into 01/30, and 2031 into 31."
+
+[[format]]
+id = "card.cvc"
+what = "Three or four digits on a card"
+valid = ["123", "1234"]
+source = "https://en.wikipedia.org/wiki/Card_security_code"
+read = "secondary"
+note = "4 digits for American Express, on the front; 3 for all others. Never keep it."
+
+[[format]]
+id = "iban"
+what = "International number of a bank account"
+valid = ["DE89 3704 0044 0532 0130 00", "GB29 NWBK 6016 1331 9268 19", "FR14 2004 1010 0505 0001 3M02 606", "BR18 0036 0305 0000 1000 9795 493C 1", "NO93 8601 1117 947", "MT84 MALT 0110 0001 2345 MTLC AST0 01S"]
+invalid = ["DE88 3704 0044 0532 0130 00", "GB29 NWBK 6016 1331 9268 1A"]
+since = "2026-08"
+source = "https://github.com/mdomke/schwifty"
+read = "secondary"
+note = "Country, 2 check digits, and what [iban] has for the country; there is one mask for each length. Choose it by the country as soon as that is typed. Newest release of the registry is 103 (September 2026). Examples are those of the registry. Brazil has letters in the bank and branch since August 2026, as its new numbers of companies have letters. The site of SWIFT could not be opened (403), so this is from libraries that read the registry."
+
+[[format]]
+id = "bic"
+what = "Code of a bank"
+valid = ["DEUTDEFF", "DEUTDEFF500", "NEDSZAJJXXX"]
+invalid = ["DEUTXXFF"]
+source = "https://en.wikipedia.org/wiki/ISO_9362"
+read = "secondary"
+note = "ISO 9362:2022, which is not free and was not read. 4 for the institution, 2 for the country, 2 for the place, and 3 for the branch, where XXX or nothing is the head office. The standard allows digits in the first four, SWIFT only issues letters there."
+
+[[format]]
+id = "sepa-creditor"
+what = "Number of who collects SEPA direct debits"
+valid = ["MT50ZZZ670169305T", "DE98ZZZ09999999999", "AT61ZZZ01234567890", "ES58ZZZ12345678Z"]
+invalid = ["MT51ZZZ670169305T", "DE97ZZZ12345678901"]
+since = "2025-10"
+source = "https://www.oenb.at/dam/jcr:5193cd07-f090-4378-abcd-06d97c700ab2/EPC262-08-v12-0-Creditor-Identifier-Overview.pdf"
+read = "ok"
+note = "EPC262-08, version 12.0 of 5 October 2025, which lists how long it is in each country: Germany 18, France and Portugal 13, Italy 23, Netherlands 19, Spain 16. The business code (ZZZ if there is none) is not part of the check digits. In Germany, it is called Gläubiger-Identifikationsnummer. Examples of that document have no real check digits, except for Malta, so the others are computed."
+
+[[format]]
+id = "br.boleto"
+what = "Line of a bank slip (boleto)"
+valid = ["00190.00009 00000.000000 00000.000018 7 10000000012345", "03399.02827 03566.612457 78000.001012 1 15000000000000"]
+invalid = ["00190.00009 00000.000000 00000.000018 7 10000000012346"]
+since = "2025-02"
+source = "https://cms.santander.com.br/sites/WPS/documentos/arq-cobranca-barras-port-jul22/25-05-06_134319_codigo-de+barras-santander-abril-2025-v36-ptbr.pdf"
+read = "ok"
+note = "47 digits: bank, 9 for reais, a field of the bank, check digit, due date and amount. The due date began again at 1000 on 22 February 2025, so a factor can stand for two dates: days since 7 October 1997, or 1000 for 22 February 2025. Examples are computed."
+
+[[format]]
+id = "br.collection-slip"
+what = "Line of a bill for taxes, water, power or phone"
+valid = ["83680000001-7 23450000111-5 11111111111-3 11111111111-3", "85800000001-1 23450000111-9 11111111111-2 11111111111-2"]
+invalid = ["83680000001-7 23450000111-5 11111111111-3 11111111111-4"]
+since = "2026-06"
+source = "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2026.pdf"
+read = "ok"
+note = "48 digits, the first is 8. Version 8 of the layout by Febraban, of 11 May 2026 and valid from 1 June 2026, stays with digits only, so a CNPJ with letters cannot be in it. Examples are computed."
+
+[[format]]
+id = "br.pix-key"
+what = "Random Pix key"
+valid = ["123e4567-e89b-12d3-a456-426655440000", "919108f7-52d1-4320-9bac-f847db4148a8"]
+source = "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/API-DICT.html"
+read = "ok"
+note = "Called EVP by the central bank: a UUID in small letters. Other keys are a CPF, a CNPJ (with letters, too), an email address of up to 77 characters in small letters, or a phone number such as +5510998765432."
+
+[[format]]
+id = "isbn-13"
+what = "Number of a book"
+valid = ["978-3-16-148410-0", "9780306406157"]
+invalid = ["978-3-16-148410-1"]
+source = "https://www.isbn-international.org/content/what-isbn/10"
+read = "ok"
+note = "ISO 2108, 13 digits since 2007. Where the dashes are follows from ranges that the International ISBN Agency publishes, so keep those that someone types, and let people leave them out. 979-8 is for the United States, 979-10 for France, and 979-0 is for music (ISMN)."
+
+[[format]]
+id = "isbn-10"
+what = "Number of a book from before 2007"
+valid = ["0-306-40615-2", "3-16-148410-X", "0306406152"]
+invalid = ["0-306-40615-3"]
+source = "https://en.wikipedia.org/wiki/ISBN"
+read = "unread"
+note = "No longer given since January 2007, but on older books. 978 in front and a new check digit make an ISBN-13 of it. No page with the calculation could be opened (Wikipedia: 429); the text is well known, and fits the examples."
+
+[[format]]
+id = "issn"
+what = "Number of a magazine or series"
+valid = ["0378-5955", "2434-561X"]
+invalid = ["0378-5954"]
+source = "https://en.wikipedia.org/wiki/ISSN"
+read = "secondary"
+note = "ISO 3297."
+
+[[format]]
+id = "ean-13"
+what = "Barcode number of a product (GTIN-13)"
+valid = ["4006381333931", "5901234123457"]
+invalid = ["4006381333932"]
+source = "https://ref.gs1.org/standards/genspecs/"
+read = "ok"
+note = "GS1 General Specifications, release 26.0 (January 2026), section 7.9.1. Those that begin with 2 are for use inside a shop."
+
+[[format]]
+id = "ean-8"
+what = "Short barcode number of a product (GTIN-8)"
+valid = ["9638 5074", "73513537"]
+invalid = ["9638 5075"]
+source = "https://ref.gs1.org/standards/genspecs/"
+read = "ok"
+
+[[format]]
+id = "upc-a"
+what = "Barcode number of a product in North America (GTIN-12)"
+valid = ["0 36000 29145 2", "036000291452"]
+invalid = ["0 36000 29145 3"]
+source = "https://ref.gs1.org/standards/genspecs/"
+read = "ok"
+note = "With a 0 in front, it is an EAN-13."
+
+[[format]]
+id = "gtin-14"
+what = "Number of a box of products"
+valid = ["14006381333938", "1 00 36000 29145 9"]
+invalid = ["14006381333939"]
+source = "https://ref.gs1.org/standards/genspecs/"
+read = "ok"
+note = "The first digit says how many are in it (1–8, and 9 for an amount that varies). Examples are computed from those of EAN-13 and UPC-A."
+
+[[format]]
+id = "vin"
+what = "Number of a vehicle"
+valid = ["1G4AH59H45G118341", "1M8GDM9AXKP042788", "11111111111111111"]
+invalid = ["1G4AH59H55G118341"]
+source = "https://www.law.cornell.edu/cfr/text/49/565.15"
+read = "ok"
+note = "ISO 3779 (not read): 17 characters without I, O and Q. The check digit at position 9 is required in North America and China, but manufacturers in Europe often have any letter there, so only warn. The first example is the one of 49 CFR 565.15. Cars from before 1981 have shorter ones."
+
+[[format]]
+id = "lei"
+what = "Identifier of a company in financial markets"
+valid = ["54930084UKLVMY22DS16", "000000EXAMPLE1234516", "0000 00EX AMPL E123 4516"]
+invalid = ["54930084UKLVMY22DS17"]
+source = "https://en.wikipedia.org/wiki/Legal_Entity_Identifier"
+read = "secondary"
+note = "ISO 17442: 4 characters for who issued it, 14 for the company, 2 check digits. The page of the GLEIF opens, but does not explain the check digits. The first example is of a company, the others are computed."
+
+[[format]]
+id = "date"
+what = "Date, as in ISO 8601"
+valid = ["2024-02-29", "19850412"]
+invalid = ["2023-02-29", "2024-13-01"]
+source = "https://www.rfc-editor.org/rfc/rfc3339.html"
+read = "ok"
+note = "Year, month, day. ISO 8601-1:2019 with amendment 1 of 2022 is not free and was not read, but the profile of it in RFC 3339 was. For people, use the order of their region."
+
+[[format]]
+id = "time"
+what = "Time of day, as in ISO 8601"
+valid = ["23:20", "23:20:50", "23:20:50.52", "16:39:57-08:00", "23:20:50Z", "24:00:00"]
+invalid = ["25:00", "23:60:00", "24:00:01"]
+since = "2022-10"
+source = "https://www.rfc-editor.org/rfc/rfc3339.html"
+read = "ok"
+note = "24:00:00 as the end of a day is allowed again in ISO 8601 since amendment 1 of October 2022 (says Wikipedia), but not in RFC 3339."
+
+[[format]]
+id = "date-time"
+what = "Date and time, as in ISO 8601"
+valid = ["1985-04-12T23:20:50.52Z", "1996-12-19T16:39:57-08:00", "1990-12-31T23:59:60Z", "1985-04-12T23:20"]
+invalid = ["1985-02-30T23:20:50Z", "1985-04-12T25:20:50Z"]
+source = "https://www.rfc-editor.org/rfc/rfc3339.html"
+read = "ok"
+note = "RFC 3339 needs an offset or Z, ISO 8601 does not. RFC 9557 (April 2024) updates RFC 3339: a time zone can follow in brackets, such as 2022-07-08T00:14:07+01:00[Europe/Paris]."
+
+[[format]]
+id = "coordinates"
+what = "Latitude and longitude of a place"
+valid = ["48.2010, 16.3695", "37.786971, -122.399677", "40°26′46″N 79°58′56″W"]
+invalid = ["91.0, 16.3695", "48.2010, 181.0", "40°61′46″N 79°58′56″W"]
+source = "https://www.rfc-editor.org/rfc/rfc5870.html"
+read = "ok"
+note = "Degrees of WGS 84, latitude first, as in RFC 5870 (geo:48.2010,16.3695). The form with minutes is from ISO 6709, annex D, as Wikipedia has it. Always a point for the decimals, as a comma is between the two. 6 decimals are 10 cm."
+
+[[check]]
+name = "br-cpf"
+text = "11 digits. First check digit (the 10th): multiply digits 1-9 by 10,9,8,7,6,5,4,3,2, add up, r = sum mod 11; the digit is 0 if r < 2, or else 11 - r. Second (the 11th): the same with digits 1-10 and the weights 11,10,9,8,7,6,5,4,3,2. Additionally refuse 11 equal digits. (No official text with the steps could be opened; they are from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "br-cnpj"
+text = "14 characters. The value of each is its ASCII code minus 48: 0-9 are 0-9, A = 17, B = 18 ... Z = 42. First check digit (the 13th): multiply characters 1-12 by 5,4,3,2,9,8,7,6,5,4,3,2, add up, r = sum mod 11; the digit is 0 if r < 2, or else 11 - r. Second (the 14th): the same with characters 1-13 and the weights 6,5,4,3,2,9,8,7,6,5,4,3,2. The last two characters have to be digits."
+source = "https://serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf"
+
+[[check]]
+name = "pt-nif"
+text = "Leave out PT at the start. 9 digits, the first isn't 0. Multiply digits 1-8 by 9,8,7,6,5,4,3,2, add up, c = 11 - (sum mod 11); the last digit is c, or 0 if c is 10 or 11."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "gb-vat"
+text = "Leave out GB or XI. GD with 3 digits below 500, or HA with 3 digits from 500, are valid as they are. Otherwise 9 digits, or 12, of which the last three are a branch (not 000) and aren't checked. Multiply digits 1-7 by 8,7,6,5,4,3,2, add up, and add digits 8-9 as one number. Valid if that sum, or that sum plus 55, is divisible by 97."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "gb-utr"
+text = "10 digits, and the first one is the check digit. Multiply digits 2-10 by 6,7,8,9,10,5,4,3,2, add up, r = sum mod 11; the first digit has to be the character at position r (from 0) of 21987654321. (No official text could be found; from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "ca-sin"
+text = "Luhn over all 9 digits: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10."
+source = "https://en.wikipedia.org/wiki/Social_insurance_number"
+
+[[check]]
+name = "ca-bn"
+text = "Only the first 9 digits count, not an account such as RT0001. Luhn: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10."
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "au-tfn"
+text = "Multiply the 9 digits by 1,4,3,7,5,8,6,9,10 and add up. Valid if the sum is divisible by 11. Accept numbers with 8 digits without a check. (The ATO doesn't publish the steps; from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "au-abn"
+text = "11 digits. Subtract 1 from the first digit, multiply the digits by 10,1,3,5,7,9,11,13,15,17,19 and add up. Valid if the sum is divisible by 89."
+source = "https://abr.business.gov.au/Help/AbnFormat"
+
+[[check]]
+name = "au-acn"
+text = "Multiply digits 1-8 by 8,7,6,5,4,3,2,1, add up, r = sum mod 10. The 9th digit is 10 - r, or 0 if r is 0."
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "in-aadhaar"
+text = "Verhoeff over all 12 digits; the first one isn't 0 or 1. c = 0. Go through the digits from the right, i = 0,1,2...: apply the permutation 0->1 1->5 2->7 3->6 4->2 5->8 6->3 7->0 8->9 9->4 to the digit (i mod 8) times, giving b, and set c = d(c,b). Here d is the product in the dihedral group D5: for a<5,b<5 (a+b) mod 5; for a<5,b>=5 ((a+b-5) mod 5)+5; for a>=5,b<5 ((a-5-b) mod 5)+5; for a>=5,b>=5 (a-b) mod 5. Valid if c is 0 in the end."
+source = "https://en.wikipedia.org/wiki/Aadhaar"
+
+[[check]]
+name = "in-gstin"
+text = "15 characters, with the values 0-9 = 0-9, A = 10 ... Z = 35. Multiply characters 1-14 by 1,2,1,2... For each product p, add floor(p / 36) + (p mod 36). The last character has the value (36 - (sum mod 36)) mod 36."
+source = "https://lookuptax.com/docs/tax-identification-number/india-tax-id-guide"
+
+[[check]]
+name = "de-idnr"
+text = "11 digits, the first isn't 0. Product method of ISO 7064 mod 11,10: p = 10. For each digit but the last: m = (digit + p) mod 10, or 10 if that is 0; p = (2 * m) mod 11. The last digit is 11 - p, or 0 if that is 10. Additionally, exactly one digit occurs twice or three times among the first ten, and all others at most once. (The steps are from python-stdnum; the OECD sheet only says that the last one is a check digit.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "de-ustid"
+text = "Leave out DE. 9 digits, the first isn't 0. Product method of ISO 7064 mod 11,10: p = 10. For each digit but the last: m = (digit + p) mod 10, or 10 if that is 0; p = (2 * m) mod 11. The last digit is 11 - p, or 0 if that is 10."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "at-svnr"
+text = "10 digits; the first isn't 0, and the 4th is the check digit. Multiply digits 1-3 by 3,7,9 and digits 5-10 by 5,8,4,2,1,6, and add up. The 4th digit is the sum mod 11. If that is 10, the number isn't issued."
+source = "https://www.sozialversicherung.at/cdscontent/?contentid=10007.820902&portal=svportal"
+
+[[check]]
+name = "at-steuernummer"
+text = "9 digits. Double digits 2, 4, 6 and 8, and add the two digits of each result; add digits 1, 3, 5 and 7. The 9th digit is (10 - (sum mod 10)) mod 10. (From python-stdnum, no official text was found.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "at-uid"
+text = "Leave out AT and U. 8 digits. Double digits 2, 4 and 6, and add the two digits of each result; add digits 1, 3, 5 and 7, and 4. The 8th digit is (10 - (sum mod 10)) mod 10."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "ch-ahv"
+text = "13 digits that start with 756, as in EAN-13: multiply digits 1-12 by 1,3,1,3..., add up; the last digit is (10 - (sum mod 10)) mod 10. (The steps are from python-stdnum, the OECD sheet only says that the last one is a check digit.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "ch-uid"
+text = "Leave out CHE, and MWST, TVA or IVA. 9 digits. Multiply digits 1-8 by 5,4,3,2,7,6,5,4, add up, c = 11 - (sum mod 11). The last digit is c, or 0 if c is 11. If c is 10, the number isn't issued. (The OECD sheet says modulo 11, the weights are from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "fr-nir"
+text = "15 characters. Replace 2A at positions 6-7 by 19, and 2B by 18. Take characters 1-13 as one number: the last two digits are 97 - (number mod 97)."
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "fr-spi"
+text = "13 digits, the first is 0-3. The first ten as one number mod 511 are the last three digits. (No official text could be opened; from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "fr-siren"
+text = "Luhn over all 9 digits: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10."
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "fr-siret"
+text = "14 digits. The first 9 have to satisfy Luhn, and all 14 as well. Luhn: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10. Exception for La Poste (the first 9 are 356000000): there, the plain sum of all 14 digits may be divisible by 5 instead."
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "fr-tva"
+text = "Leave out FR. Two characters and a SIREN of 9 digits, which has to satisfy Luhn. If the two are digits, they are (12 + 3 * (SIREN mod 97)) mod 97, with a zero in front if needed. If there is a letter (I and O aren't used), accept it without a check."
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "be-nrn"
+text = "11 digits. Take the first 9 as one number n: the last two digits are 97 - (n mod 97). For people born from 2000 on, put a 2 before the 9 digits first. As the century isn't in the number, accept either."
+source = "https://fr.wikipedia.org/wiki/Num%C3%A9ro_de_registre_national"
+
+[[check]]
+name = "be-kbo"
+text = "Leave out BE. 10 digits, the first is 0 or 1. Take the first 8 as one number n: the last two digits are 97 - (n mod 97)."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "nl-bsn"
+text = "9 digits, not all 0. Multiply digits 1-8 by 9,8,7,6,5,4,3,2, add up: the last digit is the sum mod 11. If that is 10, the number isn't issued."
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/netherlands-tin.pdf"
+
+[[check]]
+name = "nl-btw"
+text = "9 digits, B, 2 digits, with NL before them. Valid if the 9 digits satisfy nl-bsn and the last two aren't 00. Otherwise, valid if this is: write all 14 characters including NL with A = 10 ... Z = 35 as one long number, whose remainder by 97 has to be 1. (The first is from the source, as is that there are two ways; how letters count is from python-stdnum.)"
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "es-nif"
+text = "Leave out ES if 9 characters follow. People (starting with a digit or X, Y, Z, K, L, M): X, Y, Z become 0, 1, 2; K, L and M are left out. The number mod 23 is the position (from 0) of the last letter in TRWAGMYFPDXBNJZSQVHLCKE. Others, a letter of ABCDEFGHJNPQRSUVW, 7 digits and a check character: double the 1st, 3rd, 5th and 7th digit and add the two digits of each result; add the 2nd, 4th and 6th. c = (10 - (sum mod 10)) mod 10. The check character is the digit c or the letter at position c (from 0) of JABCDEFGHI: only the digit after A, B, E and H, only the letter after N, P, Q, R, S and W, either after the others. (From python-stdnum, as the page of the ministry couldn't be opened.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "it-cf"
+text = "11 digits: as it-piva. Otherwise 16 characters, the last a letter. Add the values of characters 1-15. At even positions (2nd, 4th...): digits count as they are, A = 0 ... Z = 25. At odd ones (1st, 3rd...): 0 or A = 1, 1 or B = 0, 2 or C = 5, 3 or D = 7, 4 or E = 9, 5 or F = 13, 6 or G = 15, 7 or H = 17, 8 or I = 19, 9 or J = 21, K = 2, L = 4, M = 18, N = 20, O = 11, P = 3, Q = 6, R = 8, S = 12, T = 14, U = 16, V = 10, W = 22, X = 25, Y = 24, Z = 23. The last letter is the sum mod 26, with A = 0."
+source = "https://it.wikipedia.org/wiki/Codice_fiscale"
+
+[[check]]
+name = "it-piva"
+text = "Leave out IT. 11 digits, not all 0, with Luhn: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "mx-curp"
+text = "18 characters, with the values 0-9 = 0-9, A = 10 ... N = 23, Ñ = 24, O = 25 ... Z = 36. Multiply characters 1-17 by 18,17 ... 2 and add up. The last digit is (10 - (sum mod 10)) mod 10. (From python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "ar-cuit"
+text = "11 digits. Multiply digits 1-10 by 5,4,3,2,7,6,5,4,3,2, add up, c = 11 - (sum mod 11). The last digit is c, or 0 if c is 11. If c is 10, the number isn't issued like that, but with another start, such as 23."
+source = "https://es.wikipedia.org/wiki/Clave_%C3%9Anica_de_Identificaci%C3%B3n_Tributaria"
+
+[[check]]
+name = "co-nit"
+text = "Multiply the digits before the last, from the right, by 3,7,13,17,19,23,29,37,41,43,47,53,59,67,71, add up, r = sum mod 11. The last digit is r if r < 2, or else 11 - r."
+source = "https://es.wikipedia.org/wiki/N%C3%BAmero_de_Identificaci%C3%B3n_Tributaria_(Colombia)"
+
+[[check]]
+name = "cl-rut"
+text = "Multiply the digits before the last, from the right, by 2,3,4,5,6,7,2,3..., add up, c = 11 - (sum mod 11). The last character is c, or 0 if c is 11, or K if c is 10."
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/chile-tin.pdf"
+
+[[check]]
+name = "pl-pesel"
+text = "11 digits. Multiply digits 1-10 by 1,3,7,9,1,3,7,9,1,3 and add up. The last digit is (10 - (sum mod 10)) mod 10."
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/poland-tin.pdf"
+
+[[check]]
+name = "pl-nip"
+text = "Leave out PL. 10 digits. Multiply digits 1-9 by 6,5,7,2,3,4,5,6,7 and add up. The last digit is the sum mod 11. If that is 10, the number isn't issued."
+source = "https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/poland-tin.pdf"
+
+[[check]]
+name = "se-personnummer"
+text = "Only the last 10 digits count, without a century before them. Luhn: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "se-vat"
+text = "Leave out SE. 12 digits. The first 10 satisfy Luhn, the last two are 01-94. Luhn: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10."
+source = "https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf"
+
+[[check]]
+name = "ru-inn"
+text = "10 digits: multiply digits 1-9 by 2,4,10,3,5,9,4,6,8, add up; the last digit is (sum mod 11) mod 10. 12 digits: the 11th is the same with digits 1-10 and 7,2,4,10,3,5,9,4,6,8; the 12th with digits 1-11 and 3,7,2,4,10,3,5,9,4,6,8. (From python-stdnum, as the tax service doesn't publish them in the order.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "ru-snils"
+text = "11 digits. Multiply digits 1-9 by 9,8,7,6,5,4,3,2,1, add up, r = sum mod 101. The last two digits are r, or 00 if r is 100. Numbers up to 001-001-998 aren't checked. (Not from an official source.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "ua-rnokpp"
+text = "10 digits. Multiply digits 1-9 by -1,5,7,9,4,6,10,5,7 and add up. The last digit is (sum mod 11) mod 10, with a remainder that isn't negative. (Not official, from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "ua-edrpou"
+text = "8 digits. Multiply digits 1-7 by 1,2,3,4,5,6,7, or by 7,1,2,3,4,5,6 if the whole number is from 30000000 to 60000000, add up, r = sum mod 11. If r is 10, do it again with each weight 2 higher, and take 0 if it is 10 again. The last digit is r. (Not official, from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "tr-tckn"
+text = "11 digits, the first isn't 0. The 10th is (7 * (sum of digits 1,3,5,7,9) - (sum of digits 2,4,6,8)) mod 10, not negative. The 11th is the sum of digits 1-10 mod 10. (From python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "tr-vkn"
+text = "10 digits. For each digit d at position i = 1-9: a = (d + 10 - i) mod 10; if a isn't 0, add (a * 2^(10-i)) mod 9, or 9 if that is 0. The last digit is (10 - (sum mod 10)) mod 10. (From python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "il-id"
+text = "9 digits, with zeros on the left if there are fewer. Luhn: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10."
+source = "https://en.wikipedia.org/wiki/Israeli_identity_card"
+
+[[check]]
+name = "sa-id"
+text = "10 digits, the first is 1 or 2. Luhn: From the right, double every second digit, starting with the one before the last; if that is above 9, subtract 9. Add up all digits. Valid if the sum is divisible by 10. (From memory, as no source could be opened.)"
+source = "https://my.gov.sa/en/content/national-identity"
+
+[[check]]
+name = "ir-national"
+text = "10 digits, not all the same. Multiply digits 1-9 by 10,9,8,7,6,5,4,3,2, add up, r = sum mod 11. The last digit is r if r < 2, or else 11 - r."
+source = "https://gist.github.com/ebraminio/5292017"
+
+[[check]]
+name = "ir-legal"
+text = "11 digits. k = the 10th digit + 2. Add k to each of digits 1-10, multiply by 29,27,23,19,17,29,27,23,19,17, add up, r = sum mod 11. The last digit is r, or 0 if r is 10. (Not official.)"
+source = "https://docs.rs/crate/parsitext/0.1.3/source/src/validators/legal_id.rs"
+
+[[check]]
+name = "jp-mynumber"
+text = "12 digits. Multiply digits 1-11 by 6,5,4,3,2,7,6,5,4,3,2, add up, r = sum mod 11. The last digit is 0 if r <= 1, or else 11 - r."
+source = "https://laws.e-gov.go.jp/api/1/lawdata/426M60000008085"
+
+[[check]]
+name = "jp-corporate"
+text = "13 digits, and the first is the check digit. Multiply the other 12, from the right, by 1,2,1,2..., and add up. The first digit is 9 - (sum mod 9)."
+source = "https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf"
+
+[[check]]
+name = "kr-brn"
+text = "10 digits. Multiply digits 1-9 by 1,3,7,1,3,7,1,3,5 and add up, and add floor(9th digit * 5 / 10). The last digit is (10 - (sum mod 10)) mod 10. (Not official.)"
+source = "https://gist.github.com/hansonkim/4782acd48d5d703ab8c853a4c1a2015b"
+
+[[check]]
+name = "cn-id"
+text = "18 characters (ISO 7064 mod 11-2). Multiply digit i (1-17) by 2^(18-i), or the same mod 11, which are 7,9,10,5,8,4,2,1,6,3,7,9,10,5,8,4,2. Add up, r = sum mod 11. The last character is the one at position r (from 0) of 10X98765432."
+source = "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E6%B0%91%E8%BA%AB%E4%BB%BD%E5%8F%B7%E7%A0%81"
+
+[[check]]
+name = "cn-uscc"
+text = "18 characters, each with its position (from 0) in 0123456789ABCDEFGHJKLMNPQRTUWXY as its value. Multiply characters 1-17 by 1,3,9,27,19,26,16,17,20,29,25,13,8,24,10,30,28 and add up. The last character has the value (31 - (sum mod 31)) mod 31."
+source = "https://zh.wikipedia.org/wiki/%E7%BB%9F%E4%B8%80%E7%A4%BE%E4%BC%9A%E4%BF%A1%E7%94%A8%E4%BB%A3%E7%A0%81"
+
+[[check]]
+name = "tw-id"
+text = "The first letter has a value: A 10, B 11, C 12, D 13, E 14, F 15, G 16, H 17, I 34, J 18, K 19, L 20, M 21, N 22, O 35, P 23, Q 24, R 25, S 26, T 27, U 28, V 29, W 32, X 30, Y 31, Z 33. Its tens count once, its units 9 times. Multiply the 9 digits after it by 8,7,6,5,4,3,2,1,1. Valid if the sum of all is divisible by 10. In older numbers of foreigners, the second letter counts as the units of its value (A 0, B 1, C 2, D 3)."
+source = "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E5%9C%8B%E6%B0%91%E8%BA%AB%E5%88%86%E8%AD%89"
+
+[[check]]
+name = "tw-ubn"
+text = "8 digits. Multiply them by 1,2,1,2,1,2,4,1, and add the two digits of each product. Valid if the sum is divisible by 5 (until 2023, by 10), or if the 7th digit is 7 and the sum plus 1 is divisible by 5."
+source = "https://www.fia.gov.tw/singlehtml/3?cntId=c4d9cff38c8642ef8872774ee9987283"
+
+[[check]]
+name = "hk-hkid"
+text = "1 or 2 letters, 6 digits and a check character. A = 10 ... Z = 35; put a space with the value 36 before a single letter. Multiply the 8 characters by 9,8,7,6,5,4,3,2, and add the check character, where A is 10. Valid if the sum is divisible by 11. (The OECD sheet only says that it has the values 0-9 and A; the steps are from python-stdnum.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "th-id"
+text = "13 digits. Multiply digits 1-12 by 13,12,11 ... 2, and add up. The last digit is (11 - (sum mod 11)) mod 10. (From python-stdnum. The OECD sheet says that both kinds have the same.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "vn-mst"
+text = "Only the first 10 digits count. Multiply digits 1-9 by 31,29,23,19,17,13,7,5,3, and add up. The 10th digit is 10 - (sum mod 11). If that is 10, the number isn't issued. (From python-stdnum, as the official text couldn't be opened.)"
+source = "https://pypi.org/project/python-stdnum/2.2/"
+
+[[check]]
+name = "luhn"
+text = "Leave out everything but digits. From the right, beginning with the check digit, double every second digit (the 2nd, 4th and so on), and take 9 away from what is above 9. Add all digits. The sum has to be a multiple of 10."
+source = "https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/18.08.00_60/ts_123003v180800p.pdf"
+
+[[check]]
+name = "iban"
+text = "Leave out spaces, and make letters capital. The first two letters have to be in [iban], and what follows the two check digits has to fit the structure there, exactly. Move the first 4 characters to the end, replace each letter by two digits (A=10 … Z=35), and read all as one number: its remainder after division by 97 has to be 1."
+source = "https://github.com/mdomke/schwifty"
+
+[[check]]
+name = "sepa-creditor"
+text = "Leave out spaces. Take what follows the 7th character (the national part), and add the first 4 characters (country and check digits); characters 5 to 7 (the business code) do not count. Leave out what is no letter or digit, replace letters by two digits (A=10 … Z=35), and read all as one number: its remainder after division by 97 has to be 1. To compute the check digits, use 00 for them, and take the remainder from 98."
+source = "https://www.oenb.at/dam/jcr:5193cd07-f090-4378-abcd-06d97c700ab2/EPC262-08-v12-0-Creditor-Identifier-Overview.pdf"
+
+[[check]]
+name = "lei"
+text = "Replace each letter by two digits (A=10 … Z=35), and read all 20 characters as one number: its remainder after division by 97 has to be 1."
+source = "https://en.wikipedia.org/wiki/Legal_Entity_Identifier"
+
+[[check]]
+name = "bic"
+text = "8 or 11 characters, and the 5th and 6th are the code of a country in ISO 3166-1, or XK for Kosovo. There is no check digit."
+source = "https://en.wikipedia.org/wiki/ISO_9362"
+
+[[check]]
+name = "boleto"
+text = "Leave out everything but digits: there have to be 47. Positions 1–10, 11–21 and 22–32 are three fields, each with its check digit at the end: multiply the digits before it by 2, 1, 2, 1 … from the right, add the digits of the products (18 is 1+8), and take the last digit of the sum from 10; 10 becomes 0. Position 33 is the check digit of the barcode: put together positions 1–4, 34–47, 5–9, 11–20 and 22–31 (43 digits), multiply them by 2, 3 … 9, 2, 3 … from the right, add the products, and take the remainder after division by 11 from 11; 10 and 11 become 1."
+source = "https://cms.santander.com.br/sites/WPS/documentos/arq-cobranca-barras-port-jul22/25-05-06_134319_codigo-de+barras-santander-abril-2025-v36-ptbr.pdf"
+
+[[check]]
+name = "boleto-collection"
+text = "Leave out everything but digits: there have to be 48, and the first is 8. They are 4 blocks of 11 digits and a check digit. The third digit says how those are computed. 6 or 7: multiply the 11 digits by 2, 1, 2, 1 … from the right, add the digits of the products, and take the last digit of the sum from 10; 10 becomes 0. 8 or 9: multiply them by 2, 3 … 9, 2, 3 … from the right, add the products, and divide by 11; a remainder of 0 or 1 gives 0, 10 gives 1, and any other is taken from 11. Then put the 4 blocks together without their check digits (44 digits): the 4th is the check digit of the other 43, computed in the same way."
+source = "https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Layout%20-%20C%C3%B3digo%20de%20Barras%20-%20Vers%C3%A3o%208%20-%2011_05_2026.pdf"
+
+[[check]]
+name = "gs1"
+text = "Leave out everything but digits. From the right, beginning with the check digit, multiply by 1, 3, 1, 3 …, and add. The sum has to be a multiple of 10."
+source = "https://ref.gs1.org/standards/genspecs/"
+
+[[check]]
+name = "isbn-13"
+text = "13 digits without dashes and spaces, which begin with 978 or 979, and fit gs1."
+source = "https://www.isbn-international.org/content/what-isbn/10"
+
+[[check]]
+name = "isbn-10"
+text = "10 characters without dashes and spaces; only the last can be X, which is 10. Multiply them by 10, 9, 8 … 1, and add. The sum has to be a multiple of 11."
+source = "https://en.wikipedia.org/wiki/ISBN"
+
+[[check]]
+name = "issn"
+text = "8 characters without the dash; only the last can be X, which is 10. Multiply them by 8, 7, 6 … 1, and add. The sum has to be a multiple of 11."
+source = "https://en.wikipedia.org/wiki/ISSN"
+
+[[check]]
+name = "vin"
+text = "17 characters, without I, O and Q. Digits count as they are, letters as A1 B2 C3 D4 E5 F6 G7 H8 J1 K2 L3 M4 N5 P7 R9 S2 T3 U4 V5 W6 X7 Y8 Z9. Multiply them by 8 7 6 5 4 3 2 10 0 9 8 7 6 5 4 3 2, and add. The remainder after division by 11 has to be the 9th character, where X is 10."
+source = "https://www.law.cornell.edu/cfr/text/49/565.15"
+
+[[check]]
+name = "de-plate"
+text = "Not more than 8 letters and digits altogether, with an E or H at the end, but without the dash and spaces."
+source = "https://www.buzer.de/Anlage_4_FZV.htm"
+
+[[check]]
+name = "card-expiry"
+text = "The month is 01 to 12, and the year has 2 or 4 digits. Whether it is over depends on today: the card is valid until the last day of the month."
+source = "https://en.wikipedia.org/wiki/Payment_card_number"
+
+[[check]]
+name = "ipv4"
+text = "Four numbers with points in between, each 0 to 255 without leading zeros."
+source = "https://www.rfc-editor.org/rfc/rfc1123.html"
+
+[[check]]
+name = "ipv4-cidr"
+text = "An address that fits ipv4, a slash, and a number from 0 to 32 without leading zeros."
+source = "https://www.rfc-editor.org/rfc/rfc4632.html"
+
+[[check]]
+name = "ipv6"
+text = "Eight groups of 1 to 4 hex digits with colons in between. “::” can be there once, and stands for one or more groups of zeros, so there are at most 7 others. The last two groups can be an address that fits ipv4 instead."
+source = "https://www.rfc-editor.org/rfc/rfc4291.html"
+
+[[check]]
+name = "ipv6-canonical"
+text = "Fits ipv6, and is written as RFC 5952 says: small letters, no leading zeros in a group, “::” for the longest run of two or more groups that are 0 (the first one, if several are as long), never for a single group, and never for less than the whole run. An IPv4 address at the end is only for known prefixes, here ::ffff:0:0/96. To check it, read the address, write it again, and compare."
+source = "https://www.rfc-editor.org/rfc/rfc5952.html"
+
+[[check]]
+name = "ipv6-cidr"
+text = "An address that fits ipv6, a slash, and a number from 0 to 128 without leading zeros."
+source = "https://www.rfc-editor.org/rfc/rfc4291.html"
+
+[[check]]
+name = "ipv6-zone"
+text = "An address that fits ipv6, %, and the name or number of an interface: at least one character, without spaces, % and /."
+source = "https://www.rfc-editor.org/rfc/rfc4007.html"
+
+[[check]]
+name = "port"
+text = "A number from 1 to 65535 without leading zeros."
+source = "https://www.rfc-editor.org/rfc/rfc6335.html"
+
+[[check]]
+name = "hostname"
+text = "Leave out one point at the end. Each part between points has 1 to 63 characters, no dash at the beginning or end, and only letters, digits and dashes, where letters, marks and digits of other scripts count as well; change those to small letters and NFC, and count them as xn-- and their Punycode. No dashes at 3 and 4, except for xn--. At most 253 characters altogether. The last part is not only digits, as that would be an IPv4 address. All rules of IDNA 2008 (which characters, directions of text) need a library."
+source = "https://www.rfc-editor.org/rfc/rfc1123.html"
+
+[[check]]
+name = "email"
+text = "Divide at the last @. Before it: at most 64 bytes of UTF-8, either parts of letters, digits, !#$%&'*+/=?^_`{|}~- and characters beyond ASCII with single points in between, or anything in double quotes, where \" and \\ have a \\ in front. After it: a name that fits hostname, without a point at the end, or an address in brackets: ipv4, or IPv6: and ipv6. At most 254 bytes altogether."
+source = "https://www.rfc-editor.org/rfc/rfc5321.html"
+
+[[check]]
+name = "url"
+text = "A scheme (a letter, then letters, digits, +, - and .), a colon, and at least one character. No spaces, control characters or \"<>\\^`{|}, and each % has two hex digits behind it. http, https, ws, wss, ftp and file need // after the colon. What follows // up to the next /, ? or # is a host and maybe a colon and a port from 0 to 65535, without a user name. The host fits ipv4, hostname, or ipv6 in square brackets; it may only be empty for file and schemes that are not in this list."
+source = "https://url.spec.whatwg.org/"
+
+[[check]]
+name = "semver"
+text = "Three numbers without leading zeros and with points in between. Then maybe a dash and a pre-release, then maybe a plus and a build, each of which is one or more parts with points in between, made of letters, digits and dashes, and never empty. Parts of the pre-release that are only digits have no leading zeros."
+source = "https://semver.org/spec/v2.0.0.html"
+
+[[check]]
+name = "asn"
+text = "Leave out AS in front. Either a number from 0 to 4294967295 without leading zeros, or two from 0 to 65535 with a point in between, which stand for the first times 65536 plus the second."
+source = "https://www.rfc-editor.org/rfc/rfc5396.html"
+
+[[check]]
+name = "date"
+text = "Year with 4 digits, month from 01 to 12, and a day that the month has in that year: February has 29 if the year can be divided by 4, but not by 100, or else by 400."
+source = "https://www.rfc-editor.org/rfc/rfc3339.html"
+
+[[check]]
+name = "time"
+text = "Hours 00 to 23, minutes 00 to 59, seconds 00 to 59, or 60 for a leap second. 24:00:00 is the end of a day, and nothing in it can be larger than 0. After that, Z or an offset with hours up to 23 and minutes up to 59."
+source = "https://www.rfc-editor.org/rfc/rfc3339.html"
+
+[[check]]
+name = "date-time"
+text = "What is before the T fits date, and what is after it fits time."
+source = "https://www.rfc-editor.org/rfc/rfc3339.html"
+
+[[check]]
+name = "coordinates"
+text = "Latitude from -90 to 90, and longitude from -180 to 180. With minutes and seconds, both are below 60, and N, S, E and W stand instead of a sign."
+source = "https://www.rfc-editor.org/rfc/rfc5870.html"
+
+[iban]
+release = 103
+released = "2026-09"
+source = "https://github.com/mdomke/schwifty"
+read = "secondary"
+note = "swift.com answers 403. That 103 is the newest release is from search results. The structures are those of schwifty (github.com/mdomke/schwifty), compared with python-stdnum, which has release 101: all 89 countries are the same except for Brazil, where schwifty has the structure of August 2026 (before: 8!n5!n10!n1!a1!c). Countries that release 102 or 103 may have added are not known."

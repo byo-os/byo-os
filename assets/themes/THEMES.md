@@ -191,6 +191,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `tab-look` | `pill`, `wide` (the same, but together as wide as the page), or `folder`: tabs at the left that stick out of the page, and are open at the bottom. The one that is chosen is 2 px larger |
 | `navigation-look` | Back and Forward in toolbars: `group`, like all other buttons, or `round`, two round ones with thick arrows and the skins `navigation…`. Toolbars know them by their icons, so apps have nothing to do with it. A single Back, as in narrow windows, is round, too |
 | `stepper-look` | `sides`, or `stacked`: a field with two arrows above each other after it |
+| `dial-look` | what is around a `dial`: an `arc`, or `ticks` |
 | `select-look` | what opens below a `select`: a `menu`, or a `list` right below it, with the skins `select-list` and `select-list-item` |
 
 Text size, contrast and less motion aren't up to themes, only to people.
@@ -411,7 +412,7 @@ it, move it, or make it so small that nobody sees it, and `byo-settings` leaves 
 - `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows. `window-frame` can also have `glass…` and
   `backdrop-blur-…`, which are behind the window, and `window-frame-filled` all that others can
 - any size from 1 to 48 px, `rotate-45`, and negative margins, only for small parts: `scroll-…`, `slider-…`, `progress-…`,
-  `checkbox…`, `radio…`, `switch…`, `stepper…`, `window-button…`, `select-sign…`, `select-button`, `row-sign…`, `menu-arrow…`, `tab-left…`, `tab-right…`,
+  `checkbox…`, `radio…`, `switch…`, `stepper…`, `dial-…`, `spinner-…`, `status-light…`, `window-button…`, `select-sign…`, `select-button`, `row-sign…`, `menu-arrow…`, `tab-left…`, `tab-right…`,
   `form-separator` and other separators. `select-button` can also have `h-auto self-stretch`, so that it is as high as the `select`
 
 Besides `inside-fg-…`, it can't know which text ends up on which color of a skin. So only use themes of people that you trust, as with fonts.
@@ -453,6 +454,11 @@ its line, and the settings show the first one. The rest of the file counts.
 | Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble` (in a toolbar, on top of `bubble`) `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-mark`, a line at the value that is recommended; `slider-ticks` below it, with one `slider-tick` for each step. With these, `slider-knob-ticks`, `slider-face-ticks` and `slider-grip-ticks` are on top of the others, for knobs that point at them. For a gap next to the knob, `slider-done` and `slider-rest` are the line before and after it, instead of `slider-track` and `slider-fill`, with a margin at that side. If a slider begins at another value, `slider-done-plain` is on top of the first, and `slider-fill-part` on top of `slider-fill`. `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` `progress-rest` (what isn't done yet, for the same) |
+| Dials | `dial-knob` `dial-knob-hover` `dial-knob-pressed` `dial-mark` (the line on it) `dial-value` (the number below it) `dial-tick` `dial-tick-on` (the lines around it, and those up to its value). The arc has the colors `accent` and `line-strong` |
+| Spinners | `spinner-spoke`, one of its eight lines, which are fainter one after the other |
+| Status lights | `status-light`, and on top of it `status-light-good` `status-light-warning` `status-light-bad` `status-light-info` `status-light-off` |
+| The round button with a question mark | `help-button` `help-button-hover` `help-button-pressed` `help-button-disabled` `help-button-label` `help-button-label-disabled` |
+| Links | `link` `link-visited` `link-hover` `link-pressed` `link-disabled`, and those that explain a word `link-term` `link-term-visited` `link-term-hover` `link-term-pressed` `link-term-disabled` |
 | One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-first` `segmented-last` (at the ends, on top of these) `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-first` `tab-last` `tab-front` (around the selected one, which is 2 px into its page, or 1 with `mb-px`) `tab-label` `tab-label-hover` `tab-label-selected` |
 | Tabs at the bottom of a phone | `bottom-bar` `bottom-bar-item` `bottom-bar-item-selected` |
 | Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged` (also the small picture of a window that a dragged tab becomes, so `rounded-full` would look odd). Next to a toolbar, unless `tab-look` is `folder`: `document-tab-bubble` `document-tab-bubble-solid` (behind the active one) `document-tab-bubble-item` `document-tab-bubble-hover` `document-tab-bubble-dragged`. Their buttons are `bubble`, and have no own ones |

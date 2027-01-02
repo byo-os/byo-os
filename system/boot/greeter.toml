@@ -26,7 +26,7 @@ rules = [
 [[process]]
 name = "controls"
 command = "byo-controls"
-rules = ["allow claim alert,dialog,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
+rules = ["allow claim alert,dialog,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,dial,spinner,status-light,help-button,link,progress-bar,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
 
 [[process]]
 name = "text"

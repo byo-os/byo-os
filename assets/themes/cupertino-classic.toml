@@ -32,6 +32,7 @@ group-look = "etched"
 switch-look = "radio"
 tab-look = "folder"
 stepper-look = "stacked"
+dial-look = "ticks"
 
 [palette.light]
 backdrop = "#63639c"
@@ -304,6 +305,37 @@ progress-track = "h-[14px] p-[2px] bg-[#bbbbbb] edge-[#aaaaaa_#ffffff,black,#888
 progress-fill = "border-e border-black bg-linear-to-b from-accent-pressed via-[#eeeeee] to-accent-pressed"
 progress-fill-error = "bg-none bg-danger"
 progress-fill-paused = "bg-none bg-[#888888]"
+
+# Links
+link = "text-[#0000c8] dark:text-[#9090ff] underline"
+link-visited = "text-[#700070] dark:text-[#d090d0]"
+link-hover = ""
+link-pressed = "text-[#d00000] dark:text-[#ff8080]"
+link-disabled = "text-fg-faint no-underline"
+link-term = "text-fg underline"
+link-term-hover = "text-accent"
+
+# Dials, lights, spinners and the button for help
+help-button = "rounded-full rounded-always border border-black bg-control edge-[#dddddd_#777777,#ffffff_#aaaaaa] inside-fg-normal"
+help-button-hover = "bg-control"
+help-button-pressed = "bg-[#777777] edge-[#555555_#aaaaaa] inside-fg-white"
+help-button-disabled = "bg-control border-[#888888] edge-none"
+help-button-label = "font-bold text-fg"
+help-button-label-disabled = "text-[#777777]"
+dial-knob = "rounded-full rounded-always border border-edge-dark bg-linear-to-br from-edge-light via-control to-edge-dark"
+dial-knob-hover = ""
+dial-knob-pressed = ""
+dial-mark = "rounded-none bg-black"
+dial-tick = "rounded-none bg-edge-dark"
+dial-tick-on = "bg-accent"
+dial-value = "text-fg"
+spinner-spoke = "rounded-none bg-fg"
+status-light = "rounded-full rounded-always border border-black/50"
+status-light-good = "bg-[#28c028]"
+status-light-warning = "bg-[#f0c000]"
+status-light-bad = "bg-[#e02020]"
+status-light-info = "bg-[#3878e0]"
+status-light-off = "bg-edge-dark"
 
 # One of several
 segmented = "rounded-control border border-black bg-control inside-fg-normal"

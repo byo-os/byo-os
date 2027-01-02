@@ -3305,6 +3305,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-masks"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "toml 0.8.23",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "byo-media"
 version = "0.1.0"
 dependencies = [

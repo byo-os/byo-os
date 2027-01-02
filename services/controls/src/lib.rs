@@ -29,6 +29,7 @@ mod select;
 mod sidebars;
 mod signs;
 mod slide;
+mod small;
 mod sources;
 mod state;
 mod tabs;
@@ -66,6 +67,7 @@ use crate::rows::Rows;
 use crate::scrolling::{AGAIN, mark_bars};
 use crate::select::Selects;
 use crate::sidebars::Sidebars;
+use crate::small::{Looks, Smalls};
 use crate::sources::Sources;
 use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
 use crate::tabs::Tabs;
@@ -99,6 +101,7 @@ struct StdinHandler {
     lists: Lists,
     selects: Selects,
     forms: Forms,
+    smalls: Smalls,
     rows: Rows,
     alerts: Alerts,
     bars: Bars,
@@ -176,6 +179,7 @@ impl StdinHandler {
             lists: Lists::default(),
             selects: Selects::default(),
             forms: Forms::default(),
+            smalls: Smalls::default(),
             rows: Rows::default(),
             alerts: Alerts::default(),
             bars: Bars::default(),
@@ -299,6 +303,8 @@ impl StdinHandler {
                     "switch-look",
                     "tab-look",
                     "stepper-look",
+                    "dial-look",
+                    "differentiate-without-color",
                     "navigation-look",
                     "dialog-padding",
                     "button-order",
@@ -325,6 +331,7 @@ impl StdinHandler {
                     && !self.bars.destroy(&mut self.stdout, &mut self.daemon, &id)?
                     && !self.selects.destroy(&mut self.stdout, &id)?
                     && !self.forms.destroy(&mut self.stdout, &id)?
+                    && !self.smalls.destroy(&mut self.stdout, &id)?
                     && !self.rows.destroy(&id)
                     && !self.sources.destroy(&id)
                     && !self.sidebars.destroy(&mut self.stdout, &id)?
@@ -365,6 +372,11 @@ impl StdinHandler {
         if prop_map.get("kind").is_some_and(|k| Forms::is_ours(k)) {
             return self
                 .forms
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| Smalls::is_ours(k)) {
+            return self
+                .smalls
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         if prop_map.get("kind").is_some_and(|k| Sidebars::is_ours(k)) {
@@ -639,6 +651,14 @@ impl StdinHandler {
             });
         }
 
+        if let Some(owner) = self.smalls.owner_of(id).filter(|_| !is_control) {
+            let name = kind.as_str();
+            let answer =
+                self.smalls
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            return self.answer(name, seq, answer);
+        }
+
         if let Some(owner) = self.bars.owner_of(id).filter(|_| !is_control) {
             let name = kind.as_str();
             let view = self.bars.page_behind_bar(&owner.0);
@@ -901,6 +921,20 @@ impl StdinHandler {
                     self.forms
                         .set_look(&mut self.stdout, "stepper", is("stacked"))?;
                 }
+                "dial-look" => {
+                    let looks = Looks {
+                        has_ticks: is("ticks"),
+                        ..self.smalls.looks()
+                    };
+                    self.smalls.set_looks(&mut self.stdout, looks)?;
+                }
+                "differentiate-without-color" => {
+                    let looks = Looks {
+                        has_shapes: !matches!(prop, Prop::Remove { .. }) && !is("false"),
+                        ..self.smalls.looks()
+                    };
+                    self.smalls.set_looks(&mut self.stdout, looks)?;
+                }
                 "navigation-look" => {
                     if toolbar::set_round(is("round")) {
                         let all = self.daemon.controls.values();
@@ -976,6 +1010,11 @@ impl StdinHandler {
                 "reduced-motion" => {
                     let is_still = !matches!(prop, Prop::Remove { .. }) && !is("false");
                     self.sidebars.set_still(&mut self.stdout, is_still)?;
+                    let looks = Looks {
+                        is_calm: is_still,
+                        ..self.smalls.looks()
+                    };
+                    self.smalls.set_looks(&mut self.stdout, looks)?;
                 }
                 "scroll-bars" => {
                     self.has_fixed_bars =
@@ -1188,6 +1227,7 @@ pub fn run(mut io: Io, args: Vec<String>) -> i32 {
                 #claim source-list, source-item
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
                 #claim tab-view, tab, alert, dialog, form-group, form-row
+                #claim dial, spinner, status-light, help-button, link
                 #observe appearance, screen, native-widgets, region
                 #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize, navigation-view?toggle
