@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "顯示選項"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "取消選取"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "找不到建議的拼字"
 

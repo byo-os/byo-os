@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "Seçenekleri Göster"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "Seçimi Kaldır"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "Tahmin Bulunamadı"
 
