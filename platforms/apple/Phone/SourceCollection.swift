@@ -72,6 +72,49 @@ struct SourceList: UIViewRepresentable {
   }
 }
 
+/// What the app has instead of the label. It is where the label would be, and has all the space that is left.
+private struct FieldContent: UIContentConfiguration {
+  let field: Item
+  let margins: NSDirectionalEdgeInsets
+
+  func makeContentView() -> any UIView & UIContentView { FieldContentView(self) }
+  func updated(for state: any UIConfigurationState) -> FieldContent { self }
+}
+
+@MainActor private final class FieldContentView: UIView, UIContentView {
+  private var island: Island?
+  var configuration: any UIContentConfiguration {
+    didSet { show() }
+  }
+
+  init(_ content: FieldContent) {
+    configuration = content
+    super.init(frame: .zero)
+    show()
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) { fatalError("it isn't in a file") }
+
+  private func show() {
+    guard let content = configuration as? FieldContent else { return }
+    directionalLayoutMargins = content.margins
+    if island?.item === content.field { return }
+    island?.removeFromSuperview()
+    let island = Island(item: content.field, isFlexible: true)
+    self.island = island
+    island.translatesAutoresizingMaskIntoConstraints = false
+    addSubview(island)
+    let around: UILayoutGuide = layoutMarginsGuide
+    NSLayoutConstraint.activate([
+      island.leadingAnchor.constraint(equalTo: around.leadingAnchor),
+      island.trailingAnchor.constraint(equalTo: around.trailingAnchor),
+      island.topAnchor.constraint(equalTo: around.topAnchor),
+      island.bottomAnchor.constraint(equalTo: around.bottomAnchor),
+    ])
+  }
+}
+
 @MainActor final class SourceCollection: NSObject, Keeper, UICollectionViewDelegate,
   UIGestureRecognizerDelegate
 {
@@ -194,14 +237,18 @@ struct SourceList: UIViewRepresentable {
     } else {
       look = isAlone ? .cell() : .sidebarCell()
     }
-    look.text = row.isEditing || row.field != nil ? nil : widget.text("label")
+    look.text = row.isEditing ? nil : widget.text("label")
     if !widget.text("detail").isEmpty && !row.isEditing { look.secondaryText = widget.text("detail") }
     if row.start == nil, let name = symbol(widget.text("icon")) { look.image = UIImage(systemName: name) }
     if widget.has("disabled") {
       look.textProperties.color = .tertiaryLabel
       look.imageProperties.tintColor = .tertiaryLabel
     }
-    cell.contentConfiguration = look
+    if let field = row.field {
+      cell.contentConfiguration = FieldContent(field: field, margins: look.directionalLayoutMargins)
+    } else {
+      cell.contentConfiguration = look
+    }
     cell.indentationLevel = row.level
     cell.accessories = accessories(row)
     let list: Item = item
@@ -229,9 +276,6 @@ struct SourceList: UIViewRepresentable {
     }
     if let start = row.start {
       add(Island(item: start, isFlexible: false), .leading(displayed: .always))
-    }
-    if let field = row.field {
-      add(Island(item: field, isFlexible: true), .trailing(displayed: .always))
     }
     if !widget.text("badge").isEmpty {
       let text: String = widget.text("badge")

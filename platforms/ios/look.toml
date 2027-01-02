@@ -6,6 +6,7 @@ name = "iOS"
 
 [appearance]
 symbol-theme = "System"
+search-sign = "left"
 
 [palette]
 # How far the text of a UITextField is from its edge
