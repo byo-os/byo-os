@@ -83,6 +83,8 @@ pub struct DropShadow {
     pub color: Vec4,
     /// It is only on what is there already.
     pub is_atop: bool,
+    /// If this is more than 0, it is bloom instead: so much of each color is replaced by the blurred ones.
+    pub glow: f32,
 }
 
 /// What it does with what is behind it
@@ -548,6 +550,15 @@ impl Drawn<'_> {
         {
             let amount = self.shadow_at(p);
             color += multiplied(shadow.color.truncate().extend(amount)) * (1.0 - color.w);
+        }
+        if let Some((shadow, image)) = self.shadow
+            && shadow.glow > 0.0
+        {
+            let (at, size) = (p - shadow.at.0, shadow.at.1);
+            if at.min_element() >= 0.0 && at.x <= size.x && at.y <= size.y {
+                let blurred = bilinear(image, in_blurred(at, size, image)).truncate();
+                color = color.truncate().lerp(blurred, shadow.glow).extend(color.w);
+            }
         }
         color * group.opacity
     }

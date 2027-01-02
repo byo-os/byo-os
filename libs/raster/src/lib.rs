@@ -11,6 +11,7 @@ mod effect;
 mod group;
 mod ink;
 mod item;
+pub mod matter;
 mod order;
 mod pack;
 mod paint;

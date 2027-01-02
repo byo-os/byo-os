@@ -21,6 +21,24 @@ settings.
 | [`menlo-classic.toml`](menlo-classic.toml) | “Menlo Classic”: windows have a yellow tab instead of a title bar |
 | [`ceramic.toml`](ceramic.toml) | “Ceramic”: everything looks glazed, and titles are in a bubble that sticks out of the window |
 | [`paper.toml`](paper.toml) | “Paper”: tonal surfaces of one color, pills whose corners get square while one presses them, and flat buttons in the title bar. It is light and dark |
+| [`code-amber.toml`](code-amber.toml) | “Code Amber”: a control room in an emergency: black, flat orange, red and green, squeezed serif letters, cut corners and warning stripes |
+| [`illuminated.toml`](illuminated.toml) | “Illuminated”: an old book, or the menus of a role-playing game: parchment, leather, gold, and a vine with flowers, which are [images](#images) |
+| [`ea-nasir.toml`](ea-nasir.toml) | “Ea-nāṣir”: everything is pressed from wet clay by someone in a hurry. Title bars have wedges all over, and no two letters are the same |
+| [`santa-clara.toml`](santa-clara.toml) | “Santa Clara”: a home computer of 1985 with four colors: blue, white, orange and almost black, tall letters, and striped title bars |
+| [`palo-alto.toml`](palo-alto.toml) | “Palo Alto”: a computer in a research lab of 1973: black ink on white, letters with serifs, and dotted frames around buttons |
+| [`cupertino-pocket.toml`](cupertino-pocket.toml) | “Cupertino Pocket”: the first phones without keys, up to 2011: glossy steel blue bars, pinstripes and white lists |
+| [`text-mode.toml`](text-mode.toml) | “Text Mode”: programs on PCs around 1990: cells of 8 by 16 pixels, 16 colors, double lines, and hard black shadows |
+| [`phosphor.toml`](phosphor.toml) | “Phosphor”: a terminal on a cargo ship between the stars: one green, on the lines of a picture tube |
+| [`light-grid.toml`](light-grid.toml) | “Light Grid”: the inside of a computer, as people imagined it in the eighties: thin lines that glow on black glass |
+| [`hologram.toml`](hologram.toml) | “Hologram”: panes of light in a cockpit, with fine lines, cut corners, and a warm color for what matters |
+| [`rack-unit.toml`](rack-unit.toml) | “Rack Unit”: music players with skins: brushed metal, brass, lamps, and a green display |
+| [`candy-shell.toml`](candy-shell.toml) | “Candy Shell”: themes that people made for their colorful computers around 2000: see-through plastic in colors of fruit |
+| [`captains-desk.toml`](captains-desk.toml) | “Captain’s Desk”: a desk on a ship: mahogany, brass, green leather and old paper |
+| [`save-point.toml`](save-point.toml) | “Save Point”: role-playing games on consoles of the nineties: blue boxes with a frame of large pixels, and gold for what is selected |
+| [`pocket-quest.toml`](pocket-quest.toml) | “Pocket Quest”: games for a handheld computer with a screen of four shades |
+| [`gingerbread.toml`](gingerbread.toml) | “Gingerbread”: cookies with icing, and candy to press |
+| [`blueprint.toml`](blueprint.toml) | “Blueprint”: the plan of a desktop: white lines on blue paper |
+| [`sketchbook.toml`](sketchbook.toml) | “Sketchbook”: a desktop that someone has drawn with a pen and crayons, without a ruler |
 
 They are in the manner of desktops of that time, but all is drawn by us. There are no pictures, fonts or names of the originals
 in them. What we looked at for colors, lines and sizes, in this order:
@@ -60,6 +78,20 @@ the specs there, and windows as in pictures of the [desktop mode of Android](htt
 
 It was made for the font Roboto, which the page Appearance in Settings [offers](../../services/COMPONENTS.md). Without it, text has our own. It
 recommends the flat [icons](../../services/icons/ICONS.md#paper) of the same name.
+
+The themes in the manner of old systems after that, and what we measured:
+
+- for “Santa Clara”, pictures of [Workbench 1.0](https://toastytech.com/guis/amiga1.html) at Toastytech, pixel by pixel: its four colors (`#0055aa`, `#ffffff`,
+  `#000020` and `#ff8800`), the lines around buttons, the stripes, and that menus show what is selected in orange on black
+- for “Palo Alto”, pictures of [programs for the Alto](https://toastytech.com/guis/salto.html) in an emulator there: letters with serifs, bold ones for what can be pressed, dotted frames, and lists with
+  what is selected in white on black. Title bars are tabs as in Smalltalk, which is from memory
+- for “Text Mode”, the palettes in the [source of Turbo Vision](https://github.com/magiblot/tvision/blob/master/include/tvision/app.h) (`cpAppColor`), and a
+  [picture of Turbo Pascal 7](https://winworldpc.com/product/turbo-pascal/7x)
+- for “Cupertino Pocket”, pictures of iOS 4 and 5 in reviews by GSMArena ([4](https://m.gsmarena.com/apple_ios4-review-489p5.php),
+  [5](https://www.gsmarena.com/apple_ios_5-review-657p4.php)), pixel by pixel: bars, buttons in bars, stripes (5 and 2 pixels) and titles of groups. The blue of selected rows is from memory. Windows
+  didn’t exist there, so their buttons are those of its bars
+
+All others are only in the manner of a kind of film, game or object. They have names, colors, shapes and ornaments of their own, and we measured none of them by something.
 
 Most have no switches, so those buttons are our own. The pictures of Mac OS 9 have no button that is held down, so its colors are those
 of other pressed things there.
@@ -222,6 +254,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `font`, `monospace-font`, `font-size` | A list as in CSS. The first font that is there counts |
 | `bold-font` | for bold text, if it has another font |
 | `pixel-font` | One that is made of pixels, such as `BYO Pixel Sans`. Text has it on displays that aren't sharp (less than 1.5 pixels for each of ours), if its size is near one with whole pixels, such as 11 or 22. Otherwise, it has `font`, which should be about as wide. See `pixel-fonts` |
+| | Fonts that are only for themes are in [`assets/fonts/themes`](../fonts/themes/make.py): `BYO Pixel Mono` (16), `BYO Pixel Tall` (16), `BYO Pixel Square` (8 or 16), `BYO Pixel Serif` (12), `BYO Squeezed Serif`, `BYO Squeezed Sans`, `BYO Crooked` and `BYO Wedge` |
 | `corners` | `square`: nothing is round, except for what has the class `rounded-always` |
 | `effects` | `flat`: no bubbles, relief, soft shadows, or blur |
 
@@ -330,6 +363,8 @@ in any `class`. It replaces ours completely, so say all that it needs.
 - `bg-[repeating-linear-gradient(to_bottom,#fff_0px_1px,#777_1px_2px)]` has lines, and `bg-checks from-white to-surface` checks. In
   brackets, `_` is a space.
 - `edge-dotted` is one more line of dots, for what has the focus, a pixel inside of the others.
+- `matter-[clay_rough_5px,#d2aa7a]` is a [material](../../system/compositor/THEMES.md#materials): clay, parchment, leather, stone, metal or wood, also for corners that are cut or
+  have steps of pixels.
 - `splash` has ink spread from where something is pressed, in a bit of `fg`, or another color, as in `splash-white/25`. `splash-none` takes it away
   again, so `button-disabled` needs it if `button` has `splash`.
 - Triangles and other shapes are gradients, so they need no pictures. An arrow that points up is

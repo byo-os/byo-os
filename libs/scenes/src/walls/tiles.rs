@@ -29,13 +29,12 @@ const OLD_MAC: &[&str] = &["cupertino-vintage"];
 const MAC: &[&str] = &["cupertino-classic"];
 const WIN3: &[&str] = &["redmond-vintage"];
 const WIN9: &[&str] = &["redmond-classic"];
-const UNIX: &[&str] = &["workstation-classic"];
 const SUN: &[&str] = &["mountain-view-classic"];
 
 pub static ALL: &[Wall] = &[
     tile(
         ("pattern-gray", tr_later!("Desktop Gray")),
-        OLD_MAC,
+        &["cupertino-vintage", "palo-alto"],
         &[0xffffff, 0x000000],
         &[],
         |s, a| pixels(s, a, &["10", "01"]),
@@ -49,7 +48,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("pattern-bricks", tr_later!("Small Bricks")),
-        OLD_MAC,
+        &["cupertino-vintage", "palo-alto"],
         &[0xffffff, 0x000000],
         &[],
         |s, a| {
@@ -65,7 +64,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("pattern-clover", tr_later!("Clover")),
-        OLD_MAC,
+        &["cupertino-vintage", "pocket-quest"],
         &[0xe6f0dc, 0x4f7f4a],
         &[0x182418, 0x3d6a3a],
         |s, a| {
@@ -88,7 +87,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("confetti", tr_later!("Confetti")),
-        MAC,
+        &["cupertino-classic", "gingerbread"],
         &[0xf6f3ee, 0xe4473f, 0xf5a81c, 0x3aa655, 0x2f7fd6, 0x9a4fc4],
         &[0x1c1b22, 0xe4473f, 0xf5a81c, 0x3aa655, 0x2f7fd6, 0x9a4fc4],
         confetti,
@@ -102,7 +101,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("plaid", tr_later!("Flannel")),
-        MAC,
+        &["cupertino-classic", "captains-desk"],
         &[0xb9352f, 0x1f3d5a, 0xf0d9a0],
         &[0x521a1a, 0x0f1f30, 0x8a7a50],
         plaid,
@@ -116,7 +115,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("castle", tr_later!("Castle Wall")),
-        WIN3,
+        &["redmond-vintage", "save-point"],
         &[0xc0c0c0, 0xffffff, 0x808080, 0x404040],
         &[0x3a3a40, 0x56565e, 0x222226, 0x101012],
         castle,
@@ -151,14 +150,14 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("rivets", tr_later!("Blue Rivets")),
-        WIN9,
+        &["redmond-classic", "rack-unit"],
         &[0x3b6ea5],
         &[0x1b3552],
         rivets,
     ),
     tile(
         ("blocks", tr_later!("Tumbling Blocks")),
-        WIN9,
+        &["redmond-classic", "santa-clara"],
         &[0xd9c79a, 0xa98b4f, 0x6b5127],
         &[0x4c4a6b, 0x33314f, 0x1c1b31],
         blocks,
@@ -172,7 +171,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("carved", tr_later!("Carved Stone")),
-        WIN9,
+        &["redmond-classic", "ea-nasir"],
         &[0x9a958a],
         &[0x3a3833],
         carved,
@@ -193,7 +192,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("corduroy", tr_later!("Corduroy")),
-        UNIX,
+        &["workstation-classic", "cupertino-pocket"],
         &[0xa3907a, 0x7d6b57, 0xbfae99],
         &[0x3b342c, 0x28231d, 0x4e463c],
         corduroy,
@@ -201,21 +200,21 @@ pub static ALL: &[Wall] = &[
     tile(
         // Translators: A wallpaper that looks like wool
         ("knit", tr_later!("Knitted")),
-        UNIX,
+        &["workstation-classic", "gingerbread"],
         &[0x5d7f8f, 0x3f5d6b, 0x86a8b7],
         &[0x22343c, 0x15232a, 0x34505c],
         knit,
     ),
     tile(
         ("droplets", tr_later!("Water Drops")),
-        UNIX,
+        &["workstation-classic", "cupertino-pocket"],
         &[0x7c9a9c],
         &[0x263638],
         droplets,
     ),
     tile(
         ("rice-paper", tr_later!("Rice Paper")),
-        &["workstation-classic", "ceramic"],
+        &["workstation-classic", "ceramic", "illuminated"],
         &[0xe9e2cf, 0xb7a67f],
         &[0x2c2a26, 0x55503f],
         rice_paper,
@@ -243,7 +242,7 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("terrazzo", tr_later!("Terrazzo")),
-        &["paper", "ceramic"],
+        &["paper", "ceramic", "ea-nasir"],
         &[0xf5f1ea, 0xd9775a, 0x3f6f73, 0xe9b657, 0x2f2f38],
         &[0x22222a, 0xa4543c, 0x3f6f73, 0xa8803a, 0x8a8a96],
         terrazzo,
@@ -278,7 +277,13 @@ pub static ALL: &[Wall] = &[
     ),
     tile(
         ("pointers", tr_later!("Lost Pointers")),
-        &["redmond-vintage", "cupertino-vintage"],
+        &[
+            "redmond-vintage",
+            "cupertino-vintage",
+            "phosphor",
+            "light-grid",
+            "blueprint",
+        ],
         &[0x6fa8a0, 0x000000, 0xffffff],
         &[0x1c3430, 0x000000, 0xb8c8c4],
         pointers,

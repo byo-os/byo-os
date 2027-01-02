@@ -22,6 +22,7 @@ use crate::kitty_gfx;
 use crate::measure;
 use crate::render::edges;
 use crate::render::group;
+use crate::render::matter;
 use crate::render::mirror;
 use crate::render::relief;
 #[cfg(feature = "gpu")]
@@ -232,7 +233,7 @@ pub fn add_object_systems(app: &mut App) {
     )
     .add_systems(
         PostUpdate,
-        style::breakpoint::measure.after(UiSystems::PostLayout),
+        (style::breakpoint::measure, style::tilt_texts).after(UiSystems::PostLayout),
     )
     .add_systems(
         PostUpdate,
@@ -257,6 +258,12 @@ pub fn add_object_systems(app: &mut App) {
     .add_systems(
         PostUpdate,
         edges::draw_edges
+            .after(UiSystems::PostLayout)
+            .before(AssetEventSystems),
+    )
+    .add_systems(
+        PostUpdate,
+        matter::draw_matters
             .after(UiSystems::PostLayout)
             .before(AssetEventSystems),
     )

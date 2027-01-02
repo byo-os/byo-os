@@ -321,7 +321,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 194] = [
+pub static SETTINGS: [Setting; 195] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -443,6 +443,7 @@ pub static SETTINGS: [Setting; 194] = [
     ("clock", "region-clock-r", "24-hour time", trc_later!("search", "12-hour clock format am pm")),
     ("region", "region-language-r", tr_later!("Language"), trc_later!("search", "locale translation translate")),
     ("region", "missing-texts-r", tr_later!("Missing texts"), trc_later!("search", "language translation incomplete fallback")),
+    ("region", "second-language-r", tr_later!("Second language"), trc_later!("search", "learn bilingual translation labels")),
     ("region", "region-vertical-r", tr_later!("Vertical layout (Beta)"), trc_later!("search", "mongolian columns direction")),
     ("region", "language-r", tr_later!("Language of the system"), trc_later!("search", "locale translation")),
     ("region", "region-short-date-r", tr_later!("Short dates"), trc_later!("search", "format year")),

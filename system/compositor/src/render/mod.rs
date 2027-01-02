@@ -8,6 +8,7 @@ pub mod edges;
 pub mod group;
 pub mod keep;
 pub mod layer;
+pub mod matter;
 pub mod mirror;
 pub mod relief;
 #[cfg(feature = "gpu")]
@@ -27,5 +28,6 @@ pub fn init_materials(app: &mut bevy::app::App) {
         .init_asset::<group::GroupMaterial>()
         .init_asset::<relief::ReliefMaterial>()
         .init_asset::<edges::EdgesMaterial>()
+        .init_asset::<matter::MatterMaterial>()
         .init_asset::<splash::SplashMaterial>();
 }

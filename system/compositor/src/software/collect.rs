@@ -34,6 +34,7 @@ use crate::render::detail::Raster;
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::{Backdrop, Effects, Group, GroupMaterial, Line, StandsFor, Width};
 use crate::render::layer::LayerRender;
+use crate::render::matter::MatterMaterial;
 use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
 use crate::scale::Scale;
@@ -78,7 +79,10 @@ type NodeParts = (
         Has<TextLayoutInfo>,
     ),
     (
-        Option<&'static MaterialNode<EdgesMaterial>>,
+        (
+            Option<&'static MaterialNode<EdgesMaterial>>,
+            Option<&'static MaterialNode<MatterMaterial>>,
+        ),
         Option<&'static MaterialNode<ReliefMaterial>>,
         Option<&'static MaterialNode<SplashMaterial>>,
         Option<&'static MaterialNode<GroupMaterial>>,
@@ -149,6 +153,7 @@ pub struct Parts<'w, 's> {
     scale: Option<Res<'w, Scale>>,
     standard: Res<'w, Assets<StandardMaterial>>,
     edges: Option<Res<'w, Assets<EdgesMaterial>>>,
+    matters: Option<Res<'w, Assets<MatterMaterial>>>,
     reliefs: Option<Res<'w, Assets<ReliefMaterial>>>,
     splashes: Option<Res<'w, Assets<SplashMaterial>>>,
     materials: Option<Res<'w, Assets<GroupMaterial>>>,
@@ -732,7 +737,7 @@ impl NodeItems<'_, '_, '_> {
         let (entity, node, transform, stack, _, _, clip, info, looks, materials) = node;
         let (background, border, outline, shadows, gradient, border_gradient, image, has_text) =
             looks;
-        let (edges, relief, splash, group, backdrop, props) = materials;
+        let ((edges, matter), relief, splash, group, backdrop, props) = materials;
         let clip = self.clip(clip);
         let place = Affine2::from(*transform);
         if let Some(material) = group {
@@ -852,6 +857,16 @@ impl NodeItems<'_, '_, '_> {
             self.image(stack.0, image, node, place, &clip);
         }
         let material = (stack.0, order::MATERIAL);
+        if let Some(look) = matter.and_then(|m| self.parts.matters.as_ref()?.get(&m.0)) {
+            let mut look = look.drawn(shape);
+            if self.software.is_mono() || self.software.is_rough() {
+                look = look.plain();
+            }
+            let rings = look.rings.iter_mut().flat_map(|r| [&mut r.0, &mut r.1]);
+            let all = rings.chain(&mut look.fill);
+            all.for_each(|color| color.w *= opacity);
+            self.put(material, place, &clip, Look::Matter(Arc::new(look)));
+        }
         if let Some(look) = relief.and_then(|m| self.parts.reliefs.as_ref()?.get(&m.0)) {
             let mut look = look.drawn(shape);
             look.color.w *= opacity;
@@ -1073,7 +1088,7 @@ impl NodeItems<'_, '_, '_> {
         let Some(shadow) = effects.drop_shadow else {
             return;
         };
-        if self.software.is_simple || node.is_empty() {
+        if self.software.is_simple || node.is_empty() || shadow.glow > 0.0 {
             return;
         }
         let by = shadow.offset * scale;

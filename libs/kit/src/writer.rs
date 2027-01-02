@@ -28,6 +28,7 @@ fn families(font: Font, text: &str) -> &'static str {
         Font::Mono => "\"Fira Mono\", monospace, sans-serif",
         Font::Pixel => "\"BYO Pixel Sans\", sans-serif",
         Font::Script => "Tangerine, cursive, sans-serif",
+        Font::Narrow => "\"BYO Squeezed Caps\", sans-serif-condensed, sans-serif",
     }
 }
 

@@ -152,6 +152,15 @@ impl Po {
         text.map(String::as_str)
     }
 
+    /// All texts with their first translation, without their contexts
+    pub fn labels(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.texts.iter().filter_map(|(key, texts)| {
+            let id = key.split_once('\u{4}').map_or(&**key, |(_, id)| id);
+            let text = texts.first().filter(|t| !t.is_empty())?;
+            Some((id, text.as_str()))
+        })
+    }
+
     pub fn len(&self) -> usize {
         self.texts.len()
     }

@@ -230,6 +230,7 @@ pub fn draw_titles(popups: &Popups, open: &Popup, bar: Pulled, page: &mut Page) 
         return;
     };
     let id = format!("p{}-l0", open.number);
+    popups.use_second();
     let is_plain = popups.is_plain();
     let plain = if is_plain { "skin-menu-plain" } else { "" };
     let height = level.size.map_or(100.0, |s| s.1);

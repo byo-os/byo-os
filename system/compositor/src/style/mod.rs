@@ -10,6 +10,7 @@ pub mod images;
 pub mod ink;
 pub mod legible;
 pub mod look;
+pub mod matter;
 pub mod palette;
 pub mod safe;
 pub mod shadow;
@@ -21,7 +22,7 @@ mod vertical;
 use bevy::camera::RenderTarget;
 use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
-use bevy::text::{LineHeight, Writing};
+use bevy::text::{LineHeight, TextLayoutInfo, Writing};
 use bevy::ui::{InlineDirection, ScrollPosition};
 use byo::protocol::EventKind;
 
@@ -617,6 +618,7 @@ fn flattened(r: &ViewFields) -> ViewFields {
         shadow.is_some_and(|s| s.blur > 0.0 && !s.atop)
     };
     flat.drop_shadow = flat.drop_shadow.filter(|css| !is_soft(css));
+    flat.bloom = None;
     flat
 }
 
@@ -670,7 +672,8 @@ fn style_node(
     };
     style.gradient.set_if_neq(BackgroundGradient(gradients));
     let drop_shadow = r.drop_shadow.as_deref().and_then(shadow::parse_drop_shadow);
-    style.effects.drop_shadow = drop_shadow;
+    let bloom = || r.bloom.as_deref().and_then(shadow::parse_bloom);
+    style.effects.drop_shadow = drop_shadow.or_else(bloom);
     style.effects.clip_corners = r.clip_corners == Some(true);
     style.effects.backdrop_invert = r.backdrop_invert == Some(true);
     style.effects.emerge_flat = r.emerge_flat == Some(true);
@@ -728,7 +731,7 @@ pub fn reconcile_views(
             NodeStyle,
             Option<&mut Visibility>,
             Option<&ScrollPosition>,
-            Option<&Edges>,
+            (Option<&Edges>, Option<&matter::MatterLook>),
             Option<&images::Skinned>,
             Option<&Splash>,
         ),
@@ -743,7 +746,7 @@ pub fn reconcile_views(
         mut style,
         visibility,
         existing_scroll,
-        old_edges,
+        (old_edges, old_matter),
         old_image,
         old_splash,
     ) in &mut query
@@ -764,6 +767,12 @@ pub fn reconcile_views(
         let cuts = resolved.clip_corners == Some(true);
         concentric::mark(&mut commands, entity, corners.unwrap_or_default(), cuts);
         edges::mark(&mut commands, entity, &resolved, old_edges);
+        matter::mark(
+            &mut commands,
+            entity,
+            resolved.matter.as_deref(),
+            old_matter,
+        );
         splash::mark(&mut commands, entity, resolved.splash, old_splash);
         images::mark(
             &mut commands,
@@ -1214,6 +1223,78 @@ fn place_text(
     }
 }
 
+/// A text in a theme that nobody used a ruler for
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct Tilted {
+    /// At most, in degrees
+    most: f32,
+    /// Where it would be otherwise
+    shift: Val2,
+}
+
+/// How much and around what a text is turned, if its letters go from one place to another, as seen from the middle of its
+/// box. Long ones are turned less, as their ends would be far from where they belong.
+fn tilted(most: f32, number: u32, from: f32, to: f32) -> (Rot2, Vec2) {
+    /// How far an end may go up or down, in pixels
+    const UP: f32 = 3.5;
+    let half = ((to - from) * 0.5).max(1.0);
+    let most = most.to_radians().min((UP / half).atan());
+    // From -1 to 1, and never so little that one doesn't notice it
+    let part = (number as f32 * 0.618_034).fract() * 2.0 - 1.0;
+    let turn = Rot2::radians(most * part.signum() * (0.4 + 0.6 * part.abs()));
+    let middle = Vec2::new((from + to) * 0.5, 0.0);
+    (turn, middle - turn * middle)
+}
+
+/// Turn texts a bit, each one differently, around the middle of their letters. Their box can be much wider.
+#[allow(clippy::type_complexity)]
+pub fn tilt_texts(
+    mut texts: Query<
+        (
+            Entity,
+            &Tilted,
+            &ComputedNode,
+            &TextLayoutInfo,
+            &mut UiTransform,
+        ),
+        Or<(
+            Changed<Tilted>,
+            Changed<ComputedNode>,
+            Changed<TextLayoutInfo>,
+        )>,
+    >,
+    mut redraw: MessageWriter<bevy::window::RequestRedraw>,
+) {
+    for (entity, tilt, node, info, mut transform) in &mut texts {
+        let places = info.glyphs.iter().map(|g| g.position.x);
+        let (from, to) = places.fold((f32::MAX, f32::MIN), |(a, b), x| (a.min(x), b.max(x)));
+        let (turn, moved) = match from <= to {
+            true => {
+                let scale = node.inverse_scale_factor;
+                let half = node.content_box().width() * 0.5;
+                tilted(
+                    tilt.most,
+                    entity.index_u32(),
+                    (from - half) * scale,
+                    (to - half) * scale,
+                )
+            }
+            false => (Rot2::IDENTITY, Vec2::ZERO),
+        };
+        let px = |v: Val| match v {
+            Val::Px(v) => v,
+            _ => 0.0,
+        };
+        let shift = Vec2::new(px(tilt.shift.x), px(tilt.shift.y)) + moved;
+        let new = Val2::px(shift.x, shift.y);
+        if transform.rotation != turn || transform.translation != new {
+            (transform.rotation, transform.translation) = (turn, new);
+            // The layout of this frame is done already.
+            redraw.write(bevy::window::RequestRedraw);
+        }
+    }
+}
+
 /// Lines below and through text
 fn decorate((underline, line_through): (Option<bool>, Option<bool>), mut entity: EntityCommands) {
     match underline {
@@ -1243,7 +1324,7 @@ pub fn reconcile_text(
             Option<&Children>,
             &mut Marks,
             &mut Drawn,
-            (Has<Cut>, Has<Alone>),
+            (Has<Cut>, Has<Alone>, Has<Tilted>),
         ),
         Changed<TextProps>,
     >,
@@ -1265,7 +1346,7 @@ pub fn reconcile_text(
         children,
         mut marks,
         mut drawn,
-        (was_cut, was_alone),
+        (was_cut, was_alone, was_tilted),
     ) in &mut query
     {
         let _within = theme::within(props.around);
@@ -1316,6 +1397,14 @@ pub fn reconcile_text(
         }
 
         place_text(props, resolved.is_cut, writing, &mut node, &mut transform);
+        let most = theme::current().text_tilt();
+        if most > 0.0 && !writing.is_vertical() {
+            let shift = transform.translation;
+            commands.entity(entity).insert(Tilted { most, shift });
+        } else if was_tilted {
+            transform.rotation = Rot2::IDENTITY;
+            commands.entity(entity).remove::<Tilted>();
+        }
         match (resolved.is_cut, was_cut) {
             (true, false) => drop(commands.entity(entity).insert(Cut)),
             (false, true) => drop(commands.entity(entity).remove::<(Cut, Dots)>()),
@@ -2176,6 +2265,20 @@ pub fn limit_node_sizes(mut nodes: Query<&mut Node, Changed<Node>>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn crooked_texts_stay_in_place() {
+        // Words at the start of a wide box, and a long line
+        for (from, to) in [(-300.0, -240.0), (-300.0, 300.0)] {
+            for number in 0..20 {
+                let (turn, moved) = tilted(3.0, number, from, to);
+                let middle = Vec2::new((from + to) * 0.5, 0.0);
+                assert!((turn * middle + moved).distance(middle) < 0.01);
+                let end = turn * Vec2::new(from, 0.0) + moved;
+                assert!(end.y != 0.0 && end.y.abs() <= 3.6, "{end}");
+            }
+        }
+    }
 
     // ── parse_slice_border tests ─────────────────────────────────
 

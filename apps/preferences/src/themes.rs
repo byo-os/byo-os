@@ -22,7 +22,7 @@ pub const OBSERVED: &str = "desktop-theme";
 pub const STANDARD: &str = tr_later!("Default");
 
 /// The headings in the sheet, and which of ours are below each. Those that others made come last.
-const FAMILIES: [(&str, &[&str]); 5] = [
+const FAMILIES: [(&str, &[&str]); 10] = [
     // Only ours
     (tr_later!("Modern"), &[]),
     (
@@ -41,6 +41,7 @@ const FAMILIES: [(&str, &[&str]); 5] = [
             "cupertino-vintage",
             "cupertino-classic",
             "cupertino-pinstripe",
+            "cupertino-pocket",
         ],
     ),
     // Several companies have made desktops there.
@@ -51,7 +52,32 @@ const FAMILIES: [(&str, &[&str]); 5] = [
     (
         // Translators: A group of themes that look like Unix workstations of the 1990s
         tr_later!("Workstations"),
-        &["redwood-classic", "workstation-classic"],
+        &["palo-alto", "redwood-classic", "workstation-classic"],
+    ),
+    (
+        // Translators: A group of themes that look like computers people had at home in the 1980s and 1990s
+        tr_later!("Home Computers"),
+        &["santa-clara", "text-mode"],
+    ),
+    (
+        // Translators: A group of themes that look like computers in films about the future
+        tr_later!("Science Fiction"),
+        &["code-amber", "phosphor", "light-grid", "hologram"],
+    ),
+    (
+        // Translators: A group of themes that look like the menus of old video games
+        tr_later!("Video Games"),
+        &["save-point", "pocket-quest", "illuminated"],
+    ),
+    (
+        // Translators: A group of themes that look like things, such as a music player made of metal or a wooden desk
+        tr_later!("Objects"),
+        &["rack-unit", "candy-shell", "captains-desk"],
+    ),
+    (
+        // Translators: A group of themes that look as if someone had made them by hand, such as of clay or with crayons
+        tr_later!("Made by Hand"),
+        &["ea-nasir", "sketchbook", "blueprint", "gingerbread"],
     ),
 ];
 

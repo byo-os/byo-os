@@ -135,6 +135,8 @@ pub struct ViewFields {
     pub tw_gradient: crate::style::gradient::Classes,
     // Hard edges from the outside in, each with two colors: "white black, #dfdfdf gray"
     pub edges: Option<String>,
+    // What it is made of, instead of a background: "clay rough 3px, #c49a6c #a87c50, white black". See `style/matter.rs`.
+    pub matter: Option<String>,
     // What `fg` is in it, unless it is that of the theme. See `ink.rs`.
     #[prop(skip)]
     pub ink: Option<Color>,
@@ -227,6 +229,8 @@ pub struct ViewFields {
     pub tw_ring_color: Option<Color>,
     // The same, but of the shape of what is drawn, and lines around it
     pub drop_shadow: Option<String>,
+    // Light that spreads from what is bright in it: "8px 15%"
+    pub bloom: Option<String>,
     pub outline: Option<String>,
     // Classes for where transitions start when it is new, and where they end when it is
     // destroyed (see LAYERS.md)

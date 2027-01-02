@@ -40,7 +40,7 @@ struct GroupParams {
     has_content: f32,
     // How wide the arms are if it is a cross, as a part of all of it
     cross: f32,
-    // How strong its light and its lines are, and how far its shadow goes
+    // How strong its light and its lines are, and how far its shadow goes. The last one is for bloom.
     glass: vec4<f32>,
     glass_tint: vec4<f32>,
 }
@@ -408,6 +408,13 @@ fn drawn(in: VertexOutput) -> vec4<f32> {
     if params.shadow_color.a > 0.0 {
         let amount = shadow_at(window);
         color += vec4<f32>(params.shadow_color.rgb, 1.0) * amount * (1.0 - color.a);
+    }
+    if params.glass.w > 0.0 {
+        // Bloom. It takes as much light away as it spreads, so nothing gets brighter as a whole, and what is brighter than white
+        // spreads the most.
+        let uv = (window - params.shadow.xy) / params.shadow.zw;
+        let blurred = textureSampleLevel(shadow, shadow_sampler, uv, 0.0).rgb;
+        color = vec4<f32>(mix(color.rgb, blurred, params.glass.w), color.a);
     }
     // Colors are multiplied by alpha already.
     return color * params.opacity;

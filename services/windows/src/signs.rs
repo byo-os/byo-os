@@ -404,6 +404,7 @@ impl Window {
         // The sign for the menu is up to the theme.
         let inside = match button {
             "menu" => "items-center justify-center ",
+            _ if self.look.words.on(button).is_some() => "flex-row items-center justify-center ",
             _ => "",
         };
         // Those of a strip have a line before them and below them, and the last one also after it.
@@ -432,6 +433,17 @@ impl Window {
                 };
                 let class = format!("shrink-0 skin-window-menu-sign{inactive}");
                 em.upsert("view", &part("sign"), &[Prop::val("class", class)])?;
+            }
+            if let Some(word) = self.look.words.on(button) {
+                let mut class = "text-xs whitespace-nowrap skin-window-button-word".to_owned();
+                if button == "close" {
+                    class += " skin-window-button-close-word";
+                }
+                if is_inactive {
+                    class += " skin-window-button-word-inactive";
+                }
+                let props = [Prop::val("content", word), Prop::val("class", class)];
+                em.upsert("text", &part("word"), &props)?;
             }
             Ok(())
         };
@@ -481,6 +493,7 @@ impl Window {
             em.upsert_with("view", &part("face"), &face, draw_face)?;
             match button {
                 "menu" => Ok(()),
+                _ if self.look.words.on(button).is_some() => Ok(()),
                 _ => draw_strokes(em),
             }
         })

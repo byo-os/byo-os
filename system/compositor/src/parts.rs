@@ -29,10 +29,12 @@ use crate::props::text::TextProps;
 use crate::props::view::ViewProps;
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::Effects;
+use crate::render::matter::MatterMaterial;
 use crate::render::relief::ReliefMaterial;
 use crate::resize::PreviousSize;
 use crate::style::concentric::Concentric;
 use crate::style::edges::Edges;
+use crate::style::matter::MatterLook;
 use crate::style::{Drawn, OwnPointerEvents};
 use crate::text::Marks;
 use crate::transition::state::ActiveTransitions;
@@ -112,6 +114,8 @@ pub fn register(world: &mut World) {
         each::<Aria>,
         each::<Edges>,
         each::<MaterialNode<EdgesMaterial>>,
+        each::<MatterLook>,
+        each::<MaterialNode<MatterMaterial>>,
         each::<MaterialNode<ReliefMaterial>>,
         each::<Concentric>,
         each::<FitWatch>,

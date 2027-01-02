@@ -567,7 +567,10 @@ impl Painter {
         };
         // A shadow is only another one if what is there has other edges, not if it looks different inside.
         let edges = other_edges(&mut canvas.alpha, &pixels, &parts);
+        let changed = parts.iter().fold(IRect::EMPTY, |all, p| all.union(p));
         for (entity, shadow) in blurs {
+            // Bloom has the colors of it.
+            let edges = if shadow.is_glow { changed } else { edges };
             let number = self.pictures.id(shadow.image.id());
             let is_known =
                 self.shadows.get(entity) == Some(shadow) && self.surfaces.contains_key(&number);

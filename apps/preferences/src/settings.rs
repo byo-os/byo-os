@@ -9,13 +9,14 @@ use std::collections::BTreeMap;
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::localized::second;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has};
 
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 207] = [
+const KEYS: [(&str, &str, &str); 209] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -110,6 +111,8 @@ const KEYS: [(&str, &str, &str); 207] = [
     ("panel", "clock-weekday", "true"),
     ("panel", "clock-date", "true"),
     ("panel", "clock-seconds", "false"),
+    ("appearance", "second-language", ""),
+    ("appearance", "second-language-for", ""),
     ("region", "locale", "auto"),
     ("region", "language", "auto"),
     ("region", "vertical", "auto"),
@@ -488,6 +491,16 @@ impl Settings {
             let new = (!has(props, "unset")).then_some(Value { text, kind });
             self.put(name, new);
             return position(name).is_some() || self.of_themes.contains_key(name);
+        }
+        if id == "second-language" {
+            let value = if value == "auto" { "" } else { value };
+            self.set("appearance-second-language", value, out);
+            return true;
+        }
+        if let Some(kind) = id.strip_prefix("second-size-") {
+            let all = second::with(self.get("appearance-second-language-for"), kind, value);
+            self.set("appearance-second-language-for", &all, out);
+            return true;
         }
         // They are in the same setting as the language, after it.
         let id = match id {

@@ -357,6 +357,11 @@ impl Theme {
         self.palette()?.length(name)
     }
 
+    /// By how many degrees each text may be turned, in a theme that nobody used a ruler for
+    pub fn text_tilt(&self) -> f32 {
+        self.length("text-tilt").unwrap_or_default().min(5.0)
+    }
+
     /// How large text with a class such as `text-sm` is. If a theme says how large that of controls
     /// is, the others go with it.
     pub fn text_size(&self, name: &str) -> Option<f32> {

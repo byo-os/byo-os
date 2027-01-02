@@ -23,6 +23,7 @@ pub mod numbers;
 pub mod plural;
 pub mod po;
 mod pseudo;
+pub mod second;
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};

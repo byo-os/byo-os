@@ -60,6 +60,7 @@ use crate::props::view::ViewProps;
 use crate::screens::Screens;
 use crate::software::Software;
 use crate::style::edges::Edges;
+use crate::style::matter::MatterLook;
 use crate::style::tailwind::TransformStyle;
 use crate::tree::ByoNode;
 
@@ -159,6 +160,8 @@ pub struct DropShadow {
     pub color: Color,
     /// It only falls on what is behind in the same drawing, not on what is empty there.
     pub atop: bool,
+    /// It isn't a shadow, but bloom: so much of each color is replaced by the blurred ones.
+    pub glow: f32,
 }
 
 /// Lines that take no space.
@@ -397,6 +400,8 @@ pub struct ShadowBlur {
     pub region: Rect,
     /// Standard deviation in physical pixels of the content.
     pub blur: f32,
+    /// Its colors are seen, too, not only its shape.
+    pub is_glow: bool,
 }
 
 /// Puts a group into the drawing of its parent.
@@ -446,7 +451,7 @@ impl GroupMaterial {
                 reach: p.reach,
                 bubble: p.bubble,
             }),
-            glass: (p.glass != Vec4::ZERO || p.glass_tint != Vec4::ZERO).then_some(
+            glass: (p.glass.xyz() != Vec3::ZERO || p.glass_tint != Vec4::ZERO).then_some(
                 byo_raster::Glass {
                     light: p.glass.x,
                     lines: p.glass.y,
@@ -479,6 +484,7 @@ impl GroupMaterial {
                 at: place(p.shadow),
                 color: p.shadow_color,
                 is_atop: self.shadow_atop,
+                glow: p.glass.w,
             }),
             outer: (p.outer, p.line_widths.x),
             inner: (p.inner, p.line_widths.y),
@@ -551,7 +557,7 @@ struct GroupParams {
     has_content: f32,
     cross: f32,
     /// How strong the light of glass is, that of its lines, and how far its shadow goes. The last one
-    /// isn't used.
+    /// is how much bloom there is, which has nothing to do with it.
     glass: Vec4,
     glass_tint: Vec4,
 }
@@ -814,7 +820,7 @@ pub fn arrange_groups(
             (
                 Option<&BackgroundColor>,
                 Option<&BackgroundGradient>,
-                Has<Edges>,
+                (Has<Edges>, Has<MatterLook>),
                 Has<Splash>,
             ),
             Option<&BorderColor>,
@@ -911,7 +917,7 @@ pub fn arrange_groups(
             visible,
             clip,
             (shadow, outline),
-            (color, gradient, has_edges, has_splash),
+            (color, gradient, (has_edges, has_matter), has_splash),
             border,
             text,
             image,
@@ -922,6 +928,7 @@ pub fn arrange_groups(
             let draws = text
                 || image
                 || has_edges
+                || has_matter
                 || has_splash
                 || color.is_some_and(|c| !c.is_fully_transparent())
                 || gradient.is_some_and(|g| !g.0.is_empty())
@@ -1196,16 +1203,20 @@ pub fn arrange_groups(
         // up in, see `reduce` in `backdrop.rs`.
         let drawn_size = new.drawn.size;
         let scale = info.scale_factor();
+        let is_glowing = effects.drop_shadow.is_some_and(|s| s.glow > 0.0);
         let format = layer
             .and_then(|props| {
                 let class = TransformStyle::from_class(props.class.as_deref());
                 props.format.clone().or(class.format)
             })
-            .unwrap_or(if hdr.contains(arrangement.base_camera) && !is_alone {
-                ByoTextureFormat::Rgba16Float
-            } else {
-                ByoTextureFormat::Rgba8UnormSrgb
-            });
+            // Bloom needs what is brighter than white, also if the screen can't show that.
+            .unwrap_or(
+                if is_glowing || hdr.contains(arrangement.base_camera) && !is_alone {
+                    ByoTextureFormat::Rgba16Float
+                } else {
+                    ByoTextureFormat::Rgba8UnormSrgb
+                },
+            );
         let size_of_image = if has_content { image.size } else { UVec2::ONE };
         let recreated = resize(&mut images, &group.image, size_of_image, format.to_wgpu());
         if hdr.contains(group.camera) != format.is_hdr() {
@@ -1297,6 +1308,7 @@ pub fn arrange_groups(
                 content: group.image.clone(),
                 region: Rect::from_corners(start, start + at.size.as_vec2()),
                 blur,
+                is_glow: drop.glow > 0.0,
             };
             if old_shadow != Some(&new) {
                 commands.entity(group.stand_in).insert(new);
@@ -1365,9 +1377,12 @@ pub fn arrange_groups(
             has_content: f32::from(u8::from(has_content)),
             cross: effects.cross,
             invert: f32::from(u8::from(effects.backdrop_invert)),
-            glass: effects.glass.map_or(Vec4::ZERO, |g| {
-                Vec4::new(g.strength, g.lines, g.shadow * scale, 0.0)
-            }),
+            glass: effects
+                .glass
+                .map_or(Vec3::ZERO, |g| {
+                    Vec3::new(g.strength, g.lines, g.shadow * scale)
+                })
+                .extend(effects.drop_shadow.map_or(0.0, |s| s.glow)),
             glass_tint: effects.glass.map_or(Vec4::ZERO, |g| as_linear(g.tint)),
         };
         // A material holds on to the textures it was made with.

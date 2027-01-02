@@ -4,7 +4,9 @@
 use std::collections::HashMap;
 use std::io;
 
+use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::localized::second::{self, Kind};
 
 use crate::bars::{Em, Out};
 use crate::forms::{class, frame, text};
@@ -90,7 +92,15 @@ impl Piece {
                 has_title,
                 "absolute order-1 start-2 top-0 h-5 px-1 flex flex-row items-center bg-surface",
             ),
-            false => shown(has_title || has_note, "w-full flex flex-col gap-0.5"),
+            false => shown(
+                has_title || has_note,
+                match second::is_on() {
+                    true => {
+                        "self-start max-w-full flex flex-row flex-wrap items-center gap-x-2 skin-form-group-head"
+                    }
+                    false => "self-start max-w-full flex flex-col gap-0.5 skin-form-group-head",
+                },
+            ),
         };
         // So the line is in the middle of the title.
         let down = match is_etched && has_title {
@@ -137,6 +147,15 @@ impl Piece {
                 if !title.is_empty() {
                     let look = "text-sm skin-form-group-title";
                     text(em, &self.part("title"), title, look)?;
+                    if second::is_on() {
+                        draw_second(
+                            em,
+                            &self.part("second"),
+                            Kind::Group,
+                            self.get("second"),
+                            title,
+                        )?;
+                    }
                 }
                 em.upsert_with("view", &self.part("about"), &look("about"), |em| {
                     note(em, "about")
@@ -248,6 +267,10 @@ impl Piece {
             em.upsert_with("view", &self.part("texts"), &look, |em| {
                 let look = format!("text-sm skin-form-label {faint}");
                 text(em, &self.part("label"), self.get("label"), &look)?;
+                if second::is_on() {
+                    let (own, label) = (self.get("second"), self.get("label"));
+                    draw_second(em, &self.part("second"), Kind::Label, own, label)?;
+                }
                 match self.get("note") {
                     "" => Ok(()),
                     note => {
@@ -256,6 +279,19 @@ impl Piece {
                     }
                 }
             })
+        })
+    }
+
+    /// The label in the second language, below the other one, in a row that is there already
+    fn draw_second(&self, em: &mut Em) -> io::Result<()> {
+        let note = self.part("note");
+        em.patch_with("view", &self.part("texts"), &[], |em| {
+            let (own, label) = (self.get("second"), self.get("label"));
+            draw_second(em, &self.part("second"), Kind::Label, own, label)?;
+            match self.get("note") {
+                "" => Ok(()),
+                _ => em.patch("text", &note, &[]),
+            }
         })
     }
 
@@ -311,6 +347,47 @@ impl Piece {
             .into_iter()
             .try_for_each(|(part, look)| em.patch("view", &self.part(part), &[class(look)]))
     }
+}
+
+/// A label in the second language, where the theme has one. It is there without one, too, for when that changes.
+pub fn draw_second<W: io::Write>(
+    em: &mut Emitter<W>,
+    id: &str,
+    kind: Kind,
+    own: &str,
+    label: &str,
+) -> io::Result<()> {
+    let skins = match kind {
+        Kind::Group => "skin-second-label skin-second-title",
+        _ => "skin-second-label",
+    };
+    draw_second_in(em, id, kind, own, label, skins)
+}
+
+/// The same with colors of its own
+pub fn draw_second_in<W: io::Write>(
+    em: &mut Emitter<W>,
+    id: &str,
+    kind: Kind,
+    own: &str,
+    label: &str,
+    skins: &str,
+) -> io::Result<()> {
+    let found = second::of(kind, own, label);
+    let (content, shown) = match &found {
+        Some(second) => (second.text, &*second.size),
+        None => ("", "hidden"),
+    };
+    let space = match kind {
+        // In a sidebar, it is the one that is cut off if there isn't enough space for both.
+        Kind::Sidebar => "min-w-0 truncate",
+        Kind::Button | Kind::LargeButton => "relative whitespace-nowrap",
+        _ => "whitespace-nowrap",
+    };
+    let look = format!("{space} pointer-events-none {skins} {shown}");
+    let mut props = vec![Prop::val("content", content), class(look)];
+    props.extend(found.map(|s| Prop::val("lang", s.language)));
+    em.upsert("text", id, &props)
 }
 
 impl Rows {
@@ -383,6 +460,31 @@ impl Rows {
         }
         let mut pieces = self.pieces.values();
         frame(out, |em| pieces.try_for_each(|p| p.patch(em, is_etched)))
+    }
+
+    /// Titles have another second language now, or none.
+    pub fn show_second(&mut self, out: Out) -> io::Result<()> {
+        let is_etched = self.is_etched;
+        let mut pieces = self.pieces.values();
+        frame(out, |em| {
+            pieces.try_for_each(|p| {
+                if !p.is_group {
+                    return match (p.get("label"), second::is_on()) {
+                        ("", _) => Ok(()),
+                        (_, true) => p.draw_second(em),
+                        (_, false) => em.destroy("text", &p.part("second")),
+                    };
+                }
+                p.patch(em, is_etched)?;
+                match (p.get("title"), second::is_on()) {
+                    ("", _) => Ok(()),
+                    (title, true) => em.patch_with("view", &p.part("head"), &[], |em| {
+                        draw_second(em, &p.part("second"), Kind::Group, p.get("second"), title)
+                    }),
+                    (_, false) => em.destroy("text", &p.part("second")),
+                }
+            })
+        })
     }
 
     /// The label of a row, for the control in it

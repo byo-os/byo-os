@@ -107,6 +107,35 @@ a scroll bar can.
 There is one of these for a view, on top of its other background. All that look the same are drawn with the same material, so it
 doesn't matter how many there are.
 
+## Materials
+
+`matter-[…]` makes a view out of something: a surface with a grain, in light from the top left, and with an outline of its own. It takes the place of `bg-…`, `border` and `edge-…`.
+
+```
+matter-[clay_rough_5px,#d2aa7a_#c0966a]                      raised clay with a crooked outline
+matter-[leather_-2px,accent-pressed,#38100c,#f0d080_#8c6420] pressed leather with a dark line, and a gold one in it
+matter-[steps_x2,#3c54c0_#101848,#080c28,white]              a frame of pixels that are 2 by 2
+```
+
+The first part says what it is, in any order, then come the color, or one for the top and one for the bottom, and then up to 8 lines from the outside in. Each has a color, or
+one for the top and left and one for the bottom and right, as with [edges](#edges).
+
+| | |
+|---|---|
+| `clay` `tablet` `parchment` `leather` `stone` `metal` `wood` | the grain. A `tablet` is clay that someone has written on, with wedges between ruled lines. They only look like writing. Without any, it is smooth |
+| `cut` `steps` `rough` | what corners are like, which are as large as `rounded-…` says: cut off, steps of pixels, or crooked all around. Otherwise they are round |
+| `3px`, `-3px` | how far it is raised, or pressed in |
+| `80%` | how much one sees of the grain. Use less than half of it below text |
+| `x2` | how wide lines and steps are |
+
+- `matter-none` takes it away, and a state such as `button-pressed` replaces all of it.
+- Views next to each other have different parts of the grain.
+- Something raised only gets darker at its own edge. Give it a `shadow-…` for the one below it.
+- With few colors, and on [e-ink](SOFTWARE.md#e-ink), only colors, lines and corners are left.
+- `window-frame` can’t have one, as it is hollow.
+
+The same is drawn with and without a GPU: `libs/raster/src/matter.rs` and `render/matter.wgsl` have to stay the same. Tiles with grains are calculated when something needs them first.
+
 ## Ink
 
 With the class `splash`, a color spreads from where someone presses a view until it covers it, stays while it is held, and fades. It is over

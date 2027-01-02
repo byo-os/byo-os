@@ -5682,6 +5682,31 @@ msgstr "Mountain View"
 msgid "Workstations"
 msgstr "वर्कस्टेशन"
 
+#. A group of themes that look like computers people had at home in the 1980s and 1990s
+#: apps/preferences/src/themes.rs
+msgid "Home Computers"
+msgstr "होम कंप्यूटर"
+
+#. A group of themes that look like computers in films about the future
+#: apps/preferences/src/themes.rs
+msgid "Science Fiction"
+msgstr "विज्ञान कथा"
+
+#. A group of themes that look like the menus of old video games
+#: apps/preferences/src/themes.rs
+msgid "Video Games"
+msgstr "वीडियो गेम"
+
+#. A group of themes that look like things, such as a music player made of metal or a wooden desk
+#: apps/preferences/src/themes.rs
+msgid "Objects"
+msgstr "वस्तुएँ"
+
+#. A group of themes that look as if someone had made them by hand, such as of clay or with crayons
+#: apps/preferences/src/themes.rs
+msgid "Made by Hand"
+msgstr "हाथ से बने"
+
 #: apps/preferences/src/themes.rs
 msgid "Others"
 msgstr "अन्य"

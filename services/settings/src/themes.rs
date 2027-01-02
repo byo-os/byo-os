@@ -7,6 +7,7 @@ use std::ops::Range;
 use std::path::{Path, PathBuf};
 
 use byo::Prop;
+use byo_kit::localized::second;
 use byo_kit::out::{flag, val};
 use byo_kit::tr;
 use toml_edit::{ImDocument, Item, TableLike, Value};
@@ -29,7 +30,7 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 42] = [
+const STRUCTURE: [(&str, &[&str]); 44] = [
     (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
@@ -77,7 +78,11 @@ const STRUCTURE: [(&str, &[&str]); 42] = [
             "dots", "squares", "flat", "boxes", "arrows", "blocks", "strip", "wedges", "beads",
         ],
     ),
+    // Words on the buttons of windows, instead of signs
+    ("window-words", &["none", "usual", "stern"]),
     ("window-frame-corners", &["plain", "notches", "arms"]),
+    // Whether the frame says which app it is, and so on, below the window
+    ("window-labels", &["none", "frame"]),
     ("sheet-look", &["sheet", "window", "box"]),
     ("button-order", &["cancel-first", "confirm-first"]),
     ("dialog-buttons", &["row", "bar"]),
@@ -133,10 +138,10 @@ const FRAMES: [(&str, f64, f64); 16] = [
     ("window-close-width", 11.0, 64.0),
     ("window-button-gap", 0.0, 12.0),
     ("window-button-height", 11.0, 32.0),
-    ("window-frame-width", 1.0, 8.0),
-    ("window-frame-top", 1.0, 8.0),
-    ("window-frame-bottom", 1.0, 12.0),
-    ("window-box-width", 1.0, 8.0),
+    ("window-frame-width", 1.0, 40.0),
+    ("window-frame-top", 1.0, 40.0),
+    ("window-frame-bottom", 1.0, 40.0),
+    ("window-box-width", 1.0, 40.0),
     ("taskbar-height", 28.0, 48.0),
     ("dock-tile", 48.0, 80.0),
     ("dock-gap", 0.0, 8.0),
@@ -262,7 +267,7 @@ const TOLD: [&str; 12] = [
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 53] = [
+const SIZES: [(&str, f64, f64); 54] = [
     ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
@@ -317,6 +322,8 @@ const SIZES: [(&str, f64, f64); 53] = [
     ("document-tab-size", 18.0, 40.0),
     ("list-header-size", 16.0, 40.0),
     ("font-size", 11.0, 18.0),
+    // In degrees
+    ("text-tilt", 0.0, 5.0),
 ];
 
 const WORDS: [(&str, &[&str]); 2] = [
@@ -425,6 +432,8 @@ pub struct Theme {
     is_colored: bool,
     pub mistakes: Vec<Mistake>,
     images: Vec<images::Image>,
+    /// One of the pictures that are drawn by code, for the desktop
+    drawn: Option<String>,
     /// Where these are, and the picture for the desktop
     folder: Option<PathBuf>,
     /// What is wrong with their files now
@@ -455,6 +464,21 @@ impl Reader {
         let line = span.map_or(1, |s| self.line(s.start));
         self.mistakes.push((line, what));
     }
+}
+
+/// Whether it could be the code of a language, such as `ja` or `pt-BR`
+fn is_language(code: &str) -> bool {
+    let is_fine =
+        |p: &str| (2..=8).contains(&p.len()) && p.chars().all(|c| c.is_ascii_alphanumeric());
+    code.split('-').all(is_fine)
+}
+
+/// Whether it is the name of a picture that is drawn by code, which can't be the path of a file
+fn is_drawn(path: &str) -> bool {
+    path.strip_prefix("drawn:").is_some_and(|id| {
+        let is_fine = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
+        (1..=40).contains(&id.len()) && id.chars().all(is_fine)
+    })
 }
 
 /// The values of a table. A theme has texts, numbers and booleans.
@@ -745,6 +769,23 @@ impl Theme {
     fn read_structure(&mut self, table: Option<&dyn TableLike>, reader: &mut Reader) {
         for (key, value, span) in values(table) {
             match (key.as_str(), value.as_str()) {
+                ("second-language", value) => match is_language(value) {
+                    true => self.structure.push(val("second-language", value)),
+                    false => reader.mistake(span, format!("{key}: must be a language such as ja")),
+                },
+                ("second-language-for", value) => match second::is_choice(value) {
+                    true => self.structure.push(val("second-language-for", value)),
+                    false => {
+                        reader.mistake(span, format!("{key}: must be such as title=lg menu=none"))
+                    }
+                },
+                ("desktop-picture", value) => match is_drawn(value) {
+                    true => self.drawn = Some(value.to_owned()),
+                    false => reader.mistake(
+                        span,
+                        format!("{key}: only a picture such as drawn:bloom can be here"),
+                    ),
+                },
                 ("scroll-arrows", "true") => self.structure.push(flag("scroll-arrows")),
                 ("scroll-arrows", "false") => {}
                 (name, value) => {
@@ -840,6 +881,9 @@ impl Theme {
         if byo_kit::props::get(&self.structure, "desktop-look") != Some("own") {
             return None;
         }
+        if self.drawn.is_some() {
+            return self.drawn.clone();
+        }
         let folder = self.folder.as_ref()?.canonicalize().ok()?;
         let path = folder.join("wallpaper.jpg").canonicalize().ok()?;
         // A link could lead to something private.
@@ -857,8 +901,12 @@ impl Theme {
         let mut all = images::read(table, line, |item, what| wrong.push((item.span(), what)));
         all.retain(|image| {
             let has_skin = self.skins.iter().any(|(name, _)| *name == image.skin);
+            // That of a window is drawn before all that is in the window, so nothing is hidden.
+            let is_frame = image.skin.starts_with("window-frame");
             let what = match has_skin {
-                true if is_hollow(&image.skin) => "can’t have an image, as it is around something",
+                true if is_hollow(&image.skin) && !is_frame => {
+                    "can’t have an image, as it is around something"
+                }
                 true => return true,
                 false => "needs classes in [skins], too",
             };
@@ -1391,11 +1439,13 @@ const VARIANTS: [&str; 12] = [
 ];
 
 /// Only looks: whatever comes after them, nothing is hidden or somewhere else.
-const LOOKS: [&str; 26] = [
+const LOOKS: [&str; 28] = [
     "pulldown-sign",
     "bg-",
     "rounded-",
     "edge-",
+    "matter-",
+    "bloom-",
     "shadow-",
     "inset-shadow-",
     "from-",
@@ -1529,7 +1579,7 @@ const AT_THE_EDGE: [&str; 9] = [
 
 /// The frame of a window can also have these. It is drawn before all that is in the window, so they are only behind
 /// that.
-const OF_GLASS: [&str; 3] = ["glass", "backdrop-blur", "backdrop-saturate-"];
+const OF_GLASS: [&str; 4] = ["matter-", "glass", "backdrop-blur", "backdrop-saturate-"];
 
 /// The pixels of `4`, `px` or `[4px]`
 fn pixels(value: &str) -> Option<f64> {
@@ -1955,7 +2005,7 @@ mod tests {
         }
     }
 
-    const OURS: [(&str, &str); 14] = [
+    const OURS: [(&str, &str); 32] = [
         (
             "redmond-classic",
             include_str!("../../../assets/themes/redmond-classic.toml"),
@@ -2009,6 +2059,78 @@ mod tests {
             include_str!("../../../assets/themes/ceramic.toml"),
         ),
         ("paper", include_str!("../../../assets/themes/paper.toml")),
+        (
+            "code-amber",
+            include_str!("../../../assets/themes/code-amber.toml"),
+        ),
+        (
+            "illuminated",
+            include_str!("../../../assets/themes/illuminated.toml"),
+        ),
+        (
+            "ea-nasir",
+            include_str!("../../../assets/themes/ea-nasir.toml"),
+        ),
+        (
+            "santa-clara",
+            include_str!("../../../assets/themes/santa-clara.toml"),
+        ),
+        (
+            "palo-alto",
+            include_str!("../../../assets/themes/palo-alto.toml"),
+        ),
+        (
+            "cupertino-pocket",
+            include_str!("../../../assets/themes/cupertino-pocket.toml"),
+        ),
+        (
+            "text-mode",
+            include_str!("../../../assets/themes/text-mode.toml"),
+        ),
+        (
+            "phosphor",
+            include_str!("../../../assets/themes/phosphor.toml"),
+        ),
+        (
+            "light-grid",
+            include_str!("../../../assets/themes/light-grid.toml"),
+        ),
+        (
+            "hologram",
+            include_str!("../../../assets/themes/hologram.toml"),
+        ),
+        (
+            "rack-unit",
+            include_str!("../../../assets/themes/rack-unit.toml"),
+        ),
+        (
+            "candy-shell",
+            include_str!("../../../assets/themes/candy-shell.toml"),
+        ),
+        (
+            "captains-desk",
+            include_str!("../../../assets/themes/captains-desk.toml"),
+        ),
+        (
+            "save-point",
+            include_str!("../../../assets/themes/save-point.toml"),
+        ),
+        (
+            "pocket-quest",
+            include_str!("../../../assets/themes/pocket-quest.toml"),
+        ),
+        (
+            "gingerbread",
+            include_str!("../../../assets/themes/gingerbread.toml"),
+        ),
+        (
+            "blueprint",
+            include_str!("../../../assets/themes/blueprint.toml"),
+        ),
+        (
+            "sketchbook",
+            include_str!("../../../assets/themes/sketchbook.toml"),
+        ),
     ];
 
     #[test]
@@ -2021,7 +2143,7 @@ mod tests {
             let theme = Theme::read(text);
             assert!(theme.mistakes.is_empty(), "{id}: {:?}", theme.mistakes);
             assert!(
-                !theme.name.is_empty() && theme.palettes[0].is_some(),
+                !theme.name.is_empty() && theme.palettes.iter().any(Option::is_some),
                 "{id}"
             );
             assert!(theme.accents.len() > 5, "{id}");
@@ -2482,6 +2604,29 @@ mod tests {
         assert!(listed.contains(&val("schemes", "light")) && listed.contains(&val("name", "x")));
     }
 
+    /// Skins of these are materials or drawings in colors of their own, which wouldn't follow others. They have accent
+    /// colors instead.
+    const WITHOUT_COMBINATIONS: [&str; 18] = [
+        "code-amber",
+        "illuminated",
+        "ea-nasir",
+        "santa-clara",
+        "palo-alto",
+        "cupertino-pocket",
+        "text-mode",
+        "phosphor",
+        "light-grid",
+        "hologram",
+        "rack-unit",
+        "candy-shell",
+        "captains-desk",
+        "save-point",
+        "pocket-quest",
+        "gingerbread",
+        "blueprint",
+        "sketchbook",
+    ];
+
     /// What people have now stays exactly as it is if they choose the colors that it has.
     #[test]
     fn combinations_of_ours() {
@@ -2490,6 +2635,10 @@ mod tests {
             if theme.only_scheme().is_none() {
                 // Its accents are combinations already.
                 assert!(id == "paper" && theme.colors.is_empty(), "{id}");
+                continue;
+            }
+            if WITHOUT_COMBINATIONS.contains(&id) {
+                assert!(theme.colors.is_empty(), "{id}");
                 continue;
             }
             assert!(theme.colors.len() > 2, "{id}");

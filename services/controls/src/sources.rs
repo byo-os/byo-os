@@ -8,6 +8,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 
 use byo::protocol::Prop;
+use byo_kit::localized::second::{self, Kind};
 use byo_kit::native::Native;
 
 use crate::bars::{Answer, Em, Out};
@@ -16,6 +17,7 @@ use crate::forms::{class, frame, text};
 use crate::list::Ranges;
 use crate::native;
 use crate::phone;
+use crate::rows::draw_second;
 use crate::state::{Daemon, expansion_prefix, number};
 
 const LIST: &str = "source-list";
@@ -443,6 +445,16 @@ impl Item {
         em.upsert_with("view", &self.part(&format!("box-{name}")), &props, inside)
     }
 
+    /// What is around the label, which has the space that the one in the second language leaves, or comes first
+    fn texts_look(&self) -> Prop {
+        let second = second::of(Kind::Sidebar, self.get("second"), self.get("label"));
+        let space = match second {
+            Some(_) => "grow shrink-0 max-w-full",
+            None => "flex-1 vertical-ui:flex-auto min-w-0",
+        };
+        class(format!("{space} flex flex-col pointer-events-none"))
+    }
+
     fn draw_row(&self, em: &mut Em, label: &str) -> io::Result<()> {
         // What the app has there is below the rest, but gets the pointer first.
         em.slot_push("_")?;
@@ -492,11 +504,14 @@ impl Item {
         }
         em.pop()?;
         em.slot_push("label")?;
-        let look = [class(
-            "flex-1 vertical-ui:flex-auto min-w-0 flex flex-col pointer-events-none",
-        )];
+        let look = [self.texts_look()];
         em.upsert_with("view", &self.part("texts"), &look, |em| {
-            text(em, &self.part("label"), label, "text-sm text-fg truncate")?;
+            text(
+                em,
+                &self.part("label"),
+                label,
+                "text-sm truncate skin-side-item-label",
+            )?;
             match self.get("detail") {
                 "" => Ok(()),
                 detail => {
@@ -506,6 +521,15 @@ impl Item {
             }
         })?;
         em.pop()?;
+        if second::is_on() {
+            draw_second(
+                em,
+                &self.part("second"),
+                Kind::Sidebar,
+                self.get("second"),
+                label,
+            )?;
+        }
         if !self.get("count").is_empty() {
             let look = "text-xs text-fg-muted shrink-0 pointer-events-none";
             text(em, &self.part("count"), self.get("count"), look)?;
@@ -721,6 +745,30 @@ impl Sources {
         let mut all: Vec<usize> = all.map(|i| i.index).collect();
         all.sort_unstable();
         all
+    }
+
+    /// Labels have another second language now, or none.
+    pub fn show_second(&self, out: Out) -> io::Result<()> {
+        let mut items = self.items.values();
+        frame(out, |em| {
+            items.try_for_each(|i| match second::is_on() {
+                _ if i.is_native || i.is("heading") => Ok(()),
+                true => em.patch_with(i.kind(), &i.part("root"), &[], |em| {
+                    em.patch("view", &i.part("texts"), &[i.texts_look()])?;
+                    draw_second(
+                        em,
+                        &i.part("second"),
+                        Kind::Sidebar,
+                        i.get("second"),
+                        i.get("label"),
+                    )
+                }),
+                false => {
+                    em.patch("view", &i.part("texts"), &[i.texts_look()])?;
+                    em.destroy("text", &i.part("second"))
+                }
+            })
+        })
     }
 
     pub fn set_vertical(&mut self, is_vertical: bool) {

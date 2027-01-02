@@ -2,6 +2,7 @@
 //!
 //! In settings, they are `drawn:<id>`, where other wallpapers have a path.
 
+mod alarm;
 pub(crate) mod art;
 pub(crate) mod fun;
 mod neon;
@@ -99,6 +100,7 @@ impl Wall {
 /// All of them, in the order that they are shown in
 pub fn all() -> impl Iterator<Item = &'static Wall> {
     let all = art::LOGOS.iter().chain(art::ABSTRACT).chain(art::SCENES);
+    let all = all.chain(alarm::ALL);
     all.chain(fun::ALL).chain(tiles::ALL)
 }
 

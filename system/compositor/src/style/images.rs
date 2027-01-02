@@ -55,6 +55,7 @@ pub fn replace_background(props: &mut ViewFields, skin: &str) {
     props.border_color = None;
     props.tw_border_sides = [None; 4];
     props.edges = None;
+    props.matter = None;
     props.tw_box_shadow = None;
     props.relief = None;
     props.bubble = None;

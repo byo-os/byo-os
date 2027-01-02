@@ -28,6 +28,7 @@ use bevy::{
 
 use super::edges::EdgesMaterial;
 use super::group::{Backdrop, Group, GroupMaterial, ShadowBlur, aabb, clipped, shadow_extent};
+use super::matter::MatterMaterial;
 use super::mirror::Mirror;
 use super::relief::ReliefMaterial;
 use super::splash::SplashMaterial;
@@ -420,6 +421,7 @@ fn add_assets(world: &mut World, entities: &mut EntityHashSet) -> bool {
     add_materials::<GroupMaterial>(world, entities);
     add_materials::<ReliefMaterial>(world, entities);
     add_materials::<EdgesMaterial>(world, entities);
+    add_materials::<MatterMaterial>(world, entities);
     add_materials::<SplashMaterial>(world, entities);
     let mut new = changed_assets::<Image>(world);
     let conversions = world.get_resource::<Conversions>();
