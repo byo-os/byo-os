@@ -1812,6 +1812,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "התיקייה עם הספרים שלכם. אם ריק, זו התיקייה ״Books״ בתוך תיקיית המסמכים."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "גודל העמודים בספרים. עם “auto” העמודים גדולים כמו החלון."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "הזום של עמודים בגודל קבוע: “fit” או מספר כמו 1.5."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "איך מדפדפים בעמודים."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "האם הסכמת לחפש ספרים באתר הזה."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "האזור שהפורמטים מתאימים לו, למשל ״und_PT״ או ״de_DE״. ״auto״ תואם את שפת המערכת."
 
@@ -2206,6 +2222,10 @@ msgstr "הצגת תמונות ממוזערות של העמודים בסרגל ה
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "הצגת רשת מאחורי תמונות שקופות."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "האם מסמכים נגללים, או מוצגים כעמוד אחד או שניים לדפדוף."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

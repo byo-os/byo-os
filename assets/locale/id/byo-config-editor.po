@@ -1804,6 +1804,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "Folder berisi buku Anda. Jika kosong, folder Books di folder Dokumen Anda."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "Ukuran halaman buku. Dengan “auto”, halaman sebesar jendela."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "Zoom untuk halaman dengan ukuran tetap: “fit”, atau angka seperti 1.5."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "Cara halaman dibalik."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "Apakah Anda telah setuju untuk mencari buku di situs web ini."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "Wilayah yang diikuti format, seperti “und_PT” atau “de_DE”. “auto” mengikuti bahasa sistem."
 
@@ -2198,6 +2214,10 @@ msgstr "Tampilkan gambar mini halaman di bar samping."
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "Tampilkan kisi di belakang gambar transparan."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "Apakah dokumen digulir, atau memiliki satu atau dua halaman untuk dibalik."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

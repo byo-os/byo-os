@@ -1804,6 +1804,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "โฟลเดอร์ที่มีหนังสือของคุณ หากเว้นว่างไว้ จะเป็น Books ในโฟลเดอร์เอกสาร"
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "ขนาดหน้าของหนังสือ หากเป็น “auto” หน้าจะใหญ่เท่ากับหน้าต่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "การซูมของหน้าที่มีขนาดคงที่: “fit” หรือตัวเลข เช่น 1.5"
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "วิธีพลิกหน้า"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "คุณได้ยินยอมให้ค้นหาหนังสือบนเว็บไซต์นี้หรือไม่"
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "ภูมิภาคที่ใช้กับรูปแบบต่างๆ เช่น “und_PT” หรือ “de_DE” หากใช้ “auto” จะเป็นไปตามภาษาของระบบ"
 
@@ -2198,6 +2214,10 @@ msgstr "แสดงภาพย่อของหน้าในแถบด้
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "แสดงตารางด้านหลังรูปภาพโปร่งใส"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "เอกสารจะเลื่อนดู หรือมีหนึ่งหรือสองหน้าให้พลิก"
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

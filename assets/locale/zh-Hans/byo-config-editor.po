@@ -1804,6 +1804,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "图书的文件夹。如果为空，则为“文档”文件夹中的 Books。"
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "图书页面的大小。使用“auto”时，页面与窗口一样大。"
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "固定大小页面的缩放：“fit”或数字，例如 1.5。"
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "翻页的方式。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "你是否已同意在此网站上搜索图书。"
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "格式所依据的地区，例如“und_PT”或“de_DE”。“auto”表示跟随系统语言。"
 
@@ -2198,6 +2214,10 @@ msgstr "在边栏中显示页面缩略图。"
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "在透明图像后方显示网格。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "文稿是滚动显示，还是以单页或双页翻页显示。"
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

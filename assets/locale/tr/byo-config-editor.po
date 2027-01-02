@@ -1808,6 +1808,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "Kitaplarınızın bulunduğu klasör. Boşsa Belgeler klasörünüzdeki Books."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "Kitaplardaki sayfaların boyutu. “auto” ile sayfalar pencere kadar büyüktür."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "Sabit boyutlu sayfaların yakınlaştırması: “fit” veya 1.5 gibi bir sayı."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "Sayfaların nasıl çevrildiği."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "Bu web sitesinde kitap aramayı kabul edip etmediğiniz."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "Biçimlerin uyduğu bölge, örneğin “und_PT” veya “de_DE”. “auto” sistemin diline uyar."
 
@@ -2202,6 +2218,10 @@ msgstr "Kenar çubuğunda sayfaların küçük resimlerini göster."
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "Saydam görüntülerin arkasında ızgara göster."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "Belgelerin kaydırılacağı mı yoksa çevrilecek bir veya iki sayfası mı olacağı."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

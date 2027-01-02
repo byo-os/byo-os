@@ -1808,6 +1808,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "Ном байгаа хавтас. Хоосон бол “Документ” хавтас доторх “Ном” хавтас."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "Номын хуудасны хэмжээ. “auto” үед хуудас цонхтой ижил том байна."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "Тогтмол хэмжээтэй хуудасны томруулалт: “fit” эсвэл 1.5 зэрэг тоо."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "Хуудсыг хэрхэн эргүүлэх."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "Энэ вэбсайтаас ном хайхыг та зөвшөөрсөн эсэх."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "Форматыг тодорхойлох бүс нутаг, жишээ нь “und_PT” эсвэл “de_DE”. “auto” бол системийн хэлийг дагана."
 
@@ -2202,6 +2218,10 @@ msgstr "Хуудасны бяцхан зургийг хажуугийн самб
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "Тунгалаг зургийн ард тор харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "Баримтыг гүйлгэх үү, эсвэл нэг юм уу хоёр хуудсаар эргүүлэх үү."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."
