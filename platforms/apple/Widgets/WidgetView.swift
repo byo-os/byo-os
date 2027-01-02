@@ -29,7 +29,7 @@ struct WidgetView: View {
 
   private var alignment: Alignment {
     switch widget.name {
-    case "checkbox", "switch", "radio-group": return .leading
+    case "checkbox", "switch", "radio-group", "spinner", "hyperlink": return .leading
     default: return .center
     }
   }
@@ -58,6 +58,12 @@ struct WidgetBody: View {
     case "slider": SliderWidget(widget: widget, chosen: chosen, act: act)
     case "stepper": StepperWidget(widget: widget, chosen: chosen, act: act)
     case "progress-bar": ProgressWidget(widget: widget)
+    case "spinner": SpinnerWidget(widget: widget)
+    case "hyperlink": LinkWidget(widget: widget, act: act)
+    #if os(macOS)
+      case "help-button": HelpWidget(widget: widget, act: act)
+      case "dial": DialWidget(widget: widget, chosen: chosen, act: act)
+    #endif
     case "text-frame": TextFrameWidget(widget: widget, height: act.item?.rect.height ?? 0)
     default: EmptyView()
     }

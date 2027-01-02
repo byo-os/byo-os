@@ -74,6 +74,14 @@ pub fn caution(is_dark: bool) -> [u8; 3] {
     }
 }
 
+/// A link that someone has opened. WinUI has no color for that, so it is as in Edge.
+pub fn visited(is_dark: bool) -> Color {
+    solid(match is_dark {
+        true => [0xd9, 0xb0, 0xe8],
+        false => [0x88, 0x17, 0x98],
+    })
+}
+
 /// For the text of what destroys something, with the name of its usual color
 pub fn red_text(name: &str, is_dark: bool) -> Colors {
     let red = solid(critical(is_dark));

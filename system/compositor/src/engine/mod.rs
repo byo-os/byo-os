@@ -482,13 +482,16 @@ impl Engine {
             .again
             .extend(late);
 
+        // What the last update was about is on the screen now.
+        crate::frame::answer_now(self.app.world_mut());
         self.app.update();
 
         let world = self.app.world_mut();
         let redraws = world.get_resource::<Messages<RequestRedraw>>();
         let is_moving = redraws.is_some_and(|m| m.iter_current_update_messages().next().is_some());
         let mut frame = std::mem::take(&mut world.resource_mut::<collect::Known>().frame);
-        frame.is_moving = is_moving;
+        // Who waits for a frame gets to know about it with the next update.
+        frame.is_moving = is_moving || crate::frame::is_awaited(world);
         let cursor = world.resource::<Shown>().0;
         if self.cursor != cursor {
             cursor.clone_into(&mut self.cursor);

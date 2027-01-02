@@ -8,8 +8,7 @@ use byo_winui_bindings::{self as xaml, *};
 use windows_core::{EventRevoker, IInspectable, Interface, Result};
 
 use super::colors::{self, Colors};
-use super::{Env, Kind, Words, resource, tell};
-use crate::host::host;
+use super::{Env, Kind, Words, press, resource};
 use crate::xaml::{Xaml, canvas, edges};
 
 /// How large an icon is
@@ -108,11 +107,9 @@ impl Button {
         if let Some(colors) = own_colors(style, env) {
             colors::recolor(&element, &colors)?;
         }
-        let click = button.cast::<IButtonBase>()?.Click(move |_, _| {
-            let rect = host().and_then(|host| host.place(node));
-            let from = rect.map(|[x, y, w, h]| ("from".to_owned(), format!("{x} {y} {w} {h}")));
-            tell(node, "press", from.into_iter().collect());
-        })?;
+        let click = button
+            .cast::<IButtonBase>()?
+            .Click(move |_, _| press(node))?;
         Ok(Self {
             button,
             content: RefCell::new(None),

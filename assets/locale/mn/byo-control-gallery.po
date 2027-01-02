@@ -96,7 +96,47 @@ msgstr "Одоогоор юу ч сонгоогүй"
 msgid "Choose a fruit"
 msgstr "Жимс сонгох"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Гэрэл, холбоос, тусламж"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Төлөвийн гэрэл"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Удаан"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Амжилтгүй"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Холбоос"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Үзсэн"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Нэр томьёо"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Тусламжийн товч"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "Тоо"
 
@@ -136,45 +176,6 @@ msgstr "Дууны түвшин"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "Тэнцвэр"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "Гэрэл, холбоос, тусламж"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "Төлөвийн гэрэл"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "Удаан"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "Амжилтгүй"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "Холбоос"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "Вебсайт"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "Үзсэн"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "Нэр томьёо"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "Тусламжийн товч"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

@@ -96,7 +96,47 @@ msgstr "Пока ничего не выбрано"
 msgid "Choose a fruit"
 msgstr "Выберите фрукт"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Индикаторы, ссылки и справка"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Индикаторы состояния"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Медленно"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Ошибка"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Ссылки"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Сайт"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Посещённая"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Термин"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Кнопка справки"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "Числа"
 
@@ -136,45 +176,6 @@ msgstr "Громкость"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "Баланс"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "Индикаторы, ссылки и справка"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "Индикаторы состояния"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "Медленно"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "Ошибка"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "Ссылки"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "Сайт"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "Посещённая"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "Термин"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "Кнопка справки"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

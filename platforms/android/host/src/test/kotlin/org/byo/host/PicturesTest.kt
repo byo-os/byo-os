@@ -183,6 +183,20 @@ class PicturesTest {
     }
 
     @Test
+    fun smallThings() {
+        val made = Made(411, 200)
+        made.widget("spinner", listOf(20, 20, 180, 24), "label" to "Loading", "size" to "sm")
+        made.widget("spinner", listOf(210, 20, 180, 24), "label" to "Waiting", "paused" to "")
+        made.widget("hyperlink", listOf(20, 60, 180, 24), "label" to "Website", "url" to "https://example.org")
+        made.widget("hyperlink", listOf(210, 60, 180, 24), "url" to "https://example.org", "visited" to "")
+        made.widget("hyperlink", listOf(20, 90, 180, 24), "label" to "Checksum", "variant" to "term")
+        made.widget("hyperlink", listOf(210, 90, 180, 24), "label" to "Off", "disabled" to "")
+        made.widget("text-frame", listOf(20, 130, 180, 48), "invalid" to "")
+        made.widget("text-frame", listOf(210, 130, 180, 48), "invalid" to "", "focused" to "")
+        show("small", false, made.frame())
+    }
+
+    @Test
     fun saysHowMuchSpaceTheTitleNeeds() {
         show("bar", false, controls())
         val room = said.told.map { it.toString() }.last { "\"room\",\"node\":3," in it }

@@ -96,7 +96,47 @@ msgstr "ยังไม่ได้เลือก"
 msgid "Choose a fruit"
 msgstr "เลือกผลไม้"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "ไฟ ลิงก์ และวิธีใช้"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "ไฟสถานะ"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "ช้า"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "ลิงก์"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "เยี่ยมชมแล้ว"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "คำศัพท์"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "ปุ่มวิธีใช้"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "ตัวเลข"
 
@@ -136,45 +176,6 @@ msgstr "ระดับเสียง"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "สมดุลเสียง"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "ไฟ ลิงก์ และวิธีใช้"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "ไฟสถานะ"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "ช้า"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "ล้มเหลว"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "ลิงก์"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "เว็บไซต์"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "เยี่ยมชมแล้ว"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "คำศัพท์"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "ปุ่มวิธีใช้"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

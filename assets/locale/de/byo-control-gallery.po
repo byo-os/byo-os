@@ -96,7 +96,47 @@ msgstr "Noch nichts ausgewählt"
 msgid "Choose a fruit"
 msgstr "Obst auswählen"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Leuchten, Links und Hilfe"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Statusleuchten"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Langsam"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Links"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Website"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Besucht"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Begriff"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Hilfetaste"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "Zahlen"
 
@@ -136,45 +176,6 @@ msgstr "Lautstärke"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "Balance"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "Leuchten, Links und Hilfe"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "Statusleuchten"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "Langsam"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "Fehlgeschlagen"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "Links"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "Website"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "Besucht"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "Begriff"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "Hilfetaste"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

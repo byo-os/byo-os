@@ -56,7 +56,7 @@ internal class Measures(private val ask: (Widget, width: Float?) -> Measured) {
         /** These change often, and never the size. */
         val others = setOf(
             "checked", "mixed", "pressed", "focused", "disabled", "tooltip", "aria-label", "min",
-            "max", "step", "mark", "from", "ticks", "default", "selected", "rtl",
+            "max", "step", "mark", "from", "ticks", "default", "selected", "rtl", "paused", "visited",
         )
     }
 }
