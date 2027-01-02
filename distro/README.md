@@ -111,7 +111,7 @@ Only in virtual machines so far, never on a real computer. “Works” means: in
 | UEFI, whole disk, encrypted ext4 | earlier disc | earlier disc | earlier disc |
 | BIOS, free space, ext4 | works | not yet | not yet |
 | BIOS, whole disk, encrypted ext4 | earlier disc | not yet | not yet |
-| BIOS, whole disk, btrfs | not yet | works | not yet |
+| BIOS, whole disk, btrfs | not yet | works | works |
 | Going back to before an update | works | works | works |
 | Secure Boot | not yet | can’t | can’t |
 
