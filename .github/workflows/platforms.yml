@@ -432,6 +432,8 @@ jobs:
     needs: winui-build
     if: ${{ needs.winui-build.result == 'success' || (always() && inputs.built) }}
     runs-on: windows-latest
+    # It takes less than ten. If GitHub loses the computer, others would wait for it for most of an hour.
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
