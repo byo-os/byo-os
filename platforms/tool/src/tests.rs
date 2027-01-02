@@ -245,6 +245,9 @@ fn translations_come_along() {
     let files = crate::data::translations(&root(), &parts);
     let has = |to: &str| files.iter().any(|(_, t)| t == to);
     assert!(has("byo-os/assets/locale/ja/common.po") && has("byo-os/assets/locale/names"));
+    // That folder is there as a whole, so nothing else can be put into it. It isn't a language.
+    let is_inside = |to: &str| to.starts_with("byo-os/assets/locale/names/");
+    assert!(!files.iter().any(|(_, t)| is_inside(t)));
 
     let all = all();
     let notes = all.apps.iter().find(|a| a.program == "byo-notes").unwrap();

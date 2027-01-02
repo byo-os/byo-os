@@ -427,7 +427,9 @@ pub fn setup_io(
             #observe font,font-library,skin,palette,key-bindings,display-settings
             #observe virtual-screen,screen-copy,screen-settings,screen-inset
             #observe screen-orientation,orientation-sensor,screen-edge
+            #observe zoom,color-filter,key-filter,pointer-filter,key-grab,touch-grab,pointer-watcher
             #handle view?measure,text?measure,layer?measure,window?measure,lock?measure
+            #handle view?places,pointer?places
             #handle view?frame,layer?frame,window?frame,lock?frame
             #handle view?buffer-formats,view?screenshot
             #handle view?scroll-to,view?scroll-by

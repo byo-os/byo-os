@@ -31,8 +31,10 @@ use byo_kit::props::get;
 use serde_json::Value;
 
 use desk::Desk;
+pub use desk::is_never;
 use draw::Drawings;
 use hands::Hands;
+pub use see::read as read_picture;
 use see::{Frame, Refs};
 use ui::Uis;
 

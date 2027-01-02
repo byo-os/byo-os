@@ -1106,6 +1106,14 @@ They are off until someone chooses a provider, and nothing is sent to others bef
 `byo-translate` (Translate) is the app for translating, which uses the same provider with `?translate`. See
 [`services/assistant/ASSISTANT.md`](services/assistant/ASSISTANT.md).
 
+### Accessibility
+
+`byo-accessibility` has the screen reader, zoom, color filters, Sticky Keys, Voice Control, Switch Control, Dwell Control, a pointer that follows the head, Live Captions, focus mode and so on. What only
+the compositor can do are objects such as `zoom`, `color-filter`, `key-filter`, `key-grab` and `touch-grab`. What can be computed without devices is in `libs/access` (`byo-access`).
+Whatever can be pressed and isn't a control needs a `role`, and an `aria-label` if it has no text. What is chosen in a list that has the focus as a whole says `aria-selected` or `aria-current`, and
+news say `role=alert`. What shows pictures of its own leaves out those of `byo_kit::phobias`. See [`services/accessibility/ACCESSIBILITY.md`](services/accessibility/ACCESSIBILITY.md) and
+[`system/compositor/ACCESSIBILITY.md`](system/compositor/ACCESSIBILITY.md).
+
 ### Small language models
 
 `byo-inference` runs them in its own process, in Rust with candle, without a server or a network. A `language-model` object says which there is and what

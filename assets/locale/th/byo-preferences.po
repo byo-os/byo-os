@@ -41,6 +41,875 @@ msgstr "ตัวแก้ไขการกำหนดค่า"
 msgid "More"
 msgstr "เพิ่มเติม"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "โปรแกรมอ่านหน้าจอ"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "อ่านสิ่งที่อยู่บนหน้าจอออกเสียง เปิดหรือปิดได้ทุกที่ด้วย ⌘F5"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "อัตราการพูด"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "ความละเอียดในการพูด"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "“สูง” จะบอกวิธีใช้สิ่งต่างๆ ด้วย"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "ต่ำ"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "ปานกลาง"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "สูง"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "อ่านการแจ้งเตือน"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "แสดงกรอบรอบสิ่งที่อ่าน"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "แสดงคำบรรยาย"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "สิ่งที่อ่านและปุ่มที่สำคัญที่สุด มีประโยชน์สำหรับลองดูว่าแอปทำงานกับโปรแกรมอ่านหน้าจออย่างไร"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "เครื่องหมายวรรคตอน"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "ไม่มี"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "บางส่วน"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "ทั้งหมด"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "อีโมจิ"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "อ่านตัวที่ซ้ำกันครั้งเดียว"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "อ่านทั้งหมด"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "ไม่อ่าน"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "ทำให้ข้อความที่ผิดปกติเรียบง่ายขึ้น"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "อ่านตัวอักษรแฟนซี เช่น ในโพสต์บนโซเชียลมีเดีย เป็นตัวอักษรธรรมดา และข้ามส่วนตกแต่ง"
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "ย่อข้อความยาวให้สั้นลง"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "หลังจาก 300 อักขระ"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "หลังจาก 1,000 อักขระ"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "หลังจาก 4,000 อักขระ"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "ขณะพิมพ์ ให้อ่าน"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "อักขระ"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "คำ"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "อักขระและคำ"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "ไม่อ่านอะไร"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "การนำทาง"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "ปุ่มโปรแกรมอ่านหน้าจอ"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "กดค้างไว้เพื่อใช้คำสั่ง เช่น ร่วมกับปุ่มลูกศรเพื่อเลื่อนไปมา"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock หรือ Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control และ Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "เลื่อนผ่าน"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "หากใช้กลุ่ม คุณต้องเข้าไปในรายการหรือแถบเครื่องมือเพื่อไปยังสิ่งที่อยู่ข้างใน"
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "ทุกรายการ"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "กลุ่ม"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "การนำทางด้วยตัวอักษรเดียว"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "บนเว็บไซต์ กด H สำหรับหัวเรื่อง K สำหรับลิงก์ B สำหรับปุ่ม และอื่นๆ"
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "ท่าทางสัมผัส"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "ลากเพื่อฟังสิ่งที่อยู่ใต้นิ้ว ปัดเพื่อเลื่อนไปมา และแตะสองครั้งเพื่อเลือก"
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "อ่านแอป Wayland และ X11"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "ซูม"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "เปิดหรือปิดได้ทุกที่ด้วย ⌥⌘8 และปรับด้วย ⌥⌘= และ ⌥⌘-"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "รูปแบบการซูม"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "เลนส์ขยาย"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "ตรึงไว้ด้านล่าง"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "กำลังขยาย"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "ฟิลเตอร์การซูม"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "ไม่มี"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "ระดับสีเทา"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "กลับสี"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "ระดับสีเทาแบบกลับสี"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "กลับสีแบบอัจฉริยะ"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "ติดตามโฟกัสของแป้นพิมพ์"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "แสดงตำแหน่งที่คุณพิมพ์"
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "ทำให้รูปภาพเรียบเนียน"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "เมื่อชี้"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "ข้อความเมื่อชี้"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "แสดงข้อความใต้ตัวชี้เป็นขนาดใหญ่"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "ข้อความเมื่อพิมพ์"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "แสดงสิ่งที่คุณพิมพ์เป็นขนาดใหญ่"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "สีเมื่อชี้"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "แสดงชื่อสีใต้ตัวชี้"
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "ขนาดข้อความเมื่อชี้"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "กลับสี"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "“อัจฉริยะ” จะคงรูปภาพ วิดีโอ และไอคอนไว้ตามเดิม"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "อัจฉริยะ"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "คลาสสิก"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "จุดขาว"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "ทำให้สีสว่างจ้าน้อยลง"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "ฟิลเตอร์สี"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "ฟิลเตอร์"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "แดง/เขียว (ตาบอดสีแดง)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "เขียว/แดง (ตาบอดสีเขียว)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "น้ำเงิน/เหลือง (ตาบอดสีน้ำเงิน)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "โทนสี"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "ความเข้ม"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "สีของโทน"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "แดง"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "ส้ม"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "เหลือง"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "เขียว"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "ม่วง"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "ปุ่มตรึง"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "กดปุ่มเสริมทีละปุ่มแทนการกดค้างไว้ กดปุ่มหนึ่งสองครั้งเพื่อล็อก"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "ปุ่มช้า"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "ต้องกดปุ่มค้างไว้ครู่หนึ่งก่อนจึงจะพิมพ์"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "สั้น"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "ปานกลาง"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "นาน"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "ปุ่มกันกดซ้ำ"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "ไม่สนใจปุ่มที่ถูกกดอีกครั้งในทันที"
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "การพิมพ์ซ้ำเมื่อกดค้าง"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "พิมพ์ปุ่มซ้ำขณะกดค้างไว้"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "ระยะเวลาก่อนพิมพ์ซ้ำ"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "นานมาก"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "แป้นเมาส์"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "เลื่อนตัวชี้ด้วยแป้นตัวเลข 5 ใช้คลิก"
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "ความเร็วของแป้นเมาส์"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "การคลิก"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "ช่วงเวลาของการคลิกสองครั้ง"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "เวลาสูงสุดระหว่างการคลิกสองครั้ง"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "ไม่สนใจการเคลื่อนไหวเล็กน้อยขณะคลิก"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "ตัวชี้นิ่ง"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "ลดการสั่น"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "ทำให้การเคลื่อนไหวของเมาส์ราบรื่น"
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "อยู่นิ่งหลังจากคลิก"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "การควบคุมด้วยการหยุดค้าง"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "คลิกเมื่อตัวชี้หยุดอยู่ที่เดิม"
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "เวลาหยุดค้าง"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "ระยะเคลื่อนไหวที่ยอมรับได้"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "แสดงแผง"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "สำหรับคลิกขวา คลิกสองครั้ง และลาก"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "การติดตามศีรษะและดวงตา"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "ใช้กล้องของคุณ ภาพจะไม่ออกจากคอมพิวเตอร์เครื่องนี้และจะไม่ถูกบันทึก"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "เลื่อนตัวชี้ด้วย"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "ศีรษะ"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "ดวงตา (ทดลอง)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "ความเร็วตัวชี้ตามศีรษะ"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "ท่าทางใบหน้า"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "ยิ้มเพื่อคลิก เอียงศีรษะไปทางซ้ายเพื่อคลิกสองครั้ง หรือไปทางขวาเพื่อคลิกขวา"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "สร้างบนคอมพิวเตอร์เครื่องนี้ด้วยโมเดลสำหรับการป้อนตามคำบอก ซึ่งอาจต้องดาวน์โหลดก่อน คำบรรยายอาจผิดพลาด และจะหยุดชั่วคราวขณะที่คุณป้อนตามคำบอกหรือใช้การสั่งการด้วยเสียง"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "คำบรรยายสด"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "แสดงสิ่งที่ผู้คนพูดในวิดีโอ สายสนทนา และแอปอื่นเป็นข้อความที่ด้านล่างของหน้าจอ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "การสั่งการด้วยเสียง"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "พูดสิ่งที่คุณเห็น เช่น “คลิก บันทึก” หรือ “แสดงตัวเลข” พูดว่า “ฉันพูดอะไรได้บ้าง” เพื่อดูคำสั่งทั้งหมด"
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "พิมพ์สิ่งที่ไม่ใช่คำสั่ง"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "ในช่องข้อความ"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "แสดงเสมอ"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "ไม่มี"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "หมายเลขรายการ"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "ชื่อรายการ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "สวิตช์ควบคุม"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "ใช้คอมพิวเตอร์ด้วยแป้นหรือปุ่มเพียงหนึ่งหรือสองปุ่ม แต่ละรายการจะถูกไฮไลต์ทีละรายการจนกว่าคุณจะเลือก"
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "เลือกด้วย"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "เว้นวรรค"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Shift ขวา"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "ไปรายการถัดไปด้วย"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "ไม่มี"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "การสแกนอัตโนมัติ"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "การสแกนอัตโนมัติ"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "เวลาสแกน"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "จำนวนรอบ"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "ทีละเรื่อง"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "หรี่ทุกอย่างยกเว้น"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "เปิดหรือปิดได้ทุกที่ด้วย ⌃⌥⌘F"
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "หน้าต่างที่ใช้งานอยู่"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "แอปที่ใช้งานอยู่"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "ระดับการหรี่"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "โหมดแอปเดียว"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "จะใช้ได้เฉพาะแอปที่คุณใช้เป็นแอปถัดไป กด ⌃⌥Esc เพื่อสิ้นสุด"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "สัญญาณการเคลื่อนไหวของรถ"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "จุดที่ขอบหน้าจอจะเคลื่อนไหวไปตามรถ ซึ่งอาจช่วยลดอาการเมารถ ต้องมีเซ็นเซอร์ตรวจจับการเคลื่อนไหวในอุปกรณ์นี้"
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "จุดมากขึ้น"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "หัวเรื่อง"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "ลิงก์"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "ตัวควบคุม"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "ช่องข้อความ"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "ส่วน"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "ตาราง"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "บรรทัด"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "อัตราการพูด"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "แมงมุม"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "แมลงและหนอน"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "งู"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "ตัวตลก"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "หนู"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "นก"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "สุนัข"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "ฉลามและสัตว์ทะเล"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "เลือดและเข็ม"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "หัวกะโหลกและผี"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "รูที่อยู่รวมกันเป็นกระจุก"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "ความสูง"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} มิลลิวินาที"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} วินาที"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} พิกเซล"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "สิ่งที่คุณใช้เลื่อนไปมาได้เมื่อหมุนโรเตอร์ ตามลำดับนี้"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "โรเตอร์"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "ซ่อนอีโมจิและรูปภาพที่ทราบว่าแสดงสิ่งเหล่านี้ เช่น หลังไพ่และภาพพื้นหลังออนไลน์ ไม่มีการตรวจสอบรูปภาพบนเว็บไซต์และในไฟล์ของคุณ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "ซ่อนรูปภาพของ"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "ไม่มีเสียงพูดที่ติดตั้งไว้ รับเสียงพูดได้ในข้อความที่อ่านออกเสียง"
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech ไม่ได้ทำงานอยู่ จึงอ่านออกเสียงไม่ได้"
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "เสียงพูด"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "เหมือนกับข้อความที่อ่านออกเสียง"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "ติดต่ออุปกรณ์นี้ไม่ได้ ลองอีกครั้งในภายหลัง"
@@ -136,10 +1005,6 @@ msgstr "ทำการเปลี่ยน{setting}กลับมาใหม
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "หน้าต่างและปุ่ม"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "ข้อความ"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -575,12 +1440,6 @@ msgid "Calendar"
 msgstr "ปฏิทิน"
 
 #: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "รูปภาพ"
-
-#: apps/preferences/src/defaults.rs
 msgid "PDF documents"
 msgstr "เอกสาร PDF"
 
@@ -946,6 +1805,20 @@ msgstr "สีเทา 4 ระดับ"
 msgid "Black and White"
 msgstr "ขาวดำ"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "สีหมึกอิเล็กทรอนิกส์"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "สีหมึก"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "สี {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1092,11 +1965,6 @@ msgstr "เมนู"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "สองคอลัมน์"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "เต็มหน้าจอ"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1628,12 +2496,18 @@ msgstr "การลงเงาไอคอนแอป"
 msgid "Sharper on LCDs"
 msgstr "คมชัดขึ้นบน LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "คมชัดขึ้นบน LCD (สีน้ำเงินก่อน)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "เฉพาะข้อความขนาดใหญ่"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "การช่วยการเข้าถึง"
 
@@ -1669,6 +2543,19 @@ msgstr "แยกความแตกต่างโดยไม่ใช้ส
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "ไฟสถานะมีรูปร่างต่างกัน"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "คอนทราสต์ของข้อความ"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "ความคมชัดของข้อความ"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "ตัวอย่าง"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2683,6 +3570,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "ขนาดข้อความ ตัวหนังสือ ความคมชัด การเคลื่อนไหว ซูม ตัวชี้ ใหญ่ขึ้น แป้นพิมพ์ ป้อนตามคำบอก"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "โปรแกรมอ่านหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws narrator โปรแกรมอ่านหน้าจอ ตาบอด ผู้พิการทางสายตา อ่านออกเสียง เสียงพูด โรเตอร์ อักษรเบรลล์"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "การซูมและข้อความเมื่อชี้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "แว่นขยาย ขยาย เลนส์ ใหญ่ขึ้น ชี้ hover พิมพ์ สี สายตาเลือนราง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "กลับสี อัจฉริยะ invert ตาบอดสี ระดับสีเทา ขาวดำ daltonize จุดขาว โทนสี"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "คำบรรยาย หูหนวก หูตึง ถอดเสียง วิดีโอ สายสนทนา เสียงเป็นข้อความ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "พูด สั่งงาน คำสั่งเสียง แฮนด์ฟรี ตัวเลข ตาราง"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "ปุ่มตรึงและปุ่มช้า"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "ปุ่มเสริม กันกดซ้ำ กรองปุ่ม แป้นเมาส์ พิมพ์ซ้ำ พิมพ์ sticky keys slow keys"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "การควบคุมตัวชี้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "เมาส์ คลิกสองครั้ง ดับเบิลคลิก ความเร็ว หยุดค้าง ศีรษะ ใบหน้า ดวงตา ติดตาม มือสั่น สั่น นิ่ง กันสั่น กล้อง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "สวิตช์ การเข้าถึง สแกน ปุ่มเดียว ปรับใช้"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "สิ่งรบกวนและการเคลื่อนไหว"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "โหมดโฟกัส แอปเดียว จำกัดการใช้งาน คีออสก์ โรคกลัว แมงมุม ตัวตลก งู กลัว ซ่อนรูปภาพ อีโมจิ รถ เมารถ"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "ข้อความที่อ่านออกเสียง"
 
@@ -2785,6 +3737,11 @@ msgstr "ฟอนต์ ตัวหนังสือ ใหญ่ขึ้น 
 msgctxt "search"
 msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
 msgstr "ฟอนต์ แบบอักษร ลบรอยหยัก antialiasing ปรับเรียบ พิกเซล คมชัด เบลอ cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "แบบอักษร จาง หนา บาง น้ำหนัก แกมมา เบลอ พิกเซลย่อย"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3455,6 +4412,126 @@ msgstr "ธีมเคอร์เซอร์ เมาส์"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws narrator ตาบอด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "โปรแกรมอ่านหน้าจอ ความเร็ว เสียงพูด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "แว่นขยาย ขยาย ใหญ่ขึ้น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "ใหญ่ขึ้น ขยาย ตัวชี้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "ใหญ่ขึ้น ขยาย ข้อความ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "ชื่อสี ตาบอดสี"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "อัจฉริยะ คลาสสิก กลับสี เนกาทีฟ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "ตาบอดสี protanopia deuteranopia tritanopia ระดับสีเทา ขาวดำ แดง เขียว"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "หรี่ ลด สว่าง จ้า ความเข้ม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "ปุ่มเสริม shift control มือเดียว sticky keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "กดค้าง หน่วงเวลา มือสั่น slow keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "กรอง กดซ้ำ กดเบิ้ล มือสั่น bounce keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "แป้นตัวเลข numpad ตัวชี้ mouse keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "ความเร็ว เมาส์ เวลา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "มือสั่น กันสั่น ราบรื่น เมาส์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "คลิกโดยไม่ต้องกด ชี้ค้าง แฮนด์ฟรี dwell"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "ศีรษะ ใบหน้า ดวงตา ติดตาม กล้อง สายตา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "โปรแกรมอ่านหน้าจอ นักพัฒนา ทดสอบ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "พูด สั่งงาน คำสั่งเสียง แฮนด์ฟรี"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "สวิตช์ การเข้าถึง สแกน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "โหมดโฟกัส หน้าต่าง สิ่งรบกวน สมาธิสั้น adhd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "จำกัดการใช้งาน คีออสก์ เด็ก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "เมารถ จุด คลื่นไส้ เดินทาง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "โรคกลัว กลัว แมงมุม arachnophobia ตัวตลก งู แมลง แมลงสาบ เลือด เข็ม อีโมจิ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "พูด เสียง รู้จำเสียงพูด เป็นข้อความ ไมโครโฟน พิมพ์ด้วยเสียง whisper"
 
@@ -3503,11 +4580,6 @@ msgstr "เสียงพูดสำหรับอ่านข้อควา
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "อ่านออกเสียง พูด แปลงข้อความเป็นเสียงพูด"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "อัตราการพูด"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3817,8 +4889,8 @@ msgstr "gpu กราฟิก การ์ดจอ หน่วยประม
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "จอภาพ หน้าจอ ความลึกสี 16 256 หลายพัน หลายล้าน โทนสีเทา ขาวดำ สีเดียว จานสี ย้อนยุค เรโทร"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "จอภาพ หน้าจอ ความลึกสี 16 256 พัน ล้าน ระดับสีเทา ดำ ขาว โมโนโครม จานสี ย้อนยุค e-ink หมึก กระดาษ"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4306,10 +5378,6 @@ msgstr "ออกจากแอปเพื่อใช้การเปลี
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "ออกจากแอป"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "การนำทาง"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -5651,6 +6719,14 @@ msgid "Text Smoothing"
 msgstr "การทำให้ข้อความเรียบเนียน"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "คอนทราสต์ของข้อความ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "ความคมชัดของข้อความ"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "ไอคอนแอปและไฟล์"
 
@@ -6123,10 +7199,6 @@ msgid "Dictation Server"
 msgstr "เซิร์ฟเวอร์การป้อนตามคำบอก"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "อัตราการพูด"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "ตัวควบคุมการอ่านออกเสียง"
 
@@ -6245,6 +7317,11 @@ msgstr "ผู้ให้บริการ"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "ระดับความพยายาม"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "รูปภาพที่ซ่อน"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6470,6 +7547,10 @@ msgid "Max"
 msgstr "สูงสุด"
 
 #: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: รูปภาพ"
+
+#: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"
 msgstr "Ollama Cloud"
 
@@ -6614,6 +7695,10 @@ msgstr "อนุญาตให้รับข้อความ"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "แอปนี้จะส่งข้อมูลใดก็ได้ที่เข้าถึงได้ผ่านเครือข่าย"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "จอภาพ หน้าจอ ความลึกสี 16 256 หลายพัน หลายล้าน โทนสีเทา ขาวดำ สีเดียว จานสี ย้อนยุค เรโทร"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทางหรือก้านควบคุมซ้าย และเลื่อนด้วยก้านควบคุมขวา"
 
@@ -6638,9 +7723,6 @@ msgstr "อนุญาตให้รับข้อความ"
 
 #~ msgid "Model"
 #~ msgstr "รุ่น"
-
-#~ msgid "Sample"
-#~ msgstr "ตัวอย่าง"
 
 #~ msgid "Image"
 #~ msgstr "รูปภาพ"

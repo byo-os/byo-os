@@ -131,7 +131,7 @@ pub struct Service {
     presses: Vec<Press>,
     moved_at: Option<Instant>,
     #[cfg(target_os = "linux")]
-    sensors: Option<real::iio::Reading>,
+    sensors: Option<byo_pads::sensors::Reading>,
     motion: [Option<[f32; 3]>; 2],
     now: Instant,
 }
@@ -1083,10 +1083,10 @@ impl Service {
             self.sensors = None;
             self.motion = [None; 2];
         } else if self.sensors.is_none() {
-            let sensors = real::iio::Sensors::find();
+            let sensors = byo_pads::sensors::Sensors::find();
             if !sensors.is_empty() {
                 let sender = self.sender.clone();
-                self.sensors = Some(real::iio::start(sensors, sender, Input::Motion));
+                self.sensors = Some(byo_pads::sensors::start(sensors, sender, Input::Motion));
             }
         }
     }

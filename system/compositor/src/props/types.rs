@@ -137,7 +137,7 @@ pub fn parse_angle(s: &str) -> Option<f32> {
 // ---------------------------------------------------------------------------
 
 /// Parses `"#ff0000"`, `"rgb(255,0,0)"`, `"red"`, `"transparent"`, etc.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ByoColor(pub Color);
 
 impl Default for ByoColor {

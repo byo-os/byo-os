@@ -193,6 +193,10 @@ msgid "Only changed settings are shown"
 msgstr "変更された設定のみを表示しています"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "エージェント"
 
@@ -468,6 +472,302 @@ msgid "Writing Tools"
 msgstr "作文ツール"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "画面の内容を読み上げます。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "スクリーンリーダーの読み上げ速度（0.5〜6）。"
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "スクリーンリーダーの声（「piper:en_US-kristin」など）。指定しない場合は読み上げテキストの声を使います。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "スクリーンリーダーが各項目について読み上げる情報の量。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "読み上げる句読点や記号。"
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "絵文字の読み方。「once」では、同じ絵文字が続く場合に1回だけ読みます。"
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "見た目だけが特殊な文字を通常の文字として読み、飾りを省きます。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "長いテキストを途中で打ち切る文字数。0では打ち切りません。"
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "入力中に読み上げる内容。"
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "通知が届いたときに読み上げます。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "スクリーンリーダーのコマンドを使うときに押すキー（スペース区切り）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "ウェブサイトで1文字のキーを使って移動します（見出しはHなど）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "すべての項目を順に移動するか、グループに入るまでその中の項目を飛ばすか。"
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "移動の単位にできるもの（この順、スペース区切り）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "スクリーンリーダーがオンのときに、タッチジェスチャーで画面を操作します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "読み上げ中の項目を枠で囲みます。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "スクリーンリーダーの読み上げ内容と主なキーを画面下部に表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "ビデオや通話で話されている内容を画面下部にテキストで表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "画面を拡大します。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "画面の拡大率（1〜20）。"
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "拡大する範囲：画面全体、ポインタの位置のレンズ、または常に表示される領域。"
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "拡大部分のカラーフィルター。"
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "拡大した画像を滑らかにします。"
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "拡大中、フォーカスのある項目と入力位置を追います。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "ポインタの下にあるテキストを大きく表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "入力中の文字を大きく表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "ポインタの下にある色の名前を表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "ホバーテキストの文字サイズ（ピクセル）。"
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "すべての画面の色に使うフィルター。"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "カラーフィルターの強さ（0〜1）。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "フィルター「tint」の色。"
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "色を反転します。「smart」では画像とビデオを除きます。"
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "白の明るさ（0.1〜1）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "修飾キーを同時に押す代わりに、1つずつ順に押します。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "キーが入力と見なされるまで押し続ける時間（ミリ秒）。0ではオフです。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "キーを放したあと、同じキーを無視する時間（ミリ秒）。0ではオフです。"
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "キーを押している間、入力を繰り返します。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "キーの繰り返しが始まるまでの時間（ミリ秒）。0では通常どおりです。"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "テンキーでポインタを動かします。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "マウスキーでポインタが動く速さ（1秒あたりのピクセル数）。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "ポインタの揺れを取り除く度合い（0〜1）。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "クリック後にポインタをその場にとどめる時間（ミリ秒）。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "ダブルクリックと見なすクリックの間隔の上限（ミリ秒）。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "クリック中にポインタが動いてもよい距離（ピクセル）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "ポインタを静止させてクリックします。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "ポインタを静止させる時間（秒）。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "静止と見なすポインタの動きの範囲（ピクセル）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "次のクリックの動作を選ぶパネルを表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "カメラを使い、頭または目の動きでポインタを動かします。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "頭の動きに合わせてポインタが動く速さ（1秒あたりのピクセル数）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "笑顔でクリックし、頭を傾けてダブルクリックまたは右クリックします。"
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "顔を映すカメラ。"
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "目について学習した内容。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "1つまたは少数のボタンでコンピューターを操作します。"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "項目を選択するキー。"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "次の項目に移動するキー。"
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "次の項目に自動的に移動します。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "次の項目に移動するまでの秒数。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "停止するまでに巡回する回数。"
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "声でコンピューターを操作します。"
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "音声コントロールで常に表示するもの。"
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "テキスト入力欄にフォーカスがあるとき、コマンド以外の言葉を入力します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "アクティブなウィンドウまたはアプリ以外を暗くします。"
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "ほかの部分を暗くする度合い（0.1〜1）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "アクティブなウィンドウだけを使えるようにします。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "乗っている車の動きに合わせて動くドットを画面の端に表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "このドットの数を増やします。"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "WaylandアプリとX11アプリにウィンドウの内容を問い合わせます。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "スクリーンリーダーのオン/オフを切り替えるキー。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "拡大のオン/オフを切り替えるキー。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "拡大するキー。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "縮小するキー。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "色を反転するキー。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "集中モードのキー。"
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "新規セッションのエージェント。空の場合は前回のセッションのもの。"
 
@@ -528,6 +828,10 @@ msgid "Reduce animations to a minimum."
 msgstr "アニメーションを最小限に減らします。"
 
 #: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "隠す画像と絵文字の種類（「spiders snakes」など）。"
+
+#: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
 msgstr "ステータスランプなど、カラーだけで示されるものを形でも示します。"
 
@@ -576,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "「system」では、システムのテーマのポインタを使います。"
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "「off」では、文字をピクセル単位で描きます。「subpixel」では、GPUで描画していない場合に液晶の赤、緑、青の帯を使います。「18」などの数値は、文字を滑らかにし始めるサイズ（ピクセル）です。"
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "「off」では、文字をピクセル単位で描きます。「subpixel」では、液晶の赤、緑、青の帯を使います。「subpixel-bgr」では、青の帯が先頭にある液晶の帯を使います。「18」などの数値は、文字を滑らかにし始めるサイズ（ピクセル）です。"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "滑らかな文字の縁の濃さです（0～2）。"
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "液晶の帯を使う文字のくっきり度です（0～1）。大きくするほど、縁の色が目立ちます。"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2566,6 +2878,12 @@ msgstr "「{text}」は数値ではありません"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count}個のキー"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "「off」では、文字をピクセル単位で描きます。「subpixel」では、GPUで描画していない場合に液晶の赤、緑、青の帯を使います。「18」などの数値は、文字を滑らかにし始めるサイズ（ピクセル）です。"
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "すべての項目を順に移動するか、中に入るまでグループ単位で移動するか。"
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "画面キーボードを表示するタイミング。「auto」では、スマートフォンのほか、テキスト入力欄に触れたときに表示されます。"

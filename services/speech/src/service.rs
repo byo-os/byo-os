@@ -13,7 +13,7 @@ use byo_kit::component::list::Entry;
 use byo_kit::floating::{self, Floating};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
-use byo_kit::props::get;
+use byo_kit::props::{get, has};
 use byo_kit::{tr, trc};
 
 use crate::engine::{Voice, choose};
@@ -32,7 +32,7 @@ const ITEMS: &str = "installed";
 const SETTINGS: [(&str, &str); 3] = [("voice", "auto"), ("rate", "1"), ("controls", "true")];
 
 /// How fast and slow it can be
-const RATES: (f64, f64) = (0.5, 3.0);
+const RATES: (f64, f64) = (0.5, 6.0);
 
 /// Those that the buttons go through
 const STEPS: [f64; 8] = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0];
@@ -78,6 +78,8 @@ struct Wish {
     seat: String,
     /// The object that is told which word it is
     to: String,
+    /// Without a panel, and without saying that there is no voice for a part of it, such as for a screen reader
+    is_quiet: bool,
     /// Where to begin, in characters
     start: usize,
 }
@@ -93,6 +95,7 @@ struct Missing {
 
 /// A text that is being read
 struct Reading {
+    is_quiet: bool,
     run: u64,
     pieces: Vec<Piece>,
     /// Who reads each of them
@@ -298,7 +301,7 @@ impl Service {
             if pieces.is_empty() && (is_first || !can_get) {
                 return self.offer(wish, &language);
             }
-            self.missing = Some(Missing {
+            self.missing = (!wish.is_quiet).then(|| Missing {
                 language,
                 wish: Wish {
                     start,
@@ -319,6 +322,7 @@ impl Service {
             pieces,
             voices,
             rate: wish.rate.unwrap_or(self.rate),
+            is_quiet: wish.is_quiet,
             to: wish.to,
             to_make: 0,
             to_play: 0,
@@ -551,6 +555,7 @@ impl Service {
                     rate: get(props, "rate").and_then(rate_of),
                     seat: text("seat"),
                     to: text("for"),
+                    is_quiet: has(props, "quiet"),
                     start: 0,
                 };
                 // One could have been removed since then, or be new.
@@ -686,7 +691,8 @@ impl Service {
     // -- Showing it --------------------------------------------------------------
 
     pub fn draw(&mut self) {
-        let reading = self.reading.as_ref().filter(|_| self.has_controls);
+        let reading = self.reading.as_ref();
+        let reading = reading.filter(|r| self.has_controls && !r.is_quiet);
         let missing = self.missing.as_ref();
         if reading.is_none() && missing.is_none() && !self.has_frame {
             return;
@@ -950,7 +956,7 @@ mod tests {
         t.0.looked(voices_for_tests());
         t.send("!change 0 set-rate value=9 !change 1 set-voice value=espeak:de");
         t.send(".speak speech:main text=Eins");
-        assert_eq!(t.1.take(), ["make 0 espeak:de 3 Eins"]);
+        assert_eq!(t.1.take(), ["make 0 espeak:de 6 Eins"]);
         let out = t.send("!press 0 speech-pause");
         assert!(
             out.contains("+speech main") && out.contains("paused"),
@@ -967,7 +973,7 @@ mod tests {
         );
         let out = t.send("!close 0 speech-panel");
         assert!(out.contains("-floating-panel speech-panel"), "{out}");
-        assert_eq!(t.1.take(), ["make 0 espeak:de 3 Zwei", "stop"]);
+        assert_eq!(t.1.take(), ["make 0 espeak:de 6 Zwei", "stop"]);
         // Nothing to read
         t.send(".speak speech:main text=\" … \"");
         assert!(t.1.take().is_empty());
@@ -980,6 +986,14 @@ mod tests {
         t.0.heard(player::Said::Failed("No sound output device found.".into()));
         assert!((t.2)().contains("+alert problem"));
         assert_eq!(t.1.take(), ["stop"]);
+    }
+
+    #[test]
+    fn nothing_to_see_for_a_screen_reader() {
+        let mut t = Test::new();
+        t.0.looked(voices_for_tests());
+        let out = t.send(".speak speech:main text=Hello for=accessibility:say quiet rate=4");
+        assert!(!out.contains("floating-panel"), "{out}");
     }
 
     #[test]

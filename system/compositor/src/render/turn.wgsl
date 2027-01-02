@@ -1,5 +1,17 @@
 // Puts the picture of a screen that is turned into its window. While it turns, one also sees the one from before.
 
+// Other colors, see `access/look.rs`. The same in `reduce.wgsl` and `turn.wgsl`
+struct LookParams {
+    // Whether there are any, whether pixels flow into each other, and how many areas are spared
+    what: vec4<f32>,
+    // For each color, how much of red, green and blue it has, and what is added. They are multiplied in sRGB.
+    all: array<vec4<f32>, 3>,
+    // The same for what is spared
+    spared_are: array<vec4<f32>, 3>,
+    // Left, top, right and bottom, in pixels of the picture
+    spared: array<vec4<f32>, 32>,
+}
+
 struct TurnParams {
     // Which pixels of the window: corner and size
     at: vec4<f32>,
@@ -15,6 +27,7 @@ struct TurnParams {
     rest: vec4<f32>,
     // How bright a pixel can be, or 0 if there is nothing to do
     light: vec4<f32>,
+    look: LookParams,
 }
 
 @group(0) @binding(0) var now_picture: texture_2d<f32>;
@@ -22,8 +35,47 @@ struct TurnParams {
 @group(0) @binding(2) var linear: sampler;
 @group(0) @binding(3) var<uniform> params: TurnParams;
 
-// The average of all that a pixel covers, as in `reduce.wgsl`
-fn still(pixel: vec2<f32>, quarters: i32) -> vec4<f32> {
+fn to_srgb(c: vec3<f32>) -> vec3<f32> {
+    let high = 1.055 * pow(max(c, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.4)) - 0.055;
+    return select(high, c * 12.92, c <= vec3<f32>(0.0031308));
+}
+
+fn to_linear(c: vec3<f32>) -> vec3<f32> {
+    let high = pow((max(c, vec3<f32>(0.0)) + 0.055) / 1.055, vec3<f32>(2.4));
+    return select(high, c / 12.92, c <= vec3<f32>(0.04045));
+}
+
+// `at` is in pixels of the picture.
+fn recolored(color: vec3<f32>, at: vec2<f32>) -> vec3<f32> {
+    if params.look.what.x == 0.0 {
+        return color;
+    }
+    var rows = params.look.all;
+    for (var i = 0; i < i32(params.look.what.z); i++) {
+        let area = params.look.spared[i];
+        if all(at >= area.xy) && all(at < area.zw) {
+            rows = params.look.spared_are;
+            break;
+        }
+    }
+    let c = vec4<f32>(to_srgb(color), 1.0);
+    return to_linear(max(vec3<f32>(dot(rows[0], c), dot(rows[1], c), dot(rows[2], c)), vec3<f32>(0.0)));
+}
+
+// Between the four closest pixels
+fn smoothed(at: vec2<f32>, picture: texture_2d<f32>) -> vec4<f32> {
+    let last = vec2<i32>(textureDimensions(picture)) - 1;
+    let place = clamp(at - 0.5, vec2<f32>(0.0), vec2<f32>(last));
+    let first = vec2<i32>(floor(place));
+    let next = min(first + 1, last);
+    let part = place - floor(place);
+    let top = mix(textureLoad(picture, first, 0), textureLoad(picture, vec2<i32>(next.x, first.y), 0), part.x);
+    let bottom = mix(textureLoad(picture, vec2<i32>(first.x, next.y), 0), textureLoad(picture, next, 0), part.x);
+    return mix(top, bottom, part.y);
+}
+
+// Which pixel of the picture is there, if it isn't turning
+fn place_of(pixel: vec2<f32>, quarters: i32) -> vec2<f32> {
     let last = params.at.zw - 1.0;
     var at = pixel;
     if quarters == 1 {
@@ -33,9 +85,17 @@ fn still(pixel: vec2<f32>, quarters: i32) -> vec4<f32> {
     } else if quarters == 3 {
         at = vec2<f32>(last.y - pixel.y, pixel.x);
     }
+    return params.now_place.zw + at * params.rest.x;
+}
+
+// The average of all that a pixel covers, as in `reduce.wgsl`
+fn still(pixel: vec2<f32>, quarters: i32) -> vec4<f32> {
     let ratio = params.rest.x;
     let size = vec2<i32>(textureDimensions(now_picture));
-    let least = params.now_place.zw + at * ratio;
+    let least = place_of(pixel, quarters);
+    if params.look.what.y != 0.0 {
+        return smoothed(least + ratio * 0.5, now_picture);
+    }
     let most = least + ratio;
     let first = max(vec2<i32>(floor(least)), vec2<i32>(0));
     let end = min(vec2<i32>(ceil(most)), size);
@@ -97,8 +157,11 @@ fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     let pixel = floor(position.xy) - params.at.xy;
     if params.rest.w < 0.0 {
         let color = moving(pixel);
-        return vec4<f32>(limited(color.rgb, params.light.x), color.a);
+        // What is spared is somewhere else meanwhile.
+        return vec4<f32>(limited(recolored(color.rgb, vec2<f32>(-1.0)), params.light.x), color.a);
     }
-    let color = still(pixel, i32(params.rest.w));
-    return vec4<f32>(limited(color.rgb, params.light.x), color.a);
+    let quarters = i32(params.rest.w);
+    let color = still(pixel, quarters);
+    let at = place_of(pixel, quarters) + params.rest.x * 0.5;
+    return vec4<f32>(limited(recolored(color.rgb, at), params.light.x), color.a);
 }

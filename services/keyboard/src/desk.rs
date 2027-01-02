@@ -12,7 +12,7 @@ use byo_kit::floating::{self, Floating};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::board::{Arm, Rect};
 use crate::full::{self, Level};
@@ -569,10 +569,16 @@ impl Desk {
             _ => (unit * 0.27).clamp(8.0, 16.0),
         };
         let Rect { x, y, w, h } = key.at;
+        let name = match key.act {
+            Act::Space => trc!("key", "Space"),
+            Act::Globe => tr!("Next Keyboard"),
+            _ => crate::draw::spoken(&label),
+        };
+        let name = name.to_owned();
         Part::new("view", format!("desk-key-{}", key.code), |id, page| {
             if let Some(arm) = key.arm {
                 let skin = format!("skin-keyboard-key{look}");
-                return crate::draw::high_key(id, (key.at, arm), &skin, page, |page| {
+                return crate::draw::high_key(id, (key.at, arm), (&skin, &name), page, |page| {
                     let class = format!("text-[{size:.0}px] {color} whitespace-nowrap select-none");
                     page.text(&format!("{id}-text"), &label, &class);
                 });
@@ -581,7 +587,7 @@ impl Desk {
                 "absolute left-[{x:.1}px] top-[{y:.1}px] w-[{w:.1}px] h-[{h:.1}px] flex-row items-center \
                  justify-center overflow-clip pointer-events-none skin-keyboard-key{look}"
             );
-            page.view(id, &class, |page| {
+            crate::draw::key_view(id, &class, &name, page, |page| {
                 if let Act::Mod(one) = key.act
                     && self.is_mac
                     && let Some(word) = crate::draw::word_of(one, key.at)

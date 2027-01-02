@@ -15,6 +15,10 @@ msgid "{name} uses another version of the protocol."
 msgstr "{name} 使用其他版本的通訊協定。"
 
 #: services/assistant/src/agent.rs
+msgid "{name} can’t see images."
+msgstr "{name} 無法查看影像。"
+
+#: services/assistant/src/agent.rs
 msgid "{name} declined to do this."
 msgstr "{name} 拒絕執行此操作。"
 
@@ -134,6 +138,10 @@ msgid "The model “{wanted}” isn’t available in {name}. Choose another one 
 msgstr "{name} 中沒有模型「{wanted}」。請在「設定」中選擇其他模型。"
 
 #: services/assistant/src/provider.rs
+msgid "The model “{model}” can’t see images. Choose another one in Settings."
+msgstr "模型「{model}」無法查看影像。請在「設定」中選擇其他模型。"
+
+#: services/assistant/src/provider.rs
 msgid "It can send text to other companies, depending on its settings."
 msgstr "視其設定而定，它可能會將文字傳送給其他公司。"
 
@@ -189,6 +197,27 @@ msgstr "伺服器回應的狀態為 {status}。"
 msgid "This requires curl, which isn’t installed."
 msgstr "這需要 curl，但尚未安裝。"
 
+#: services/assistant/src/writing/describe.rs
+msgid "To describe an image, the part of the screen where it is will be sent to {name}."
+msgstr "為了描述影像，影像所在的螢幕部分會傳送到 {name}。"
+
+#: services/assistant/src/writing/describe.rs
+msgid "It’s only sent when you ask for a description."
+msgstr "只有在你要求描述時才會傳送。"
+
+#: services/assistant/src/writing/describe.rs
+msgid "To keep images on this computer, choose a model that can see images in an app such as Ollama or LM Studio."
+msgstr "若要將影像保留在這部電腦上，請在 Ollama 或 LM Studio 等 App 中選擇可以查看影像的模型。"
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send images to {name}?"
+msgstr "要將影像傳送到 {name} 嗎？"
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send Images"
+msgstr "傳送影像"
+
+#: services/assistant/src/writing/describe.rs
 #: services/assistant/src/writing/translate.rs
 #: services/assistant/src/writing.rs
 msgid "The answer was empty."

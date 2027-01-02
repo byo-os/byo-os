@@ -7,6 +7,7 @@ use bevy::render::render_resource::binding_types::{sampler, texture_2d, uniform_
 use bevy::render::render_resource::*;
 use bevy::render::renderer::{RenderDevice, RenderQueue};
 
+use super::backdrop::LookParams;
 use crate::screens::{Going, ShowsPart, Turned, turned_size};
 
 /// The same as in `turn.wgsl`.
@@ -26,6 +27,7 @@ pub(super) struct TurnParams {
     rest: Vec4,
     /// How bright a pixel can be, as a multiple of white, or 0 if there is nothing to do. The others have no use.
     light: Vec4,
+    look: LookParams,
 }
 
 impl TurnParams {
@@ -47,6 +49,7 @@ impl TurnParams {
             old_place: place(now, part.offset),
             rest: Vec4::new(part.ratio, part.ratio, 0.0, last),
             light: Vec4::new(part.most, 0.0, 0.0, 0.0),
+            look: LookParams::new(part),
         };
         let Some(Going { old, part, is_calm }) = &turned.going else {
             return still;
@@ -177,6 +180,8 @@ mod tests {
             ratio: 2.0,
             most: 0.0,
             turned: None,
+            is_smooth: false,
+            colors: None,
         };
         let old = Old {
             image: Handle::default(),

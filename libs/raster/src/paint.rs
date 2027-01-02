@@ -795,7 +795,12 @@ impl To<'_, '_> {
         }
         let light = self.light;
         let mut between: Vec<u8> = Vec::new();
+        let (mut of, mut corrected) = (None, [0; 256]);
         for glyph in &glyphs.0 {
+            if of != Some((glyph.color, glyph.contrast)) {
+                of = Some((glyph.color, glyph.contrast));
+                corrected = crate::shape::corrected(glyph.color, glyph.contrast);
+            }
             let size = glyph.mask.size().as_ivec2();
             let exact = place.translation + glyph.at + 0.001;
             let mut at = exact.round().as_ivec2();
@@ -848,7 +853,7 @@ impl To<'_, '_> {
                         };
                         for (i, (pixel, alpha)) in row.iter_mut().zip(alpha).enumerate() {
                             let alpha = match self.is_smooth {
-                                true => *alpha,
+                                true => corrected[usize::from(*alpha)],
                                 false if *alpha >= 110 => 255,
                                 false => 0,
                             };
@@ -867,7 +872,7 @@ impl To<'_, '_> {
                             *pixel = light.over(*pixel, color * share);
                         }
                     }
-                    Mask::Thirds { parts, is_bgr, .. } => {
+                    Mask::Thirds { parts, .. } => {
                         let first = ((y - at.y) * size.x) as usize * 3;
                         let Some(line) = parts.get(first..first + size.x as usize * 3) else {
                             continue;
@@ -885,9 +890,7 @@ impl To<'_, '_> {
                                 *pixel = solid;
                                 continue;
                             }
-                            if *is_bgr {
-                                shares.reverse();
-                            }
+                            shares = shares.map(|share| corrected[usize::from(share)]);
                             *pixel = light.over_thirds(*pixel, color * cut.at(x), shares);
                         }
                     }
@@ -929,6 +932,8 @@ impl To<'_, '_> {
             let light = self.light;
             let shrinks = 1.0 / place.matrix2.determinant().abs().sqrt().max(1e-3);
             let mask = &*glyph.mask;
+            let corrected = crate::shape::corrected(glyph.color, glyph.contrast);
+            let share = |a: u32| f32::from(corrected[a.min(255) as usize]) / 255.0;
             let at = |p: Vec2| -> Vec4 {
                 let (x, y) = (p.x.floor() as i32, p.y.floor() as i32);
                 if x < 0 || y < 0 || x >= size.x as i32 || y >= size.y as i32 {
@@ -937,14 +942,14 @@ impl To<'_, '_> {
                 match mask {
                     Mask::Alpha { width, alpha } => {
                         let index = y as usize * *width as usize + x as usize;
-                        color * (f32::from(alpha.get(index).copied().unwrap_or(0)) / 255.0)
+                        color * share(alpha.get(index).copied().unwrap_or(0).into())
                     }
                     Mask::Thirds { width, parts, .. } => {
                         // What is turned has no strips.
                         let index = (y as usize * *width as usize + x as usize) * 3;
                         let all = parts.get(index..index + 3).unwrap_or_default();
                         let sum: u32 = all.iter().map(|part| u32::from(*part)).sum();
-                        color * (sum as f32 / 765.0)
+                        color * share(sum / 3)
                     }
                     Mask::Color(image) => image
                         .get(x, y)

@@ -197,6 +197,10 @@ msgid "Only changed settings are shown"
 msgstr "Endast ändrade inställningar visas"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "Hjälpmedel"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "Agenter"
 
@@ -472,6 +476,302 @@ msgid "Writing Tools"
 msgstr "Skrivverktyg"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "Läs upp det som visas på skärmen."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "Hur snabbt skärmläsaren talar, från 0.5 till 6."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "Skärmläsarens röst, till exempel ”piper:en_US-kristin”. Utan någon används rösten för uppläst text."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "Hur mycket skärmläsaren säger om varje objekt."
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "Vilka skiljetecken som läses upp."
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "Hur emojier läses upp. ”once” läser flera likadana som en."
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "Läs bokstäver som bara ser speciella ut som vanliga och utelämna utsmyckningar."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "Efter hur många tecken en lång text klipps av. 0 är aldrig."
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "Vad som läses upp medan du skriver."
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "Läs upp notiser när de kommer."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "Tangenterna som hålls ner för skärmläsarens kommandon, med mellanslag emellan."
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "Flytta på webbplatser med enstaka bokstäver, till exempel H för rubriker."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "Om man går genom allt, eller hoppar över det som finns i en grupp tills man går in i den."
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "Vad man kan flytta efter, i den här ordningen, med mellanslag emellan."
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "Använd pekgester för att utforska skärmen när skärmläsaren är på."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "Visa en ram runt det som läses upp."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "Visa det skärmläsaren säger och dess viktigaste tangenter längst ned på skärmen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "Visa det som sägs i videor och samtal som text längst ned på skärmen."
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "Zooma skärmen."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "Hur mycket skärmen zoomas, från 1 till 20."
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "Vad som zoomas: hela skärmen, en lins vid pekaren eller en del som alltid finns där."
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "Ett färgfilter för det som zoomas."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "Jämna ut det som zoomas."
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "Följ det som har fokus och där du skriver när skärmen är zoomad."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "Visa en stor version av texten under pekaren."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "Visa en stor version av det du skriver."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "Visa namnet på färgen under pekaren."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "Hur stor hovringstexten är, i pixlar."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "Ett filter för färgerna på alla skärmar."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "Hur starkt färgfiltret är, från 0 till 1."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "Färgen för filtret ”tint”."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "Invertera färger. ”smart” utelämnar bilder och videor."
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "Hur ljust vitt är, från 0.1 till 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "Tryck på specialtangenter en i taget i stället för att hålla ner dem."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "Hur många millisekunder en tangent måste hållas ner innan den räknas. 0 är av."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "Hur många millisekunder samma tangent ignoreras efter att den har släppts. 0 är av."
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "Upprepa tangenter medan de hålls ner."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "Efter hur många millisekunder tangenter upprepas. 0 är som vanligt."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "Flytta pekaren med den numeriska knappsatsen."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "Hur snabbt mustangenterna flyttar pekaren, i pixlar per sekund."
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "Hur mycket av pekarens skakningar som tas bort, från 0 till 1."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "Hur många millisekunder pekaren stannar där den är efter ett klick."
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "Hur lång tid det får gå mellan klicken i ett dubbelklick, i millisekunder."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "Hur långt pekaren får flyttas under ett klick, i pixlar."
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "Klicka genom att hålla pekaren stilla."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "Hur många sekunder pekaren måste vara stilla."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "Hur långt pekaren får flyttas och ändå räknas som stilla, i pixlar."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "Visa en panel där du väljer vad nästa klick gör."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "Flytta pekaren med en kamera: med huvudet eller ögonen."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "Hur snabbt pekaren flyttas med huvudet, i pixlar per sekund."
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "Le för att klicka och luta huvudet för att dubbelklicka eller högerklicka."
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "Kameran som ser ansiktet."
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "Vad som har lärts in om dina ögon."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "Använd datorn med en eller några få knappar."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "Tangenten som väljer något."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "Tangenten som går till nästa objekt."
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "Gå till nästa objekt automatiskt."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "Efter hur många sekunder det går till nästa objekt."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "Efter hur många varv det stannar."
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "Styr datorn genom att tala."
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "Vad Röststyrning alltid visar."
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "Skriv det som inte är ett kommando när ett textfält har fokus."
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "Tona ner allt utom det aktiva fönstret eller den aktiva appen."
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "Hur mörkt allt annat är, från 0.1 till 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "Bara det aktiva fönstret kan användas."
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "Visa prickar vid kanterna som rör sig med fordonet du sitter i."
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "Visa fler av dessa prickar."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "Fråga Wayland- och X11-appar vad som finns i deras fönster."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "Tangenterna som slår på eller stänger av skärmläsaren."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "Tangenterna som slår på eller stänger av zoomning."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "Tangenterna för att zooma in."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "Tangenterna för att zooma ut."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "Tangenterna som inverterar färger."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "Tangenterna för fokusläget."
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "Agenten för nya sessioner. Om tomt används den från den senaste sessionen."
 
@@ -532,6 +832,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Begränsa animeringar till ett minimum."
 
 #: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "Vilka bilder och emojier som göms, till exempel ”spiders snakes”."
+
+#: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
 msgstr "Visa även med former det som annars bara skulle visas med en färg, till exempel i statuslampor."
 
@@ -580,8 +884,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Med ”system” används pekarna från systemets tema."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Med ”off” består bokstäver av hela pixlar. Med ”subpixel” används de röda, gröna och blå strecken på en LCD-skärm, om inget ritas med en GPU. Ett tal, till exempel ”18”, är storleken i pixlar från vilken de blir utjämnade."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Med ”off” består bokstäver av hela pixlar. Med ”subpixel” används de röda, gröna och blå strecken på en LCD-skärm, och med ”subpixel-bgr” de på en skärm vars blå streck är det första. Ett tal, till exempel ”18”, är storleken i pixlar från vilken de blir utjämnade."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Hur kraftiga kanterna på utjämnad text är, från 0 till 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Hur skarp text som använder strecken på en LCD-skärm är, från 0 till 1. Ju högre värde, desto lättare är det att se dess färgade kanter."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2572,6 +2884,12 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} nyckel"
 msgstr[1] "{count} nycklar"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Med ”off” består bokstäver av hela pixlar. Med ”subpixel” används de röda, gröna och blå strecken på en LCD-skärm, om inget ritas med en GPU. Ett tal, till exempel ”18”, är storleken i pixlar från vilken de blir utjämnade."
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "Om man går igenom allt eller stannar på samma nivå tills man går in i en grupp."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "När skärmtangentbordet visas. ”auto” är på telefoner, och annars om du rör vid ett textfält."

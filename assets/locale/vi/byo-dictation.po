@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "Không thể gỡ bỏ khóa: {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "Phụ đề trực tiếp không khả dụng"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "Đọc chính tả không khả dụng"
 

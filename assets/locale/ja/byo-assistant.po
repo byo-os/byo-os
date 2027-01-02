@@ -15,6 +15,10 @@ msgid "{name} uses another version of the protocol."
 msgstr "{name}は別のバージョンのプロトコルを使用しています。"
 
 #: services/assistant/src/agent.rs
+msgid "{name} can’t see images."
+msgstr "{name}は画像を見ることができません。"
+
+#: services/assistant/src/agent.rs
 msgid "{name} declined to do this."
 msgstr "{name}がこの操作を拒否しました。"
 
@@ -134,6 +138,10 @@ msgid "The model “{wanted}” isn’t available in {name}. Choose another one 
 msgstr "モデル「{wanted}」は{name}で利用できません。「設定」で別のモデルを選択してください。"
 
 #: services/assistant/src/provider.rs
+msgid "The model “{model}” can’t see images. Choose another one in Settings."
+msgstr "モデル“{model}”は画像を見ることができません。設定で別のモデルを選択してください。"
+
+#: services/assistant/src/provider.rs
 msgid "It can send text to other companies, depending on its settings."
 msgstr "設定によっては、テキストをほかの会社に送信することがあります。"
 
@@ -189,6 +197,27 @@ msgstr "サーバーの応答の状態：{status}。"
 msgid "This requires curl, which isn’t installed."
 msgstr "curlが必要ですが、インストールされていません。"
 
+#: services/assistant/src/writing/describe.rs
+msgid "To describe an image, the part of the screen where it is will be sent to {name}."
+msgstr "画像を説明するために、画像がある部分の画面が{name}に送信されます。"
+
+#: services/assistant/src/writing/describe.rs
+msgid "It’s only sent when you ask for a description."
+msgstr "説明を求めたときにだけ送信されます。"
+
+#: services/assistant/src/writing/describe.rs
+msgid "To keep images on this computer, choose a model that can see images in an app such as Ollama or LM Studio."
+msgstr "画像をこのコンピュータに留めるには、OllamaやLM Studioなどのアプリで画像を見られるモデルを選択してください。"
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send images to {name}?"
+msgstr "{name}に画像を送信しますか？"
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send Images"
+msgstr "画像を送信"
+
+#: services/assistant/src/writing/describe.rs
 #: services/assistant/src/writing/translate.rs
 #: services/assistant/src/writing.rs
 msgid "The answer was empty."

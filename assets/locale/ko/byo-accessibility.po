@@ -1,0 +1,987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "클릭"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "오른쪽 클릭"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "더블 클릭"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "드래그"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "머무르기 제어"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "단일 앱 모드 종료"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "얼굴 모델이 설치되어 있지 않습니다."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "카메라를 찾을 수 없습니다."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "화면 가운데를 보고 움직이지 마세요."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "이제 포인터가 시선을 따라 움직입니다."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "눈을 제대로 인식할 수 없습니다. 더 밝은 곳에서 다시 시도하세요."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "흰색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "검은색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "회색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "갈색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "분홍색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "빨간색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "주황색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "노란색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "초록색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "청록색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "파란색"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "보라색"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "어두운 {color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "밝은 {color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "스크린 리더가 켜져 있습니다."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "스크린 리더가 켜져 있습니다. 끄려면 {keys}을(를) 누르십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "스크린 리더가 켜져 있음"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "화면에 있는 내용을 소리 내어 읽습니다. 터치스크린에서는 항목을 탭하면 무엇인지 들을 수 있고, 이중 탭하면 누를 수 있습니다."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "끄려면 {keys}을(를) 누르십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "계속 켜 두기"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "{modifier} 누른 채: → 다음, ← 이전, 스페이스 누르기, / 도움말. 끄기: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "선택됨"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "선택 안 됨"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "설명이 없는 이미지. 설명을 들으려면 Caps Lock과 함께 V를 누르십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "설명이 없는 이미지"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "이름 없음"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "머리말 {count}개"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "더 이상 없음"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent}퍼센트"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "적게"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "보통"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "모두"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "없음"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "일부"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "이 항목은 설명할 수 없습니다."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "이미지 설명을 들으려면 설정의 글쓰기 도구에서 제공자를 선택하십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "설명하는 중…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "생성된 설명: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "{place} 안"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "화면에서 찾기"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "찾을 수 없음"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "모두"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "머리말"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "링크"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "컨트롤"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "입력란"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "섹션"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "이미지"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "목록"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "표"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "문단"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "행"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "단어"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "문자"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "말하기 속도"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "상세도"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "문장 부호"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Caps Lock 또는 Insert를 누른 상태로 사용하세요. 왼쪽 및 오른쪽 화살표로 모든 항목을 차례로 이동합니다. 위쪽 및 아래쪽 화살표로 같은 종류의 항목으로 이동하고, Page Up과 Page Down으로 종류를 선택합니다. 스페이스로 실행합니다. A로 계속 읽습니다. F로 찾습니다. Control로 멈춥니다."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "링크"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "해시태그"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "문자로 그린 그림"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "외 더 있음"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "긴 코드"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{of}개 중 {at}번째"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "대문자 {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "골뱅이"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "샵"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "퍼센트"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "앤드"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "더하기"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "등호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "별표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "슬래시"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "백슬래시"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "보다 작음"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "보다 큼"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "밑줄"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "세로줄"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "물결표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "캐럿"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "나누기"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "곱하기"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "빼기"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "플러스마이너스"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "루트"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "파이"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "거의 같음"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "같지 않음"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "작거나 같음"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "크거나 같음"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "무한대"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "도"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "커맨드"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "옵션"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "컨트롤"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "시프트"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "딜리트"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "리턴"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "오른쪽 화살표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "왼쪽 화살표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "위쪽 화살표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "아래쪽 화살표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "글머리 기호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "점"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "쉼표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "세미콜론"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "콜론"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "느낌표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "물음표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "여는 괄호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "닫는 괄호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "여는 대괄호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "닫는 대괄호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "여는 중괄호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "닫는 중괄호"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "큰따옴표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "작은따옴표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "하이픈"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "대시"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "백틱"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "말줄임표"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "공백"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "줄 바꿈"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "탭"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "머리말 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "머리말 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "머리말 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "머리말"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "버튼"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "팝업 버튼"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "체크상자"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "라디오 버튼"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "스위치"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "슬라이더"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "진행률"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "텍스트 입력란"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "암호 입력란"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "탭"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "이미지"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "목록"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "표"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "셀"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "도구 막대"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "탭 그룹"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "메뉴"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "대화상자"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "경고"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "섹션"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "혼합"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "켬"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "끔"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "체크됨"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "체크 안 됨"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "펼쳐짐"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "접힘"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "사용할 수 없음"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "유효하지 않음"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "필수"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "처리 중"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "방문함"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "텍스트를 편집하려면 실행하세요."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "값을 변경하려면 위쪽 및 아래쪽 화살표를 사용하세요."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "내용을 읽으려면 안으로 들어가세요."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "사용하려면 실행하세요."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "아래로 스크롤"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "위로 스크롤"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "아무 곳이나 가리키기"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "다음에 오른쪽 클릭"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "뒤로 가기"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "… 클릭|… 클릭하기|… 클릭해 줘|… 누르기|… 눌러 줘|… 눌러줘|… 탭하기|… 선택|클릭 …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "… 더블 클릭|… 더블클릭|… 두 번 클릭|… 두 번 탭하기|더블 클릭 …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "… 오른쪽 클릭|… 우클릭|… 단축 메뉴 열기|오른쪽 클릭 …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "번호 표시|번호 보기|번호 보여 줘|번호 보여줘"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "이름 표시|이름 보기|이름 보여 줘|이름 보여줘"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "격자 표시|격자 보기|마우스 격자"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "번호 가리기|번호 숨기기|이름 가리기|이름 숨기기|격자 가리기|격자 숨기기|취소"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "아래로 스크롤|페이지 아래로|페이지 다운"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "위로 스크롤|페이지 위로|페이지 업"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "왼쪽으로 스크롤"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "오른쪽으로 스크롤"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "맨 아래로 스크롤|맨 아래로"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "맨 위로 스크롤|맨 위로"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "… 열기|… 열어 줘|… 열어줘|… 실행|… 시작|열기 …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "… 전환|… 이동|… 가기|전환 …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "창 닫기|창 닫아 줘|창 닫아줘"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "창 최소화"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "창 최대화"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "전체 화면|전체화면"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "뒤로 가기|뒤로|이스케이프"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "줄 바꿈|줄바꿈|새 줄|엔터 누르기|엔터|리턴 누르기"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "다음 입력란|다음 칸|탭 누르기"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "이전 입력란|이전 칸"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "위로 이동"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "아래로 이동"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "왼쪽으로 이동"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "오른쪽으로 이동"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "이거 삭제|삭제|지우기|지워 줘|지워줘"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "전체 선택|모두 선택"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "이거 복사|복사|복사하기"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "이거 오려두기|오려두기|잘라내기"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "여기에 붙여넣기|붙여넣기|붙여 넣기"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "실행 취소|되돌리기"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "다시 실행"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "… 입력|… 입력하기|… 쓰기|입력 …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "… 키 누르기|… 키 눌러 줘|… 키 눌러줘|키 누르기 …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "받아쓰기 모드"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "명령 모드"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "잠자기|듣기 중단|듣기 중지|그만 듣기"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "깨우기|일어나|듣기 시작"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "뭐라고 말할 수 있어|명령 보기|명령 표시|명령어 보기"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "음성 명령이 듣고 있습니다."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "어느 것인가요? 번호를 말하세요."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "‘{text}’ 항목을 찾을 수 없습니다."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "“깨우기”라고 말할 때까지 음성 명령이 잠자기 상태가 됩니다."

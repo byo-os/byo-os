@@ -53,13 +53,13 @@ struct Worker {
 }
 
 impl Work for Worker {
-    fn listen(&mut self, run: u64) {
+    fn listen(&mut self, run: u64, from: Choice) {
         let inputs = self.inputs.clone();
         std::thread::spawn(move || {
             let heard = inputs.clone();
             // Nobody listens any more if everything ends.
             let tell = move |what| drop(heard.send(Input::Heard(run, what)));
-            let result = sound::start(&Choice::Default, tell);
+            let result = sound::start(&from, tell);
             let _ = inputs.send(Input::Opened(run, result));
         });
     }

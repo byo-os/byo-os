@@ -197,6 +197,10 @@ msgid "Only changed settings are shown"
 msgstr "ᠵᠥᠪᠬᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
 
@@ -472,6 +476,302 @@ msgid "Writing Tools"
 msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠵᠦᠢᠯ᠎ᠢ ᠴᠠᠩᠭᠠ ᠤᠩᠰᠢᠬᠤ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠤᠩᠰᠢᠭᠤᠷ᠎ᠤᠨ ᠤᠩᠰᠢᠬᠤ ᠬᠤᠷᠳᠤᠴᠠ᠂ 0.5᠎ᠡᠴᠡ 6 ᠬᠦᠷᠲᠡᠯ᠎ᠡ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠤᠩᠰᠢᠭᠤᠷ᠎ᠤᠨ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ᠂ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ 《piper:en_US-kristin》᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠣᠯ ᠤᠩᠰᠢᠵᠤ ᠥᠭᠬᠦ ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠤᠩᠰᠢᠭᠤᠷ ᠵᠦᠢᠯ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠲᠤᠬᠠᠢ ᠬᠡᠷ ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠬᠡᠯᠡᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "ᠶᠠᠮᠠᠷ ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ ᠤᠩᠰᠢᠬᠤ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "Emoji᠎ᠶᠢ ᠬᠡᠷᠬᠢᠨ ᠤᠩᠰᠢᠬᠤ᠃ 《once》 ᠪᠣᠯ ᠬᠡᠳᠦ ᠬᠡᠳᠦᠨ ᠠᠳᠠᠯᠢ Emoji᠎ᠶᠢ ᠨᠢᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠤᠩᠰᠢᠨ᠎ᠠ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "ᠤᠷᠲᠤ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠡᠳᠦᠨ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠᠰᠤᠯᠬᠤ᠃ 0 ᠪᠣᠯ ᠲᠠᠰᠤᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠶᠠᠭᠤ ᠤᠩᠰᠢᠬᠤ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠷᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠤᠩᠰᠢᠬᠤ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠤᠩᠰᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠠᠷᠯᠢᠭ᠎ᠲᠤ ᠳᠠᠷᠤᠵᠤ ᠪᠠᠢᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ᠃ ᠵᠠᠢ᠎ᠪᠠᠷ ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠭᠠᠭᠴᠠ ᠦᠰᠦᠭ᠎ᠢᠶᠡᠷ ᠰᠢᠯᠵᠢᠬᠦ᠂ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ ᠭᠠᠷᠴᠠᠭ᠎ᠲᠤ H᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "ᠤᠩᠰᠢᠵᠤ ᠪᠤᠢ ᠵᠦᠢᠯ᠎ᠦᠨ ᠣᠷᠴᠢᠨ ᠬᠦᠷᠢᠶ᠎ᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠡᠷ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ᠂ 1᠎ᠡᠴᠡ 20 ᠬᠦᠷᠲᠡᠯ᠎ᠡ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠭᠰᠡᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠰᠢᠭᠰᠢᠭᠦᠷ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠭᠰᠡᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠵᠢᠭᠳᠦᠷᠡᠬᠦᠯᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠳᠣᠣᠷᠠᠬᠢ ᠲᠧᠺᠰᠲ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠵᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "ᠪᠢᠴᠢᠵᠦ ᠪᠤᠢ ᠵᠦᠢᠯ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠵᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠳᠣᠣᠷᠠᠬᠢ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠳᠣᠣᠷᠠᠬᠢ ᠲᠧᠺᠰᠲ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ (ᠫᠢᠺᠰᠧᠯ)᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "ᠪᠦᠬᠦ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠰᠢᠭᠰᠢᠭᠦᠷ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠰᠢᠭᠰᠢᠭᠦᠷ᠎ᠦᠨ ᠬᠦᠴᠦ᠂ 0᠎ᠡᠴᠡ 1 ᠬᠦᠷᠲᠡᠯ᠎ᠡ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "《tint》 ᠭᠡᠬᠦ ᠰᠢᠭᠰᠢᠭᠦᠷ᠎ᠦᠨ ᠥᠩᠭᠡ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ᠃ 《smart》 ᠪᠣᠯ ᠵᠢᠷᠤᠭ ᠪᠠ ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "ᠴᠠᠭᠠᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠭᠡᠷᠡᠯᠲᠦᠴᠡ᠂ 0.1᠎ᠡᠴᠡ 1 ᠬᠦᠷᠲᠡᠯ᠎ᠡ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "ᠬᠠᠪᠰᠤᠷᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠵᠤ ᠪᠠᠢᠬᠤ᠎ᠶᠢᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢᠭᠡ ᠨᠢᠭᠡ᠎ᠪᠡᠷ ᠳᠠᠷᠤᠬᠤ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠬᠡᠳᠦᠨ ᠮᠢᠯᠯᠢᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠳᠠᠷᠤᠵᠤ ᠪᠠᠢᠪᠠᠯ ᠲᠣᠭᠠᠴᠠᠬᠤ᠃ 0 ᠪᠣᠯ ᠬᠠᠭᠠᠭᠰᠠᠨ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠳᠠᠪᠲᠠᠬᠤ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ ᠬᠡᠳᠦᠨ ᠮᠢᠯᠯᠢᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠪᠲᠠᠭᠳᠠᠬᠤ᠃ 0 ᠪᠣᠯ ᠡᠩ᠎ᠦᠨ ᠶᠣᠰᠣᠭᠠᠷ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠲᠣᠭᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢᠶᠡᠷ ᠬᠥᠳᠡᠯᠭᠡᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠬᠥᠳᠡᠯᠭᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠯᠭᠠᠵᠤ ᠲᠣᠪᠴᠢᠳᠠᠬᠤ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ ᠬᠡᠳᠦᠨ ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠬᠥᠳᠡᠯᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠲᠣᠪᠴᠢᠳᠠᠯᠲᠠ ᠶᠠᠭᠤ ᠬᠢᠬᠦ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠬᠠᠪᠲᠠᠰᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠺᠠᠮᠧᠷ᠎ᠢᠶᠠᠷ᠂ ᠲᠣᠯᠣᠭᠠᠢ ᠪᠤᠶᠤ ᠨᠢᠳᠦ᠎ᠪᠡᠷ ᠬᠥᠳᠡᠯᠭᠡᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ ᠲᠣᠯᠣᠭᠠᠢ᠎ᠶᠢ ᠳᠠᠭᠠᠵᠤ ᠬᠥᠳᠡᠯᠬᠦ ᠬᠤᠷᠳᠤᠴᠠ᠂ ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠫᠢᠺᠰᠧᠯ᠎ᠢᠶᠡᠷ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "ᠨᠢᠭᠤᠷ᠎ᠢ ᠬᠠᠷᠠᠬᠤ ᠺᠠᠮᠧᠷ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠨᠢᠭᠡ ᠪᠤᠶᠤ ᠴᠥᠭᠡᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠳᠦ ᠰᠢᠯᠵᠢᠬᠦ ᠳᠠᠷᠤᠪᠴᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠳᠦ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠰᠢᠯᠵᠢᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "ᠬᠡᠳᠦᠨ ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠳᠦ ᠰᠢᠯᠵᠢᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠡᠵᠡᠮᠳᠡᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "ᠢᠳᠡᠪᠬᠢᠲᠡᠢ ᠴᠣᠩᠬᠣ ᠪᠤᠶᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠪᠤᠰᠤᠳ᠎ᠢ ᠪᠦᠳᠦᠭᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠢᠳᠡᠪᠬᠢᠲᠡᠢ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠤᠩᠰᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠪᠤᠶᠤ ᠬᠠᠭᠠᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠪᠤᠶᠤ ᠬᠠᠭᠠᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠳᠠᠷᠤᠪᠴᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "ᠪᠠᠭᠠᠰᠬᠠᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠣᠯ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
 
@@ -532,6 +832,10 @@ msgid "Reduce animations to a minimum."
 msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ᠎ᠦ ᠦᠷ᠎ᠡ ᠳᠦᠩ᠎ᠢ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ ᠪᠣᠯᠭᠠᠬᠤ᠃"
 
 #: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "ᠶᠠᠮᠠᠷ ᠵᠢᠷᠤᠭ ᠪᠠ Emoji᠎ᠶᠢ ᠨᠢᠭᠤᠬᠤ᠂ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ 《spiders snakes》᠃"
+
+#: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
 msgstr ""
 
@@ -580,8 +884,18 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "《system》 ᠪᠣᠯ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠦᠨ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#, fuzzy
+#| msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
 msgstr "《off》 ᠪᠣᠯ ᠦᠰᠦᠭ᠎ᠢ ᠪᠦᠲᠦᠨ ᠫᠢᠺᠰᠧᠯ᠎ᠢᠶᠡᠷ ᠵᠢᠷᠤᠨ᠎ᠠ᠃ 《subpixel》 ᠪᠣᠯ GPU ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠵᠢᠷᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ LCD ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠤᠯᠠᠭᠠᠨ᠂ ᠨᠣᠭᠣᠭᠠᠨ᠂ ᠬᠥᠬᠡ ᠵᠤᠷᠪᠤᠰ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃ 《18》 ᠮᠡᠲᠦ ᠲᠣᠭ᠎ᠠ ᠪᠣᠯ ᠲᠡᠷᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠡᠴᠡ (ᠫᠢᠺᠰᠧᠯ) ᠡᠬᠢᠯᠡᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠢᠷᠮᠡᠭ ᠵᠥᠭᠡᠯᠡᠨ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2572,3 +2886,6 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} ᠲᠦᠯᠬᠢᠭᠦᠷ"
 msgstr[1] "{count} ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "《off》 ᠪᠣᠯ ᠦᠰᠦᠭ᠎ᠢ ᠪᠦᠲᠦᠨ ᠫᠢᠺᠰᠧᠯ᠎ᠢᠶᠡᠷ ᠵᠢᠷᠤᠨ᠎ᠠ᠃ 《subpixel》 ᠪᠣᠯ GPU ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠵᠢᠷᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ LCD ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠤᠯᠠᠭᠠᠨ᠂ ᠨᠣᠭᠣᠭᠠᠨ᠂ ᠬᠥᠬᠡ ᠵᠤᠷᠪᠤᠰ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃ 《18》 ᠮᠡᠲᠦ ᠲᠣᠭ᠎ᠠ ᠪᠣᠯ ᠲᠡᠷᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠡᠴᠡ (ᠫᠢᠺᠰᠧᠯ) ᠡᠬᠢᠯᠡᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠢᠷᠮᠡᠭ ᠵᠥᠭᠡᠯᠡᠨ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"

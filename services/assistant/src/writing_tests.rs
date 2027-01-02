@@ -428,3 +428,78 @@ fn translations_need_consent() {
     let out = t.hear(Progress::Leaves);
     assert!(out.contains(".translate 5 error=leaves"), "{out}");
 }
+
+fn picture(t: &mut Test, app: &str) -> String {
+    let props = [val("view", "a:v"), val("app", app), val("language", "de")];
+    t.writing.request("describe", 3, &props);
+    t.show()
+}
+
+/// What the compositor answers
+fn taken() -> (std::path::PathBuf, Vec<Prop>) {
+    let path = std::env::temp_dir().join(format!("byo-picture-{}", new_mark()));
+    std::fs::write(&path, [9; 16 * 16 * 4]).unwrap();
+    let props = vec![
+        val("path", path.to_string_lossy()),
+        val("width", "16"),
+        val("height", "16"),
+        val("stride", "64"),
+        val("format", "xrgb8888"),
+    ];
+    (path, props)
+}
+
+#[test]
+fn images_are_only_sent_if_someone_agrees() {
+    let mut t = Test::new("agent:claude");
+    // Whoever may have text may not have images yet.
+    t.set("allowed", "agent:claude");
+    let out = picture(&mut t, "org.x");
+    assert!(
+        out.contains("Send images to Anthropic?") && out.contains("only-people"),
+        "{out}"
+    );
+    assert!(!out.contains("?screenshot"), "{out}");
+    let answer = |button: &str| [val("button", button)];
+    t.writing.event("press", "describe", &answer("cancel"));
+    let out = t.show();
+    assert!(out.contains(".describe 3 error=cancelled"), "{out}");
+    assert!(!out.contains("?screenshot"), "{out}");
+    picture(&mut t, "org.x");
+    t.writing.event("press", "describe", &answer("send"));
+    let out = t.show();
+    assert!(out.contains("pictures:agent:claude"), "{out}");
+    let number = out
+        .split("?screenshot ")
+        .nth(1)
+        .and_then(|s| s.split(' ').next());
+    let number = number.and_then(|n| n.parse().ok()).unwrap();
+    assert!(out.contains("a:v alone bare"), "{out}");
+    assert_eq!(t.count(), 0);
+    let (path, props) = taken();
+    t.writing.picture_came(number, &props);
+    std::fs::remove_file(path).unwrap();
+    let Task::Write {
+        prompt, may_leave, ..
+    } = t.task()
+    else {
+        panic!("it should be described now");
+    };
+    assert!(prompt.picture.starts_with(b"\x89PNG") && prompt.system.contains("“de”"));
+    assert!(!may_leave);
+    let out = t.hear(Progress::Done("A cat.".into()));
+    assert!(out.contains(".describe 3 text=\"A cat.\""), "{out}");
+    // Nobody is asked again. Without a picture, nothing is sent.
+    let out = picture(&mut t, "org.x");
+    assert!(
+        out.contains("?screenshot") && !out.contains("+alert"),
+        "{out}"
+    );
+    let number = t.writing.last;
+    t.writing.picture_came(number, &[val("error", "locked")]);
+    assert!(t.show().contains(".describe 3 error=no-picture"));
+    assert_eq!(t.count(), 1);
+    // Passwords never go anywhere.
+    let out = picture(&mut t, "org.byo.Passwords");
+    assert!(out.contains("error=secret"), "{out}");
+}

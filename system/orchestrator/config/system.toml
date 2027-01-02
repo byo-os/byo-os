@@ -270,6 +270,12 @@ name = "inference"
 command = "cargo run -p byo-inference"
 rules = ["allow make language-model", "allow handle language-model?predict"]
 
+# A screen reader, Voice Control, Switch Control, zoom and so on. It does nothing until someone turns one of them on.
+[[process]]
+name = "accessibility"
+command = "cargo run -p byo-accessibility"
+profile = "accessibility"
+
 # Reads text aloud
 [[process]]
 name = "speech"
@@ -281,7 +287,7 @@ rules = ["allow make speech,installed-items"]
 name = "dictation"
 command = "cargo run -p byo-dictation"
 profile = "input"
-rules = ["allow make dictation"]
+rules = ["allow make dictation", "allow observe voice-listener", "allow event voice-listener!heard"]
 
 # Wayland and X11 apps. After `--` is what it starts itself.
 [[process]]

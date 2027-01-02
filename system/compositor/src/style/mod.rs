@@ -1117,6 +1117,8 @@ fn text_style(
             // They only have two.
             query.weight = if is_bold { 700 } else { 400 };
         }
+    } else if let Some(whole) = font_store.whole_size(&families[0], size, theme.density) {
+        size = whole;
     }
     let variations = resolved.font_variation_settings.as_deref();
     let font = TextFont {
@@ -1250,6 +1252,7 @@ pub fn reconcile_text(
     spans: Query<(), With<SpanPart>>,
     mut font_store: ResMut<FontStore>,
     asset_server: Res<AssetServer>,
+    hidden: Option<Res<crate::access::phobias::Hidden>>,
     mut commands: Commands,
 ) {
     for (
@@ -1334,6 +1337,8 @@ pub fn reconcile_text(
         }
 
         let content = resolved.content.as_deref().unwrap_or_default();
+        let without = hidden.as_ref().and_then(|h| h.avoided.clean(content));
+        let content = without.as_deref().unwrap_or(content);
         let lang = props.lang.as_deref();
         let class = props.class.as_deref().unwrap_or_default();
         let styled = props.spans.as_deref().unwrap_or_default();

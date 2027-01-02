@@ -82,6 +82,11 @@ pub fn whole(scale: f32) -> f32 {
     (scale - CLOSE).ceil().max(1.0)
 }
 
+/// Whether the next whole one is another
+pub fn is_between(scale: f32) -> bool {
+    whole(scale) - scale > CLOSE
+}
+
 /// The scale that a screen wants if each pixel that is drawn is `zoom` of its own in each direction. `own` is what it wants without
 /// that, and `pixels` are those that are drawn.
 pub fn base(own: f32, zoom: f32, pixels: UVec2) -> f32 {
