@@ -24,7 +24,7 @@ env:
   # One with nothing but buttons, and one with a toolbar, a sidebar, menus and fields
   APPS: gallery calculator reminders notes
   # What to show in the pictures, with the page that it begins with
-  SHOWN: gallery calculator reminders notes gallery/buttons gallery/fields gallery/lists gallery/dialogs
+  SHOWN: gallery calculator reminders notes gallery/buttons gallery/fields gallery/lists gallery/maps gallery/dialogs
 
 permissions:
   contents: read
