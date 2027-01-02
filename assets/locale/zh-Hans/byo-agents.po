@@ -293,10 +293,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "智能体无权使用其他应用。"
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "直到智能体完成"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "智能体所做的更改"
 
@@ -510,10 +506,6 @@ msgid "Stopping {name}…"
 msgstr "正在停止 {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} 正在等待你的回答"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} 正在处理…"
 
@@ -647,20 +639,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "允许 {name} 在屏幕上绘图？"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "智能体可以看到此应用的所有窗口，并可在其中点击和输入。你在其中能做的事它都能做，例如发送、删除或运行内容。"
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "在会话结束前，你在其中能做的事它都能做，例如发送或删除内容。"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "智能体可以看到此应用的所有窗口及其中的全部内容。"
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "在会话结束前，它可以看到此应用窗口中的全部内容。"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "智能体可以看到屏幕上的所有内容，并可在任意位置点击和输入。只有包含密码的应用和此类询问不在其范围内。"
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "在会话结束前，它可以在任意位置点击和输入、排列窗口以及打开应用。只有包含密码的应用和此类询问不在其范围内。"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "智能体可以看到屏幕上的所有内容，但包含密码的应用和此类询问除外。"
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "在会话结束前，它可以看到屏幕上的所有内容，但包含密码的应用和此类询问除外。"
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -677,10 +669,6 @@ msgstr "智能体可以在所有窗口上方显示箭头、文本和形状。你
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "智能体给出的理由"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "命令"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -707,10 +695,6 @@ msgstr "变量"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "应用 ID"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "更改"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -749,14 +733,9 @@ msgstr "在浏览器中打开"
 msgid "Don’t Open"
 msgstr "不打开"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "允许这一次"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "在此会话中允许"
+msgid "Allow Whole Desktop"
+msgstr "允许整个桌面"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -775,6 +754,36 @@ msgstr "在此会话中允许对“{domain}”的所有更改"
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "还有 {count} 个"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "直到智能体完成"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} 正在等待你的回答"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "智能体可以看到此应用的所有窗口，并可在其中点击和输入。你在其中能做的事它都能做，例如发送、删除或运行内容。"
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "智能体可以看到此应用的所有窗口及其中的全部内容。"
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "智能体可以看到屏幕上的所有内容，并可在任意位置点击和输入。只有包含密码的应用和此类询问不在其范围内。"
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "智能体可以看到屏幕上的所有内容，但包含密码的应用和此类询问除外。"
+
+#~ msgid "Command"
+#~ msgstr "命令"
+
+#~ msgid "Change"
+#~ msgstr "更改"
+
+#~ msgid "Allow This Time"
+#~ msgstr "允许这一次"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "在此会话中允许"
 
 #~ msgid "Queue"
 #~ msgstr "排队"

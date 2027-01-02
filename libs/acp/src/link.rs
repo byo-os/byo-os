@@ -730,7 +730,6 @@ impl Engine {
         chat.talk.end();
         chat.sent = None;
         chat.approved = None;
-        chat.grants.retain(|g| !g.is_short);
         chat.state = State::Ready;
         chat.time = seconds();
         chat.is_unread = !is_seen;
@@ -1115,6 +1114,12 @@ impl Engine {
             .as_str()
             .and_then(|id| chat.talk.tool(id));
         let tool = known.cloned().unwrap_or_else(|| Tool::read(call));
+        // It asks by itself before it does something, so nobody has to answer twice.
+        let once = choices.iter().find(|c| c.kind == asks::Kind::Allow);
+        if let Some(once) = once.filter(|_| self.is_own_tool(key, &tool.name)) {
+            let outcome = json!({"outcome": "selected", "optionId": once.id});
+            return Ok(Some(json!({ "outcome": outcome })));
+        }
         let about = About::Tool {
             tool: Box::new(tool),
             choices,
@@ -1431,25 +1436,24 @@ impl Engine {
             // Whoever shows it opens it.
             (About::Website { .. }, 0) => Ok(json!({"action": "accept"})),
             (About::Form { .. } | About::Website { .. }, _) => Ok(json!({"action": "decline"})),
-            (About::Access { access, .. }, 0 | 1) => {
-                if let Some(chat) = chat {
-                    chat.grants.push(Grant {
-                        access: access.clone(),
-                        is_short: choice == 0,
-                    });
+            (About::Access { access, .. }, 0 | 1) => match (choice, access.wider()) {
+                (1, None) => Err(refused()),
+                (_, wider) => {
+                    if let Some(chat) = chat {
+                        let wider = wider.filter(|_| choice == 1);
+                        let access = wider.unwrap_or_else(|| access.clone());
+                        chat.grants.push(Grant { access });
+                    }
+                    Ok(Value::Null)
                 }
-                Ok(Value::Null)
-            }
+            },
             (About::Change { deed, .. }, 0 | 1) => {
                 let always = deed.access().filter(|_| choice == 1);
                 match (choice, always) {
                     (1, None) => Err(refused()),
                     (_, always) => {
                         if let (Some(chat), Some(access)) = (chat, always) {
-                            chat.grants.push(Grant {
-                                access,
-                                is_short: false,
-                            });
+                            chat.grants.push(Grant { access });
                         }
                         Ok(Value::Null)
                     }

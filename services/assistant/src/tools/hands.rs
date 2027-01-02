@@ -92,7 +92,8 @@ impl Hands {
             val("color", "#8b5cf6"),
         ]);
         out.batch(|em| {
-            em.upsert("seat", &seat, &[] as &[Prop])?;
+            // What they type is meant as it is. An input method would make accents and so on from it.
+            em.upsert("seat", &seat, &[flag("no-ime")])?;
             em.upsert("keyboard", &own(key, "keys"), &keyboard)?;
             em.upsert("pointer", &own(key, "pointer"), &pointer)
         });
@@ -313,6 +314,14 @@ pub fn scroll(work: &Work, input: &Input) -> Outcome {
     said(DONE)
 }
 
+/// Wait until what was typed has got to where it belongs, as what is clicked next could take the focus from that.
+fn arrive(work: &Work) -> Result<(), String> {
+    match work.ask("typed", &own(work.key, "keys"), Vec::new()) {
+        Err(e) if e == super::GONE => Err(e),
+        _ => work.pause(SETTLE),
+    }
+}
+
 pub fn type_text(work: &Work, input: &Input) -> Outcome {
     let text = input.0["text"].as_str().ok_or("'text' is missing")?;
     let text = text.replace("\r\n", "\n");
@@ -338,11 +347,11 @@ pub fn type_text(work: &Work, input: &Input) -> Outcome {
             if words.len() <= SHORT_TEXT && words.is_ascii() {
                 // Those that don't take text, such as a calculator, count on keys.
                 for c in words.chars() {
-                    hands.down(
-                        plain_key(c, c.is_ascii_uppercase()),
-                        Some(&c.to_string()),
-                        out,
-                    );
+                    let has_shift = needs_shift(c);
+                    if has_shift && let Ok(shift) = modifier("Shift") {
+                        hands.down(shift, None, out);
+                    }
+                    hands.down(plain_key(c, has_shift), Some(&c.to_string()), out);
                     hands.up(out);
                 }
             } else {
@@ -358,9 +367,8 @@ pub fn type_text(work: &Work, input: &Input) -> Outcome {
                 hands.up(out);
             }
         })?;
-        work.pause(Duration::from_millis(5))?;
     }
-    work.pause(SETTLE)?;
+    arrive(work)?;
     said(
         "Done, if something that takes text has the focus of your pointer. Click it first otherwise.",
     )
@@ -386,7 +394,7 @@ pub fn press_keys(work: &Work, input: &Input) -> Outcome {
         })?;
         work.pause(Duration::from_millis(30))?;
     }
-    work.pause(SETTLE)?;
+    arrive(work)?;
     said(DONE)
 }
 
@@ -482,7 +490,17 @@ const OTHERS: [(&str, &str); 7] = [
     ("del", "Delete"),
 ];
 /// The other characters on a keyboard from the U.S., with and without Shift
-const SIGNS: [(char, char, &str); 11] = [
+const SIGNS: [(char, char, &str); 21] = [
+    ('1', '!', "Digit1"),
+    ('2', '@', "Digit2"),
+    ('3', '#', "Digit3"),
+    ('4', '$', "Digit4"),
+    ('5', '%', "Digit5"),
+    ('6', '^', "Digit6"),
+    ('7', '&', "Digit7"),
+    ('8', '*', "Digit8"),
+    ('9', '(', "Digit9"),
+    ('0', ')', "Digit0"),
     ('-', '_', "Minus"),
     ('=', '+', "Equal"),
     ('[', '{', "BracketLeft"),
@@ -509,11 +527,15 @@ fn named(name: &str) -> Option<Key> {
     })
 }
 
+/// Whether a letter or sign is on its key only with Shift. Some programs go by the key, and not by what it types.
+fn needs_shift(c: char) -> bool {
+    c.is_ascii_uppercase() || SIGNS.iter().any(|(_, shifted, _)| *shifted == c)
+}
+
 /// A key with one character, and what it types
 fn plain_key(c: char, has_shift: bool) -> Key {
     let code = match c {
         'a'..='z' | 'A'..='Z' => format!("Key{}", c.to_ascii_uppercase()),
-        '0'..='9' => format!("Digit{c}"),
         ' ' => "Space".into(),
         _ => {
             let sign = SIGNS.iter().find(|(a, b, _)| *a == c || *b == c);
@@ -593,6 +615,9 @@ mod tests {
         assert_eq!(show("+"), "+/Equal/Some(\"+\")");
         assert_eq!(show("esc"), "Escape/Escape/None");
         assert_eq!(show("Meta"), "Meta/MetaLeft/None");
+        assert!(needs_shift(':') && needs_shift('*') && needs_shift('S'));
+        assert!(!needs_shift(';') && !needs_shift('8') && !needs_shift(' '));
+        assert_eq!(plain_key(':', true).code, "Semicolon");
         assert!(shortcut("Ctrl+Nothing").is_err() && shortcut("Hyper+a").is_err());
     }
 }

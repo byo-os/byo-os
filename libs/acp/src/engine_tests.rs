@@ -221,18 +221,30 @@ fn what_tools_may_do() {
     let control = use_app(Level::Control);
     assert!(!t.engine.has_access(5, &control));
 
-    // It was only for this time.
+    // It stays when the agent is done, until someone takes it back.
     t.engine.finished(5, Ok(json!({"stopReason": "end_turn"})));
+    assert!(t.engine.has_access(5, &see));
+    t.engine.wish(Wish::Revoke(5, see.clone()));
     assert!(!t.engine.has_access(5, &see));
     t.make(5).state = State::Working;
     let Ok(Asked::Waits(ask)) = t.engine.ask_access(5, control.clone(), "") else {
         panic!("nobody was asked");
     };
+    // The whole desktop, so that nobody asks for each app
     t.engine.wish(Wish::Answer(ask, 1, vec![]));
-    t.engine.finished(5, Ok(json!({})));
     assert!(t.engine.has_access(5, &control) && t.engine.has_access(5, &see));
-    t.engine.wish(Wish::Revoke(5, control));
+    let desktop = Access::new(Scope::Desktop, Level::Control);
+    assert!(t.engine.grants(5).eq([&desktop]));
+    t.engine.wish(Wish::Revoke(5, desktop.clone()));
     assert!(!t.engine.has_access(5, &see));
+
+    // There is nothing wider than that.
+    let Ok(Asked::Waits(ask)) = t.engine.ask_access(5, desktop.clone(), "") else {
+        panic!("nobody was asked");
+    };
+    t.engine.wish(Wish::Answer(ask, 1, vec![]));
+    assert!(!t.engine.has_access(5, &desktop));
+    assert!(t.engine.take_orders().contains(&Order::Decided(ask, false)));
 }
 
 #[test]
@@ -286,10 +298,18 @@ fn secrets_of_sessions() {
         names: vec!["byo-ui"],
     }));
     let token = |all: &Value| all[0]["env"][1]["value"].as_str().unwrap().to_owned();
-    let first = token(&t.engine.servers_for(5));
+    let tool = |all: &Value| format!("mcp__{}__show_ui", all[0]["name"].as_str().unwrap());
+    let all = t.engine.servers_for(5);
+    let (first, old) = (token(&all), tool(&all));
+    assert!(t.engine.is_own_tool(5, &old) && !t.engine.is_own_tool(6, &old));
+    assert!(!t.engine.is_own_tool(5, "mcp__byo-ui__show_ui"));
+    // The model sees the name.
+    assert!(!first.contains(&old["mcp__byo-ui-".len()..][..16]));
     assert_eq!(t.engine.session_of(&first), Some(5));
     // Opening it again makes the old one worthless.
-    let second = token(&t.engine.servers_for(5));
+    let all = t.engine.servers_for(5);
+    let second = token(&all);
+    assert!(t.engine.is_own_tool(5, &tool(&all)) && !t.engine.is_own_tool(5, &old));
     assert!(first != second && t.engine.session_of(&first).is_none());
     t.engine.wish(Wish::Forget(5));
     assert_eq!(t.engine.session_of(&second), None);

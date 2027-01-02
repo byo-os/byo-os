@@ -56,6 +56,13 @@ const PANELS: i32 = 500_000;
 /// last one took, within these limits.
 const PATIENCE: [Duration; 2] = [Duration::from_millis(3), Duration::from_millis(50)];
 
+/// Props of a `seat` itself
+#[derive(Component, Debug, Default, Clone, FromProps)]
+pub struct SeatProps {
+    /// Input methods have nothing to do with it, as what is typed there is what was meant already.
+    pub no_ime: bool,
+}
+
 /// Props of what belongs to a seat: a `keyboard`, `pointer` or `ime`.
 #[derive(Component, Debug, Default, Clone, FromProps)]
 pub struct SeatMember {
@@ -255,6 +262,8 @@ pub struct Seats {
     pointer_seat: Option<String>,
     /// Keys that nobody had a use for, see [`Self::take_left`]
     left: Vec<KeyLeft>,
+    /// Who wants to know when all keys of a keyboard have got to what they are for
+    typing: Vec<(String, u64)>,
 }
 
 /// A key that nobody had a use for
@@ -281,7 +290,13 @@ impl Seats {
             modifiers: HashSet::new(),
             pointer_seat: None,
             left: Vec::new(),
+            typing: Vec::new(),
         }
+    }
+
+    /// Answer `?typed` once nothing that was typed on a keyboard is on its way any more.
+    pub fn tell_when_typed(&mut self, keyboard: String, seq: u64) {
+        self.typing.push((keyboard, seq));
     }
 
     /// Keys that nobody had a use for, so the system can have them, or the widget that has the focus
@@ -406,6 +421,7 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         run.start_keys();
         run.finish_quickly();
         run.update_imes();
+        run.tell_typed();
         let Run {
             used,
             revealed,
@@ -1469,7 +1485,11 @@ impl Run<'_> {
             .get::<EventSubscriptions>(entity)
             .is_some_and(|s| s.get(&EventKind::TextInput).is_some());
         let is_secret = self.is_secret(target);
-        if !takes_text || self.world.contains_resource::<Locked>() {
+        let seat_props = self
+            .entity(seat)
+            .and_then(|e| self.world.get::<SeatProps>(e));
+        let has_none = seat_props.is_some_and(|s| s.no_ime);
+        if !takes_text || has_none || self.world.contains_resource::<Locked>() {
             return Vec::new();
         }
         // This is so in each update, so it must not look at everything that there is.
@@ -1889,6 +1909,20 @@ impl Run<'_> {
                     Queued::Key(key) => self.start_key(&seat, key),
                 }
             }
+        }
+    }
+
+    /// See [`Seats::tell_when_typed`].
+    fn tell_typed(&mut self) {
+        for (keyboard, seq) in std::mem::take(&mut self.seats.typing) {
+            let seat = self.seat_of_device(&keyboard);
+            let state = seat.and_then(|seat| self.seats.seats.get(&seat));
+            if state.is_some_and(|s| s.current.is_some() || !s.queue.is_empty()) {
+                self.seats.typing.push((keyboard, seq));
+                continue;
+            }
+            let emitter = self.world.resource::<StdoutEmitter>();
+            emitter.frame(|em| byo::byo_write!(em, .typed {seq}));
         }
     }
 

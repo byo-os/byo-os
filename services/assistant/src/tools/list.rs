@@ -70,17 +70,17 @@ fn computer() -> Server {
         tool(
             "request_access",
             "Request Access",
-            "Ask the user whether you may see or use an app, or the whole desktop. They see your reason, and decide for \
-             now or for this session. Ask for no more than you need: one app instead of the desktop, and \"see\" if you \
-             only look.",
+            "Ask the user whether you may see or use an app, or the whole desktop. They see your reason, and \
+             what they allow is for the whole session. Ask once, for what the task needs: an app, or the whole desktop if it \
+             takes several. That also lets you arrange windows, open apps and draw.",
             false,
             json!({
                 "app": string("The name or ID of an app"),
                 "whole_desktop": {"type": "boolean", "description": "Everything on the screen, instead of one app"},
-                "level": {"type": "string", "enum": ["see", "control"], "description": "\"control\" is for clicking and typing, and includes \"see\""},
+                "level": {"type": "string", "enum": ["see", "control"], "description": "\"control\", which is what you get without this, is for seeing, clicking and typing. \"see\" is only for looking, if you will never do more."},
                 "reason": reason(),
             }),
-            &["level", "reason"],
+            &["reason"],
         ),
         tool(
             "screenshot",

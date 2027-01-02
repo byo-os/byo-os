@@ -292,10 +292,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr ""
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr ""
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr ""
 
@@ -512,10 +508,6 @@ msgid "Stopping {name}…"
 msgstr ""
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr ""
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr ""
 
@@ -649,19 +641,19 @@ msgid "Allow {name} to draw on the screen?"
 msgstr ""
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
 msgstr ""
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
+msgid "It sees everything in the windows of this app until the session ends."
 msgstr ""
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
 msgstr ""
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
 msgstr ""
 
 #: apps/agents/src/stage.rs
@@ -678,10 +670,6 @@ msgstr ""
 
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
-msgstr ""
-
-#: apps/agents/src/stage.rs
-msgid "Command"
 msgstr ""
 
 #: apps/agents/src/stage.rs
@@ -708,10 +696,6 @@ msgstr ""
 
 #: apps/agents/src/stage.rs
 msgid "App ID"
-msgstr ""
-
-#: apps/agents/src/stage.rs
-msgid "Change"
 msgstr ""
 
 #. The value of a setting that is there now
@@ -751,13 +735,8 @@ msgstr ""
 msgid "Don’t Open"
 msgstr ""
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr ""
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
+msgid "Allow Whole Desktop"
 msgstr ""
 
 #: apps/agents/src/stage.rs

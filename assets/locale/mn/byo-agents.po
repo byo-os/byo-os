@@ -294,10 +294,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "Агентад бусад апп ашиглахыг зөвшөөрөөгүй."
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "Агент дуусах хүртэл"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "Агентын хийсэн өөрчлөлт"
 
@@ -514,10 +510,6 @@ msgid "Stopping {name}…"
 msgstr "{name} зогсоож байна…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} хариулт хүлээж байна"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} ажиллаж байна…"
 
@@ -651,20 +643,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "{name} агентад дэлгэц дээр зурахыг зөвшөөрөх үү?"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "Агент энэ аппын бүх цонхыг харж, дотор нь товшиж, бичиж чадна. Илгээх, устгах, ажиллуулах зэрэг таны тэнд хийж чаддаг бүхнийг хийж чадна."
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "Сесс дуустал илгээх, устгах зэрэг таны тэнд хийж чаддаг бүхнийг хийж чадна."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "Агент энэ аппын бүх цонх болон доторх бүх зүйлийг харна."
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "Сесс дуустал энэ аппын цонхон доторх бүх зүйлийг харна."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "Агент таны дэлгэц дээрх бүх зүйлийг харж, хаана ч товшиж, бичиж чадна. Зөвхөн нууц үгтэй апп болон үүнтэй адил асуултад хүрч чадахгүй."
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Сесс дуустал хаана ч товшиж, бичиж, цонх эмхэлж, апп нээж чадна. Зөвхөн нууц үгтэй апп болон үүнтэй адил асуултад хүрч чадахгүй."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "Агент нууц үгтэй апп болон үүнтэй адил асуултаас бусад таны дэлгэц дээрх бүх зүйлийг харна."
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "Сесс дуустал нууц үгтэй апп болон үүнтэй адил асуултаас бусад таны дэлгэц дээрх бүх зүйлийг харна."
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -681,10 +673,6 @@ msgstr "Агент бүх цонхны дээр сум, текст, дүрс х�
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "Агентын хэлсэн шалтгаан"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "Тушаал"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -711,10 +699,6 @@ msgstr "Хувьсагч"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "Аппын ID"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "Өөрчлөх"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -753,14 +737,9 @@ msgstr "Хөтчөөр нээх"
 msgid "Don’t Open"
 msgstr "Нээхгүй"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "Энэ удаад зөвшөөрөх"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "Энэ сесст зөвшөөрөх"
+msgid "Allow Whole Desktop"
+msgstr "Ширээг бүхэлд нь зөвшөөрөх"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -780,3 +759,33 @@ msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "Өөр {count}"
 msgstr[1] "Өөр {count}"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "Агент дуусах хүртэл"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} хариулт хүлээж байна"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "Агент энэ аппын бүх цонхыг харж, дотор нь товшиж, бичиж чадна. Илгээх, устгах, ажиллуулах зэрэг таны тэнд хийж чаддаг бүхнийг хийж чадна."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "Агент энэ аппын бүх цонх болон доторх бүх зүйлийг харна."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "Агент таны дэлгэц дээрх бүх зүйлийг харж, хаана ч товшиж, бичиж чадна. Зөвхөн нууц үгтэй апп болон үүнтэй адил асуултад хүрч чадахгүй."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "Агент нууц үгтэй апп болон үүнтэй адил асуултаас бусад таны дэлгэц дээрх бүх зүйлийг харна."
+
+#~ msgid "Command"
+#~ msgstr "Тушаал"
+
+#~ msgid "Change"
+#~ msgstr "Өөрчлөх"
+
+#~ msgid "Allow This Time"
+#~ msgstr "Энэ удаад зөвшөөрөх"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "Энэ сесст зөвшөөрөх"

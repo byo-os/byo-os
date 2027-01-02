@@ -58,8 +58,6 @@ pub struct Access {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Grant {
     pub access: Access,
-    /// Only until the agent is done with what it does now
-    pub is_short: bool,
 }
 
 /// What is done with a window
@@ -113,13 +111,20 @@ impl Access {
     pub fn covers(&self, other: &Self) -> bool {
         let is_in = match (&self.scope, &other.scope) {
             (Scope::App { id, .. }, Scope::App { id: other, .. }) => id == other,
-            // Who sees everything sees which windows there are. Changing that is another thing.
             (Scope::Desktop, Scope::App { .. }) => true,
-            (Scope::Desktop, Scope::Windows) => other.level == Level::See,
+            // Who sees everything sees which windows there are, and who can click anywhere can also do these with the
+            // mouse. Settings are another thing.
+            (Scope::Desktop, Scope::Windows | Scope::Opening | Scope::Drawing) => true,
             (Scope::Domain(_), Scope::Settings) => false,
             (own, other) => own == other,
         };
         is_in && self.level >= other.level
+    }
+
+    /// What someone can allow instead, so that they aren't asked for each app
+    pub fn wider(&self) -> Option<Self> {
+        let is_app = matches!(self.scope, Scope::App { .. });
+        is_app.then(|| Self::new(Scope::Desktop, self.level))
     }
 
     /// Such as “Use Notes”
@@ -217,13 +222,13 @@ pub struct Servers {
 }
 
 impl Servers {
-    /// What an agent has to know about them
-    fn show(&self, token: &str) -> Value {
+    /// What an agent has to know about them. Their names end with `mark`.
+    fn show(&self, token: &str, mark: &str) -> Value {
         let one = |name: &&str| {
             let mut words: Vec<&str> = self.words.iter().map(String::as_str).collect();
             words.push(name);
             json!({
-                "name": name,
+                "name": format!("{name}-{mark}"),
                 "command": self.program.to_string_lossy(),
                 "args": words,
                 "env": [
@@ -263,17 +268,34 @@ impl Engine {
         self.servers = servers.filter(|s| !s.names.is_empty());
     }
 
-    /// For `mcpServers`, with a new secret that says which session it is
+    /// For `mcpServers`, with a new secret that says which session it is, and names that nobody can guess. A project or
+    /// the person could have a server with any name, such as `byo-ui`, whose tools must not be taken for ours. The names
+    /// aren't made from the secret, as the model sees them.
     pub(crate) fn servers_for(&mut self, key: u64) -> Value {
         let Some(servers) = &self.servers else {
             return json!([]);
         };
         let token = byo_kit::random::id();
-        let all = servers.show(&token);
+        let mark = byo_kit::random::hex(&byo_kit::random::bytes::<8>());
+        let all = servers.show(&token, &mark);
         if let Some(chat) = self.chats.get_mut(&key) {
             chat.token = token;
+            chat.mark = mark;
         }
         all
+    }
+
+    /// Whether a tool of an agent is one of ours, which ask people by themselves for all that matters. `name` has to be
+    /// from the program of the agent, never from its model.
+    pub(crate) fn is_own_tool(&self, key: u64, name: &str) -> bool {
+        let chat = self.chats.get(&key).filter(|c| !c.mark.is_empty());
+        let (Some(chat), Some(servers)) = (chat, &self.servers) else {
+            return false;
+        };
+        let server = name.strip_prefix("mcp__").and_then(|n| n.split_once("__"));
+        let name =
+            server.and_then(|(server, _)| server.strip_suffix(&chat.mark)?.strip_suffix('-'));
+        name.is_some_and(|name| servers.names.contains(&name))
     }
 
     /// The session that has a secret
@@ -453,16 +475,14 @@ mod tests {
         assert!(!app("a", Control).covers(&app("b", See)));
         assert!(!app("a", Control).covers(&desktop(See)));
         assert!(desktop(See).covers(&app("a", See)) && !desktop(See).covers(&app("a", Control)));
-        // Arranging windows and changing settings is never a part of something else.
-        assert!(
-            desktop(Control).covers(&windows(See)) && !desktop(Control).covers(&windows(Control))
-        );
-        for scope in [
-            Scope::Settings,
-            Scope::Domain("dock".into()),
-            Scope::Drawing,
-            Scope::Opening,
-        ] {
+        // Who can click anywhere can arrange windows with that, too.
+        assert!(desktop(See).covers(&windows(See)) && !desktop(See).covers(&windows(Control)));
+        for scope in [Scope::Windows, Scope::Drawing, Scope::Opening] {
+            assert!(desktop(Control).covers(&Access::new(scope.clone(), Control)));
+            assert!(!app("a", Control).covers(&Access::new(scope, See)));
+        }
+        // Settings are never a part of something else.
+        for scope in [Scope::Settings, Scope::Domain("dock".into())] {
             assert!(!desktop(Control).covers(&Access::new(scope, See)));
         }
         let domain = |name: &str| Access::new(Scope::Domain(name.into()), Control);
@@ -487,7 +507,7 @@ mod tests {
             socket: "/run/s".into(),
             names: vec!["byo-a", "byo-b"],
         };
-        let all = servers.show("secret");
+        let all = servers.show("secret", "0123");
         assert_eq!(all.as_array().unwrap().len(), 2);
         assert_eq!(all[1]["args"], json!(["--mcp", "byo-b"]));
         assert_eq!(all[1]["env"][1], json!({"name": TOKEN, "value": "secret"}));

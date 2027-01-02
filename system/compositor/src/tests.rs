@@ -2156,6 +2156,22 @@ fn input_methods_are_clients_like_others() {
 }
 
 #[test]
+fn a_seat_can_do_without_input_methods() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "+ime i:m +seat t:s no-ime +keyboard t:k seat=s .focus a:one seat=t:s",
+    );
+    press(&mut app, "t:k", "x", "x");
+    // It is only answered after that.
+    send(&mut app, "?typed 5 t:k");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(sent.contains(&"textinput a:one x".into()), "{sent:?}");
+    assert!(!sent.iter().any(|s| s.contains("i:m")), "{sent:?}");
+}
+
+#[test]
 fn keyboards_on_the_screen_know_about_all_fields() {
     let (mut app, output) = app_with_output();
     send(&mut app, FIELDS);

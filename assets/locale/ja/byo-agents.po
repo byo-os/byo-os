@@ -293,10 +293,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "エージェントにはほかのアプリの使用が許可されていません。"
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "エージェントが完了するまで"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "エージェントによる変更"
 
@@ -510,10 +506,6 @@ msgid "Stopping {name}…"
 msgstr "{name}を停止中…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name}が回答を待っています"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name}が作業中…"
 
@@ -647,20 +639,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "{name}に画面への描画を許可しますか？"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "エージェントはこのアプリのすべてのウィンドウを見て、その中でクリックや入力ができます。送信、削除、実行など、あなたがそこでできることはすべて行えます。"
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "セッションが終わるまで、送信や削除など、あなたがそこでできることはすべて行えます。"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "エージェントはこのアプリのすべてのウィンドウとその内容を見ることができます。"
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "セッションが終わるまで、このアプリのウィンドウの内容をすべて見ることができます。"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "エージェントは画面上のすべてを見て、どこでもクリックや入力ができます。パスワードを含むアプリと、このような確認だけは対象外です。"
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "セッションが終わるまで、どこでもクリックや入力ができ、ウィンドウの整理やアプリを開くこともできます。パスワードを含むアプリと、このような確認だけは対象外です。"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "エージェントは、パスワードを含むアプリとこのような確認を除き、画面上のすべてを見ることができます。"
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "セッションが終わるまで、パスワードを含むアプリとこのような確認を除き、画面上のすべてを見ることができます。"
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -677,10 +669,6 @@ msgstr "エージェントはすべてのウィンドウの上に矢印、テキ
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "エージェントが示した理由"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "コマンド"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -707,10 +695,6 @@ msgstr "変数"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "アプリID"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "変更"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -749,14 +733,9 @@ msgstr "ブラウザで開く"
 msgid "Don’t Open"
 msgstr "開かない"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "今回のみ許可"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "このセッションの間許可"
+msgid "Allow Whole Desktop"
+msgstr "デスクトップ全体を許可"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -775,6 +754,36 @@ msgstr "このセッションの間“{domain}”の変更をすべて許可"
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "ほか{count}件"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "エージェントが完了するまで"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name}が回答を待っています"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "エージェントはこのアプリのすべてのウィンドウを見て、その中でクリックや入力ができます。送信、削除、実行など、あなたがそこでできることはすべて行えます。"
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "エージェントはこのアプリのすべてのウィンドウとその内容を見ることができます。"
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "エージェントは画面上のすべてを見て、どこでもクリックや入力ができます。パスワードを含むアプリと、このような確認だけは対象外です。"
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "エージェントは、パスワードを含むアプリとこのような確認を除き、画面上のすべてを見ることができます。"
+
+#~ msgid "Command"
+#~ msgstr "コマンド"
+
+#~ msgid "Change"
+#~ msgstr "変更"
+
+#~ msgid "Allow This Time"
+#~ msgstr "今回のみ許可"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "このセッションの間許可"
 
 #~ msgid "Queue"
 #~ msgstr "キューに追加"

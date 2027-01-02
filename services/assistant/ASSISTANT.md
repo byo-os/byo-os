@@ -48,9 +48,12 @@ The settings are in the domain `agents`, and count for new sessions.
 
 ### Who decides
 
-- Nothing is allowed at first. An agent asks for each app, or the whole desktop, and either to see it or to use it, too. People allow that until the
-  agent is done, or for the session, in the app Agents. Nothing of that is saved. *Session › Computer Access…* shows it, and takes it back.
+- Nothing is allowed at first. An agent asks for each app, or the whole desktop, and usually to see and use it. People allow that for the
+  session in the app Agents, with one button for the app and one for the whole desktop, which also lets it arrange windows, open apps and draw. Nothing of that is saved. *Session › Computer Access…* shows it, and takes it back.
 - Each change to windows or settings is asked about, unless someone has allowed those for the session. Closing a window is always asked about.
+- Claude Code asks by itself before each tool, too. For ours, that is answered without asking anyone, once for each call, as they ask for everything that matters
+  (`is_own_tool` in `libs/acp/src/tools.rs`). It goes by the name that the program of the agent says, never by the title, which a model could have written. Each time a session starts, the names of
+  our servers get an end that nobody can guess, such as `byo-ui-3f9a…`, so that another server with the name `byo-ui`, such as one of a project, is still asked about.
 - Tools only work while the agent does. What is allowed is checked again right before each step.
 - While an agent uses the computer or has drawn something, a sign on the screen says so, with Stop and Clear Drawings. Only people can press them.
 
@@ -68,6 +71,9 @@ They also can't change settings that say who may do or get something: some domai
 `only-people`, such as the permissions of apps. `blocked-apps` isn't shown there.
 
 Drawings are behind menus, and hidden while there is a window with `only-people`.
+
+`read_ui` also has what is on websites: a view with the flag `page-contents` is asked for it, see [`WEBVIEW.md`](../webview/WEBVIEW.md#what-is-on-a-page). What is typed goes past input
+methods (`no-ime` of the `seat`), as they would make accents and so on from it, and is waited for with `?typed`.
 
 An agent that presses something in a window that others could cover brings that window to the front, as a person would.
 

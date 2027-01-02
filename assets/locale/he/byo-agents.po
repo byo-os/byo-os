@@ -295,10 +295,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "הסוכן אינו מורשה להשתמש ביישומים אחרים."
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "עד שהסוכן יסיים"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "שינויים שביצע הסוכן"
 
@@ -518,10 +514,6 @@ msgid "Stopping {name}…"
 msgstr "בעצירה: {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} ממתין לתשובה שלכם"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} עובד…"
 
@@ -655,20 +647,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "לאפשר ל-{name} לצייר על המסך?"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "הסוכן רואה את כל החלונות של היישום הזה, ויכול ללחוץ ולהקליד בהם. הוא יכול לעשות שם כל מה שאתם יכולים, כמו לשלוח, למחוק או להפעיל משהו."
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "עד סוף ההפעלה הוא יכול לעשות שם כל מה שאתם יכולים, כמו לשלוח או למחוק משהו."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "הסוכן רואה את כל החלונות של היישום הזה ואת כל מה שיש בהם."
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "הוא רואה את כל מה שיש בחלונות של היישום הזה עד סוף ההפעלה."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "הסוכן רואה את כל מה שעל המסך, ויכול ללחוץ ולהקליד בכל מקום. רק יישומים עם סיסמאות ושאלות כמו זו הם מחוץ להישג ידו."
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "עד סוף ההפעלה הוא יכול ללחוץ ולהקליד בכל מקום, לסדר חלונות ולפתוח יישומים. רק יישומים עם סיסמאות ושאלות כמו זו הם מחוץ להישג ידו."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "הסוכן רואה את כל מה שעל המסך, מלבד יישומים עם סיסמאות ושאלות כמו זו."
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "הוא רואה את כל מה שעל המסך עד סוף ההפעלה, מלבד יישומים עם סיסמאות ושאלות כמו זו."
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -685,10 +677,6 @@ msgstr "הסוכן יכול להציג חצים, טקסט וצורות מעל כ
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "הסיבה שמסר הסוכן"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "פקודה"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -715,10 +703,6 @@ msgstr "משתנה"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "מזהה היישום"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "שינוי"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -757,14 +741,9 @@ msgstr "פתיחה בדפדפן"
 msgid "Don’t Open"
 msgstr "לא לפתוח"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "לאפשר הפעם"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "לאפשר בהפעלה הזו"
+msgid "Allow Whole Desktop"
+msgstr "לאפשר את כל שולחן העבודה"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -785,6 +764,36 @@ msgid_plural "{count} more"
 msgstr[0] "עוד אחד"
 msgstr[1] "עוד שניים"
 msgstr[2] "עוד {count}"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "עד שהסוכן יסיים"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} ממתין לתשובה שלכם"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "הסוכן רואה את כל החלונות של היישום הזה, ויכול ללחוץ ולהקליד בהם. הוא יכול לעשות שם כל מה שאתם יכולים, כמו לשלוח, למחוק או להפעיל משהו."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "הסוכן רואה את כל החלונות של היישום הזה ואת כל מה שיש בהם."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "הסוכן רואה את כל מה שעל המסך, ויכול ללחוץ ולהקליד בכל מקום. רק יישומים עם סיסמאות ושאלות כמו זו הם מחוץ להישג ידו."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "הסוכן רואה את כל מה שעל המסך, מלבד יישומים עם סיסמאות ושאלות כמו זו."
+
+#~ msgid "Command"
+#~ msgstr "פקודה"
+
+#~ msgid "Change"
+#~ msgstr "שינוי"
+
+#~ msgid "Allow This Time"
+#~ msgstr "לאפשר הפעם"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "לאפשר בהפעלה הזו"
 
 #~ msgid "Queue"
 #~ msgstr "הוספה לתור"
