@@ -46,6 +46,10 @@ msgid "Making the disk start up"
 msgstr "Membuat disk dapat dinyalakan"
 
 #: apps/installer/src/engine.rs
+msgid "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk."
+msgstr "Partisi yang digunakan untuk memulai komputer ini, “{path}”, hampir penuh. Diperlukan {needed} di sana, tetapi hanya tersedia {free}. Kosongkan ruang dari sistem lain, lalu coba lagi. Tidak ada yang diubah di disk."
+
+#: apps/installer/src/engine.rs
 msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
 msgstr "Sistem diunduh dari “{server}”, yang tidak merespons. Hubungkan ke internet, lalu coba lagi. Tidak ada yang diubah di disk."
 
