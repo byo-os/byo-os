@@ -105,13 +105,13 @@ Only in virtual machines so far, never on a real computer. “Works” means: in
 | | Ubuntu | Arch | NixOS |
 |---|---|---|---|
 | UEFI, free space, btrfs | works | not yet | not yet |
-| UEFI, free space, encrypted btrfs | works | not yet | not yet |
+| UEFI, free space, encrypted btrfs | works | works | not yet |
 | UEFI, whole disk, encrypted btrfs | works | not yet | not yet |
 | UEFI, whole disk, encrypted ext4 | earlier disc | earlier disc | earlier disc |
 | BIOS, free space, ext4 | works | not yet | not yet |
 | BIOS, whole disk, encrypted ext4 | earlier disc | not yet | not yet |
 | BIOS, whole disk, btrfs | not yet | not yet | not yet |
-| Going back to before an update | works | not yet | not yet |
+| Going back to before an update | works | works | not yet |
 | Secure Boot | not yet | can’t | can’t |
 
 ## Secure Boot

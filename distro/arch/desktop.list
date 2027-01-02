@@ -22,10 +22,10 @@ shared-mime-info
 hicolor-icon-theme
 curl
 sudo
-bash-completion
-less
-nano
-cups
+? bash-completion
+? less
+? nano
+? cups
 # What our programs open by themselves
 libxkbcommon
 wayland
