@@ -152,6 +152,9 @@ It is the same for all platforms. A platform is described by a file, `platforms/
 On iOS and Android, a program can't start others, and in a browser, that is slow. There, the orchestrator starts programs as threads: each daemon and app has its `main` in a library as `run(input, output)`, and is given pipes instead of
 stdin and stdout. Everything that is said between them stays the same.
 
+What a program needs others for has to work without them there. `byo_kit::web` asks servers by itself on iOS and Android, as they have no `curl`, with the same checks of who may be asked. So use that, and never `curl` directly.
+It trusts the certificates that Mozilla does, and not those that someone has installed on the phone.
+
 ## Tests
 
 The engine has tests of its own, with a host that only writes down what it hears (`system/compositor/src/engine/tests.rs`). `.github/workflows/platforms.yml` builds an app for each platform and starts it, and keeps a picture
