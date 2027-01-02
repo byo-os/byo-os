@@ -37,6 +37,7 @@ runCommand "${brand.ID}-branding"
     mkdir top/distro/lib
     cp ${../lib/brand.sh} top/distro/lib/brand.sh
     cp ${../../assets/fonts/Inter.ttf} top/assets/fonts/Inter.ttf
+    cp ${../../assets/fonts/FiraMono-Regular.ttf} top/assets/fonts/FiraMono-Regular.ttf
     touch os-release
     set -a
     . ${../brand.conf}
