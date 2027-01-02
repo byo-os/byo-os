@@ -399,6 +399,7 @@ pub fn update_editable_text_layout(
                                         glyph_id: glyph.id as u16,
                                         // BYO/OS
                                         is_turned: false,
+                                        place: 0,
                                     },
                                 )
                                 .map(Ok)
@@ -438,6 +439,7 @@ pub fn update_editable_text_layout(
                                     // BYO/OS: nobody asks for those of this widget.
                                     glyph: glyph.id as u16,
                                     is_turned: false,
+                                    rest: Vec2::ZERO,
                                     font_index: 0,
                                 });
                             }

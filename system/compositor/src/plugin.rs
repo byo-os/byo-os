@@ -170,6 +170,7 @@ pub fn add_object_systems(app: &mut App) {
         .init_resource::<scale::Scale>();
     screens::build(app);
     crate::native::build(app);
+    crate::access::build(app);
     app.add_systems(
         PostUpdate,
         (scale::tell_display, scale::fit_camera)
@@ -190,6 +191,7 @@ pub fn add_object_systems(app: &mut App) {
                 crate::software::live::choose,
                 screens::arrange,
                 style::theme::update_theme,
+                style::theme::draw_letters,
                 style::theme::tell_theme,
                 style::breakpoint::inherit,
                 style::safe::inherit_safe_areas,

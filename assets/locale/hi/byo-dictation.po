@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "कुंजी हटाई नहीं जा सकती: {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "लाइव कैप्शन उपलब्ध नहीं हैं"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "डिक्टेशन उपलब्ध नहीं है"
 

@@ -193,6 +193,10 @@ msgid "Only changed settings are shown"
 msgstr "Hanya pengaturan yang diubah yang ditampilkan"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "Aksesibilitas"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "Agen"
 
@@ -468,6 +472,302 @@ msgid "Writing Tools"
 msgstr "Alat Penulisan"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "Bacakan apa yang ada di layar."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "Seberapa cepat pembaca layar berbicara, dari 0.5 hingga 6."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "Suara pembaca layar, seperti “piper:en_US-kristin”. Jika kosong, suara untuk teks yang diucapkan digunakan."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "Seberapa banyak yang dikatakan pembaca layar tentang setiap hal."
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "Tanda baca mana yang dibacakan."
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "Cara emoji dibacakan. “once” membacakan beberapa emoji yang sama sebagai satu."
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "Bacakan huruf yang hanya tampak istimewa sebagai huruf biasa, dan lewati hiasan."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "Setelah berapa karakter teks panjang dipotong. 0 berarti tidak pernah."
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "Apa yang dibacakan saat Anda mengetik."
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "Bacakan pemberitahuan saat tiba."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "Tombol yang ditahan untuk perintah pembaca layar, dipisahkan dengan spasi."
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "Jelajahi situs web dengan satu huruf, seperti H untuk judul."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "Apakah perpindahan menelusuri semuanya, atau melewati isi grup hingga Anda memasukinya."
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "Jenis item yang dapat digunakan untuk berpindah, dalam urutan ini, dipisahkan dengan spasi."
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "Gunakan gerakan sentuh untuk menjelajahi layar saat pembaca layar menyala."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "Tampilkan bingkai di sekeliling apa yang sedang dibacakan."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "Tampilkan apa yang dikatakan pembaca layar dan tombol terpentingnya di bagian bawah layar."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "Tampilkan apa yang dikatakan orang di video dan panggilan sebagai teks di bagian bawah layar."
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "Zoom layar."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "Seberapa besar layar di-zoom, dari 1 hingga 20."
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "Apa yang di-zoom: seluruh layar, lensa di penunjuk, atau bagian yang selalu ada."
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "Filter warna untuk apa yang di-zoom."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "Haluskan apa yang di-zoom."
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "Ikuti fokus dan tempat Anda mengetik saat di-zoom."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "Tampilkan versi besar teks di bawah penunjuk."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "Tampilkan versi besar dari apa yang Anda ketik."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "Tampilkan nama warna di bawah penunjuk."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "Seberapa besar teks saat penunjuk diarahkan, dalam piksel."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "Filter untuk warna semua layar."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "Seberapa kuat filter warna, dari 0 hingga 1."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "Warna untuk filter “tint”."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "Balikkan warna. “smart” mengecualikan gambar dan video."
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "Seberapa terang warna putih, dari 0.1 hingga 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "Tekan tombol pengubah satu per satu alih-alih menahannya."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "Berapa milidetik tombol harus ditahan sebelum dihitung. 0 berarti mati."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "Berapa milidetik tombol yang sama diabaikan setelah dilepaskan. 0 berarti mati."
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "Ulangi tombol saat ditahan."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "Setelah berapa milidetik tombol berulang. 0 berarti seperti biasa."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "Gerakkan penunjuk dengan papan angka."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "Seberapa cepat Tombol Mouse menggerakkan penunjuk, dalam piksel per detik."
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "Seberapa banyak getaran penunjuk dihilangkan, dari 0 hingga 1."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "Berapa milidetik penunjuk tetap di tempatnya setelah klik."
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "Jarak waktu maksimum di antara klik pada klik dua kali, dalam milidetik."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "Seberapa jauh penunjuk boleh bergerak saat mengeklik, dalam piksel."
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "Klik dengan mendiamkan penunjuk."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "Berapa detik penunjuk harus diam."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "Seberapa jauh penunjuk boleh bergerak dan tetap dianggap diam, dalam piksel."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "Tampilkan panel untuk memilih apa yang dilakukan klik berikutnya."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "Gerakkan penunjuk dengan kamera: dengan kepala atau mata."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "Seberapa cepat penunjuk bergerak dengan kepala, dalam piksel per detik."
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "Tersenyum untuk mengeklik, dan miringkan kepala untuk klik dua kali atau klik kanan."
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "Kamera yang melihat wajah."
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "Apa yang dipelajari tentang mata Anda."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "Gunakan komputer dengan satu atau beberapa tombol."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "Tombol yang memilih sesuatu."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "Tombol yang menuju hal berikutnya."
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "Lanjut ke hal berikutnya dengan sendirinya."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "Setelah berapa detik lanjut ke hal berikutnya."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "Setelah berapa putaran berhenti."
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "Kendalikan komputer dengan berbicara."
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "Apa yang selalu ditampilkan Kontrol Suara."
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "Tulis apa yang bukan perintah saat bidang teks memiliki fokus."
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "Redupkan semuanya kecuali jendela atau aplikasi aktif."
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "Seberapa gelap semua yang lain, dari 0.1 hingga 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "Hanya jendela aktif yang dapat digunakan."
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "Tampilkan titik di tepi yang bergerak bersama kendaraan yang Anda naiki."
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "Tampilkan lebih banyak titik ini."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "Tanyakan kepada aplikasi Wayland dan X11 apa yang ada di jendelanya."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "Tombol yang menyalakan atau mematikan pembaca layar."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "Tombol yang menyalakan atau mematikan zoom."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "Tombol untuk memperbesar."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "Tombol untuk memperkecil."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "Tombol yang membalikkan warna."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "Tombol untuk mode fokus."
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "Agen untuk sesi baru. Jika kosong, agen dari sesi terakhir."
 
@@ -528,6 +828,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Kurangi animasi hingga seminimal mungkin."
 
 #: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "Gambar dan emoji mana yang disembunyikan, seperti “spiders snakes”."
+
+#: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
 msgstr "Tampilkan juga dengan bentuk apa yang hanya ditunjukkan oleh warna, seperti pada lampu status."
 
@@ -576,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Dengan “system”, penunjuk dari tema sistem digunakan."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Dengan “off”, huruf dibentuk dari piksel utuh. Dengan “subpixel”, huruf menggunakan garis merah, hijau, dan biru pada LCD, jika tidak ada yang digambar dengan GPU. Angka, seperti “18”, adalah ukuran dalam piksel yang menjadi batas mulai huruf diperhalus."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Dengan “off”, huruf dibentuk dari piksel utuh. Dengan “subpixel”, huruf menggunakan garis merah, hijau, dan biru pada LCD, dan dengan “subpixel-bgr”, garis pada LCD yang garis birunya berada di urutan pertama. Angka, seperti “18”, adalah ukuran dalam piksel yang menjadi batas mulai huruf diperhalus."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Seberapa kuat tepi teks yang dihaluskan, dari 0 hingga 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Seberapa tajam teks yang menggunakan garis LCD, dari 0 hingga 1. Makin besar nilainya, makin mudah tepi berwarnanya terlihat."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2586,6 +2898,12 @@ msgstr "“{text}” bukan angka"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} kunci"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Dengan “off”, huruf dibentuk dari piksel utuh. Dengan “subpixel”, huruf menggunakan garis merah, hijau, dan biru pada LCD, jika tidak ada yang digambar dengan GPU. Angka, seperti “18”, adalah ukuran dalam piksel yang menjadi batas mulai huruf diperhalus."
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "Apakah perpindahan menelusuri semuanya, atau tetap di dalam grup hingga Anda memasukinya."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Kapan papan ketik di layar muncul. “auto” berarti di telepon, dan di perangkat lain jika Anda menyentuh bidang teks."

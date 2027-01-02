@@ -41,10 +41,22 @@ const fn domain(
 
 /// Everything that `apps/config-editor/src/known.rs` has. A key that isn't here is only for the device.
 #[rustfmt::skip]
-static DOMAINS: [Domain; 67] = [
+static DOMAINS: [Domain; 68] = [
+    domain("accessibility",
+        "reader reader-rate reader-voice reader-detail reader-punctuation reader-emoji reader-clean \
+         reader-longest reader-typing reader-notifications reader-modifier reader-quick-keys reader-navigation \
+         reader-rotor reader-ring reader-captions zoom-kind zoom-filter zoom-smooth zoom-follow hover-text hover-typing \
+         hover-color hover-size color-filter color-intensity color-tint invert white-point sticky-keys \
+         slow-keys bounce-keys key-repeat mouse-keys mouse-keys-speed double-click dwell dwell-time \
+         dwell-radius dwell-panel head-gestures switch-control switch-auto switch-time switch-rounds \
+         voice-control voice-labels voice-dictation focus-dim motion-cues-more bridge shortcut-reader \
+         shortcut-zoom shortcut-zoom-in shortcut-zoom-out shortcut-invert shortcut-focus",
+        "",
+        "zoom zoom-scale live-captions reader-touch switch-choose switch-next steady hold-still click-distance \
+         key-repeat-delay head-pointer head-speed head-camera gaze single-app focus-mode motion-cues"),
     domain("agents", "thoughts notify", "", "agent folder computer-use drawing desktop-control custom-ui blocked-apps"),
     domain("appearance",
-        "color-scheme accent app-accents icon-colors contrast reduced-motion differentiate-without-color icon-theme app-icon-shape app-icon-background \
+        "color-scheme accent app-accents icon-colors contrast reduced-motion differentiate-without-color phobias icon-theme app-icon-shape app-icon-background \
          app-icon-shading symbol-theme pointer-color pointer-shake pointer-theme theme theme-accent colors-redmond-classic \
          colors-cupertino-classic colors-redmond-vintage colors-cupertino-vintage colors-mountain-view-classic \
          colors-mountain-view-studio colors-workstation-classic colors-redwood-classic colors-menlo-classic colors-ceramic \
@@ -53,7 +65,7 @@ static DOMAINS: [Domain; 67] = [
          window-frame-corners sheet-look button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
          window-close-width window-button-height window-frame-width window-frame-top window-box-width scroll-bars overscroll \
          scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look dial-look",
-        "text-scale text-smoothing pointer-size", "device"),
+        "text-scale text-smoothing text-contrast text-sharpness pointer-size", "device"),
     domain("audio-recorder", "quality", "", "input folder"),
     // Turned off on one device, it must not end the backups of the others.
     domain("backup", "", "", "automatic on-battery on-metered upload-limit include exclude folders"),

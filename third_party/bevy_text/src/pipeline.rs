@@ -17,6 +17,7 @@ use parley::{
 };
 use swash::FontRef;
 
+use crate::smooth::PLACES;
 use crate::vertical::{self, Cell};
 use crate::{
     error::TextError,
@@ -554,11 +555,21 @@ impl TextPipeline {
 
                             let font_atlases = font_atlas_set.entry(font_atlas_key).or_default();
 
-                            let atlas_info = match get_glyph_atlas_info(
+                            // BYO/OS: where it begins, in parts of a pixel. It is drawn for that, and then put at a
+                            // whole one, as it would be blurred otherwise.
+                            let is_smooth = font_smoothing != FontSmoothing::None;
+                            let parts = match is_smooth && !is_vertical {
+                                true => ((glyph.x + run_shift) * PLACES as f32).round() as i32,
+                                false => 0,
+                            };
+                            let place = parts.rem_euclid(PLACES) as u8;
+
+                            let mut atlas_info = match get_glyph_atlas_info(
                                 font_atlases,
                                 crate::GlyphCacheKey {
                                     glyph_id,
                                     is_turned,
+                                    place,
                                 },
                             ) {
                                 Some(info) => info,
@@ -597,6 +608,20 @@ impl TextPipeline {
                                     {
                                         texture = Ok(crate::font_atlas::hard_glyph_texture(&glyph, is_turned));
                                     }
+                                    if is_smooth
+                                        && !is_vertical
+                                        && matches!(texture, Ok((_, _, true)))
+                                        && let Some(smooth) = scale_cx.2.glyph(
+                                            (font.data.as_ref(), font.data.id(), font.index),
+                                            font_size,
+                                            coords,
+                                            glyph_id,
+                                            place,
+                                            font_smoothing == FontSmoothing::Strips,
+                                        )
+                                    {
+                                        texture = Ok(smooth);
+                                    }
                                     let added = texture.and_then(|texture| {
                                         crate::font_atlas::add_texture_to_atlas(
                                             font_atlases,
@@ -606,6 +631,7 @@ impl TextPipeline {
                                             crate::GlyphCacheKey {
                                                 glyph_id,
                                                 is_turned,
+                                                place,
                                             },
                                         )
                                     });
@@ -616,6 +642,9 @@ impl TextPipeline {
                                     }
                                 }
                             };
+
+                            atlas_info.has_strips = atlas_info.is_alpha_mask
+                                && font_smoothing == FontSmoothing::Strips;
 
                             let mut glyph_pos =
                                 Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
@@ -653,11 +682,23 @@ impl TextPipeline {
                             }
                             let size = atlas_info.rect.size();
 
+                            // BYO/OS: what is lost below
+                            let rest = match is_smooth && !is_vertical {
+                                true => Vec2::new(
+                                    glyph_pos.x - parts.div_euclid(PLACES) as f32,
+                                    glyph_pos.y - glyph_pos.y.round(),
+                                ),
+                                false => Vec2::ZERO,
+                            };
+
                             layout_info.glyphs.push(PositionedGlyph {
                                 position: size / 2.
                                     + if font_smoothing == FontSmoothing::None {
                                         // BYO/OS: what is nearly whole is.
                                         (glyph_pos + 0.01).floor()
+                                    } else if !is_vertical {
+                                        // BYO/OS: the rest of it is in the picture.
+                                        Vec2::new(parts.div_euclid(PLACES) as f32, glyph_pos.y.round())
                                     } else {
                                         glyph_pos
                                     }
@@ -667,6 +708,7 @@ impl TextPipeline {
                                 line_index: line_index as u32,
                                 glyph: glyph_id,
                                 is_turned,
+                                rest,
                                 font_index,
                             });
                         }

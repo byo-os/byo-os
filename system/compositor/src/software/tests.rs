@@ -6,7 +6,7 @@ use crate::frame::FrameRequests;
 use crate::render::skip::{Drawn, NeedsFrame};
 use crate::screens::MainCamera;
 use crate::screenshot::ScreenshotRequests;
-use crate::tests::{STACKS, app, send};
+use crate::tests::{STACKS, app, send, wait_for_letters};
 
 /// An app that draws into memory, in the size of its window
 fn drawing(software: Software) -> App {
@@ -648,6 +648,43 @@ fn bubbles_have_a_line(is_plain: bool) {
     }
 }
 
+/// What is behind a dock or menu would only be dots between its letters, also if it is a layer.
+#[test]
+fn glass_is_solid_with_few_colors() {
+    for paper in ["mono", "16"] {
+        for (scheme, object) in [
+            ("light", "view"),
+            ("dark", "view"),
+            ("light", "layer"),
+            ("dark", "layer"),
+        ] {
+            let mut app = drawing(Software {
+                paper: screen(paper).expect("it is known"),
+                is_plain: true,
+                ..default()
+            });
+            send(
+                &mut app,
+                &format!(
+                    "+appearance a color-scheme={scheme}
+                     +view w class=\"absolute left-0 top-0 w-full h-full bg-linear-to-r from-red-500 to-blue-300\" {{
+                       +{object} a class=\"absolute left-10 top-10 w-40 h-20 skin-dock\" {{ +view b class=\"w-20 h-10\" }}
+                     }}"
+                ),
+            );
+            app.update();
+            app.update();
+            let picture = picture(&mut app);
+            let first = picture.row(80)[100];
+            for y in 60..100 {
+                let row = &picture.row(y)[60..180];
+                let is_solid = row.iter().all(|pixel| *pixel == first);
+                assert!(is_solid, "{paper} {scheme} {object}: {y} {row:x?}");
+            }
+        }
+    }
+}
+
 /// With more colors, edges are smooth, and the line is only a bit darker than what is there, also next to those of glass.
 #[test]
 fn bubbles_have_a_faint_line_with_more_colors() {
@@ -735,14 +772,18 @@ fn letters_use_the_strips_of_pixels() {
         });
         (colored.count(), picture)
     };
-    let (none, gray) = seen(&mut app, "");
-    let (some, rgb) = seen(&mut app, "text-smoothing=subpixel");
-    let (other, bgr) = seen(&mut app, "text-smoothing=subpixel-bgr");
+    let (none, _) = seen(&mut app, "");
+    let (some, _) = seen(&mut app, "text-smoothing=subpixel");
+    let (other, _) = seen(&mut app, "text-smoothing=subpixel-bgr");
     assert!(
         none == 0 && some > 40 && other > 40,
         "{none} {some} {other}"
     );
-    // As dark as before, and the other way around for the other order
+    // As dark as before, and the other way around for the other order. Without contrast, as that isn't the same for a pixel
+    // and its parts.
+    let (_, gray) = seen(&mut app, "text-contrast=0");
+    let (_, rgb) = seen(&mut app, "text-contrast=0 text-smoothing=subpixel");
+    let (_, bgr) = seen(&mut app, "text-contrast=0 text-smoothing=subpixel-bgr");
     let sum = |picture: &Pixmap, by: u32| -> f64 {
         let light = |p: &u32| f64::from(byo_raster::from_srgb((p >> by & 0xff) as f32 / 255.0));
         picture.pixels.iter().map(|p| 1.0 - light(p)).sum()
@@ -758,6 +799,111 @@ fn letters_use_the_strips_of_pixels() {
     );
     app.update();
     assert_eq!(seen(&mut app, "text-smoothing=subpixel").0, 0);
+}
+
+/// Those that are shown larger than they were laid out are drawn in the same way, wherever they are.
+#[test]
+fn letters_that_are_zoomed_are_as_sharp() {
+    let mut app = drawing(Software::default());
+    send(
+        &mut app,
+        "+view v class=\"w-full h-full bg-white p-4\" { +view z class=\"w-[60px] h-[30px]\" scale=2 { +text t content=\"lllll\" class=\"text-black text-sm\" } }",
+    );
+    wait_for_letters(&mut app);
+    // How dark each stroke is at most, and how many pixels have a color
+    let seen = |app: &mut App, smoothing: &str, x: &str| {
+        send(
+            app,
+            &format!(
+                "+appearance a color-scheme=light {smoothing} @view z translate-x={x} translate-y=40"
+            ),
+        );
+        (0..6).for_each(|_| app.update());
+        check(app, smoothing);
+        let picture = picture(app);
+        let dark = |x: u32, y: u32| 255 - (picture.row(y)[x as usize] >> 8 & 0xff);
+        let sum = |y: &u32| (0..200).map(|x| dark(x, *y)).sum::<u32>();
+        let middle = (0..120).max_by_key(sum).unwrap();
+        let row: Vec<u32> = (0..200).map(|x| dark(x, middle)).collect();
+        let strokes = row.split(|d| *d < 8).filter(|s| !s.is_empty());
+        let strokes: Vec<u32> = strokes.map(|s| *s.iter().max().unwrap()).collect();
+        let colored = picture.pixels.iter().filter(|p| {
+            let [b, g, r, _] = p.to_le_bytes();
+            r.abs_diff(b).max(r.abs_diff(g)) > 8
+        });
+        (strokes, colored.count())
+    };
+    for x in ["40", "40.25", "40.5", "40.8"] {
+        let (strokes, colored) = seen(&mut app, "", x);
+        assert!(
+            strokes.len() == 5 && colored == 0,
+            "{x}: {strokes:?} {colored}"
+        );
+        assert!(strokes.iter().all(|s| *s > 240), "{x}: {strokes:?}");
+        let (_, colored) = seen(&mut app, "text-smoothing=subpixel", x);
+        assert!(colored > 40, "{x}: {colored}");
+    }
+}
+
+/// A letter isn't blurred because of where it is, and dark ones aren't faint.
+#[test]
+fn letters_are_sharp_and_strong() {
+    let mut app = drawing(Software::default());
+    // The same letter at many parts of a pixel
+    send(
+        &mut app,
+        "+view v class=\"w-full h-full bg-white p-4\" { +text t content=\"llllllllllllllllllllllll\" class=\"text-black text-sm\" }",
+    );
+    // How dark the darkest pixel of each stroke is, and in how many rows there is something
+    let seen = |app: &mut App, props: &str| {
+        send(app, &format!("+appearance a color-scheme=light {props}"));
+        app.update();
+        check(app, props);
+        let picture = picture(app);
+        let dark = |x: u32, y: u32| 255 - (picture.row(y)[x as usize] & 0xff);
+        let middle = (0..60).max_by_key(|y| (0..200).map(|x| dark(x, *y)).sum::<u32>());
+        let row: Vec<u32> = (0..200).map(|x| dark(x, middle.unwrap())).collect();
+        let strokes: Vec<u32> = row
+            .split(|d| *d < 8)
+            .filter(|s| !s.is_empty())
+            .map(|s| *s.iter().max().unwrap())
+            .collect();
+        let sum: u32 = row.iter().sum();
+        (strokes, sum)
+    };
+    let (strong, usual) = seen(&mut app, "");
+    assert_eq!(strong.len(), 24, "{strong:?}");
+    assert!(strong.iter().all(|s| *s >= 130), "{strong:?}");
+    let (_, faint) = seen(&mut app, "text-contrast=0");
+    let (_, most) = seen(&mut app, "text-contrast=2");
+    assert!(faint < usual && usual < most, "{faint} {usual} {most}");
+    // What makes no sense is as if it wasn't there.
+    assert_eq!(seen(&mut app, "text-contrast=NaN").1, usual);
+}
+
+/// The GPU and we give letters the same contrast.
+#[cfg(feature = "gpu")]
+#[test]
+fn letters_have_the_same_contrast_with_a_gpu() {
+    let letters = bevy::ui_render::Letters {
+        contrast: 1.5,
+        has_strips: false,
+    };
+    for [r, g, b] in [
+        [0.0; 3],
+        [1.0; 3],
+        [0.2; 3],
+        [0.9, 0.1, 0.0],
+        [0.0, 0.2, 0.8],
+    ] {
+        let there = letters.of(LinearRgba::new(r, g, b, 1.0));
+        let here = byo_raster::letter_light(Vec4::new(r, g, b, 1.0), 1.5);
+        let here = here.map_or([0.0, 1.0, 0.0], |(own, behind, contrast)| {
+            [own, behind, contrast]
+        });
+        let differ = (0..3).any(|i| (there[i] - here[i]).abs() > 1e-4);
+        assert!(!differ, "{r} {g} {b}: {there:?} {here:?}");
+    }
 }
 
 /// Put the main camera where it sees planes as with a GPU.
@@ -948,4 +1094,86 @@ fn dots_move_with_what_is_scrolled() {
             }
         }
     }
+}
+
+/// What is drawn at a whole scale is made smaller for the window, also without a GPU.
+#[test]
+fn what_is_drawn_larger_is_made_smaller_again() {
+    let mut app = drawing(Software::default());
+    for (rendering, scale, density) in [
+        ("composited", 1.25, Some(2.0)),
+        ("composited", 1.0, None),
+        ("mixed", 1.25, None),
+    ] {
+        send(
+            &mut app,
+            &format!("+display-settings d scale={scale} rendering={rendering}"),
+        );
+        app.update();
+        let screens = app.world().resource::<crate::screens::Screens>();
+        let plane = screens.plane().map(|p| p.density);
+        assert_eq!(plane, density, "{rendering} {scale}");
+    }
+}
+
+/// Fonts that are made of pixels are only used where each of theirs is one or more whole ones of the display.
+#[test]
+fn fonts_of_pixels_have_whole_ones() {
+    let mut app = drawing(Software::default());
+    send(
+        &mut app,
+        "+palette p pixel-font=\"BYO Pixel Sans\" +appearance a color-scheme=light pixel-fonts=always",
+    );
+    let mut wrong = Vec::new();
+    let mut count = 0;
+    for rendering in ["mixed", "composited"] {
+        for scale in [0.75, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0] {
+            send(
+                &mut app,
+                &format!("+display-settings d scale={scale} rendering={rendering}"),
+            );
+            for size in [9, 11, 12, 13, 14, 16, 20, 30] {
+                for family in ["", " font-family=\"BYO Pixel Sans\""] {
+                    send(
+                        &mut app,
+                        &format!(
+                            "+view v class=\"w-full h-full bg-white p-4\" {{
+                               +text t content=\"Hamburgefonstiv 123\" class=\"text-black\" font-size={size}{family} }}"
+                        ),
+                    );
+                    app.update();
+                    // There is no window that Bevy would have that from.
+                    let drawn = app.world().resource::<crate::scale::Scale>().drawn;
+                    let camera = main(&mut app);
+                    let mut camera = app.world_mut().get_mut::<Camera>(camera).unwrap();
+                    if let Some(info) = &mut camera.computed.target_info {
+                        info.scale_factor = drawn;
+                    }
+                    app.update();
+                    app.update();
+                    let world = app.world_mut();
+                    let font = world.query::<&TextFont>().iter(world).next().unwrap();
+                    let used = format!("{:?}", font.font_size);
+                    if !format!("{:?}", font.font).contains("Pixel") {
+                        continue;
+                    }
+                    count += 1;
+                    // Nothing that is made smaller for the display has whole ones in the end.
+                    let real = *app.world().resource::<crate::scale::Scale>();
+                    assert!(!family.is_empty() || real.drawn == real.shown, "{real:?}");
+                    let picture = shown(&mut app);
+                    let gray = picture
+                        .pixels
+                        .iter()
+                        .filter(|p| !matches!(*p & 0xff, 0 | 255));
+                    let gray = gray.count();
+                    if gray > 0 {
+                        wrong.push(format!("{rendering} {scale} {size}{family} {used}: {gray}"));
+                    }
+                }
+            }
+        }
+    }
+    assert!(count > 80, "{count}");
+    assert!(wrong.is_empty(), "{} of {count}: {wrong:#?}", wrong.len());
 }

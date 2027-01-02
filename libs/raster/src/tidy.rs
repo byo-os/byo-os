@@ -709,6 +709,7 @@ mod tests {
                 alpha: vec![255; 256],
             };
             let glyph = Glyph {
+                contrast: 0.0,
                 mask: Arc::new(mask),
                 at: Vec2::new(4.0, 4.0),
                 color: light(0x91_9191).truncate().extend(opacity),
@@ -790,6 +791,7 @@ mod tests {
         });
         let letter = |at: Vec2| {
             let glyph = Glyph {
+                contrast: 0.0,
                 mask: dots.clone(),
                 at: Vec2::ZERO,
                 color: light(0x90_9090),

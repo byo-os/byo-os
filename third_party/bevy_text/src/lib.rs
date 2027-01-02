@@ -44,7 +44,7 @@ pub mod hard;
 mod pcf;
 mod stand_ins;
 mod sharp;
-pub mod subpixels;
+pub mod smooth;
 pub mod tuned;
 mod inline_box;
 mod parley_context;

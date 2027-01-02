@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr ""
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr ""
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr ""
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr ""
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr ""
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr ""
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr ""
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr ""
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr ""
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr ""
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr ""
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr ""
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr ""
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr ""
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr ""
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr ""
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr ""
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr ""
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr ""

@@ -9,7 +9,9 @@ use byo_kit::{tr, tr_later, tr_now};
 
 use crate::devices;
 use crate::matching::{self, APP_ACCENTS, ICON_SHAPE, SYMBOLS};
-use crate::parts::{card, later, ring, row, select, slider, swatch, switch, wide_row};
+use crate::parts::{
+    card, later, ring, row, select, slider, slider_with_mark, stacked_row, swatch, switch, wide_row,
+};
 use crate::settings::Settings;
 use crate::themes::{Themes, accents};
 
@@ -402,12 +404,22 @@ const FIRST_BACK: &str = "#3b82f6";
 
 /// From how many pixels on text is large enough to be smooth, as on old systems
 const LARGE_TEXT: &str = "18";
-const SMOOTHING: [(&str, &str); 4] = [
+const SMOOTHING: [(&str, &str); 5] = [
     ("on", tr_later!("Always")),
     ("subpixel", tr_later!("Sharper on LCDs")),
+    // Translators: For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+    ("subpixel-bgr", tr_later!("Sharper on LCDs (blue first)")),
     (LARGE_TEXT, tr_later!("Only large text")),
     ("off", tr_later!("Never")),
 ];
+
+/// What to tune text with: how far it goes, and what it is if nobody has said anything
+const TUNED: [(&str, (f64, f64, f64), f64); 2] = [
+    ("text-contrast", (0.0, 2.0, 0.1), 1.0),
+    ("text-sharpness", (0.0, 1.0, 0.1), 0.5),
+];
+/// Letters with all kinds of strokes
+const SAMPLE: &str = "Hamburgefonstiv 0123456789"; // Not translated
 
 /// Nothing is only said by its color.
 const DIFFERENTIATE: &str = "differentiate-without-color";
@@ -431,6 +443,7 @@ pub fn reading(look: &[Prop], page: &mut Page) {
             let options = format!("{}{}", later(&SMOOTHING), more.unwrap_or_default());
             select("text-smoothing", &options, value, page);
         });
+        tuning(look, page);
         let boxes = [
             (
                 "contrast",
@@ -460,6 +473,45 @@ pub fn reading(look: &[Prop], page: &mut Page) {
     });
 }
 
+/// How strong and how sharp smooth text is, which depends on the display and on who looks at it
+fn tuning(look: &[Prop], page: &mut Page) {
+    let smoothing = get(look, "text-smoothing").unwrap_or_default();
+    if smoothing == "off" {
+        return;
+    }
+    let has_strips = smoothing.starts_with("subpixel");
+    for (id, range, usual) in TUNED {
+        if id == "text-sharpness" && !has_strips {
+            continue;
+        }
+        let label = match id {
+            "text-contrast" => tr!("Text contrast"),
+            _ => tr!("Text sharpness"),
+        };
+        let now = get(look, id).and_then(|v| v.parse().ok()).unwrap_or(usual);
+        row(id, label, &percent(now), page, |page| {
+            slider_with_mark(id, range, now, Some(usual), page);
+        });
+    }
+    // It has both, as they don't look right with the same.
+    stacked_row("text-sample", tr!("Sample"), "", page, |page| {
+        page.view("samples", "w-full flex flex-row gap-2", |page| {
+            for (id, back, color) in [
+                ("sample-light", "bg-white", "text-black"),
+                ("sample-dark", "bg-black", "text-white"),
+            ] {
+                let class = format!("{back} border border-line flex-1 min-w-0 flex flex-col gap-0.5 overflow-hidden rounded-md px-3 py-2");
+                page.view(id, &class, |page| {
+                    for size in ["text-xs", "text-sm"] {
+                        let class = format!("{color} {size} whitespace-nowrap");
+                        page.text(&format!("{id}-{size}"), SAMPLE, &class);
+                    }
+                });
+            }
+        });
+    });
+}
+
 /// What to change in the `appearance` object
 pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Prop> {
     let value = get(props, "value").unwrap_or_default();
@@ -485,6 +537,25 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let value = value.parse::<f64>().unwrap_or(1.0);
             let value = (value * 10.0).round() / 10.0;
             Some(val("text-scale", value.to_string()))
+        }
+        ("input" | "change", "text-contrast" | "text-sharpness") => {
+            let value = value.parse::<f64>().ok().filter(|v| v.is_finite())?;
+            let value = (value * 10.0).round() / 10.0;
+            if kind == "input" {
+                out.batch(|em| {
+                    em.patch("slider", id, &[val("value", value.to_string())])?;
+                    em.patch(
+                        "form-row",
+                        &format!("{id}-row"),
+                        &[val("note", percent(value))],
+                    )
+                });
+            }
+            let usual = TUNED.iter().find(|(tuned, ..)| *tuned == id)?.2;
+            Some(match value == usual {
+                true => Prop::remove(id),
+                false => val(id, value.to_string()),
+            })
         }
         ("change", "text-smoothing") => Some(match value {
             "on" | "" => Prop::remove("text-smoothing"),

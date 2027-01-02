@@ -129,6 +129,7 @@ fn item(thing: &Thing) -> Item {
             pace: 1.0,
         }),
         _ => Look::Glyphs(Arc::new(Glyphs(vec![Glyph {
+            contrast: 0.0,
             mask: Arc::new(Mask::Alpha {
                 width: 5,
                 alpha: (0..35).map(|i| (i * 37 % 256) as u8).collect(),

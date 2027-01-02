@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr ""
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr ""
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr ""
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr ""
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr ""
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr ""
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr ""
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr ""
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr ""
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr ""
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr ""
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr ""
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr ""
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr ""
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr ""
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr ""
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr ""
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr ""

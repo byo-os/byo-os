@@ -129,6 +129,11 @@ A seat's next key waits until that is done. So what is typed after Tab, or after
 in an app that then moves the focus, goes to the right object. For that, send the
 `.focus` before the `!ack`, in an escape sequence of its own. Other seats don't wait.
 
+## Keys and pointers that are harder to use
+
+Sticky, slow and repeated keys, a pointer without shaking, other times for double-clicks, and keys or fingers that belong to a screen reader are in
+[`ACCESSIBILITY.md`](ACCESSIBILITY.md).
+
 ## Without a pointer
 
 The arrows of a `keyboard` with the flag `directional` go to what is next in that direction, if the app doesn't handle them: to controls, and to all else that

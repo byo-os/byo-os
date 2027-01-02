@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Spazio"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "Tastiera successiva"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "Nascondi tastiera"
 
@@ -18,6 +30,103 @@ msgstr "Mostra tastiera"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "Tastiera su schermo"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Maiusc"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Bloc Maiusc"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Opzione"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "Comando"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "Elimina indietro"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "Elimina in avanti"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Invio"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Esc"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "Freccia sinistra"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "Freccia destra"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "Freccia su"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "Freccia giù"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "Fine"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "Lettere"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "Numeri"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "Simboli"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "Detta"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "Strumenti di scrittura"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "Trackpad"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

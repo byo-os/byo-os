@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "無法移除金鑰：{error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "即時字幕無法使用"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "無法使用聽寫"
 

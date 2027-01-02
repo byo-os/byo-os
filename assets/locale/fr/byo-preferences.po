@@ -41,6 +41,875 @@ msgstr "Éditeur de configuration"
 msgid "More"
 msgstr "Plus"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "Lecteur d’écran"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "Lit à voix haute ce qui est à l’écran. Activez-le ou désactivez-le partout avec ⌘F5."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Débit de parole"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "Niveau de détail"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "« Élevé » indique aussi comment utiliser les éléments."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "Faible"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "Moyen"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "Élevé"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "Lire les notifications"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "Afficher un cadre autour de ce qui est lu"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Afficher les sous-titres"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Ce qui est lu et les touches les plus importantes. Utile pour essayer une app avec le lecteur d’écran."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Texte"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "Ponctuation"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "Aucune"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "En partie"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "Toute"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "Lire une fois les emoji répétés"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "Tout lire"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "Ne pas lire"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "Simplifier le texte inhabituel"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "Lit comme des lettres ordinaires les lettres fantaisie, comme celles des publications sur les réseaux sociaux, et ignore les décorations."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "Raccourcir les longs textes"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "Après 300 caractères"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "Après 1 000 caractères"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "Après 4 000 caractères"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "Pendant la saisie, lire"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "Caractères"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "Mots"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "Caractères et mots"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "Rien"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Navigation"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "Touche du lecteur d’écran"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "Maintenez-la pour les commandes, par exemple avec les touches fléchées pour vous déplacer."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Verr. maj ou Inser"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Verr. maj"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Inser"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Contrôle et Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "Parcourir"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "Avec les groupes, vous entrez dans une liste ou une barre d’outils pour accéder à son contenu."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "Tous les éléments"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "Groupes"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "Navigation par lettres seules"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "Sur les sites web, appuyez sur H pour les titres, K pour les liens, B pour les boutons, etc."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "Gestes tactiles"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "Faites glisser le doigt pour entendre ce qui se trouve dessous, balayez pour vous déplacer et touchez deux fois pour sélectionner."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Lire les apps Wayland et X11"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "Zoomer"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "Activez-le ou désactivez-le partout avec ⌥⌘8, et modifiez-le avec ⌥⌘= et ⌥⌘-."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "Style de zoom"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Plein écran"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "Loupe"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "Ancré"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "Agrandissement"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "Filtre de zoom"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "Aucun"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "Niveaux de gris"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "Inversé"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "Niveaux de gris inversés"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "Inversion intelligente"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "Suivre le focus du clavier"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "Montre où vous écrivez."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "Lisser les images"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "Survol"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "Survol de texte"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "Affiche en grand le texte situé sous le pointeur."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "Agrandissement de la saisie"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "Affiche en grand ce que vous écrivez."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "Survol de couleur"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "Affiche le nom de la couleur située sous le pointeur."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "Taille du texte au survol"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "Inverser les couleurs"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "« Intelligente » laisse les images, les vidéos et les icônes telles quelles."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "Intelligente"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "Classique"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "Point blanc"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "Réduit l’intensité des couleurs vives."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "Filtres de couleur"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "Filtre"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "Rouge/vert (protanopie)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "Vert/rouge (deutéranopie)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "Bleu/jaune (tritanopie)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "Teinte de couleur"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "Intensité"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "Couleur de la teinte"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "Rouge"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "Orange"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "Jaune"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "Vert"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "Bleu"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "Violet"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "Touches rémanentes"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "Appuyez sur les touches de modification l’une après l’autre au lieu de les maintenir. Appuyez deux fois sur une touche pour la verrouiller."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "Touches lentes"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "Une touche doit être maintenue un instant avant d’être saisie."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "Court"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "Moyen"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "Long"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "Touches rebond"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "Ignore une touche sur laquelle on appuie de nouveau aussitôt."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "Répétition des touches"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "Répéter les touches maintenues"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "Délai avant répétition"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "Très long"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "Touches de souris"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "Déplacez le pointeur avec le pavé numérique. La touche 5 clique."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "Vitesse des touches de souris"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "Clics"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "Intervalle du double-clic"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "Le temps qui peut s’écouler entre deux clics"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "Ignorer les petits mouvements pendant le clic"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "Pointeur stable"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "Réduire les tremblements"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "Atténue les mouvements irréguliers de la souris."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "Rester immobile après les clics"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "Contrôle par attente"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "Clique quand le pointeur reste au même endroit."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "Durée d’attente"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "Tolérance de mouvement"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "Afficher le panneau"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "Pour le clic droit, le double-clic et le glissement"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "Suivi de la tête et des yeux"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "Utilise la caméra. Les images ne quittent jamais cet ordinateur et ne sont pas enregistrées."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "Déplacer le pointeur avec"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "Tête"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "Yeux (expérimental)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "Vitesse du pointeur avec la tête"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "Gestes du visage"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "Souriez pour cliquer. Inclinez la tête vers la gauche pour un double-clic ou vers la droite pour un clic droit."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Ils sont créés sur cet ordinateur avec les modèles de la dictée, qu’il faut peut-être d’abord télécharger. Les sous-titres peuvent contenir des erreurs et sont suspendus pendant que vous dictez ou utilisez le contrôle vocal."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Sous-titres en direct"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Affiche sous forme de texte, en bas de l’écran, ce qui est dit dans les vidéos, les appels et d’autres apps."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "Contrôle vocal"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "Dites ce que vous voyez, par exemple « Cliquer sur Enregistrer », ou « Afficher les numéros ». Dites « Que puis-je dire » pour obtenir toutes les commandes."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "Écrire ce qui n’est pas une commande"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "Dans les champs de texte"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "Toujours afficher"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "Rien"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "Numéros des éléments"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "Noms des éléments"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "Contrôle de sélection"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "Utilisez l’ordinateur avec une ou deux touches ou boutons. Les éléments sont mis en évidence tour à tour jusqu’à ce que vous en sélectionniez un."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "Sélectionner avec"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Espace"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Retour"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Maj droite"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "Élément suivant avec"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "Aucune"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "Balayage automatique"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "Balayage automatique"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "Durée de balayage"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "Boucles"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "Une chose à la fois"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "Assombrir tout sauf"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "Activez-le ou désactivez-le partout avec ⌃⌥⌘F."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "Fenêtre active"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "App active"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "Assombrissement"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "Mode App unique"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "Seule la prochaine app que vous utiliserez sera accessible. Appuyez sur ⌃⌥Échap pour y mettre fin."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "Indicateurs de mouvement du véhicule"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "Les points au bord de l’écran bougent avec la voiture, ce qui peut atténuer le mal des transports. Nécessite un capteur de mouvement dans cet appareil."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "Plus de points"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "Titres"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "Liens"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "Contrôles"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "Champs de texte"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "Sections"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "Texte"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "Listes"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "Tableaux"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Images"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "Lignes"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Débit de parole"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "Araignées"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "Insectes et vers"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "Serpents"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "Clowns"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "Souris et rats"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "Oiseaux"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "Chiens"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "Requins et créatures marines"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "Sang et aiguilles"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "Crânes et fantômes"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "Groupes de trous"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "Hauteurs"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} ms"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} s"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} px"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "Ce que vous pouvez parcourir en tournant le rotor, dans cet ordre"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "Rotor"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "Masque les emoji correspondants et les images connues pour montrer ces choses, comme les dos de cartes et les fonds d’écran en ligne. Les images des sites web et de vos fichiers ne sont pas vérifiées."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "Masquer les images de"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "Aucune voix n’est installée. Obtenez-en une dans Texte énoncé."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech n’est pas en cours d’exécution, rien ne peut donc être lu à voix haute."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "Voix"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "Identique à Texte énoncé"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "Cet appareil est injoignable. Réessayez plus tard."
@@ -136,10 +1005,6 @@ msgstr "Rétablir la modification de « {setting} »"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "Fenêtres et boutons"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "Texte"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -577,12 +1442,6 @@ msgid "Calendar"
 msgstr "Calendrier"
 
 #: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "Images"
-
-#: apps/preferences/src/defaults.rs
 msgid "PDF documents"
 msgstr "Documents PDF"
 
@@ -948,6 +1807,20 @@ msgstr "4 gris"
 msgid "Black and White"
 msgstr "Noir et blanc"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Couleurs d’encre électronique"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Couleurs des encres"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Couleur {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1094,11 +1967,6 @@ msgstr "Menu"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "Deux colonnes"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "Plein écran"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1632,12 +2500,18 @@ msgstr "Ombrage des icônes d’app"
 msgid "Sharper on LCDs"
 msgstr "Plus net sur les écrans LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Plus net sur les écrans LCD (bleu en premier)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Grands textes uniquement"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "Accessibilité"
 
@@ -1673,6 +2547,19 @@ msgstr "Différencier sans couleur"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Les voyants d’état ont des formes différentes."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Contraste du texte"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Netteté du texte"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Exemple"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2690,6 +3577,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "taille du texte contraste animations zoom pointeur plus grand clavier dictée"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "Lecteur d’écran"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws narrateur aveugle non-voyant lire à voix haute voix rotor braille"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "Zoom et survol de texte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "loupe agrandir grossir lentille plus grand survol saisie couleur malvoyant basse vision"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "inverser intelligente inversé couleur daltonisme daltonien niveaux de gris point blanc teinte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "sous-titres sourd malentendant transcription vidéo appels parole en texte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "parler voix commandes mains libres numéros grille"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "Touches rémanentes et touches lentes"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "modification rebond filtres auto-maintien touches de souris répétition saisie"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "Contrôle du pointeur"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "souris double-clic vitesse attente tête visage yeux regard suivi tremblement stable stabilisation caméra"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "contacteur commutateur accès balayage un seul bouton adapté"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "Distractions et mouvement"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "mode concentration app unique accès guidé kiosque phobie araignées clowns serpents peur masquer images emoji voiture mal des transports"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "Texte énoncé"
 
@@ -2792,6 +3744,11 @@ msgstr "police plus grand plus petit échelle zoom"
 msgctxt "search"
 msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
 msgstr "police anticrénelage antialiasing lissage pixels net cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "police pâle gras fin épais graisse gamma flou sous-pixel cleartype"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3462,6 +4419,126 @@ msgstr "thème de curseur souris"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws narrateur aveugle non-voyant"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "vitesse débit voix lecteur d’écran"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "loupe agrandir grossir plus grand"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "plus grand agrandir loupe pointeur"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "plus grand agrandir loupe texte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "nom de la couleur aveugle daltonien"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "intelligente classique inversé négatif"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "daltonisme daltonien protanopie deutéranopie tritanopie niveaux de gris rouge vert"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "assombrir réduire luminosité intensité"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "modification maj contrôle une main auto-maintien"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "maintenir délai tremblement"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "filtre répété double tremblement"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "pavé numérique numpad pointeur"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "vitesse souris temps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "tremblement stabilisation lisser souris"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "cliquer sans appuyer survol attente mains libres"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "tête visage yeux suivi caméra regard"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "lecteur d’écran développeur tester"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "parler voix commandes mains libres"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "contacteur commutateur accès balayage"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "mode concentration fenêtre distraction tdah"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "accès guidé kiosque enfant"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "voiture mal des transports points nausée voyage"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "phobie peur araignées arachnophobie clowns serpents insectes cafards sang aiguilles emoji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "parler voix reconnaissance vocale en texte microphone saisie whisper"
 
@@ -3510,11 +4587,6 @@ msgstr "Voix pour le texte énoncé"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "lire à voix haute parler synthèse vocale"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "Débit de parole"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3824,8 +4896,8 @@ msgstr "gpu processeur graphique carte graphique logiciel matériel accélérati
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "moniteur écran profondeur de couleur 16 256 milliers millions niveaux de gris noir blanc monochrome palette rétro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "écran profondeur couleur 16 256 milliers millions niveaux de gris noir blanc monochrome palette rétro encre électronique papier"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4317,10 +5389,6 @@ msgstr "Quittez l’app pour appliquer cette modification."
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "Quitter l’app"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "Navigation"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -5664,6 +6732,14 @@ msgid "Text Smoothing"
 msgstr "Lissage du texte"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Contraste du texte"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Netteté du texte"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Icônes des apps et des fichiers"
 
@@ -6136,10 +7212,6 @@ msgid "Dictation Server"
 msgstr "Serveur de dictée"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "Débit de parole"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "Commandes de lecture vocale"
 
@@ -6258,6 +7330,11 @@ msgstr "Fournisseur"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "Effort"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "Images masquées"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6483,6 +7560,10 @@ msgid "Max"
 msgstr "Maximal"
 
 #: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name} : images"
+
+#: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"
 msgstr "Ollama Cloud"
 
@@ -6627,6 +7708,10 @@ msgstr "Autorisé à recevoir du texte"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "Elle peut envoyer sur le réseau toutes les données auxquelles elle a accès."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "moniteur écran profondeur de couleur 16 256 milliers millions niveaux de gris noir blanc monochrome palette rétro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Passer d’une commande à l’autre avec la croix directionnelle ou le joystick gauche, et faire défiler avec le joystick droit"
 
@@ -6651,9 +7736,6 @@ msgstr "Autorisé à recevoir du texte"
 
 #~ msgid "Model"
 #~ msgstr "Modèle"
-
-#~ msgid "Sample"
-#~ msgstr "Exemple"
 
 #~ msgid "Image"
 #~ msgstr "Image"

@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "Kunci tidak dapat dihapus: {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "Takarir Langsung tidak tersedia"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "Dikte tidak tersedia"
 

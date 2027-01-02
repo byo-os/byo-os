@@ -16,9 +16,10 @@ to anyone.
 | `text` | what to read. A new one takes the place of what is read now |
 | `language` | such as `de-AT`, if it is known. Without one, it finds out by itself, see [below](#languages) |
 | `voice` | one of `voices`, instead of the one that people have chosen |
-| `rate` | from 0.5 to 3, instead of theirs |
+| `rate` | from 0.5 to 6, instead of theirs |
 | `for` | an object that hears about it, with its whole ID |
 | `seat` | who wants it |
+| `quiet` | No panel, and nothing is said if there is no voice for a part of it. A screen reader uses that |
 
 The object says what goes on:
 

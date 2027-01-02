@@ -21,6 +21,7 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::objects;
 use byo_kit::out::{SharedOut, val};
+use byo_kit::phobias::Avoided;
 use byo_kit::props::{get, has};
 use byo_kit::{tr, tr_now};
 use jiff::Timestamp;
@@ -126,6 +127,8 @@ struct Wallpapers<W: Web> {
     screens: Screens,
     /// `None` until someone has said it
     is_light: Option<bool>,
+    /// What someone can't bear to see, which the titles may tell
+    avoided: Avoided,
     others: ObjectTree,
     memory: Memory,
     lists: Lists,
@@ -185,6 +188,7 @@ impl<W: Web> Wallpapers<W> {
             heard: BTreeSet::new(),
             screens: Screens::default(),
             is_light: None,
+            avoided: Avoided::default(),
             others: ObjectTree::new(),
             job: None,
             browse: None,
@@ -412,7 +416,8 @@ impl<W: Web> Wallpapers<W> {
         let size = self.size(&job.slot);
         let is_left = |id: &str| !self.memory.is_used(id);
         let left = list.entries.iter().filter(|e| {
-            let fits = e.picture.as_ref().is_none_or(|p| p.fits(size));
+            let picture = e.picture.as_ref();
+            let fits = picture.is_none_or(|p| p.fits(size) && !self.avoided.is_about(&p.title));
             fits && is_left(&e.id)
         });
         let left: Vec<_> = left.collect();
@@ -780,7 +785,9 @@ impl<W: Web> Wallpapers<W> {
             (0, _) | (_, 0) => (1920, 1080),
             size => size,
         };
-        self.browse = Some(Browse::new(source, topic, size, small, today));
+        let mut browse = Browse::new(source, topic, size, small, today);
+        browse.avoided = self.avoided.clone();
+        self.browse = Some(browse);
         self.go_on_browsing();
         self.tell();
         Ok(())
@@ -901,6 +908,9 @@ impl<W: Web> Wallpapers<W> {
         if self.screens.apply(&command) {
             self.update(now);
             return self.tell();
+        }
+        if let Some(avoided) = byo_kit::phobias::of(&command) {
+            self.avoided = avoided;
         }
         match command {
             Command::Request {

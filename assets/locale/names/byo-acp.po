@@ -1,0 +1,376 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr ""
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr ""
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr ""
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr ""
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr ""
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr ""
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr ""
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr ""
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr ""
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr ""
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr ""
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr ""
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr ""
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr ""
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr ""
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr ""
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr ""
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr ""
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr ""
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr ""
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr ""
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr ""
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr ""

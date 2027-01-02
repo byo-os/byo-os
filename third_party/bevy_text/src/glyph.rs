@@ -25,6 +25,8 @@ pub struct PositionedGlyph {
     pub glyph: u16,
     /// BYO/OS: it lies on its side, as its line is vertical
     pub is_turned: bool,
+    /// BYO/OS: how far after its place it really begins, as it is put at a whole pixel
+    pub rest: Vec2,
     /// BYO/OS: the index in `TextLayoutInfo::fonts`
     pub font_index: u32,
 }
@@ -48,6 +50,8 @@ pub struct GlyphAtlasInfo {
     pub offset: Vec2,
     /// True if this glyph is stored as a tintable alpha mask
     pub is_alpha_mask: bool,
+    /// BYO/OS: whether red, green and blue say how much of each strip it covers, see `smooth`
+    pub has_strips: bool,
 }
 
 /// The location of a glyph in an atlas,

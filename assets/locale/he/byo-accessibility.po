@@ -1,0 +1,989 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "לחיצה"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "לחיצה ימנית"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "לחיצה כפולה"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "גרירה"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "שליטה בהשתהות"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "סיום מצב יישום יחיד"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "המודלים לזיהוי פנים לא מותקנים."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "לא נמצאה מצלמה."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "הביטו במרכז המסך והישארו ללא תזוזה."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "המצביע עוקב עכשיו אחרי העיניים שלכם."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "לא ניתן היה לראות את העיניים שלכם מספיק טוב. נסו שוב עם יותר אור."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "לבן"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "שחור"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "אפור"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "חום"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "ורוד"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "אדום"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "כתום"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "צהוב"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "ירוק"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "טורקיז"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "כחול"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "סגול"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "{color} כהה"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "{color} בהיר"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "קורא המסך פעיל."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "קורא המסך פעיל. כדי לכבות אותו, יש להקיש {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "קורא המסך פעיל"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "הוא מקריא את מה שעל המסך. במסך מגע, יש להקיש על פריט כדי לשמוע מהו, ולהקיש פעמיים כדי ללחוץ עליו."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "כדי לכבות אותו, יש להקיש {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "השארה במצב פעיל"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "יש להחזיק {modifier}: → הבא, ← הקודם, רווח לוחץ, / עזרה. כיבוי: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "נבחר"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "לא נבחר"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "תמונה ללא תיאור. כדי לקבל תיאור, יש להקיש V עם Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "תמונה ללא תיאור"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "ללא שם"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "כותרת אחת"
+msgstr[1] "שתי כותרות"
+msgstr[2] "{count} כותרות"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "אין עוד"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} אחוז"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "מעט"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "רגיל"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "הכול"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "ללא"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "חלק"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "אי אפשר לתאר את זה."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "כדי לקבל תיאורים של תמונות, יש לבחור מי יתאר אותן בהגדרות, כלי הכתיבה."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "מתבצע תיאור…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "תיאור שנוצר: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "בתוך {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "חיפוש על המסך"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "לא נמצא"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "הכול"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "כותרות"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "קישורים"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "פקדים"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "שדות"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "חלקים"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "רשימות"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "טבלאות"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "פסקאות"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "שורות"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "מילים"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "תווים"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "קצב ההקראה"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "פירוט"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "פיסוק"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "החזיקו את Caps Lock או Insert. החיצים ימינה ושמאלה עוברים על הכול. החיצים למעלה ולמטה עוברים לפריט הבא מאותו סוג, ו-Page Up ו-Page Down בוחרים את הסוג. מקש הרווח מפעיל. A ממשיך להקריא. F מחפש. Control עוצר."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "קישור"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "האשטאג"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "ציור מתווים"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "ועוד"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "קוד ארוך"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} מתוך {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "{letter} גדולה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "שטרודל"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "סולמית"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "אחוז"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "וגם"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "פלוס"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "שווה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "כוכבית"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "לוכסן"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "לוכסן הפוך"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "קטן מ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "גדול מ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "קו תחתון"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "קו אנכי"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "טילדה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "גג"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "חלקי"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "כפול"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "מינוס"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "פלוס מינוס"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "שורש ריבועי"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "פאי"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "בערך"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "לא שווה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "לכל היותר"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "לכל הפחות"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "אינסוף"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "מעלות"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "קומנד"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "אופשן"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "קונטרול"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "שיפט"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "דיליט"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "ריטרן"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "חץ ימינה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "חץ שמאלה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "חץ למעלה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "חץ למטה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "תבליט"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "נקודה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "פסיק"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "נקודה פסיק"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "נקודתיים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "סימן קריאה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "סימן שאלה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "פתיחת סוגריים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "סגירת סוגריים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "פתיחת סוגריים מרובעים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "סגירת סוגריים מרובעים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "פתיחת סוגריים מסולסלים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "סגירת סוגריים מסולסלים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "גרשיים"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "גרש"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "מקף"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "קו מפריד"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "גרש הפוך"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "שלוש נקודות"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "רווח"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "שורה חדשה"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "טאב"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "כותרת 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "כותרת 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "כותרת 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "כותרת"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "כפתור"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "כפתור קופצני"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "תיבת סימון"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "כפתור בחירה"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "מתג"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "מחוון"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "התקדמות"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "שדה טקסט"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "שדה סיסמה"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "כרטיסייה"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "תמונה"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "רשימה"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "טבלה"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "תא"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "סרגל כלים"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "כרטיסיות"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "תפריט"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "תיבת דו־שיח"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "התראה"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "מקטע"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "מסומן חלקית"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "פעיל"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "כבוי"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "מסומן"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "לא מסומן"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "מורחב"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "מכווץ"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "מעומעם"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "לא תקין"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "נדרש"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "עסוק"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "ביקרת בו"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "הפעילו אותו כדי לערוך את הטקסט."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "השתמשו בחיצים למעלה ולמטה כדי לשנות את הערך."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "היכנסו אליו כדי לקרוא מה יש בו."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "הפעילו אותו כדי להשתמש בו."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "גלילה למטה"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "גלילה למעלה"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "הצבעה על כל מקום"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "הלחיצה הבאה ימנית"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "חזרה"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "לחץ על …|לחצי על …|לחיצה על …|הקש על …|הקישי על …|בחר את …|בחרי את …|בחר …|בחרי …|לחץ …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "לחץ פעמיים על …|לחצי פעמיים על …|לחיצה כפולה על …|הקש פעמיים על …|הקישי פעמיים על …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "לחץ לחיצה ימנית על …|לחצי לחיצה ימנית על …|לחיצה ימנית על …|קליק ימני על …|פתח תפריט של …|פתחי תפריט של …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "הצג מספרים|הציגי מספרים|הצגת מספרים"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "הצג שמות|הציגי שמות|הצגת שמות"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "הצג רשת|הציגי רשת|הצגת רשת"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "הסתר מספרים|הסתירי מספרים|הסתר שמות|הסתירי שמות|הסתר רשת|הסתירי רשת|ביטול|בטל|בטלי"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "גלול למטה|גללי למטה|גלילה למטה|עמוד למטה"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "גלול למעלה|גללי למעלה|גלילה למעלה|עמוד למעלה"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "גלול שמאלה|גללי שמאלה|גלילה שמאלה"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "גלול ימינה|גללי ימינה|גלילה ימינה"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "גלול לסוף|גללי לסוף|גלילה לסוף"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "גלול להתחלה|גללי להתחלה|גלילה להתחלה"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "פתח את …|פתחי את …|פתח …|פתחי …|הפעל את …|הפעילי את …|הפעל …|הפעילי …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "עבור אל …|עברי אל …|עבור …|עברי …|מעבר אל …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "סגור חלון|סגרי חלון|סגירת חלון|סגור את החלון|סגרי את החלון"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "מזער חלון|מזערי חלון|מזעור חלון|מזער את החלון|מזערי את החלון"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "הגדל חלון|הגדילי חלון|הגדלת חלון|הגדל את החלון|הגדילי את החלון"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "מסך מלא"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "חזור|חזרי|חזרה|אסקייפ"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "שורה חדשה|לחץ Enter|לחצי Enter|לחץ אנטר|לחצי אנטר|לחץ על אנטר|לחצי על אנטר"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "השדה הבא|שדה הבא|לחץ Tab|לחצי Tab|לחץ טאב|לחצי טאב"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "השדה הקודם|שדה קודם"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "זוז למעלה|זוזי למעלה|תזוזה למעלה"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "זוז למטה|זוזי למטה|תזוזה למטה"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "זוז שמאלה|זוזי שמאלה|תזוזה שמאלה"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "זוז ימינה|זוזי ימינה|תזוזה ימינה"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "מחק את זה|מחקי את זה|מחק|מחקי|מחיקה"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "בחר הכול|בחרי הכול|בחר הכל|בחרי הכל|בחר את הכול|בחרי את הכול|בחירת הכול"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "העתק את זה|העתיקי את זה|העתק|העתיקי|העתקה"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "גזור את זה|גזרי את זה|גזור|גזרי|גזירה"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "הדבק את זה|הדביקי את זה|הדבק|הדביקי|הדבקה"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "בטל את זה|בטלי את זה|בטל פעולה|בטלי פעולה|ביטול פעולה"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "בצע שוב|בצעי שוב|ביצוע שוב"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "הקלד …|הקלידי …|כתוב …|כתבי …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "לחץ על מקש …|לחצי על מקש …|לחץ על המקש …|לחצי על המקש …|הקש על מקש …|הקישי על מקש …|מקש …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "מצב הכתבה"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "מצב פקודות"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "לך לישון|לכי לישון|הפסק להקשיב|הפסיקי להקשיב"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "התעורר|התעוררי|התחל להקשיב|התחילי להקשיב"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "מה אפשר לומר|מה אפשר להגיד|מה אני יכול להגיד|מה אני יכולה להגיד|הצג פקודות|הציגי פקודות"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "השליטה הקולית מקשיבה."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "איזה מהם? אמרו את המספר שלו."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "״{text}״ לא נמצא."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "השליטה הקולית ישנה עד שתגידו ״התעורר״ או ״התעוררי״."

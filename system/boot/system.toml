@@ -265,6 +265,12 @@ name = "inference"
 command = "byo-inference"
 rules = ["allow make language-model", "allow handle language-model?predict"]
 
+# A screen reader, Voice Control, Switch Control, zoom and so on. It does nothing until someone turns one of them on.
+[[process]]
+name = "accessibility"
+command = "byo-accessibility"
+profile = "accessibility"
+
 # Reads text aloud
 [[process]]
 name = "speech"
@@ -276,7 +282,7 @@ rules = ["allow make speech,installed-items"]
 name = "dictation"
 command = "byo-dictation"
 profile = "input"
-rules = ["allow make dictation"]
+rules = ["allow make dictation", "allow observe voice-listener", "allow event voice-listener!heard"]
 
 # Wayland and X11 apps. They need the display that it says when it starts. It can also start
 # them itself: args = ["byo-0", "1", "--", "foot"]

@@ -1,0 +1,274 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr ""
+
+#. A small program that runs on the other computer
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr ""
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr ""
+
+#. A button that starts a program
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr ""
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr ""

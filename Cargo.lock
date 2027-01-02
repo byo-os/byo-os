@@ -1843,8 +1843,6 @@ dependencies = [
 [[package]]
 name = "bevy_ui_render"
 version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f32b47795aa1e5c465246cbf43e010cd75127eeb5ec0c0d0faaf23e98879e1ef"
 dependencies = [
  "bevy_a11y",
  "bevy_app",
@@ -2148,6 +2146,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-access"
+version = "0.1.0"
+dependencies = [
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "byo-accessibility"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-access",
+ "byo-cameras",
+ "byo-faces",
+ "byo-kit",
+ "byo-pads",
+ "futures-util",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "byo-acp"
 version = "0.1.0"
 dependencies = [
@@ -2247,6 +2271,7 @@ dependencies = [
 name = "byo-assistant"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "byo",
  "byo-acp",
  "byo-kit",
@@ -2507,6 +2532,7 @@ dependencies = [
  "bevy_window",
  "block2 0.6.2",
  "byo",
+ "byo-access",
  "byo-orchestrator",
  "byo-pointers",
  "byo-raster",
@@ -3113,6 +3139,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "byo",
+ "byo-access",
  "byo-scenes",
  "byo-symbols",
  "encoding_rs",
@@ -3630,6 +3657,7 @@ dependencies = [
  "base64 0.22.1",
  "byo",
  "byo-about",
+ "byo-access",
  "byo-devices-pages",
  "byo-kit",
  "byo-pads",

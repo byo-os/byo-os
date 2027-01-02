@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr ""
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr ""
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr ""
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr ""
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr ""
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr ""
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr ""
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr ""

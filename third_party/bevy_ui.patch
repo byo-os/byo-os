@@ -203,16 +203,17 @@
                  TextBounds::new(content_box_size.x, content_box_size.y)
 --- a/src/widget/text_input_layout.rs
 +++ b/src/widget/text_input_layout.rs
-@@ -397,6 +397,8 @@
+@@ -397,6 +397,9 @@
                                      font_atlases,
                                      GlyphCacheKey {
                                          glyph_id: glyph.id as u16,
 +                                        // BYO/OS
 +                                        is_turned: false,
++                                        place: 0,
                                      },
                                  )
                                  .map(Ok)
-@@ -420,6 +422,7 @@
+@@ -420,6 +423,7 @@
                                          &mut scaler,
                                          text_font.font_smoothing,
                                          glyph.id as u16,
@@ -220,18 +221,19 @@
                                      )
                                  }) else {
                                      continue;
-@@ -432,6 +435,10 @@
+@@ -432,6 +436,11 @@
                                      atlas_info,
                                      section_index: brush.section_index,
                                      line_index: line_index as u32,
 +                                    // BYO/OS: nobody asks for those of this widget.
 +                                    glyph: glyph.id as u16,
 +                                    is_turned: false,
++                                    rest: Vec2::ZERO,
 +                                    font_index: 0,
                                  });
                              }
  
-@@ -485,6 +492,7 @@
+@@ -485,6 +494,7 @@
                                  strikethrough_thickness: metrics.strikethrough_size,
                                  underline_y,
                                  underline_thickness,

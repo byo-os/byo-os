@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr ""
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr ""
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr ""
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr ""
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr ""
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr ""
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr ""

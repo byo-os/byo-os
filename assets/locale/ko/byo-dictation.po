@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "키를 제거할 수 없습니다: {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "실시간 자막을 사용할 수 없음"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "받아쓰기를 사용할 수 없습니다"
 

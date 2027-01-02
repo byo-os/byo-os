@@ -1,0 +1,989 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "Kliknięcie"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "Kliknięcie prawym przyciskiem"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "Dwukrotne kliknięcie"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "Przeciąganie"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "Sterowanie bezruchem"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "Zakończ tryb jednej aplikacji"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "Modele rozpoznawania twarzy nie są zainstalowane."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "Nie znaleziono kamery."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "Patrz na środek ekranu i nie ruszaj się."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "Wskaźnik podąża teraz za wzrokiem."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "Nie udało się wystarczająco dobrze rozpoznać oczu. Spróbuj ponownie przy lepszym świetle."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "biały"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "czarny"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "szary"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "brązowy"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "różowy"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "czerwony"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "pomarańczowy"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "żółty"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "zielony"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "turkusowy"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "niebieski"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "fioletowy"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "ciemny {color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "jasny {color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "Czytnik ekranu jest włączony."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "Czytnik ekranu jest włączony. Aby go wyłączyć, naciśnij {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "Czytnik ekranu jest włączony"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "Czyta na głos to, co jest na ekranie. Na ekranie dotykowym stuknij coś, aby usłyszeć, co to jest, i stuknij dwa razy, aby to nacisnąć."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "Aby go wyłączyć, naciśnij {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "Pozostaw włączony"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "Przytrzymaj {modifier}: → dalej, ← wstecz, Spacja naciska, / pomoc. Wyłącz: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "wybrane"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "niewybrane"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "obraz bez opisu. Aby uzyskać opis, naciśnij V z Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "obraz bez opisu"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "bez nazwy"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} nagłówek"
+msgstr[1] "{count} nagłówki"
+msgstr[2] "{count} nagłówków"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "Nie ma nic więcej"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} procent"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "mało"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "normalnie"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "wszystko"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "nic"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "częściowo"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "Nie można tego opisać."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "Aby obrazy były opisywane, wybierz, kto ma to robić, w Ustawieniach, Narzędzia pisania."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "Opisywanie…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "Wygenerowany opis: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "wewnątrz: {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "Znajdź na ekranie"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "Nie znaleziono"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "Wszystko"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "Nagłówki"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "Łącza"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "Kontrolki"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "Pola"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "Sekcje"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "Obrazy"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "Listy"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "Tabele"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "Akapity"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "Wiersze"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "Słowa"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "Znaki"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "Tempo mowy"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "Szczegółowość"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "Interpunkcja"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Przytrzymaj Caps Lock lub Insert. Strzałki w lewo i w prawo przechodzą przez wszystko. Strzałki w górę i w dół przechodzą do sąsiedniego elementu danego rodzaju, a Page Up i Page Down wybierają rodzaj. Spacja aktywuje. A czyta dalej. F wyszukuje. Control zatrzymuje."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "łącze"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "hashtag"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "rysunek ze znaków"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "i więcej"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "długi kod"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} z {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "wielka litera {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "małpa"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "krzyżyk"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "procent"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "ampersand"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "plus"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "równa się"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "gwiazdka"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "ukośnik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "ukośnik odwrotny"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "mniejsze niż"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "większe niż"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "podkreślnik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "kreska pionowa"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "tylda"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "daszek"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "podzielić przez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "razy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "minus"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "plus minus"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "pierwiastek kwadratowy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "pi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "około"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "nie równa się"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "mniejsze lub równe"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "większe lub równe"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "nieskończoność"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "stopni"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "strzałka w prawo"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "strzałka w lewo"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "strzałka w górę"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "strzałka w dół"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "punktor"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "kropka"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "przecinek"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "średnik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "dwukropek"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "wykrzyknik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "znak zapytania"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "lewy nawias"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "prawy nawias"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "lewy nawias kwadratowy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "prawy nawias kwadratowy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "lewy nawias klamrowy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "prawy nawias klamrowy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "cudzysłów"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "apostrof"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "łącznik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "myślnik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "grawis"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "wielokropek"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "spacja"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "nowy wiersz"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "tabulator"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "nagłówek 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "nagłówek 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "nagłówek 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "nagłówek"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "przycisk"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "przycisk z menu"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "pole wyboru"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "przycisk opcji"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "przełącznik"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "suwak"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "postęp"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "pole tekstowe"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "pole hasła"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "karta"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "obraz"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "lista"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "tabela"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "komórka"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "pasek narzędzi"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "karty"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "menu"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "okno dialogowe"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "alert"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "sekcja"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "zaznaczone częściowo"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "włączone"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "wyłączone"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "zaznaczone"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "niezaznaczone"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "rozwinięte"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "zwinięte"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "niedostępne"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "nieprawidłowe"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "wymagane"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "zajęte"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "odwiedzone"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "Aktywuj, aby edytować tekst."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "Zmieniaj wartość strzałkami w górę i w dół."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "Wejdź, aby przeczytać zawartość."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "Aktywuj, aby użyć."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "Przewiń w dół"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "Przewiń w górę"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "Wskaż dowolne miejsce"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "Następnie kliknij prawym przyciskiem"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "Wróć"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "kliknij …|kliknij w …|naciśnij …|stuknij …|stuknij w …|wybierz …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "kliknij dwukrotnie …|kliknij dwa razy …|dwukrotnie kliknij …|dwa razy kliknij …|stuknij dwukrotnie …|stuknij dwa razy …|dwukrotnie stuknij …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "kliknij prawym przyciskiem …|kliknij prawym …|prawym przyciskiem kliknij …|otwórz menu kontekstowe …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "pokaż numery|pokaż liczby"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "pokaż nazwy"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "pokaż siatkę|siatka myszy"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "ukryj numery|ukryj nazwy|ukryj siatkę|anuluj"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "przewiń w dół|strona w dół"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "przewiń w górę|przewiń do góry|strona w górę"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "przewiń w lewo"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "przewiń w prawo"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "przewiń na dół|przewiń na sam dół|przewiń na koniec|przewiń do końca"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "przewiń na górę|przewiń na samą górę|przewiń na początek|przewiń do początku"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "otwórz …|uruchom …|włącz …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "przełącz na …|przejdź do …|przejdź na …|idź do …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "zamknij okno"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "minimalizuj okno|zminimalizuj okno"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "maksymalizuj okno|zmaksymalizuj okno"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "pełny ekran|na pełny ekran"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "wróć|wstecz|escape"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "nowy wiersz|nowa linia|naciśnij enter|naciśnij return"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "następne pole|naciśnij tab"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "poprzednie pole"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "przesuń w górę|przesuń do góry|w górę"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "przesuń w dół|w dół"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "przesuń w lewo|w lewo"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "przesuń w prawo|w prawo"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "usuń to|usuń"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "zaznacz wszystko"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "kopiuj to|skopiuj to|kopiuj|skopiuj"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "wytnij to|wytnij"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "wklej to|wklej"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "cofnij to|cofnij"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "ponów to|ponów"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "wpisz …|napisz …|pisz …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "naciśnij klawisz …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "tryb dyktowania"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "tryb poleceń"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "idź spać|przestań słuchać"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "obudź się|zacznij słuchać"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "co mogę powiedzieć|pokaż polecenia"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "Sterowanie głosowe słucha."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "Który element? Powiedz jego numer."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "Nie znaleziono „{text}”."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "Sterowanie głosowe śpi, dopóki nie powiesz „obudź się”."

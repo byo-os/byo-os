@@ -183,19 +183,22 @@ impl Undo {
 // -- What they are called ------------------------------------------------------------------------
 
 const THEME: &str = tr_later!("Theme");
+const ACCESSIBILITY: &str = tr_later!("Accessibility");
 
 /// More than one that was changed in one go
 pub const SEVERAL: &str = tr_later!("Settings");
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 219] = [
+const LABELS: [(&str, &str); 222] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", tr_later!("Accent Color")),
     ("appearance-accent", tr_later!("Accent Color")),
     ("appearance-color-scheme", tr_later!("Appearance")),
     ("appearance-text-scale", tr_later!("Text Size")),
     ("appearance-text-smoothing", tr_later!("Text Smoothing")),
+    ("appearance-text-contrast", tr_later!("Text Contrast")),
+    ("appearance-text-sharpness", tr_later!("Text Sharpness")),
     ("appearance-icon-theme", tr_later!("App and File Icons")),
     ("appearance-symbol-theme", tr_later!("Toolbar Icons")),
     ("appearance-app-icon-shape", tr_later!("App Icon Shape")),
@@ -419,6 +422,8 @@ const LABELS: [(&str, &str); 219] = [
     ("write-address", tr_later!("Address")),
     ("write-languages", tr_later!("Languages")),
     ("appearance-colors", tr_later!("Color Scheme")),
+    // Translators: In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+    ("appearance-phobias", tr_later!("Hidden Images")),
 ];
 
 /// What a `setting` object is about, by its ID
@@ -430,6 +435,9 @@ pub fn label(id: &str) -> &'static str {
         true => "appearance-colors",
         false => name,
     };
+    if name.starts_with("accessibility-") {
+        return ACCESSIBILITY;
+    }
     let found = LABELS.iter().find(|(n, _)| *n == name);
     found.map_or(SEVERAL, |(_, label)| label)
 }

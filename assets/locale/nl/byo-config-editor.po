@@ -197,6 +197,10 @@ msgid "Only changed settings are shown"
 msgstr "Alleen gewijzigde instellingen worden getoond"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "Toegankelijkheid"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "Agents"
 
@@ -472,6 +476,302 @@ msgid "Writing Tools"
 msgstr "Schrijfhulp"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "Lees voor wat er op het scherm staat."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "Hoe snel de schermlezer spreekt, van 0.5 tot 6."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "De stem van de schermlezer, zoals ‘piper:en_US-kristin’. Zonder stem wordt die voor voorgelezen tekst gebruikt."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "Hoeveel de schermlezer over elk onderdeel zegt."
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "Welke leestekens worden voorgelezen."
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "Hoe emoji worden voorgelezen. ‘once’ leest meerdere dezelfde als één."
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "Lees letters die er alleen bijzonder uitzien als gewone letters en laat versieringen weg."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "Na hoeveel tekens een lange tekst wordt afgebroken. 0 is nooit."
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "Wat tijdens het typen wordt voorgelezen."
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "Lees meldingen voor wanneer ze binnenkomen."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "De toetsen die je ingedrukt houdt voor commando’s van de schermlezer, met spaties ertussen."
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "Navigeer op websites met losse letters, zoals H voor koppen."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "Of je door alles gaat, of overslaat wat in een groep zit tot je die binnengaat."
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "Waarlangs je kunt navigeren, in deze volgorde, met spaties ertussen."
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "Gebruik aanraakgebaren om het scherm te verkennen terwijl de schermlezer aanstaat."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "Toon een kader rond wat wordt voorgelezen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "Toon onder in het scherm wat de schermlezer zegt en de belangrijkste toetsen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "Toon onder in het scherm als tekst wat er in video’s en gesprekken wordt gezegd."
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "Zoom het scherm in."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "Hoeveel het scherm is ingezoomd, van 1 tot 20."
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "Wat wordt ingezoomd: het hele scherm, een lens bij de aanwijzer of een deel dat er altijd is."
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "Een kleurfilter voor wat is ingezoomd."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "Maak vloeiend wat is ingezoomd."
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "Volg tijdens het zoomen wat de focus heeft en waar je typt."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "Toon een grote versie van de tekst onder de aanwijzer."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "Toon een grote versie van wat je typt."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "Toon de naam van de kleur onder de aanwijzer."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "Hoe groot de tekst bij aanwijzen is, in pixels."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "Een filter voor de kleuren van alle schermen."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "Hoe sterk het kleurfilter is, van 0 tot 1."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "De kleur voor het filter ‘tint’."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "Keer kleuren om. ‘smart’ laat afbeeldingen en video’s ongemoeid."
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "Hoe helder wit is, van 0.1 tot 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "Druk speciale toetsen na elkaar in, in plaats van ze ingedrukt te houden."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "Hoeveel milliseconden een toets moet worden ingedrukt voordat die telt. 0 is uit."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "Hoeveel milliseconden dezelfde toets na het loslaten wordt genegeerd. 0 is uit."
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "Herhaal toetsen terwijl ze ingedrukt worden gehouden."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "Na hoeveel milliseconden toetsen worden herhaald. 0 is zoals gewoonlijk."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "Beweeg de aanwijzer met het numerieke toetsenblok."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "Hoe snel muistoetsen de aanwijzer bewegen, in pixels per seconde."
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "Hoeveel trillen van de aanwijzer wordt verwijderd, van 0 tot 1."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "Hoeveel milliseconden de aanwijzer na een klik op zijn plaats blijft."
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "Hoeveel tijd er tussen de klikken van een dubbele klik mag zitten, in milliseconden."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "Hoe ver de aanwijzer tijdens het klikken mag bewegen, in pixels."
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "Klik door de aanwijzer stil te houden."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "Hoeveel seconden de aanwijzer stil moet staan."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "Hoe ver de aanwijzer mag bewegen en toch als stilstaand telt, in pixels."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "Toon een paneel om te kiezen wat de volgende klik doet."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "Beweeg de aanwijzer met een camera: met het hoofd of de ogen."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "Hoe snel de aanwijzer met het hoofd beweegt, in pixels per seconde."
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "Glimlach om te klikken en kantel je hoofd om dubbel of met rechts te klikken."
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "De camera die het gezicht ziet."
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "Wat er over je ogen is geleerd."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "Gebruik de computer met één of enkele knoppen."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "De toets die iets kiest."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "De toets die naar het volgende onderdeel gaat."
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "Ga vanzelf naar het volgende onderdeel."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "Na hoeveel seconden naar het volgende onderdeel wordt gegaan."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "Na hoeveel rondes het stopt."
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "Bedien de computer door te spreken."
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "Wat Stembediening altijd toont."
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "Schrijf wat geen commando is terwijl een tekstveld de focus heeft."
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "Dim alles behalve het actieve venster of de actieve app."
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "Hoe donker al het andere is, van 0.1 tot 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "Alleen het actieve venster kan worden gebruikt."
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "Toon stippen aan de randen die meebewegen met het voertuig waarin je zit."
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "Toon meer van deze stippen."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "Vraag Wayland- en X11-apps wat er in hun vensters staat."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "De toetsen die de schermlezer in- of uitschakelen."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "De toetsen die zoomen in- of uitschakelen."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "De toetsen om in te zoomen."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "De toetsen om uit te zoomen."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "De toetsen die kleuren omkeren."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "De toetsen voor de focusmodus."
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "De agent voor nieuwe sessies. Indien leeg, die van de laatste sessie."
 
@@ -532,6 +832,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Beperk animaties tot een minimum."
 
 #: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "Welke afbeeldingen en emoji worden verborgen, zoals ‘spiders snakes’."
+
+#: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
 msgstr "Ook met vormen tonen wat anders alleen een kleur zou tonen, zoals bij statuslampjes."
 
@@ -580,8 +884,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Met ‘system’ worden de aanwijzers van het thema van het systeem gebruikt."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Met ‘off’ bestaan letters uit hele pixels. Met ‘subpixel’ gebruiken ze de rode, groene en blauwe strepen van een lcd-scherm, als er niets met een GPU wordt getekend. Een getal, zoals ‘18’, is de grootte in pixels vanaf waar ze vloeiend zijn."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Met ‘off’ bestaan letters uit hele pixels. Met ‘subpixel’ gebruiken ze de rode, groene en blauwe strepen van een lcd-scherm, en met ‘subpixel-bgr’ die van een scherm waarvan de blauwe streep de eerste is. Een getal, zoals ‘18’, is de grootte in pixels vanaf waar ze vloeiend zijn."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Hoe sterk de randen van vloeiende tekst zijn, van 0 tot 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Hoe scherp tekst is die de strepen van een lcd-scherm gebruikt, van 0 tot 1. Hoe hoger de waarde, hoe beter de gekleurde randen te zien zijn."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2592,6 +2904,12 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} sleutel"
 msgstr[1] "{count} sleutels"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Met ‘off’ bestaan letters uit hele pixels. Met ‘subpixel’ gebruiken ze de rode, groene en blauwe strepen van een lcd-scherm, als er niets met een GPU wordt getekend. Een getal, zoals ‘18’, is de grootte in pixels vanaf waar ze vloeiend zijn."
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "Of je langs alles gaat, of op één niveau blijft tot je een groep in gaat."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Wanneer het schermtoetsenbord verschijnt. ‘auto’ is op telefoons, en elders als je een tekstveld aanraakt."

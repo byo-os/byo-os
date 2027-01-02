@@ -41,6 +41,875 @@ msgstr "Редактор конфігурації"
 msgid "More"
 msgstr "Більше"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "Читач екрана"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "Читає вголос те, що на екрані. Вмикайте й вимикайте будь-де скороченням ⌘F5."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Швидкість читання"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "Докладність"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "Зі значенням «Висока» також каже, як користуватися елементами."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "Низька"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "Середня"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "Висока"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "Читати сповіщення"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "Показувати рамку навколо того, що читається"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Показувати субтитри"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Те, що читається, і найважливіші клавіші. Зручно, щоб перевірити, як програма працює з читачем екрана."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "Пунктуація"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "Не читати"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "Частково"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "Повністю"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "Емодзі"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "Читати повтори один раз"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "Читати всі"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "Не читати"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "Спрощувати незвичний текст"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "Читає декоративні літери, наприклад у дописах соцмереж, як звичайні та пропускає прикраси."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "Скорочувати довгий текст"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "Після 300 символів"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "Після 1000 символів"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "Після 4000 символів"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "Під час введення читати"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "Символи"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "Слова"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "Символи та слова"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "Нічого"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Навігація"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "Клавіша читача екрана"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "Утримуйте її для команд, наприклад зі стрілками для переміщення."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock або Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control і Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "Переміщення"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "У разі переміщення групами треба ввійти в список або панель інструментів, щоб дістатися до вмісту."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "Усі елементи"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "Групи"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "Навігація однією літерою"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "На вебсайтах натискайте H для заголовків, K для посилань, B для кнопок тощо."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "Жести дотику"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "Ведіть пальцем, щоб почути, що під ним, змахуйте для переміщення та торкніться двічі, щоб вибрати."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Читати програми Wayland і X11"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "Вмикайте й вимикайте будь-де скороченням ⌥⌘8, змінюйте скороченнями ⌥⌘= і ⌥⌘-."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "Тип збільшення"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "Лупа"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "Смуга внизу"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "Збільшення"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "Фільтр збільшення"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "Немає"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "Відтінки сірого"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "Інверсія"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "Інверсія відтінків сірого"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "Розумна інверсія"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "Стежити за фокусом клавіатури"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "Показує місце, де ви вводите текст."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "Згладжувати зображення"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "Під час наведення"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "Великий текст"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "Показує великим текст під вказівником."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "Велике введення"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "Показує великим те, що ви вводите."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "Назва кольору"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "Показує назву кольору під вказівником."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "Розмір великого тексту"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "Інвертувати кольори"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "«Розумна» залишає зображення, відео та іконки без змін."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "Розумна"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "Класична"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "Точка білого"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "Робить яскраві кольори менш інтенсивними."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "Кольорові фільтри"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "Фільтр"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "Червоний/зелений (протанопія)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "Зелений/червоний (дейтеранопія)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "Синій/жовтий (тританопія)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "Кольоровий відтінок"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "Інтенсивність"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "Колір відтінку"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "Червоний"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "Оранжевий"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "Жовтий"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "Зелений"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "Синій"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "Фіолетовий"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "Залипання клавіш"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "Натискайте клавіші-модифікатори по черзі, а не утримуйте їх. Натисніть клавішу двічі, щоб зафіксувати її."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "Повільні клавіші"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "Клавішу треба трохи утримати, щоб спрацювало введення."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "Коротка"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "Середня"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "Довга"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "Відскакування клавіш"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "Не враховує повторне натискання клавіші одразу після першого."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "Повторення клавіш"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "Повторювати під час утримування клавіш"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "Затримка перед повторенням"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "Дуже довга"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "Клавіші миші"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "Керуйте вказівником із цифрової клавіатури. Клавіша 5 виконує клацання."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "Швидкість клавіш миші"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "Клацання"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "Інтервал подвійного клацання"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "Скільки часу може минути між двома клацаннями"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "Ігнорувати невеликі рухи під час клацання"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "Стійкий вказівник"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "Зменшувати тремтіння"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "Згладжує рухи миші."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "Утримувати на місці після клацань"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "Керування затримкою"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "Клацає, коли вказівник залишається на одному місці."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "Час затримки"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "Допустиме зміщення"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "Показувати панель"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "Для клацань правою кнопкою, подвійних клацань і перетягування"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "Відстеження голови та очей"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "Використовує камеру. Зображення ніколи не залишають цей комп’ютер і не зберігаються."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "Керувати вказівником"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "Головою"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "Очима (експериментально)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "Швидкість вказівника під час керування головою"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "Жести обличчям"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "Усміхніться, щоб клацнути. Нахиліть голову вліво для подвійного клацання або вправо для клацання правою кнопкою."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Створюються на цьому комп’ютері моделями для диктування, які, можливо, потрібно спершу завантажити. Субтитри можуть містити помилки й призупиняються, поки ви диктуєте або користуєтеся голосовим керуванням."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Живі субтитри"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Показує внизу екрана текстом те, що кажуть у відео, дзвінках та інших програмах."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "Голосове керування"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "Кажіть, що бачите, наприклад «Натиснути Зберегти», або «Показати номери». Скажіть «Що я можу сказати», щоб побачити всі команди."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "Вводити те, що не є командою"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "У текстових полях"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "Завжди показувати"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "Нічого"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "Номери елементів"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "Назви елементів"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "Керування перемикачами"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "Керуйте комп’ютером однією або двома клавішами чи кнопками. Елементи виділяються по черзі, доки ви не виберете один із них."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "Клавіша вибору"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Пробіл"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Правий Shift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "Клавіша переходу до наступного елемента"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "Немає"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "Автосканування"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "Автосканування"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "Час сканування"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "Кола"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "Одна справа за раз"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "Затемнювати все, крім"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "Вмикайте й вимикайте будь-де скороченням ⌃⌥⌘F."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "Активне вікно"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "Активна програма"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "Затемнення"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "Режим однієї програми"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "Можна буде користуватися лише програмою, яку ви відкриєте наступною. Щоб завершити, натисніть ⌃⌥Esc."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "Сигнали руху автомобіля"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "Точки біля країв екрана рухаються разом з автомобілем, що може допомогти від заколисування. Потрібен датчик руху в цьому пристрої."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "Більше точок"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "Заголовки"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "Посилання"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "Елементи керування"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "Текстові поля"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "Розділи"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "Текст"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "Таблиці"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Зображення"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "Рядки"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Швидкість читання"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "Павуки"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "Комахи та черви"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "Змії"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "Клоуни"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "Миші та щури"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "Птахи"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "Собаки"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "Акули та морські істоти"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "Кров і голки"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "Черепи та привиди"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "Скупчення отворів"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "Висота"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} мс"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} с"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} пкс"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "За чим можна переміщатися, повертаючи ротор, у цьому порядку"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "Ротор"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "Ховає емодзі та зображення, про які відомо, що вони це показують, наприклад сорочки карт і онлайн-шпалери. Зображення на вебсайтах і у ваших файлах не перевіряються."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "Ховати зображення"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "Голосів не встановлено. Завантажте голос у розділі «Читання вголос»."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech не працює, тому читати вголос неможливо."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "Голос"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "Як у читанні вголос"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "Цей пристрій недосяжний. Спробуйте пізніше."
@@ -136,10 +1005,6 @@ msgstr "Повторити зміну: {setting}"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "Вікна та кнопки"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "Текст"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -579,12 +1444,6 @@ msgid "Calendar"
 msgstr "Календар"
 
 #: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "Зображення"
-
-#: apps/preferences/src/defaults.rs
 msgid "PDF documents"
 msgstr "Документи PDF"
 
@@ -950,6 +1809,20 @@ msgstr "4 відтінки сірого"
 msgid "Black and White"
 msgstr "Чорно-білий"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Кольори електронного чорнила"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Кольори чорнила"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Колір {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1096,11 +1969,6 @@ msgstr "Меню"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "Два стовпці"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "Повний екран"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1636,12 +2504,18 @@ msgstr "Об’єм іконок програм"
 msgid "Sharper on LCDs"
 msgstr "Чіткіше на РК-екранах"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Чіткіше на РК-екранах (спочатку синій)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Лише великий текст"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "Доступність"
 
@@ -1677,6 +2551,19 @@ msgstr "Розрізняти без кольору"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Індикатори стану мають різну форму."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Контраст тексту"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Чіткість тексту"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Зразок"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2697,6 +3584,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "текст розмір контраст рух збільшення вказівник більший клавіатура диктування"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "Читач екрана"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws екранний диктор незрячий сліпий сліпота читати вголос голос ротор брайль"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "Збільшення та великий текст"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "лупа збільшити збільшення масштаб лінза більший наведення введення колір слабкий зір"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "інвертувати інверсія розумна дальтонізм дальтонік відтінки сірого чорно-білий точка білого відтінок"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "субтитри глухий слабочуючий розшифровка відео дзвінки мовлення в текст"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "говорити голос команди без рук номери сітка"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "Залипання клавіш і повільні клавіші"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "модифікатор відскакування фільтрування клавіші миші повторення введення"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "Керування вказівником"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "миша подвійне клацання швидкість затримка голова обличчя очі відстеження тремор тремтіння стійкий стабілізація камера"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "перемикач доступ сканування одна кнопка адаптивний"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "Відволікання та рух"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "режим зосередження одна програма гід-доступ кіоск фобія павуки клоуни змії страх сховати зображення емодзі автомобіль машина заколисування"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "Читання вголос"
 
@@ -2799,6 +3751,11 @@ msgstr "шрифт більший менший масштаб"
 msgctxt "search"
 msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
 msgstr "шрифт згладжування антиаліасинг пікселі чіткий різкий cleartype antialiasing"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "шрифт блідий жирний тонкий товстий насиченість гама розмитий субпіксель"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3469,6 +4426,126 @@ msgstr "тема курсора миші"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws екранний диктор незрячий сліпий"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "читач екрана диктор швидкість голос"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "лупа збільшити більший"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "більший збільшити вказівник"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "більший збільшити текст"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "назва кольору дальтонізм сліпий"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "розумна класична інверсія негатив"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "дальтонізм дальтонік протанопія дейтеранопія тританопія відтінки сірого червоний зелений"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "затемнити зменшити яскравість інтенсивність"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "модифікатор shift control одна рука"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "утримувати затримка тремор"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "фільтр повторне подвійне тремор"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "цифрова клавіатура нампад вказівник"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "швидкість миша час"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "тремор стабілізація плавна миша"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "клацання без натискання наведення без рук"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "голова обличчя очі відстеження камера погляд"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "читач екрана розробник перевірка"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "говорити голос команди без рук"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "перемикач доступ сканування"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "режим зосередження фокус вікно відволікання рдуг"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "гід-доступ кіоск дитина"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "заколисування автомобіль машина точки нудота подорож"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "фобія страх павуки арахнофобія клоуни змії комахи таргани кров голки емодзі"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "говорити голос розпізнавання мовлення на текст мікрофон введення whisper"
 
@@ -3517,11 +4594,6 @@ msgstr "Голос для читання вголос"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "читати вголос говорити текст у мовлення озвучення"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "Швидкість читання"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3831,8 +4903,8 @@ msgstr "gpu графічний процесор відеокарта прогр�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "дисплей монітор екран глибина кольору 16 256 тисячі мільйони відтінки сірого чорно-білий монохромний палітра ретро"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "екран дисплей глибина кольору 16 256 тисячі мільйони відтінки сірого чорний білий монохромний палітра ретро e-ink чорнило папір"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4328,10 +5400,6 @@ msgstr "Вийдіть із програми, щоб застосувати цю
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "Вийти з програми"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "Навігація"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -5677,6 +6745,14 @@ msgid "Text Smoothing"
 msgstr "Згладжування тексту"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Контраст тексту"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Чіткість тексту"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Іконки програм і файлів"
 
@@ -6149,10 +7225,6 @@ msgid "Dictation Server"
 msgstr "Сервер диктування"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "Швидкість читання"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "Керування читанням вголос"
 
@@ -6271,6 +7343,11 @@ msgstr "Постачальник"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "Рівень зусиль"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "Приховані зображення"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6496,6 +7573,10 @@ msgid "Max"
 msgstr "Максимальний"
 
 #: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: зображення"
+
+#: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"
 msgstr "Ollama Cloud"
 
@@ -6640,6 +7721,10 @@ msgstr "Дозволено отримувати текст"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "Програма зможе надсилати мережею будь-які дані, до яких має доступ."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "дисплей монітор екран глибина кольору 16 256 тисячі мільйони відтінки сірого чорно-білий монохромний палітра ретро"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Перехід між елементами хрестовиною або лівим стиком, прокручування правим стиком"
 
@@ -6664,9 +7749,6 @@ msgstr "Дозволено отримувати текст"
 
 #~ msgid "Model"
 #~ msgstr "Модель"
-
-#~ msgid "Sample"
-#~ msgstr "Зразок"
 
 #~ msgid "Image"
 #~ msgstr "Зображення"

@@ -15,6 +15,10 @@ msgid "{name} uses another version of the protocol."
 msgstr "{name} menggunakan versi protokol yang lain."
 
 #: services/assistant/src/agent.rs
+msgid "{name} can’t see images."
+msgstr "{name} tidak dapat melihat gambar."
+
+#: services/assistant/src/agent.rs
 msgid "{name} declined to do this."
 msgstr "{name} menolak melakukan ini."
 
@@ -134,6 +138,10 @@ msgid "The model “{wanted}” isn’t available in {name}. Choose another one 
 msgstr "Model “{wanted}” tidak tersedia di {name}. Pilih model lain di Pengaturan."
 
 #: services/assistant/src/provider.rs
+msgid "The model “{model}” can’t see images. Choose another one in Settings."
+msgstr "Model “{model}” tidak dapat melihat gambar. Pilih yang lain di Pengaturan."
+
+#: services/assistant/src/provider.rs
 msgid "It can send text to other companies, depending on its settings."
 msgstr "Dapat mengirim teks ke perusahaan lain, tergantung pada pengaturannya."
 
@@ -189,6 +197,27 @@ msgstr "Server menjawab dengan status {status}."
 msgid "This requires curl, which isn’t installed."
 msgstr "Ini memerlukan curl, yang belum diinstal."
 
+#: services/assistant/src/writing/describe.rs
+msgid "To describe an image, the part of the screen where it is will be sent to {name}."
+msgstr "Untuk mendeskripsikan gambar, bagian layar tempat gambar itu berada akan dikirim ke {name}."
+
+#: services/assistant/src/writing/describe.rs
+msgid "It’s only sent when you ask for a description."
+msgstr "Ini hanya dikirim saat Anda meminta deskripsi."
+
+#: services/assistant/src/writing/describe.rs
+msgid "To keep images on this computer, choose a model that can see images in an app such as Ollama or LM Studio."
+msgstr "Agar gambar tetap di komputer ini, pilih model yang dapat melihat gambar di app seperti Ollama atau LM Studio."
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send images to {name}?"
+msgstr "Kirim gambar ke {name}?"
+
+#: services/assistant/src/writing/describe.rs
+msgid "Send Images"
+msgstr "Kirim Gambar"
+
+#: services/assistant/src/writing/describe.rs
 #: services/assistant/src/writing/translate.rs
 #: services/assistant/src/writing.rs
 msgid "The answer was empty."
