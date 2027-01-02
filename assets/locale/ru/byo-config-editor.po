@@ -253,6 +253,10 @@ msgid "Containers"
 msgstr "Контейнеры"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "Игровые контроллеры"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "Обои и файлы на рабочем столе"
 
@@ -1036,6 +1040,66 @@ msgid "The format of color values."
 msgstr "Формат значений цвета."
 
 #: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "Когда появляется экранный контроллер. «auto» — в играх, которым он нужен, если контроллер не подключен."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "Где находится экранный контроллер. «auto» — там, где его размещает игра."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "Где находится плавающий контроллер, например «120 400»."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "Размер экранного контроллера, от 0.6 до 1.6."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "Непрозрачность экранного контроллера, от 0.2 до 1."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "Что написано на кнопках. «auto» — то же, что на контроллере."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "Насколько нужно отклонить стик, чтобы он сработал, от 0 до 0.5."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "Поменять местами кнопки подтверждения и возврата."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "Использовать контроллеры вне игр."
+
+#: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "Что делает левый стик вне игр: перемещает указатель или фокус, как крестовина. «auto» — указатель, кроме телефонов."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "Сила вибрации контроллеров, от 0 до 1."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "Скорость прокрутки правым стиком."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "Скорость, с которой левый стик перемещает указатель."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "Чем контроллер является для приложений, созданных не для BYO/OS. «keys» — клавиатурой и мышью."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "Что кнопки делают вместо обычного, по строке на каждый контроллер, например «045e-028e app=org.example.Game south=east»."
+
+#: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
 msgstr "Путь к изображению обоев."
 
@@ -1226,6 +1290,10 @@ msgstr "Открывать файлы во вкладках, а не в новы
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "Недавно открытые файлы."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Горизонтальный текст или вертикальный. «auto» — по самому тексту."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1772,6 +1840,10 @@ msgid "The languages of apps, the best first, such as “pt-BR en”. Without on
 msgstr "Языки приложений, начиная с предпочтительного, например «pt-BR en». Если не задано, используется язык системы."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Располагать ли содержимое приложений сверху вниз (бета-версия). «auto» зависит от языка, например монгольского."
+
+#: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
 msgstr "Показывать температуру в градусах Цельсия или Фаренгейта. «auto» — по региону."
 
@@ -2138,6 +2210,10 @@ msgstr "Скорость указателя."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "Показывать клавиши под трекпадом."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "Чем служит это устройство: трекпадом или игровым контроллером."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

@@ -917,6 +917,8 @@ fn all_pages() {
          !change 1 set-desktop-wallpaper value='/a.png' !change 2 set-desktop-fit value=contain",
     );
     t.send("!change 3 set-appearance-app-icon-shape value=circle");
+    // Only a language that isn't complete has missing texts.
+    t.send("!change 4 set-region-language value=mn-Mong");
     t.send(ACCOUNT);
     t.send("+locker lock:screen ways=\"pin=none\\npattern=none\\nfingerprint=none\\nkey=none\\nface=none\" keys=\"\"");
     for &(page, row, label, _) in &pages::SETTINGS {
@@ -1838,6 +1840,16 @@ fn the_system() {
     );
     has(&out, ".set set-region-language value=ja");
     has(&out, ".set set-region-numbers value=\"1.234,5\"");
+    assert!(!out.contains("missing-texts"), "{out}");
+
+    // One that isn't complete takes the rest from another one.
+    let out = t.send("!change 6 opt-region-language value=mn-Mong");
+    has(&out, "+select missing-texts");
+    has(&out, "mn-Mong ja=日本語");
+    let out = t.send("!change 7 missing-texts value=\"mn-Mong ja\"");
+    has(&out, ".set set-region-language value=\"mn-Mong ja\"");
+    let out = t.send("!change 8 opt-region-language value=ja");
+    has(&out, "-select missing-texts");
 
     has(&t.send("!activate 2 to-printers"), "No printers found");
     let out = t.send(
@@ -2059,4 +2071,50 @@ fn a_page_before_anyone_has_said_something() {
     app.go_to_address("byo-settings:screen-keys");
     app.open(None);
     has(&take(), "+text nobody-screen-keys");
+}
+
+#[test]
+fn what_is_on_a_controller() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+game-controller controllers:controller-1 name=Pad lettering=tokyo kind=054c-0ce6 player=2
+             buttons=\"south east start\" sticks=2",
+    );
+    let out = t.send("!activate 0 to-controllers");
+    has(&out, "Player 2");
+    let out = t.send("!press 0 pads-try-controller-1");
+    has(&out, "+app-window pad-sheet title=Pad");
+    has(&out, "+game-controls pad-tries window=pad-sheet");
+    has(&out, "Bottom button (✕)");
+    let light = "pad-lit-south class=\"w-2.5 h-2.5 rounded-full shrink-0 bg-accent\"";
+    // That is another controller.
+    let pressed = "!game-input 0 pad-tries values=\"south=1\"";
+    has_not(&t.send(&format!("{pressed} player=1")), light);
+    has(&t.send(&format!("{pressed} player=2")), light);
+    let out = t.send("!change 0 pad-does-south value=east");
+    has(
+        &out,
+        ".set set-controllers-changes value=\"054c-0ce6 south=east\"",
+    );
+    let out = t.send("!change 1 pad-flip-left-y checked=true");
+    has(&out, "value=\"054c-0ce6 south=east flip=left-y\"");
+    has(
+        &t.send("!press 1 pad-usual"),
+        ".set set-controllers-changes value=\"\"",
+    );
+    let out = t.send("!press 2 pad-done");
+    has(&out, "-game-controls pad-tries");
+    has(&out, "-app-window pad-sheet");
+    // Without a mouse, one holds Start. Pressing it shortly is only trying it.
+    t.send("!press 3 pads-try-controller-1");
+    let mut press = |value: u8| {
+        t.send(&format!(
+            "!game-input 0 pad-tries player=2 values=\"start={value}\""
+        ))
+    };
+    press(1);
+    has_not(&press(0), "-app-window pad-sheet");
+    press(1);
+    std::thread::sleep(std::time::Duration::from_millis(820));
+    has(&press(0), "-app-window pad-sheet");
 }

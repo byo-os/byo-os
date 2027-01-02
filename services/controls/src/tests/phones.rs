@@ -100,6 +100,24 @@ fn a_sidebar_becomes_tabs() {
     has(&t.go_to_phone(false), "-view app_-n-tabs");
 }
 
+/// Only the tabs, as Android has no widget for all of it
+#[test]
+fn tabs_of_the_platform_stay() {
+    let mut t = on_a_phone();
+    t.send("+native-widgets host:w types=\"button tab-bar\"");
+    let view = "kind=navigation-view compact=tabs showing=content";
+    t.send(&format!("?expand 0 app:n {view}"));
+    t.send("!resize 0 app_-n-root width=390 height=700");
+    t.send("?expand 1 app:l kind=source-list in=app:n count=2 selected=1");
+    t.send("?expand 2 app:i0 kind=source-item in=app:l index=0 label=A");
+    let out = t.send("?expand 3 app:i1 kind=source-item in=app:l index=1 label=B");
+    has(&out, "+native app_-n-tabs ");
+    // The app has another title for it, such as while someone searches.
+    let out = t.send(&format!("?expand 4 app:n {view} title=Results"));
+    has(&out, "+native app_-n-tabs ");
+    has_not(&out, "skin-bottom-bar");
+}
+
 #[test]
 fn nothing_is_selected_in_a_list_that_is_a_page() {
     let (mut t, _) = with_sources("", 4);
@@ -509,6 +527,176 @@ fn a_toolbar_has_the_title_and_the_way_back() {
     // With space for both, nothing is there.
     let out = t.send("!resize 1 app_-n-root width=900 height=700");
     has(&out, "-text app_-bar-heading");
+}
+
+const FIELD: &str = "?expand 7 app:search kind=toolbar-item in=app:bar label=Search field";
+const UNFOLD: &str = "!click 0 controls_-app_-search-unfold-root seat=c:s";
+
+/// The same in a window that is as narrow as a phone
+fn with_title(props: &str) -> Test {
+    let mut t = with_toolbar(props);
+    t.send("!resize 0 app_-n-root width=390 height=700");
+    t
+}
+
+/// With a field to search in, and the buttons that the daemon has there
+fn with_field(props: &str) -> Test {
+    let mut t = with_title(props);
+    t.send(FIELD);
+    for (id, more) in [
+        ("bar-goback", "goes-back icon=sf:chevron.left"),
+        ("search-unfold", "unfolds icon=sf:magnifyingglass"),
+    ] {
+        t.send(&format!(
+            "?expand 8 controls:app_-{id} kind=button variant=bubble {more}"
+        ));
+    }
+    t
+}
+
+#[test]
+fn a_field_next_to_a_title_is_a_button() {
+    let mut t = with_title("showing=content");
+    let out = t.send(FIELD);
+    has(&out, "+button app_-search-unfold icon=\"sf:magnifyingglass");
+    has(&out, "label=Search");
+    has(&out, "@view app_-search-look class=hidden");
+    has_not(&out, "selected");
+    // Only the app knows whether something is in it. It is a button right away then.
+    let out = t.send(&format!("{FIELD} selected"));
+    has(&out, "+view app_-search-look class=hidden");
+    has(&out, "+button app_-search-unfold ");
+    has(&out, " selected");
+    has_not(&t.go_to_phone(false), "+button app_-search-unfold");
+
+    // Without a title, there is space for it.
+    let mut t = on_a_phone();
+    t.send(BAR);
+    has_not(&t.send(FIELD), "app_-search-unfold");
+    // One that is flexible gets smaller by itself.
+    let mut t = with_title("showing=content");
+    let out = t.send(&format!("{FIELD} flexible"));
+    has_not(&out, "app_-search-unfold");
+}
+
+#[test]
+fn fields_are_all_there_while_a_toolbar_is_changed() {
+    let mut t = with_field("showing=content");
+    t.send("?expand 0 app:bar kind=toolbar window=w name=org.a");
+    let out = t.send(".customize app:bar seat=c:s");
+    has(&out, "-button app_-search-unfold");
+    has_not(&out, "@view app_-search-look class=hidden");
+    let out = t.send("!close 0 bars_-window");
+    has(&out, "+button app_-search-unfold ");
+}
+
+#[test]
+fn a_field_has_the_whole_toolbar_once_someone_wants_it() {
+    let mut t = with_field("showing=content");
+    let out = t.send(UNFOLD);
+    has(&out, "-button app_-search-unfold");
+    has(
+        &out,
+        "@view app_-search-root class=\"flex-col flex-1 min-w-0\"",
+    );
+    has(&out, "-text app_-bar-heading");
+    has(&out, "@view app_-title-root class=hidden");
+    has(&out, ".focus app_-search-root seat=c:s inside");
+    // That is there already.
+    has_not(&out, "app_-bar-goback");
+    // One only goes back to the title.
+    let back = "!click 0 controls_-app_-bar-goback-root seat=c:s";
+    let out = t.send(back);
+    has_not(&out, "!back");
+    has(&out, ".blur app_-search-root seat=c:s inside");
+    has(&out, "+button app_-search-unfold ");
+    has(&out, "+text app_-bar-heading content=Lisbon");
+    has(&t.send(back), "!back 0 app:n");
+}
+
+#[test]
+fn there_is_a_way_back_from_a_field_on_the_first_page() {
+    let mut t = with_field("showing=sidebar");
+    has(&t.send(UNFOLD), "+button app_-bar-goback ");
+    let out = t.send("!click 0 controls_-app_-bar-goback-root");
+    has_not(&out, "!back");
+    has(&out, "-view app_-bar-start");
+    has(&out, "+text app_-bar-heading content=Places");
+}
+
+#[test]
+fn the_platform_goes_back_from_a_field() {
+    let mut t = on_a_phone();
+    t.send("+native-widgets host:w types=\"button toolbar toolbar-title\"");
+    t.send("?expand 0 app:bar kind=toolbar window=w");
+    t.send("?expand 1 app:n kind=navigation-view toolbar=bar title=Lisbon showing=content");
+    t.send("!resize 0 app_-n-root width=390 height=700");
+    t.send(FIELD);
+    let button = "?expand 8 controls:app_-search-unfold kind=button variant=bubble unfolds icon=x";
+    has(&t.send(button), "+native controls_-app_-search-unfold-root");
+    let out = t.send("!press 0 controls_-app_-search-unfold-root seat=c:s");
+    has(&out, "@native app_-bar-root ~title back");
+    let out = t.send("!back 0 app_-bar-root seat=c:s");
+    has(&out, "handled=true");
+    has_not(&out, "!back");
+    has(&out, "title=Lisbon back");
+    has(&t.send("!back 1 app_-bar-root"), "!back 0 app:n");
+}
+
+#[test]
+fn another_page_folds_a_field() {
+    let page = |title: &str| {
+        format!(
+            "?expand 9 app:n kind=navigation-view toolbar=bar title={title} sidebar-title=Places \
+             showing=content"
+        )
+    };
+    let mut t = with_field("showing=content");
+    t.send(UNFOLD);
+    // That is because of what someone types.
+    has_not(&t.send(&page("Results")), "app_-search-unfold");
+    t.send("!blur 0 app_-search-root target=text:app_-find-root");
+    let out = t.send(&page("Porto"));
+    has(&out, "+button app_-search-unfold ");
+    has(&out, "+text app_-bar-heading content=Porto");
+}
+
+/// With a key or a swipe, which don't go to the toolbar, and while the field still has the focus
+#[test]
+fn leaving_a_page_folds_a_field() {
+    let mut t = with_field("showing=content");
+    t.send(UNFOLD);
+    let out = t.send("!keydown 0 app_-n-root key=BrowserBack seat=c:s");
+    has(&out, "!back 0 app:n seat=c:s");
+    has(&out, ".blur app_-search-root");
+    has(&out, "+button app_-search-unfold ");
+}
+
+#[test]
+fn a_field_that_gets_the_focus_from_an_app_unfolds() {
+    let mut t = with_field("showing=content");
+    let out = t.send("!focus 0 app_-search-root target=text:app_-find-root seat=c:s");
+    has(&out, "-button app_-search-unfold");
+    // It has the focus already.
+    has_not(&out, ".focus");
+}
+
+#[test]
+fn only_the_button_of_a_field_needs_space() {
+    let mut t = with_field("showing=content");
+    let widths = "!resize 0 app_-title-root width=120 !resize 0 app_-new-root width=38";
+    t.send(widths);
+    // 54 for “Lisbon”, which has 62, 120, 38 and 38, and three times 8 between them
+    has_not(&t.send("!resize 0 app_-bar-row width=282"), "app_-bar-more");
+    // How wide the field is while it has everything says nothing.
+    t.send(UNFOLD);
+    t.send("!resize 1 app_-search-root width=282");
+    let out = t.send("!click 0 controls_-app_-bar-goback-root");
+    has_not(&out, "app_-bar-more");
+    has(
+        &t.send("!resize 1 app_-bar-row width=270"),
+        "+button app_-bar-more ",
+    );
 }
 
 #[test]

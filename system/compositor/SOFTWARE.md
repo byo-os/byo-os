@@ -69,7 +69,8 @@ takes about a quarter less time than a window, most of which is for everything e
 What scrolls is moved within the picture, as desktops once did, and only what comes into view is drawn. That only works for whole pixels, so
 without a GPU, lists also bounce at their ends by whole ones. In the window of the settings on a screen with 1280 x 720, a step takes drawing 22,000 pixels
 with `--software=direct`, instead of 260,000. They are those at the edge, the scroll bar, and buttons near the pointer, as their light
-leans to it. With compositing, what is behind glass has to be drawn again, too, such as below a dock that is in front of the window.
+leans to it. With few colors, the dots move with what is scrolled, or they would crawl over it. So they are moved as well, instead of being made again:
+in a list of 1280 x 680, that is 29,000 pixels instead of 870,000 for each step. With compositing, what is behind glass has to be drawn again, too, such as below a dock that is in front of the window.
 
 ## What is different from a GPU
 
@@ -101,7 +102,8 @@ without any, and what is different from what it is on stays so. With four grays 
   in each row where they are steep, like the circles of Bresenham, so there are never two next to each other.
 - Letters are made for whole pixels, like those of old systems. They are hinted, automatically if the font has no hints, as is the case for
   most of ours. Each stroke has as many pixels as it is wide, wherever it is, so none is lost or twice as wide as the others, also
-  if it is slanted. Where strokes meet, there are neither holes nor lumps. Letters are a whole number of pixels wide, so that the space between
+  if it is slanted. Where strokes meet, there are neither holes nor lumps. From 18 pixels on, strokes of two pixels or more keep
+  the real shape of the letter, and only their inner edges move to make them as wide as they should be. Letters are a whole number of pixels wide, so that the space between
   them is even. Letters whose halves are alike, such as A and T, stay so,
   if need be with a pixel less. Those that still aren't good can be drawn by hand, see [`TUNED.md`](https://github.com/byo-os/tuned-fonts/blob/main/tuned/TUNED.md). Small Chinese,
   Japanese and Korean text has letters from [fonts that are made of pixels](https://github.com/byo-os/tuned-fonts/blob/main/tuned/TUNED.md#chinese-japanese-and-korean). All else is
@@ -135,6 +137,7 @@ picture with what has changed in it, see [`SCREENS.md`](SCREENS.md).
 | `all`                     | no limit                                                                          |
 
 Those without enough colors for smooth edges (`cga`, `16`, `8`, `64`, `gray4`, `mono` and inks) have the lines, letters and shadows of [e-ink](#e-ink), and nothing is seen through glass.
+Text and controls are only black and white with these, unless a theme says [what it is like with few colors](../../assets/themes/THEMES.md#few-colors).
 The others have soft shadows, and bubbles the thin line, too, but only a bit darker than what is there.
 
 A window still gets all 24 bits for each pixel, so this shows what it would look like. On [`--kms`](KMS.md#few-colors), it happens by itself, as the screen has it. `Layout` of `byo-raster` writes them as such screens want them, packed

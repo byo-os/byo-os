@@ -38,6 +38,8 @@ families = [
   "Noto Sans Georgian",
   "Noto Sans Ethiopic",
 ]
+# After those for Chinese, Japanese and Korean, as these have punctuation that is different in theirs
+last = ["Noto Sans Mongolian"]
 
 # Chinese, Japanese and Korean share characters, but write them differently. The
 # language decides which of these comes first. The rest stay in this order. Those of

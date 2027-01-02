@@ -180,7 +180,7 @@ impl Question {
             Some(What::Information) => Some(self.env.accent),
             None => None,
         };
-        let sign = symbol(&sign.to_string(), ICON)?;
+        let sign: UIElement = symbol(&sign.to_string(), ICON)?.cast()?;
         if let Some(color) = color {
             let color = brush(colors::solid(color))?;
             sign.cast::<IIconElement>()?.SetForeground(&color)?;

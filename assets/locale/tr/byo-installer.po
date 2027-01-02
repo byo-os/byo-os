@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "Bir parola girin"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "Bu, yeni sisteme taşınamıyor"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "Disk artık bağlı değil"
 
@@ -91,6 +95,40 @@ msgstr "“{name}” siz seçtikten sonra değişti. Üzerine hiçbir şey yazı
 msgid "There is no longer enough free space on the disk"
 msgstr "Diskte artık yeterli boş alan yok"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "Ayarlandı"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "Hiç kimse"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "Yerel hesap"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "Diğer aygıtlar"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "Aygıt Ekle…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "Aile"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "Aile Üyesi Ekle…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "Bu hesap yüklenen sisteme taşınır. İstediğiniz zaman Ayarlar’da değiştirebilirsiniz."
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "{system} Sistemini Yükle"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "{system} Sistemine Hoş Geldiniz"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "Saat Dilimi"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "Hesabınız"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "Aygıtlarınız"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "Kullanmak için bilgisayarı yeniden başlatın. Ekran karardığında d
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "Sistemi denemeye devam da edebilirsiniz. Yaptığınız değişiklikler yeniden başlattığınızda kaybolur."
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "Bu bilgisayarda hiçbir şeyi değiştirmeden {system} sistemini deneyebilir veya bir diske yükleyebilirsiniz. Denerken yaptığınız her şey yeniden başlattığınızda kaybolur."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "Disk başka bir bilgisayara takılsa bile parola olmadan kimse dosyaları okuyamaz."
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "Güvenlik"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "Diski şifrele"
 
@@ -234,6 +271,15 @@ msgstr "Bilgisayar her başladığında girersiniz. Unutursanız dosyalarınız 
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "Parolayı yineleyin"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs hasarlı dosyaları algılar ve anlık görüntüleri destekler. ext4 daha basittir ve daha uzun süredir kullanılmaktadır."
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "Dosya sistemi"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "Diskte henüz hiçbir şey değiştirilmedi."
 msgid "Starting"
 msgstr "Başlatılıyor"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "Kendinize Göre Düzenleyin"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "Ayarlar’da bir tema, renkler, simgeler ve duvar kâğıdı seçin. Pencereler bir Dock’a veya görev çubuğuna gidebilir."
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "Her Gün İçin Uygulamalar"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "Mail, takvimler, fotoğraflar, haritalar, notlar ve daha pek çoğu zaten yüklü."
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "Aygıtlarınız Birlikte Çalışır"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "Bir aygıtta kopyalayıp diğerinde yapıştırın, dosya gönderin, aileniz ve arkadaşlarınızla klasör paylaşın."
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "Baştan Beri Gizli"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "Siz kabul etmeden hiçbir çevrimiçi hizmete bir şey gönderilmez. Diğer uygulamalar takvimlerinizi, kişilerinizi veya ekranınızı kullanmadan önce sorar."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "Dosyalarınızı Güvende Tutun"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "Yedekler, dosyalarınızı bir diske, klasöre veya başka bir aygıta kopyalar ve onları önceki hâlleriyle gösterir."
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "Diğer Uygulamalar da Uyum Sağlar"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "GNOME ve KDE için yapılan uygulamalar, masaüstünün geri kalanıyla aynı renkleri ve denetimleri alır."
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "Daha Fazlasını Öğrenin"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "Her uygulamanın Yardım menüsü, uygulamanın neler yapabildiğini açıklar. Yardım’da tüm komutların kılavuz sayfaları da vardır."
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "Önce deneyin"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "Her şey diskten veya USB sürücüsünden çalışır. Yaptığınız değişiklikler yeniden başlattığınızda kaybolur."
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "{system} sistemini bir diske yükleyin"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "Bir diskin tamamını veya başka bir sistemin yanında yalnızca boş alanını kullanın. Sonunda siz kabul etmeden hiçbir şey değiştirilmez."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "Bu sırada çalışmaya devam edin"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "Birkaç soru, ardından siz diğer uygulamaları kullanırken sistem kopyalanır."
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "Adım {step, number}/{count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "Yükleyici başlatılamıyor: {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "Yükleme beklenmedik şekilde sona erdi."
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "Hoş Geldiniz"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "Özet"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "Parolalar eşleşmiyor"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "Yükleme"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "Aygıt hesabınız bunun için hazırlanamadığından hiçbir şey yüklenmedi."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "“{name}” silinip {system} yüklensin mi?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Bu diskteki tüm dosyalar ve sistemler silinecek. Bu işlemi geri alamazsınız."
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "Hesap"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "Ayarlanmadı"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Sistemi yüklemek için bilgisayarı bir diskten veya USB sürücüsünden başlatın."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Bu diskteki tüm dosyalar ve sistemler silinecek. Bu işlemi geri alamazsınız."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "Bu bilgisayarda hiçbir şeyi değiştirmeden {system} sistemini deneyebilir veya bir diske yükleyebilirsiniz. Denerken yaptığınız her şey yeniden başlattığınızda kaybolur."
+
+#~ msgid "Security"
+#~ msgstr "Güvenlik"

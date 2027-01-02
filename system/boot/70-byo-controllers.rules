@@ -1,0 +1,6 @@
+# byo-controllers has the controller on the screen, and a phone that is one, appear as an ordinary controller to games that only
+# know those. So whoever sits at the computer needs to be able to make one, as with Steam.
+#
+# This isn't active unless someone copies it to /etc/udev/rules.d, as every program of theirs that has no sandbox can also make a
+# keyboard or mouse then, and so type into other apps and agree to what only people may.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

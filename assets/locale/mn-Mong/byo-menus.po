@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "ᠵᠡᠭᠦᠨ ᠬᠠᠭᠠᠰ"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠬᠠᠭᠠᠰ"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "ᠳᠡᠭᠡᠳᠦ ᠬᠠᠭᠠᠰ"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "ᠳᠣᠣᠷᠠᠳᠤ ᠬᠠᠭᠠᠰ"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "ᠵᠡᠭᠦᠨ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "ᠵᠡᠭᠦᠨ ᠳᠣᠣᠷ᠎ᠠ"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠳᠣᠣᠷ᠎ᠠ"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "ᠵᠡᠭᠦᠨ ᠭᠤᠷᠪᠠᠨ᠎ᠤ ᠨᠢᠭᠡ"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "ᠳᠤᠮᠳᠠᠳᠤ ᠭᠤᠷᠪᠠᠨ᠎ᠤ ᠨᠢᠭᠡ"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠭᠤᠷᠪᠠᠨ᠎ᠤ ᠨᠢᠭᠡ"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "ᠵᠡᠭᠦᠨ ᠭᠤᠷᠪᠠᠨ᠎ᠤ ᠬᠣᠶᠠᠷ"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠭᠤᠷᠪᠠᠨ᠎ᠤ ᠬᠣᠶᠠᠷ"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "{app} ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠤᠬᠠᠢ"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "ᠤᠳᠤᠷᠢᠳᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠠᠪᠴᠠᠩ"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "{app} ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "{app} ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠳᠦᠭᠦᠷᠭᠡᠬᠦ"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "ᠳᠤᠮᠳᠠ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "ᠰᠢᠭᠵᠢᠭᠦᠯᠬᠦ ᠪᠠ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠳᠤ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "ᠬᠡᠪ ᠵᠠᠭᠪᠤᠷ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠨ ᠨᠠᠭᠠᠬᠤ"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "ᠡᠷᠢᠬᠦ ᠪᠠ ᠰᠣᠯᠢᠬᠤ…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "ᠳᠠᠭᠤᠳᠠᠵᠤ ᠡᠬᠢᠯᠡᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "ᠳᠠᠭᠤᠳᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠵᠦ ᠡᠬᠢᠯᠡᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "ᠪᠦᠬᠦ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠰᠢᠨ᠎ᠡ ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "ᠪᠦᠬᠦ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Emoji ᠪᠠ ᠲᠡᠮᠳᠡᠭ"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app} ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠤᠰᠠᠯᠠᠮᠵᠢ"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠳᠤ ᠰᠢᠭᠵᠢᠭᠦᠯᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠠᠵᠢᠯ᠎ᠤᠨ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "{screen} ᠳᠡᠯᠭᠡᠴᠡ᠎ᠳᠦ ᠰᠢᠭᠵᠢᠭᠦᠯᠬᠦ"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠡᠮᠦᠨ᠎ᠡ ᠭᠠᠷᠭᠠᠬᠤ"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "ᠴᠣᠩᠬᠣ"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (ᠪᠠᠭᠠᠴᠢᠯᠠᠭᠰᠠᠨ)"

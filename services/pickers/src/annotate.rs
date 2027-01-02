@@ -482,6 +482,7 @@ impl Annotate {
                     val("events", events),
                     val("cursor", cursor),
                     flag("focusable"),
+                    flag("focus-enter"),
                 ]);
             } else {
                 props.push(val("events", "resize"));

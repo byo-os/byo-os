@@ -60,6 +60,7 @@ fn is_special(key: &str) -> bool {
         "Print",
         "Browser",
         "Lang",
+        "Gamepad",
     ];
     is_function(key)
         || starts.iter().any(|s| key.starts_with(s))

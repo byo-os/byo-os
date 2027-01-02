@@ -1,0 +1,274 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "ᠵᠠᠷᠯᠢᠭ ᠶᠠᠪᠤᠭᠤᠯᠬᠤ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠬᠠᠰᠤᠬᠤ…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ ᠶᠠᠪᠤᠭᠤᠯᠬᠤ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠭᠰᠠᠨ"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠮᠡᠪᠡᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠹᠠᠢᠯ᠎ᠢ ᠨᠢ SSH᠎ᠪᠡᠷ ᠳᠠᠮᠵᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "ᠵᠥᠪᠬᠡᠨ BYO/OS᠎ᠲᠡᠢ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}᠂ {number} ms"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠡᠨᠳᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠵᠢᠭᠰᠠᠭᠠᠵᠤ᠂ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃"
+
+#. A small program that runs on the other computer
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "ᠪᠤᠰᠤᠳ {count} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ BYO/OS᠎ᠲᠡᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+msgstr[1] "ᠪᠤᠰᠤᠳ {count} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ BYO/OS᠎ᠲᠡᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "ᠡᠷᠬᠡᠪᠰᠢ ᠪᠢᠰᠢ"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠭᠰᠠᠨ᠃"
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "ᠵᠠᠷᠯᠢᠭ᠎ᠢ ᠶᠠᠪᠤᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "SSH ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "ᠰᠠᠯᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠰᠢᠨᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠠᠷᠯᠢᠭ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "ᠵᠠᠷᠯᠢᠭ ᠨᠢ BYO/OS᠎ᠲᠡᠢ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠠᠭᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#. A button that starts a program
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠦᠷ ᠪᠠ Dock᠎ᠠᠴᠠ ᠮᠥᠨ ᠬᠠᠰᠤᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠤᠤ?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ~/.local/bin ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠨᠢ ᠲᠡᠨᠳᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠵᠢᠭᠰᠠᠭᠠᠵᠤ᠂ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠲᠡᠷᠡ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠨᠢ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠪᠦᠲᠦᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "~/.ssh/config ᠹᠠᠢᠯ᠎ᠳᠤ ᠨᠢᠭᠡ ᠮᠥᠷ ᠨᠡᠮᠡᠨ᠎ᠡ᠃ ᠢᠩᠭᠢᠪᠡᠯ “ssh laptop” ᠮᠡᠲᠦ ᠵᠠᠷᠯᠢᠭ ᠠᠯᠢ ᠴᠤ ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠮᠥᠨ ᠣᠷᠣᠨ᠎ᠠ᠃"
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠦ?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"

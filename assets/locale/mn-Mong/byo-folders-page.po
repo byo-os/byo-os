@@ -1,0 +1,409 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "ᠦᠵᠡᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ ᠹᠠᠢᠯ ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ᠄ {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} ᠮᠥᠷᠭᠦᠯᠳᠦᠭᠡᠨ"
+msgstr[1] "{count} ᠮᠥᠷᠭᠦᠯᠳᠦᠭᠡᠨ"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "ᠪᠡᠯᠡᠳᠬᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "ᠢᠯᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠤ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠲᠠᠢ ᠬᠡᠨ ᠴᠤ ᠡᠭᠦᠨ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "{count} ᠹᠠᠢᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ"
+msgstr[1] "{count} ᠹᠠᠢᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#. Ends a link that others can use to get or send files
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠬᠤ…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "ᠬᠦᠮᠦᠰ᠂ ᠪᠦᠯᠦᠭ ᠪᠣᠯᠣᠨ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠡᠰᠡᠪᠡᠯ ᠶᠠᠮᠠᠭᠲᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "ᠲᠠ ᠳᠣᠲᠣᠷᠠᠬᠢ᠎ᠶᠢ ᠨᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "ᠪᠤᠰᠤᠳ᠎ᠲᠤ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠭᠡᠢ ᠬᠦᠮᠦᠰ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠃ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠶᠠᠮᠠᠷ ᠴᠤ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠹᠠᠢᠯ ᠠᠪᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "ᠹᠠᠢᠯ ᠭᠤᠶᠤᠴᠢᠯᠠᠬᠤ…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠣᠷᠴᠢᠮ"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ LocalSend ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠲᠡᠢ ᠭᠠᠷ ᠤᠲᠠᠰᠤ᠂ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠠᠴᠠ ᠶᠠᠮᠠᠭᠲᠠ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "LocalSend ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "ᠲᠠᠨ᠎ᠲᠠᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠰᠠᠨ ᠪᠦᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "ᠬᠠᠷᠠᠬᠠᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. A label for the people and devices that a folder is shared with
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "ᠬᠡᠨ᠎ᠲᠡᠢ"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "ᠪᠦᠬᠦ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "ᠬᠡᠨ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "ᠹᠠᠢᠯ ᠨᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠡᠨᠳᠡ ᠪᠠᠢᠬᠤ ᠪᠥᠭᠡᠳ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠶᠢ ᠡᠵᠡᠯᠡᠨ᠎ᠡ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡ ᠬᠥᠮᠥᠷᠭᠡ᠎ᠶᠢ ᠨᠢᠭᠡ ᠴᠠᠭ᠎ᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠪᠡᠯ ᠭᠡᠮᠲᠦᠭᠡᠬᠦ ᠪᠣᠯᠤᠮᠵᠢ᠎ᠲᠠᠢ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Git ᠬᠥᠮᠥᠷᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "ᠡᠳᠡᠭᠡᠷ᠎ᠢ ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡ ᠴᠠᠭ᠎ᠲᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠬᠡᠪᠯᠡᠯ᠎ᠢᠶᠡᠨ ᠦᠯᠡᠳᠡᠭᠡᠭᠡᠳ ᠨᠥᠭᠥᠭᠡ᠎ᠶᠢ ᠨᠢ ᠤᠰᠠᠳᠬᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "ᠬᠣᠶᠠᠷ ᠬᠡᠪᠯᠡᠯ᠎ᠲᠡᠢ {count} ᠹᠠᠢᠯ"
+msgstr[1] "ᠬᠣᠶᠠᠷ ᠬᠡᠪᠯᠡᠯ᠎ᠲᠡᠢ {count} ᠹᠠᠢᠯ"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "ᠬᠥᠮᠥᠷᠭᠡ᠂ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢᠨ ᠰᠠᠩ᠂ ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠠᠭᠤᠯᠪᠠᠯ ᠭᠡᠮᠲᠦᠨ᠎ᠡ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "ᠮᠠᠰᠢ ᠣᠯᠠᠨ ᠹᠠᠢᠯ᠎ᠲᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ ᠨᠢ ᠤᠳᠠᠭᠠᠨ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "ᠹᠠᠢᠯ ᠣᠯᠠᠨ"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "ᠬᠣᠶᠠᠷ ᠬᠡᠪᠯᠡᠯ᠎ᠲᠡᠢ ᠹᠠᠢᠯ"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "ᠹᠠᠢᠯ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠠᠨᠢᠬᠤ ᠬᠦᠮᠦᠨ ᠵᠥᠪᠬᠡᠨ ᠲᠠ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠪᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠣᠯ ᠡᠭᠦᠨ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠬᠡᠨ ᠴᠤ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ (Beta)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ᠎ᠶᠢ ᠭᠤᠶᠤᠬᠤ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠭᠠᠷ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠳᠠᠭᠰᠠᠭᠠᠷ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "{name} – ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "{name} ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠠᠪᠤᠭᠰᠠᠨ ᠬᠦᠮᠦᠰ᠎ᠲᠦ ᠴᠤ ᠠᠳᠠᠯᠢ᠃"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠨᠡᠮᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "《{device}》 ᠳᠡᠭᠡᠷᠡᠬᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠲᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ ᠲᠡᠨᠳᠡ ᠦᠯᠡᠳᠡᠬᠦ ᠪᠣᠯᠪᠠᠴᠤ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 《{name}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "ᠹᠠᠢᠯ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠬᠦ ᠪᠣᠯᠪᠠᠴᠤ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "ᠡᠵᠡᠨ᠎ᠳᠦ ᠨᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ ᠦᠭᠡᠢ ᠪᠣᠯ ᠹᠠᠢᠯ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "ᠬᠠᠰᠤᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "ᠨᠢᠭᠡᠨᠲᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (ᠬᠡᠦᠬᠡᠳ)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (ᠭᠡᠰᠢᠭᠦᠨ)"

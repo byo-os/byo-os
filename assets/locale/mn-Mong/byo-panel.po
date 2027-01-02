@@ -1,0 +1,347 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "ᠪᠦᠲᠦᠨ ᠡᠳᠦᠷ"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠦᠭᠡᠢ"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} ᠴᠠᠭ"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ᠴᠠᠭ {minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "ᠳᠦᠭᠦᠷᠬᠦ ᠬᠦᠷᠲᠡᠯ᠎ᠡ {time}"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "ᠪᠦᠷᠢᠨ ᠴᠡᠨᠡᠭᠯᠡᠭᠳᠡᠭᠰᠡᠨ"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "ᠵᠠᠯᠭᠠᠭᠰᠠᠨ᠂ ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "{time} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠎ᠢᠶᠠᠷ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠄ {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "ᠯᠠᠨᠶᠠ"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "ᠦᠢᠮᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠦᠷᠭᠦᠯᠵᠢᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠬᠡᠮᠨᠡᠬᠦ"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "ᠲᠡᠩᠴᠡᠭᠦᠷᠲᠡᠢ"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "ᠴᠢᠳᠠᠪᠬᠢ"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "ᠺᠠᠮᠧᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "《{name}》 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "ᠲᠣᠪᠶᠣᠭ"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "{app} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠣᠪᠶᠣᠭ"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "ᠠᠨᠢᠷ ᠦᠭᠡᠢ"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "ᠡᠷᠭᠢᠭᠦᠯᠬᠦ"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "ᠬᠥᠨᠳᠡᠯᠡᠨ"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "ᠤᠨᠲᠠᠬᠤ"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "ᠮᠠᠰᠢᠨ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠲᠤᠬᠠᠢ"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠭᠠᠭᠳᠠᠨ᠎ᠠ᠃ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "ᠮᠠᠰᠢᠨ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "{system} ᠤᠭᠰᠠᠷᠠᠬᠤ…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "ᠡᠨᠡ ᠳᠠᠩᠰᠠᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠪᠦᠬᠦ ᠹᠠᠢᠯ ᠪᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠡᠭᠦᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ 《ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ》 ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} / {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} / {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/ᠰ"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "ᠡᠭᠦᠷᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "ᠣᠳᠣ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "ᠡᠭᠦᠷᠭᠡ"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "ᠴᠣᠩᠬᠣ"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "ᠲᠦᠷᠭᠡᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "ᠣᠳᠣ᠎ᠶᠢᠨ ᠦᠢᠯᠡ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "ᠬᠠᠮᠤᠭ ᠪᠠᠭ᠎ᠠ {low}᠂ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠄ {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "ᠪᠦᠬᠦ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠠᠵᠢᠯ᠎ᠤᠨ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"

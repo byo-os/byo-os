@@ -596,6 +596,6 @@ mod tests {
         assert!(of("fd:edit-copy").contains(&("fd:edit-copy-symbolic".into(), true)));
         assert_eq!(of("fd:image-png"), [("mime:image/png".into(), true)]);
         assert_eq!(of("mime:image/png"), [("fd:image-png".into(), true)]);
-        assert!(of("sf:1.circle").is_empty());
+        assert_eq!(of("sf:1.circle"), [("md:counter_1".into(), false)]);
     }
 }

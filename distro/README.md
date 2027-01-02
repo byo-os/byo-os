@@ -51,6 +51,10 @@ The packages have the same names, except for `byo-os-data`, which is in `byo-os`
 dracut instead of mkinitcpio, which a hook of pacman does for each kernel, and another hook puts our name into `/etc/os-release` again when `filesystem` is updated.
 It is always as new as the day it was made on, and only for `x86_64`.
 
+## Before an update
+
+On btrfs, Ubuntu and Arch keep the system as it was before each update, and have it in the menu of the boot loader. See [`SNAPSHOTS.md`](SNAPSHOTS.md).
+
 ## NixOS
 
 [`flake.nix`](../flake.nix) has all of it, so nothing but Nix is needed:
@@ -77,7 +81,7 @@ downloaded in Settings > Components. The names and the logo are also from `brand
 
 Everything that has a name is in [`brand.conf`](brand.conf): the name, version, logo, color and where updates come from. `BYO_NAME="My OS" distro/build.sh` does the
 same for one build. The computers of Ubuntu keep `EFI/ubuntu` as the folder of their boot loader, as the one that is signed for Secure Boot only looks there, and
-`ID_LIKE` says what the system is based on, for scripts that ask.
+`ID_LIKE` says what the system is based on, for scripts that ask, and `BYO_BASE` for people: the installer shows “Version 0.1, based on Ubuntu 26.04 LTS”.
 
 `/etc/byo-os/system.d/*.toml` changes what runs, without a copy of `system.toml`, see [`system/boot`](../system/boot/README.md).
 
@@ -92,6 +96,23 @@ It needs a folder with
 
 Where things go is up to `install.sh`: `PREFIX`, `SYSCONFDIR`, `UNITDIR` and `QT_PLUGINS`. Our programs find each other and their data from where they are
 themselves, so any prefix works.
+
+## What has been tried
+
+Only in virtual machines so far, never on a real computer. “Works” means: installed from the disc, started from the disk, and logged in.
+“Earlier disc” means that it worked before btrfs became the default, and hasn’t been tried since.
+
+| | Ubuntu | Arch | NixOS |
+|---|---|---|---|
+| UEFI, free space, btrfs | works | not yet | not yet |
+| UEFI, free space, encrypted btrfs | works | works | not yet |
+| UEFI, whole disk, encrypted btrfs | works | not yet | not yet |
+| UEFI, whole disk, encrypted ext4 | earlier disc | earlier disc | earlier disc |
+| BIOS, free space, ext4 | works | not yet | not yet |
+| BIOS, whole disk, encrypted ext4 | earlier disc | not yet | not yet |
+| BIOS, whole disk, btrfs | not yet | works | not yet |
+| Going back to before an update | works | works | not yet |
+| Secure Boot | not yet | can’t | can’t |
 
 ## Secure Boot
 

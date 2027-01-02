@@ -350,6 +350,14 @@ msgstr "Lịch sử"
 msgid "Other Devices"
 msgstr "Thiết bị khác"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Tiếng Mông Cổ (Chữ Kirin)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Tiếng Mông Cổ (Chữ truyền thống)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -394,6 +402,14 @@ msgstr "Không thể kết nối với “{name}”."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "“{name}” không cho phép truy cập từ xa."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "Phiên bản {version}, dựa trên {base}"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "Dựa trên {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

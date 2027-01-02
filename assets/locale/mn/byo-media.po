@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "Тоглуулах жагсаалт"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "Медиа"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "libmpv-ийн энэ хувилбарыг дэмждэггүй: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "libmpv-г эхлүүлж чадсангүй."
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "libmpv-ийн энэ хувилбар санах ойд зурах боломжгүй."
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "Зам {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "Энэ нь файл эсвэл зөв хаяг биш байна."
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "Энэ файлыг тоглуулах боломжгүй: {error}"

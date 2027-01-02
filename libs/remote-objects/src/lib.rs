@@ -22,7 +22,7 @@ use byo::Prop;
 /// something that others count on: types, props, classes, requests and events.
 ///
 /// The side that shows a session has to have at least the version of the other one. Otherwise, it gets pictures.
-pub const VERSION: u32 = 4;
+pub const VERSION: u32 = 8;
 
 /// Files and shared memory, which are something else on another computer
 const PLACES: [&str; 2] = ["path", "shm"];

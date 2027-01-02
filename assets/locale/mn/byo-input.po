@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "АНУ, олон улсын"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "Хирагана"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "Катакана"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "Хагас өргөнтэй катакана"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "Бүтэн өргөнтэй латин"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "Латин"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "Хангыль"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "Хятад"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "Англи"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "Толь бичиг татаж байна"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "Толь бичиг татах"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "Гарыг нуух"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "Гарыг харуулах"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "{name} толь бичгийг татаж байна: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "{name} толь бичгийг татаж байна"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "{name} толь бичгийг татах боломжгүй: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "{name} толь бичгийг суулгаагүй байна"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "Япон"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "Солонгос (2 багц)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "Солонгос (3 багц)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "Хятад, хялбаршуулсан (пиньинь)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "Хятад, уламжлалт (пиньинь)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "Хятад, уламжлалт (жуинь)"

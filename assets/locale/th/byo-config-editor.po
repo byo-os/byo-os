@@ -245,6 +245,10 @@ msgid "Containers"
 msgstr "คอนเทนเนอร์"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "อุปกรณ์ควบคุมเกม"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "ภาพพื้นหลังและไฟล์บนเดสก์ท็อป"
 
@@ -1028,6 +1032,66 @@ msgid "The format of color values."
 msgstr "รูปแบบของค่าสี"
 
 #: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "เวลาที่อุปกรณ์ควบคุมบนหน้าจอจะปรากฏ หากใช้ “auto” จะปรากฏในเกมที่ต้องใช้เมื่อไม่มีอุปกรณ์ควบคุมเชื่อมต่ออยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "ตำแหน่งของอุปกรณ์ควบคุมบนหน้าจอ หากใช้ “auto” จะเป็นไปตามที่เกมต้องการ"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "ตำแหน่งของอุปกรณ์ควบคุมแบบลอย เช่น “120 400”"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "ขนาดของอุปกรณ์ควบคุมบนหน้าจอ ตั้งแต่ 0.6 ถึง 1.6"
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "ความทึบแสงของอุปกรณ์ควบคุมบนหน้าจอ ตั้งแต่ 0.2 ถึง 1"
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "สิ่งที่เขียนบนปุ่ม หากใช้ “auto” จะเหมือนกับบนอุปกรณ์ควบคุมของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "ระยะที่ต้องขยับก้านควบคุมก่อนที่จะตอบสนอง ตั้งแต่ 0 ถึง 0.5"
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "สลับปุ่มยืนยันกับปุ่มกลับ"
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "ใช้อุปกรณ์ควบคุมนอกเกม"
+
+#: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "สิ่งที่ก้านควบคุมซ้ายทำเมื่ออยู่นอกเกม: ย้ายตัวชี้ หรือย้ายโฟกัสเหมือนปุ่มทิศทาง “auto” คือตัวชี้ ยกเว้นบนโทรศัพท์"
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "ความแรงในการสั่นของอุปกรณ์ควบคุม ตั้งแต่ 0 ถึง 1"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "ความเร็วในการเลื่อนด้วยก้านควบคุมขวา"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "ความเร็วที่ก้านควบคุมซ้ายย้ายตัวชี้"
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "สิ่งที่อุปกรณ์ควบคุมทำหน้าที่แทนในแอปที่ไม่ได้สร้างมาสำหรับ BYO/OS โดย “keys” คือแป้นพิมพ์และเมาส์"
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "สิ่งที่ปุ่มทำแทนหน้าที่เดิม โดยใช้หนึ่งบรรทัดต่ออุปกรณ์ควบคุมหนึ่งเครื่อง เช่น “045e-028e app=org.example.Game south=east”"
+
+#: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
 msgstr "เส้นทางของไฟล์ภาพพื้นหลัง"
 
@@ -1218,6 +1282,10 @@ msgstr "เปิดไฟล์ในแท็บแทนหน้าต่า
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "ไฟล์ที่เปิดล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "ข้อความเป็นแนวนอนหรือแนวตั้ง หากใช้ “auto” จะเป็นไปตามข้อความ"
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1764,6 +1832,10 @@ msgid "The languages of apps, the best first, such as “pt-BR en”. Without on
 msgstr "ภาษาของแอป เรียงจากภาษาที่ต้องการที่สุด เช่น “pt-BR en” หากไม่ได้ตั้งไว้ จะใช้ภาษาของระบบ"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "กำหนดว่าจะจัดวางแอปจากบนลงล่างหรือไม่ ซึ่งยังเป็นเบต้า “auto” จะเป็นไปตามภาษา เช่น ภาษามองโกเลีย"
+
+#: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
 msgstr "แสดงอุณหภูมิเป็นเซลเซียสหรือฟาเรนไฮต์ หากใช้ “auto” จะเป็นไปตามภูมิภาค"
 
@@ -2130,6 +2202,10 @@ msgstr "ความเร็วของตัวชี้"
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "แสดงปุ่มใต้แทร็คแพด"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "อุปกรณ์เครื่องนี้เป็นแทร็คแพดหรืออุปกรณ์ควบคุมเกม"
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

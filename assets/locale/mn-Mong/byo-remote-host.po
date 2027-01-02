@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠠᠷᠠᠭᠳᠠᠨ᠎ᠠ᠃ ᠡᠵᠡᠮᠰᠢᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠹᠠᠢᠯ᠎ᠢ ᠴᠤ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠠᠴᠠ ᠶᠠᠮᠠᠷ ᠴᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "《{name}》 ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠡᠵᠡᠮᠰᠢᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠦᠵᠡᠬᠦ"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠡᠷᠬᠡ ᠡᠬᠢᠯᠡᠪᠡ"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠡᠬᠢᠯᠡᠪᠡ"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "《{name}》 ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠡᠷᠬᠡ᠎ᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "《{name}》 ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠦᠵᠡᠵᠦ᠂ ᠡᠵᠡᠮᠰᠢᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "《{name}》 ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠰᠠᠯᠭᠠᠬᠤ"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "《{name}》 ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "《{name}》 ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ {count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ {count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"

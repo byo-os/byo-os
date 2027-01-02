@@ -78,6 +78,13 @@ fn sided(class: &str, around: Around) -> Cow<'_, str> {
     }
     let plain = class.strip_prefix('-').unwrap_or(class);
     let sign = &class[..class.len() - plain.len()];
+    let is_written = around.writing().is_vertical() && !around.is_turned();
+    if let Some(rest) = plain
+        .strip_prefix("translate-start-")
+        .filter(|_| is_written)
+    {
+        return format!("{sign}translate-y-{rest}").into();
+    }
     if let Some(rest) = plain.strip_prefix("translate-start-") {
         // That is how far from the start, so it goes the other way if it is at the right.
         let sign = if sign.is_empty() == around.is_rtl() {
@@ -86,6 +93,9 @@ fn sided(class: &str, around: Around) -> Cow<'_, str> {
             ""
         };
         return format!("{sign}translate-x-{rest}").into();
+    }
+    if let Some(class) = on_page(sign, plain, around) {
+        return class.into();
     }
     for (name, ltr, rtl) in SIDES {
         if let Some(rest) = plain.strip_prefix(name)
@@ -96,6 +106,86 @@ fn sided(class: &str, around: Around) -> Cow<'_, str> {
         }
     }
     class.into()
+}
+
+/// What a class about where lines begin, or where the next one is, stands for on the page: `pt-4` for `ps-4` if lines go from top to
+/// bottom, and `pt-4` for `pbs-4` if they don't. `None` if it is about something else, or as in [`sided`].
+fn on_page(sign: &str, class: &str, around: Around) -> Option<String> {
+    // Along a line (`inline` in CSS), and from line to line (`block`), with the names of Tailwind
+    const ALONG: [(&str, &str, [&str; 3]); 8] = [
+        ("ps", "pbs", ["pt", "pl", "pr"]),
+        ("pe", "pbe", ["pb", "pr", "pl"]),
+        ("ms", "mbs", ["mt", "ml", "mr"]),
+        ("me", "mbe", ["mb", "mr", "ml"]),
+        ("start", "inset-bs", ["top", "left", "right"]),
+        ("end", "inset-be", ["bottom", "right", "left"]),
+        (
+            "border-s",
+            "border-bs",
+            ["border-t", "border-l", "border-r"],
+        ),
+        (
+            "border-e",
+            "border-be",
+            ["border-b", "border-r", "border-l"],
+        ),
+    ];
+    const SIZES: [(&str, &str); 6] = [
+        ("inline-", "block-"),
+        ("min-inline-", "min-block-"),
+        ("max-inline-", "max-block-"),
+        ("w-", "h-"),
+        ("min-w-", "min-h-"),
+        ("max-w-", "max-h-"),
+    ];
+    // The corners are called after the next line first: `rounded-se` is at its start, and at the end of the line.
+    const ROUNDED: [(&str, &str, &str); 6] = [
+        ("rounded-s", "rounded-t", "rounded-t"),
+        ("rounded-e", "rounded-b", "rounded-b"),
+        ("rounded-ss", "rounded-tr", "rounded-tl"),
+        ("rounded-se", "rounded-br", "rounded-bl"),
+        ("rounded-es", "rounded-tl", "rounded-tr"),
+        ("rounded-ee", "rounded-bl", "rounded-br"),
+    ];
+    let writing = around.writing();
+    // If everything is turned, that comes after the classes.
+    let is_vertical = writing.is_vertical() && !around.is_turned();
+    let is_rl = writing == bevy::text::Writing::VerticalRl;
+    let after = |name: &str| {
+        let rest = class.strip_prefix(name)?;
+        (rest.is_empty() || rest.starts_with('-')).then_some(rest)
+    };
+    for (i, (along, next, [top, left, right])) in ALONG.into_iter().enumerate() {
+        if let Some(rest) = after(along).filter(|_| is_vertical) {
+            return Some(format!("{sign}{top}{rest}"));
+        }
+        if let Some(rest) = after(next) {
+            let side = match is_vertical {
+                true if is_rl => right,
+                true => left,
+                // The top or the bottom, as for lines that go down
+                false => ALONG[i].2[0],
+            };
+            return Some(format!("{sign}{side}{rest}"));
+        }
+    }
+    for (name, rl, lr) in ROUNDED.into_iter().filter(|_| is_vertical) {
+        if let Some(rest) = after(name) {
+            return Some(format!("{}{rest}", if is_rl { rl } else { lr }));
+        }
+    }
+    // `inline-flex` is something else.
+    for (i, (inline, block)) in SIZES[..3].iter().enumerate() {
+        let (wide, high) = SIZES[i + 3];
+        for (name, is_wide) in [(inline, !is_vertical), (block, is_vertical)] {
+            let rest = class.strip_prefix(name);
+            let rest = rest.filter(|r| !matches!(*r, "flex" | "block" | "grid" | "table"));
+            if let Some(rest) = rest {
+                return Some(format!("{}{rest}", if is_wide { wide } else { high }));
+            }
+        }
+    }
+    None
 }
 
 /// What is left of a class like `dark:bg-black`, if it counts
@@ -113,11 +203,17 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
             "desktop" => !theme.is_phone,
             "rtl" => around.is_rtl(),
             "ltr" => !around.is_rtl(),
+            "vertical" => around.writing().is_vertical(),
+            "horizontal" => !around.writing().is_vertical(),
+            // The same for the language, whether something is turned itself or not
+            "vertical-ui" => theme.is_vertical,
+            "horizontal-ui" => !theme.is_vertical,
             "gpu" => !theme.drawn.is_software,
             "software" => theme.drawn.is_software,
             "flat" => theme.drawn.is_flat,
             "eink" => theme.drawn.is_eink,
             "few-colors" => theme.is_hard,
+            "no-grays" => !theme.has_gray,
             "gray" => theme.drawn.is_gray,
             "mono" => theme.drawn.is_mono,
             _ => match around.applies(variant) {
@@ -170,6 +266,23 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
     match class {
         "text-left" => {
             props.text_align = Some(ByoTextAlign::Left);
+            return;
+        }
+        "writing-horizontal" => {
+            props.writing_mode = Some(ByoWritingMode::Horizontal);
+            return;
+        }
+        "writing-vertical-rl" => {
+            props.writing_mode = Some(ByoWritingMode::VerticalRl);
+            return;
+        }
+        "writing-vertical-lr" => {
+            props.writing_mode = Some(ByoWritingMode::VerticalLr);
+            return;
+        }
+        // Numbers with one or two digits stand upright in vertical text.
+        "combine-digits" => {
+            props.combine_digits = true;
             return;
         }
         "underline" => props.underline = Some(true),
@@ -1167,6 +1280,11 @@ fn apply_class(props: &mut ViewFields, class: &str) {
         };
         let percent = percent.filter(|p| p.is_finite());
         props.bubble = percent.map(|p| p / 100.0).or(props.bubble);
+        return;
+    }
+    if let Some(rest) = class.strip_prefix("cross-") {
+        let percent = rest.parse::<f32>().ok().filter(|p| p.is_finite());
+        props.cross = percent.map(|p| p / 100.0).or(props.cross);
         return;
     }
     if let Some(rest) = class.strip_prefix("film-") {
@@ -3528,6 +3646,7 @@ mod tests {
         assert_eq!(props_from("bubble-40").bubble, Some(0.4));
         assert_eq!(props_from("bubbles").bubble, None);
         assert_eq!(props_from("film-60").film, Some(0.6));
+        assert_eq!(props_from("cross-35").cross, Some(0.35));
         assert_eq!(props_from("ripple").ripple, Some(1.0));
         assert_eq!(props_from("ripple-50").ripple, Some(0.5));
         assert_eq!(props_from("emerge-0").emerge, Some(0.0));

@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "Сервер өөрчлөгдсөн. Дахин оролдоно уу."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "Серверт холбогдох боломжгүй."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "Сервер буруу хариу илгээлээ."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "Сервер хүсэлтээс татгалзлаа."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер завгүй байна. Дараа дахин оролдоно уу."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "Сервер алдаа мэдээллээ."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "Газар нэмээгүй байна."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "Ийм газар байхгүй."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "Буцаах зүйл алга."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Координат буруу байна."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "Нэр дутуу байна."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "Хайх текст дутуу байна."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "Цаг агаарын мэдээллийг MET Norway өгсөн"
+
+#: services/weather/src/symbols.rs
+msgctxt "sky"
+msgid "Clear"
+msgstr "Цэлмэг"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "Ихэвчлэн цэлмэг"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "Багавтар үүлтэй"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "Үүлтэй"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "Манан"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "Бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "Аянга цахилгаантай бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "Аадар бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "Аянга цахилгаантай аадар бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "Бага зэргийн бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "Аянга цахилгаантай бага зэргийн бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "Бага зэргийн аадар бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "Аянга цахилгаантай бага зэргийн аадар бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "Ширүүн бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "Аянга цахилгаантай ширүүн бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "Ширүүн аадар бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "Аянга цахилгаантай ширүүн аадар бороо"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "Нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "Аянга цахилгаантай нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "Түр зуурын нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "Аянга цахилгаантай түр зуурын нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "Бага зэргийн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "Аянга цахилгаантай бага зэргийн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "Түр зуурын бага зэргийн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "Аянга цахилгаантай түр зуурын бага зэргийн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "Ширүүн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "Аянга цахилгаантай ширүүн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "Түр зуурын ширүүн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "Аянга цахилгаантай түр зуурын ширүүн нойтон цас"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "Цас"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "Аянга цахилгаантай цас"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "Түр зуурын цас"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "Аянга цахилгаантай түр зуурын цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "Бага зэргийн цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "Аянга цахилгаантай бага зэргийн цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "Түр зуурын бага зэргийн цас"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "Аянга цахилгаантай түр зуурын бага зэргийн цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "Их цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "Аянга цахилгаантай их цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "Түр зуурын их цас"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "Аянга цахилгаантай түр зуурын их цас"

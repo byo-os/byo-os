@@ -134,7 +134,12 @@ nobody else has to know what is usual where. In Rust, call `byo_kit::formats::ob
 `clock-weekday`, `clock-date` and `clock-seconds` in the domain `panel`.
 
 `language` there is a list, with the best first: `byo-settings write region language "pt-BR en"`. Without it, it is that of the system. Apps that use
-[`t`](../localization/LOCALIZATION.md) change at once. If the first one is written from right to left, `appearance` has `direction=rtl`.
+[`t`](../localization/LOCALIZATION.md) change at once. If the first one is written from right to left, `appearance` has `direction=rtl`, and `direction=vertical` for Mongolian in its own script (`mn-Mong`).
+The latter is a beta, so `vertical` in `region` can be `always`, to try it with any language, or `never`.
+
+Each text that the first language doesn't have is taken from the next one, until one is English. A language that isn't complete yet (`byo_kit::language::BETA`) gets one by itself, unless the list says
+which: `mn-Mong` is followed by Cyrillic Mongolian (`mn`) in Mongolia, and by Simplified Chinese otherwise. `mn-Mong-MN` and `mn-Mong-CN` say that without the region. In Settings, that is
+*Missing texts*.
 
 The logo at the start of the menu bar has the color of text. `byo-settings write panel logo color`
 gives it its own colors. `windows` has the
@@ -290,3 +295,9 @@ fields, lists and so on. Without it, that depends on the style: it is off with `
 always says how it is, so it has the flag, or it is off. ⌃F7 switches it. What controls do with keys is in
 [`CONTROLS.md`](../controls/CONTROLS.md#keys), and how Tab finds them in
 [`INPUT.md`](../../system/compositor/INPUT.md#controls).
+
+## Open
+
+- The styles of keyboard shortcuts are still `mac` and `pc`, in the setting `keys/style`, in `style` of `key-bindings` and in `keys` of `app.toml`. They should be named after
+  towns as well, `cupertino` and `redmond`, like the themes, the `lettering` of controllers and what Settings already shows. This waits until other large changes are on main, as it
+  touches many files. Settings that people have saved with the old words have to go on working.

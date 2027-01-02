@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "ᠠᠪᠴᠢᠭᠤᠯᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gz ᠪᠣᠯᠭᠠᠨ ᠠᠪᠴᠢᠭᠤᠯᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "ᠳᠠᠷᠤᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "ᠪᠦᠬᠦ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠬᠠᠭᠠᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "ᠬᠠᠭᠠᠭᠰᠠᠨ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "ᠵᠠᠮ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "ᠵᠦᠢᠯ᠎ᠢ ᠡᠨᠳᠡ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "ᠮᠣᠳᠣᠨ ᠪᠦᠲᠦᠴᠡ"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "ᠪᠠᠭᠠᠨ᠎ᠠ"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "ᠪᠠᠭᠴᠠᠯᠠᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "ᠨᠢᠭᠤᠭᠳᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠣᠴᠢᠬᠤ…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "ᠨᠡᠮᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠤᠰᠤ᠂ ᠹᠠᠢᠯ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "ᠡᠢᠮᠦ ᠵᠠᠮ᠎ᠲᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠦᠭᠡᠢ᠃"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠣᠴᠢᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} ᠪᠤᠶᠤ {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "ᠣᠴᠢᠬᠤ"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "byo-apps ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "ᠵᠠᠳᠠᠯᠬᠤ"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"

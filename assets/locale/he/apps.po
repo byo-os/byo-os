@@ -1227,8 +1227,8 @@ msgstr "שליטה במצביע ובמקלדת של המכשירים האחרי�
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "משטח מגע;עכבר;מצביע;מקלדת;מרחוק;שלט;שליטה;מצגת;עוצמה;touchpad"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "משטח מגע;עכבר;מצביע;מקלדת;מרחוק;שלט;שליטה;מצגת;עוצמה;בקר משחק;שלט משחק;ג׳ויסטיק;touchpad;gamepad;controller"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "יישום אינטרנט"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "מפעיל אתרי אינטרנט שהותקנו כיישומים"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "משטח מגע;עכבר;מצביע;מקלדת;מרחוק;שלט;שליטה;מצגת;עוצמה;touchpad"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "העדפות;חשבון;משפחה;אנשים;קבוצות;סנכרון;ערכת נושא;כהה;בהיר;הדגשה;ניגודיות;תנועה;מקלדת;קיצורי מקשים;תמונת רקע;dock;מצביע;רשת;bluetooth;צליל;סוללה;צילומי מסך"

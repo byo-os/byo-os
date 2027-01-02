@@ -298,7 +298,7 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
+                val("class", "w-36 shrink-0 grow"),
             ];
             page.put("text-field", "find", &props);
         });
@@ -1184,7 +1184,9 @@ fn week_frame(agenda: &Agenda) -> Part {
                 ];
                 page.put("view", "above", &props);
             });
-            let props = [val("class", "w-full flex-1 min-h-0"), val("events", "resize")];
+            // The days are next to each other above it as well.
+            let class = "w-full flex-1 min-h-0 flow-horizontal";
+            let props = [val("class", class), val("events", "resize")];
             page.put_with("scroll-view", "hours", &props, |page| {
                 let props = [
                     val("class", "relative w-full self-start shrink-0 flex flex-row"),

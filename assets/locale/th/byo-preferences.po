@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "ชุดสี"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "กำหนดเอง…"
@@ -307,6 +308,263 @@ msgstr "แสดงทั้งหมด"
 msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "มีให้ {count} รายการ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Left stick"
+msgstr "ก้านควบคุมซ้าย"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "ก้านควบคุมขวา"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "ปุ่มทิศทาง"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "กลับทิศก้านควบคุมซ้าย"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "กลับทิศก้านควบคุมขวา"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "อุปกรณ์ควบคุม"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "ปุ่มล่าง"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "ปุ่มขวา"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "ปุ่มซ้าย"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "ปุ่มบน"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "ปุ่มบัมเปอร์ซ้าย"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "ปุ่มบัมเปอร์ขวา"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "ปุ่มทริกเกอร์ซ้าย"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "ปุ่มทริกเกอร์ขวา"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "ปุ่มก้านควบคุมซ้าย"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "ปุ่มก้านควบคุมขวา"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "ปุ่มทิศทางขึ้น"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "ปุ่มทิศทางลง"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "ปุ่มทิศทางซ้าย"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "ปุ่มทิศทางขวา"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "เชื่อมต่อด้วยสายหรือในการตั้งค่าบลูทูธ"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "ไม่มีอุปกรณ์ควบคุม"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "ผู้เล่น {player} · {charge} กำลังชาร์จ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "ผู้เล่น {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "ผู้เล่น {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "การใช้งาน"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทาง และเลื่อนด้วยก้านควบคุมขวา"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "นำทางด้วยอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "ยืนยันด้วยปุ่มที่ปกติใช้กลับ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "สลับปุ่มยืนยันกับกลับ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "ย้ายตัวชี้"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "เหมือนกับปุ่มทิศทาง"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "ความเร็วของตัวชี้"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "ความเร็วในการเลื่อน"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "การสั่น"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "ระยะที่ต้องขยับก้านควบคุมก่อนที่จะตอบสนอง"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "เดดโซนของก้านควบคุม"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "เหมือนกับอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "ทั่วไป"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "ป้ายบนปุ่ม"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "สำหรับโทรศัพท์และหน้าจอสัมผัส"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "อุปกรณ์ควบคุมบนหน้าจอ"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "ในเกมที่รองรับอุปกรณ์ควบคุม หากไม่มีเครื่องใดเชื่อมต่ออยู่"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "นอกเกมด้วย"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "ตามที่เกมเลือก"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "ติดขอบจอ"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "แยก"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "ซ้อนบนเกม"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "ลอย"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "ตำแหน่ง"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "ความทึบแสง"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "แอปอื่น"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "สำหรับเกม Linux และ Windows ที่ไม่รู้จักอุปกรณ์ควบคุมบนหน้าจอ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "แป้นพิมพ์และเมาส์"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "ไม่ทำอะไร"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "ทำหน้าที่เป็น"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "ก้านควบคุม"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "ปุ่ม"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "กดปุ่มเพื่อดูว่าเป็นปุ่มใดและเลือกสิ่งที่ปุ่มนั้นทำ เมื่อเสร็จแล้วให้กด Start ค้างไว้"
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -736,12 +994,6 @@ msgstr "แถบงาน"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "ไอคอนบนเดสก์ท็อป"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "ตำแหน่ง"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2265,6 +2517,15 @@ msgid "cursor cursors"
 msgstr "เคอร์เซอร์ เมาส์ cursor"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "อุปกรณ์ควบคุม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "จอยเกม จอย เกมแพด จอยสติ๊ก คอนโทรลเลอร์ gamepad joystick xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "พิมพ์ ปริ้นท์ ปริ้นเตอร์ คิว งานพิมพ์ เครื่องสแกน"
@@ -3057,6 +3318,71 @@ msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape แป้นพิมพ์บนหน้าจอ แผง"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "จอยเกม เกมแพด ปุ่มทิศทาง ก้านควบคุม อนาล็อก คอนโซล gamepad d-pad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "อุปกรณ์ควบคุม จอย ปุ่ม a b กากบาท วงกลม ยืนยัน กลับ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "อุปกรณ์ควบคุม จอย เมาส์ ตัวชี้ เคอร์เซอร์ โฟกัส"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "การสั่นของอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "สั่น ระบบสัมผัส จอยสั่น rumble haptic"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "อุปกรณ์ควบคุม จอยดริฟต์ จอยไหล ก้านควบคุมเลื่อนเอง drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "ป้ายบนปุ่มของอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo เพลย์สเตชัน นินเทนโด"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "อุปกรณ์ควบคุมบนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "เสมือน เกมแพด จอยเกม จอยสติ๊ก สัมผัส เกม gamepad"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "ตำแหน่งอุปกรณ์ควบคุมบนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay floating"
+msgstr "ติดขอบจอ แยก แบ่ง ซ้อนทับ ลอย"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "อุปกรณ์ควบคุมในแอปอื่น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine แป้นพิมพ์ คีย์บอร์ด เมาส์"
+
+#: apps/preferences/src/pages.rs
 msgid "Input languages"
 msgstr "ภาษาสำหรับป้อนข้อมูล"
 
@@ -3268,6 +3594,26 @@ msgstr "12 ชั่วโมง รูปแบบนาฬิกา am pm"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "ภาษา แปล คำแปล locale"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "ข้อความที่ยังไม่ได้แปล"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "ภาษา คำแปล ไม่ครบ สำรอง"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "เค้าโครงแนวตั้ง (เบต้า)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "มองโกเลีย คอลัมน์ ทิศทาง"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -4103,11 +4449,6 @@ msgid "Dictation key"
 msgstr "ปุ่มป้อนตามคำบอก"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "การสั่น"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "บนอุปกรณ์ที่สั่นได้"
 
@@ -4122,16 +4463,6 @@ msgstr "มือซ้าย"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "มือขวา"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "แยก"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "ลอย"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4209,10 +4540,6 @@ msgstr "การพิมพ์ด้วย 9 ปุ่ม"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "กดปุ่มลูกโลกเพื่อสลับแป้นพิมพ์"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "สำหรับโทรศัพท์และหน้าจอสัมผัส"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4347,10 +4674,6 @@ msgstr "แป้นพิมพ์คอมพิวเตอร์สำหร
 msgctxt "computer"
 msgid "Desktop"
 msgstr "คอมพิวเตอร์ตั้งโต๊ะ"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "ติดขอบจอ"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -4996,6 +5319,14 @@ msgid "Add language"
 msgstr "เพิ่มภาษา"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (เบต้า)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "อัตโนมัติ ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "วันที่และเวลา"
 
@@ -5053,12 +5384,20 @@ msgid "Same as system ({language})"
 msgstr "เหมือนกับระบบ ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "การเปลี่ยนแปลงจะมีผลเมื่อคุณเข้าสู่ระบบครั้งถัดไป"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "คำแปลยังไม่ครบถ้วนและยังไม่ได้ตรวจโดยผู้ที่อ่านภาษานี้ ข้อความอื่นๆ จะแสดงเป็นภาษานี้"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "สำหรับภาษาที่เขียนจากบนลงล่าง เช่น ภาษามองโกเลีย แอปบางแอปยังไม่พร้อมใช้งาน"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "ตามภาษา"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "การเปลี่ยนแปลงจะมีผลเมื่อคุณเข้าสู่ระบบครั้งถัดไป"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5515,6 +5854,10 @@ msgid "Clock"
 msgstr "นาฬิกา"
 
 #: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "เค้าโครงแนวตั้ง"
+
+#: apps/preferences/src/undo.rs
 msgid "Short Dates"
 msgstr "วันที่แบบสั้น"
 
@@ -5542,6 +5885,58 @@ msgstr "วันแรกของสัปดาห์"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "แท็บ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "ตำแหน่งอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "ขนาดอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "ความทึบแสงของอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "ป้ายบนปุ่ม"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "เดดโซนของก้านควบคุม"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "ปุ่มยืนยัน"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "การนำทางด้วยอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "การสั่นของอุปกรณ์ควบคุม"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "ความเร็วในการเลื่อน"
+
+#: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "ก้านควบคุมซ้าย"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "ความเร็วของตัวชี้"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "อุปกรณ์ควบคุมในแอปอื่น"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "ปุ่มของอุปกรณ์ควบคุม"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"
@@ -6099,6 +6494,13 @@ msgstr "ข้อความจะถูกส่งเฉพาะเมื่
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "อนุญาตให้รับข้อความ"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทางหรือก้านควบคุมซ้าย และเลื่อนด้วยก้านควบคุมขวา"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "ติดขอบจอ แยก แบ่ง ซ้อนทับ"
 
 #~ msgid "Power"
 #~ msgstr "พลังงาน"

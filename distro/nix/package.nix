@@ -63,7 +63,7 @@ let
         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
         SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
         outputHashMode = "recursive";
-        outputHash = "sha256-J7Ta2qyOR7fpOmQplvv3ufWuEfPCSAmsTRrxHB9aobw=";
+        outputHash = "sha256-Chs0Fvu0hjhCX8gsUIVv9EfG68RqzDFrf0xyFf0I1Jk=";
       }
       ''
         cp ${../../assets/fonts/fetch-tuned.sh} fetch-tuned.sh

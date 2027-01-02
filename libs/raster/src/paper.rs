@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::{Arc, Mutex};
 
-use glam::{Vec3, Vec4};
+use glam::{IVec2, Vec3, Vec4};
 
 use crate::color::{decode, encode, from_srgb, to_srgb};
 use crate::ink::Inks;
@@ -15,7 +15,7 @@ use crate::order::{self, Dither};
 use crate::palette::{self, Nearest, Palette};
 use crate::photo::Photo;
 use crate::pixmap::Pixmap;
-use crate::region::IRect;
+use crate::region::{IRect, Region};
 use crate::tidy::{even, is_other_hue, mixes};
 
 /// Which colors a screen has
@@ -160,8 +160,73 @@ pub struct Paper {
 pub struct Area {
     pub rect: IRect,
     pub dither: Dither,
+    /// Where the first dot of the pattern is, which moves with what is scrolled
+    pub by: IVec2,
     /// A photo that is there, where nothing else is in front of it
     pub photo: Option<Arc<Photo>>,
+}
+
+impl Area {
+    /// What is outside of all others
+    const NONE: Self = Self {
+        rect: IRect::EMPTY,
+        dither: Dither::Even,
+        by: IVec2::ZERO,
+        photo: None,
+    };
+
+    /// Whether the same colors become the same dots in both, if this one is `by` away from the other one
+    fn is_like(&self, old: &Self, by: IVec2) -> bool {
+        let side = order::side(self.dither);
+        let away = self.by - old.by - by;
+        self.dither == old.dither
+            && away.x % side == 0
+            && away.y % side == 0
+            && match (&self.photo, &old.photo) {
+                (Some(new), Some(old)) => new.is_like(old, by),
+                (None, None) => true,
+                _ => false,
+            }
+    }
+}
+
+/// The part of `to` in which all dots are those that were `by` away from there, if the colors are. Later areas are in front.
+pub fn still_dotted(old: &[Area], new: &[Area], to: &Region, by: IVec2) -> Region {
+    /// With more, it takes longer to find out than to make the dots again.
+    const MOST_PARTS: usize = 64;
+    let mut right = Region::default();
+    let behind = [(Area::NONE, None)];
+    let all = |areas: &[Area], by: IVec2| -> Vec<(Area, Option<IRect>)> {
+        let areas = areas.iter().rev();
+        let areas = areas.map(|a| (a.clone(), Some(a.rect.shifted(by))));
+        areas.chain(behind.clone()).collect()
+    };
+    let (new, old) = (all(new, IVec2::ZERO), all(old, by));
+    let mut open = to.clone();
+    for (area, rect) in &new {
+        let mut here = open.clone();
+        if let Some(rect) = rect {
+            here = open.cut(rect);
+            open.remove(rect);
+        }
+        for (before, rect) in &old {
+            if here.is_empty() {
+                break;
+            }
+            let mut both = here.clone();
+            if let Some(rect) = rect {
+                both = here.cut(rect);
+                here.remove(rect);
+            }
+            if area.is_like(before, by) {
+                right.add_all(&both);
+            }
+        }
+        if open.is_empty() || open.rects().len() + right.rects().len() > MOST_PARTS {
+            break;
+        }
+    }
+    right
 }
 
 /// How the color of the last pixel is made, as most are like the one before
@@ -288,14 +353,16 @@ impl Paper {
     }
 
     fn band(&self, from: &Pixmap, to: &mut Pixmap, band: IRect, area: Option<&Area>) -> IRect {
-        let dither = area.map_or(Dither::Even, |a| a.dither);
+        let (dither, by) = area.map_or((Dither::Even, IVec2::ZERO), |a| (a.dither, a.by));
         let photo = area.and_then(|a| a.photo.as_deref());
         let mut changed = IRect::EMPTY;
         // Most are like the one before.
         let (mut last, mut made) = (None, Made::Gray(0));
         let mut tile = Vec::new();
         for y in band.y0..band.y1 {
-            let order = order::row(dither, y);
+            let order = order::row(dither, y - by.y);
+            // Where its first pixel is in the order
+            let begin = (band.x0 - by.x).rem_euclid(order.len() as i32) as usize;
             let columns = band.x0 as usize..band.x1 as usize;
             let source = &from.row(y as u32)[columns.clone()];
             let row = &mut to.row_mut(y as u32)[columns.clone()];
@@ -311,7 +378,7 @@ impl Paper {
             let mut start = 0;
             // Each block ends where the order begins again.
             while start < source.len() {
-                let first = (columns.start + start) % order.len();
+                let first = (begin + start) % order.len();
                 let end = (start + order.len() - first).min(source.len());
                 let (new, old) = (&source[start..end], &mut row[start..end]);
                 if own.is_none() && new.iter().fold(0, |all, p| all | (p ^ new[0])) == 0 {

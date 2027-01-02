@@ -233,6 +233,8 @@ fn bar(app: &App) -> Vec<Part> {
                 // Next to it, there is hardly any space in the simple one.
                 class(match mode {
                     _ if device::is_phone("w") => "w-36",
+                    // As in German, and in most languages
+                    Mode::Regular if mode.label().chars().count() > 5 => "w-28",
                     Mode::Regular => "w-[88px]",
                     Mode::Scientific => "w-28",
                     Mode::Programmer => "w-36",

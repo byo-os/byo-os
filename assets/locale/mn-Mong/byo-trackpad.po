@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "ᠲᠧᠺᠰᠲ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "ᠤᠳᠠᠭᠠᠨ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "ᠬᠤᠷᠳᠤᠨ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠭᠡᠢ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠤᠳᠤᠷᠢᠳᠬᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "ᠤᠳᠠᠭᠠᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠭᠠᠷ᠎ᠢᠶᠠᠷ ᠪᠤᠶᠤ ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "ᠵᠡᠭᠦᠨ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "ᠳᠣᠷᠣᠭᠰᠢ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠤᠶᠤ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "《{device}》 ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "《{device}》 ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠡᠭᠦᠨ᠎ᠢ ᠤᠳᠤᠷᠢᠳᠬᠤ᠎ᠶᠢ ᠲᠡᠨᠳᠡᠬᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠤᠳᠤᠷᠢᠳᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"

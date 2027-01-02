@@ -16,11 +16,12 @@ pub mod shadow;
 pub mod skins;
 pub mod tailwind;
 pub mod theme;
+mod vertical;
 
 use bevy::camera::RenderTarget;
 use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
-use bevy::text::LineHeight;
+use bevy::text::{LineHeight, Writing};
 use bevy::ui::{InlineDirection, ScrollPosition};
 use byo::protocol::EventKind;
 
@@ -63,6 +64,10 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
         around: props.around,
         ..ViewFields::default()
     };
+    let is_turned = props.around.is_turned();
+    if is_turned {
+        r.safe = r.safe.turned();
+    }
     if let Some(ref class) = props.class {
         tailwind::apply_classes(&mut r, class);
     }
@@ -123,6 +128,7 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
         mirror,
         bubble,
         film,
+        cross,
         ripple,
         glass,
         glass_tint,
@@ -159,7 +165,10 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
         tw_ring,
         tw_ring_color,
     );
+    // Everything is turned afterwards, other than with `writing-mode` alone.
+    let is_written = !is_turned && props.around.writing().is_vertical();
     let (start, end) = match props.around.is_rtl() {
+        _ if is_written => (&mut r.top, &mut r.bottom),
         true => (&mut r.right, &mut r.left),
         false => (&mut r.left, &mut r.right),
     };
@@ -170,10 +179,28 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
     }
     if let Some(ByoVal(far)) = props.translate_start {
         let sign = if props.around.is_rtl() { -1.0 } else { 1.0 };
-        r.translate_x = Some(ByoVal(tailwind::negate_val(far, sign)));
+        let shift = Some(ByoVal(tailwind::negate_val(far, sign)));
+        *if is_written {
+            &mut r.translate_y
+        } else {
+            &mut r.translate_x
+        } = shift;
     }
     if props.hidden {
         r.hidden = true;
+    }
+    if is_turned {
+        r.safe = props.safe;
+    }
+    if let Some(part) = props.around.turned() {
+        vertical::turn(&mut r, part);
+    }
+    if is_written {
+        vertical::turn_rows(&mut r);
+    }
+    if r.cross.is_some_and(|part| part > 0.0) {
+        // Bevy would draw a box.
+        r.cross_color = r.background_color.take().map(|c| c.0);
     }
     if r.is_below_bar {
         begin_below_bar(&mut r);
@@ -535,6 +562,9 @@ fn with_classes(resolved: &ViewFields, classes: &str) -> ViewFields {
         ..ViewFields::default()
     };
     tailwind::apply_classes(&mut other, classes);
+    if let Some(part) = resolved.around.turned() {
+        vertical::turn(&mut other, part);
+    }
     let mut r = resolved.clone();
     macro_rules! merge {
         ($($field:ident),* $(,)?) => {
@@ -611,7 +641,7 @@ fn style_node(
 ) {
     let flat = theme::current().is_flat().then(|| flattened(r));
     let r = flat.as_ref().unwrap_or(r);
-    let config = build_transition_config(
+    let mut config = build_transition_config(
         &r.transition,
         &r.tw_transition_property,
         r.tw_transition_duration,
@@ -619,6 +649,9 @@ fn style_node(
         r.tw_transition_delay,
         r.around.is_rtl(),
     );
+    if let Some(part) = r.around.turned() {
+        vertical::turn_transitions(&mut config, part);
+    }
     active.set_targets(&config, node_values(r), |prop, value, values| {
         visible_value(prop, value, values, computed)
     });
@@ -641,13 +674,15 @@ fn style_node(
     style.effects.clip_corners = r.clip_corners == Some(true);
     style.effects.backdrop_invert = r.backdrop_invert == Some(true);
     style.effects.emerge_flat = r.emerge_flat == Some(true);
+    style.effects.cross = r.cross.unwrap_or_default().clamp(0.0, 1.0);
+    style.effects.cross_color = r.cross_color.unwrap_or(Color::NONE);
     style.effects.glass = pane(r);
     let outlines = r.outline.as_deref().map(shadow::parse_outline);
     style.effects.outlines = outlines.unwrap_or_default();
     let d = Node::default();
     let mut node = Node::clone(&style.node);
     node.display = r.display.as_ref().map_or(d.display, |v| v.to_bevy());
-    node.direction = if r.around.is_rtl() {
+    node.direction = if r.around.is_from_right() {
         InlineDirection::Rtl
     } else {
         InlineDirection::Ltr
@@ -991,6 +1026,10 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
     if props.text_align.is_some() {
         r.text_align = props.text_align.clone();
     }
+    r.writing_mode = props.writing_mode.clone().or(r.writing_mode);
+    if r.writing_mode.is_none() {
+        r.writing_mode = Some(props.around.writing().into());
+    }
     if props.white_space.is_some() {
         r.white_space = props.white_space.clone();
     }
@@ -1109,6 +1148,7 @@ fn text_style(
 fn place_text(
     props: &TextProps,
     is_cut: bool,
+    writing: Writing,
     node: &mut Mut<Node>,
     transform: &mut Mut<UiTransform>,
 ) {
@@ -1117,6 +1157,11 @@ fn place_text(
         ..default()
     };
     tailwind::apply_classes(&mut r, props.class.as_deref().unwrap_or_default());
+    // What is in a text isn't laid out here.
+    use vertical::Part;
+    if let Some(Part::All | Part::Outside) = props.around.turned() {
+        vertical::turn(&mut r, Part::All);
+    }
     let d = Node::default();
     let val = |v: &Option<ByoVal>, default: Val| v.as_ref().map_or(default, |v| v.0);
     // Less than its words need is fine then.
@@ -1124,10 +1169,23 @@ fn place_text(
         true => (Val::ZERO, Val::Percent(100.0)),
         false => (d.min_width, d.max_width),
     };
+    // The height of a text is what its lines need. If they are vertical, that is so for its width, and the height says how
+    // long they are.
+    let (wide, high) = match writing.is_vertical() {
+        true => ((d.min_width, d.max_width), (min, max)),
+        false => ((min, max), (d.min_height, d.max_height)),
+    };
+    let higher = |v: &Option<ByoVal>, default: Val| match writing.is_vertical() {
+        true => val(v, default),
+        false => default,
+    };
     let new = Node {
         width: val(&r.width, d.width),
-        min_width: val(&r.min_width, min),
-        max_width: val(&r.max_width, max),
+        min_width: val(&r.min_width, wide.0),
+        max_width: val(&r.max_width, wide.1),
+        height: higher(&r.height, d.height),
+        min_height: higher(&r.min_height, high.0),
+        max_height: higher(&r.max_height, high.1),
         flex_basis: val(&r.flex_basis, d.flex_basis),
         flex_grow: r.flex_grow.unwrap_or(d.flex_grow),
         flex_shrink: r.flex_shrink.unwrap_or(d.flex_shrink),
@@ -1223,9 +1281,15 @@ pub fn reconcile_text(
                     .remove::<bevy::ui::widget::TextShadow>(),
             ),
         }
+        // Nothing, or only numbers, can't say where it begins, so that is as in the rest of the layout.
+        let has_letters = || {
+            let content = resolved.content.as_deref().unwrap_or_default();
+            content.chars().any(char::is_alphabetic)
+        };
         let justify = resolved
             .text_align
             .as_ref()
+            .filter(|a| !matches!(a, ByoTextAlign::Start) || has_letters())
             // Without this, a time or an untranslated word would be at the other side than the rest.
             .map_or(
                 if props.around.is_rtl() {
@@ -1239,11 +1303,19 @@ pub fn reconcile_text(
             .white_space
             .as_ref()
             .map_or(LineBreak::default(), |w| w.to_bevy());
-        if (layout.justify, layout.linebreak) != (justify, linebreak) {
-            (layout.justify, layout.linebreak) = (justify, linebreak);
+        let writing = resolved.writing_mode.as_ref();
+        let writing = writing.map_or(Writing::default(), |w| w.to_bevy());
+        let new = TextLayout {
+            writing,
+            combine_digits: resolved.combine_digits,
+            ..TextLayout::new(justify, linebreak)
+        };
+        let of = |l: &TextLayout| (l.justify, l.linebreak, l.writing, l.combine_digits);
+        if of(&layout) != of(&new) {
+            *layout = new;
         }
 
-        place_text(props, resolved.is_cut, &mut node, &mut transform);
+        place_text(props, resolved.is_cut, writing, &mut node, &mut transform);
         match (resolved.is_cut, was_cut) {
             (true, false) => drop(commands.entity(entity).insert(Cut)),
             (false, true) => drop(commands.entity(entity).remove::<(Cut, Dots)>()),

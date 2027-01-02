@@ -1,0 +1,391 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "Шинэ харилцан яриа…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "Файл хавсаргах…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "Сүүлийн мессежийг засах"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "Харилцан яриа"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "Дэлгэрэнгүйг харуулах"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "Дараагийн харилцан яриа"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "Өмнөх харилцан яриа"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "Төгсгөл рүү гүйлгэх"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "Чат"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "Шинэ харилцан яриа"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} гишүүн"
+msgstr[1] "{count} гишүүн"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "Харилцан яриа алга"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” гэсэн хайлтад илэрц алга"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "Ноорог: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "Та"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "Мессеж энэ бүлгийн бүх хүнд очно."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "{person} гэдэг хүнтэй мэндчилнэ үү."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "Мессеж алга"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "Мессежийн үйлчилгээ ажиллаагүй тул мессежийг харуулах боломжгүй."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "Боломжгүй"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "Харилцан яриа сонгоогүй"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "Хүмүүс болон бүлгүүд рүүгээ бичнэ үү."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "Хүн нэмэх…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "Мессеж бичихийн тулд хүн нэмнэ үү."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "Шинэ"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "Мессежийг устгасан"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "Мессежийг харуулах боломжгүй"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "Зассан"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "Илгээж байна…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "Хадгалаагүй"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "Энэ төхөөрөмж дээр алга"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} шинэ мессеж"
+msgstr[1] "{count} шинэ мессеж"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "Та энэ бүлэгт байхаа больсон."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "{person} гэдэг хүнд цаашид бичих боломжгүй."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "Мессежийг засах"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "Хариулах: {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "Мессеж бичих: {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "Файл хавсаргах"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "Хариу үйлдэл"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "Хэнд илгээх"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "Хүн алга"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "Эхлүүлэх"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "Жагсаалтын дээд талд байлгана"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "Үүний мэдэгдлийг унтраана"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "Гишүүд"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "Бүлгийг тохиргоонд харуулах"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "Тохиргоонд харуулах"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "Зураг ба файл"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "Одоогоор алга"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "Мессежийг өөрчилж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "Мессежийг илгээж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "Хавтсыг илгээхийн тулд шахна уу."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "Нэг мессежид 20 хүртэл файл хавсаргаж болно."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "Заримыг нь хавсаргаж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "Зүйлийг нээж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "Файлуудыг нээж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "“Төхөөрөмж” аппыг нээж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "Файлыг хадгалж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "Хариулах"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "Хариу үйлдэл нэмэх…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "Дахин илгээх"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Энэ бүлгийн бүх хүний төхөөрөмжөөс мөн устгахыг хүснэ. Хэн нэгэн аль хэдийн уншсан байж магадгүй. Энэ үйлдлийг буцаах боломжгүй."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Нөгөө хүний төхөөрөмжөөс мөн устгахыг хүснэ. Аль хэдийн уншсан байж магадгүй. Энэ үйлдлийг буцаах боломжгүй."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "Энэ мессежийг устгах уу?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "Хариу үйлдлийг нэмж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "Харилцан яриаг өөрчилж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "Мессежийг устгаж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "Дууг нээх"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "Уншсан гэж тэмдэглэх"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "Үүний үйлчилгээ хариу өгөхгүй байна."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "Зургийг буулгаж чадсангүй"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "Хадгалж чадсангүй: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "Та: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} болон өөр {count} хүн"
+msgstr[1] "{first}, {second} болон өөр {count} хүн"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} бичиж байна…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} бичиж байна…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "Бусад төхөөрөмжийг хүлээж байна"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "Хүлээж байна: {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "Илгээсэн"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "Хүргээгүй: {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "Хүргээгүй"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "Уншсан"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "Уншсан: {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "Хүргэсэн"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "Уншсан тухай мэдэгдэл илгээх"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "Үүнийг унтраавал та бусдын уншсан эсэхийг харахгүй"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "Таныг бичиж байгааг бусдад харуулах"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "Үүнийг унтраавал та бусад хүн бичиж байгааг харахгүй"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "Мэдэгдэл харуулах"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "Зургийг автоматаар хадгалах"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "Тус бүр 20 МБ хүртэл"

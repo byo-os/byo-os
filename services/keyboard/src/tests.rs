@@ -1264,3 +1264,46 @@ fn a_busy_field_does_not_undo_letters() {
     }
     assert!(t.service.offered_texts().iter().any(|w| w == "hell"));
 }
+
+#[test]
+fn typing_with_a_controller() {
+    let mut t = start();
+    t.send("+appearance settings:look color-scheme=dark");
+    t.send("!resize 0 screen width=1280 height=800");
+    t.focus("directional");
+    lacks(&t.wait(300), "view key-");
+    let out = t.focus("directional entered");
+    has(&out, "@keyboard screen-keys steered");
+    has(&out, "skin-controller-focus");
+    t.say("x");
+    let mut press = |key: &str| {
+        let mut out = String::new();
+        for kind in ["keydown", "keyup"] {
+            out += &t.send(&format!(
+                "!{kind} 0 screen-ime key={key} code={key} keyboard=pads:keys directional seat=c:s"
+            ));
+        }
+        has(&out, "handled=true");
+        typed(&out)
+    };
+    assert_eq!(press("Enter"), "g");
+    press("ArrowRight");
+    assert_eq!(press("Enter"), "h");
+    press("ArrowUp");
+    assert_eq!(press("Enter"), "y");
+    press("ArrowDown");
+    assert_eq!(press("Enter"), "h");
+    assert_eq!(press("GamepadWest"), "<Backspace>");
+    assert_eq!(press("GamepadNorth"), " ");
+    press("GamepadLeftTrigger2");
+    assert_eq!(press("Enter"), "H");
+    assert_eq!(press("GamepadLeftTrigger"), "<ArrowLeft>");
+    // From one end of a row to the other
+    for _ in 0..6 {
+        press("ArrowLeft");
+    }
+    press("ArrowRight");
+    assert_eq!(press("Enter"), "a");
+    let out = t.focus("directional");
+    has(&out, "@keyboard screen-keys ~steered");
+}

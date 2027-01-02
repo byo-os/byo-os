@@ -76,11 +76,15 @@ struct Form {
     /// The part of a stepper that is held, and for whom
     held: Option<(String, Option<Prop>)>,
     has_focus: bool,
+    /// It was reached with a controller, and the compositor shows that around it.
+    is_directed: bool,
     /// Where the light of a bar without a value is
     is_at_end: bool,
     /// It is made in the other way that a theme can want: tabs that stick out of the page, and a stepper with its
     /// buttons above each other.
     is_themed: bool,
+    /// Tabs are as wide as their page in the theme.
+    is_wide: bool,
     /// What switches are in the theme
     switch_look: SwitchLook,
     /// Such a switch is held now.
@@ -105,6 +109,8 @@ pub struct Forms {
     prefixes: HashMap<String, String>,
     /// Those that the theme wants to be made in another way
     themed: HashSet<&'static str>,
+    /// All tabs are as wide as their pages.
+    wide_tabs: bool,
     switch_look: SwitchLook,
     /// See [`Form::block`]
     block: Option<f64>,
@@ -239,7 +245,7 @@ impl Form {
 
     /// What shows that it has the focus
     fn ring(&self) -> &'static str {
-        match self.has_focus && !self.is("disabled") {
+        match self.has_focus && !self.is_directed && !self.is("disabled") {
             true => "skin-focus-ring",
             false => "",
         }
@@ -362,6 +368,7 @@ impl Form {
             value: self.is_on().to_string(),
             hover: self.hover.clone(),
             has_focus: self.has_focus,
+            is_directed: self.is_directed,
             ..Form::default()
         };
         pair.draw(em)
@@ -522,7 +529,8 @@ impl Form {
         // With `flex-1`, all are as wide as each other, but what is around them is only made as wide
         // as their paddings if it isn't told how wide to be.
         let is_wide = |c: &str| c == "flex-1" || (c.starts_with("w-") && c != "w-auto");
-        let grow = match self.get("class").split_whitespace().any(is_wide) {
+        let is_told = self.fills() || self.get("class").split_whitespace().any(is_wide);
+        let grow = match is_told {
             true => "flex-1",
             false => "flex-auto",
         };
@@ -576,12 +584,18 @@ impl Form {
                 "flex flex-col-reverse",
                 "order-1 w-full flex-row shrink-0 ps-[2px] pe-2 -mb-[2px]",
             ),
+            false if self.fills() => ("flex flex-col", "w-full flex-row shrink-0 pb-3"),
             false => (
                 "flex flex-col",
                 "w-full flex-row justify-center shrink-0 pb-3",
             ),
         };
         [format!("{root} {}", self.get("class")), top.to_owned()]
+    }
+
+    /// Whether the row of tabs takes all the space above the page. A menu in its place doesn't.
+    pub(super) fn fills(&self) -> bool {
+        self.is_wide && !self.is_themed && !self.is_menu && self.kind == "tabs"
     }
 
     /// All pages exist, so that they are as they were when someone comes back.
@@ -600,6 +614,7 @@ impl Form {
         match self.is_themed {
             _ if self.is_menu => self.draw_menu(em, ""),
             true => self.draw_folders(em),
+            false if self.fills() => self.draw_segments(em, "bar", "w-full"),
             false => self.draw_segments(em, "bar", "max-w-full"),
         }
     }
@@ -1036,8 +1051,10 @@ impl Forms {
                 hover: None,
                 held: None,
                 has_focus: false,
+                is_directed: false,
                 is_at_end: false,
                 is_themed: false,
+                is_wide: false,
                 switch_look: self.switch_look,
                 is_pressed: false,
                 block: None,
@@ -1050,6 +1067,7 @@ impl Forms {
         });
         form.block = self.block;
         form.is_themed = self.themed.contains(form.kind.as_str());
+        form.is_wide = self.wide_tabs;
         form.switch_look = self.switch_look;
         if !form.props.is_empty() {
             swept = form.sweeps();
@@ -1089,6 +1107,20 @@ impl Forms {
         frame(out, |em| {
             for form in forms {
                 form.is_themed = is_themed;
+                form.draw_differently(em)?;
+            }
+            Ok(())
+        })
+    }
+
+    pub fn set_wide_tabs(&mut self, out: Out, is_wide: bool) -> io::Result<()> {
+        if std::mem::replace(&mut self.wide_tabs, is_wide) == is_wide {
+            return Ok(());
+        }
+        let forms = self.forms.values_mut().filter(|f| f.kind == "tabs");
+        frame(out, |em| {
+            for form in forms {
+                form.is_wide = is_wide;
                 form.draw_differently(em)?;
             }
             Ok(())
@@ -1229,7 +1261,10 @@ impl Forms {
                 }
                 form.is_pressed = false;
             }
-            ("focus" | "blur", _) => form.has_focus = kind == "focus",
+            ("focus" | "blur", _) => {
+                form.has_focus = kind == "focus";
+                form.is_directed = byo_kit::props::has(props, "directional");
+            }
             ("press" | "change", "root" | "bar") if form.native.is_some() => {
                 value = form.wanted(props)
             }
@@ -1306,6 +1341,7 @@ impl Forms {
                 };
                 match form.kind.as_str() {
                     // On is the first one.
+                    "switch" if step != 0 && has("directional") => return Ok(false),
                     "switch" if step != 0 && form.is_pair() => value = Some((step < 0).to_string()),
                     "switch" if matches!(key, " " | "Enter") => {
                         value = Some((!form.is_on()).to_string());

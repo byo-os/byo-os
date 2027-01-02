@@ -23,6 +23,13 @@ const SIZES: (f32, f32) = (0.5, 3.0);
 /// one couldn't get back to the settings.
 const LEAST: Vec2 = Vec2::new(800.0, 500.0);
 
+/// With larger pixels, everything is a bit smaller if there would be less space than this, in logical pixels.
+const ROOM: Vec2 = Vec2::new(1280.0, 720.0);
+
+/// But not smaller than this, as letters need some pixels to be read, and this in steps of the slider in the settings
+const LEAST_BASE: f32 = 0.75;
+const BASE_STEPS: f32 = 20.0;
+
 /// The most pixels to draw before the last pass. Each takes 12 bytes, or 20 with HDR, so these are
 /// 400 MB. A display in 5K at 1.5 needs 26 million.
 pub const MOST_PIXELS: f32 = 33_554_432.0;
@@ -73,6 +80,23 @@ impl Default for Scale {
 /// The next whole scale. Programs that draw by themselves only hear of these.
 pub fn whole(scale: f32) -> f32 {
     (scale - CLOSE).ceil().max(1.0)
+}
+
+/// The scale that a screen wants if each pixel that is drawn is `zoom` of its own in each direction. `own` is what it wants without
+/// that, and `pixels` are those that are drawn.
+pub fn base(own: f32, zoom: f32, pixels: UVec2) -> f32 {
+    let same_size = own / zoom;
+    if zoom <= 2.0 || same_size >= 1.0 {
+        // One chooses 2 to see pixels, and there is still enough space on most screens.
+        return same_size.max(1.0);
+    }
+    // A screen can also be on its side.
+    let pixels = pixels.as_vec2();
+    let sides = Vec2::new(pixels.max_element(), pixels.min_element());
+    let fits = (sides / ROOM).min_element();
+    let fits = ((fits + CLOSE / 10.0) * BASE_STEPS).floor() / BASE_STEPS;
+    // Nothing has to be smaller than it is without larger pixels.
+    fits.clamp(LEAST_BASE.max(same_size), 1.0)
 }
 
 impl DisplaySettingsProps {
@@ -254,6 +278,30 @@ mod tests {
         ] {
             assert_eq!(whole(scale), next, "{scale}");
         }
+    }
+
+    #[test]
+    fn smaller_with_large_pixels() {
+        let base = |own: f32, zoom: f32, width: f32, height: f32| {
+            let pixels = (Vec2::new(width, height) / zoom).ceil().as_uvec2();
+            super::base(own, zoom, pixels)
+        };
+        // Without larger pixels, and with 2, it is as it was.
+        assert_eq!(base(2.0, 1.0, 3024.0, 1964.0), 2.0);
+        assert_eq!(base(2.0, 2.0, 3024.0, 1964.0), 1.0);
+        assert_eq!(base(1.0, 2.0, 1920.0, 1080.0), 1.0);
+        // There is still enough space.
+        assert_eq!(base(2.0, 3.0, 3840.0, 2160.0), 1.0);
+        assert_eq!(base(2.0, 3.0, 5120.0, 2880.0), 1.0);
+        // There isn't.
+        assert_eq!(base(2.0, 3.0, 3456.0, 2234.0), 0.9);
+        assert_eq!(base(2.0, 3.0, 3024.0, 1964.0), 0.75);
+        assert_eq!(base(2.0, 4.0, 3840.0, 2160.0), 0.75);
+        assert_eq!(base(1.0, 4.0, 1920.0, 1080.0), 0.75);
+        // On its side
+        assert_eq!(base(2.0, 3.0, 2234.0, 3456.0), 0.9);
+        // A phone has few, but nothing is larger on it than before.
+        assert_eq!(base(3.0, 3.0, 1170.0, 2532.0), 1.0);
     }
 
     #[test]

@@ -618,6 +618,14 @@ msgid "Justify text"
 msgstr ""
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr ""
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr ""
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr ""
 

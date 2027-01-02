@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "Энэ нь таны системийн нэг хэсэг."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "Үүнийг суулгаагүй байна."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "Үүнийг танигдсан багц удирдагчаар суулгаагүй байна."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "Энэ нь өөр программд шаардлагатай: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "Энэ тушаалыг терминалд ажиллуулна уу: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Өөр {count}"
+msgstr[1] "Өөр {count}"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "Багц удирдагч олдсонгүй."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "Хасаж байна…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "Энэ компьютерт тохирох хувилбар алга."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "{app} үүнийг дараах зорилгоор ашигладаг: {purpose}. Та хүссэн үедээ дахин суулгаж болно."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "Үүнтэй хамт мөн хасагдана: {name}."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "Хамт суулгасан багцуудыг хасахгүй."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” гэснийг хасах уу?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "Энэ нь эндээс суулгах боломжтой бүрэлдэхүүн хэсэг биш тул буцааж эндээс авах боломжгүй."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "“{name}” бүрэлдэхүүн хэсгийг суулгаж чадсангүй"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "“{name}” бүрэлдэхүүн хэсгийг хасаж чадсангүй"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "Одоогийн суулгалт дуустал хүлээнэ үү."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "Хасаж байна: {name}"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "Үүнийг ашигладаг программ ажиллаагүй байна."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "Өөр программд шаардлагатай эсэхийг шалгаж чадсангүй: {manager} хариу өгөхгүй байна."

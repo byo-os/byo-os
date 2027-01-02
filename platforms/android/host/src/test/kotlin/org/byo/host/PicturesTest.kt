@@ -131,7 +131,7 @@ class PicturesTest {
         val made = Made(411, 891)
         val options = "options" to "a=One\nb=Two\nc=Three"
         // The bar is higher than what is in it, as on a phone, where it goes on below the clock.
-        made.widget("toolbar", listOf(0, 0, 411, 110), "title" to "Controls", "back" to "").let { bar ->
+        made.widget("toolbar", listOf(0, 0, 411, 110), "title" to "Controls", "back" to "Back").let { bar ->
             val row = made.nothing(listOf(148, 0, 251, 56), bar)
             made.widget("button", listOf(211, 8, 40, 40), "toolbar" to "", "icon" to "sf:magnifyingglass", "label" to "Find", parent = row)
         }
@@ -187,5 +187,31 @@ class PicturesTest {
         show("bar", false, controls())
         val room = said.told.map { it.toString() }.last { "\"room\",\"node\":3," in it }
         assertTrue(room, JSONObject(room).getDouble("start") > 40 + 60)
+    }
+
+    @Test
+    fun fromRightToLeft() {
+        val made = Made(411, 891)
+        val rtl = "rtl" to "true"
+        made.widget("toolbar", listOf(0, 0, 411, 56), "title" to "Title", "back" to "Back", rtl).let { bar ->
+            val row = made.nothing(listOf(12, 0, 251, 56), bar)
+            made.widget("button", listOf(0, 8, 40, 40), "toolbar" to "", "icon" to "sf:magnifyingglass", "label" to "Find", rtl, parent = row)
+        }
+        made.widget("checkbox", listOf(200, 70, 191, 40), "label" to "Lines", rtl)
+        val item = made.widget("source-item", listOf(20, 120, 371, 48), "label" to "Inbox", "icon" to "sf:tray", "selected" to "", rtl)
+        made.nothing(listOf(331, 12, 24, 24), item, mapOf("slot" to "start"))
+        made.nothing(listOf(16, 4, 303, 40), item, mapOf("slot" to "label"))
+        made.widget(
+            "tab-bar", listOf(0, 827, 411, 64), "options" to "a=One\nb=Two\nc=Three", "value" to "a",
+            "icons" to "sf:tray\nsf:star\nsf:gearshape", rtl,
+        )
+        val picture = show("right-to-left", false, made.frame())
+        // Whether something is drawn there
+        fun isDrawn(from: Int, to: Int, y: Int) =
+            (from until to).any { x -> (y - 10 until y + 10).any { Color.luminance(picture.at(x, it)) < 0.5f } }
+        assertTrue("the button to go back is at the right", isDrawn(322, 360, 28))
+        assertTrue("then the title", isDrawn(265, 318, 28))
+        assertTrue("the box", isDrawn(370, 391, 90))
+        assertTrue("the icon of the row", isDrawn(350, 376, 144))
     }
 }

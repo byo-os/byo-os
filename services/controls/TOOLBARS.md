@@ -39,7 +39,8 @@ Its `class` says how large it is, and what is around it. The one above is at the
 | Prop | Of | Meaning |
 |---|---|---|
 | `label` | all | what it is called where people choose |
-| `sample`, `icon`, `field` | items | [how it looks there](#changing-it) |
+| `sample`, `icon`, `field` | items | [how it looks there](#changing-it). One with `field` can also be [folded](#on-phones) |
+| `selected` | items with `field` | something is in the field |
 | `name` | all | what it is saved as, if that isn't its ID, such as if that has the number of a window in it |
 | `hidden` | all | not there, unless someone puts it there |
 | `always` | all | nobody can take it out |
@@ -70,6 +71,12 @@ That is about each toolbar by itself, see [`DEVICES.md`](../DEVICES.md#who-hears
 - The button to go back, and the title of the page, are at the start of the toolbar if a
   [`navigation-view`](CONTROLS.md#navigation) names it with `toolbar`. That is so in all narrow windows. An app that has a title of
   its own in the toolbar should leave it out then.
+- If there is such a title, a `toolbar-item` with `field` and a `label` is folded: there is a button with a magnifying glass in its place.
+  Pressing that, or giving the focus to the field with `.focus`, unfolds it. It then has the whole toolbar, and the button to go back, which
+  is there on the first page, too, only folds it again. So does going back from a page with a swipe or a key, and another page, unless the focus is still in the field, as what someone types may
+  be what changes the title. What is in the field stays there when it is folded. Only the app knows whether there is something, so it should
+  say so with `selected` on the item, which the button then is, too. The field needs `grow` in its class, as in `w-36 shrink-0 grow`, to get
+  wider. Those that are `flexible` aren't folded.
 - With `place=bottom`, a toolbar is as wide as the window, at the end of the column that it is in, and above the safe area. Its classes about heights and
   safe areas don't count then. Everywhere else, it is where the app has it. It has to be directly in a column with the content.
 

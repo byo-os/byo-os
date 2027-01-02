@@ -10,16 +10,49 @@
  [dependencies.swash]
  version = "0.2.6"
  
+--- a/src/bounds.rs
++++ b/src/bounds.rs
+@@ -29,6 +29,17 @@
+ }
+ 
+ impl TextBounds {
++    /// BYO/OS: what there is for the lines, if this is what there is on the page
++    pub(crate) fn exchanged(self, writing: crate::Writing) -> Self {
++        match writing.is_vertical() {
++            true => Self {
++                width: self.height,
++                height: self.width,
++            },
++            false => self,
++        }
++    }
++
+     /// Unbounded text will not be truncated or wrapped.
+     pub const UNBOUNDED: Self = Self {
+         width: None,
 --- a/src/font_atlas.rs
 +++ b/src/font_atlas.rs
-@@ -142,8 +142,18 @@
+@@ -15,6 +15,8 @@
+ pub struct GlyphCacheKey {
+     /// Id used to look up the glyph
+     pub glyph_id: u16,
++    /// BYO/OS: it lies on its side, as its line is vertical
++    pub is_turned: bool,
+ }
+ 
+ /// Rasterized glyphs are cached, stored in, and retrieved from, a `FontAtlas`.
+@@ -141,17 +143,26 @@
+     scaler: &mut Scaler,
      font_smoothing: FontSmoothing,
      glyph_id: u16,
- ) -> Result<GlyphAtlasInfo, TextError> {
--    let (glyph_texture, offset, is_alpha_mask) =
--        get_outlined_glyph_texture(scaler, glyph_id, font_smoothing)?;
-+    let texture = get_outlined_glyph_texture(scaler, glyph_id, font_smoothing)?;
-+    add_texture_to_atlas(font_atlases, textures, texture, font_smoothing, glyph_id)
++    is_turned: bool,
++) -> Result<GlyphAtlasInfo, TextError> {
++    let key = GlyphCacheKey {
++        glyph_id,
++        is_turned,
++    };
++    let texture = get_outlined_glyph_texture(scaler, glyph_id, font_smoothing, is_turned)?;
++    add_texture_to_atlas(font_atlases, textures, texture, font_smoothing, key)
 +}
 +
 +/// BYO/OS: the second half of [`add_glyph_to_atlas`]
@@ -28,35 +61,116 @@
 +    textures: &mut Assets<Image>,
 +    (glyph_texture, offset, is_alpha_mask): (Image, Vec2, bool),
 +    font_smoothing: FontSmoothing,
-+    glyph_id: u16,
-+) -> Result<GlyphAtlasInfo, TextError> {
++    key: GlyphCacheKey,
+ ) -> Result<GlyphAtlasInfo, TextError> {
+-    let (glyph_texture, offset, is_alpha_mask) =
+-        get_outlined_glyph_texture(scaler, glyph_id, font_smoothing)?;
      let mut add_char_to_font_atlas = |atlas: &mut FontAtlas| -> Result<(), TextError> {
-         atlas.add_glyph(
-             textures,
-@@ -187,6 +197,23 @@
-         .ok_or(TextError::InconsistentAtlasState)
- }
+-        atlas.add_glyph(
+-            textures,
+-            GlyphCacheKey { glyph_id },
+-            &glyph_texture,
+-            offset,
+-            is_alpha_mask,
+-        )
++        atlas.add_glyph(textures, key, &glyph_texture, offset, is_alpha_mask)
+     };
+     if !font_atlases
+         .iter_mut()
+@@ -172,19 +183,50 @@
  
+         let mut new_atlas = FontAtlas::new(textures, UVec2::splat(containing), font_smoothing);
+ 
+-        new_atlas.add_glyph(
+-            textures,
+-            GlyphCacheKey { glyph_id },
+-            &glyph_texture,
+-            offset,
+-            is_alpha_mask,
+-        )?;
++        new_atlas.add_glyph(textures, key, &glyph_texture, offset, is_alpha_mask)?;
+ 
+         font_atlases.push(new_atlas);
+     }
+ 
+-    get_glyph_atlas_info(font_atlases, GlyphCacheKey { glyph_id })
+-        .ok_or(TextError::InconsistentAtlasState)
++    get_glyph_atlas_info(font_atlases, key).ok_or(TextError::InconsistentAtlasState)
++}
++
 +/// BYO/OS: the same for a glyph whose pixels are all or nothing
-+pub(crate) fn hard_glyph_texture(glyph: &crate::hard::HardGlyph) -> (Image, Vec2, bool) {
++pub(crate) fn hard_glyph_texture(
++    glyph: &crate::hard::HardGlyph,
++    is_turned: bool,
++) -> (Image, Vec2, bool) {
 +    let pixel = |is_on: &bool| [255, 255, 255, if *is_on { 255 } else { 0 }];
++    let (width, height) = (glyph.width as usize, glyph.height as usize);
++    // Clockwise by 90°
++    let turned: Vec<bool> = match is_turned {
++        true => (0..width * height)
++            .map(|i| glyph.pixels[(height - 1 - i % height) * width + i / height])
++            .collect(),
++        false => Vec::new(),
++    };
++    let (pixels, width, height, left, top) = match is_turned {
++        true => {
++            let left = -(glyph.top as f32) - height as f32;
++            (&turned[..], glyph.height, glyph.width, left, glyph.left as f32)
++        }
++        false => {
++            let (left, top) = (glyph.left as f32, glyph.top as f32);
++            (&glyph.pixels[..], glyph.width, glyph.height, left, top)
++        }
++    };
 +    let image = Image::new(
 +        Extent3d {
-+            width: glyph.width,
-+            height: glyph.height,
++            width,
++            height,
 +            depth_or_array_layers: 1,
 +        },
 +        TextureDimension::D2,
-+        glyph.pixels.iter().flat_map(pixel).collect(),
++        pixels.iter().flat_map(pixel).collect(),
 +        TextureFormat::Rgba8UnormSrgb,
 +        RenderAssetUsages::MAIN_WORLD,
 +    );
-+    (image, Vec2::new(glyph.left as f32, glyph.top as f32), true)
-+}
-+
++    (image, Vec2::new(left, top), true)
+ }
+ 
  /// Get the texture of the glyph as a rendered image, and its offset
- #[expect(
-     clippy::identity_op,
+@@ -196,13 +238,17 @@
+     scaler: &mut Scaler,
+     glyph_id: u16,
+     font_smoothing: FontSmoothing,
++    is_turned: bool,
+ ) -> Result<(Image, Vec2, bool), TextError> {
++    // BYO/OS: clockwise by 90°, with y going up
++    let turn = is_turned.then(|| swash::zeno::Transform::new(0.0, -1.0, 1.0, 0.0, 0.0, 0.0));
+     let image = swash::scale::Render::new(&[
+         swash::scale::Source::ColorOutline(0),
+         swash::scale::Source::ColorBitmap(swash::scale::StrikeWith::BestFit),
+         swash::scale::Source::Outline,
+     ])
+     .format(swash::zeno::Format::Alpha)
++    .transform(turn)
+     .render(scaler, glyph_id)
+     .ok_or(TextError::FailedToGetGlyphImage(glyph_id))?;
+ 
+@@ -294,6 +340,7 @@
+             &mut measurement_scaler,
+             glyph_id,
+             FontSmoothing::AntiAliased,
++            false,
+         )
+         .expect("glyph should rasterize");
+         assert_eq!(
+@@ -312,6 +359,7 @@
+             &mut scaler,
+             FontSmoothing::AntiAliased,
+             glyph_id,
++            false,
+         )
+         .expect("a newly created atlas should fit the glyph that requested it");
+     }
 --- a/src/glyph.rs
 +++ b/src/glyph.rs
 @@ -21,6 +21,10 @@
@@ -72,7 +186,7 @@
  /// Information about a glyph in an atlas.
 --- a/src/hard.rs
 +++ b/src/hard.rs
-@@ -0,0 +1,910 @@
+@@ -0,0 +1,1049 @@
 +//! BYO/OS: letters for screens that only have a few colors, such as e-ink in black and white. Each pixel is part of a letter
 +//! or not, so strokes have to be right at pixels, and can't be lost or twice as wide because of where they happen to be.
 +
@@ -90,6 +204,9 @@
 +
 +/// How many sizes of fonts are kept
 +const KEPT: usize = 16;
++
++/// From this size on, letters with strokes of two pixels or more have room for their real shape, see [`Fine::with_strokes`].
++const LARGE: f32 = 17.5;
 +
 +/// What was found out about fonts
 +#[derive(Default)]
@@ -620,6 +737,126 @@
 +        different * 16 < all
 +    }
 +
++    /// The same letter with strokes that are as wide as they should be instead of `real`, in pixels.
++    ///
++    /// Hinting has put the outer edges of a letter between pixels, and made all strokes equal. So these stay where they are, and only
++    /// the inner ones move, all of them by as much. If each stroke was made of a number of pixels around its middle instead, a stem and
++    /// the bar that it meets could be rounded to different sides, and the corner of a B would stick out.
++    fn with_strokes(&self, scale: i32, real: f32, (upright, flat): (f32, f32)) -> Fine {
++        // With room for what gets wider
++        let mut new = Fine {
++            mask: vec![0; ((self.width + 2 * scale) * (self.height + 2 * scale)) as usize],
++            left: self.left - scale,
++            top: self.top - scale,
++            width: self.width + 2 * scale,
++            height: self.height + 2 * scale,
++        };
++        for y in self.top..self.top + self.height {
++            for x in self.left..self.left + self.width {
++                if self.has(x, y) {
++                    new.set(x, y, true);
++                }
++            }
++        }
++        let one = scale as f32;
++        for is_column in [false, true] {
++            let wanted = if is_column { flat } else { upright }.round() * one;
++            let by = wanted - real * one;
++            let (lines, from, size) = match is_column {
++                true => (self.left..self.left + self.width, self.top, self.height),
++                false => (self.top..self.top + self.height, self.left, self.width),
++            };
++            for line in lines {
++                let point = |at: i32| if is_column { (line, at) } else { (at, line) };
++                let mut runs = Vec::new();
++                let mut at = from;
++                while at < from + size {
++                    let (x, y) = point(at);
++                    match self.run(x, y, is_column) {
++                        Some(run) => {
++                            runs.push(run);
++                            at = run.1;
++                        }
++                        None => at += 1,
++                    }
++                }
++                for (i, &(start, end)) in runs.iter().enumerate() {
++                    let length = (end - start) as f32;
++                    let (x, y) = point((start + end) / 2);
++                    let other = self.run(x, y, !is_column).map_or(0, |(a, b)| b - a) as f32;
++                    // Slanted ones are in both rows and columns, and get a part of it in each. A dot is like a stroke.
++                    let is_dot = length.max(other) < 1.3 * real * one;
++                    let part = if is_dot { 1.0 } else { (other / length - 0.5).clamp(0.0, 1.0) };
++                    // All that are about as wide as usual get the same width, as one that is only a bit wider could have the middle of
++                    // another pixel in it.
++                    let is_usual = other > 2.0 * length && (length - real * one).abs() < 0.4 * one;
++                    let by = match by < 0.0 {
++                        _ if is_usual => wanted - length,
++                        // What is thin already, such as the bars of some fonts, or where the arm of an r begins, stays.
++                        true => -(length.min(other) - wanted).clamp(0.0, -by),
++                        false => (wanted - length).clamp(0.0, by),
++                    };
++                    let mut by = by * part;
++                    // One that is thinner than a pixel could be between the middles of two.
++                    if length + by < one && other > 2.0 * length {
++                        by = one - length;
++                    }
++                    if by > 0.0 {
++                        // The space to the next ones stays.
++                        let before = i.checked_sub(1).map(|i| start - runs[i].1);
++                        let after = runs.get(i + 1).map(|next| next.0 - end);
++                        let free = before.into_iter().chain(after).min();
++                        by = by.min(free.map_or(by, |free| (free as f32 - one).max(0.0)));
++                    }
++                    // How much of that is at the start: nothing for the first stroke, all for the last one, and if there is only one,
++                    // that depends on where it is, so that the upper half of a d is like the lower one.
++                    let middle = ((start + end) as f32 / 2.0 - from as f32) / size as f32;
++                    let at_start = match (i, runs.len()) {
++                        (0, 1) => ((middle - 0.3) / 0.4).clamp(0.0, 1.0),
++                        (i, count) if i + 1 == count => 1.0,
++                        _ => 0.0,
++                    };
++                    let first = (by * at_start).round() as i32;
++                    let last = by.round() as i32 - first;
++                    let (edges, is_on) = match by < 0.0 {
++                        true => ((start..start - first).chain(end + last..end), false),
++                        false => ((start - first..start).chain(end..end + last), true),
++                    };
++                    for at in edges {
++                        let (x, y) = point(at);
++                        new.set(x, y, is_on);
++                    }
++                }
++            }
++        }
++        new
++    }
++
++    fn set(&mut self, x: i32, y: i32, is_on: bool) {
++        let (x, y) = (x - self.left, y - self.top);
++        if x >= 0 && y >= 0 && x < self.width && y < self.height {
++            self.mask[(y * self.width + x) as usize] = if is_on { 255 } else { 0 };
++        }
++    }
++
++    /// Each pixel whose middle is in the letter
++    fn middles(&self, scale: i32) -> HardGlyph {
++        let (left, top) = (self.left.div_euclid(scale), self.top.div_euclid(scale));
++        let right = (self.left + self.width).div_euclid(scale) + 1;
++        let bottom = (self.top + self.height).div_euclid(scale) + 1;
++        let middle = |at: i32| at * scale + scale / 2;
++        let rows = top..bottom;
++        HardGlyph {
++            left,
++            top,
++            width: (right - left) as u32,
++            height: (bottom - top) as u32,
++            pixels: rows
++                .flat_map(|y| (left..right).map(move |x| self.has(middle(x), middle(y))))
++                .collect(),
++        }
++    }
++
 +    /// How far the edge of a stroke goes to the right for each row downwards. `x` is the last point that is still in it.
 +    fn slope(&self, x: i32, y: i32, is_left: bool) -> Option<f32> {
 +        const ROWS: i32 = 6;
@@ -646,7 +883,23 @@
 +/// An upright one is `real` pixels wide, but should be `upright`, and others `flat`.
 +fn draw(path: &[Command], size: f32, real: f32, (upright, flat): (f32, f32)) -> HardGlyph {
 +    let scale = if size > 48.0 { 4 } else { 16 };
-+    draw_fine(&Fine::new(path, scale), scale, real, (upright, flat))
++    let fine = Fine::new(path, scale);
++    if size >= LARGE && upright.min(flat).round() >= 2.0 {
++        let mut glyph = fine.with_strokes(scale, real, (upright, flat)).middles(scale);
++        // Where it is thin, it can be between the middles of pixels.
++        let has = |x: i32, y: i32| {
++            let at = |i: i32| scale / 8 + i * scale / 4;
++            let points = (0..16).filter(|i| fine.has(x * scale + at(i % 4), y * scale + at(i / 4)));
++            points.count() >= 4
++        };
++        let mut joined = glyph.clone();
++        connect(&mut joined, has);
++        if joined.parts(true) < glyph.parts(true) && fine.glyph().parts(true) < glyph.parts(true) {
++            glyph = joined;
++        }
++        return glyph;
++    }
++    draw_fine(&fine, scale, real, (upright, flat))
 +}
 +
 +/// A symbol in one color, such as a magnifying glass, from a picture of it with `width` columns of pixels that say how much of each
@@ -997,9 +1250,49 @@
  mod inline_box;
  mod parley_context;
  mod pipeline;
+@@ -47,6 +52,7 @@
+ mod text;
+ mod text_access;
+ mod text_edit;
++mod vertical;
+ 
+ pub use bounds::*;
+ pub use cursor::*;
+@@ -64,6 +70,7 @@
+ pub use text::*;
+ pub use text_access::*;
+ pub use text_edit::*;
++pub use vertical::{Place, Turn, Writing};
+ 
+ /// The text prelude.
+ ///
 --- a/src/parley_context.rs
 +++ b/src/parley_context.rs
-@@ -168,4 +168,8 @@
+@@ -1,5 +1,5 @@
+ use crate::TextError;
+-use crate::{FontSmoothing, FontSource, GenericFontFamily};
++use crate::{FontSmoothing, FontSource, GenericFontFamily, Turn};
+ use bevy_derive::Deref;
+ use bevy_derive::DerefMut;
+ use bevy_ecs::resource::Resource;
+@@ -18,6 +18,8 @@
+     pub section_index: u32,
+     /// Antialiasing method to use when rendering the text.
+     pub font_smoothing: FontSmoothing,
++    /// BYO/OS: how it stands in a vertical line
++    pub turn: Turn,
+ }
+ 
+ impl TextBrush {
+@@ -26,6 +28,7 @@
+         TextBrush {
+             section_index,
+             font_smoothing,
++            turn: Turn::default(),
+         }
+     }
+ }
+@@ -168,4 +171,8 @@
  
  /// Text scaler context
  #[derive(Resource, Default, Deref, DerefMut)]
@@ -1265,35 +1558,42 @@
 +}
 --- a/src/pipeline.rs
 +++ b/src/pipeline.rs
-@@ -11,17 +11,16 @@
+@@ -11,17 +11,20 @@
  use bevy_reflect::{std_traits::ReflectDefault, Reflect};
  use core::hash::BuildHasher;
  use parley::style::{OverflowWrap, TextWrapMode, WordBreak};
 -use parley::{Alignment, AlignmentOptions, Layout, PositionedLayoutItem, StyleProperty};
-+use parley::{FontFamily, FontFamilyName, Alignment, AlignmentOptions, Layout, PositionedLayoutItem, StyleProperty};
++use parley::{
++    Alignment, AlignmentOptions, FontFamily, FontFamilyName, Layout, PositionedLayoutItem,
++    StyleProperty,
++};
  use swash::FontRef;
  
++use crate::vertical::{self, Cell};
  use crate::{
 -    add_glyph_to_atlas,
      error::TextError,
      get_glyph_atlas_info,
      parley_context::{FontCx, LayoutCx, ScaleCx},
-     ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontHinting, FontSmoothing, FontSource,
-     Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph, TextBounds, TextEntity,
+-    ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontHinting, FontSmoothing, FontSource,
+-    Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph, TextBounds, TextEntity,
 -    TextFont, TextLayout,
-+    FontFeatureTag, FontFeatures, TextFont, TextLayout,
++    ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontFeatureTag, FontFeatures, FontHinting,
++    FontSmoothing, FontSource, Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph,
++    TextBounds, TextEntity, TextFont, TextLayout, Turn, Writing,
  };
  use crate::{RemSize, TextBrush};
  
-@@ -84,6 +83,7 @@
+@@ -84,6 +87,8 @@
          base_rem_size: RemSize,
      ) -> Result<(), TextError> {
          computed.entities.clear();
 +        computed.struts.clear();
++        computed.cells.clear();
          computed.needs_rerender = false;
          computed.uses_rem_sizes = false;
          computed.uses_viewport_sizes = false;
-@@ -187,6 +187,11 @@
+@@ -187,101 +192,200 @@
                  }
              }
  
@@ -1304,11 +1604,30 @@
 +            });
              let text = self.text_buffer.as_str();
              let layout = &mut computed.layout;
- 
-@@ -209,6 +214,14 @@
-                 }
-             }
- 
+-
+-            let mut builder = layout_cx
+-                .0
+-                .ranged_builder(&mut (*font_cx), text, scale_factor, true);
+-
+-            match linebreak {
+-                LineBreak::AnyCharacter => {
+-                    builder.push_default(StyleProperty::WordBreak(WordBreak::BreakAll));
+-                }
+-                LineBreak::WordOrCharacter => {
+-                    builder.push_default(StyleProperty::OverflowWrap(OverflowWrap::Anywhere));
+-                }
+-                LineBreak::NoWrap => {
+-                    builder.push_default(StyleProperty::TextWrapMode(TextWrapMode::NoWrap));
+-                }
+-                LineBreak::WordBoundary => {
+-                    builder.push_default(StyleProperty::WordBreak(WordBreak::Normal));
++            // BYO/OS: see `vertical.rs`
++            let writing = computed.place.writing;
++            let turns = match writing.is_vertical() {
++                true => vertical::parts(text, computed.combine_digits),
++                false => Vec::new(),
++            };
++            let has_cells = turns.iter().any(|t| matches!(t.1, Turn::Together(_)));
 +            // BYO/OS: see `ComputedTextBlock::line_box`.
 +            let mut probes: Vec<(u32, FontFamily<'static>, f32, &TextFont)> = Vec::new();
 +
@@ -1317,57 +1636,225 @@
 +                .set(FontFeatureTag::CONTEXTUAL_LIGATURES, 0)
 +                .set(FontFeatureTag::CONTEXTUAL_ALTERNATES, 0)
 +                .build();
-             let mut start = 0;
-             for section in sections.drain(..) {
-                 match section.text_item {
-@@ -229,6 +242,14 @@
- 
-                         let resolved_family = text_font.font.resolve_font_family(fonts)?;
- 
-+                        // All fonts have the letters of ASCII.
-+                        if !text.is_ascii()
-+                            && let Some(first) = first_family(&resolved_family)
-+                        {
-+                            let index = section.index as u32;
-+                            probes.push((index, first, section.logical_font_size, text_font));
-+                        }
++            // BYO/OS: again once it is known how wide digits are that share a place
++            loop {
++                probes.clear();
++                let mut builder =
++                    layout_cx
++                        .0
++                        .ranged_builder(&mut (*font_cx), text, scale_factor, true);
 +
-                         builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
-                         builder.push(
-                             StyleProperty::Brush(TextBrush::new(
-@@ -258,14 +279,23 @@
-                             StyleProperty::FontStyle(text_font.style.into()),
-                             range.clone(),
-                         );
++                match linebreak {
++                    LineBreak::AnyCharacter => {
++                        builder.push_default(StyleProperty::WordBreak(WordBreak::BreakAll));
++                    }
++                    LineBreak::WordOrCharacter => {
++                        builder.push_default(StyleProperty::OverflowWrap(OverflowWrap::Anywhere));
++                    }
++                    LineBreak::NoWrap => {
++                        builder.push_default(StyleProperty::TextWrapMode(TextWrapMode::NoWrap));
++                    }
++                    LineBreak::WordBoundary => {
++                        builder.push_default(StyleProperty::WordBreak(WordBreak::Normal));
++                    }
+                 }
+-            }
+ 
+-            let mut start = 0;
+-            for section in sections.drain(..) {
+-                match section.text_item {
+-                    TextElement::Text {
+-                        text,
+-                        font: text_font,
+-                        color: _,
+-                        line_height,
+-                        letter_spacing,
+-                    } => {
+-                        let end = start + text.len();
+-                        let range = start..end;
+-                        start = end;
++                let mut start = 0;
++                for section in &sections {
++                    match &section.text_item {
++                        TextElement::Text {
++                            text,
++                            font: text_font,
++                            color: _,
++                            line_height,
++                            letter_spacing,
++                        } => {
++                            let end = start + text.len();
++                            let range = start..end;
++                            start = end;
+ 
+-                        if range.is_empty() {
+-                            continue;
+-                        }
++                            if range.is_empty() {
++                                continue;
++                            }
+ 
+-                        let resolved_family = text_font.font.resolve_font_family(fonts)?;
++                            let text_font: &TextFont = text_font;
++                            let resolved_family = text_font.font.resolve_font_family(fonts)?;
+ 
+-                        builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
+-                        builder.push(
+-                            StyleProperty::Brush(TextBrush::new(
+-                                section.index as u32,
+-                                text_font.font_smoothing,
+-                            )),
+-                            range.clone(),
+-                        );
+-                        builder.push(
+-                            StyleProperty::FontSize(section.logical_font_size),
+-                            range.clone(),
+-                        );
+-                        builder.push(StyleProperty::LineHeight(line_height.eval()), range.clone());
+-                        builder.push(
+-                            StyleProperty::LetterSpacing(letter_spacing.eval(base_rem_size)),
+-                            range.clone(),
+-                        );
+-                        builder.push(
+-                            StyleProperty::FontWeight(text_font.weight.into()),
+-                            range.clone(),
+-                        );
+-                        builder.push(
+-                            StyleProperty::FontWidth(text_font.width.into()),
+-                            range.clone(),
+-                        );
+-                        builder.push(
+-                            StyleProperty::FontStyle(text_font.style.into()),
+-                            range.clone(),
+-                        );
 -                        builder.push(
 -                            StyleProperty::FontFeatures((&text_font.font_features).into()),
 -                            range.clone(),
 -                        );
-+                        // BYO/OS: letters that are joined, or change next to others, have no drawing of their own, and no space for what makes
-+                        // them special. Other scripts can't do without that.
-+                        let is_hard = text_font.font_smoothing == FontSmoothing::None;
-+                        let features = match is_hard && text.chars().all(|c| c < '\u{590}' || !c.is_alphabetic()) {
-+                            true => &plain,
-+                            false => &text_font.font_features,
-+                        };
-+                        builder.push(StyleProperty::FontFeatures(features.into()), range.clone());
-                         builder.push(
-                             StyleProperty::FontVariations((&text_font.font_variations).into()),
+-                        builder.push(
+-                            StyleProperty::FontVariations((&text_font.font_variations).into()),
 -                            range,
-+                            range.clone(),
-                         );
-+                        // BYO/OS: see `TextFont::language`
-+                        let language = text_font.language.as_deref();
-+                        if let Some(Ok(language)) = language.map(parley::style::Language::parse) {
-+                            builder.push(StyleProperty::Locale(Some(language)), range);
+-                        );
+-                    }
+-                    TextElement::Box(inline_box) => {
+-                        let size = inline_box.size * scale_factor;
+-                        builder.push_inline_box(parley::InlineBox {
+-                            id: section.entity.to_bits(),
+-                            kind: inline_box.kind.into(),
+-                            index: start,
+-                            width: size.x,
+-                            height: size.y,
+-                        });
+-                    }
+-                };
+-            }
++                            // All fonts have the letters of ASCII.
++                            if !text.is_ascii()
++                                && let Some(first) = first_family(&resolved_family)
++                            {
++                                let index = section.index as u32;
++                                probes.push((index, first, section.logical_font_size, text_font));
++                            }
++
++                            builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
++                            builder.push(
++                                StyleProperty::Brush(TextBrush::new(
++                                    section.index as u32,
++                                    text_font.font_smoothing,
++                                )),
++                                range.clone(),
++                            );
++                            builder.push(
++                                StyleProperty::FontSize(section.logical_font_size),
++                                range.clone(),
++                            );
++                            builder
++                                .push(StyleProperty::LineHeight(line_height.eval()), range.clone());
++                            builder.push(
++                                StyleProperty::LetterSpacing(letter_spacing.eval(base_rem_size)),
++                                range.clone(),
++                            );
++                            builder.push(
++                                StyleProperty::FontWeight(text_font.weight.into()),
++                                range.clone(),
++                            );
++                            builder.push(
++                                StyleProperty::FontWidth(text_font.width.into()),
++                                range.clone(),
++                            );
++                            builder.push(
++                                StyleProperty::FontStyle(text_font.style.into()),
++                                range.clone(),
++                            );
++                            // BYO/OS: letters that are joined, or change next to others, have no drawing of their own, and no space for what makes
++                            // them special. Other scripts can't do without that.
++                            let is_hard = text_font.font_smoothing == FontSmoothing::None;
++                            let is_plain = |c: char| c < '\u{590}' || !c.is_alphabetic();
++                            let features = match is_hard && text.chars().all(is_plain) {
++                                true => &plain,
++                                false => &text_font.font_features,
++                            };
++                            builder
++                                .push(StyleProperty::FontFeatures(features.into()), range.clone());
++                            builder.push(
++                                StyleProperty::FontVariations((&text_font.font_variations).into()),
++                                range.clone(),
++                            );
++                            // BYO/OS: see `TextFont::language`
++                            let language = text_font.language.as_deref();
++                            if let Some(Ok(language)) = language.map(parley::style::Language::parse)
++                            {
++                                builder.push(StyleProperty::Locale(Some(language)), range.clone());
++                            }
++                            for (part, turn) in &turns {
++                                let part = part.start.max(range.start)..part.end.min(range.end);
++                                if part.is_empty() || *turn == Turn::Turned {
++                                    continue;
++                                }
++                                let mut brush =
++                                    TextBrush::new(section.index as u32, text_font.font_smoothing);
++                                brush.turn = *turn;
++                                builder.push(StyleProperty::Brush(brush), part.clone());
++                                if let Turn::Together(number) = turn {
++                                    let cell = computed.cells.iter().find(|c| c.number == *number);
++                                    let spacing = cell.map_or(0.0, |c| c.spacing / scale_factor);
++                                    builder.push(StyleProperty::LetterSpacing(spacing), part);
++                                } else {
++                                    let features =
++                                        features.with(FontFeatureTag::new(b"vert"));
++                                    builder.push(
++                                        StyleProperty::FontFeatures((&features).into()),
++                                        part,
++                                    );
++                                }
++                            }
 +                        }
-                     }
-                     TextElement::Box(inline_box) => {
-                         let size = inline_box.size * scale_factor;
-@@ -282,6 +312,25 @@
++                        TextElement::Box(inline_box) => {
++                            let size = inline_box.size * scale_factor;
++                            builder.push_inline_box(parley::InlineBox {
++                                id: section.entity.to_bits(),
++                                kind: inline_box.kind.into(),
++                                index: start,
++                                width: size.x,
++                                height: size.y,
++                            });
++                        }
++                    };
++                }
  
-             builder.build_into(layout, text);
-             layout_with_bounds(layout, bounds, justify);
+-            builder.build_into(layout, text);
+-            layout_with_bounds(layout, bounds, justify);
++                builder.build_into(layout, text);
++                if !has_cells || !computed.cells.is_empty() {
++                    break;
++                }
++                layout.break_all_lines(None);
++                computed.cells.extend(cells_of(layout));
++                if computed.cells.is_empty() {
++                    break;
++                }
++            }
++            layout_with_bounds(layout, bounds.exchanged(writing), justify);
 +            for (index, family, size, font) in probes {
 +                let mut probe = Layout::new();
 +                let mut builder =
@@ -1379,24 +1866,53 @@
 +                builder.push_default(StyleProperty::FontWeight(font.weight.into()));
 +                builder.push_default(StyleProperty::FontWidth(font.width.into()));
 +                builder.push_default(StyleProperty::FontStyle(font.style.into()));
-+                builder.push_default(StyleProperty::FontVariations((&font.font_variations).into()));
++                builder.push_default(StyleProperty::FontVariations(
++                    (&font.font_variations).into(),
++                ));
 +                builder.build_into(&mut probe, " ");
 +                probe.break_all_lines(None);
 +                if let Some(line) = probe.get(0) {
 +                    let metrics = line.metrics();
-+                    computed.struts.push((index, metrics.ascent, metrics.descent));
++                    computed
++                        .struts
++                        .push((index, metrics.ascent, metrics.descent));
 +                }
 +            }
              Ok(())
          };
  
-@@ -354,11 +403,17 @@
+@@ -308,7 +412,10 @@
+         logical_viewport_size: Vec2,
+         base_rem_size: RemSize,
+     ) -> Result<TextMeasureInfo, TextError> {
+-        const MIN_WIDTH_CONTENT_BOUNDS: TextBounds = TextBounds::new_horizontal(0.0);
++        // BYO/OS: the page is turned if lines are vertical. What is measured here is always about the lines.
++        computed.place.writing = layout.writing;
++        computed.combine_digits = layout.combine_digits;
++        let min_content_bounds = TextBounds::new_horizontal(0.0).exchanged(layout.writing);
+ 
+         computed.needs_rerender = false;
+ 
+@@ -317,7 +424,7 @@
+             text_spans,
+             layout.linebreak,
+             layout.justify,
+-            MIN_WIDTH_CONTENT_BOUNDS,
++            min_content_bounds,
+             scale_factor,
+             computed,
+             font_system,
+@@ -354,11 +461,29 @@
          computed.needs_rerender = false;
          layout_info.clear();
  
 -        let layout = &mut computed.layout;
 -        layout_with_bounds(layout, bounds, justify);
-+        layout_with_bounds(&mut computed.layout, bounds, justify);
++        // BYO/OS: see `vertical.rs`
++        let writing = computed.place.writing;
++        let is_vertical = writing.is_vertical();
++        layout_with_bounds(&mut computed.layout, bounds.exchanged(writing), justify);
++        computed.place.width = bounds.width.unwrap_or(computed.layout.height());
 +        let layout = &computed.layout;
          layout_info.scale_factor = layout.scale();
  
@@ -1404,13 +1920,21 @@
 +            // BYO/OS: letters of other fonts don't move the line.
 +            let line_box = computed.line_box(line_index);
 +            let line_shift = line_box.map_or(0.0, |b| b.baseline - line.metrics().baseline);
++            let (top, bottom) = line_box.map_or((0.0, 0.0), |b| (b.min, b.max));
++            let baseline = line_box.map_or(0.0, |b| b.baseline);
++            // The middle of a vertical line. Everything in it is around that, whatever font it has.
++            let middle_of_line = match writing {
++                Writing::VerticalRl => computed.place.width - (top + bottom) / 2.0,
++                _ => (top + bottom) / 2.0,
++            };
++            let mut cell_start = (0, 0.0, 0.0);
 +            // Lines that are centered or at the right start at a whole pixel, too, so that they aren't blurred.
 +            let start = line.metrics().offset;
 +            let start_shift = start.round() - start;
              for item in line.items() {
                  match item {
                      PositionedLayoutItem::GlyphRun(glyph_run) => {
-@@ -368,6 +423,18 @@
+@@ -368,6 +493,18 @@
                          let font = run.font();
                          let font_size = run.font_size();
                          let coords = run.normalized_coords();
@@ -1429,8 +1953,16 @@
                          let variations_hash = FixedHasher.hash_one(coords);
                          let font_atlas_key = FontAtlasKey {
                              id: font.data.id() as u32,
-@@ -386,6 +453,17 @@
+@@ -384,24 +521,52 @@
+                             return Err(TextError::NoSuchFont);
+                         };
  
++                        let turn = glyph_run.style().brush.turn;
++                        let middle = match is_vertical {
++                            true => vertical::middle(&font_ref, &mut scale_cx.0) * font_size,
++                            false => 0.0,
++                        };
++                        let mut last_upright = (0.0, Vec2::ZERO);
                          let mut maybe_scaler = None;
  
 +                        // BYO/OS: glyphs that are all whole pixels wide are those of a font that is made of
@@ -1447,7 +1979,35 @@
                          for glyph in glyph_run.positioned_glyphs() {
                              let Ok(glyph_id) = u16::try_from(glyph.id) else {
                                  continue;
-@@ -413,23 +491,49 @@
+                             };
+ 
++                            let is_upright = match turn {
++                                Turn::Turned => false,
++                                Turn::Upright | Turn::Together(_) => true,
++                                Turn::IfReplaced => vertical::is_replaced(&font_ref, glyph_id),
++                            };
++                            let is_turned = is_vertical && !is_upright;
++
+                             let font_atlases = font_atlas_set.entry(font_atlas_key).or_default();
+ 
+                             let atlas_info = match get_glyph_atlas_info(
+                                 font_atlases,
+-                                crate::GlyphCacheKey { glyph_id },
++                                crate::GlyphCacheKey {
++                                    glyph_id,
++                                    is_turned,
++                                },
+                             ) {
+                                 Some(info) => info,
+                                 None => {
+                                     if maybe_scaler.is_none() {
+                                         let font_id = [font.data.id(), font.index.into()];
+                                         let hint = hinting.is_enabled()
++                                            && !is_vertical
+                                             && font_smoothing == FontSmoothing::AntiAliased;
+                                         maybe_scaler = Some(
+                                             scale_cx
+@@ -413,23 +578,86 @@
                                                  .build(),
                                          );
                                      }
@@ -1463,6 +2023,7 @@
                                          glyph_id,
 -                                    )?
 +                                        font_smoothing,
++                                        is_turned,
 +                                    );
 +                                    if font_smoothing == FontSmoothing::None
 +                                        && matches!(texture, Ok((_, _, true)))
@@ -1473,7 +2034,7 @@
 +                                            glyph_id,
 +                                        )
 +                                    {
-+                                        texture = Ok(crate::font_atlas::hard_glyph_texture(&glyph));
++                                        texture = Ok(crate::font_atlas::hard_glyph_texture(&glyph, is_turned));
 +                                    }
 +                                    let added = texture.and_then(|texture| {
 +                                        crate::font_atlas::add_texture_to_atlas(
@@ -1481,7 +2042,10 @@
 +                                            textures,
 +                                            texture,
 +                                            font_smoothing,
-+                                            glyph_id,
++                                            crate::GlyphCacheKey {
++                                                glyph_id,
++                                                is_turned,
++                                            },
 +                                        )
 +                                    });
 +                                    match added {
@@ -1493,7 +2057,40 @@
                              };
  
 -                            let glyph_pos = Vec2::new(glyph.x, glyph.y);
-+                            let glyph_pos = Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
++                            let mut glyph_pos =
++                                Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
++                            if is_vertical {
++                                // How far it is above what letters stand on, and where in the line
++                                let (rise, at) = (baseline - glyph_pos.y, glyph_pos.x);
++                                glyph_pos = if is_turned {
++                                    Vec2::new((middle_of_line - middle).round() + rise, at)
++                                } else if let Turn::Together(number) = turn
++                                    && let Some(cell) =
++                                        computed.cells.iter().find(|c| c.number == number)
++                                {
++                                    if cell_start.0 != number {
++                                        cell_start = (number, at, 0.0);
++                                    }
++                                    let (_, start, before) = cell_start;
++                                    cell_start.2 += cell.spacing;
++                                    Vec2::new(
++                                        (middle_of_line - cell.width / 2.0).round() + at
++                                            - start
++                                            - before,
++                                        (start + font_size / 2.0 + middle).round(),
++                                    )
++                                } else if glyph.advance > 0.0 {
++                                    let half = glyph.advance / 2.0;
++                                    let x = (middle_of_line - half).round();
++                                    let y = (at + half + middle).round();
++                                    last_upright = (at, Vec2::new(x, y));
++                                    Vec2::new(x, y - rise)
++                                } else {
++                                    // An accent, which belongs to what is before it
++                                    let (start, place) = last_upright;
++                                    place + Vec2::new(at - start, -rise)
++                                };
++                            }
                              let size = atlas_info.rect.size();
  
                              layout_info.glyphs.push(PositionedGlyph {
@@ -1505,7 +2102,7 @@
                                      } else {
                                          glyph_pos
                                      }
-@@ -437,6 +541,8 @@
+@@ -437,22 +665,42 @@
                                  atlas_info,
                                  section_index,
                                  line_index: line_index as u32,
@@ -1514,20 +2111,57 @@
                              });
                          }
  
-@@ -448,10 +554,10 @@
-                                 glyph_run.offset() + glyph_run.advance(),
-                                 line.metrics().block_max_coord,
-                             ),
++                        let bounds = Rect::new(
++                            glyph_run.offset(),
++                            line.metrics().block_min_coord,
++                            glyph_run.offset() + glyph_run.advance(),
++                            line.metrics().block_max_coord,
++                        );
++                        if is_vertical {
++                            let metrics = run.metrics();
++                            layout_info.run_geometry.push(RunGeometry {
++                                section_index,
++                                bounds: computed.place.to_page((top, bottom), bounds),
++                                strikethrough_y: middle_of_line - metrics.strikethrough_size / 2.0,
++                                strikethrough_thickness: metrics.strikethrough_size,
++                                // At the right, in Mongolian and Japanese
++                                underline_y: (middle_of_line + font_size * 0.54).round(),
++                                // The same for all fonts in a line
++                                underline_thickness: (font_size / 14.0).round().max(1.0),
++                                is_vertical,
++                            });
++                            continue;
++                        }
+                         layout_info.run_geometry.push(RunGeometry {
+                             section_index,
+-                            bounds: Rect::new(
+-                                glyph_run.offset(),
+-                                line.metrics().block_min_coord,
+-                                glyph_run.offset() + glyph_run.advance(),
+-                                line.metrics().block_max_coord,
+-                            ),
 -                            strikethrough_y: glyph_run.baseline()
++                            bounds,
 +                            strikethrough_y: glyph_run.baseline() + line_shift
                                  - run.metrics().strikethrough_offset,
                              strikethrough_thickness: run.metrics().strikethrough_size,
 -                            underline_y: glyph_run.baseline() - run.metrics().underline_offset,
-+                            underline_y: glyph_run.baseline() + line_shift - run.metrics().underline_offset,
++                            underline_y: glyph_run.baseline() + line_shift
++                                - run.metrics().underline_offset,
                              underline_thickness: run.metrics().underline_size,
++                            is_vertical,
                          });
                      }
-@@ -476,6 +582,30 @@
+                     PositionedLayoutItem::InlineBox(inline_box) => {
+@@ -470,12 +718,37 @@
+             }
+         }
+ 
+-        layout_info.size = Vec2::new(layout.full_width(), layout.height()).ceil();
++        layout_info.size =
++            writing.exchanged(Vec2::new(layout.full_width(), layout.height()).ceil());
+ 
+         Ok(())
      }
  }
  
@@ -1558,7 +2192,7 @@
  /// Render information for a corresponding text block.
  ///
  /// Contains scaled glyphs and their size. Generated via [`TextPipeline::update_text_layout_info`] when an entity has
-@@ -487,6 +617,9 @@
+@@ -487,6 +760,9 @@
      pub scale_factor: f32,
      /// Scaled and positioned glyphs in screenspace
      pub glyphs: Vec<PositionedGlyph>,
@@ -1568,7 +2202,7 @@
      /// Geometry of each text run used to render text decorations like background colors, strikethrough, and underline.
      /// A run in `bevy_text` is a contiguous sequence of glyphs on a line that share the same text attributes like font,
      /// font size, and line height. A text entity that extends over multiple lines will have multiple corresponding runs.
-@@ -511,6 +644,7 @@
+@@ -511,6 +787,7 @@
      pub fn clear(&mut self) {
          self.scale_factor = 1.;
          self.glyphs.clear();
@@ -1576,7 +2210,7 @@
          self.inline_boxes.clear();
          self.run_geometry.clear();
          self.size = Vec2::ZERO;
-@@ -525,6 +659,7 @@
+@@ -525,6 +802,7 @@
          Self {
              scale_factor: 1.,
              glyphs: Default::default(),
@@ -1584,6 +2218,104 @@
              run_geometry: Default::default(),
              size: Vec2::ZERO,
              cursor: None,
+@@ -552,33 +830,47 @@
+     pub underline_y: f32,
+     /// Underline stroke thickness.
+     pub underline_thickness: f32,
++    /// BYO/OS: lines go from top to bottom, so that what is called `y` here is from the left.
++    pub is_vertical: bool,
+ }
+ 
+ impl RunGeometry {
+     /// Returns the center of the strikethrough in the text layout.
+     pub fn strikethrough_position(&self) -> Vec2 {
+-        Vec2::new(
+-            self.bounds.center().x,
+-            self.strikethrough_y + 0.5 * self.strikethrough_thickness,
+-        )
++        self.at(self.strikethrough_y + 0.5 * self.strikethrough_thickness)
+     }
+ 
+     /// Returns the size of the strikethrough.
+     pub fn strikethrough_size(&self) -> Vec2 {
+-        Vec2::new(self.bounds.size().x, self.strikethrough_thickness)
++        self.long(self.strikethrough_thickness)
+     }
+ 
+     /// Returns the center of the underline in the text layout.
+     pub fn underline_position(&self) -> Vec2 {
+-        Vec2::new(
+-            self.bounds.center().x,
+-            self.underline_y + 0.5 * self.underline_thickness,
+-        )
++        self.at(self.underline_y + 0.5 * self.underline_thickness)
+     }
+ 
+     /// Returns the size of the underline.
+     pub fn underline_size(&self) -> Vec2 {
+-        Vec2::new(self.bounds.size().x, self.underline_thickness)
++        self.long(self.underline_thickness)
++    }
++
++    /// BYO/OS: the middle of a line along the run
++    fn at(&self, across: f32) -> Vec2 {
++        if self.is_vertical {
++            Vec2::new(across, self.bounds.center().y)
++        } else {
++            Vec2::new(self.bounds.center().x, across)
++        }
++    }
++
++    /// BYO/OS: the size of a line along the run
++    fn long(&self, thickness: f32) -> Vec2 {
++        if self.is_vertical {
++            Vec2::new(thickness, self.bounds.height())
++        } else {
++            Vec2::new(self.bounds.width(), thickness)
++        }
+     }
+ }
+ 
+@@ -612,6 +904,39 @@
+     }
+ }
+ 
++/// BYO/OS: how wide digits are that share a place, and how much closer they are in the line because of that
++fn cells_of(layout: &Layout<TextBrush>) -> Vec<Cell> {
++    let mut cells: Vec<(Cell, f32, f32)> = Vec::new();
++    for item in layout.lines().flat_map(|l| l.items()) {
++        let PositionedLayoutItem::GlyphRun(run) = item else {
++            continue;
++        };
++        let Turn::Together(number) = run.style().brush.turn else {
++            continue;
++        };
++        let (width, count) = (run.advance(), run.glyphs().count() as f32);
++        match cells.last_mut().filter(|c| c.0.number == number) {
++            Some(cell) => {
++                cell.0.width += width;
++                cell.1 += count;
++            }
++            None => {
++                let cell = Cell {
++                    number,
++                    width,
++                    spacing: 0.0,
++                };
++                cells.push((cell, count, run.run().font_size()));
++            }
++        }
++    }
++    let cells = cells.into_iter().map(|(mut cell, count, size)| {
++        cell.spacing = (size - cell.width) / count.max(1.0);
++        cell
++    });
++    cells.collect()
++}
++
+ fn layout_with_bounds(layout: &mut Layout<TextBrush>, bounds: TextBounds, justify: Justify) {
+     layout.break_all_lines(bounds.width);
+     layout.align(justify.into(), AlignmentOptions::default());
 --- a/src/stand_ins.rs
 +++ b/src/stand_ins.rs
 @@ -0,0 +1,392 @@
@@ -2064,12 +2796,32 @@
 +}
 --- a/src/text.rs
 +++ b/src/text.rs
-@@ -66,6 +66,65 @@
+@@ -1,10 +1,11 @@
++use crate::vertical::{Cell, Place, Writing};
+ use crate::{Font, InlineBox, TextBrush, TextError, TextLayoutInfo, TextSection};
+ use alloc::borrow::Cow;
+ use bevy_asset::{Assets, Handle};
+ use bevy_color::Color;
+ use bevy_derive::{Deref, DerefMut};
+ use bevy_ecs::{prelude::*, reflect::ReflectComponent};
+-use bevy_math::Vec2;
++use bevy_math::{Rect, Vec2};
+ use bevy_reflect::prelude::*;
+ use bevy_utils::{default, once};
+ use core::fmt::{Debug, Formatter};
+@@ -66,6 +67,82 @@
      // Used by dependents to determine if they should update a text block on changes to
      // the rem size.
      pub(crate) uses_rem_sizes: bool,
 +    // BYO/OS: ascent and descent of the first font of sections, which may have letters from other fonts.
 +    pub(crate) struts: SmallVec<[(u32, f32, f32); 1]>,
++    /// BYO/OS: where lines are on the page
++    #[reflect(ignore, clone)]
++    pub place: Place,
++    // BYO/OS: see `TextLayout::combine_digits`
++    pub(crate) combine_digits: bool,
++    #[reflect(ignore, clone)]
++    pub(crate) cells: SmallVec<[Cell; 1]>,
 +}
 +
 +/// BYO/OS: where a line is, as its own fonts say
@@ -2084,6 +2836,12 @@
 +}
 +
 +impl ComputedTextBlock {
++    /// BYO/OS: from a line to the page, which is something else if the text is vertical
++    pub fn to_page(&self, line: usize, rect: Rect) -> Rect {
++        let line = self.line_box(line).map_or((0.0, 0.0), |l| (l.min, l.max));
++        self.place.to_page(line, rect)
++    }
++
 +    /// BYO/OS: where a line is. Letters that come from another font, as the first one of a text doesn't have them, make no
 +    /// difference, as in CSS. Parley moves everything if those are higher, so lines would jump while someone types.
 +    pub fn line_box(&self, line: usize) -> Option<LineBox> {
@@ -2116,9 +2874,13 @@
 +        // The same as in Parley, which rounds them
 +        let above = |ascent: f32, descent: f32| {
 +            let leading = metrics.line_height - (ascent.round() + descent.round());
-+            ((leading * 0.5).floor(), leading.round() - (leading * 0.5).floor())
++            (
++                (leading * 0.5).floor(),
++                leading.round() - (leading * 0.5).floor(),
++            )
 +        };
-+        let top = metrics.baseline - metrics.ascent.round() - above(metrics.ascent, metrics.descent).0;
++        let top =
++            metrics.baseline - metrics.ascent.round() - above(metrics.ascent, metrics.descent).0;
 +        let (over, under) = above(ascent, descent);
 +        let baseline = top + over + ascent.round();
 +        Some(LineBox {
@@ -2130,15 +2892,41 @@
  }
  
  impl Debug for ComputedTextBlock {
-@@ -116,6 +175,7 @@
+@@ -116,6 +193,10 @@
              entities: SmallVec::default(),
              needs_rerender: true,
              uses_rem_sizes: false,
 +            struts: SmallVec::default(),
++            place: Place::default(),
++            combine_digits: false,
++            cells: SmallVec::default(),
              uses_viewport_sizes: false,
          }
      }
-@@ -702,6 +762,9 @@
+@@ -137,12 +218,21 @@
+     pub justify: Justify,
+     /// How the text should linebreak when running out of the bounds determined by `max_size`.
+     pub linebreak: LineBreak,
++    /// BYO/OS: whether lines go from top to bottom
++    pub writing: Writing,
++    /// BYO/OS: numbers with one or two digits stand upright in vertical lines, in the space of one character.
++    pub combine_digits: bool,
+ }
+ 
+ impl TextLayout {
+     /// Makes a new [`TextLayout`].
+     pub const fn new(justify: Justify, linebreak: LineBreak) -> Self {
+-        Self { justify, linebreak }
++        Self {
++            justify,
++            linebreak,
++            writing: Writing::Horizontal,
++            combine_digits: false,
++        }
+     }
+ 
+     /// Makes a new [`TextLayout`] with the specified [`Justify`].
+@@ -702,6 +792,9 @@
      pub font_features: FontFeatures,
      /// OpenType variations for variable fonts that support them.
      pub font_variations: FontVariations,
@@ -2148,7 +2936,7 @@
  }
  
  impl TextFont {
-@@ -762,6 +825,7 @@
+@@ -762,6 +855,7 @@
              font_size: FontSize::Rem(1.),
              style: FontStyle::Normal,
              weight: FontWeight::NORMAL,
@@ -2156,6 +2944,20 @@
              width: FontWidth::NORMAL,
              font_features: FontFeatures::default(),
              font_variations: FontVariations::default(),
+@@ -1178,6 +1272,13 @@
+ }
+ 
+ impl FontFeatures {
++    /// BYO/OS: the same with one more
++    pub(crate) fn with(&self, tag: FontFeatureTag) -> Self {
++        let mut new = self.clone();
++        new.features.push((tag, 1));
++        new
++    }
++
+     /// Create a new [`FontFeaturesBuilder`].
+     pub fn builder() -> FontFeaturesBuilder {
+         FontFeaturesBuilder::default()
 --- a/src/tuned.rs
 +++ b/src/tuned.rs
 @@ -0,0 +1,668 @@
@@ -2825,5 +3627,273 @@
 +        assert_eq!(of("Lato Extra Light"), "Lato");
 +        assert_eq!(of("Highlight"), "Highlight");
 +        assert_eq!(of("Source Serif 4"), "Source Serif 4");
++    }
++}
+--- a/src/vertical.rs
++++ b/src/vertical.rs
+@@ -0,0 +1,265 @@
++//! BYO/OS: text that goes from top to bottom.
++//!
++//! It is laid out in lines as any other, only that these are as long as the text is high. Then all of it is turned by 90°
++//! clockwise, which is right for Mongolian, and for Latin letters in Chinese and Japanese. Characters that stand upright
++//! are turned back, each in the middle of its line.
++
++use core::ops::Range;
++
++use bevy_math::{Rect, Vec2};
++use bevy_reflect::{std_traits::ReflectDefault, Reflect};
++use swash::{scale::ScaleContext, FontRef};
++
++/// Where lines go, and where the next one is
++#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Hash, Reflect)]
++#[reflect(Default, Clone, PartialEq, Hash)]
++pub enum Writing {
++    /// From left to right (or the other way), and then below
++    #[default]
++    Horizontal,
++    /// From top to bottom, and then to the left: Japanese, Chinese
++    VerticalRl,
++    /// From top to bottom, and then to the right: Mongolian
++    VerticalLr,
++}
++
++impl Writing {
++    /// Whether lines go from top to bottom
++    pub const fn is_vertical(self) -> bool {
++        !matches!(self, Self::Horizontal)
++    }
++
++    /// A size with its sides exchanged if lines are vertical: from the page to the lines, or back
++    pub fn exchanged(self, size: Vec2) -> Vec2 {
++        if self.is_vertical() {
++            Vec2::new(size.y, size.x)
++        } else {
++            size
++        }
++    }
++}
++
++/// What happens to a character when the line is turned
++#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
++pub enum Turn {
++    /// It lies on its side, or the line isn't turned at all.
++    #[default]
++    Turned,
++    /// It stands upright, with the form that the font has for vertical lines.
++    Upright,
++    /// It is upright if the font has such a form, and turned otherwise, such as brackets.
++    IfReplaced,
++    /// Several stand next to each other in the space of one, such as two digits. The number tells them from the next.
++    Together(u32),
++}
++
++/// A place for several characters that are [`Turn::Together`], in physical pixels
++#[derive(Debug, Clone, Copy, PartialEq)]
++pub(crate) struct Cell {
++    pub number: u32,
++    /// How wide they are
++    pub width: f32,
++    /// How much space there is after each in the line, so that all together are as long as one character
++    pub spacing: f32,
++}
++
++/// What Unicode says about a character (`Vertical_Orientation`, UAX #50). Ranges include what isn't assigned.
++#[rustfmt::skip]
++pub fn turn_of(char: char) -> Turn {
++    match char as u32 {
++        0..=0xa6 => Turn::Turned,
++        // Tr
++        0x2018..=0x2019 | 0x201c..=0x201d | 0x2329..=0x232a | 0x3008..=0x3011 | 0x3014..=0x301f | 0x3030 | 0x30a0
++        | 0x30fc | 0xfe59..=0xfe5e | 0xff08..=0xff09 | 0xff1a..=0xff1b | 0xff3b | 0xff3d | 0xff3f | 0xff5b..=0xff60
++        | 0xffe3 => Turn::IfReplaced,
++        // U and Tu
++        0xa7 | 0xa9 | 0xae | 0xb1 | 0xbc..=0xbe | 0xd7 | 0xf7 | 0x2ea..=0x2eb | 0x1100..=0x11ff | 0x1401..=0x167f
++        | 0x18b0..=0x18f5 | 0x2016 | 0x2020..=0x2021 | 0x2030..=0x2031 | 0x203b..=0x203c | 0x2042 | 0x2047..=0x2049
++        | 0x2051 | 0x20dd..=0x20e0 | 0x20e2..=0x20e4 | 0x2100..=0x2101 | 0x2103..=0x2109 | 0x210f | 0x2113..=0x2114
++        | 0x2116..=0x2117 | 0x211e..=0x2123 | 0x2125 | 0x2127 | 0x2129 | 0x212e | 0x2135..=0x213f | 0x2145..=0x214a
++        | 0x214c..=0x214d | 0x214f..=0x2189 | 0x221e | 0x2234..=0x2235 | 0x2300..=0x2307 | 0x230c..=0x231f
++        | 0x2324..=0x2328 | 0x232b | 0x237d..=0x239a | 0x23be..=0x23cd | 0x23cf | 0x23d1..=0x23db | 0x23e2..=0x2422
++        | 0x2424..=0x24ff | 0x25a0..=0x2619 | 0x2620..=0x2767 | 0x2776..=0x2793 | 0x2b12..=0x2b2f | 0x2b50..=0x2b59
++        | 0x2b97 | 0x2bb8..=0x2bd1 | 0x2bd3..=0x2beb | 0x2bf0..=0x2bff | 0x2e50..=0x2e51 | 0x2e80..=0xa4c6
++        | 0xa960..=0xa97c | 0xac00..=0xd7fb | 0xe000..=0xfad9 | 0xfe10..=0xfe19 | 0xfe30..=0xfe48 | 0xfe50..=0xfe57
++        | 0xfe5f..=0xfe62 | 0xfe68..=0xfe6b | 0xff01..=0xff0c | 0xff0e..=0xff19 | 0xff1f..=0xff5a | 0xffe0..=0xffe6
++        | 0xfffc..=0xfffd | 0x10980..=0x1099f | 0x11580..=0x115dd | 0x11a00..=0x11abf | 0x13000..=0x14646
++        | 0x16fe0..=0x1b2fb | 0x1cec0..=0x1d1ea | 0x1d2e0..=0x1d378 | 0x1d800..=0x1daaf | 0x1f000..=0x1f7f0
++        | 0x1f900..=0x1faf8 | 0x20000..=0x33479 | 0xf0000..=0x10fffd => Turn::Upright,
++        _ => Turn::Turned,
++    }
++}
++
++/// The parts of a text that are turned in the same way, in bytes. With `combine_digits`, numbers with one or two digits
++/// stand upright, unless they belong to a longer word.
++pub(crate) fn parts(text: &str, combine_digits: bool) -> Vec<(Range<usize>, Turn)> {
++    let mut parts: Vec<(Range<usize>, Turn)> = Vec::new();
++    let mut chars = text.char_indices().peekable();
++    let mut is_in_word = false;
++    let mut number = 0;
++    while let Some((start, char)) = chars.next() {
++        let mut end = start + char.len_utf8();
++        let mut turn = turn_of(char);
++        // What changes the character before belongs to it: accents, and which one of its forms it has.
++        if matches!(char as u32, 0x300..=0x36f | 0x200d | 0xfe00..=0xfe0f | 0x1f3fb..=0x1f3ff | 0xe0100..=0xe01ef)
++            && let Some((last, _)) = parts.last_mut()
++        {
++            last.end = end;
++            continue;
++        }
++        if combine_digits && char.is_ascii_digit() && !is_in_word {
++            let mut count = 1;
++            while let Some((at, next)) = chars.next_if(|(_, c)| c.is_ascii_digit()) {
++                end = at + next.len_utf8();
++                count += 1;
++            }
++            // As in `1.5`, `12%` and `3D`
++            let goes_on = chars.peek().is_some_and(|(_, c)| c.is_ascii_graphic());
++            if count <= 2 && !goes_on {
++                number += 1;
++                turn = Turn::Together(number);
++            }
++            is_in_word = goes_on;
++        } else {
++            is_in_word = char.is_ascii_graphic();
++        }
++        match parts.last_mut() {
++            Some((last, same)) if *same == turn => last.end = end,
++            _ => parts.push((start..end, turn)),
++        }
++    }
++    parts
++}
++
++/// Whether the font had another form of a character that is [`Turn::IfReplaced`]: then it isn't the one that it has for it
++/// without that.
++pub(crate) fn is_replaced(font: &FontRef, glyph: u16) -> bool {
++    const ALL: [Range<u32>; 16] = [
++        0x2018..0x201a,
++        0x201c..0x201e,
++        0x2329..0x232b,
++        0x3008..0x3012,
++        0x3014..0x3020,
++        0x3030..0x3031,
++        0x30a0..0x30a1,
++        0x30fc..0x30fd,
++        0xfe59..0xfe5f,
++        0xff08..0xff0a,
++        0xff1a..0xff1c,
++        0xff3b..0xff3c,
++        0xff3d..0xff3e,
++        0xff3f..0xff40,
++        0xff5b..0xff61,
++        0xffe3..0xffe4,
++    ];
++    let map = font.charmap();
++    !ALL.into_iter().flatten().any(|c| map.map(c) == glyph)
++}
++
++/// How far above the base line the middle of what a font draws is, as a part of its size. All fonts in a line have that at
++/// the same place if it is vertical.
++pub(crate) fn middle(font: &FontRef, scale_cx: &mut ScaleContext) -> f32 {
++    // The line that joins Mongolian letters is where U+180A is, which is only a piece of it.
++    let stem = font.charmap().map('\u{180a}');
++    if stem != 0 {
++        const SIZE: f32 = 100.0;
++        let mut scaler = scale_cx.builder(*font).size(SIZE).build();
++        if let Some(outline) = scaler.scale_outline(stem) {
++            let bounds = outline.bounds();
++            return (bounds.min.y + bounds.max.y) / 2.0 / SIZE;
++        }
++    }
++    // For Chinese and Japanese, these are the box of a character, other than the values for lines.
++    let typo = |table: &[u8]| {
++        let at = |i: usize| {
++            Some(f32::from(i16::from_be_bytes(
++                table.get(i..i + 2)?.try_into().ok()?,
++            )))
++        };
++        Some((at(68)?, at(70)?))
++    };
++    let units = f32::from(font.metrics(&[]).units_per_em.max(1));
++    let typo = font.table(u32::from_be_bytes(*b"OS/2")).and_then(typo);
++    typo.map_or(0.38, |(up, down)| (up + down) / 2.0 / units)
++}
++
++/// From lines to the page
++#[derive(Debug, Default, Clone, Copy, PartialEq)]
++pub struct Place {
++    /// Where lines go
++    pub writing: Writing,
++    /// How wide the page is, as the first line is at its right in [`Writing::VerticalRl`]
++    pub width: f32,
++}
++
++impl Place {
++    /// Where something in a line is. `line` says from where to where that goes in the block.
++    pub fn to_page(self, line: (f32, f32), rect: Rect) -> Rect {
++        let x = |y: f32| match self.writing {
++            Writing::VerticalRl => self.width - y,
++            // What is above in a line is at the right here, too, but the line after it isn't at its left.
++            _ => line.0 + line.1 - y,
++        };
++        match self.writing {
++            Writing::Horizontal => rect,
++            _ => Rect::new(x(rect.max.y), rect.min.x, x(rect.min.y), rect.max.x),
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn texts(text: &str, combine: bool) -> Vec<(&str, Turn)> {
++        let parts = parts(text, combine).into_iter();
++        parts.map(|(r, t)| (&text[r], t)).collect()
++    }
++
++    #[test]
++    fn what_stands_upright() {
++        use Turn::{IfReplaced, Together, Turned, Upright};
++        assert_eq!(
++            texts("第3章、「Rust」ー", false),
++            [
++                ("第", Upright),
++                ("3", Turned),
++                ("章、", Upright),
++                ("「", IfReplaced),
++                ("Rust", Turned),
++                ("」ー", IfReplaced),
++            ]
++        );
++        assert_eq!(texts("ᠮᠣᠩᠭᠣᠯ 12", false), [("ᠮᠣᠩᠭᠣᠯ 12", Turned)]);
++        assert_eq!(
++            texts("12月3日", true),
++            [
++                ("12", Together(1)),
++                ("月", Upright),
++                ("3", Together(2)),
++                ("日", Upright),
++            ]
++        );
++        for longer in ["2027", "1.5", "B5", "3D", "12%"] {
++            assert_eq!(texts(longer, true), [(longer, Turned)]);
++        }
++        // The accent isn't on its own.
++        assert_eq!(texts("か\u{301}", false), [("か\u{301}", Upright)]);
++    }
++
++    #[test]
++    fn where_lines_are() {
++        let rect = Rect::new(10.0, 22.0, 15.0, 26.0);
++        let at = |writing| {
++            Place {
++                writing,
++                width: 100.0,
++            }
++            .to_page((20.0, 40.0), rect)
++        };
++        assert_eq!(at(Writing::Horizontal), rect);
++        // Close to the top of its line, so close to its right
++        assert_eq!(at(Writing::VerticalRl), Rect::new(74.0, 10.0, 78.0, 15.0));
++        assert_eq!(at(Writing::VerticalLr), Rect::new(34.0, 10.0, 38.0, 15.0));
 +    }
 +}

@@ -245,6 +245,10 @@ msgid "Containers"
 msgstr "컨테이너"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "게임 컨트롤러"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "바탕 화면의 배경화면 및 파일"
 
@@ -1028,6 +1032,66 @@ msgid "The format of color values."
 msgstr "색상 값의 형식입니다."
 
 #: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "화면 컨트롤러가 나타나는 시점입니다. ‘auto’이면 연결된 컨트롤러가 없을 때 컨트롤러가 필요한 게임에서 나타납니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "화면 컨트롤러의 위치입니다. ‘auto’이면 게임에서 원하는 위치에 표시됩니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "떠 있는 컨트롤러의 위치입니다(예: “120 400”)."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "화면 컨트롤러의 크기이며 0.6~1.6입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "화면 컨트롤러의 불투명도이며 0.2~1입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "버튼에 표시되는 글자나 기호입니다. ‘auto’이면 사용 중인 컨트롤러와 같게 표시됩니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "스틱을 얼마나 움직여야 반응하는지를 나타내며 0~0.5입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "확인 버튼과 뒤로 버튼을 서로 바꿉니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "게임 밖에서도 컨트롤러를 사용합니다."
+
+#: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "게임 밖에서 왼쪽 스틱이 하는 일입니다. 포인터를 움직이거나 방향 패드처럼 초점을 옮깁니다. “auto”는 전화기를 제외하고 포인터입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "컨트롤러의 진동 세기이며 0~1입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "오른쪽 스틱으로 스크롤하는 속도입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "왼쪽 스틱이 포인터를 움직이는 속도입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "BYO/OS용으로 만들어지지 않은 앱에서 컨트롤러가 작동하는 방식입니다. ‘keys’이면 키보드와 마우스로 작동합니다."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "버튼이 대신 수행하는 동작으로, 컨트롤러마다 한 줄씩 지정합니다(예: ‘045e-028e app=org.example.Game south=east’)."
+
+#: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
 msgstr "배경화면 이미지의 경로입니다."
 
@@ -1218,6 +1282,10 @@ msgstr "파일을 새 창 대신 탭에서 엽니다."
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "최근에 연 파일입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "텍스트를 가로로 쓸지 세로로 쓸지 여부입니다. ‘auto’이면 텍스트를 따릅니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1764,6 +1832,10 @@ msgid "The languages of apps, the best first, such as “pt-BR en”. Without on
 msgstr "앱의 언어이며 선호하는 순서입니다(예: ‘pt-BR en’). 지정하지 않으면 시스템 언어입니다."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "앱을 위에서 아래로 배치할지 여부이며, 베타입니다. “auto”는 몽골어와 같이 언어를 따릅니다."
+
+#: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
 msgstr "온도를 섭씨 또는 화씨로 표시합니다. ‘auto’이면 지역을 따릅니다."
 
@@ -2130,6 +2202,10 @@ msgstr "포인터의 속도입니다."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "트랙패드 아래에 키를 표시합니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "이 기기를 트랙패드로 사용할지 게임 컨트롤러로 사용할지 지정합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

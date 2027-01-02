@@ -188,7 +188,7 @@ impl<W: Write> Panel<W> {
             em.upsert("menu-bar", "menu-bar", &[])?;
             // Others can have its items, too.
             em.raw(system::menu().as_bytes())?;
-            let keys = [Prop::val("keys", "Meta+F10 Ctrl+F2")];
+            let keys = [Prop::val("keys", "Meta+F10 Ctrl+F2 GamepadNorth")];
             em.upsert("shortcut", "menu-key", &keys)?;
             let keys = "Meta+Alt+Escape Ctrl+Alt+Escape";
             em.upsert("shortcut", "force-key", &[Prop::val("keys", keys)])?;
@@ -219,6 +219,12 @@ impl<W: Write> Panel<W> {
                 Prop::val("default", "auto"),
             ];
             em.upsert("setting", "keyboard", &keyboard)?;
+            let controller = [
+                Prop::val("domain", "controllers"),
+                Prop::val("key", "show"),
+                Prop::val("default", "auto"),
+            ];
+            em.upsert("setting", "controller", &controller)?;
             let first = [
                 Prop::val("domain", "calendar"),
                 Prop::val("key", "week-starts-on"),
@@ -526,6 +532,10 @@ impl<W: Write> Panel<W> {
                 let value = prop(props, "value").unwrap_or("auto");
                 return self.controls.hear_keyboard(value);
             }
+            ("change", "controller") => {
+                let value = prop(props, "value").unwrap_or("auto");
+                return self.controls.hear_controller(value);
+            }
             ("change", "first-day") => {
                 let value = prop(props, "value").unwrap_or_default();
                 return self.calendar.set_first(value);
@@ -810,6 +820,11 @@ impl<W: Write> Panel<W> {
             let is_pinned = prop(props, "checked") == Some("true");
             let value = [Prop::val("value", self.controls.pin_keyboard(is_pinned))];
             self.batch(|em| em.message("set", "keyboard", &value));
+            Vec::new()
+        } else if view == "ctl-controller" {
+            let is_shown = prop(props, "checked") == Some("true");
+            let value = [Prop::val("value", self.controls.show_controller(is_shown))];
+            self.batch(|em| em.message("set", "controller", &value));
             Vec::new()
         } else if view.starts_with("ctl-") {
             self.controls.event(kind, view, props, &self.tree, now)

@@ -1,0 +1,1513 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The license
+#: services/components/list/espeak-ng.toml
+#: services/components/list/lexicon.toml
+#: services/components/list/opensnitch.toml
+#: services/components/list/spelling.toml
+msgid "GPL 3"
+msgstr "GPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/espeak-ng.toml
+msgid "eSpeak NG"
+msgstr "eSpeak NG"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/espeak-ng.toml
+#: services/components/list/speech-voices.toml
+msgid "hear text read aloud"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠳᠠᠭᠤ᠎ᠪᠠᠷ ᠰᠣᠨᠣᠰᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/espeak-ng.toml
+msgid "eSpeak NG is a small speech engine for more than 100 languages. It works offline and sounds like a robot."
+msgstr "eSpeak NG ᠪᠣᠯ 100 ᠭᠠᠷᠤᠢ ᠬᠡᠯᠡ᠎ᠶᠢ ᠤᠩᠰᠢᠳᠠᠭ ᠵᠢᠵᠢᠭ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠶᠤᠮ᠃ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠳᠠᠭᠤ ᠨᠢ ᠮᠠᠰᠢᠨ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠠᠳᠠᠯᠢ ᠰᠣᠨᠣᠰᠳᠠᠨ᠎ᠠ᠃"
+
+#. The license
+#: services/components/list/face-models.toml
+msgid "Apache 2.0 and MIT"
+msgstr "Apache 2.0 ᠪᠠ MIT"
+
+#. The name of a program or a dictionary
+#: services/components/list/face-models.toml
+msgid "Face recognition"
+msgstr "ᠨᠢᠭᠤᠷ ᠲᠠᠨᠢᠬᠤ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/face-models.toml
+msgid "unlock the screen with your face"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠨᠢᠭᠤᠷ᠎ᠢᠶᠠᠷ ᠲᠠᠢᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/face-models.toml
+msgid "All of it runs on this computer, and no pictures are sent anywhere."
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠵᠢᠷᠤᠭ᠎ᠢ ᠶᠠᠮᠠᠷ ᠴᠦ ᠭᠠᠵᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. The license
+#: services/components/list/ffmpeg.toml
+msgid "LGPL or GPL, depending on how it was built"
+msgstr "LGPL ᠪᠤᠶᠤ GPL᠂ ᠶᠠᠭᠠᠬᠢᠵᠤ ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠎ᠠᠴᠠ ᠰᠢᠯᠲᠠᠭᠠᠯᠠᠨ᠎ᠠ"
+
+#. The name of a program or a dictionary
+#: services/components/list/ffmpeg.toml
+msgid "ffmpeg"
+msgstr "ffmpeg"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/ffmpeg.toml
+msgid "read and create videos"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠤᠩᠰᠢᠬᠤ ᠪᠠ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/ffmpeg.toml
+msgid "It only runs when needed."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#. About a package
+#: services/components/list/ffmpeg.toml
+msgid "The version from RPM Fusion is called “ffmpeg” and supports more formats."
+msgstr "RPM Fusion᠎ᠤ ᠬᠡᠪᠯᠡᠯ ᠪᠣᠯ 《ffmpeg》 ᠭᠡᠵᠦ ᠨᠡᠷᠡᠯᠡᠭᠳᠡᠳᠡᠭ᠂ ᠪᠠᠰᠠ ᠨᠡᠩ ᠣᠯᠠᠨ ᠹᠣᠷᠮᠠᠲ᠋ ᠳᠡᠮᠵᠢᠨ᠎ᠡ᠃"
+
+#. The license
+#: services/components/list/firewalld.toml
+#: services/components/list/fprintd.toml
+#: services/components/list/lexicon.toml
+#: services/components/list/man.toml
+#: services/components/list/mercurial.toml
+#: services/components/list/udisks.toml
+msgid "GPL 2 or later"
+msgstr "GPL 2 ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠰᠢᠨ᠎ᠡ"
+
+#. The name of a program or a dictionary
+#: services/components/list/firewalld.toml
+msgid "firewalld"
+msgstr "firewalld"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/firewalld.toml
+msgid "choose what others can connect to"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠶᠠᠭᠤᠨ᠎ᠳᠤ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/firewalld.toml
+msgid "It blocks connections from other computers, except to services and ports that you allow."
+msgstr "ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠡᠴᠡ ᠢᠷᠡᠬᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠣᠷᠢᠭᠯᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠪᠠ ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠬᠣᠷᠢᠭᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/fprintd.toml
+msgid "fprintd"
+msgstr "fprintd"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/fprintd.toml
+msgid "read fingerprints"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠬᠤ"
+
+#. The license
+#: services/components/list/git.toml
+#: services/components/list/lexicon.toml
+#: services/components/list/qemu-tools.toml
+#: services/components/list/qemu.toml
+#: services/components/list/spelling.toml
+msgid "GPL 2"
+msgstr "GPL 2"
+
+#. The name of a program or a dictionary
+#: services/components/list/git.toml
+msgid "Git"
+msgstr "Git"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/git.toml
+#: services/components/list/jujutsu.toml
+#: services/components/list/mercurial.toml
+msgid "browse versions"
+msgstr "ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠦᠵᠡᠬᠦ"
+
+#. More about a program or a dictionary
+#: services/components/list/git.toml
+#: services/components/list/jujutsu.toml
+#: services/components/list/mercurial.toml
+msgid "It keeps the history of the files in a project."
+msgstr "ᠲᠥᠰᠥᠯ᠎ᠦᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#. The license
+#: services/components/list/go-fonts.toml
+msgid "BSD 3-Clause"
+msgstr "BSD 3-Clause"
+
+#. The name of a program or a dictionary
+#: services/components/list/go-fonts.toml
+msgid "Go Fonts"
+msgstr "Go Fonts"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/go-fonts.toml
+msgid "have the font that Cupertino Pinstripe was made for"
+msgstr "Cupertino Pinstripe ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠲᠡᠢ ᠪᠣᠯᠬᠤ"
+
+#. The license
+#: services/components/list/input-dictionaries.toml
+msgid "Several free licenses, including CC BY-SA 3.0"
+msgstr "ᠬᠡᠳᠦ ᠬᠡᠳᠦᠨ ᠴᠢᠯᠦᠭᠡ᠎ᠲᠡᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠂ CC BY-SA 3.0 ᠴᠦ ᠪᠠᠭᠲᠠᠨ᠎ᠠ"
+
+#. The name of a program or a dictionary
+#: services/components/list/input-dictionaries.toml
+msgid "Japanese and Chinese dictionaries"
+msgstr "ᠶᠠᠫᠣᠨ ᠪᠠ ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/input-dictionaries.toml
+msgid "type Japanese and Chinese"
+msgstr "ᠶᠠᠫᠣᠨ ᠪᠠ ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#. The license
+#: services/components/list/jujutsu.toml
+#: services/components/list/language-model.toml
+#: services/components/list/podman.toml
+#: services/components/list/spelling.toml
+msgid "Apache 2.0"
+msgstr "Apache 2.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/jujutsu.toml
+msgid "Jujutsu"
+msgstr "Jujutsu"
+
+#. The license
+#: services/components/list/ladybird.toml
+#: services/components/list/libfido2.toml
+#: services/components/list/restic.toml
+msgid "BSD 2-Clause"
+msgstr "BSD 2-Clause"
+
+#. The name of a program or a dictionary
+#: services/components/list/ladybird.toml
+msgid "Ladybird"
+msgstr "Ladybird"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/ladybird.toml
+msgid "browse the web"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ ᠦᠵᠡᠬᠦ"
+
+#. More about a program or a dictionary
+#: services/components/list/ladybird.toml
+msgid "Ladybird is the engine that displays websites. It’s still an early version, so don’t rely on it for anything important."
+msgstr "Ladybird ᠪᠣᠯ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠳᠡᠭ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠶᠤᠮ᠃ ᠡᠨᠡ ᠨᠢ ᠪᠠᠰᠠ ᠯᠡ ᠡᠷᠲᠡᠨ᠎ᠦ ᠬᠡᠪᠯᠡᠯ ᠲᠤᠯᠠ ᠴᠢᠬᠤᠯᠠ ᠵᠦᠢᠯ᠎ᠳᠦ ᠪᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/language-model.toml
+msgid "Language model for typing"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ᠎ᠳᠤ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠬᠡᠯᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/language-model.toml
+msgid "suggest words that fit what you write on the on-screen keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢᠶᠠᠷ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠦᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/language-model.toml
+msgid "This is Granite 4.0 350M by IBM. It works in English, German, Spanish, French, Italian, Portuguese, Dutch, Czech, Arabic, Japanese, Korean and Chinese. It runs on this computer, and nothing you type is sent anywhere."
+msgstr "ᠡᠨᠡ ᠨᠢ IBM᠎ᠦᠨ Granite 4.0 350M ᠶᠤᠮ᠃ ᠠᠩᠭᠯᠢ᠂ ᠭᠧᠷᠮᠠᠨ᠂ ᠢᠰᠫᠠᠨᠢ᠂ ᠹᠷᠠᠨᠴᠢ᠂ ᠢᠲᠠᠯᠢ᠂ ᠫᠣᠷᠲᠤᠭᠠᠯ᠂ ᠨᠢᠳᠧᠷᠯᠠᠨᠳ᠂ ᠴᠧᠬ᠂ ᠠᠷᠠᠪ᠂ ᠶᠠᠫᠣᠨ᠂ ᠰᠣᠯᠣᠩᠭᠣᠰ᠂ ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ᠂ ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠶᠠᠮᠠᠷ ᠴᠦ ᠭᠠᠵᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Swedish – English dictionary"
+msgstr "ᠱᠸᠧᠳ᠋ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/lexicon.toml
+msgid "translate words"
+msgstr "ᠦᠭᠡ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish – German dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ – ᠭᠧᠷᠮᠠᠨ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/words.toml
+msgid "CC BY-SA 4.0"
+msgstr "CC BY-SA 4.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish – French dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ – ᠹᠷᠠᠨᠴᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish – English dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Russian – English dictionary"
+msgstr "ᠣᠷᠣᠰ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Portuguese – English dictionary"
+msgstr "ᠫᠣᠷᠲᠤᠭᠠᠯ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Polish – English dictionary"
+msgstr "ᠫᠣᠯᠱᠠ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Italian – English dictionary"
+msgstr "ᠢᠲᠠᠯᠢ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Hungarian – English dictionary"
+msgstr "ᠬᠠᠩᠭᠠᠷᠢ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – Spanish dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ – ᠢᠰᠫᠠᠨᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – Russian dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ – ᠣᠷᠣᠰ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – Polish dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ – ᠫᠣᠯᠱᠠ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – French dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ – ᠹᠷᠠᠨᠴᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "GPL 3 or AGPL 3"
+msgstr "GPL 3 ᠪᠤᠶᠤ AGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – English dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French – Spanish dictionary"
+msgstr "ᠹᠷᠠᠨᠴᠢ – ᠢᠰᠫᠠᠨᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French – German dictionary"
+msgstr "ᠹᠷᠠᠨᠴᠢ – ᠭᠧᠷᠮᠠᠨ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French – English dictionary"
+msgstr "ᠹᠷᠠᠨᠴᠢ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Finnish – English dictionary"
+msgstr "ᠹᠢᠨᠯᠠᠨᠳ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Turkish dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠲᠦᠷᠺ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Swedish dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠱᠸᠧᠳ᠋ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Spanish dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠢᠰᠫᠠᠨᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Russian dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠣᠷᠣᠰ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Portuguese dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠫᠣᠷᠲᠤᠭᠠᠯ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "GPL 3 or GFDL 1.2"
+msgstr "GPL 3 ᠪᠤᠶᠤ GFDL 1.2"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Polish dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠫᠣᠯᠱᠠ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Japanese dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠶᠠᠫᠣᠨ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Italian dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠢᠲᠠᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Hungarian dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠬᠠᠩᠭᠠᠷᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – German dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠭᠧᠷᠮᠠᠨ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – French dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠹᠷᠠᠨᠴᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Finnish dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠹᠢᠨᠯᠠᠨᠳ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Dutch dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠨᠢᠳᠧᠷᠯᠠᠨᠳ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Czech dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠴᠧᠬ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Chinese dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠬᠢᠲᠠᠳ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Arabic dictionary"
+msgstr "ᠠᠩᠭᠯᠢ – ᠠᠷᠠᠪ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Dutch – English dictionary"
+msgstr "ᠨᠢᠳᠧᠷᠯᠠᠨᠳ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Arabic – English dictionary"
+msgstr "ᠠᠷᠠᠪ – ᠠᠩᠭᠯᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/spelling.toml
+msgid "GPL 2, LGPL 2.1 or MPL 1.1"
+msgstr "GPL 2᠂ LGPL 2.1 ᠪᠤᠶᠤ MPL 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Ukrainian thesaurus"
+msgstr "ᠤᠺᠷᠠᠢᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/lexicon.toml
+msgid "find synonyms"
+msgstr "ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡ ᠬᠠᠢᠬᠤ"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "Synlex license"
+msgstr "Synlex ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Swedish thesaurus"
+msgstr "ᠱᠸᠧᠳ᠋ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/spelling.toml
+msgid "LGPL 2.1"
+msgstr "LGPL 2.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish thesaurus"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Russian thesaurus"
+msgstr "ᠣᠷᠣᠰ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "CC BY 3.0"
+msgstr "CC BY 3.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Portuguese thesaurus"
+msgstr "ᠫᠣᠷᠲᠤᠭᠠᠯ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Italian thesaurus"
+msgstr "ᠢᠲᠠᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Hungarian thesaurus"
+msgstr "ᠬᠠᠩᠭᠠᠷᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German thesaurus"
+msgstr "ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French thesaurus"
+msgstr "ᠹᠷᠠᠨᠴᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/speech-voices.toml
+msgid "CC BY 4.0"
+msgstr "CC BY 4.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Catalan thesaurus"
+msgstr "ᠺᠠᠲ᠋ᠠᠯᠠᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Open English WordNet"
+msgstr "Open English WordNet"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/lexicon.toml
+msgid "look up words"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠡᠴᠡ ᠦᠭᠡ ᠬᠠᠢᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "It has definitions, examples, synonyms and antonyms."
+msgstr "ᠲᠠᠢᠯᠪᠤᠷᠢ᠂ ᠵᠢᠰᠢᠶ᠎ᠡ᠂ ᠣᠢᠷ᠎ᠠ ᠤᠳᠬᠠᠲᠤ ᠦᠭᠡ ᠪᠠ ᠡᠰᠡᠷᠭᠦ ᠤᠳᠬᠠᠲᠤ ᠦᠭᠡ᠎ᠲᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/libfido2.toml
+msgid "libfido2"
+msgstr "libfido2"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/libfido2.toml
+msgid "use security keys"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#. The name of a program or a dictionary
+#: services/components/list/man.toml
+msgid "man"
+msgstr "man"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/man.toml
+msgid "read manual pages"
+msgstr "ᠭᠠᠷ ᠠᠪᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠤᠩᠰᠢᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/man.toml
+msgid "Most programs for the terminal come with manual pages."
+msgstr "ᠦᠵᠦᠭᠦᠷ᠎ᠦᠨ ᠣᠯᠠᠩᠬᠢ ᠫᠷᠣᠭᠷᠠᠮ ᠭᠠᠷ ᠳᠡᠪᠲᠡᠷ᠎ᠦᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠲᠠᠢ ᠢᠷᠡᠳᠡᠭ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/mercurial.toml
+msgid "Mercurial"
+msgstr "Mercurial"
+
+#. The license
+#: services/components/list/mpv.toml
+msgid "GPL 2 or LGPL 2.1, depending on how it was built"
+msgstr "GPL 2 ᠪᠤᠶᠤ LGPL 2.1᠂ ᠶᠠᠭᠠᠬᠢᠵᠤ ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠎ᠠᠴᠠ ᠰᠢᠯᠲᠠᠭᠠᠯᠠᠨ᠎ᠠ"
+
+#. The name of a program or a dictionary
+#: services/components/list/mpv.toml
+msgid "mpv"
+msgstr "mpv"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/mpv.toml
+msgid "play videos and music"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠬᠥᠭᠵᠢᠮ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. The name of a program or a dictionary
+#: services/components/list/opensnitch.toml
+msgid "OpenSnitch"
+msgstr "OpenSnitch"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/opensnitch.toml
+msgid "control what apps connect to"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠶᠠᠭᠤᠨ᠎ᠳᠤ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/opensnitch.toml
+msgid "When an app connects to a new server, you’re asked whether to allow it."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠰᠢᠨ᠎ᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠲᠠᠨ᠎ᠠᠴᠠ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#. The license
+#: services/components/list/openssh-server.toml
+#: services/components/list/spelling.toml
+msgid "BSD"
+msgstr "BSD"
+
+#. The name of a program or a dictionary
+#: services/components/list/openssh-server.toml
+msgid "OpenSSH Server"
+msgstr "OpenSSH ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/openssh-server.toml
+msgid "let linked devices sign in"
+msgstr "ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#. More about a program or a dictionary
+#: services/components/list/openssh-server.toml
+msgid "Remote Apps on your other devices uses it. Some systems also start it for the network when it’s installed."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ᠃ ᠵᠠᠷᠢᠮ ᠰᠢᠰᠲ᠋ᠧᠮ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠭᠦᠨ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠪᠠᠰᠠ ᠡᠬᠢᠯᠡᠭᠦᠯᠳᠡᠭ᠃"
+
+#. About a package
+#: services/components/list/openssh-server.toml
+msgid "The one that comes with macOS can’t be used for this. Terminals then also use the “ssh” of Homebrew, which doesn’t support “UseKeychain”. To keep Apple’s there: brew unlink openssh"
+msgstr ""
+
+#. The license
+#: services/components/list/piper.toml
+msgid "MIT, with eSpeak NG under GPL 3"
+msgstr "MIT᠂ eSpeak NG ᠨᠢ GPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/piper.toml
+msgid "Piper"
+msgstr "Piper"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/piper.toml
+msgid "use downloaded voices"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠳᠠᠭᠤ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#. More about a program or a dictionary
+#: services/components/list/piper.toml
+msgid "Piper is a speech engine that works offline."
+msgstr "Piper ᠪᠣᠯ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ ᠲᠧᠺᠰᠲ ᠤᠩᠰᠢᠬᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠶᠤᠮ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/podman.toml
+msgid "Podman"
+msgstr "Podman"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/podman.toml
+msgid "run containers"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠶᠠᠪᠤᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/podman.toml
+msgid "Docker, OrbStack, Colima, Rancher Desktop and Apple’s container also work."
+msgstr "Docker᠂ OrbStack᠂ Colima᠂ Rancher Desktop ᠪᠠ Apple᠎ᠦᠨ container ᠴᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#. The license
+#: services/components/list/poppler.toml
+#: services/components/list/spelling.toml
+#: services/components/list/transmission.toml
+msgid "GPL 2 or 3"
+msgstr "GPL 2 ᠪᠤᠶᠤ 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/poppler.toml
+msgid "Poppler"
+msgstr "Poppler"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/poppler.toml
+msgid "search in PDFs"
+msgstr "PDF ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠬᠠᠢᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/poppler.toml
+msgid "It gets the text out of them."
+msgstr "ᠲᠡᠳᠡᠨ᠎ᠡᠴᠡ ᠲᠧᠺᠰᠲ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu-tools.toml
+msgid "QEMU Disk Tools"
+msgstr "QEMU ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠠᠭᠠᠵᠢ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/qemu-tools.toml
+msgid "create virtual machines"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/qemu-tools.toml
+msgid "The program “qemu-img” is part of QEMU."
+msgstr "《qemu-img》 ᠫᠷᠣᠭᠷᠠᠮ ᠪᠣᠯ QEMU᠎ᠶᠢᠨ ᠨᠢᠭᠡ ᠬᠡᠰᠡᠭ ᠶᠤᠮ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "QEMU"
+msgstr "QEMU"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/qemu.toml
+msgid "run virtual machines"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ ᠶᠠᠪᠤᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/qemu.toml
+#: services/components/list/transmission.toml
+msgid "It runs separately, and only for this app."
+msgstr "ᠲᠤᠰᠠᠭᠠᠷ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ᠂ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-x86"
+msgstr "qemu-x86"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-desktop"
+msgstr "qemu-desktop"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-system-x86"
+msgstr "qemu-system-x86"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-system-x86_64"
+msgstr "qemu-system-x86_64"
+
+#. The name of a program or a dictionary
+#: services/components/list/restic.toml
+msgid "restic"
+msgstr "restic"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/restic.toml
+msgid "back up files"
+msgstr "ᠹᠠᠢᠯ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#. More about a program or a dictionary
+#: services/components/list/restic.toml
+msgid "It encrypts and stores what has changed. It only runs during a backup."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠵᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃ ᠵᠥᠪᠬᠡᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#. The license
+#: services/components/list/roboto.toml
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Open Font License 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/roboto.toml
+msgid "Roboto"
+msgstr "Roboto"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/roboto.toml
+msgid "have the font that Paper was made for"
+msgstr "《ᠴᠠᠭᠠᠰᠤ》 ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠲᠡᠢ ᠪᠣᠯᠬᠤ"
+
+#. The license
+#: services/components/list/sherpa-onnx.toml
+msgid "Apache 2.0, with ONNX Runtime under MIT"
+msgstr "Apache 2.0᠂ ONNX Runtime ᠨᠢ MIT"
+
+#. The name of a program or a dictionary
+#: services/components/list/sherpa-onnx.toml
+msgid "sherpa-onnx"
+msgstr "sherpa-onnx"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/sherpa-onnx.toml
+#: services/components/list/speech-models-live.toml
+msgid "dictate text live"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠳᠠᠷᠤᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/sherpa-onnx.toml
+msgid "It turns speech into text while you speak, on this computer. It works offline, and nothing you say is sent anywhere."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠶᠠᠷᠢᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠨ᠎ᠠ᠃ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠬᠡᠯᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠶᠠᠮᠠᠷ ᠴᠦ ᠭᠠᠵᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. The license
+#: services/components/list/speech-models-live.toml
+msgid "CC BY-SA"
+msgstr "CC BY-SA"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Small live speech model (Spanish)"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠳᠠᠷᠤᠢ ᠲᠠᠨᠢᠬᠤ ᠵᠢᠵᠢᠭ ᠵᠠᠭᠪᠤᠷ (ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡ)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It only knows Spanish, and also works well on older computers."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡ ᠮᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠠᠭᠤᠴᠢᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠴᠦ ᠰᠠᠢᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Small live speech model (German)"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠳᠠᠷᠤᠢ ᠲᠠᠨᠢᠬᠤ ᠵᠢᠵᠢᠭ ᠵᠠᠭᠪᠤᠷ (ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡ)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It only knows German, and also works well on older computers."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡ ᠮᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠠᠭᠤᠴᠢᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠴᠦ ᠰᠠᠢᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Small live speech model (English)"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠳᠠᠷᠤᠢ ᠲᠠᠨᠢᠬᠤ ᠵᠢᠵᠢᠭ ᠵᠠᠭᠪᠤᠷ (ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It only knows English, and also works well on older computers."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ ᠮᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠠᠭᠤᠴᠢᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠴᠦ ᠰᠠᠢᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#. The license
+#: services/components/list/speech-models-live.toml
+msgid "OpenMDW 1.1"
+msgstr "OpenMDW 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Live speech model"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠳᠠᠷᠤᠢ ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It knows 35 languages, and needs a fast computer and about 1 GB of memory."
+msgstr "35 ᠬᠡᠯᠡ ᠮᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠤᠷᠳᠤᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠪᠠ 1 GB ᠣᠷᠴᠢᠮ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#. The license
+#: services/components/list/speech-models.toml
+#: services/components/list/whisper.toml
+#: services/components/list/xwayland.toml
+msgid "MIT"
+msgstr "MIT"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "Accurate speech model"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠨᠠᠷᠢᠨ ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/speech-models.toml
+#: services/components/list/whisper.toml
+msgid "dictate text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "It makes the fewest mistakes, but needs a fast computer and about 1 GB of memory."
+msgstr "ᠬᠠᠮᠤᠭ ᠪᠠᠭ᠎ᠠ ᠠᠯᠳᠠᠨ᠎ᠠ᠃ ᠬᠠᠷᠢᠨ ᠬᠤᠷᠳᠤᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠪᠠ 1 GB ᠣᠷᠴᠢᠮ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "Balanced speech model"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠲᠡᠩᠴᠡᠭᠦᠦ ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "It works well on most computers."
+msgstr "ᠣᠯᠠᠩᠬᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠠᠢᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "Fast speech model"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠬᠤᠷᠳᠤᠨ ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "It makes more mistakes than larger models, but also works well on older computers."
+msgstr "ᠶᠡᠬᠡ ᠵᠠᠭᠪᠤᠷ᠎ᠠᠴᠠ ᠠᠯᠳᠠᠭ᠎ᠠ ᠣᠯᠠᠨ᠃ ᠬᠠᠷᠢᠨ ᠬᠠᠭᠤᠴᠢᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠴᠦ ᠰᠠᠢᠨ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#. The license
+#: services/components/list/speech-voices.toml
+#: services/components/list/spelling.toml
+msgid "CC BY-SA 3.0"
+msgstr "CC BY-SA 3.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Ona (Catalan)"
+msgstr "Ona (ᠺᠠᠲ᠋ᠠᠯᠠᠨ ᠬᠡᠯᠡ)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "This voice also needs Piper, a free speech engine of about 26 MB."
+msgstr "ᠡᠨᠡ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ᠎ᠳᠤ Piper ᠪᠠᠰᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠲᠡᠷᠡ ᠨᠢ 26 MB ᠣᠷᠴᠢᠮ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠶᠤᠮ᠃"
+
+#. The license
+#: services/components/list/speech-voices.toml
+msgid "CC0"
+msgstr "CC0"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Mihai (Romanian)"
+msgstr "Mihai (ᠷᠤᠮᠢᠨ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Anna (Hungarian)"
+msgstr "Anna (ᠬᠠᠩᠭᠠᠷᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Harri (Finnish)"
+msgstr "Harri (ᠹᠢᠨᠯᠠᠨᠳ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "NST (Swedish)"
+msgstr "NST (ᠱᠸᠧᠳ᠋ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Talesyntese (Norwegian)"
+msgstr "Talesyntese (ᠨᠣᠷᠸᠧᠭᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Talesyntese (Danish)"
+msgstr "Talesyntese (ᠳᠠᠨᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Kasandra (Czech)"
+msgstr "Kasandra (ᠴᠧᠬ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Darkman (Polish)"
+msgstr "Darkman (ᠫᠣᠯᠱᠠ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Gosia (Polish)"
+msgstr "Gosia (ᠫᠣᠯᠱᠠ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Nathalie (Flemish)"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Pim (Dutch)"
+msgstr "Pim (ᠨᠢᠳᠧᠷᠯᠠᠨᠳ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Ronnie (Dutch)"
+msgstr "Ronnie (ᠨᠢᠳᠧᠷᠯᠠᠨᠳ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Tugão (Portuguese)"
+msgstr "Tugão (ᠫᠣᠷᠲᠤᠭᠠᠯ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Cadu (Brazilian Portuguese)"
+msgstr "Cadu (ᠪᠷᠠᠽᠢᠯ᠎ᠤᠨ ᠫᠣᠷᠲᠤᠭᠠᠯ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Faber (Brazilian Portuguese)"
+msgstr "Faber (ᠪᠷᠠᠽᠢᠯ᠎ᠤᠨ ᠫᠣᠷᠲᠤᠭᠠᠯ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Serena (Italian)"
+msgstr "Serena (ᠢᠲᠠᠯᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Paola (Italian)"
+msgstr "Paola (ᠢᠲᠠᠯᠢ ᠬᠡᠯᠡ)"
+
+#. The license
+#: services/components/list/speech-voices.toml
+msgid "Unlicense"
+msgstr "Unlicense"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Ald (Mexican Spanish)"
+msgstr "Ald (ᠮᠧᠺᠰᠢᠺᠣ᠎ᠶᠢᠨ ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Dave (Spanish)"
+msgstr "Dave (ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Gilles (French)"
+msgstr "Gilles (ᠹᠷᠠᠨᠴᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Siwis (French)"
+msgstr "Siwis (ᠹᠷᠠᠨᠴᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Kerstin (German)"
+msgstr "Kerstin (ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Thorsten (German)"
+msgstr "Thorsten (ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Alba (British English)"
+msgstr "Alba (ᠠᠩᠭᠯᠢ᠎ᠶᠢᠨ ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Cori (British English)"
+msgstr "Cori (ᠠᠩᠭᠯᠢ᠎ᠶᠢᠨ ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Joe (US English)"
+msgstr "Joe (ᠠᠮᠧᠷᠢᠺᠠ᠎ᠶᠢᠨ ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ)"
+
+#. The license
+#: services/components/list/speech-voices.toml
+msgid "Public domain"
+msgstr "ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠥᠮᠴᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Norman (US English)"
+msgstr "Norman (ᠠᠮᠧᠷᠢᠺᠠ᠎ᠶᠢᠨ ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Kristin (US English)"
+msgstr "Kristin (ᠠᠮᠧᠷᠢᠺᠠ᠎ᠶᠢᠨ ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "MPL 1.1"
+msgstr "MPL 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Ukrainian dictionary"
+msgstr "ᠤᠺᠷᠠᠢᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/spelling.toml
+msgid "check spelling"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠠᠯᠳᠠᠭ᠎ᠠ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ"
+
+#. The license
+#: services/components/list/spelling.toml
+#: services/components/list/syncthing.toml
+msgid "MPL 2.0"
+msgstr "MPL 2.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Turkish dictionary"
+msgstr "ᠲᠦᠷᠺ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 3"
+msgstr "LGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Swedish (Sweden) dictionary"
+msgstr "ᠱᠸᠧᠳ᠋ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠱᠸᠧᠳ᠋)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Swedish (Finland) dictionary"
+msgstr "ᠱᠸᠧᠳ᠋ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠹᠢᠨᠯᠠᠨᠳ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL 3, LGPL 3 or MPL 1.1"
+msgstr "GPL 3᠂ LGPL 3 ᠪᠤᠶᠤ MPL 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Venezuela) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠸᠧᠨᠧᠰᠦᠧᠯᠠ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (United States) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠠᠮᠧᠷᠢᠺᠠ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Spain) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠢᠰᠫᠠᠨᠢ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Peru) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠫᠧᠷᠦ᠋)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Mexico) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠮᠧᠺᠰᠢᠺᠣ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Colombia) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠺᠣᠯᠣᠮᠪᠢ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Chile) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠴᠢᠯᠢ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Argentina) dictionary"
+msgstr "ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠠᠷᠭᠧᠨ᠋ᠲ᠋ᠢᠨ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL or GPL"
+msgstr "LGPL ᠪᠤᠶᠤ GPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Slovenian dictionary"
+msgstr "ᠰᠯᠣᠸᠧᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Slovak dictionary"
+msgstr "ᠰᠯᠣᠸᠠᠺ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 3, MPL 2.0 or GPL 3"
+msgstr "LGPL 3᠂ MPL 2.0 ᠪᠤᠶᠤ GPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Serbian (Latin) dictionary"
+msgstr "ᠰᠧᠷᠪ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠯᠠᠲᠢᠨ ᠦᠰᠦᠭ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Serbian dictionary"
+msgstr "ᠰᠧᠷᠪ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Scottish Gaelic dictionary"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Russian dictionary"
+msgstr "ᠣᠷᠣᠰ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Romanian dictionary"
+msgstr "ᠷᠤᠮᠢᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Portuguese (Portugal) dictionary"
+msgstr "ᠫᠣᠷᠲᠤᠭᠠᠯ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠫᠣᠷᠲᠤᠭᠠᠯ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 3 and MPL"
+msgstr "LGPL 3 ᠪᠠ MPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Portuguese (Brazil) dictionary"
+msgstr "ᠫᠣᠷᠲᠤᠭᠠᠯ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠪᠷᠠᠽᠢᠯ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL 2, LGPL 2.1, MPL 1.1, Apache 2.0 or CC BY 4.0"
+msgstr "GPL 2᠂ LGPL 2.1᠂ MPL 1.1᠂ Apache 2.0 ᠪᠤᠶᠤ CC BY 4.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Polish dictionary"
+msgstr "ᠫᠣᠯᠱᠠ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Persian dictionary"
+msgstr "ᠫᠧᠷᠰ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Norwegian Nynorsk dictionary"
+msgstr "ᠨᠣᠷᠸᠧᠭᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (Nynorsk)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Norwegian Bokmål dictionary"
+msgstr "ᠨᠣᠷᠸᠧᠭᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (Bokmål)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Lithuanian dictionary"
+msgstr "ᠯᠢᠲᠸᠠ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Latvian dictionary"
+msgstr "ᠯᠠᠲ᠋ᠸᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Italian dictionary"
+msgstr "ᠢᠲᠠᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Indonesian dictionary"
+msgstr "ᠢᠨᠳᠣᠨᠧᠽᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Icelandic dictionary"
+msgstr "ᠢᠰᠯᠠᠨᠳ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "MPL 2.0 or LGPL 3"
+msgstr "MPL 2.0 ᠪᠤᠶᠤ LGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Hungarian dictionary"
+msgstr "ᠬᠠᠩᠭᠠᠷᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Hindi dictionary"
+msgstr "ᠬᠢᠨᠳᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "AGPL 3"
+msgstr "AGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Hebrew dictionary"
+msgstr ""
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "MPL 1.1, GPL 2 or LGPL 2.1"
+msgstr "MPL 1.1᠂ GPL 2 ᠪᠤᠶᠤ LGPL 2.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Greek dictionary"
+msgstr "ᠭᠷᠧᠺ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "German (Switzerland) dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠱᠸᠧᠢᠼᠠᠷᠢ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "German (Germany) dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠭᠧᠷᠮᠠᠨ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "German (Austria) dictionary"
+msgstr "ᠭᠧᠷᠮᠠᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠠᠦ᠋ᠰᠲ᠋ᠷᠢ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Galician dictionary"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "French dictionary"
+msgstr "ᠹᠷᠠᠨᠴᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL and that of EKI"
+msgstr "LGPL ᠪᠠ EKI᠎ᠶᠢᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Estonian dictionary"
+msgstr "ᠡᠰᠲᠣᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL 2 or newer"
+msgstr "GPL 2 ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠰᠢᠨ᠎ᠡ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Esperanto dictionary"
+msgstr "ᠡᠰᠫᠧᠷᠠᠨ᠋ᠲ᠋ᠣ᠋ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "SCOWL, like MIT"
+msgstr "SCOWL᠂ MIT᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (United States) dictionary"
+msgstr "ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠠᠮᠧᠷᠢᠺᠠ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL"
+msgstr "LGPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (United Kingdom) dictionary"
+msgstr "ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠶᠡᠬᠡ ᠪᠷᠢᠲ᠋ᠠᠨᠢ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (South Africa) dictionary"
+msgstr "ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠡᠮᠦᠨᠡᠲᠦ ᠠᠹᠷᠢᠺᠠ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (Canada) dictionary"
+msgstr "ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠺᠠᠨᠠᠳᠠ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (Australia) dictionary"
+msgstr "ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ (ᠠᠦ᠋ᠰᠲ᠋ᠷᠠᠯᠢ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "BSD or CC BY 3.0"
+msgstr "BSD ᠪᠤᠶᠤ CC BY 3.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Dutch dictionary"
+msgstr "ᠨᠢᠳᠧᠷᠯᠠᠨᠳ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Danish dictionary"
+msgstr "ᠳᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL"
+msgstr "GPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Czech dictionary"
+msgstr "ᠴᠧᠬ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Croatian dictionary"
+msgstr ""
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 2.1 or GPL 2"
+msgstr "LGPL 2.1 ᠪᠤᠶᠤ GPL 2"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Catalan dictionary"
+msgstr "ᠺᠠᠲ᠋ᠠᠯᠠᠨ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Bulgarian dictionary"
+msgstr "ᠪᠣᠯᠭᠠᠷ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Breton dictionary"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Bengali dictionary"
+msgstr "ᠪᠧᠨᠭᠠᠯ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "CC BY-SA 4.0 or LGPL 3"
+msgstr "CC BY-SA 4.0 ᠪᠤᠶᠤ LGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Belarusian dictionary"
+msgstr "ᠪᠧᠯᠣᠷᠦ᠋ᠰ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Arabic dictionary"
+msgstr "ᠠᠷᠠᠪ ᠬᠡᠯᠡᠨ᠎ᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Afrikaans dictionary"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/syncthing.toml
+msgid "Syncthing"
+msgstr "Syncthing"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/syncthing.toml
+msgid "keep shared folders on this device"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/syncthing.toml
+msgid "It runs in the background while a folder is synchronized. Folders with other people need version 2.2 or later."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠷᠤ᠎ᠳᠤ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ 2.2 ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/transmission.toml
+msgid "Transmission"
+msgstr "Transmission"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/transmission.toml
+msgid "download torrents"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+#. About a package
+#: services/components/list/transmission.toml
+msgid "This also starts a system-wide service, which isn’t used here. To turn it off: sudo systemctl disable --now transmission-daemon"
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠦᠬᠦ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠪᠠᠰᠠ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠡᠨᠳᠡ ᠲᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠬᠠᠭᠠᠬᠤ ᠵᠠᠷᠯᠢᠭ᠄ sudo systemctl disable --now transmission-daemon"
+
+#. The name of a program or a dictionary
+#: services/components/list/udisks.toml
+msgid "UDisks"
+msgstr "UDisks"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/udisks.toml
+msgid "manage disks"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠬᠠᠮᠢᠶᠠᠷᠬᠤ"
+
+#. The license
+#: services/components/list/wenquanyi.toml
+msgid "GPL 2, with an exception for documents"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/wenquanyi.toml
+msgid "WenQuanYi Bitmap Song"
+msgstr "WenQuanYi Bitmap Song"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/wenquanyi.toml
+msgid "make small Chinese text clearer on screens with few colors"
+msgstr "ᠥᠩᠭᠡ ᠴᠥᠭᠡᠨ᠎ᠲᠡᠢ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠢᠵᠢᠭ ᠬᠢᠲᠠᠳ ᠦᠰᠦᠭ᠎ᠢ ᠨᠡᠩ ᠲᠣᠳᠤᠷᠬᠠᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/wenquanyi.toml
+msgid "These letters are drawn by hand, and only used for text that isn’t smooth."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠦᠰᠦᠭ᠎ᠢ ᠭᠠᠷ᠎ᠢᠶᠠᠷ ᠵᠢᠷᠤᠭᠰᠠᠨ᠃ ᠵᠥᠪᠬᠡᠨ ᠵᠢᠭᠳᠦᠷᠡᠬᠦᠯᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/whisper.toml
+msgid "Whisper"
+msgstr "Whisper"
+
+#. More about a program or a dictionary
+#: services/components/list/whisper.toml
+msgid "The program whisper.cpp turns speech into text on this computer. It works offline, and nothing you say is sent anywhere."
+msgstr "whisper.cpp ᠫᠷᠣᠭᠷᠠᠮ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠶᠢ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠨ᠎ᠠ᠃ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠬᠡᠯᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠶᠠᠮᠠᠷ ᠴᠦ ᠭᠠᠵᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. About a package
+#: services/components/list/whisper.toml
+msgid "Older versions of Debian and Ubuntu don’t have this package."
+msgstr "Debian ᠪᠠ Ubuntu᠎ᠶᠢᠨ ᠬᠠᠭᠤᠴᠢᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠡᠨᠡ ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/words.toml
+msgid "Common words"
+msgstr "ᠶᠡᠷᠦ᠎ᠶᠢᠨ ᠦᠭᠡ"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/words.toml
+msgid "suggest and correct words on the on-screen keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ ᠪᠠ ᠵᠠᠯᠠᠷᠠᠭᠤᠯᠬᠤ"
+
+#. More about a program or a dictionary
+#: services/components/list/words.toml
+msgid "These are lists of how common words are, in about 40 languages. They stay on this computer, and nothing you type is sent anywhere."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ 40 ᠣᠷᠴᠢᠮ ᠬᠡᠯᠡᠨ᠎ᠦ ᠦᠭᠡᠰ ᠬᠡᠷ ᠣᠯᠠᠨ᠎ᠲᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠳᠡᠭ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠶᠤᠮ᠃ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠶᠠᠮᠠᠷ ᠴᠦ ᠭᠠᠵᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. The name of a program or a dictionary
+#: services/components/list/xwayland.toml
+msgid "Xwayland"
+msgstr "Xwayland"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/xwayland.toml
+msgid "open X11 apps"
+msgstr "X11 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ"

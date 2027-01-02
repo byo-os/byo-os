@@ -272,7 +272,7 @@ pub fn translate(page: &mut Page) {
 }
 
 fn content(page: &mut Page) {
-    page.view("sheet", "w-full h-full flex-col", |page| {
+    page.view("sheet", "w-full h-full flex-col flow-auto", |page| {
         page.view("head", HEAD, |_| ());
         page.view("entry", ENTRY, |_| ());
         page.view("stage", "relative w-full flex-1 min-h-0", |page| {
@@ -429,12 +429,14 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
     };
     let find = format!("find-{}", reminders.finder);
     let search = Part::new("toolbar-item", "search", |id, page| {
-        let props = [
+        let mut props = vec![
             val("label", tr!("Search")),
             val("name", "search"),
             flag("field"),
             flag("always"),
         ];
+        // On a phone, one only sees a button while nobody types.
+        flag_if(&mut props, "selected", !reminders.text.is_empty());
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
                 val("placeholder", tr!("Search")),
@@ -442,14 +444,12 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
+                val("class", "w-36 shrink-0 grow"),
             ];
             page.put("text-field", &find, &props);
         });
     });
     let is_flagged = reminders.chosen().is_some_and(|t| t.is_flagged);
-    // In a narrow window, there is only the sidebar or the rest.
-    let toggle = (!reminders.is_narrow()).then(|| split::toggle("nav"));
     let new = button("new", "sf:plus fd:list-add", tr!("New Reminder"), false);
     // Translators: The verb: mark a reminder with a flag
     let flag_it = button("flag", "sf:flag", tr!("Flag"), is_flagged);
@@ -465,8 +465,8 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
             false => vec![space, new, search],
         };
     }
-    let rest = [new, flag_it, delete, share, space, search];
-    toggle.into_iter().chain(rest).collect()
+    let toggle = split::toggle("nav");
+    vec![toggle, new, flag_it, delete, share, space, search]
 }
 
 // -- The lists ------------------------------------------------------------------

@@ -1,0 +1,16 @@
+#!/bin/sh
+# How long the boot loader waits, if that isn't said otherwise. With another system on the computer, its menu is there for a while. Without, F4 opens
+# it for a second, which GRUB wouldn't wait for by itself. Esc does, too, but leads to a command line if one presses it twice.
+set -e
+style=hidden
+timeout=1
+if grep -qs osprober- /boot/grub/grub.cfg.new; then
+  style=menu
+  timeout=8
+fi
+cat <<END
+if [ "\${timeout}" = 0 ]; then
+  set timeout_style=$style
+  set timeout=$timeout
+fi
+END

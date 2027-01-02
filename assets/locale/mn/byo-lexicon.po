@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "Татах боломжтой"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "Цөөнийг харуулах"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "Бүгдийг харуулах"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "Бусад таталт"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "Бүрэлдэхүүн хэсгүүдийг удирдах…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "Бусад хэл"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "Толь бичгүүд"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "Толь бичиг"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "Буцах ба урагшлах"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "Толь бичгийн үйлчилгээ ажиллахгүй байна"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "Утгыг нь харах үгээ бичнэ үү"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” гэсэн хайлтад илэрц алга"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "Суулгасан"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” гэснийг хасах уу?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "Түүний файлууд устана."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "“{name}” толь бичгийг хасаж чадсангүй: {error}"

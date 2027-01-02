@@ -17,6 +17,7 @@ use bevy::ecs::message::MessageCursor;
 use bevy::input::ButtonState;
 use bevy::input::keyboard::{Key, KeyCode, KeyboardFocusLost, KeyboardInput};
 use bevy::prelude::*;
+use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform};
 use byo::FromProps;
 use byo::protocol::{EventKind, MessageKind, Prop};
 
@@ -27,6 +28,7 @@ use serde::Serialize;
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
 use super::lock::PointerLock;
 use super::shortcut::{self, ShortcutProps, Which};
+use super::toward::{self, Around, Candidate, Step, Way};
 use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
@@ -34,14 +36,21 @@ use crate::io::{Overtaking, Received, StdoutEmitter};
 use crate::locked::{Locked, is_usable};
 use crate::props::types::Focusable;
 use crate::props::view::ViewProps;
-use crate::scroll_message::Reveal;
+use crate::screens::{Screen, Screens};
+use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::theme::Made;
 use crate::tree::ByoNode;
+use byo::screens::Place;
 
 /// Local IDs of the objects that the compositor makes.
 pub const SEAT: &str = "seat";
+/// The button of a controller that brings a keyboard, if the focus is somewhere one can type
+const TYPES: &str = "GamepadNorth";
 pub const KEYBOARD: &str = "keyboard";
 pub const POINTER: &str = "pointer";
+
+/// What is that far in front are panels, docks and so on, see `WINDOWS.md`.
+const PANELS: i32 = 500_000;
 
 /// How long an update can take longer to deliver more than one key: a quarter of what the
 /// last one took, within these limits.
@@ -60,6 +69,9 @@ pub struct SeatMember {
     /// For a `keyboard`: it is that of someone at another device. It does nothing while the screen is locked, nor for what
     /// only people here may press.
     pub remote: bool,
+    /// For a `keyboard`: it is the cross of a controller. What its arrows do if nobody handles them is going to what is closest in
+    /// that direction.
+    pub directional: bool,
 }
 
 /// What the compositor has to know of the `key-bindings` object.
@@ -117,6 +129,8 @@ struct KeyInput {
     /// Nobody has released it, but the window doesn't have the focus any more.
     is_lost: bool,
     is_remote: bool,
+    /// It is from a controller, which has no Tab key or mouse, see [`toward`].
+    is_directional: bool,
 }
 
 /// An accent that waits for its letter
@@ -176,6 +190,10 @@ struct Seat {
     held: Vec<Entity>,
     /// The last thing that someone did here was with a finger, not with a mouse or the keyboard of the window.
     is_touched: bool,
+    /// The last key was from a controller.
+    is_directed: bool,
+    /// What arrows of a controller are for now, as someone has pressed Enter on it, see `focus-enter`
+    entered: Option<String>,
     /// The last key was an accent, so the system may think that the next one belongs to it.
     had_accent: bool,
 }
@@ -232,6 +250,18 @@ impl Seats {
         seats.any(|seat| seat.focus.last().is_some_and(|f| f.target == id))
     }
 
+    /// What has the focus while someone goes from one thing to the next with a controller, for each seat where that is so
+    pub fn directed(&self) -> impl Iterator<Item = (&str, &str)> {
+        let all = self.seats.iter().filter(|(_, s)| s.is_directed);
+        all.filter_map(|(name, s)| s.focus.last().map(|f| (&**name, &*f.target)))
+    }
+
+    /// Whether the arrows of a controller are for what has the focus, instead of going on to what is next
+    pub fn is_entered(&self, seat: &str) -> bool {
+        let entered = self.seats.get(seat).and_then(|s| s.entered.as_deref());
+        entered.is_some() && entered == self.focus_of(seat)
+    }
+
     /// What has the focus of a seat
     pub fn focus_of(&self, seat: &str) -> Option<&str> {
         Some(&self.seats.get(seat)?.focus.last()?.target)
@@ -246,6 +276,14 @@ impl Seats {
     /// The seat of whoever uses the pointer.
     pub fn pointer_seat(&self) -> Option<&str> {
         self.pointer_seat.as_deref().filter(|s| !s.is_empty())
+    }
+
+    /// Someone with a controller moves the pointer now, so nothing has to show where the focus is.
+    pub fn use_pointer(&mut self) {
+        let seat = self.pointer_seat.clone();
+        if let Some(seat) = seat.and_then(|s| self.seats.get_mut(&s)) {
+            seat.is_directed = false;
+        }
     }
 
     /// What is held on the keyboards that others have made for a seat
@@ -309,6 +347,7 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
             seats: &mut seats,
             used: Vec::new(),
             revealed: Vec::new(),
+            scrolled: Vec::new(),
         };
         run.update_pointer_seat();
         run.forget_what_is_gone();
@@ -322,13 +361,24 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         run.start_keys();
         run.finish_quickly();
         run.update_imes();
-        let Run { used, revealed, .. } = run;
+        let Run {
+            used,
+            revealed,
+            scrolled,
+            ..
+        } = run;
         if let Some(mut idle) = world.get_resource_mut::<Idle>() {
             used.iter().for_each(|seat| idle.note(seat));
         }
         if let Some(mut messages) = world.get_resource_mut::<Messages<Reveal>>() {
             for id in revealed {
                 messages.write(Reveal(id, None));
+            }
+        }
+        if let Some(mut messages) = world.get_resource_mut::<Messages<ScrollMessage>>() {
+            for (target, by) in scrolled {
+                let (dx, dy) = by.into();
+                messages.write(ScrollMessage::ScrollBy { target, dx, dy });
             }
         }
     });
@@ -344,6 +394,8 @@ struct Run<'a> {
     used: Vec<String>,
     /// What got the focus from a key, and has to be seen
     revealed: Vec<String>,
+    /// What is scrolled as there is nothing else to go to, and how far
+    scrolled: Vec<(String, Vec2)>,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -544,6 +596,19 @@ impl Run<'_> {
         if kind == EventKind::Focus && is_touched {
             props.push(Prop::flag("touch"));
         }
+        // The compositor draws something around it, so it doesn't have to show that itself.
+        let is_directed = self.seats.seats.get(seat).is_some_and(|s| s.is_directed);
+        if kind == EventKind::Focus && is_directed {
+            props.push(Prop::flag("directional"));
+            let entered = self
+                .seats
+                .seats
+                .get(seat)
+                .and_then(|s| s.entered.as_deref());
+            if entered == Some(target) {
+                props.push(Prop::flag("entered"));
+            }
+        }
         self.send_to_engine(EngineInput::Key(KeyEvent {
             kind,
             seat: seat.to_owned(),
@@ -556,14 +621,48 @@ impl Run<'_> {
         }));
     }
 
-    /// Tell the object itself, if it wants to know.
+    /// Tell the object itself, if it wants to know, and then what is around it, if that wants to know with `capture`.
+    /// Others around it never hear of it, as these events don't bubble.
     fn notify_target(&self, seat: &str, kind: EventKind, target: &str) {
-        let subscriptions = self
-            .entity(target)
-            .and_then(|e| self.world.get::<EventSubscriptions>(e));
-        if subscriptions.is_some_and(|s| s.get(&kind).is_some()) {
-            self.notify(seat, kind, target, &[target.to_owned()]);
+        let Some(entity) = self.entity(target) else {
+            return;
+        };
+        let wants = |e: &Entity| {
+            let subscriptions = self.world.get::<EventSubscriptions>(*e);
+            let subscription = subscriptions.and_then(|s| s.get(&kind));
+            subscription.is_some_and(|s| *e == entity || s.phase.includes_capture())
+        };
+        let ids = self.path(entity).filter(wants);
+        let mut ids: Vec<String> = ids.filter_map(|e| self.id(e).map(str::to_owned)).collect();
+        ids.reverse();
+        self.notify(seat, kind, target, &ids);
+    }
+
+    /// What `.focus` and `.blur` with `inside` are about: the first object in another one that the focus can go to, or the
+    /// one that has it. Buttons and so on don't count.
+    fn inside(&self, seat: &str, kind: &MessageKind, around: &str) -> Option<String> {
+        let around = self.entity(around)?;
+        if *kind != MessageKind::Focus {
+            let mut stack = self.seats.seats.get(seat)?.focus.iter().rev();
+            let is_inside = |f: &&Focus| {
+                let entity = self.entity(&f.target);
+                entity.is_some_and(|e| self.path(e).any(|p| p == around))
+            };
+            return stack.find(is_inside).map(|f| f.target.clone());
         }
+        let mut stack = vec![around];
+        while let Some(entity) = stack.pop() {
+            let can = matches!(self.focusable(entity), Focusable::Yes | Focusable::Tab);
+            if can && entity != around {
+                return self.id(entity).map(str::to_owned);
+            }
+            if let Some(node) = self.node(entity) {
+                let mut children = node.children.clone();
+                children.sort_by_key(|c| self.node(*c).map_or(0, |n| n.order));
+                stack.extend(children.into_iter().rev());
+            }
+        }
+        None
     }
 
     /// Take away the focus of a level and all that are above it.
@@ -622,6 +721,7 @@ impl Run<'_> {
             return;
         }
         self.unfocus(seat, level);
+        self.state(seat).entered = None;
         self.state(seat).focus.push(Focus {
             target: target.to_owned(),
             scope,
@@ -653,8 +753,11 @@ impl Run<'_> {
 
     /// Objects that keys can go to, in the order of the tree, each with the outermost `focus-group`
     /// that it is a part of. They are in the same `focus-over` or window as what has the focus.
-    fn reachable(&self, focused: Option<Entity>) -> Vec<(Entity, Option<Entity>)> {
-        let with_controls = self.navigates_controls();
+    fn reachable(
+        &self,
+        focused: Option<Entity>,
+        with_controls: bool,
+    ) -> Vec<(Entity, Option<Entity>)> {
         let around = focused.and_then(|e| {
             self.scope_of(e).or_else(|| {
                 self.path(e)
@@ -714,7 +817,7 @@ impl Run<'_> {
     /// Where Tab stops. Of each group, that is the one that has the focus, or else the first.
     fn tab_order(&self, focused: Option<Entity>) -> Vec<Entity> {
         let mut order: Vec<(Entity, Option<Entity>)> = Vec::new();
-        for (entity, group) in self.reachable(focused) {
+        for (entity, group) in self.reachable(focused, self.navigates_controls()) {
             let stop = order.iter_mut().find(|(_, g)| g.is_some() && *g == group);
             match stop {
                 Some(stop) if focused == Some(entity) => stop.0 = entity,
@@ -754,29 +857,322 @@ impl Run<'_> {
         }
     }
 
+    /// Where something is in the window
+    fn bounds(&self, entity: Entity) -> Option<Rect> {
+        let node = self.world.get::<ComputedNode>(entity)?;
+        let transform = self.world.get::<UiGlobalTransform>(entity)?;
+        let half = node.size() / 2.0;
+        let corners = [-half, half].map(|p| transform.transform_point2(p));
+        Some(Rect::from_corners(corners[0], corners[1]))
+    }
+
+    /// What scrolls it, from the inside out
+    fn scrolling(&self, entity: Entity) -> Vec<Around<Entity>> {
+        let around = self.path(entity).skip(1);
+        around.filter_map(|e| self.scrolls(e)).collect()
+    }
+
+    fn scrolls(&self, e: Entity) -> Option<Around<Entity>> {
+        let (node, sizes) = (
+            self.world.get::<Node>(e)?,
+            self.world.get::<ComputedNode>(e)?,
+        );
+        let at = self.world.get::<ScrollPosition>(e)?;
+        let scrolls = |axis| axis == OverflowAxis::Scroll;
+        let (across, down) = (scrolls(node.overflow.x), scrolls(node.overflow.y));
+        let rest = (sizes.content_size() - sizes.size()) * sizes.inverse_scale_factor;
+        let of = |is_it: bool, v: f32| if is_it { v.max(0.0) } else { 0.0 };
+        (across || down).then_some(())?;
+        Some(Around {
+            id: e,
+            view: self.bounds(e)?,
+            rest: [
+                of(down, at.y),
+                of(down, rest.y - at.y),
+                of(across, at.x),
+                of(across, rest.x - at.x),
+            ],
+        })
+    }
+
+    /// Apps often have the focus as a whole, to get keys. Those of `all` aren't something to go to, but what is in them is.
+    fn containers(&self, all: &[Entity]) -> HashSet<Entity> {
+        let area = |e: Entity| {
+            let size = self.bounds(e).map_or(Vec2::ZERO, |b| b.size());
+            size.x * size.y
+        };
+        let is_known: HashSet<Entity> = all.iter().copied().collect();
+        let mut containers = HashSet::default();
+        for inner in all {
+            let is_stop = matches!(self.focusable(*inner), Focusable::Yes | Focusable::Tab);
+            let root = self.path(*inner).last().unwrap_or(*inner);
+            for outer in self.path(*inner).skip(1).filter(|e| is_known.contains(e)) {
+                // A button in a list or a field is only a part of that.
+                if is_stop || area(outer) > area(root) * 0.7 {
+                    containers.insert(outer);
+                }
+            }
+        }
+        containers
+    }
+
+    /// Everything that someone with a controller can get to: also what can only be clicked, as there is no mouse
+    fn directed_to(&self, focused: Option<Entity>) -> Vec<Entity> {
+        let mut all: Vec<Entity> = { self.reachable(focused, true).into_iter() }
+            .map(|(e, _)| e)
+            .collect();
+        let whole = self.containers(&all);
+        all.retain(|e| !whole.contains(e));
+        let known: HashSet<Entity> = all.iter().copied().collect();
+        let scope = |e: Entity| {
+            self.scope_of(e).or_else(|| {
+                let is_window = |e: &Entity| self.node(*e).is_some_and(|n| n.kind == "window");
+                self.path(e).find(is_window)
+            })
+        };
+        let around = focused.or_else(|| all.first().copied()).and_then(scope);
+        let has_known = |e: Entity| {
+            let mut stack = vec![e];
+            while let Some(next) = stack.pop() {
+                if next != e && known.contains(&next) {
+                    return true;
+                }
+                stack.extend(self.node(next).into_iter().flat_map(|n| &n.children));
+            }
+            false
+        };
+        for node in self.world.iter_entities() {
+            let Some(events) = node.get::<EventSubscriptions>() else {
+                continue;
+            };
+            let entity = node.id();
+            let is_it = events.get(&EventKind::Click).is_some()
+                && !known.contains(&entity)
+                && self.focusable(entity) != Focusable::Never
+                && self.view(entity).is_some()
+                && scope(entity) == around
+                && self.is_visible(entity)
+                && is_usable(self.world, entity);
+            // A part of something that has the focus as a whole isn't one of its own, nor is what closes something if one clicks next to it.
+            if is_it && !self.path(entity).skip(1).any(|e| known.contains(&e)) && !has_known(entity)
+            {
+                all.push(entity);
+            }
+        }
+        // Nobody would see that the whole screen has the focus, or know what to do with it.
+        if all.iter().any(|e| !self.fills_screen(*e)) {
+            all.retain(|e| !self.fills_screen(*e));
+        }
+        all
+    }
+
+    /// Whether it is as large as a screen, such as a desktop, and nothing in it shows where one is
+    fn fills_screen(&self, entity: Entity) -> bool {
+        let (Some(at), Some(screens)) = (self.bounds(entity), self.world.get_resource::<Screens>())
+        else {
+            return false;
+        };
+        let scale = self.world.get::<ComputedNode>(entity);
+        let at = scale.map_or(at, |n| {
+            let [min, max] = [at.min, at.max].map(|p| p * n.inverse_scale_factor);
+            Rect::from_corners(min, max)
+        });
+        let fills = |screen: &Screen| {
+            let Place {
+                x,
+                y,
+                width,
+                height,
+                ..
+            } = screen.place;
+            let all = Rect::new(x as f32, y as f32, (x + width) as f32, (y + height) as f32);
+            let part = all.intersect(at).size();
+            part.cmpgt(all.size() * 0.9).all()
+        };
+        if !screens.iter().any(fills) {
+            return false;
+        }
+        self.marked_in(entity).is_none()
+    }
+
+    /// What shows where one is in something, such as the current row of a list
+    fn marked_in(&self, entity: Entity) -> Option<Entity> {
+        let mut stack = vec![entity];
+        while let Some(next) = stack.pop() {
+            if self.view(next).is_some_and(|v| v.focus_mark && !v.hidden) {
+                return Some(next);
+            }
+            let children = self.node(next).into_iter().flat_map(|n| &n.children);
+            stack.extend(children.rev());
+        }
+        None
+    }
+
+    /// If a whole window has the focus, the list in it that already has a ring around its current row gets it. Otherwise, the app would
+    /// have to move that row, and one couldn't leave it.
+    fn focus_marked(&mut self, seat: &str) {
+        let Some(whole) = self.focused(seat).filter(|e| self.is_visible(*e)) else {
+            return;
+        };
+        let Some(mark) = self.marked_in(whole) else {
+            return;
+        };
+        let all = self.directed_to(Some(whole));
+        if all.contains(&whole) {
+            return;
+        }
+        let list = { self.path(mark).take_while(|e| *e != whole) }.find(|e| all.contains(e));
+        if let Some(id) = list.and_then(|e| self.id(e)).map(str::to_owned) {
+            self.focus(seat, &id);
+        }
+    }
+
+    /// Go to what is closest in a direction, or see more of what is there.
+    fn go_toward(&mut self, seat: &str, way: Way) {
+        let focused = self.focused(seat).filter(|e| self.is_visible(*e));
+        let all = self.directed_to(focused);
+        // What it is in at the top level, and whether that is a panel
+        let root = |e: Entity| {
+            let root = self.path(e).last().unwrap_or(e);
+            let order = self.node(root).map_or(0, |n| n.order);
+            (order >= PANELS, order, root)
+        };
+        // The window in front
+        let windows = all
+            .iter()
+            .map(|e| root(*e))
+            .filter(|(is_panel, ..)| !is_panel);
+        let front = windows.max();
+        // A whole app or window has the focus if nobody has chosen anything in it yet.
+        let is_inside = |e: Entity, around: Entity| self.path(e).skip(1).any(|a| a == around);
+        let whole = focused.filter(|f| !all.contains(f));
+        if let Some(whole) = whole {
+            let mut inside = all.iter().filter(|e| is_inside(**e, whole));
+            if let Some(first) = inside.find(|e| self.is_seen(**e)).copied() {
+                return self.go_to(seat, first);
+            }
+        }
+        let Some((focused, from)) = focused.and_then(|e| {
+            let at = self.marked_in(e).unwrap_or(e);
+            Some((e, self.bounds(at)?))
+        }) else {
+            // The first that one sees in it. Panels can wait.
+            let is_first = |e: &&Entity| Some(root(**e)) == front && self.is_seen(**e);
+            let first = all.iter().find(is_first);
+            if let Some(first) = first.or(all.first()).copied() {
+                self.go_to(seat, first);
+            }
+            return;
+        };
+        let around = self.scrolling(focused);
+        let own = root(focused);
+        let candidates: Vec<Candidate<Entity>> = all
+            .into_iter()
+            .filter(|e| *e != focused && !self.path(*e).any(|a| a == focused))
+            .filter_map(|id| {
+                let theirs = root(id);
+                // One doesn't get to windows behind this one.
+                let is_same = theirs == own;
+                if !is_same && !theirs.0 && (!own.0 || Some(theirs) != front) {
+                    return None;
+                }
+                let mut at = self.bounds(id)?;
+                let theirs = self.scrolling(id);
+                let is_shared = |view: &Around<Entity>| around.iter().position(|a| a.id == view.id);
+                let outside = theirs.iter().find_map(is_shared);
+                // What one can't see in another view isn't there yet.
+                for view in theirs.iter().take_while(|v| is_shared(v).is_none()) {
+                    at = at.intersect(view.view);
+                }
+                (!at.is_empty()).then_some(Candidate {
+                    id,
+                    at,
+                    outside: outside.unwrap_or(around.len() + usize::from(!is_same)),
+                })
+            })
+            .collect();
+        match toward::go(way, from, &candidates, &around) {
+            Some(Step::Focus(entity)) => self.go_to(seat, entity),
+            Some(Step::Scroll(entity, by)) => {
+                let id = self.id(entity).map(str::to_owned);
+                self.scrolled.extend(id.map(|id| (id, by)));
+            }
+            None => {}
+        }
+    }
+
+    /// Scroll what is around the focus and has more to see there, or else the largest view in front.
+    fn scroll_focused(&mut self, seat: &str, by: Vec2) {
+        let has_more = |view: &Around<Entity>| {
+            let [up, down, left, right] = view.rest.map(|r| r > 0.5);
+            let is_across = by.x.abs() > by.y.abs();
+            match is_across {
+                true => (by.x < 0.0 && left) || (by.x > 0.0 && right),
+                false => (by.y < 0.0 && up) || (by.y > 0.0 && down),
+            }
+        };
+        let focused = self.focused(seat);
+        let around = focused.and_then(|e| self.scrolling(e).into_iter().find(has_more));
+        let largest = || {
+            let order = |e| {
+                let root = self.path(e).last().and_then(|r| self.node(r));
+                root.map_or(0, |n| n.order)
+            };
+            let all = self.world.iter_entities().map(|e| e.id());
+            all.filter(|e| self.view(*e).is_some() && self.is_visible(*e))
+                .filter_map(|e| Some((order(e), self.scrolls(e)?)))
+                .filter(|(order, view)| *order < PANELS && has_more(view))
+                .max_by(|(a, x), (b, y)| {
+                    let size = |v: &Around<Entity>| v.view.width() * v.view.height();
+                    a.cmp(b).then(size(x).total_cmp(&size(y)))
+                })
+                .map(|(_, view)| view)
+        };
+        if let Some(view) = around.or_else(largest)
+            && let Some(id) = self.id(view.id).map(str::to_owned)
+        {
+            self.scrolled.push((id, by));
+        }
+    }
+
+    /// Whether nothing that scrolls hides it
+    fn is_seen(&self, entity: Entity) -> bool {
+        let Some(at) = self.bounds(entity) else {
+            return false;
+        };
+        let all = self.scrolling(entity);
+        all.iter().all(|a| !a.view.intersect(at).is_empty())
+    }
+
     /// Left and right go through the controls of a group, such as a toolbar. Returns whether a key was one
     /// of those.
     fn move_in_group(&mut self, seat: &str, key: &KeyInput) -> bool {
         let m = key.modifiers;
-        let by = match key.key.as_str() {
-            "ArrowLeft" => -1,
-            "ArrowRight" => 1,
+        let (by, is_sideways) = match key.key.as_str() {
+            "ArrowLeft" => (-1, true),
+            "ArrowRight" => (1, true),
+            "ArrowUp" => (-1, false),
+            "ArrowDown" => (1, false),
             _ => return false,
         };
-        if !key.down || m.shift || m.ctrl || m.alt || m.meta {
+        if !key.down || key.is_directional || m.shift || m.ctrl || m.alt || m.meta {
             return false;
         }
         let focused = self.focused(seat);
         let Some(focused) = focused.filter(|e| self.focusable(*e) == Focusable::Controls) else {
             return false;
         };
-        let all = self.reachable(Some(focused));
+        let all = self.reachable(Some(focused), self.navigates_controls());
         let group = all.iter().find(|(e, _)| *e == focused).and_then(|f| f.1);
         let Some(around) = group else {
             return false;
         };
-        // The next one is at the left there.
+        // The next one is at the left there, or below.
         let is_rtl = self.view(around).is_some_and(|v| v.around.is_rtl());
+        let writing = self.view(around).map_or_default(|v| v.around.writing());
+        if writing.is_vertical() == is_sideways {
+            return false;
+        }
         let by = if is_rtl { -by } else { by };
         let members = all.iter().filter(|(_, g)| *g == group);
         let members: Vec<Entity> = members.map(|(e, _)| *e).collect();
@@ -794,9 +1190,11 @@ impl Run<'_> {
     }
 
     /// Press the control that has the focus, as if someone had clicked on it.
-    fn click_focused(&self, seat: &str, is_remote: bool) {
-        let focused = self.focused(seat);
-        let Some(focused) = focused.filter(|e| self.focusable(*e) == Focusable::Controls) else {
+    fn click_focused(&self, seat: &str, key: &KeyInput) {
+        let is_remote = key.is_remote;
+        // With a controller, one gets to everything that can be clicked.
+        let can_be = |e: &Entity| key.is_directional || self.focusable(*e) == Focusable::Controls;
+        let Some(focused) = self.focused(seat).filter(can_be) else {
             return;
         };
         let subscriptions = self.world.get::<EventSubscriptions>(focused);
@@ -823,7 +1221,7 @@ impl Run<'_> {
                 Some(SpineNode {
                     phase: sub.phase,
                     passive: sub.passive,
-                    is_rtl: self.view(e).is_some_and(|v| v.around.is_rtl()),
+                    lines: self.view(e).map_or_default(|v| v.around.lines()),
                     ..SpineNode::direct(self.id(e)?.to_owned(), 0.0, 0.0, 0.0, 0.0)
                 })
             })
@@ -1102,6 +1500,7 @@ impl Run<'_> {
                 if let Some(seat) = &seat {
                     let state = self.state(seat);
                     state.is_touched = is_touch;
+                    state.is_directed = false;
                     state.tapped = None;
                     (state.alone, state.last_tap) = (None, None);
                 }
@@ -1145,6 +1544,17 @@ impl Run<'_> {
                 }
                 return;
             }
+            MessageKind::ScrollBy => {
+                let number = |name| prop(&props, name).and_then(|v| v.parse::<f32>().ok());
+                let by = [number("dx"), number("dy")].map(|v| v.filter(|v| v.is_finite()));
+                let by = Vec2::from(by.map(Option::unwrap_or_default));
+                if let Some(seat) = self.seat_of_device(&target)
+                    && self.is_a(&target, "keyboard")
+                {
+                    self.scroll_focused(&seat, by);
+                }
+                return;
+            }
             MessageKind::KeyDown | MessageKind::KeyUp => {
                 if self.is_a(&target, "keyboard") {
                     self.queue_key(KeyInput {
@@ -1170,6 +1580,13 @@ impl Run<'_> {
 
         let Some(seat) = self.seat(prop(&props, "seat")) else {
             return;
+        };
+        let target = match has_flag(&props, "inside") {
+            true => match self.inside(&seat, &kind, &target) {
+                Some(found) => found,
+                None => return debug!("nothing in {target:?} for .{}", kind.as_str()),
+            },
+            false => target,
         };
         let stack = &self.state(&seat).focus;
         let level = stack.iter().position(|f| f.target == target);
@@ -1256,6 +1673,7 @@ impl Run<'_> {
         let member = self.entity(&key.keyboard);
         let member = member.and_then(|e| self.world.get::<SeatMember>(e));
         key.is_remote = member.is_some_and(|m| m.remote);
+        key.is_directional = member.is_some_and(|m| m.directional);
         if key.is_remote && key.down && self.world.contains_resource::<Locked>() {
             return;
         }
@@ -1264,8 +1682,14 @@ impl Run<'_> {
         let drags = self.world.get_resource::<Drags>();
         let is_dragging = drags.is_some_and(|d| d.has_guest(&seat));
         let is_real = key.down && is_own;
+        self.state(&seat).is_touched &= !is_real;
+        if key.down && !self.is_typed_with_controller(&seat, &key) {
+            self.state(&seat).is_directed = key.is_directional;
+            if !key.is_directional {
+                self.enter(&seat, None);
+            }
+        }
         let state = self.state(&seat);
-        state.is_touched &= !is_real;
         if !is_own {
             let held = (key.keyboard.clone(), key.code.clone());
             match key.down {
@@ -1352,11 +1776,33 @@ impl Run<'_> {
         let is_native = self
             .focused(seat)
             .is_some_and(|e| self.kind(e) == Some("native"));
+        if key.is_directional
+            && let Some(way) = Way::of_key(&key.key)
+        {
+            // At the end of a slider, it stays there.
+            if self.seats.is_entered(seat) {
+                return;
+            }
+            return self.go_toward(seat, way);
+        }
+        // Nothing was there to close, so it means going back to the page before.
+        if key.is_directional && key.key == "Escape" && !key.repeat {
+            for down in [false, true] {
+                let back = KeyInput {
+                    down,
+                    key: "BrowserBack".to_owned(),
+                    code: "BrowserBack".to_owned(),
+                    ..key.clone()
+                };
+                self.state(seat).queue.push_front(Queued::Key(back));
+            }
+            return;
+        }
         match key.key.as_str() {
             "Tab" => self.move_focus(seat, m.shift),
             _ if is_native => self.leave(key),
             // It may still be held from what has given it the focus.
-            "Enter" | " " if !key.repeat && !m.shift => self.click_focused(seat, key.is_remote),
+            "Enter" | " " if !key.repeat && !m.shift => self.click_focused(seat, key),
             _ => self.leave(key),
         }
     }
@@ -1526,12 +1972,95 @@ impl Run<'_> {
         }
     }
 
+    /// Arrows of a controller are for this from now on. A keyboard on the screen gets to know it, as one types with it then.
+    fn enter(&mut self, seat: &str, target: Option<String>) {
+        let old = std::mem::replace(&mut self.state(seat).entered, target);
+        let now = self.state(seat).entered.clone();
+        if old == now {
+            return;
+        }
+        self.update_imes();
+        if let Some(target) = now.or(old) {
+            let mut imes = self.imes_for(seat, &target);
+            imes.retain(|i| self.is_on_screen(i));
+            self.notify(seat, EventKind::Focus, &target, &imes);
+        }
+    }
+
+    /// Whether a key is from the keyboard on the screen that someone goes through with a controller
+    fn is_typed_with_controller(&self, seat: &str, key: &KeyInput) -> bool {
+        let entered = self
+            .seats
+            .seats
+            .get(seat)
+            .and_then(|s| s.entered.as_deref());
+        let client = shortcut::client_of(&key.keyboard);
+        entered.is_some_and(|target| {
+            let imes = self.imes_for(seat, target);
+            imes.iter()
+                .any(|i| self.is_on_screen(i) && shortcut::client_of(i) == client)
+        })
+    }
+
+    /// Whether there is a keyboard on the screen for it, which someone with a controller goes through
+    fn steers(&self, seat: &str, target: &str) -> bool {
+        self.imes_for(seat, target)
+            .iter()
+            .any(|i| self.is_on_screen(i))
+    }
+
+    /// With a controller, Enter begins and ends using what has arrows of its own, and Escape ends it, too. Until then, arrows go past
+    /// it. Returns whether a key was for that.
+    fn enters(&mut self, seat: &str, target: &str, key: &KeyInput) -> bool {
+        let view = self.entity(target).and_then(|e| self.view(e));
+        let is_entered = self.seats.is_entered(seat);
+        // There is always a button for the keyboard, as not all that takes text says that it has to be entered.
+        let is_typing = key.key == TYPES && !is_entered && self.steers(seat, target);
+        if !key.is_directional || !(is_entered || is_typing || view.is_some_and(|v| v.focus_enter))
+        {
+            return false;
+        }
+        let m = key.modifiers;
+        let has_mods = m.shift || m.ctrl || m.alt || m.meta;
+        match key.key.as_str() {
+            // It presses keys of the keyboard on the screen now.
+            _ if is_entered && key.key != "Escape" && self.steers(seat, target) => return false,
+            "Enter" | TYPES if key.down && !has_mods && (key.key != TYPES || is_typing) => {
+                self.enter(seat, (!is_entered).then(|| target.to_owned()));
+            }
+            "Escape" if key.down && is_entered => self.enter(seat, None),
+            arrow if Way::of_key(arrow).is_some() && !is_entered => {
+                self.default_action(seat, key);
+                return true;
+            }
+            _ => return false,
+        }
+        // So is its release.
+        let held = (key.keyboard.clone(), key.code.clone());
+        self.state(seat).taken.insert(held);
+        true
+    }
+
     fn start_key(&mut self, seat: &str, key: KeyInput) {
-        if self.move_in_group(seat, &key) || self.shortcut(seat, &key) {
+        // While someone types with a controller, its buttons are for that.
+        let target = { self.seats.focus_of(seat) }
+            .filter(|t| key.is_directional && self.is_usable(t))
+            .map(str::to_owned);
+        if let Some(target) = target
+            && self.enters(seat, &target, &key)
+        {
+            return;
+        }
+        let is_steering = key.is_directional && self.seats.is_entered(seat);
+        if !is_steering && (self.move_in_group(seat, &key) || self.shortcut(seat, &key)) {
             if key.down {
                 self.finish_accent(seat);
             }
             return;
+        }
+        let is_going = Way::of_key(&key.key).is_some() || key.key == "Enter";
+        if key.is_directional && key.down && is_going {
+            self.focus_marked(seat);
         }
         let Some(target) = self.state(seat).focus.last().map(|f| f.target.clone()) else {
             self.default_action(seat, &key);
@@ -1551,6 +2080,12 @@ impl Run<'_> {
             false => EventKind::KeyUp,
         };
         let imes = match self.is_secret(&target) {
+            // It is told which of its keys someone goes to, not what is typed.
+            true if key.is_directional && self.seats.is_entered(seat) => {
+                let mut imes = self.imes_for(seat, &target);
+                imes.retain(|i| self.is_on_screen(i));
+                imes
+            }
             true => Vec::new(),
             false => self.imes_for(seat, &target),
         };
@@ -1561,7 +2096,16 @@ impl Run<'_> {
                 ..SpineNode::direct(id.clone(), 0.0, 0.0, 0.0, 0.0)
             })
             .collect();
-        spine.extend(self.spine(&target, &kind));
+        let mut own = self.spine(&target, &kind);
+        if key.is_directional && Way::of_key(&key.key).is_some() {
+            // An app that hears all keys would turn a page or so instead of going to what is next to this.
+            let is_whole = |id: &str| {
+                let is_stop = |e| matches!(self.focusable(e), Focusable::Yes | Focusable::Tab);
+                id != target && self.entity(id).is_some_and(is_stop)
+            };
+            own.retain(|node| !is_whole(&node.byo_id));
+        }
+        spine.extend(own);
 
         let text = key.text.as_ref().filter(|_| key.down && inserts_text(&key));
         let text = text.map(|t| (self.spine(&target, &EventKind::TextInput), t.clone()));
@@ -1619,6 +2163,9 @@ fn key_props(seat: &str, target: &str, key: &KeyInput) -> Vec<Prop> {
     props.push(Prop::val("keyboard", key.keyboard.as_str()));
     if key.is_remote {
         props.push(Prop::flag("remote"));
+    }
+    if key.is_directional {
+        props.push(Prop::flag("directional"));
     }
     props.push(Prop::val("seat", seat));
     props

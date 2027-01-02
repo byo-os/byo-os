@@ -59,7 +59,11 @@ impl Widgets {
         let scale = around.scale;
         let size = place.size.map(|v| (v * scale).round() as i32);
         let d = self.drawing(id, widget, size, scale, around.theme);
-        Some(then(&d, x * scale, y * scale))
+        let x = match d.is_rtl {
+            true => size[0] as f32 - x * scale,
+            false => x * scale,
+        };
+        Some(then(&d, x, y * scale))
     }
 
     /// The part at a point that can be used

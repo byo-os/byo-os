@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "게임 컨트롤러"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "텍스트 입력란"
 
@@ -26,11 +35,6 @@ msgstr "보통 포인터"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "빠른 포인터"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "트랙패드"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

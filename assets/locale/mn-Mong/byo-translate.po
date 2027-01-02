@@ -1,0 +1,332 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "ᠲᠡᠦᠬᠡ"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "ᠬᠡᠯᠡᠯᠭᠡ"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "ᠬᠡᠯᠡ᠎ᠶᠢ ᠰᠣᠯᠢᠯᠴᠠᠬᠤ"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠡᠴᠡ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (ᠲᠠᠨᠢᠭᠰᠠᠨ)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "ᠬᠡᠯᠡ᠎ᠶᠢ ᠢᠯᠭᠠᠨ ᠲᠠᠨᠢᠬᠤ"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠡᠬᠢ ᠬᠡᠯᠡ"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠬᠡᠯᠡ"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "ᠲᠧᠺᠰᠲ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "ᠳᠠᠭᠤᠳᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "ᠤᠩᠰᠢᠬᠤ"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ᠎ᠳᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠲᠠᠯ᠎ᠠ᠄ {who}᠃"
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "ᠡᠨᠡ ᠵᠠᠭᠪᠤᠷ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠹᠠᠢᠯ ᠪᠤᠰᠤ᠃"
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "1 MB᠎ᠠᠴᠠ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ ᠪᠢᠰᠢ᠃"
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "ᠳᠤᠷᠠᠲᠠᠢ ᠬᠡᠯᠡᠯᠭᠡ ᠦᠯᠡᠳᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "ᠦᠨᠳᠦᠰᠦᠨ ᠬᠡᠯᠡᠯᠭᠡ"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "ᠰᠠᠢᠨ ᠪᠠᠢᠨ᠎ᠠ ᠤᠤ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "ᠪᠠᠶᠠᠷᠲᠠᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "ᠭᠤᠶᠤᠶ᠎ᠠ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "ᠮᠠᠰᠢ ᠶᠡᠬᠡ ᠪᠠᠶᠠᠷᠯᠠᠯᠤᠭ᠎ᠠ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "ᠠᠭᠤᠴᠢᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "ᠨᠠᠮᠠᠶᠢ ᠠᠭᠤᠴᠢᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "ᠪᠢ ᠣᠢᠯᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "ᠲᠠ ᠮᠣᠩᠭᠣᠯ᠎ᠢᠶᠠᠷ ᠶᠠᠷᠢᠳᠠᠭ ᠤᠤ?"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "ᠠᠷᠠᠢ ᠤᠳᠠᠭᠠᠨ ᠳᠠᠬᠢᠨ ᠬᠡᠯᠡᠵᠦ ᠥᠭᠭᠦᠨ᠎ᠡ ᠦᠦ?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "ᠵᠣᠷᠴᠢᠬᠤ"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "ᠭᠠᠯᠲᠤ ᠲᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠥᠷᠲᠡᠭᠡ ᠬᠠᠮᠢᠭ᠎ᠠ ᠪᠤᠢ?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "ᠨᠢᠰᠬᠦ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠤ ᠪᠠᠭᠤᠳᠠᠯ᠎ᠳᠤ ᠶᠠᠭᠠᠬᠢᠵᠤ ᠣᠴᠢᠬᠤ ᠪᠤᠢ?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "ᠪᠢ ᠬᠣᠲᠠ᠎ᠶᠢᠨ ᠲᠥᠪ ᠣᠴᠢᠬᠤ ᠲᠠᠰᠤᠯᠪᠤᠷᠢ ᠠᠪᠬᠤ ᠰᠠᠨᠠᠭ᠎ᠠ᠎ᠲᠠᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠲᠡᠷᠭᠡ ᠬᠡᠵᠢᠶ᠎ᠡ ᠶᠠᠪᠤᠬᠤ ᠪᠤᠢ?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "ᠨᠠᠮᠠᠶᠢ ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠬᠦᠷᠭᠡᠵᠦ ᠥᠭᠭᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "ᠪᠢ ᠲᠥᠭᠡᠷᠢᠴᠢᠬᠡᠪᠡ᠃ ᠨᠠᠳᠠ᠎ᠳᠤ ᠲᠤᠰᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠤᠤ?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "ᠬᠣᠭᠣᠯᠠ ᠪᠠ ᠤᠮᠳᠠᠭᠠᠨ"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "ᠬᠣᠶᠠᠷ ᠬᠦᠮᠦᠨ᠎ᠦ ᠰᠢᠷᠡᠭᠡ ᠥᠭᠭᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "ᠬᠣᠭᠣᠯᠠᠨ᠎ᠤ ᠲᠣᠪᠶᠣᠭ᠎ᠢ ᠦᠵᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠤᠤ?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "ᠪᠢ ᠰᠠᠮᠠᠷ᠎ᠤᠨ ᠬᠠᠷᠰᠢᠯ᠎ᠲᠠᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "ᠪᠢ ᠮᠢᠬ᠎ᠠ ᠢᠳᠡᠳᠡᠭ ᠦᠭᠡᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "ᠨᠢᠭᠡ ᠠᠶᠠᠭ᠎ᠠ ᠤᠰᠤ ᠥᠭᠭᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "ᠲᠣᠭᠣᠴᠠᠭ᠎ᠠ᠎ᠪᠠᠨ ᠬᠢᠶ᠎ᠡ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "ᠬᠤᠳᠠᠯᠳᠤᠨ ᠠᠪᠬᠤ"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "ᠡᠨᠡ ᠶᠠᠮᠠᠷ ᠦᠨ᠎ᠡ᠎ᠲᠡᠢ ᠪᠤᠢ?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "ᠺᠠᠷᠲ᠎ᠢᠶᠠᠷ ᠲᠥᠯᠥᠵᠦ ᠪᠣᠯᠬᠤ ᠤᠤ?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠣᠮᠣ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠲᠡᠢ ᠨᠢ ᠪᠠᠢᠨ᠎ᠠ ᠤᠤ?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "ᠪᠢ ᠵᠦᠭᠡᠷ ᠯᠡ ᠦᠵᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠪᠠᠶᠠᠷᠯᠠᠯ᠎ᠠ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "ᠪᠠᠭᠤᠳᠠᠯᠯᠠᠬᠤ"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "ᠪᠢ ᠵᠠᠬᠢᠶᠠᠯᠭ᠎ᠠ ᠥᠭᠭᠥᠭᠰᠡᠨ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "ᠥᠨᠥ ᠰᠥᠨᠢ ᠪᠠᠭᠤᠬᠤ ᠥᠷᠥᠭᠡ ᠪᠠᠢᠨ᠎ᠠ ᠤᠤ?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "ᠥᠷᠯᠥᠭᠡ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠯᠠ ᠬᠡᠳᠦᠢ ᠴᠠᠭ᠎ᠲᠤ ᠪᠤᠢ?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Wi-Fi᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠶᠠᠭᠤ ᠪᠤᠢ?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "ᠶᠠᠭᠠᠷᠠᠯᠲᠠᠢ ᠲᠤᠰᠠᠯᠠᠮᠵᠢ"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "ᠲᠤᠰᠠᠯᠠᠭᠠᠷᠠᠢ!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "ᠲᠦᠷᠭᠡᠨ ᠲᠤᠰᠠᠯᠠᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠡᠷᠭᠡ ᠳᠠᠭᠤᠳᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "ᠨᠠᠳᠤᠷ ᠡᠮᠴᠢ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "ᠬᠠᠮᠤᠭ ᠣᠢᠷ᠎ᠠ ᠡᠮ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠭᠦᠷ ᠬᠠᠮᠢᠭ᠎ᠠ ᠪᠤᠢ?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "ᠮᠢᠨᠤ ᠭᠠᠷ ᠤᠭᠤᠲᠠ᠎ᠶᠢ ᠬᠤᠯᠠᠭᠠᠢᠯᠠᠵᠠᠢ᠃"
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "ᠴᠠᠭᠳᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠳᠠᠭᠠᠷᠠᠢ᠃"

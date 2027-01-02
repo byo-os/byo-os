@@ -6,7 +6,9 @@ use byo_kit::localized::source;
 use byo_kit::{here, tr, tr_later, tr_now, trc_later};
 
 use crate::parts::app_icon;
-use crate::{account, components, devices, home, privacy, programs, saver, speech, wallpapers};
+use crate::{
+    account, components, controllers, devices, home, privacy, programs, saver, speech, wallpapers,
+};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -97,7 +99,7 @@ pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
 }
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 47] = [
+pub static PAGES: [Info; 48] = [
     // Without an account, the first of them is the only one, so it can be found with the words of all.
     page(ACCOUNT, account::NAME, tr_later!("Account"), "sf:person.crop.circle.fill fd:avatar-default",
         trc_later!("search", "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect")),
@@ -141,6 +143,7 @@ pub static PAGES: [Info; 47] = [
     inside(KEYBOARD, speech::DICTATION, tr_later!("Dictation"), "sf:mic.fill fd:audio-input-microphone",
         trc_later!("search", "voice speak speech to text microphone whisper accessibility")),
     page(HARDWARE, "pointer", tr_later!("Mouse Pointer"), "sf:cursorarrow fd:input-mouse", trc_later!("search", "cursor cursors")),
+    page(HARDWARE, controllers::NAME, tr_later!("Controllers"), "sf:gamecontroller.fill fd:input-gaming", trc_later!("search", "gamepad joystick game pad xbox playstation nintendo")),
     page(HARDWARE, "printers", tr_later!("Printers"), "sf:printer.fill fd:printer", trc_later!("search", "print printing queue jobs scanner")),
     page(SYSTEM, GENERAL, tr_later!("General"), "sf:gearshape fd:preferences-system", trc_later!("search", "system computer")),
     // Translators: A page with information about this computer
@@ -318,7 +321,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 182] = [
+pub static SETTINGS: [Setting; 193] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -404,6 +407,15 @@ pub static SETTINGS: [Setting; 182] = [
     (SCREEN_KEYS, "screen-stickers-r", tr_later!("Stickers"), trc_later!("search", "on-screen keyboard pictures")),
     (SCREEN_KEYS, "screen-panel-r", tr_later!("Show keyboard panel"), trc_later!("search", "on-screen virtual desktop mouse window accessibility")),
     (SCREEN_KEYS, "screen-function-keys-r", tr_later!("Function keys"), trc_later!("search", "f1 f12 escape on-screen keyboard panel")),
+    (controllers::NAME, "pads-navigate-r", tr_later!("Navigate with controllers"), trc_later!("search", "gamepad d-pad stick console")),
+    (controllers::NAME, "pads-swap-confirm-r", tr_later!("Swap confirm and back"), trc_later!("search", "controller buttons a b cross circle")),
+    (controllers::NAME, "pads-left-stick-r", tr_later!("Left stick"), trc_later!("search", "controller mouse pointer cursor focus")),
+    (controllers::NAME, "pads-rumble-r", tr_later!("Controller vibration"), trc_later!("search", "rumble haptics")),
+    (controllers::NAME, "pads-rest-r", tr_later!("Stick dead zone"), trc_later!("search", "controller drift")),
+    (controllers::NAME, "pads-labels-r", tr_later!("Controller button labels"), trc_later!("search", "xbox playstation nintendo")),
+    (controllers::NAME, "pads-show-r", tr_later!("On-screen controller"), trc_later!("search", "virtual gamepad joystick touch games")),
+    (controllers::NAME, "pads-place-r", tr_later!("On-screen controller position"), trc_later!("search", "docked split overlay floating")),
+    (controllers::NAME, "pads-others-r", tr_later!("Controllers in other apps"), trc_later!("search", "wayland x11 wine keyboard mouse")),
     (INPUT, "source-add-r", tr_later!("Input languages"), trc_later!("search", "for typing input method layout japanese chinese korean")),
     (INPUT, "typing-learn-r", tr_later!("Learn from your choices"), trc_later!("search", "remember what is chosen japanese chinese input")),
     ("pointer", "pointer-size", tr_later!("Pointer size"), trc_later!("search", "of the mouse cursor larger accessibility")),
@@ -429,6 +441,8 @@ pub static SETTINGS: [Setting; 182] = [
     ("clock", "panel-clock-seconds-r", tr_later!("Show seconds in menu bar"), trc_later!("search", "clock time")),
     ("clock", "region-clock-r", "24-hour time", trc_later!("search", "12-hour clock format am pm")),
     ("region", "region-language-r", tr_later!("Language"), trc_later!("search", "locale translation translate")),
+    ("region", "missing-texts-r", tr_later!("Missing texts"), trc_later!("search", "language translation incomplete fallback")),
+    ("region", "region-vertical-r", tr_later!("Vertical layout (Beta)"), trc_later!("search", "mongolian columns direction")),
     ("region", "language-r", tr_later!("Language of the system"), trc_later!("search", "locale translation")),
     ("region", "region-short-date-r", tr_later!("Short dates"), trc_later!("search", "format year")),
     ("region", "region-numbers-r", tr_later!("Numbers"), trc_later!("search", "decimal separator comma point thousands")),

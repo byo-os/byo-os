@@ -55,8 +55,10 @@ fn usual_device(screen: &Screen) -> Option<&'static str> {
     if is_window_there && std::env::var_os(DEVICE_THERE).is_none_or(|d| d != "auto") {
         return None;
     }
-    // Old monitors show 640 × 480. Phones have their display built in, and it is high.
-    let is_monitor = screen.mode.is_some() && !screen.key().starts_with("dsi") && screen.is_wide();
+    // Old monitors show 640 × 480, and so do others if each pixel is as large as several. Phones have their display built in, and
+    // it is high.
+    let is_coarse = screen.mode.is_some() || screen.pixel_size > 1.0;
+    let is_monitor = is_coarse && !screen.key().starts_with("dsi") && screen.is_wide();
     let whole = screen.whole();
     let is_small = whole.width.min(whole.height) < PHONE_WIDTH;
     (is_small && !is_monitor).then_some("phone")
@@ -322,6 +324,8 @@ impl Settings {
                 "region" => {
                     let (country, chosen) = Formats::choose(&props, formats::system());
                     let languages = language::wanted(get(&props, "language").unwrap_or_default());
+                    // What a language that isn't complete doesn't have depends on the country.
+                    let languages = language::with_instead(languages, &country);
                     // What we say ourselves. Tests run at the same time, and see English.
                     if !cfg!(test) {
                         byo_kit::localized::set(&languages);
@@ -429,7 +433,7 @@ impl Settings {
         props.extend(device.map(|d| val(DEVICE, d)));
     }
 
-    /// The language, and whether it is written from right to left, so that rows are, too. Nobody can choose that alone.
+    /// The language, and whether it is written from right to left or from top to bottom, so that rows are, too.
     fn show_direction(&self, props: &mut Vec<Prop>) {
         let chosen = self.store.get("region", "language").map(|s| s.value);
         let chosen = chosen.filter(|c| !matches!(c.trim(), "" | "auto"));
@@ -437,7 +441,18 @@ impl Settings {
         let languages = language::wanted(&chosen.unwrap_or_default());
         props.retain(|p| p.key() != "direction");
         let is_rtl = languages.first().is_some_and(|l| language::is_rtl(l));
-        props.extend(is_rtl.then(|| val("direction", "rtl")));
+        // The last one is still a beta, so people can try it with any language, or go without it.
+        let is_vertical = match self.store.get("region", "vertical").map(|s| s.value) {
+            Some(chosen) if chosen == "always" => true,
+            Some(chosen) if chosen == "never" => false,
+            _ => languages.first().is_some_and(|l| language::is_vertical(l)),
+        };
+        let direction = match (is_vertical, is_rtl) {
+            (true, _) => Some("vertical"),
+            (_, true) => Some("rtl"),
+            _ => None,
+        };
+        props.extend(direction.map(|d| val("direction", d)));
         props.retain(|p| p.key() != "language");
         // Otherwise, it is that of the system, which everyone knows.
         let first = languages.into_iter().next().filter(|_| is_chosen);
@@ -942,6 +957,35 @@ mod tests {
     }
 
     #[test]
+    fn vertical_layout_is_up_to_people() {
+        let folder = std::env::temp_dir().join(format!("byo-vertical-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        assert!(!send("").contains("direction="));
+        let out = send(".set settings:region language=mn-Mong");
+        assert!(out.contains("direction=vertical"), "{out}");
+        assert!(out.contains("language=\"mn-Mong zh-Hans\""), "{out}");
+        let out = send(".set settings:region locale=mn-MN");
+        assert!(out.contains("language=\"mn-Mong mn\""), "{out}");
+        let out = send(".set settings:region language=\"mn-Mong ja\"");
+        assert!(out.contains("language=\"mn-Mong ja\""), "{out}");
+        let out = send(".set settings:region vertical=never");
+        assert!(
+            out.contains("+appearance look") && !out.contains("direction="),
+            "{out}"
+        );
+        send(".set settings:region language=en vertical=auto");
+        let out = send(".set settings:region vertical=always");
+        assert!(out.contains("direction=vertical"), "{out}");
+        let _ = std::fs::remove_dir_all(folder);
+    }
+
+    #[test]
     fn everyone_hears_about_what_they_asked_for() {
         let folder = std::env::temp_dir().join(format!("byo-settings-{}", std::process::id()));
         let (out, take) = byo_kit::out::test_out();
@@ -965,6 +1009,8 @@ mod tests {
         let out = send(".set settings:region language=\"he pt_BR\"");
         assert!(out.contains("language=\"he pt-BR\""), "{out}");
         assert!(out.contains("direction=rtl"), "{out}");
+        let out = send(".set settings:region language=mn-Mong");
+        assert!(out.contains("direction=vertical"), "{out}");
         let out = send(".set settings:region ~clock clock=24");
         assert!(
             out.contains("clock=24") && out.contains("temperature=f"),
@@ -1130,6 +1176,19 @@ mod tests {
         // One for all, as with `--phone`, and one that someone sees far away
         assert_eq!(device("main window"), Some("phone"));
         assert_eq!(device("of=remote:s"), Some("phone"));
+    }
+
+    /// A large screen stays a desktop if its pixels are made so large that only little fits.
+    #[test]
+    fn screens_with_large_pixels_are_no_phones() {
+        let device = |props: &str| {
+            let mut screens = Screens::default();
+            assert!(screens.apply(&parse(&format!("+screen c:s main {props}")).unwrap()[0]));
+            screens.iter().map(usual_device).next().unwrap()
+        };
+        assert_eq!(device("width=853 height=480 pixel-size=4"), None);
+        assert_eq!(device("width=853 height=480"), Some("phone"));
+        assert_eq!(device("width=390 height=844 pixel-size=2"), Some("phone"));
     }
 
     #[test]

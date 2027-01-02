@@ -1,0 +1,661 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "Хаах…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "Хүчээр хаах…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "Аппууд"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "Процесс"
+
+#. A page with charts of how busy the computer is
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "Гүйцэтгэл"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "Эрчим хүч"
+
+#. What takes the computer a while, such as copying files
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "Ажил"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "Жагсаалтаар"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "Модоор"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "Цөм тус бүрийн график"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "Сүүлийн ажлуудыг арилгах"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "Хэрэглэгч"
+
+#. Electrical power, such as in watts
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "Чадал"
+
+#. Column with the average energy use of a program
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "Дундаж"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "Сэрээлт/с"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "Эрчим хүчний хэрэглээ"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "Даалгаврын менежер"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "Хуудас"
+
+#: apps/task-manager/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Харагдац"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "Хариу өгөхгүй байна"
+
+#. Processes
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} сонгосон"
+msgstr[1] "{count} сонгосон"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} процесс"
+msgstr[1] "{count} процесс"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "Процессор {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "Санах ой {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "“{name}” программыг хүчээр хаах уу?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "“{name}” программыг хаах уу?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "{count} процессыг хүчээр хаах уу?"
+msgstr[1] "{count} процессыг хүчээр хаах уу?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "{count} процессыг хаах уу?"
+msgstr[1] "{count} процессыг хаах уу?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "Эхлээд өөрчлөлтөө хадгалахыг танаас асууж магадгүй."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "Хадгалаагүй өөрчлөлт устана."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "Энэ нь BYO/OS-ийн хэсэг. Ихэнх хэсэг нь автоматаар дахин эхэлдэг боловч compositor зэрэг зарим хэсгийг хаавал бүх апп хаагдана. Хадгалаагүй өөрчлөлт устана."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "Хүчээр хаах"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "Процессын ID"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "Эх процесс"
+
+#. A label for when the process was started
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "Эхэлсэн"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "Ажилласан хугацаа"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "Дискнээс уншсан"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "Дискэнд бичсэн"
+
+#. A noun: the file of the program
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "Ажиллуулах файл"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "Тушаал"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "Ажлын хавтас"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} кБ"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} МБ"
+
+#. Places for processors on the board of the computer, not network connections
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "Сокет"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "Цөм"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "Логик процессор"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level} кэш"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "Өндөр гүйцэтгэлтэй цөм"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "Хэмнэлттэй цөм"
+
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "{name} цөм"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "Цөм тус бүрийн L1 кэш"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2 кэш"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3 кэш"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "Кэшлэсэн"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "Хуваарилсан"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "Виртуал диск"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "Хатуу диск"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "“{name}” программыг хааж чадсангүй"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "Танд энэ процессыг хаах зөвшөөрөл алга."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "Үүний процесс олдсонгүй."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} ГГц"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "Ачаалал"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "Хурд"
+
+#. Parts of processes that run at the same time
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "Урсгал"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "Ажилласан хугацаа"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "Ачаалал (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "Цөм тус бүрийн ачаалал (%)"
+
+#. How much memory is used
+#: apps/task-manager/src/perf.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "Ашигласан"
+
+#. Space on a disk that is used when memory is full
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "Swap зай"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "Уншсан (тасралтгүй), бичсэн (тасархай)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "Идэвхтэй хугацаа (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "Идэвхтэй хугацаа"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Read"
+msgstr "Уншсан"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Written"
+msgstr "Бичсэн"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "Багтаамж"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "Асааснаас хойш уншсан"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "Асааснаас хойш бичсэн"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "Хүлээн авсан (тасралтгүй), илгээсэн (тасархай)"
+
+#. A network interface, such as eth0
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "Интерфейс"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "Хаяг"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC хаяг"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "Нийт хүлээн авсан"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "Нийт илгээсэн"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "Хүлээн авсан"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "Илгээсэн"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "Цэнэг (%)"
+
+#. A noun: how full the battery is
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "Цэнэг"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "Цэнэглэх чадал"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Тэжээл"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "Нийт"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "Цөм тус бүр"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "Нойрсохоос сэргийлж байна"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "Системийн чадал"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "Процессорын чадал"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "Санах ой (процессортой дундаа)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number}°C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "Температур"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "macOS зөвхөн таны өөрийн процессуудыг хэмждэг."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "Процессор, графикийн хэрэглээ болон сэрээлтээс тооцоолсон. 100 нь бүрэн ачаалалтай нэг цөмтэй тэнцэнэ."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "Нийт чадлыг харах боломжгүй. Энэ компьютер дээр үүнийг зөвхөн админ харах боломжтой."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "Нийт чадлыг харах боломжгүй. Энэ компьютер үүнийг одоогоор мэдээлэхгүй байна."
+
+#. The model of a computer or a part, such as a product name
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "Загвар"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "Хүчдэл"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} В"
+
+#. How worn a battery is
+#: apps/task-manager/src/power.rs
+msgctxt "battery"
+msgid "Health"
+msgstr "Батарейн чанар"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "Цэнэглэлтийн мөчлөгийн тоо"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "Батарейгаар"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "Залгаатай, цэнэглэхгүй байна"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "Цэнэглэж байна"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "Дүүрэн"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} мВт"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} Вт"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, дүүртэл {time}"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} үлдсэн"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "Сул"
+
+#. How much memory nothing uses
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "Сул"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "Секунд тутам"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "2 секунд тутам"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "5 секунд тутам"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "10 секунд тутам"
+
+#. Which page is shown when the app starts
+#: apps/task-manager/src/settings.rs
+msgctxt "page"
+msgid "Open with"
+msgstr "Нээхэд харуулах хуудас"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "Процессыг шинэчлэх"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "Апп, процесс хаахын өмнө асуух"
+
+#: apps/task-manager/src/table.rs
+msgctxt "processes"
+msgid "Background"
+msgstr "Арын"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/с"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} / {total}"
+
+#. The state of a task
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "Хүлээгдэж байна"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "Амжилтгүй"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Дууссан"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "Цуцалсан"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "Дууссан"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "Ажил алга"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "Таталт, хуулалт болон бусад удаан ажил үргэлжилж байхдаа энд харагдана."
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr "Сүүлийн ажил"
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state}, {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/сек"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} сек"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ц {minutes} мин"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} хон {hours} ц"

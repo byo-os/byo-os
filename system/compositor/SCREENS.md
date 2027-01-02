@@ -67,7 +67,8 @@ still on all of the screen, as is a view with the flag `whole-screen`, such as t
 those who need to know how screens are next to each other.
 
 Without `screen`, it is the main one. At least a quarter of the screen stays for the others. If there are several on a screen, the highest one counts. It ends with
-its object, and while the screen is locked, there is none. Only the [keyboard](../../services/keyboard/KEYBOARD.md) may have one.
+its object, and while the screen is locked, there is none. Only the [keyboard](../../services/keyboard/KEYBOARD.md) and the
+[controller](../../services/controllers/CONTROLLERS.md) on the screen may have one.
 
 ## A phone among them
 
@@ -103,7 +104,8 @@ Only where they are to each other matters. They are moved so that there is no ga
 
 An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. `mode=1024x768@60` and `depth=16` are for
 [screens of our own](KMS.md#screens). Without `device`, `byo-settings` says that a
-screen is a phone if its shorter side has less than 500 px, also for those that have no entry. A monitor with 640 × 480 on [KMS](KMS.md) isn't.
+screen is a phone if its shorter side has less than 500 px, also for those that have no entry. A monitor with 640 × 480 on [KMS](KMS.md) isn't, and neither is a
+wide one that only has that little space because of [larger pixels](SCALE.md#larger-pixels).
 The name is that of the plug, as we don't get to know which monitor it is: two that are swapped get the settings of each other.
 
 ## Orientation

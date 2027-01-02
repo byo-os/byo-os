@@ -9,6 +9,7 @@ cryptsetup
 squashfs-tools
 util-linux
 e2fsprogs
+btrfs-progs
 dosfstools
 grub
 efibootmgr

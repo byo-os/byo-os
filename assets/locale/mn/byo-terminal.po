@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Сонгосон хэсгийг хуваалцах…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Гарын хамгаалалттай оруулга"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Томруулах"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Жижигрүүлэх"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Өгөгдмөл хэмжээ"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Өмнөх табыг харуулах"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Дараагийн табыг харуулах"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Бүх табыг харуулах"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Хамгаалалттай оруулга"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Терминал"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Шинэ цонх нээх компьютер"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "“{one}” ажиллаж байхад хаах уу?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "Хаавал энэ программ зогсоно."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "{count} программ ажиллаж байхад хаах уу?"
+msgstr[1] "{count} программ ажиллаж байхад хаах уу?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "Хаавал дараах программууд зогсоно: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Гэнэт зогслоо: {reason}. Хаахын тулд дурын товчлуур дарна уу."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Консол ашиглах боломжгүй: {error}. Хаахын тулд дурын товчлуур дарна уу."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "Нууц хэллэгийг хүлээж байна…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "“{name}” хариу өгөхийг хүлээж байна. Терминал нээхийн тулд “{name}” дээр хандахыг зөвшөөрнө үү."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "“{name}” төхөөрөмжтэй холбогдож байна…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Дахин холбогдохын тулд Return дарна уу."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "ssh эхлүүлж чадсангүй: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "{name} эхэлж чадсангүй: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Хаахын тулд дурын товчлуур дарна уу"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "“{name}” компьютертэй холболт тасарлаа."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Процесс {code} кодтой дууслаа. Хаахын тулд дурын товчлуур дарна уу."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Процесс дууслаа. Хаахын тулд дурын товчлуур дарна уу."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "Терминалд"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "“{name}” төхөөрөмжтэй холбогдож чадсангүй."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1,000 мөр"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5,000 мөр"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10,000 мөр"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Буцааж гүйлгэх хэмжээ"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Буцааж гүйлгээд харах боломжтой гаралт"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Шинэ цонхыг нээх хавтас"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Үндсэн хавтас"
+
+#. The program that reads commands, such as bash
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "Шинэ табд хэрэгжинэ"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Хаахын өмнө баталгаажуулах"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "Программ ажилласаар байгаа үед"

@@ -1,0 +1,585 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "Файл байхгүй байна."
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "Танд зөвшөөрөл алга."
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "Диск дүүрсэн байна."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Энэ нь энгийн файл биш байна."
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "Файл хэт том байна."
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "Файл нь UTF-8 текст биш байна. Эхлээд msgconv ашиглан хөрвүүлнэ үү."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "Энэ нь орчуулгын файл биш байна."
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "Бэлэн загвараас үүсгэх…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "Саяхныг нээх"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "Хадгалсан хувилбарт буцаах"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "Бэлэн загвараас шинэчлэх…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "Эх кодоос шинэчлэх…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "Хэл ба олон тооны хэлбэр…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "Нэр томьёоны толь сонгох…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "Эх текстийг хуулах"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "Орчуулгыг арилгах"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "Хянах шаардлагатай"
+
+#. Shows only texts without a translation
+#: apps/translations/src/draw.rs
+msgctxt "filter"
+msgid "Untranslated"
+msgstr "Орчуулаагүй"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "Асуудалтай"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "Файл дахь дарааллаар эрэмбэлэх"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "Орчуулаагүйг эхэнд эрэмбэлэх"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "Цагаан толгойн дарааллаар эрэмбэлэх"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "Баталгаажуулаад үргэлжлүүлэх"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "Дараагийн дуусаагүй текст"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "Өмнөх дуусаагүй текст"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Орчуулга"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "Эхний саналыг ашиглах"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "Хоёр дахь саналыг ашиглах"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "Гурав дахь саналыг ашиглах"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "Орчуулга санал болгох"
+
+#. The verb: has mistakes in a text corrected
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "Алдааг засах"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "Орчуулаагүйг орчуулах"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "Орчуулахыг зогсоох"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "Агентад даалгах…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Бичих хэрэгслийн тохиргоо…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "Орчуулга"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — зассан"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "Жагсаалтыг арилгах"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "Нээлттэй орчуулга алга"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "PO файл нээх эсвэл бэлэн загвараас орчуулга эхлүүлнэ үү."
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number}/{count}"
+
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Харуулах"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "Файл дахь дараалал"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "Орчуулаагүй нь эхэнд"
+
+#. How texts are sorted
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "Цагаан толгойн дараалал"
+
+#. A label for the order of the texts
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "Эрэмбэ"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Орчуулаагүй"
+
+#. The state of a text
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "Орчуулсан"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "Текст"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "Орчуулж байна: {number}/{count}…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "{count} текстээс {number} орчуулсан"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "Текст сонгоогүй"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "Энэ бол бэлэн загвар. Текстийг нь орчуулахын тулд үүнээс орчуулга үүсгэнэ үү."
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "Шинэ орчуулга…"
+
+#. The text that gets translated. A noun
+#: apps/translations/src/draw.rs
+msgctxt "text"
+msgid "Original"
+msgstr "Эх текст"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "Олон тоо"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "Өмнөх эх текст"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "Контекст: {context}"
+
+#. Places in the source where a text is used
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Өөр {count}"
+msgstr[1] "Өөр {count}"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "Орчуулгад оруулах"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "Орчуулга дараах тоонд: {numbers}"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "Орчуулга"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "Нэр томьёоны тольд “{term}” гэснийг “{translation}” гэж орчуулсан."
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "Орчуулж байна…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "Санал болголт"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "Энэ файл"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "Орчуулгыг харуулах боломжгүй."
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "Хараахан орчуулаагүй"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "Орчуулагчийн тайлбар"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "Бусад орчуулагчид зориулсан тайлбар"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "Шинэ орчуулга"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "Хэл ба олон тооны хэлбэр"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "Тоо бүр олон тооны аль хэлбэртэй болохыг Gettext-ийн бичлэгээр заана"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "Олон тооны хэлбэр"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "Бэлэн загвар"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” гэснийг нээх боломжгүй"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "Файлыг хадгалах боломжгүй"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "“{name}” файлд хийсэн өөрчлөлтийг хадгалах уу?"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Хадгалахгүй бол таны өөрчлөлт алга болно."
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "Танд хадгалаагүй өөрчлөлт байгаа бөгөөд өөр программ ч файлыг өөрчилсөн байна."
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "“{name}” файл өөрчлөгдсөн"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "Миний өөрчлөлтийг хаях"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "Миний өөрчлөлтийг үлдээх"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” файлыг хадгалсан хувилбарт нь буцаах уу?"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "Түүнээс хойших бүх өөрчлөлт устана."
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "Өмнөх төлөвт буцаах"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "Бичих хэрэгслийг ашиглах боломжгүй"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "Бичих хэрэгслийн тохиргоог шалгана уу."
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "Тохиргоог нээх"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "Орчуулга нээх"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "Бэлэн загвар сонгох"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "Орчуулгыг хадгалах"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "Программын хавтсыг сонгох"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "Нэр томьёоны толь сонгох"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "Нэр томьёоны толь"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "Нэр томьёоны толийг унших боломжгүй"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "Нэр томьёоны толь нь нэр томьёоны жагсаалттай TOML файл юм."
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "Текст олдсонгүй"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "Хавтас нь tr! доторх тексттэй Rust программын хавтас байх ёстой."
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "Хавтсыг унших боломжгүй"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} шинэ текст"
+msgstr[1] "{count} шинэ текст"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} төстэй текстийг хянах шаардлагатай"
+msgstr[1] "{count} төстэй текстийг хянах шаардлагатай"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "{count} текстийг хассан"
+msgstr[1] "{count} текстийг хассан"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "Орчуулга хамгийн сүүлийн үеийнх байна"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "Орчуулгыг шинэчилсэн"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count} текст орчуулаагүй байна"
+msgstr[1] "{count} текст орчуулаагүй байна"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "Хэл сонгоно уу"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "Олон тооны хэлбэр буруу байна"
+
+#. A heading above the name and email of the person who translates
+#: apps/translations/src/settings.rs
+msgctxt "person"
+msgid "Translator"
+msgstr "Орчуулагч"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "Сүүлийн орчуулагчийн талбартай файлд таны нэр болон имэйлийг хадгална"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "Бусад файлаас санал болгох"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "Нээлттэй файлын ойролцоох ижил хэлтэй файлуудаас төстэй текст хайна"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "“{name}” файлыг орчуулж байна"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "{count} текстийг орчуулж чадсангүй"
+msgstr[1] "{count} текстийг орчуулж чадсангүй"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "Хариултад программын текстэд оруулдаг зүйлс хадгалагдаагүй байна."
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "Текстийг орчуулж чадсангүй"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "{path} файлыг дараах хэл рүү орчуулна уу: {language}."
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "Түүний {count} текст хараахан дуусаагүй байна: орчуулгагүй эсвэл хянах шаардлагатай (fuzzy) гэж тэмдэглэсэн."
+msgstr[1] "Түүний {count} текст хараахан дуусаагүй байна: орчуулгагүй эсвэл хянах шаардлагатай (fuzzy) гэж тэмдэглэсэн."
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "Хаалтан доторх аргумент болон бусад бүх текстийг хэвээр нь үлдээнэ үү."
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "{path} нэр томьёоны толийн нэр томьёо, найруулгыг баримтална уу."
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "Үр дүнг дараах тушаалаар шалгана уу: {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "Эргэлзэж байгаа зүйлээ хянах шаардлагатай (fuzzy) гэж тэмдэглэнэ үү."
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "“Агентууд” аппыг нээх боломжгүй"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "“Агентууд” аппыг суулгасан эсэхийг шалгана уу."
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "Олон тооны хэлбэрийн тоо {expected} байх ёстой ч {found} байна."
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "Хаалтууд таарахгүй байна."
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} эх текстэд алга."
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "{name} дутуу байна."
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "Эхэнд эсвэл төгсгөлд нь илүү зай байна."
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "Эх текстийн эхэнд эсвэл төгсгөлд зай байгаа."
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "Төгсгөл дэх “…” эх тексттэй таарахгүй байна."
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "Гурван цэгийн оронд “…” ашиглана уу."
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "Эх текст цэгээр төгсөөгүй байна."
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "Мөрийн тоо эх тексттэй таарахгүй байна."
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "Үл харагдах тэмдэгт байна."

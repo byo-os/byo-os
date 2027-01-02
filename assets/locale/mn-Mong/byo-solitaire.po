@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "ᠰᠢᠷ᠎ᠠ"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "ᠳᠤᠮᠳᠠ ᠵᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "ᠳᠤᠮᠳᠠ ᠥᠩᠭᠡ"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "ᠳᠤᠮᠳᠠ ᠵᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠭᠦᠨ ᠥᠩᠭᠡ"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "ᠴᠠᠢᠵᠠ"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr ""
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "ᠵᠢᠭᠠᠰᠤ"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "ᠨᠠᠪᠴᠢ"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "ᠰᠥᠨᠢ"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "ᠮᠠᠰᠢᠨ ᠬᠦᠮᠦᠨ"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "ᠳᠣᠯᠭᠢᠶᠠᠨ"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "ᠬᠥᠵᠦᠷ ᠲᠠᠷᠬᠠᠭᠠᠬᠤ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "ᠡᠨᠡ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠠᠷᠤ ᠲᠠᠯ᠎ᠠ…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "ᠨᠥᠭᠡᠴᠡ᠎ᠡᠴᠡ ᠬᠥᠵᠦᠷ ᠠᠪᠬᠤ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠰᠠᠭᠤᠷᠢ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "ᠵᠥᠪᠯᠡᠮᠵᠢ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "ᠪᠠᠢᠳᠠᠯ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "ᠬᠦᠷᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠴᠢᠷᠬᠦ"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "ᠬᠡᠷᠬᠢᠨ ᠲᠣᠭᠯᠠᠬᠤ ᠪᠤᠢ"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr ""
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "ᠪᠤᠴᠠᠭᠠᠬᠤ ᠪᠠ ᠳᠠᠬᠢᠵᠤ ᠬᠢᠬᠦ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "ᠰᠠᠭᠤᠷᠢ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠠᠷᠤ ᠲᠠᠯ᠎ᠠ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "ᠣᠨᠣᠭ᠎ᠠ᠄ {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "ᠴᠠᠭ᠄ {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠠᠷᠤ ᠲᠠᠯ᠎ᠠ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "ᠠᠷᠠᠰᠤᠨ᠎ᠤ ᠥᠩᠭᠡ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠰᠢᠠᠩᠨᠠᠯ᠄ {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "ᠴᠠᠭ᠄ {count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+msgstr[1] "ᠴᠠᠭ᠄ {count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "ᠲᠠ ᠢᠯᠠᠪᠠ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠲᠠᠷᠬᠠᠭᠠᠬᠤ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "ᠪᠦᠬᠦ ᠬᠥᠵᠦᠷ᠎ᠢ ᠪᠠᠷᠠᠭᠤᠨ ᠳᠡᠭᠡᠳᠦ ᠪᠤᠯᠤᠩ᠎ᠤᠨ ᠳᠥᠷᠪᠡᠨ ᠰᠠᠭᠤᠷᠢ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃ ᠲᠥᠷᠥᠯ ᠪᠦᠷᠢ᠎ᠶᠢ A᠎ᠠᠴᠠ K ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠢᠶᠠᠷ ᠨᠢ ᠲᠠᠯᠪᠢᠨ᠎ᠠ᠃"
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "ᠳᠣᠯᠣᠭᠠᠨ ᠪᠠᠭᠠᠨ᠎ᠠ᠎ᠳᠤ ᠬᠥᠵᠦᠷ᠎ᠢ ᠨᠢᠭᠡ᠎ᠪᠡᠷ ᠶᠡᠬᠡ᠂ ᠥᠭᠡᠷ᠎ᠡ ᠥᠩᠭᠡ᠎ᠲᠡᠢ ᠬᠥᠵᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠠᠯᠪᠢᠨ᠎ᠠ᠃ ᠳᠠᠷᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠡᠳᠦᠨ ᠬᠥᠵᠦᠷ᠎ᠢ ᠬᠠᠮᠲᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠭᠠᠨ᠎ᠠ᠎ᠳᠤ ᠵᠥᠪᠬᠡᠨ K ᠲᠠᠯᠪᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "ᠬᠥᠵᠦᠷ ᠠᠪᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠥᠭᠡᠴᠡ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃ ᠬᠥᠵᠦᠷ᠎ᠢ ᠰᠠᠭᠤᠷᠢ᠎ᠳᠤ ᠨᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠪᠣᠯ ᠬᠣᠣᠰ ᠲᠣᠪᠴᠢᠳᠠᠭᠠᠷᠠᠢ᠃ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠪᠦᠬᠦ ᠬᠥᠵᠦᠷ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠪᠣᠯ ᠠᠯᠢ ᠴᠤ ᠭᠠᠵᠠᠷ ᠪᠠᠷᠠᠭᠤᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠲᠣᠪᠴᠢᠳᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "ᠡᠩ᠎ᠦᠨ ᠣᠨᠣᠭ᠎ᠠ᠄ ᠬᠥᠵᠦᠷ᠎ᠢ ᠰᠠᠭᠤᠷᠢ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠪᠡᠯ 10 ᠣᠨᠣᠭ᠎ᠠ᠂ ᠨᠥᠭᠡᠴᠡ᠎ᠡᠴᠡ ᠪᠠᠭᠠᠨ᠎ᠠ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠪᠤᠶᠤ ᠬᠥᠵᠦᠷ ᠨᠡᠭᠡᠭᠡᠪᠡᠯ 5 ᠣᠨᠣᠭ᠎ᠠ ᠠᠪᠤᠨ᠎ᠠ᠃ ᠬᠥᠵᠦᠷ᠎ᠢ ᠰᠠᠭᠤᠷᠢ᠎ᠠᠴᠠ ᠪᠤᠴᠠᠭᠠᠨ ᠠᠪᠤᠪᠠᠯ 15 ᠣᠨᠣᠭ᠎ᠠ᠂ 10 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠲᠤᠲᠤᠮ 2 ᠣᠨᠣᠭ᠎ᠠ ᠬᠠᠰᠤᠨ᠎ᠠ᠃ ᠨᠥᠭᠡᠴᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠷᠭᠢᠭᠦᠯᠬᠦ᠎ᠳᠦ᠂ ᠨᠢᠭᠡ ᠬᠥᠵᠦᠷ᠎ᠢᠶᠡᠷ ᠠᠪᠳᠠᠭ ᠪᠣᠯ ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠤᠳᠠᠭᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ 100 ᠣᠨᠣᠭ᠎ᠠ᠂ ᠭᠤᠷᠪᠠᠨ ᠬᠥᠵᠦᠷ᠎ᠢᠶᠡᠷ ᠠᠪᠳᠠᠭ ᠪᠣᠯ ᠭᠤᠷᠪᠠᠳᠤᠭᠠᠷ ᠤᠳᠠᠭᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ 20 ᠣᠨᠣᠭ᠎ᠠ ᠬᠠᠰᠤᠨ᠎ᠠ᠃ ᠬᠣᠵᠢᠪᠠᠯ ᠴᠠᠭ᠎ᠤᠨ ᠰᠢᠠᠩᠨᠠᠯ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Vegas ᠣᠨᠣᠭ᠎ᠠ᠄ ᠨᠢᠭᠡ ᠲᠣᠭᠯᠠᠭᠠᠮ 52 ᠳ᠋ᠣᠯᠯᠠᠷ᠂ ᠰᠠᠭᠤᠷᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠥᠵᠦᠷ ᠪᠦᠷᠢ 5 ᠳ᠋ᠣᠯᠯᠠᠷ ᠣᠯᠤᠨ᠎ᠠ᠃ ᠨᠥᠭᠡᠴᠡ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ᠂ ᠭᠤᠷᠪᠠᠨ ᠬᠥᠵᠦᠷ᠎ᠢᠶᠡᠷ ᠠᠪᠳᠠᠭ ᠪᠣᠯ ᠭᠤᠷᠪᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠡᠷᠭᠢᠭᠦᠯᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠄ ᠬᠥᠵᠦᠷ ᠰᠣᠩᠭᠣᠬᠤ᠎ᠳᠤ ᠰᠤᠮᠤᠲᠤ ᠳᠠᠷᠤᠪᠴᠢ᠂ ᠪᠠᠭᠠᠨ᠎ᠠ᠎ᠠᠴᠠ ᠢᠯᠡᠭᠦᠦ ᠣᠯᠠᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠬᠤ᠎ᠳᠤ ↑ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃ ᠬᠥᠵᠦᠷ᠎ᠢ ᠠᠪᠬᠤ᠂ ᠲᠠᠯᠪᠢᠬᠤ᠎ᠳᠤ Space ᠪᠤᠶᠤ Enter᠂ ᠨᠥᠭᠡᠴᠡ᠎ᠡᠴᠡ ᠠᠪᠬᠤ᠎ᠳᠤ D᠂ ᠬᠥᠵᠦᠷ᠎ᠢ ᠰᠠᠭᠤᠷᠢ᠎ᠳᠤ ᠨᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ᠎ᠳᠦ F᠂ ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ᠎ᠳᠦ A᠂ ᠵᠥᠪᠯᠡᠮᠵᠢ ᠠᠪᠬᠤ᠎ᠳᠤ H ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "ᠨᠡᠭᠦᠬᠦ ᠪᠣᠯᠣᠮᠵᠢ ᠦᠭᠡᠢ ᠪᠣᠯᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠠᠷᠬᠠᠭᠠᠬᠤ ᠪᠤᠶᠤ ᠨᠡᠭᠦᠳᠡᠯ᠎ᠢᠶᠡᠨ ᠪᠤᠴᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠬᠥᠵᠦᠷ᠎ᠢ ᠲᠡᠨᠳᠡ ᠲᠠᠯᠪᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠠᠴᠠ ᠡᠬᠢᠯᠡᠨ᠎ᠡ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "ᠨᠥᠭᠡᠴᠡ᠎ᠡᠴᠡ ᠠᠪᠬᠤ"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "ᠨᠢᠭᠡ ᠬᠥᠵᠦᠷ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "ᠭᠤᠷᠪᠠᠨ ᠬᠥᠵᠦᠷ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "ᠣᠨᠣᠭ᠎ᠠ ᠪᠣᠳᠣᠬᠤ"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "ᠡᠩ᠎ᠦᠨ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠎ᠲᠠᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Vegas᠎ᠦᠨ ᠬᠤᠷᠢᠮᠲᠠᠯᠠᠭᠰᠠᠨ ᠣᠨᠣᠭ᠎ᠠ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "ᠨᠢᠭᠡ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠠᠴᠠ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠨ᠎ᠡ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "ᠬᠥᠵᠦᠷ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠥᠵᠦᠷ᠎ᠢ ᠨᠢ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "ᠪᠠᠢᠳᠠᠯ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "ᠬᠦᠷᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠴᠢᠷᠬᠦ"

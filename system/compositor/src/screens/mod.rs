@@ -12,6 +12,7 @@
 
 mod edge;
 pub mod guests;
+pub mod magnet;
 mod monitors;
 mod output;
 mod plane;
@@ -38,7 +39,7 @@ pub use monitors::{
 pub use monitors::{ForMonitor, full_window};
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
-pub use remote::{RemoteHand, RemoteInput, RemoteStep};
+pub use remote::{Glide, RemoteHand, RemoteInput, RemoteStep};
 #[cfg(feature = "gpu")]
 pub use turn::Going;
 #[cfg(all(test, feature = "gpu"))]
@@ -489,6 +490,7 @@ pub fn build(app: &mut App) {
     app.init_resource::<Screens>()
         .init_resource::<RemoteInput>()
         .init_resource::<RemoteHand>()
+        .init_resource::<Glide>()
         .init_resource::<remote::RemoteMotion>()
         .init_resource::<Turns>()
         .init_resource::<plane::Shifts>()
@@ -496,9 +498,11 @@ pub fn build(app: &mut App) {
             First,
             (
                 remote::notice,
+                remote::glide,
                 remote::send,
                 pointer::to_plane,
                 guests::draw_own,
+                crate::directed::draw,
             )
                 .chain()
                 .after(PickingSystems::Input),
@@ -714,7 +718,7 @@ pub fn arrange(
             vec![(monitor.or_else(only).unwrap_or_default(), all)]
         });
         let zoom = settings.zoom();
-        let base = (window.resolution.base_scale_factor() / zoom).max(1.0);
+        let own = window.resolution.base_scale_factor();
         let own_name = of.map(|of| of.screen.clone());
         let mut shown_first = None;
         for (i, (plug, part)) in parts.into_iter().enumerate() {
@@ -732,13 +736,14 @@ pub fn arrange(
                 .find(|id| !is_taken(id))
                 .expect("there are enough numbers");
             let wish = wish(&id);
-            let own = DisplaySettingsProps {
+            let size = DisplaySettingsProps {
                 scale: wish.and_then(|w| w.scale).or(settings.scale),
                 rendering: settings.rendering.clone(),
                 ..default()
             };
             let pixels = (part.size().as_vec2() / zoom).ceil().as_uvec2();
-            let shown = Scale::new(base, pixels, &own).shown;
+            let base = crate::scale::base(own, zoom, pixels);
+            let shown = Scale::new(base, pixels, &size).shown;
             shown_first.get_or_insert(shown);
             let hdr = wish.and_then(|w| w.hdr.as_deref());
             let hdr = hdr.or(settings.hdr.as_deref());
@@ -767,7 +772,7 @@ pub fn arrange(
             });
         }
         // Bevy divides the places of pointers and fingers by it.
-        let shown = shown_first.unwrap_or(base) * zoom;
+        let shown = shown_first.unwrap_or((own / zoom).max(1.0)) * zoom;
         let instead = (shown != window.resolution.base_scale_factor()).then_some(shown);
         if window.resolution.scale_factor_override() != instead {
             window.resolution.set_scale_factor_override(instead);

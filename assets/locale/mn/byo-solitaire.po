@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "Шар"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Цайвар"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "Дунд зэргийн цайвар"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Дунд"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "Дунд зэргийн бараан"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Бараан"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "Цайз"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "Ромб"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "Загас"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "Навч"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "Шөнө"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "Робот"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "Долгион"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Тоглоом"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "Хөзөр тараах"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "Энэ тоглоомыг дахин эхлүүлэх"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "Хөзрийн ар тал…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "Нөөцөөс хөзөр авах"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "Бүгдийг суурь руу зөөх"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "Зөвлөмж"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "Төлөвийн мөр"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "Хүрээгээр чирэх"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "Хэрхэн тоглох вэ"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "Пасьянс"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Буцаах ба дахин хийх"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "Суурь руу зөөх"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "Хөзрийн ар тал"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "Оноо: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "Хугацаа: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "Хөзрийн ар тал"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "Арьсны өнгө"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "Хугацааны урамшуулал: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "Хугацаа: {count} секунд"
+msgstr[1] "Хугацаа: {count} секунд"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "Та хожлоо"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "Дахин тараах"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "Бүх хөзрийг баруун дээд буланд байгаа дөрвөн суурь руу зөөнө үү. Өнгө тус бүрийг туз (A)-аас ноён (K) хүртэл дарааллаар нь тавина."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "Долоон баганад хөзрийг өөрөөсөө нэгээр ахиу, эсрэг өнгийн хөзөр дээр тавина. Дараалсан хэдэн хөзрийг хамтад нь зөөж болно. Хоосон баганад зөвхөн ноён (K) тавьж болно."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "Хөзөр авахын тулд нөөцийг дарна уу. Хөзрийг суурь руу нь зөөх бол хоёр товшино, тохирох бүх хөзрийг зөөх бол аль ч хэсэгт баруун товчийг товшино."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "Энгийн оноо: хөзрийг суурь руу зөөвөл 10 оноо, нөөцөөс багана руу зөөх эсвэл хөзөр нээвэл 5 оноо авна. Хөзрийг сууриас буцааж авбал 15 оноо, 10 секунд тутамд 2 оноо хасна. Нөөцийг дахин эргүүлэхэд нэг хөзрөөр авдаг бол эхнийхээс хойш 100, гурван хөзрөөр авдаг бол гурав дахиас хойш 20 оноо хасна. Хожвол хугацааны урамшуулал авна."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Вегасын оноо: тоглоом 52 доллар, суурь дээрх хөзөр бүр 5 доллар олно. Нөөцийг зөвхөн нэг удаа, гурван хөзрөөр авдаг бол гурван удаа гүйлгэж болно."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "Гар: хөзөр сонгохдоо сумтай товчлуур, баганаас илүү олныг сонгохдоо дээш сумыг ашиглана уу. Хөзөр авах, тавихдаа Space эсвэл Enter, нөөцөөс авахдаа D, хөзрийг суурь руу нь зөөхдөө F, бүгдийг зөөхдөө A, зөвлөмж авахдаа H товчлуурыг дарна уу."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "Нүүх боломж алга. Дахин тараах эсвэл нүүдлээ буцаана уу."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "Эдгээр хөзрийг тийш тавих боломжгүй."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "Дараагийн тоглоомоос эхэлнэ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "Нөөцөөс авах"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "Нэг хөзөр"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "Гурван хөзөр"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "Оноо тооцох"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "Энгийн"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Вегас"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "Хугацаатай тоглоом"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Вегасын хуримтлагдсан оноо"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "Тоглоомоос тоглоомд шилжинэ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "Хөзрийг автоматаар нээх"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "Дээрх хөзрийг нь авсан үед"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "Төлөвийн мөрийг харуулах"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "Хүрээгээр чирэх"

@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Тэмдэг"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Дүрсний загвар"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Файлын төрөл"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Аппууд"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Сум"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Харилцаа холбоо"
+
+#. A group of symbols, such as a pencil and scissors
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Засвар"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Файл ба хавтас"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "Эрүүл мэнд"
+
+#. A category of symbols: houses, furniture and so on
+#: apps/icon-browser/src/catalog.rs
+msgctxt "house"
+msgid "Home"
+msgstr "Гэр"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Медиа"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Мөнгө ба худалдаа"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Байгаль"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
+msgid "People"
+msgstr "Хүмүүс"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Текст"
+
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr "Цаг хугацаа"
+
+#. A category of icons, such as cars and trains
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Тээвэр"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Цаг агаар"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Үсэг ба тоо"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Дүрс"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Нэг өнгөтэй"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Интерфэйсийн элемент"
+
+#. Icons of faces, such as smileys
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Царай"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Фонт"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D модель"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Аппын документ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Хавтас ба төхөөрөмж"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Тусгай хавтас"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Диск ба карт"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Бүх дүрс"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "{theme} загварт байхгүй"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Хавтас нээх…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Зураг нээх…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Зураг хадгалах…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Нэрийг хуулах"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Тушаалаар хуулах"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Зургийг хуулах"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Дүрсийг томруулах"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Дүрсийг жижигрүүлэх"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Дүрс"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} дүрс"
+msgstr[1] "{count} дүрс"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Хавтас нээх"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "{count} дүрс харуулах"
+msgstr[1] "{count} дүрс харуулах"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "Дүрсний үйлчилгээ (byo-icons) ажиллахгүй байна."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Дүрс алга"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Дүрс сонгоогүй"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Түгээмэл хэмжээ"
+
+#. A heading above the names with which programs use this icon
+#: apps/icon-browser/src/draw.rs
+msgctxt "icon"
+msgid "Usage"
+msgstr "Хэрэглээ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Эх сурвалж"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Ижил утгатай дүрс"
+
+#: apps/icon-browser/src/draw.rs
+msgctxt "noun"
+msgid "Export"
+msgstr "Экспорт"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Зургийн файл"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "“{theme}” загварт байхгүй тул “{other}” загвараас харуулсан"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "“{theme}” загварт байхгүй тул өөр загвараас харуулсан"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Тодруулах өнгөтэй дэвсгэр дээрх тодруулах өнгө"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Тодруулах өнгө"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Зам"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Тушаал"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "дурын"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Аппаас өгсөн"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Ямар ч загварт байхгүй, системээс зурсан"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Дүрс"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Хэмжээ (пиксел)"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Агуулсан загвар"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Байхгүй загвар"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Өөр нэр"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Боломжгүй"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} пкс"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Дүрс үзэгч"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Зураг хадгалах"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Зураг нээх"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Хавтсыг нээж чадсангүй"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Зураг олдсонгүй"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Энэ хавтас маш том байна"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Зөвхөн {count} зургийг харуулсан."
+msgstr[1] "Зөвхөн {count} зургийг харуулсан."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Файлыг харуулж чадсангүй"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Хавтас нээх апп алга."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Зургийг хадгалж чадсангүй"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Зургийг хуваалцаж чадсангүй"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Зургийг үүсгэж чадсангүй"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "Дүрсний үйлчилгээ зураг өгсөнгүй."

@@ -142,6 +142,8 @@ pub struct ControlState {
     pub disabled: bool,
     /// It gets the keys of someone.
     pub has_focus: bool,
+    /// It was reached with a controller, and the compositor shows that around it.
+    pub is_directed: bool,
     /// It is pressed with the space bar, and not with a pointer.
     is_held: bool,
     /// It is a widget of the platform instead of a drawing of ours, see `native.rs`.
@@ -248,6 +250,7 @@ impl ControlState {
             app_events,
             disabled,
             has_focus: false,
+            is_directed: false,
             is_held: false,
             is_native: false,
             drawn_icon: None,
@@ -301,16 +304,29 @@ impl ControlState {
         }
     }
 
-    /// Where a slider is for the user: at `value`, unless they drag it.
+    /// Where a slider is for the user: at `value`, unless they drag it, or just have and the app hasn't answered yet.
     pub fn slider_position(&self) -> Option<f64> {
         match &self.kind_state {
             KindState::Slider {
-                pressed: true,
                 drag_value: Some(v),
                 ..
             } => Some(*v),
             _ => self.value(),
         }
+    }
+
+    /// The app has had enough time to answer, so what it says counts. Returns whether that is something else.
+    pub fn settle_slider(&mut self) -> bool {
+        let old = self.slider_position();
+        if let KindState::Slider {
+            pressed: false,
+            drag_value,
+            ..
+        } = &mut self.kind_state
+        {
+            *drag_value = None;
+        }
+        old != self.slider_position()
     }
 
     /// Whether the scrollbar has any active interaction (hover or drag).
@@ -356,10 +372,19 @@ impl ControlState {
                 }
                 // (Uncontrolled: keep existing internal checked state)
             }
-            KindState::Slider { value, .. } => {
+            KindState::Slider {
+                value,
+                drag_value,
+                pressed,
+                ..
+            } => {
                 // Controlled slider: update value from prop
                 if new_props.contains_key("value") {
                     *value = new_props.get("value").and_then(|v| number(v));
+                }
+                // The app has followed.
+                if self.disabled || !*pressed && value == drag_value {
+                    *drag_value = None;
                 }
                 // (Uncontrolled: keep existing internal value)
             }
@@ -419,7 +444,7 @@ impl ControlState {
 
     /// Whether something shows that keys go there
     pub fn shows_focus(&self) -> bool {
-        self.has_focus && !self.disabled
+        self.has_focus && !self.is_directed && !self.disabled
     }
 
     /// Forget hover and press. A disabled control isn't told when they end.
@@ -543,7 +568,7 @@ impl ControlState {
 
     /// Compute the slider fill percentage (0–100) from the current value.
     pub fn slider_pct(&self) -> f64 {
-        self.slider_place(self.value().unwrap_or(50.0))
+        self.slider_place(self.slider_position().unwrap_or(50.0))
     }
 
     /// Where the filled part starts and how long it is, in percent, if it doesn't start at the left (`from`)

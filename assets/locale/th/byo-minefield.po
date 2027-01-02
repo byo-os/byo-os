@@ -44,6 +44,22 @@ msgid "How to Play"
 msgstr "วิธีเล่น"
 
 #: apps/minefield/src/draw.rs
+msgid "Uncover"
+msgstr "เปิด"
+
+#. What a button does: put a flag on a cell
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Flag"
+msgstr "ปักธง"
+
+#. What a button does: start a new game. It has to be short.
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "New"
+msgstr "เกมใหม่"
+
+#: apps/minefield/src/draw.rs
 #: apps/minefield/src/lib.rs
 msgid "Minefield"
 msgstr "ทุ่งระเบิด"

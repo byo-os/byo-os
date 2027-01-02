@@ -26,6 +26,8 @@ impl Pages {
             "recover" => model.account.is_some() && !is_ready,
             "digits" => !is_ready && model.account.as_ref().is_some_and(|a| a.digits.is_some()),
             "account" | "invited" => true,
+            // A file in a system that someone only tries is lost when it ends.
+            "save-kit" if byo_kit::live::is_live() => false,
             "trust" | "print-kit" | "save-kit" => {
                 let account = model.account.as_ref();
                 is_ready && account.is_some_and(|a| !a.server.is_empty())

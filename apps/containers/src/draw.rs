@@ -142,7 +142,7 @@ pub fn window(page: &mut Page) {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
                 split::phone_bar(page, "w", tr!("Containers"));
-                page.view("side-space", "w-full desktop:h-safe-top shrink-0", |_| ());
+                page.view("side-space", split::ABOVE_ALL, |_| ());
                 let list = [
                     val("count", "0"),
                     val("focusable", "controls"),
@@ -450,11 +450,13 @@ fn bar(app: &App) -> Vec<Part> {
     }
     if app.open.is_none() && app.page != Which::Engine {
         all.push(Part::new("toolbar-item", "search", |id, page| {
-            let props = [
+            let mut props = vec![
                 val("label", tr!("Search")),
                 flag("field"),
                 val("priority", "-1"),
             ];
+            // On a phone, one only sees a button while nobody types.
+            flag_if(&mut props, "selected", !app.query.is_empty());
             page.put_with("toolbar-item", id, &props, |page| {
                 let props = [
                     val("value", &*app.query),
@@ -463,7 +465,7 @@ fn bar(app: &App) -> Vec<Part> {
                     val("spelling", "off"),
                     val("events", "input"),
                     val("variant", "bubble"),
-                    val("class", "w-44"),
+                    val("class", "w-44 grow"),
                 ];
                 page.put("text-field", "find", &props);
             });

@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "BYO/OS ᠴᠤᠭᠯᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "ᠲᠠᠨᠢᠯ ᠭᠠᠵᠠᠷ"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "California"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ ᠵᠢᠷᠤᠭ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "ᠴᠥᠯ"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "ᠰᠠᠨᠰᠠᠷ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "ᠣᠭᠲᠠᠷᠭᠤᠢ ᠪᠠ ᠴᠠᠭ ᠠᠭᠤᠷ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "ᠨᠠᠮ ᠭᠦᠨ ᠪᠠᠢᠭᠠᠯᠢ"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "ᠣᠨᠴᠠ ᠳᠦᠷᠢ᠎ᠲᠡᠢ ᠠᠮᠢᠲᠠᠨ"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠵᠢᠷᠤᠭ"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "ᠪᠠᠢᠭᠠᠯᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "ᠤᠰᠤ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "ᠣᠭᠲᠠᠷᠭᠤᠢ ᠪᠠ ᠰᠠᠨᠰᠠᠷ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "ᠬᠥᠬᠥᠲᠡᠨ ᠠᠮᠢᠲᠠᠨ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "ᠰᠢᠪᠠᠭᠤ"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "ᠬᠣᠲᠠ"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "ᠪᠠᠷᠢᠯᠭ᠎ᠠ"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "ᠰᠥᠨᠢ"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} ᠭᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃ ᠮᠠᠷᠭᠠᠰᠢ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} ᠪᠤᠷᠤᠭᠤ ᠬᠠᠷᠢᠭᠤ ᠢᠯᠡᠭᠡᠪᠡ"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠳᠦ ᠲᠠᠭᠠᠷᠠᠬᠤ ᠥᠭᠡᠷ᠎ᠡ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠡᠬᠢ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ ᠣᠳᠣ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠪᠢᠰᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ ᠨᠢ ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "ᠵᠢᠷᠤᠭ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠵᠢᠷᠤᠭ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} — ᠵᠢᠷᠤᠭᠠᠴᠢ᠄ {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠥᠮᠴᠢ"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠵᠢᠷᠤᠭᠠᠴᠢ"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "ᠴᠡᠴᠡᠭ"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "ᠠᠮᠢᠲᠠᠨ"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr ""

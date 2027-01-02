@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Гаралтын дуу"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Дуу"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Дууг чангаруулах"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Дууг намсгах"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Холигч"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Холболтын самбар"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Сувгийг харуулах"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Дууны холигч"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Горим"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Дууны үйлчилгээ хариу өгөхгүй байна."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Дууны холигч ажиллахын тулд PipeWire шаардлагатай."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Дууг ашиглах боломжгүй"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Аппууд"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Микрофон ашиглаж буй апп"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Дууг нээх"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Дууны түвшин"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Гаралт"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Оролт"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Гаралтын төхөөрөмж алга"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Оролтын төхөөрөмж алга"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Энэ төхөөрөмж дууны түвшний тохируулгагүй"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Өгөгдмөл ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Олон төхөөрөмж"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Апп бүрийн дууны түвшин, төхөөрөмжийг өөрчлөхийг macOS дээр хараахан дэмждэггүй."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Дуу тоглуулж буй апп алга"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} дууны урсгал"
+msgstr[1] "{count} дууны урсгал"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Эх үүсвэр"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Гаралт"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Зүүн"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Моно"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Төв"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Сабвуфер"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Арын зүүн"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Арын баруун"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Хажуугийн зүүн"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Хажуугийн баруун"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "{number}-р суваг"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Дууны түвшнийг харуулах"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Оролтын түвшнийг харуулах"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Дууны холигч нээлттэй байх үед микрофоныг асаана"

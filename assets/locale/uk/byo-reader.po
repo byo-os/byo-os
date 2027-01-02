@@ -622,6 +622,14 @@ msgid "Justify text"
 msgstr "Вирівнювати текст за шириною"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Напрямок тексту"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "У режимі «Автоматично» текст показано так, як його опубліковано"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Перевіряти нові статті"
 

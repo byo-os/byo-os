@@ -95,6 +95,40 @@ fn controlled_slider_reports_what_the_user_wants() {
 }
 
 #[test]
+fn controlled_slider_follows_the_finger() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:s kind=slider value=50");
+    t.send("!pointerdown 0 app_-s-track button=0 x=10 width=100");
+    let out = t.send("!pointermove 0 app_-s-track x=30 width=100");
+    has(&out, "width=30.0%");
+    has(&out, "!input");
+    // An app that is behind doesn't pull it back.
+    has(
+        &t.send("?expand 1 app:s kind=slider value=10"),
+        "width=30.0%",
+    );
+    let out = t.send("!pointerup 0 app_-s-track button=0");
+    has(&out, "width=30.0%");
+    has(&out, "+timer app_-s-settle");
+    // It has followed, so what it says counts again.
+    t.send("?expand 2 app:s kind=slider value=30");
+    has(
+        &t.send("?expand 3 app:s kind=slider value=70"),
+        "width=70.0%",
+    );
+    has_not(&t.send("!fire 0 app_-s-settle"), "width=");
+}
+
+#[test]
+fn slider_goes_back_if_the_app_doesnt_want_it() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:s kind=slider value=50");
+    t.send("!pointerdown 0 app_-s-track button=0 x=10 width=100");
+    t.send("!pointerup 0 app_-s-track button=0");
+    has(&t.send("!fire 0 app_-s-settle"), "width=50.0%");
+}
+
+#[test]
 fn scrollbar_survives_patches_of_its_scroll_view() {
     let mut t = Test::new();
     t.scroll_view("");
@@ -318,6 +352,26 @@ fn tabs_can_stick_out_of_the_page() {
     has(&out, "@view app_-t-root class=\"flex flex-col ");
     has(&out, "-view app_-t-shape1");
     has(&out, "-view app_-t-box1");
+}
+
+#[test]
+fn tabs_can_be_as_wide_as_their_page() {
+    let mut t = Test::new();
+    let out = t.send("?expand 0 app:t kind=tabs options=\"a=One\nb=Two\"");
+    has(&out, "justify-center shrink-0 pb-3");
+    has(&out, "flex-auto");
+    let out = t.send("@appearance settings:look tab-look=wide");
+    has(
+        &out,
+        "@view app_-t-top class=\"w-full flex-row shrink-0 pb-3\"",
+    );
+    has(&out, "flex-1 items-center justify-center px-tab skin-tab");
+    has_not(&out, "max-w-full");
+    let out = t.send("@appearance settings:look tab-look=folder");
+    has(&out, "skin-tab-left");
+    let out = t.send("@appearance settings:look ~tab-look");
+    has(&out, "max-w-full");
+    has(&out, "flex-auto");
 }
 
 #[test]
@@ -1073,6 +1127,55 @@ fn sidebars_can_be_resized_and_closed() {
 }
 
 #[test]
+fn sources_in_bands() {
+    let mut t = Test::new();
+    t.send("+appearance settings:a direction=vertical");
+    t.send("?expand 0 app:l kind=source-list count=5 selected=1");
+    let item = "kind=source-item in=app:l";
+    t.send(&format!(
+        "?expand 1 app:a {item} index=0 label=Places heading"
+    ));
+    for (i, id) in ["b", "c", "d", "e"].iter().enumerate() {
+        let (seq, index) = (i + 2, i + 1);
+        t.send(&format!(
+            "?expand {seq} app:{id} {item} index={index} label={id}"
+        ));
+    }
+    // The next line is at the right.
+    let out = t.send("!keydown 0 app_-l-root key=ArrowRight");
+    has(&out, "!select 0 app:l selected=2");
+    let out = t.send("!keydown 1 app_-l-root key=ArrowLeft");
+    has(&out, "!select 1 app:l selected=1");
+}
+
+#[test]
+fn lists_in_bands() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:l kind=list-view count=1000 item-height=20");
+    t.send("?expand 1 controls:app_-l-scroll kind=scroll-view");
+    t.send("+appearance settings:a direction=vertical");
+    // One row of tall lines, if there is space to the side.
+    let out = t.send("!resize 0 controls_-app_-l-scroll-viewport width=400 height=200 writing=vertical-lr turned");
+    has_not(&out, "flow-normal");
+    has(&out, "!range");
+    // It is high and narrow now.
+    let out = t.send("!resize 1 controls_-app_-l-scroll-viewport width=200 height=600 writing=vertical-lr turned");
+    has(&out, "flow-normal");
+    let out = t.send("!resize 2 controls_-app_-l-scroll-viewport width=400 height=200");
+    has(&out, "flow-auto");
+    // What is around it can be for something else, such as the characters of a Latin font.
+    t.send("?expand 2 app:k kind=list-view count=1000 item-height=20");
+    t.send("?expand 3 controls:app_-k-scroll kind=scroll-view");
+    let out = t.send("!resize 3 controls_-app_-k-scroll-viewport width=200 height=600");
+    has_not(&out, "flow-normal");
+    has(&out, "!range");
+    // Nothing of that is left if the language changes.
+    t.send("!resize 4 controls_-app_-l-scroll-viewport width=200 height=600 writing=vertical-lr turned");
+    let out = t.send("@appearance settings:a ~direction");
+    has_not(&out, "flow-normal");
+}
+
+#[test]
 fn sources() {
     let mut t = Test::new();
     let out = t.send("?expand 0 app:l kind=source-list count=4 selected=1");
@@ -1457,6 +1560,32 @@ fn focus_in_groups_of_buttons() {
     has(&out, "skin-button-focus");
     has_not(&out, "app_-b-root");
     has(&t.send("?expand 2 app:t kind=toolbar"), "focus-group");
+}
+
+#[test]
+fn a_controller_has_a_ring_of_its_own() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:c kind=checkbox label=C");
+    has_not(
+        &t.send("!focus 0 app_-c-root directional"),
+        "skin-focus-ring",
+    );
+    t.send("!blur 0 app_-c-root");
+    has(&t.send("!focus 1 app_-c-root"), "skin-focus-ring");
+
+    // In a sidebar, it is around the row where one is.
+    t.send("?expand 1 app:l kind=source-list count=2 selected=1");
+    let row = |i| {
+        format!(
+            "?expand {} app:i{i} kind=source-item in=app:l index={i} label=R",
+            i + 2
+        )
+    };
+    has_not(&t.send(&row(0)), "focus-mark");
+    has(&t.send(&row(1)), "focus-mark");
+    let out = t.send("!keydown 0 app_-l-root key=ArrowUp");
+    has(&out, "focus-mark");
+    has(&out, "~focus-mark");
 }
 
 #[test]
@@ -2592,4 +2721,13 @@ fn alerts_say_what_was_typed_and_checked() {
     t.send("?expand 2 controls:app_-ask-al-b1 kind=button label=Cancel");
     let out = t.send("!click 1 controls_-app_-ask-al-b1-root seat=c:s");
     has(&out, "!press 1 app:ask button=cancel");
+}
+
+#[test]
+fn ids_that_begin_like_others() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:fruit kind=toolbar-item label=Fruit");
+    t.send("?expand 1 app:fruit-menu kind=select options=\"a=A\nb=B\" value=a");
+    let out = t.send("!pointerdown 0 app_-fruit-menu-root button=0 seat=c:s");
+    has(&out, "+popup app_-fruit-menu-popup");
 }

@@ -515,6 +515,10 @@ msgstr "Reiner Text"
 msgid "Wrap lines"
 msgstr "Zeilen umbrechen"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Textrichtung"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

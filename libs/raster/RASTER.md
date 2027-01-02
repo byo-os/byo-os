@@ -55,6 +55,9 @@ second time, its colors are kept (`stamp.rs`), up to 32 MB of them for the whole
 patterns of dots. These don't depend on what is around them, so what hasn't changed keeps its dots, and the screen doesn't have to show
 it again. `show` returns what has really changed.
 
+What is scrolled has its `Scrolled` in each `Item`, and `by` of an `Area` moves the pattern with it. `still_dotted` says for which pixels
+the old dots are right after a `shift`, so that these are copied, too.
+
 `tidy` comes before drawing. It changes the list so that what has only one color gets one that is an even pattern: 1, 2, 4, 8, 12, 14 or 15 of
 16 parts between two colors, or none or a half if there are many grays. It can only know what has one color from the list, as a slow gradient
 looks the same in the pixels. So it also works out what something translucent is on top of. Lines, letters and pale pictures get a pure

@@ -786,3 +786,28 @@ fn the_column_is_that_of_the_new_text() {
     let out = t.send(&format!("!input 0 text{n}-0 value=Hello"));
     has(&out, "Line 1, column 6");
 }
+
+#[test]
+fn directions() {
+    let mut t = Test::new("directions");
+    let n = t.editor.create(true);
+    t.wait();
+    t.send(&format!("!input 0 text{n}-0 value=One seat=c:s"));
+    let out = t.send(&format!("!activate 0 do{n}-writing-vertical-rl-m"));
+    has(&out, &format!("@text-field text{n}-0 "));
+    has(&out, "class=writing-vertical-rl");
+    // It is part of the file, which isn't saved yet.
+    let document = &t.editor.tabs[&n].document;
+    assert!(document.is_changed());
+    let bytes = String::from_utf8(document.bytes().unwrap()).unwrap();
+    assert!(bytes.contains("\\stextflow1"), "{bytes}");
+    // That of plain text isn't.
+    let n = t.editor.create(false);
+    t.wait();
+    t.send(&format!("!activate 1 do{n}-writing-horizontal-m"));
+    assert!(!t.editor.tabs[&n].document.is_changed());
+    let out = t.send("!change 0 preference-writing value=vertical-lr");
+    has_not(&out, "class=writing-vertical-lr");
+    let out = t.send(&format!("!activate 2 do{n}-writing-auto-m"));
+    has(&out, "class=writing-vertical-lr");
+}

@@ -23,6 +23,7 @@ the items that can be seen, or soon will be.
 | `draggable` | both | `!dragstart` tells the app if someone drags an item |
 | `swipe`, `swipe-start` | `list-view` | buttons that come out if someone [swipes a row](#swiping-rows). An item can have its own |
 | `sections`, `letters`, `headings` | both | where [letters](#letters-at-the-side) begin, and whether they are at the side |
+| `tree` | `source-list` | things can be far in others, so they aren't in bands if the interface goes [from top to bottom](../../system/compositor/VERTICAL.md#interfaces) |
 | `tap=open` | both | on a phone, a tap also sends `!open`, as nobody double-clicks there |
 | `refreshes`, `refreshing` | both | [pull to refresh](CONTROLS.md#pull-to-refresh) |
 | `events` | both | `"focus, blur"` for those. All others come anyway |
@@ -121,6 +122,10 @@ back to the content in a narrow window. With `focusable=controls`, pressing it d
 What is above such a list, such as a field to search in it, belongs into a view with the class `byo_kit::split::ABOVE_LIST`, and the field into
 `split::search_row`. It is as high as a toolbar then, which it is next to, and its edges are those of the list, in all themes.
 With another column at its left, it is `search_row_beside`.
+
+If the interface goes [from top to bottom](../../system/compositor/VERTICAL.md#interfaces), that is at the left of the list, which needs the class `split::LIST_AREA` on the view around both. A
+`source-list` has its items in bands then, and so does a `list-view` that is much higher than wide. Any other `list-view` has one row of them, and scrolls to the side. Apps hear the same as
+always: `item-height` is how much space an item takes from line to line, and `!range`, `!select` and so on don't change.
 
 ## Letters at the side
 

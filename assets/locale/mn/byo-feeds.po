@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "Серверт холбогдож чадсангүй."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "Сервер хэт удаан хариу өгсөнгүй."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "Мэдээний урсгал хэт том байна."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "Холболт шифрлэгдэхгүй."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "Үүнийг цуцалсан."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "Серверийн хариултыг уншиж чадсангүй."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "Энэ мэдээний урсгал байхгүй болсон байна."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер завгүй байна. Дараа дахин оролдоно уу."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "Сервер үүнд хандахыг зөвшөөрөхгүй байна."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "Энэ хаягт юу ч алга."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "Серверт асуудал гарлаа."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "Энэ хаягт мэдээний урсгал алга."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "Энэ нь вебсайтын хаяг биш байна."

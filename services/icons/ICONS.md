@@ -36,7 +36,7 @@ The same name means different things in different sets, so there are prefixes:
 - Symbols that mean a direction, such as `sf:chevron.left`, are mirrored in views from right to left. Put `dir-ltr` around one that is about a place.
 - Not every computer has all sets, so give an `fd:` name after an `sf:` one.
 - It doesn't matter which of `sf:`, `md:` and `fluent:` a program uses: all work with every theme and on every platform. `libs/symbols` (`byo-symbols`) knows
-  which mean the same, from `assets/symbols/material.txt` and `fluent.txt`, and `spelled_out` adds these: `md:arrow_back` becomes
+  which mean the same, from `assets/symbols/material.txt`, `fluent.txt` and `more.txt` (which `more.py` makes), and `spelled_out` adds these: `md:arrow_back` becomes
   `md:arrow_back sf:arrow.left fd:go-previous`. The engine for other platforms does so, too, so that their widgets find one. Both sets can have `.fill` at the
   end if there is an area instead of lines, such as `md:star.fill`. All names that there are, are in `assets/symbols/names`.
 - Symbols that only one library has are in a folder inside that of each size: `material/<name>` and `fluent/<name>`.

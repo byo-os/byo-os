@@ -682,7 +682,10 @@ impl View {
 fn draw_look(id: &str, look: &Look, size: f64, page: &mut Page) {
     match look {
         Look::Text(text) => {
-            let class = format!("text-[{size:.0}px] leading-none text-fg whitespace-nowrap");
+            // A letter on its side isn't easy to find.
+            let writing = byo_kit::mirror::writing_of(text);
+            let class =
+                format!("text-[{size:.0}px] leading-none text-fg whitespace-nowrap {writing}");
             page.text(id, text, &class);
         }
         Look::Label(label) => {

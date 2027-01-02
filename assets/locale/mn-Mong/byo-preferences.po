@@ -1,0 +1,6482 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ᠎ᠤᠨ ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠮᠡᠳᠡᠭᠡ"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠎ᠤᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "ᠥᠨᠳᠥᠷ ᠳᠡᠰ᠎ᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠣᠳᠣ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "ᠳᠠᠩᠰᠠ"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "ᠳᠠᠩᠰᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "ᠹᠠᠢᠯ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠬᠣᠶᠠᠷ ᠮᠢᠨᠦ᠋ᠲ᠎ᠲᠦ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠨᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠢᠵᠦ ᠪᠤᠢ ᠵᠦᠢᠯ Dock᠎ᠤᠨ ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠤᠳᠤᠷᠢᠳᠬᠤ"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ᠎ᠪᠡᠨ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠳᠠᠯᠢ"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠠᠳᠠᠯᠢ"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠣᠳᠣ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ 30 ᠡᠳᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠪᠠ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "《{setting}》 ᠭᠡᠬᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "《{setting}》 ᠭᠡᠬᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠵᠤ ᠬᠢᠬᠦ"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "ᠴᠣᠩᠬᠣ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ ᠪᠠ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "ᠢᠳᠡᠪᠬᠢ ᠦᠭᠡᠢ ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "ᠢᠳᠡᠪᠬᠢ ᠦᠭᠡᠢ ᠭᠠᠷᠴᠠᠭ"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "ᠰᠣᠩᠭᠣᠯᠲᠠ"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠲᠧᠺᠰᠲ"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "ᠲᠣᠪᠴᠢ ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠣᠬᠢᠴᠠᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "ᠥᠪᠡᠷᠲᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "ᠢᠳᠡᠪᠬᠢ ᠦᠭᠡᠢ"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "ᠢᠳᠡᠪᠬᠢᠲᠡᠢ"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "ᠲᠣᠪᠴᠢ ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (ᠪᠠᠷᠠᠭᠤᠨ)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠣᠬᠢᠴᠠᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠣᠬᠢᠴᠠᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠂ ᠨᠡᠮᠡᠬᠦ᠂ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "Font Book᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠠᠰᠢᠭᠯᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠂ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ ᠪᠠ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "ᠬᠠᠭᠤᠴᠢᠨ ᠬᠡᠪᠯᠡᠯ"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what} – ᠤᠭᠰᠠᠷᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠡᠨᠡ ᠵᠠᠷᠯᠢᠭ᠎ᠢ ᠶᠠᠪᠤᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠄ {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "ᠴᠥᠭᠡᠬᠡᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠬᠤ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠬᠤ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "ᠳᠣᠣᠷᠠᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "ᠵᠡᠭᠦᠨ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ ᠳᠡᠭᠡᠭᠰᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ ᠳᠣᠷᠣᠭᠰᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ ᠵᠡᠭᠦᠨᠰᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ ᠪᠠᠷᠠᠭᠤᠨᠰᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "ᠨᠢᠭᠡ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠢ ᠤᠲᠠᠰᠤ᠎ᠪᠠᠷ᠂ ᠡᠰᠡᠪᠡᠯ ᠯᠠᠨᠶᠠ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠴᠥᠷᠬᠡᠯᠡᠭᠡᠷᠡᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠦᠭᠡᠢ"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "ᠲᠣᠭᠯᠠᠭᠴᠢ {player} · {charge} · ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "ᠲᠣᠭᠯᠠᠭᠴᠢ {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "ᠲᠣᠭᠯᠠᠭᠴᠢ {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠰᠢᠯᠵᠢᠬᠦ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "ᠶᠡᠷᠦ᠎ᠳᠦ ᠪᠤᠴᠠᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠪᠠᠲᠤᠯᠠᠬᠤ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ ᠪᠠ ᠪᠤᠴᠠᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠰᠣᠯᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "ᠴᠢᠴᠢᠷᠡᠯᠲᠡ"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "ᠶᠡᠷᠦᠩᠬᠡᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠪᠠ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠳᠤ᠂ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠭᠠᠳᠠᠨ᠎ᠠ ᠴᠤ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ ᠰᠣᠩᠭᠣᠨ᠎ᠠ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠪᠤᠰᠤ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠢ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ Linux ᠪᠠ Windows ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠪᠠ ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠬᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠳᠠᠷᠤᠵᠤ ᠠᠯᠢ ᠨᠢ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠦᠵᠡᠭᠡᠳ ᠶᠠᠭᠤ ᠬᠢᠬᠦ᠎ᠶᠢ ᠨᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠳᠠᠭᠤᠰᠤᠭᠠᠳ Start ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠤᠳᠠᠭᠠᠨ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "PDF ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "ᠲᠧᠺᠰᠲ ᠹᠠᠢᠯ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "byo-apps ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠪᠣᠯᠬᠣᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠵᠢᠭᠰᠠᠭᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠳᠦᠭᠦᠷᠭᠡᠬᠦ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠳᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "ᠳᠠᠪᠲᠠᠨ ᠳᠡᠯᠭᠡᠬᠦ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "ᠮᠠᠰᠢ ᠵᠢᠵᠢᠭ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "ᠮᠠᠰᠢ ᠶᠡᠬᠡ"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "ᠠᠰᠤᠷᠤ ᠶᠡᠬᠡ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "ᠵᠠᠰᠠᠭᠰᠠᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "ᠨᠡᠮᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "ᠬᠠᠷ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "ᠴᠠᠭᠠᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "ᠪᠣᠷᠣ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "ᠬᠥᠬᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "ᠤᠯᠠᠭᠠᠨ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "ᠪᠠᠯ ᠴᠢᠯᠠᠭᠤᠨ᠎ᠤ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "ᠮᠥᠩᠭᠥᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "ᠨᠣᠭᠣᠭᠠᠪᠲᠤᠷ ᠬᠥᠬᠡ ᠥᠩᠭᠡ"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "ᠭᠦᠨ ᠬᠥᠬᠡ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "ᠤᠯᠠᠪᠤᠷ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "ᠰᠢᠷ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "ᠬᠦᠷᠡᠩ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ᠎ᠢ ᠳᠠᠭᠠᠵᠤ ᠬᠤᠪᠢᠷᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠵᠢᠷᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "ᠹᠠᠢᠯ ᠰᠣᠩᠭᠣᠬᠤ…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "ᠠᠶᠠᠳᠠᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "ᠠᠳᠠᠯᠢ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "ᠠᠳᠠᠯᠢ ᠵᠢᠷᠤᠭ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "{theme} ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠡᠢ ᠵᠣᠬᠢᠴᠠᠬᠤ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "ᠤᠷᠪᠠᠭᠤ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "ᠣᠪᠣᠭᠠᠯᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠳᠡᠯᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠲᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "ᠣᠪᠣᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "LibreOffice ᠲᠥᠰᠥᠯ᠎ᠡᠴᠡ ᠢᠷᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} (ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ᠎ᠨᠢ {own})"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "{width} × {height} ᠮᠡᠲᠦ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠶᠡᠬᠡ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠫᠢᠺᠰᠧᠯ ᠰᠢᠭᠠᠷᠳᠠᠬᠤ ᠪᠣᠯᠬᠣᠷ ᠡᠨᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "ᠡᠨᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠳᠦ ᠨᠥᠯᠥᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠶᠡᠬᠡ᠎ᠪᠡᠷ ᠵᠢᠷᠤᠭᠠᠳ ᠳᠠᠷᠠᠭᠠᠴᠠ᠎ᠨᠢ ᠪᠠᠭᠠᠰᠬᠠᠳᠠᠭ ᠪᠣᠯᠬᠣᠷ ᠵᠢᠷᠤᠭᠠᠰᠤ ᠵᠢᠭᠳᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "ᠲᠧᠺᠰᠲ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ ᠲᠣᠳᠠ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠵᠥᠪᠬᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠵᠢᠷᠤᠳᠠᠭ ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠭᠠᠰᠬᠠᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "ᠪᠤᠲᠠᠷᠬᠠᠢ ᠲᠣᠭ᠎ᠠ᠎ᠪᠠᠷ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "ᠲᠣᠳᠠ"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "ᠵᠢᠭᠳᠦ"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ᠎ᠶᠢᠨ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠂ ᠲᠤᠩᠭᠠᠯᠠᠭ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠂ ᠳᠠᠪᠬᠤᠷᠯᠠᠯ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠂ ᠬᠢᠯᠪᠠᠷᠴᠢᠯᠠᠭᠰᠠᠨ"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "ᠰᠠᠶ᠎ᠠ ᠰᠠᠶ᠎ᠠ"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "ᠮᠢᠩᠭ᠎ᠠ ᠮᠢᠩᠭ᠎ᠠ"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 ᠵᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠣᠷᠣ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 ᠵᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠣᠷᠣ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "ᠬᠠᠷ᠎ᠠ ᠴᠠᠭᠠᠨ"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "ᠡᠩ᠎ᠦᠨ"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠵᠢᠷᠤᠬᠤ ᠠᠷᠭ᠎ᠠ"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠴᠥᠭᠡᠨ ᠥᠩᠭᠡ᠎ᠪᠡᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠬᠤ"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "ᠬᠠᠭᠤᠴᠢᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠮᠡᠲᠦ ᠴᠥᠭᠡᠨ᠂ ᠲᠣᠮᠣ ᠫᠢᠺᠰᠧᠯ᠎ᠢᠶᠡᠷ ᠵᠢᠷᠤᠬᠤ"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "ᠫᠢᠺᠰᠧᠯ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠲᠡᠷᠡ ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠷᠡᠢ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Dock᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Dock᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠲᠡᠷᠡ ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠷᠡᠢ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠲᠤ ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠦᠵᠡᠯᠲᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠦᠵᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠳᠡᠭᠡᠷ᠎ᠡ᠎ᠨᠢ ᠪᠠᠢᠭᠠᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠷᠣᠢ"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "ᠬᠥᠪᠥᠮᠡᠯ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ᠎ᠢ ᠳᠠᠷᠤᠭᠤᠯ ᠪᠣᠯᠭᠠᠨ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠷᠣᠢ᠎ᠳᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠷᠡᠢ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠥᠩᠭᠡ᠎ᠲᠡᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠲᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "ᠲᠣᠪᠶᠣᠭ"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "ᠬᠣᠶᠠᠷ ᠪᠠᠭᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠨᠢᠭᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠡᠳᠦᠷ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠨ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠡᠳᠦᠷ"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠪᠡᠷ ᠪᠦᠯᠦᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ ᠳᠦᠭᠦᠷᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠪᠠᠷᠠᠭ ᠳᠦᠭᠦᠷᠦᠭᠰᠡᠨ ᠪᠣᠯᠬᠣᠷ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠪᠠ"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "ᠡᠨᠡ ᠰᠢᠰᠲ᠋ᠧᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ᠎ᠢ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠬᠣᠷ ᠵᠥᠪᠬᠡᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "ᠬᠡᠯᠬᠢᠶᠡᠰᠦ ᠳᠦᠭᠦᠷᠦᠭᠰᠡᠨ ᠪᠣᠯᠬᠣᠷ ᠰᠢᠨ᠎ᠡ ᠹᠠᠢᠯ᠎ᠤᠨ ᠵᠥᠪᠬᠡᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠹᠠᠢᠯ"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠠᠴᠢᠶᠠᠯᠠᠯ ᠪᠠᠭᠠᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "ᠹᠠᠢᠯ ᠡᠷᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "{count} ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "ᠴᠥᠭᠡᠬᠡᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ({count, number})"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "ᠡᠨᠡ ᠲᠥᠷᠦᠯ᠎ᠦᠨ ᠬᠠᠮᠠᠭᠠᠯᠠᠯᠲᠠ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "ᠠᠪᠴᠠᠯᠳᠤᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} ᠴᠠᠭ"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ᠴᠠᠭ {minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "ᠯᠠᠨᠶᠠ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠢᠬᠤ"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠬᠠᠪᠢ᠎ᠶᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "ᠭᠠᠷᠭᠠᠯᠲᠠ"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "ᠣᠷᠣᠭᠤᠯᠲᠠ"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠪᠠ ᠬᠣᠯᠪᠣᠯᠲᠠ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠯᠢᠭᠴᠢ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠳᠦᠭᠦᠷᠲᠡᠯ᠎ᠡ {time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "ᠪᠦᠷᠢᠨ ᠴᠡᠨᠡᠭᠯᠡᠭᠳᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "ᠵᠠᠯᠭᠠᠭᠰᠠᠨ᠂ ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠎ᠢᠶᠠᠷ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "ᠤᠳᠠᠭᠠᠨ ᠪᠣᠯᠪᠠᠴᠤ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ ᠢᠯᠡᠭᠦᠦ ᠤᠳᠠᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠳᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠣᠯᠠᠨ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ᠎ᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠬᠡᠮᠨᠡᠬᠦ"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "ᠲᠡᠩᠴᠡᠭᠦᠷᠲᠡᠢ"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "ᠥᠨᠳᠥᠷ ᠴᠢᠳᠠᠪᠬᠢ"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "ᠭᠡᠷᠡᠯᠲᠦᠴᠡ"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "Dock ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠲᠡᠷᠢᠭᠦᠨ᠎ᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Dock ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠡᠬᠢ ᠪᠠᠢᠷᠢ᠎ᠳᠤ᠎ᠨᠢ ᠪᠤᠴᠠᠭᠠᠵᠤ᠂ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠠᠰᠤᠨ᠎ᠠ"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠠᠩᠬᠠᠨ᠎ᠤ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠠᠩᠬᠠᠨ᠎ᠤ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠠᠩᠬᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢ᠎ᠳᠤ᠎ᠪᠠᠨ ᠪᠤᠴᠠᠵᠤ᠂ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠠᠰᠤᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "ᠵᠢᠩᠬᠢᠨᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C ᠬᠠᠭᠤᠯᠬᠤ᠂ ⌘Q ᠭᠠᠷᠬᠤ᠂ ⌘Tab ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C ᠬᠠᠭᠤᠯᠬᠤ᠂ Alt+F4 ᠭᠠᠷᠬᠤ᠂ Alt+Tab ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Cupertino ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Redmond ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab ᠳᠠᠷᠤᠪᠴᠢ ᠨᠢ ᠳᠠᠷᠤᠭᠤᠯ ᠵᠡᠷᠭᠡ ᠪᠦᠭᠦᠳᠡ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠰᠢᠯᠵᠢᠨ᠎ᠡ᠃ ᠬᠠᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ⌃F7᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab ᠳᠠᠷᠤᠪᠴᠢ ᠨᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠧᠺᠰᠲ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ ᠪᠠ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠰᠢᠯᠵᠢᠨ᠎ᠡ᠃ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ⌃F7᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢᠶᠠᠷ ᠰᠢᠯᠵᠢᠬᠦ"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K ᠲᠠᠰᠤᠯᠬᠤ᠂ ⌃Y ᠨᠠᠭᠠᠬᠤ᠂ ⌃Space ᠲᠡᠮᠳᠡᠭ ᠲᠠᠯᠪᠢᠬᠤ"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "ᠨᠢᠭᠡ ᠮᠥᠷ᠎ᠲᠡᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠵᠠᠭᠪᠤᠷ᠎ᠢᠶᠠᠷ ᠡᠬᠢᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "ᠲᠧᠺᠰᠲ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "ᠶᠡᠷᠦ᠎ᠶᠢᠨ"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "ᠣᠯᠠᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "ᠶᠠᠭᠠᠨ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "ᠲᠡᠭᠦᠰᠭᠡᠯ᠎ᠡᠴᠡ ᠬᠡᠲᠦᠷᠡᠭᠦᠯᠵᠦ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "ᠣᠢᠬᠤ"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "ᠰᠤᠨᠤᠬᠤ"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "ᠭᠡᠷᠡᠯᠲᠡᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠪᠠ ᠲᠧᠺᠰᠲ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ᠎ᠦ ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "ᠪᠦᠳᠦᠭᠡᠷᠡᠬᠦ ᠪᠠ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "ᠪᠦᠳᠦᠭᠡᠷᠡᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "ᠪᠦᠳᠦᠭᠡᠷᠡᠬᠦ ᠪᠠ ᠬᠠᠵᠠᠢᠬᠤ"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "ᠬᠦᠷᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠦᠷᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "ᠬᠥᠳᠡᠯᠬᠦ ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "ᠴᠣᠩᠬᠣ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "ᠬᠦᠷᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "ᠬᠦᠷᠢᠶ᠎ᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "ᠶᠡᠬᠡᠴᠢᠯᠡᠬᠦ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "ᠶᠡᠬᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠵᠥᠪᠬᠡᠨ ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ᠎ᠲᠡᠢ"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠵᠥᠪᠬᠡᠨ ᠭᠦᠨ ᠥᠩᠭᠡ᠎ᠲᠡᠢ"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "{name} ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠦᠵᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ ᠲᠤᠬᠠᠢ ᠡᠳᠦᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨᠲᠡᠢ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠥᠩᠭᠡᠲᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠳᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "ᠭᠡᠷᠡᠯ ᠪᠠ ᠰᠡᠭᠦᠳᠡᠷ ᠨᠡᠮᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠰᠡᠭᠦᠳᠡᠷ"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "LCD ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠢᠯᠡᠭᠦᠦ ᠲᠣᠳᠠ"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠶᠡᠬᠡ ᠦᠰᠦᠭ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠵᠢᠭᠳᠦᠷᠡᠬᠦᠯᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "{value} ᠫᠢᠺᠰᠧᠯ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠨ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "ᠬᠠᠷᠢᠴᠠᠯ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠨᠡᠮᠡᠭᠳᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ᠎ᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "byo-settings ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠪᠣᠯᠬᠣᠷ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Flat"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "ᠡᠬᠢ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "ᠳᠤᠭᠤᠷᠢᠭᠯᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "ᠳᠤᠭᠤᠷᠢᠭᠯᠠᠭᠰᠠᠨ ᠳᠥᠷᠪᠡᠯᠵᠢᠨ"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "ᠳᠤᠭᠤᠷᠢᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monochrome"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Dock᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "ᠬᠣᠶᠠᠷ ᠪᠠᠭᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Dock᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "ᠭᠠᠷᠴᠠᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "ᠴᠠᠭ ᠪᠠ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "ᠪᠤᠯᠤᠩ᠎ᠳᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠠᠷᠤ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠦᠨ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠳᠦ ᠠᠳᠠᠯᠢ"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠬᠤ ᠴᠣᠩᠬᠣ"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠨᠠᠭᠠᠯᠳᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷ ᠴᠣᠩᠬᠣ"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠤᠮᠳᠠ"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠠᠯ᠎ᠠ᠎ᠳᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ᠂ ᠬᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "ᠬᠠᠭᠠᠬᠤ᠂ ᠶᠡᠬᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠲᠣᠪᠶᠣᠭ"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "ᠥᠩᠭᠡ ᠪᠠ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠪᠠ Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "ᠲᠣᠪᠶᠣᠭ"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "ᠴᠣᠩᠬᠣ"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ 《{theme}》 ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ 《{theme}》 ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "ᠣᠳᠣ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "ᠡᠨᠡ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ {a} ᠪᠠ {b} ᠵᠢᠴᠢ ᠪᠤᠰᠤᠳ {count} ᠵᠦᠢᠯ᠎ᠳᠦ ᠥᠭᠡᠷ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+msgstr[1] "ᠡᠨᠡ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ {a} ᠪᠠ {b} ᠵᠢᠴᠢ ᠪᠤᠰᠤᠳ {count} ᠵᠦᠢᠯ᠎ᠳᠦ ᠥᠭᠡᠷ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "ᠡᠨᠡ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠳᠦ ᠥᠭᠡᠷ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {settings}"
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ᠄ {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "ᠲᠥᠯᠥᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "ᠬᠣᠭᠣᠯᠠᠨ᠎ᠤ ᠵᠣᠷ"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "ᠵᠢᠭᠤᠯᠴᠢᠯᠠᠯ"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "ᠪᠦᠬᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "ᠬᠤᠳᠠᠯᠳᠤᠨ ᠠᠪᠬᠤ"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "ᠠᠯᠢᠮ᠎ᠠ"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "ᠲᠠᠯᠬ᠎ᠠ"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "ᠺᠣᠹᠧ"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "ᠴᠢᠳᠤᠨ᠎ᠤ ᠲᠣᠰᠤ"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr ""
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "ᠬᠠᠵᠠᠭᠤ᠎ᠳᠤ᠎ᠨᠢ ᠪᠢᠰᠢ"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "ᠳᠣᠣᠷ᠎ᠠ"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠢᠰᠢ"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "ᠡᠵᠡᠮᠳᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "ᠬᠠᠵᠠᠭᠤ᠎ᠶᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠰᠢᠯᠵᠢᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢᠨ ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ ᠲᠦᠯᠬᠢᠭᠡᠷᠡᠢ"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠪᠠ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠨᠢᠭᠡ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠪᠠ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠬᠦ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "ᠬᠡᠪᠴᠢᠶᠡᠨ᠎ᠦ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "ᠪᠤᠰᠤᠳ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "ᠨᠢᠭᠤᠭᠰᠠᠨ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard ᠪᠤᠶᠤ OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "ᠬᠡᠪᠴᠢᠶᠡᠨ᠎ᠳᠦ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "ᠤᠲᠠᠰᠤ ᠰᠠᠯᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "ᠬᠠᠮᠠᠭᠠᠯᠠᠯᠲᠠ ᠦᠭᠡᠢ᠄ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "ᠡᠨᠡ ᠪᠣᠯ WireGuard ᠪᠤᠶᠤ OpenVPN ᠹᠠᠢᠯ ᠪᠢᠰᠢ"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠹᠠᠢᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠭᠡᠷᠡᠢ᠄ 15᠎ᠠᠴᠠ ᠢᠯᠡᠭᠦᠦ ᠦᠭᠡᠢ Latin ᠦᠰᠦᠭ᠂ ᠲᠣᠭ᠎ᠠ᠂ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠶᠢᠨ ᠳᠠᠷᠠᠭ᠎ᠠ .conf ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "ᠡᠨᠡ ᠲᠥᠷᠦᠯ᠎ᠦᠨ VPN᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠬᠡᠰᠡᠭ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ VPN ᠹᠠᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "ᠵᠠᠳᠠᠯᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "ᠬᠠᠢᠯᠲᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠵᠥᠪᠬᠡᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠢᠬᠤ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ᠎ᠪᠡᠨ ᠬᠠᠢᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ᠎ᠨᠢ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "ᠬᠡᠯᠬᠢᠶᠡᠰᠦ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "ᠬᠡᠯᠬᠢᠶᠡᠰᠦ"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "ᠬᠡᠯᠬᠢᠶᠡᠰᠦ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠪᠠ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "ᠬᠥᠪᠥᠮᠡᠯ ᠪᠠᠭᠠᠰᠬᠠᠭᠰᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "ᠪᠤᠯᠤᠩ᠎ᠳᠤ ᠬᠡᠳᠦᠨ ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠷᠤᠵᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠪᠤᠶᠤ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠴᠢᠷᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠰᠡᠭᠦᠳᠡᠷ᠎ᠢ ᠪᠠᠭᠲᠠᠭᠠᠬᠤ"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠠᠭᠤ᠎ᠶᠢ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "1 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "5 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "10 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "30 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "1 ᠴᠠᠭ᠎ᠤᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "{count} ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+msgstr[1] "{count} ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "ᠤᠨᠲᠠᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠥᠮᠥᠷᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠶᠠᠭᠠᠷᠠᠯᠲᠠᠢ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠭᠠᠷᠴᠤ ᠢᠷᠡᠨ᠎ᠡ᠃ ᠪᠤᠰᠤᠳ᠎ᠨᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠣᠷᠣᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "ᠦᠢᠮᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "ᠭᠠᠳᠠᠭᠠᠳᠤ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "BYO/OS ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠠᠵᠢᠯᠯᠠᠪᠠᠯ ᠲᠡᠭᠦᠨ ᠪᠠ ᠭᠠᠳᠠᠭᠠᠳᠤ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠬᠠᠭᠤᠯᠵᠤ᠂ ᠨᠠᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "ᠲᠡᠦᠬᠡ"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠭᠠᠪᠠᠯ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠯᠴᠠᠭᠤᠯᠤᠨ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠬᠠᠭᠤᠯᠤᠨ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠷᠤᠢ ᠨᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "ᠪᠤᠰᠤᠳ ᠰᠣᠩᠭᠣᠯᠲᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "ᠵᠦᠢᠯ"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠲᠣᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ ᠲᠣᠭ᠎ᠠ"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 ᠡᠳᠦᠷ"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 ᠡᠳᠦᠷ"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 ᠡᠳᠦᠷ"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 ᠵᠢᠯ"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "ᠡᠭᠦᠷᠢᠳᠡ"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ᠡᠳᠦᠷ"
+msgstr[1] "{count} ᠡᠳᠦᠷ"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠪᠠᠭᠲᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ᠎ᠳᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠭᠠᠷᠬᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠭᠡᠷ ᠪᠦᠯᠢ ᠨᠠᠢᠵᠠ ᠬᠦᠮᠦᠨ ᠬᠦᠮᠦᠰ ᠪᠦᠯᠦᠭ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠡᠷᠭᠦᠭᠡᠯᠲᠡ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠮᠠᠷᠲᠠᠭᠰᠠᠨ ᠠᠪᠴᠠᠯᠳᠤᠭᠤᠯᠬᠤ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠪᠠ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠮᠠᠷᠲᠠᠭᠰᠠᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠪᠠᠭᠴᠠ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠫᠷᠢᠨᠲ᠋ᠧᠷ ᠬᠥᠭᠵᠢᠮ ᠸᠢᠳᠧᠣ᠋ ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠹᠠᠢᠯ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠬᠦᠮᠦᠰ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "ᠬᠡᠦᠬᠡᠳ ᠡᠬᠡ ᠡᠴᠢᠭᠡ ᠡᠵᠡᠮᠳᠡᠬᠦ ᠶᠡᠬᠡ ᠬᠦᠮᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "ᠬᠦᠮᠦᠰ ᠪᠠ ᠪᠦᠯᠦᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "ᠨᠠᠢᠵᠠ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠪᠦᠯᠦᠭ ᠭᠡᠷ ᠪᠦᠯᠢ ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ ᠵᠣᠴᠢᠨ ᠡᠷᠬᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠦᠵᠡᠮᠵᠢ ᠭᠦᠨ ᠥᠩᠭᠡ ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠴᠣᠩᠬᠣ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ wallpaper windows menu bar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠹᠠᠢᠯ ᠠᠷᠤ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠤᠷᠠᠨ ᠵᠢᠷᠤᠭ ᠮᠦᠽᠧᠢ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠠᠷᠤ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ Wikimedia Commons"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ ᠨᠢᠰᠦᠯᠲᠡ"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock ᠪᠠ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "ᠬᠠᠪᠲᠠᠰᠤ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ panel taskbar"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "ᠢᠳᠡᠪᠬᠢᠲᠡᠢ ᠪᠤᠯᠤᠩ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠪᠤᠯᠤᠩ hot corners"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ Dock ᠠᠩᠬᠠᠨ᠎ᠤ ᠪᠠᠢᠳᠠᠯ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "ᠠᠨᠢᠷ ᠦᠭᠡᠢ ᠠᠩᠬᠠᠷᠤᠭᠤᠯᠭ᠎ᠠ ᠵᠠᠩᠭᠢ ᠡᠷᠬᠡ quiet alerts messages permissions"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "ᠤᠲᠠᠰᠤ ᠦᠭᠡᠢ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠨᠢᠭᠤᠭᠰᠠᠨ WLAN Wi-Fi wireless wlan internet network password hidden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠤᠲᠠᠰᠤ ᠣᠷᠣᠯᠠᠭᠴᠢ ᠵᠠᠮ ᠴᠢᠭᠯᠡᠭᠦᠯᠦᠭᠴᠢ IP ᠬᠠᠶᠢᠭ Ethernet VPN WireGuard OpenVPN DHCP DNS"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠴᠢᠬᠢᠪᠴᠢ Bluetooth devices headphones"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "ᠳᠠᠭᠤ ᠴᠠᠩᠭᠠ ᠶᠠᠷᠢᠭᠴᠢ audio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠢᠯᠭᠠᠮᠵᠢ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠭᠦᠰᠭᠡᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦ energy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "ᠦᠰᠦᠭ ᠪᠢᠴᠢᠬᠦ ᠬᠡᠯᠡ ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ typing languages shortcuts"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠬᠠᠪᠲᠠᠭᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠯᠭᠡᠴᠡ touch virtual phone tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠡᠬᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠬᠡᠯᠡ ᠪᠠᠢᠷᠢᠰᠢᠯ ᠦᠰᠦᠭ ᠪᠢᠴᠢᠬᠦ ᠶᠠᠫᠣᠨ ᠬᠢᠲᠠᠳ ᠰᠣᠯᠣᠩᠭᠣᠰ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ ᠠᠯᠳᠠᠭ᠎ᠠ ᠲᠧᠺᠰᠲ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ ᠶᠠᠷᠢᠬᠤ ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠧᠺᠰᠲ ᠮᠢᠺᠷᠣᠹᠣᠨ ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ Whisper voice speak speech to text microphone whisper accessibility"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠠᠭᠴᠢ ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ Xbox PlayStation Nintendo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠠᠵᠢᠯ ᠰᠢᠷᠪᠢᠭᠦᠷ print printing queue jobs scanner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ system computer"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "ᠲᠤᠬᠠᠢ"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "ᠬᠡᠪᠯᠡᠯ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ version computer processor memory licenses"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "ᠬᠡᠯᠡ ᠪᠠ ᠭᠠᠵᠠᠷ ᠣᠷᠣᠨ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "ᠤᠯᠤᠰ ᠣᠷᠣᠨ ᠬᠡᠯᠪᠡᠷᠢ ᠨᠢᠭᠡᠴᠡ ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠮᠧᠲ᠋ᠷ Celsius Fahrenheit country formats units celsius fahrenheit metric locale"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠪᠠ ᠴᠠᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "ᠴᠠᠭ ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ 24 ᠴᠠᠭ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ ᠠᠦ᠋ᠲ᠋ᠣ᠋ NTP"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠳᠦᠭᠦᠷᠦᠭᠰᠡᠨ ᠡᠪᠬᠡᠮᠡᠯ disk space free full volumes"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "ᠳᠠᠩᠰᠠ ᠨᠡᠷ᠎ᠡ ᠵᠢᠷᠤᠭ accounts name picture avatar"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "ᠹᠠᠢᠯ ᠪᠠ ᠬᠠᠢᠯᠲᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "ᠬᠠᠭᠤᠯᠬᠤ ᠨᠠᠭᠠᠬᠤ ᠲᠡᠦᠬᠡ copy paste history"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠸᠢᠳᠧᠣ᠋ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ recordings videos screen capture"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ᠣᠶᠤᠨ ᠤᠬᠠᠭᠠᠨ ᠬᠡᠯᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ ᠬᠠᠪᠰᠤᠷᠤᠭᠴᠢ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠠᠯᠳᠠᠭ᠎ᠠ᠎ᠶᠢ ᠵᠠᠰᠠᠬᠤ ᠬᠤᠷᠢᠶᠠᠩᠭᠤᠢᠯᠠᠬᠤ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ Ollama LM Studio ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠪᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠠᠪᠬᠤ ᠳᠡᠮᠵᠢᠯᠭᠡ ᠠᠯᠤᠰ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠺᠣᠳ᠋ ᠪᠦᠯᠦᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠡᠷᠬᠡ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠦᠷ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠲᠣᠷᠷᠧᠨᠲ ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠠᠯᠤᠰ᠎ᠤᠨ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ ᠰᠢᠤᠳᠠᠨ ᠬᠥᠭᠵᠢᠮ ᠵᠢᠷᠤᠭ ᠸᠢᠳᠧᠣ᠋ ᠲᠧᠺᠰᠲ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠠᠪᠴᠢᠮᠠᠯ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ PDF"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "ᠤᠭᠰᠠᠷᠠᠬᠤ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠠᠴᠢᠶ᠎ᠠ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠬᠠᠰᠤᠬᠤ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ ᠣᠷᠣᠨ ᠵᠠᠢ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠥᠷᠭᠡᠳᠬᠡᠯ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ ᠵᠠᠭᠪᠤᠷ ᠶᠠᠷᠢᠶ᠎ᠠ ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ FFmpeg mpv QEMU Podman Transmission Ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "ᠬᠤᠪᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠪᠠ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "ᠡᠷᠬᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠣᠷᠴᠢᠨ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ permissions apps sandbox contacts calendars notifications recording"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠣᠷᠴᠢᠨ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠣᠷᠴᠢᠨ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠬᠤ ᠹᠠᠢᠯ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ sandbox restrict files network access apps"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠬᠤ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ PIN ᠬᠡᠭᠡ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠨᠢᠭᠤᠷ ᠲᠠᠨᠢᠬᠤ ᠬᠤᠪᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ YubiKey"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠬᠠᠷᠢᠴᠠᠯ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠵᠢᠭᠠᠭᠴᠢ ᠢᠯᠡᠭᠦᠦ ᠶᠡᠬᠡ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ text size contrast motion zoom pointer larger keyboard dictation"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "ᠤᠩᠰᠢᠵᠤ ᠥᠭᠬᠦ ᠲᠧᠺᠰᠲ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ ᠶᠠᠷᠢᠬᠤ ᠴᠠᠩᠭᠠ ᠤᠩᠰᠢᠬᠤ ᠲᠧᠺᠰᠲ ᠤᠩᠰᠢᠬᠤ Piper voice voices speak read aloud text to speech piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "ᠶᠠᠩᠵᠤ ᠰᠣᠩᠭᠣᠳᠠᠭ ᠬᠠᠭᠤᠴᠢᠨ ᠴᠠᠭᠠᠰᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ Redmond Cupertino style skin retro classic redmond cupertino paper match"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "ᠥᠩᠭᠡ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠥᠪᠡᠷᠲᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ ᠥᠨᠳᠥᠷ ᠬᠠᠷᠢᠴᠠᠯ colors theme combination customize face buttons desert brick high contrast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ ᠵᠠᠭᠪᠤᠷ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ ᠰᠥᠨᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ highlight"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ icons"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠬᠡᠯᠪᠡᠷᠢ ᠳᠤᠭᠤᠷᠢᠭᠯᠠᠭᠰᠠᠨ ᠳᠥᠷᠪᠡᠯᠵᠢᠨ ᠳᠤᠭᠤᠷᠢᠭ ᠪᠤᠯᠤᠩ iOS Android icons tiles rounded squircle circle ios android squares corners"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠥᠩᠭᠡ ᠴᠠᠭᠠᠨ ᠬᠠᠷ᠎ᠠ icons tiles color white black"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "ᠵᠢᠵᠢᠭ ᠲᠣᠨᠣᠭ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨᠲᠡᠢ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ ᠡᠳᠦᠷ ᠴᠠᠭ ᠠᠭᠤᠷ ᠴᠠᠭ widgets dynamic calendar day weather clock changing"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠭᠡᠷᠡᠯ ᠰᠡᠭᠦᠳᠡᠷ icons tiles light shadows depth gradient flat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠨᠢᠭᠤᠬᠤ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ always show hide scrolling overlay"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "ᠲᠡᠭᠦᠰᠬᠡᠯ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠣᠢᠬᠤ ᠰᠤᠨᠤᠬᠤ ᠭᠡᠷᠡᠯᠲᠡᠬᠦ ᠵᠣᠭᠰᠣᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "ᠴᠣᠩᠬᠣ ᠦᠷᠭᠦᠯᠵᠢᠳᠡ ᠭᠠᠷᠴᠠᠭ windows always caption"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠠᠭᠠᠬᠤ ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠪᠦᠳᠦᠭᠡᠷᠡᠬᠦ ᠰᠢᠯᠡᠨ ᠬᠦᠷᠢᠶ᠎ᠡ ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ open close minimize effects zoom fade glass outlines title bar none"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠴᠢᠷᠬᠦ ᠬᠦᠷᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭᠠᠰᠤ ᠠᠭᠤᠯᠭ᠎ᠠ move resize drag outline content live wireframe"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠶᠡᠬᠡᠴᠢᠯᠡᠬᠦ ᠨᠣᠭᠣᠭᠠᠨ ᠳᠠᠷᠤᠭᠤᠯ ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠠᠭᠤᠯᠭ᠎ᠠ ᠳᠦᠭᠦᠷᠭᠡᠬᠦ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠴᠣᠩᠬᠣ ᠬᠣᠣᠰ ᠲᠣᠪᠴᠢᠳᠠᠬᠤ ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ zoom green full screen fullscreen fit content fill size option window double-click title bar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ font larger smaller scale zoom"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠵᠢᠭᠳᠦᠷᠡᠬᠦᠯᠬᠦ ᠫᠢᠺᠰᠧᠯ ᠲᠣᠳᠠ ClearType font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠥᠨᠳᠥᠷ ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ more high accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ less animations accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "ᠠᠷᠤ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ ᠵᠢᠷᠤᠭ background picture image"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠡᠬᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠤᠷᠠᠨ ᠵᠢᠷᠤᠭ ᠮᠦᠽᠧᠢ ᠡᠳᠦᠷ᠎ᠦᠨ ᠵᠢᠷᠤᠭ Wikimedia online web internet photos paintings museum wikimedia picture of the day"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠰᠡᠳᠦᠪ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "ᠪᠠᠢᠭᠠᠯᠢ ᠠᠮᠢᠲᠠᠨ ᠬᠣᠲᠠ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠵᠢᠷᠤᠭ landscapes animals cities online images"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "ᠴᠠᠭ ᠲᠤᠲᠤᠮ ᠡᠳᠦᠷ ᠪᠦᠷᠢ ᠭᠠᠷᠠᠭ ᠪᠦᠷᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠰᠣᠯᠢᠬᠤ every hour day week next rotate slideshow"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ᠎ᠤᠨ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ ᠠᠷᠤ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠲᠤ ᠨᠢᠭᠡ ᠥᠩᠭᠡ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "ᠨᠢᠭᠡ ᠥᠩᠭᠡ ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ plain background"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "ᠠᠷᠤ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠳᠦᠭᠦᠷᠭᠡᠬᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠳᠤᠮᠳᠠ ᠳᠠᠪᠲᠠᠨ ᠳᠡᠯᠭᠡᠬᠦ ᠰᠤᠨᠤᠬᠤ size of the background fill fit center tile stretch"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠨᠢᠭᠤᠬᠤ icons hide"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ size of icons on the desktop larger smaller"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠹᠠᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠯ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ order arrange"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠷᠪᠠᠭᠤ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠢᠶᠠᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "ᠤᠷᠪᠠᠭᠤ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ the other way around descending desktop"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠣᠪᠣᠭᠠᠯᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "ᠣᠪᠣᠭᠠᠯᠠᠬᠤ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠲᠥᠷᠥᠯ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠲᠣᠭ᠎ᠠ home screen number of"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠪᠠᠢᠷᠢᠰᠢᠯ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ default layout order folders arrange"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Dock᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "ᠲᠠᠯ᠎ᠠ ᠵᠡᠭᠦᠨ ᠪᠠᠷᠠᠭᠤᠨ ᠳᠣᠣᠷ᠎ᠠ side left right bottom"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠢᠭᠤᠬᠤ show autohide"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Dock᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ ᠳᠠᠷᠤᠭᠤᠯ ᠴᠣᠩᠬᠣ ᠡᠬᠢᠯᠡᠬᠦ ᠦᠵᠡᠮᠵᠢ taskbar bar buttons windows start look"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "ᠵᠢᠵᠢᠭ ᠵᠢᠷᠤᠭ ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠦᠵᠡᠯᠲᠡ ᠵᠢᠭᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠫᠷᠣᠭᠷᠠᠮ Dock"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Dock᠎ᠤᠨ ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠬᠣᠶᠠᠷ ᠪᠠᠭᠠᠨ᠎ᠠ ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠡᠬᠢᠯᠡᠬᠦ launcher menu list two columns full screen start"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠹᠠᠢᠯ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ launcher home screen icons instead of files wallpaper"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠠᠩᠬᠠᠨ᠎ᠤ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ ᠪᠦᠭᠦᠳᠡ launcher default folders order all"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ ᠪᠠᠢᠷᠢ ᠴᠣᠩᠬᠣ ᠬᠥᠪᠥᠮᠡᠯ ᠭᠤᠯᠳᠤ ᠬᠠᠪᠲᠠᠰᠤ menu bar position global in windows floating vertical panel tear off"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ ᠨᠢᠭᠤᠬᠤ ᠭᠠᠷᠴᠠᠭ menu bar hamburger hide titles"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠪᠲᠠᠰᠤ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠢᠭᠤᠬᠤ show full screen panel autohide"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "ᠥᠩᠭᠡ᠎ᠲᠡᠢ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠨ ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠡᠳᠦᠷ calendar monday sunday"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Dock ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ ᠳᠠᠬᠢᠨ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠨᠢᠭᠤᠬᠤ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ ᠴᠠᠭ ᠠᠭᠤᠷ ᠡᠭᠦᠷᠭᠡ ᠳᠠᠭᠤ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠳᠠᠷᠤᠭᠤᠯ ᠲᠠᠯ᠎ᠠ ᠵᠡᠭᠦᠨ ᠪᠠᠷᠠᠭᠤᠨ ᠬᠠᠭᠠᠬᠤ ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ buttons of windows side left right close minimize title bar"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "ᠭᠠᠷ᠎ᠤᠨ ᠳᠣᠬᠢᠶᠠᠨ᠎ᠤ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠳᠣᠣᠷ᠎ᠠ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠤᠷᠤᠭᠤ ᠭᠤᠯᠭᠤᠬᠤ ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "ᠢᠳᠡᠪᠬᠢᠲᠡᠢ ᠪᠤᠯᠤᠩ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠦᠭᠦᠳᠡ ᠴᠣᠩᠬᠣ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "ᠲᠠᠯᠪᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "ᠴᠢᠷᠬᠦ ᠲᠠᠯᠪᠢᠬᠤ ᠲᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠵᠠᠬ᠎ᠠ ᠰᠡᠭᠰᠢᠷᠡᠬᠦ drag and drop hold dragging staging edge shake"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "ᠲᠠᠯᠪᠢᠭᠤᠷ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "ᠴᠢᠷᠬᠦ ᠲᠠᠯᠪᠢᠬᠤ ᠲᠠᠯ᠎ᠠ ᠵᠡᠭᠦᠨ ᠪᠠᠷᠠᠭᠤᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠠᠬ᠎ᠠ drag and drop side left right edge of the screen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ ᠠᠨᠢᠷ ᠦᠭᠡᠢ ᠦᠢᠮᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ notifications quiet silent focus"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠠᠷᠤ᠎ᠳᠤ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "ᠠᠷᠤ᠎ᠳᠤ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ ᠰᠢᠨ᠎ᠡ ᠮᠡᠳᠡᠭᠡ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ ᠬᠠᠭᠠᠭᠰᠠᠨ background refresh update fetch news battery data closed"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ ᠲᠣᠭ᠎ᠠ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠤᠯᠠᠭᠠᠨ ᠴᠡᠭ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ Mac PC Command Control keys mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ ᠰᠢᠯᠵᠢᠬᠦ ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ Tab tab focus buttons controls accessibility"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ Emacs Vim editing emacs vim keys"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ mistakes dictionary"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "ᠵᠥᠪ ᠪᠢᠴᠢᠯᠭᠡ᠎ᠶᠢᠨ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠬᠡᠯᠡ Hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠬᠠᠪᠲᠠᠭᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ show touch virtual phone tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ ᠬᠡᠯᠡ ᠶᠠᠫᠣᠨ ᠬᠢᠲᠠᠳ ᠰᠣᠯᠣᠩᠭᠣᠰ QWERTY AZERTY QWERTZ Dvorak layout language qwerty azerty qwertz dvorak japanese chinese korean"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ keyboard larger smaller"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠦᠰᠦᠭ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠲᠣᠮᠣ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "ᠲᠣᠮᠣ ᠦᠰᠦᠭ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ Shift capital letters sentences on-screen keyboard shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "ᠴᠡᠭ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠲᠦᠳᠡ ᠠᠷᠭ᠎ᠠ"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "ᠴᠡᠭ ᠬᠣᠶᠠᠷ ᠤᠳᠠᠭ᠎ᠠ ᠳᠠᠷᠤᠬᠤ ᠵᠠᠢ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠵᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "ᠦᠰᠦᠭ ᠳᠠᠷᠤᠪᠴᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ pop up letters keys on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "ᠨᠢᠭᠡ ᠭᠠᠷ ᠵᠡᠭᠦᠨ ᠪᠠᠷᠠᠭᠤᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠥᠪᠥᠮᠡᠯ ᠬᠥᠨᠳᠡᠯᠡᠨ one hand left right split floating landscape"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠦᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "ᠦᠭᠡ ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠬᠤ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ words predictive completions on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋ ᠵᠠᠯᠠᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "ᠵᠠᠯᠠᠷᠠᠭᠤᠯᠬᠤ ᠠᠯᠳᠠᠭ᠎ᠠ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ autocorrect typos mistakes on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "ᠭᠤᠯᠠᠰᠤᠭᠤᠯᠵᠤ ᠪᠢᠴᠢᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "ᠭᠤᠯᠭᠤᠬᠤ ᠭᠤᠯᠠᠰᠤᠭᠤᠯᠬᠤ ᠭᠠᠷ᠎ᠤᠨ ᠳᠣᠬᠢᠶ᠎ᠠ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ swipe glide gesture on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "ᠬᠡᠯᠡᠯᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠬᠤ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ ᠦᠭᠡ ᠣᠶᠤᠨ ᠤᠬᠠᠭᠠᠨ ᠬᠡᠯᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ predict sentences words ai language model on-screen keyboard"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "ᠣᠶᠤᠨᠲᠤ ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "ᠬᠠᠰᠢᠯᠲᠠ ᠵᠢᠷᠤᠭᠠᠰᠤ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ quotes dashes on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "ᠲᠣᠭᠠᠨ ᠮᠥᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ digits on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠪᠰᠤᠷᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "ᠦᠵᠦᠭᠦᠷ ᠺᠣᠳ᠋ Control Option Command Escape Tab Terminal control option command escape tab terminal code"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢᠨ ᠳᠠᠭᠤ"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠳᠠᠭᠤ sound of the on-screen keyboard"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠴᠢᠴᠢᠷᠡᠯᠲᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "ᠴᠢᠴᠢᠷᠡᠯᠲᠡ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ haptics haptic feedback touch"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "ᠨᠠᠭᠠᠯᠲᠠ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ ᠴᠣᠩᠬᠣ ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ on-screen virtual desktop mouse window accessibility"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "ᠴᠢᠳᠠᠪᠬᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠬᠠᠪᠲᠠᠰᠤ F1 F12 Escape f1 f12 escape on-screen keyboard panel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠳᠠᠷᠤᠭᠤᠯ A B"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠴᠢᠴᠢᠷᠡᠯᠲᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "ᠴᠢᠴᠢᠷᠡᠯᠲᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠳᠠᠷᠤᠭᠤᠯ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "Xbox PlayStation Nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ Wayland X11 Wine"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "ᠦᠰᠦᠭ ᠪᠢᠴᠢᠬᠦ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠪᠠᠢᠷᠢᠰᠢᠯ ᠶᠠᠫᠣᠨ ᠬᠢᠲᠠᠳ ᠰᠣᠯᠣᠩᠭᠣᠰ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠠᠴᠠ ᠰᠤᠷᠤᠯᠴᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠶᠢ ᠰᠠᠨᠠᠬᠤ ᠶᠠᠫᠣᠨ ᠬᠢᠲᠠᠳ ᠣᠷᠣᠭᠤᠯᠬᠤ remember what is chosen japanese chinese input"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠠᠭᠴᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠰᠡᠭᠰᠢᠷᠡᠵᠤ ᠣᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠣᠯᠬᠤ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠠᠭᠴᠢ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ ᠶᠠᠷᠢᠬᠤ ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠠᠨᠢᠬᠤ ᠲᠧᠺᠰᠲ ᠮᠢᠺᠷᠣᠹᠣᠨ ᠦᠰᠦᠭ ᠪᠢᠴᠢᠬᠦ Whisper speak voice speech recognition to text microphone typing whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ ᠡᠬᠢᠯᠡᠬᠦ ᠬᠣᠶᠠᠷ ᠤᠳᠠᠭ᠎ᠠ ᠮᠢᠺᠷᠣᠹᠣᠨ Control keys start control twice microphone"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠠᠨᠢᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠠᠨᠢᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ OpenAI Whisper Sherpa dictation engine live streaming online openai server whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "ᠣᠨᠣᠪᠴᠢᠲᠠᠢ ᠬᠤᠷᠳᠤᠨ ᠲᠡᠩᠴᠡᠭᠦᠷᠢᠲᠡᠢ Whisper accuracy whisper fast accurate balanced"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "ᠲᠧᠺᠰᠲ ᠤᠩᠰᠢᠬᠤ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "ᠴᠠᠩᠭᠠ ᠤᠩᠰᠢᠬᠤ ᠲᠧᠺᠰᠲ ᠶᠠᠷᠢᠶ᠎ᠠ read aloud speak text to speech"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "ᠤᠩᠰᠢᠬᠤ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ᠎ᠶᠢᠨ ᠬᠤᠷᠳᠤᠴᠠ ᠢᠯᠡᠭᠦᠦ ᠬᠤᠷᠳᠤᠨ ᠢᠯᠡᠭᠦᠦ ᠤᠳᠠᠭᠠᠨ ᠤᠩᠰᠢᠬᠤ speed of the voice faster slower read aloud"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "ᠤᠩᠰᠢᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠵᠡᠮᠳᠡᠬᠦ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "ᠤᠩᠰᠢᠬᠤ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ read aloud pause stop"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "ᠤᠲᠠᠰᠤ ᠦᠭᠡᠢ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ WLAN wireless wlan internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "ᠨᠢᠭᠤᠭᠰᠠᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "ᠪᠤᠰᠤᠳ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠤᠲᠠᠰᠤ ᠦᠭᠡᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ Wi-Fi other wi-fi wireless password"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "VPN ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ ᠹᠠᠢᠯ WireGuard OpenVPN import wireguard openvpn file"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ print queue documents"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠪᠠ ᠴᠠᠭ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ ᠴᠠᠭ NTP ntp server internet clock"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "ᠬᠣᠲᠠ ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ ᠴᠠᠭ city timezone clock"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠭᠠᠷᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "ᠴᠠᠭ ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠨ ᠭᠠᠷᠠᠭ clock monday"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "ᠴᠠᠭ ᠡᠳᠦᠷ clock day"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "ᠴᠠᠭ clock time"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12 ᠴᠠᠭ ᠴᠠᠭ᠎ᠤᠨ ᠬᠡᠯᠪᠡᠷᠢ 12-hour clock format am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠬᠡᠯᠡ locale translation translate"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "ᠳᠤᠲᠠᠭᠤ ᠲᠧᠺᠰᠲ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "ᠬᠡᠯᠡ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠳᠤᠲᠠᠭᠤ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "ᠭᠤᠯᠳᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ (Beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "ᠮᠣᠩᠭᠣᠯ ᠭᠤᠯᠳᠤ ᠪᠠᠭᠠᠨ᠎ᠠ ᠴᠢᠭᠯᠡᠯ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "ᠬᠡᠯᠡ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ locale translation"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "ᠣᠬᠣᠷ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "ᠬᠡᠯᠪᠡᠷᠢ ᠵᠢᠯ format year"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "ᠲᠣᠭ᠎ᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ ᠮᠢᠩᠭ᠎ᠠ ᠪᠤᠲᠠᠷᠬᠠᠢ ᠲᠣᠭ᠎ᠠ decimal separator comma point thousands"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "ᠵᠣᠭᠣᠰᠤᠨ ᠲᠡᠮᠳᠡᠭᠲᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "ᠵᠣᠭᠣᠰᠤ Euro Dollar money euro dollar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "ᠤᠯᠤᠰ ᠣᠷᠣᠨ ᠬᠡᠯᠪᠡᠷᠢ country formats locale"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ day month first order"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠨᠢᠭᠡᠴᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠴᠠᠭ ᠠᠭᠤᠷ Celsius Fahrenheit celsius fahrenheit weather"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "ᠬᠡᠮᠵᠢᠬᠦ ᠨᠢᠭᠡᠴᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "ᠮᠧᠲ᠋ᠷ ᠮᠢᠯ ᠺᠢᠯᠣᠮᠧᠲ᠋ᠷ metric imperial miles kilometers"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "ᠪᠦᠲᠦᠨ ᠨᠡᠷ᠎ᠡ ᠳᠠᠩᠰᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ full account user"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "ᠶᠠᠭᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠡᠵᠡᠯᠡᠵᠤ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠦᠵᠡᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠳᠦᠭᠦᠷᠦᠭᠰᠡᠨ disk usage free full"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ ᠰᠢᠯᠭᠠᠬᠤ microphone loud test"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠯᠢᠭᠴᠢ ᠬᠣᠯᠪᠣᠯᠲᠠ audio mixer connections"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "ᠤᠲᠠᠰᠤ ᠦᠭᠡᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ wireless devices"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠬᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "ᠴᠠᠩᠭᠠ ᠶᠠᠷᠢᠭᠴᠢ ᠴᠢᠬᠢᠪᠴᠢ ᠳᠠᠭᠤ"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "ᠳᠠᠭᠤ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ ᠳᠠᠭᠤ microphone sound"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ ᠢᠯᠡᠭᠦᠦ ᠶᠡᠬᠡ ᠣᠷᠣᠨ ᠵᠠᠢ ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ ᠢᠯᠭᠠᠮᠵᠢ ᠵᠠᠭᠤᠨ᠎ᠤ ᠬᠤᠪᠢ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ Retina HiDPI size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "ᠭᠣᠣᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠤᠯᠲᠠ ᠨᠣᠮᠧᠷ ᠣᠷᠣᠨ ᠵᠠᠢ ᠲᠤᠰᠠᠭᠠᠷ ᠬᠠᠮᠲᠤ Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠡᠵᠡᠮᠳᠡᠬᠦ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠵᠠᠬ᠎ᠠ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠠᠦ᠋ᠲ᠋ᠣ᠋ ᠵᠠᠭᠪᠤᠷ ᠬᠠᠪᠲᠠᠭᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ use as phone desktop automatic mode tablet mobile touch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠲᠣᠳᠠ ᠵᠢᠭᠳᠦ ᠪᠦᠳᠡᠭ ᠪᠤᠲᠠᠷᠬᠠᠢ ᠲᠣᠭ᠎ᠠ sizes in between sharp even uniform blurry"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "ᠢᠯᠭᠠᠮᠵᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠫᠢᠺᠰᠧᠯ ᠵᠠᠭᠪᠤᠷ Hz display screen size pixels refresh rate hz mode"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠳᠡᠯᠭᠡᠴᠡ ᠥᠩᠭᠡᠨ᠎ᠦ ᠭᠦᠨ 16 256 display screen color depth bits 16 256 palette"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ ᠬᠤᠷᠳᠤᠨ ᠤᠳᠠᠭᠠᠨ GPU"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠳᠡᠯᠭᠡᠴᠡ ᠥᠩᠭᠡᠨ᠎ᠦ ᠭᠦᠨ ᠮᠢᠩᠭ᠎ᠠ ᠰᠠᠶ᠎ᠠ ᠪᠣᠷᠣ ᠬᠠᠷ᠎ᠠ ᠴᠠᠭᠠᠨ 16 256 display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠳᠡᠯᠭᠡᠴᠡ ᠶᠡᠬᠡ ᠫᠢᠺᠰᠧᠯ ᠢᠯᠭᠠᠮᠵᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ display screen large pixels double triple retro low resolution integer scaling"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "ᠥᠨᠳᠥᠷ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨᠲᠦ ᠬᠡᠪᠴᠢᠶ᠎ᠡ (HDR)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "ᠭᠡᠷᠡᠯᠲᠦᠴᠡ ᠴᠠᠭᠠᠨ ᠥᠩᠭᠡ ᠸᠢᠳᠧᠣ᠋ HDR XDR EDR hdr brighter than white xdr edr wide gamut colors videos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "ᠴᠡᠨᠡᠭ ᠴᠡᠨᠡᠭᠯᠡᠬᠦ charge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ ᠬᠡᠮᠨᠡᠬᠦ ᠥᠨᠳᠥᠷ ᠴᠢᠳᠠᠪᠬᠢ ᠲᠡᠩᠴᠡᠭᠦᠷᠢᠲᠡᠢ ᠬᠤᠷᠳᠤᠨ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ speed low saving high performance balanced fast battery"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠭᠡᠷᠡᠯ screen display light"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠷ᠎ᠠ ᠮᠢᠨᠦ᠋ᠲ ᠴᠠᠭ ᠴᠠᠬᠢᠯᠭᠠᠨ screen black idle minutes time energy"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠤᠨᠲᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "ᠤᠨᠲᠠᠬᠤ ᠮᠢᠨᠦ᠋ᠲ ᠴᠠᠭ suspend idle minutes time standby"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠤᠨᠲᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "ᠤᠨᠲᠠᠬᠤ ᠴᠠᠬᠢᠯᠭᠠᠨ᠎ᠳᠤ ᠵᠠᠯᠭᠠᠭᠰᠠᠨ ᠮᠢᠨᠦ᠋ᠲ ᠴᠠᠭ suspend when plugged in idle minutes time standby"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ ᠮᠢᠨᠦ᠋ᠲ ᠴᠠᠭ screensaver idle minutes time never"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ websites internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "ᠰᠢᠤᠳᠠᠨ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "ᠬᠠᠭᠤᠯᠬᠤ ᠨᠠᠭᠠᠬᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ copy paste other devices"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ phone laptop allow"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ stop all other devices offline"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "ᠬᠥᠭᠵᠢᠮ ᠸᠢᠳᠧᠣ᠋ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ music video play pause other devices"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠴᠣᠩᠬᠣ Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ ᠠᠳᠠᠯᠢ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠦᠵᠡᠮᠵᠢ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ sync same wallpaper look other devices"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ share print other devices"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ ᠵᠠᠳᠠᠯᠬᠤ ZIP"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠠᠭᠤᠯᠭ᠎ᠠ ᠬᠡᠯᠬᠢᠶᠡᠰᠦ ᠬᠠᠢᠬᠤ look into files content index"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ files on laptop phone"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠬᠡᠯᠬᠢᠶᠡᠰᠦ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ stop index battery"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "ᠳᠠᠬᠢᠨ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠬᠠᠢᠯᠲᠠ ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠳᠤᠲᠠᠭᠤ"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠬᠠᠮᠢᠭ᠎ᠠ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ where screenshots go folder clipboard"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ᠎ᠳᠤ ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠢᠵᠢᠭ ᠵᠢᠷᠤᠭ ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠦᠵᠡᠬᠦ small picture after a screenshot preview"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ᠎ᠳᠤ ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠰᠡᠭᠦᠳᠡᠷ᠎ᠢ ᠪᠠᠭᠲᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠰᠡᠭᠦᠳᠡᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠳᠠᠭᠤ ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠦᠨ ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠲᠤᠲᠤᠮ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠲᠣᠭ᠎ᠠ ᠸᠢᠳᠧᠣ᠋ fps pictures per second in videos fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ what is copied"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠡᠴᠡ ᠳᠠᠷᠤᠢ ᠨᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠳᠠᠷᠤᠢ ᠨᠢᠭᠡ ᠳᠣᠷ what is chosen at once"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "ᠬᠡᠳᠦᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠵᠦᠢᠯ᠎ᠦᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "ᠬᠡᠳᠦᠢ ᠤᠳᠠᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠡᠳᠦᠷ ᠬᠣᠨᠣᠭ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ how long is kept days"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡᠨ᠎ᠳᠡᠬᠢ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "ᠵᠢᠷᠤᠭ pictures"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠰᠠᠨᠠᠬᠤ keep store remember"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠭᠠᠳᠠᠭᠠᠳᠤ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "ᠭᠠᠳᠠᠭᠠᠳᠤ ᠴᠣᠩᠬᠣ ᠬᠠᠭᠤᠯᠬᠤ ᠨᠠᠭᠠᠬᠤ mac outside mac window copy paste"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "ᠪᠢᠴᠢᠯᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ᠬᠢᠮᠡᠯ ᠣᠶᠤᠨ ᠬᠡᠯᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ ᠬᠠᠩᠭᠠᠭᠴᠢ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ AI ollama claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠬᠡᠯᠡ ᠨᠡᠮᠡᠬᠦ translate add language"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠬᠠᠪᠢ᠎ᠶᠢᠨ ᠶᠠᠮᠠᠷ ᠴᠦ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ ᠲᠠᠨᠢᠬᠤ ᠦᠭᠡᠢ ᠬᠦᠮᠦᠨ ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ localsend files send strangers localsend unknown"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "PIN᠎ᠢᠶᠡᠷ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠲᠣᠭ᠎ᠠ passcode digits code"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "ᠬᠡᠭ᠎ᠡ ᠵᠢᠷᠤᠭ᠎ᠢᠶᠠᠷ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "ᠴᠡᠭ ᠵᠢᠷᠤᠬᠤ ᠬᠡᠭᠡ dots draw gesture"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ᠎ᠢᠶᠠᠷ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "ᠬᠤᠷᠤᠭᠤ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ finger reader touch biometric"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢᠶᠡᠷ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ yubikey fido u2f usb passkey nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "ᠨᠢᠭᠤᠷ᠎ᠢᠶᠠᠷ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "ᠨᠢᠭᠤᠷ ᠲᠠᠨᠢᠬᠤ ᠺᠠᠮᠧᠷ ᠴᠠᠷᠠᠢ face recognition camera biometric"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠠᠦ᠋ᠲ᠋ᠣ᠋ ᠮᠢᠨᠦ᠋ᠲ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ ᠴᠠᠭ by itself minutes idle time"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "ᠤᠨᠲᠠᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "ᠤᠨᠲᠠᠬᠤ ᠤᠨᠲᠠᠯᠭ᠎ᠠ sleeping suspend"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠠᠦ᠋ᠲ᠋ᠣ᠋ ᠮᠢᠨᠦ᠋ᠲ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠴᠠᠭ by themselves minutes keyring time"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠡᠬᠢ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ open source credits"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "ᠪᠦᠬᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ ᠠᠶᠠᠳᠠᠯ ᠳᠡᠭᠡᠳᠦ ᠵᠡᠷᠭᠡ all config editor defaults expert"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ᠎ᠶᠢᠨ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠢᠨᠠᠭᠰᠢ ᠴᠢᠨᠠᠭᠰᠢ ᠬᠤᠷᠳᠤᠨ ᠬᠥᠳᠡᠯᠭᠡᠵᠦ ᠶᠡᠬᠡᠰᠬᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "ᠰᠡᠭᠰᠢᠷᠡᠵᠤ ᠣᠯᠬᠤ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠪᠠ ᠥᠩᠭᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "ᠰᠠᠶᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count} ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count} ᠴᠠᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠴᠠᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count} ᠬᠣᠨᠣᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠬᠣᠨᠣᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "ᠹᠠᠢᠯ"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "ᠪᠤᠰᠤᠳ ᠫᠷᠣᠭᠷᠠᠮ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠡᠳᠡᠭᠡᠷ᠎ᠢ ᠠᠩᠬᠠ ᠤᠳᠠᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ᠎ᠪᠡᠨ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "ᠡᠷᠬᠡ"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+msgstr[1] "{count} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠣᠷᠴᠢᠨ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠣᠷᠴᠢᠨ᠎ᠳᠠᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠵᠥᠪᠬᠡᠨ ᠥᠪᠡᠷ᠎ᠦᠨ ᠹᠠᠢᠯ᠎ᠳᠦ᠎ᠪᠡᠨ ᠬᠦᠷᠴᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ᠎ᠡᠴᠡ ᠪᠤᠰᠤᠳ ᠵᠦᠢᠯ᠎ᠳᠦ ᠬᠦᠷᠴᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠪᠦᠷᠢ᠎ᠳᠦ ᠠᠰᠠᠭᠤᠨ᠎ᠠ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠤᠳᠠᠭ᠎ᠠ ᠠᠰᠠᠭᠤᠨ᠎ᠠ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠦᠷᠴᠦ ᠴᠢᠳᠠᠬᠤ ᠪᠦᠭᠦᠳᠡ ᠵᠦᠢᠯ᠎ᠳᠦ ᠬᠦᠷᠴᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠣᠷᠴᠢᠨ᠎ᠳᠤ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠳᠦ ᠬᠦᠷᠬᠦ᠎ᠶᠢ ᠬᠢᠩᠠᠽᠭᠠᠷᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠄ {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠰᠠᠨ ᠣᠷᠴᠢᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯᠬᠣᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠦᠭᠦᠳᠡ ᠵᠦᠢᠯ᠎ᠳᠦ ᠬᠦᠷᠴᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠤᠳᠠᠭ᠎ᠠ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠦᠴᠦᠨ᠎ᠲᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "ᠡᠨᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠵᠢᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠭᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "ᠰᠢᠯᠵᠢᠬᠦ"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠡᠰᠡᠭ᠎ᠦᠳ᠎ᠢᠶᠡᠨ ᠬᠠᠮᠢᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "ᠳᠣᠣᠷᠠᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷ ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ ᠤᠩᠰᠢᠭ᠎ᠠ ᠦᠭᠡᠢ ᠵᠠᠩᠭᠢ᠎ᠶᠢᠨ ᠲᠣᠭ᠎ᠠ᠃ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "ᠠᠷᠤ᠎ᠳᠤ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠰᠢᠨ᠎ᠡ ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠨ᠎ᠠ᠃ ᠬᠠᠷᠢᠨ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ ᠪᠠᠭᠠᠰᠤᠭᠰᠠᠨ ᠪᠤᠶᠤ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠲᠣᠭ᠎ᠠ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠲᠥᠯᠥᠪᠦᠷᠢ᠎ᠲᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "{count} ᠴᠠᠭ᠎ᠤᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+msgstr[1] "{count} ᠴᠠᠭ᠎ᠤᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ᠃ ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ ᠲᠠᠢᠯᠪᠤᠷᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠤᠨᠲᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠠ ᠤᠨᠲᠠᠯᠭ᠎ᠠ"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ᠎ᠳᠤ ᠵᠠᠯᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠤᠨᠲᠠᠬᠤ"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "ᠤᠨᠲᠠᠯᠭ᠎ᠠ"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "ᠲᠠᠰᠢᠷᠠᠮ"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "ᠤᠳᠠᠭ᠎ᠠ ᠪᠦᠷᠢ ᠥᠭᠡᠷ᠎ᠡ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "ᠣᠳᠣ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠦᠭᠡ"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠨᠢ ᠣᠷᠣᠳᠠᠭ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠬᠡᠳᠦᠨ ᠦᠭᠡ᠎ᠶᠢ ᠨᠢᠭᠡ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ ᠦᠭᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠬᠠᠰᠤᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠦᠭᠡ᠎ᠶᠢ ᠤᠳᠠᠭᠠᠨ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "Emoji ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "ᠬᠡᠯᠡ᠎ᠶᠢ ᠬᠠᠪᠰᠤᠷᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠡᠮᠡᠭᠰᠡᠨ ᠪᠦᠭᠦᠳᠡ ᠬᠡᠯᠡ᠎ᠪᠡᠷ ᠦᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠤᠨ᠎ᠠ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "ᠦᠰᠦᠭ᠎ᠡᠴᠡ ᠦᠰᠦᠭ᠎ᠲᠦ ᠭᠤᠯᠠᠰᠤᠭᠤᠯᠵᠤ ᠦᠭᠡ ᠪᠢᠴᠢᠨ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠦᠭᠡ ᠰᠤᠷᠬᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "ᠦᠭᠡ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "ᠴᠡᠭ ᠣᠷᠣᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠠᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠬᠣᠶᠠᠷ ᠤᠳᠠᠭ᠎ᠠ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠬᠠᠰᠢᠯᠲᠠ ᠪᠠ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "ᠰᠤᠮᠤᠲᠤ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "ᠴᠢᠴᠢᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "ᠪᠦᠲᠦᠨ ᠥᠷᠭᠡᠨ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "ᠵᠡᠭᠦᠨ ᠭᠠᠷ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠭᠠᠷ"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "ᠬᠥᠪᠦᠮᠡᠯ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ (US)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡ (UK)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "ᠪᠣᠯᠭᠠᠷ ᠬᠡᠯᠡ (ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠵᠦᠢ)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "ᠰᠧᠷᠪᠢ ᠬᠡᠯᠡ (ᠯᠠᠲᠢᠨ ᠦᠰᠦᠭ)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡ (ᠬᠢᠯᠪᠠᠷᠴᠢᠯᠠᠭᠰᠠᠨ)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡ (ᠤᠯᠠᠮᠵᠢᠯᠠᠯᠲᠤ)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "ᠶᠠᠫᠣᠨ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "ᠰᠣᠯᠣᠩᠭᠣᠰ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "Romaji"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "Dubeolsik"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "ᠪᠦᠷᠢᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "ᠬᠠᠶᠢᠭ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠲᠤ ᠶᠡᠷᠦ᠎ᠶᠢᠨ ᠪᠡᠯᠡᠳᠬᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠨᠡᠮᠡᠬᠦ"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "ᠦᠭᠡ ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠬᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "ᠳᠠᠪᠲᠠᠨ ᠳᠠᠷᠤᠬᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "9 ᠳᠠᠷᠤᠪᠴᠢ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠬᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠰᠣᠯᠢᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠡᠯᠡᠭᠡᠢ ᠪᠥᠮᠪᠥᠷᠴᠡᠭ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤᠨ᠎ᠳᠤ᠂ ᠬᠠᠷᠢᠨ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "ᠲᠧᠺᠰᠲ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠭᠠᠵᠠᠷ ᠦᠭᠡᠢ ᠪᠠᠢᠭᠰᠠᠨ ᠴᠤ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠨ᠎ᠡ"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "ᠲᠧᠺᠰᠲ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠲᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤ ᠬᠡᠪᠲᠡᠭᠡ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "ᠬᠡᠪᠲᠡᠭᠡ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "ᠦᠰᠦᠭ ᠪᠢᠴᠢᠬᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "40 ᠣᠷᠴᠢᠮ ᠬᠡᠯᠡ᠎ᠶᠢᠨ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠳᠡᠭ ᠦᠭᠡ᠎ᠶᠢ ᠪᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "ᠦᠭᠡ᠎ᠶᠢᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "ᠥᠭᠦᠯᠡᠪᠦᠷᠢ᠎ᠳᠦ ᠵᠣᠬᠢᠴᠠᠬᠤ ᠦᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠳᠠᠭ ᠬᠡᠯᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠣᠶᠤᠨᠲᠤ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "ᠰᠤᠷᠤᠭᠰᠠᠨ ᠦᠭᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "ᠬᠠᠰᠤᠭᠰᠠᠨ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ ᠦᠭᠡ"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "ᠦᠵᠦᠭᠦᠷ ᠪᠠ ᠺᠣᠳ᠋ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠴᠢ᠎ᠳᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "ᠬᠠᠪᠰᠤᠷᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 ᠳᠡᠭᠡᠳᠦ ᠮᠥᠷ᠎ᠲᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 ᠳᠡᠭᠡᠳᠦ ᠮᠥᠷ᠎ᠲᠦ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "ᠲᠣᠭᠠᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠬᠤᠷᠤᠭᠤ᠎ᠪᠠᠷ᠎ᠢᠶᠠᠨ ᠬᠥᠳᠡᠯᠭᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "ᠶᠡᠬᠡ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "ᠰᠢᠯᠵᠢᠬᠦ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "ᠰᠢᠯᠵᠢᠬᠦ ᠳᠠᠷᠤᠪᠴᠢ ᠪᠠ ᠲᠣᠭᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "ᠨᠡᠮᠡᠯᠲᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "ᠳᠠᠷᠤᠬᠤ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠬᠠᠷᠢᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ ᠪᠤᠶᠤ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠨᠡᠮᠡᠯᠲᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢᠨ ᠳᠣᠣᠷᠠᠬᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠪᠤᠶᠤ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠦᠭᠦᠷᠭᠡᠭᠰᠡᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢ ᠴᠢᠷᠵᠦ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "ᠬᠠᠮᠲᠤ᠎ᠶᠢᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠪᠦᠭᠦᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠰᠣᠯᠢᠨ᠎ᠠ"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "ᠲᠤᠰᠠᠭᠠᠷ"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "ᠬᠠᠮᠲᠤ᠎ᠶᠢᠨ"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠦᠷᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠡᠭᠦᠨ᠎ᠦ ᠨᠣᠮᠧᠷ ᠪᠠ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠣᠮᠧᠷ"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "ᠨᠣᠮᠧᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠦᠷᠢ ᠨᠢᠭᠡ ᠴᠣᠩᠬᠣ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠴᠣᠩᠬᠣ᠎ᠶᠢ᠎ᠨᠢ ᠬᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢᠨ ᠴᠣᠩᠬᠣ"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤᠨ᠎ᠳᠤ ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠨᠢ ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠡᠵᠡᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤᠨ᠎ᠳᠤ ᠲᠡᠷᠢᠭᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠨᠢ ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠡᠵᠡᠯᠡᠨ᠎ᠡ᠃ ᠪᠤᠰᠤᠳ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠲᠡᠢ ᠬᠠᠮᠲᠤ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "ᠭᠤᠯᠳᠤ"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "ᠬᠥᠨᠳᠡᠯᠡᠨ"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "ᠴᠢᠭᠯᠡᠯ"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "{display} ᠭᠡᠬᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢᠨ ᠴᠢᠭᠯᠡᠯ"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠭᠡᠷᠡᠯᠲᠡᠢ ᠬᠡᠰᠡᠭ ᠴᠠᠭᠠᠨ ᠥᠩᠭᠡ᠎ᠡᠴᠡ ᠢᠯᠡᠭᠦᠦ ᠭᠡᠷᠡᠯᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "ᠡᠢᠮᠦ ᠸᠢᠳᠧᠣ᠋ ᠪᠤᠶᠤ ᠵᠢᠷᠤᠭ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠭᠡᠷᠡᠯᠲᠡᠢ ᠬᠡᠰᠡᠭ ᠴᠠᠭᠠᠨ ᠥᠩᠭᠡ᠎ᠡᠴᠡ ᠢᠯᠡᠭᠦᠦ ᠭᠡᠷᠡᠯᠲᠡᠢ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "{display} ᠭᠡᠬᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢᠨ ᠥᠨᠳᠥᠷ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨᠲᠦ ᠬᠡᠪᠴᠢᠶ᠎ᠡ (HDR)"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "ᠰᠢᠨ᠎ᠡ ᠢᠯᠭᠠᠮᠵᠢ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ {count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠮᠦᠨᠡᠬᠢ ᠢᠯᠭᠠᠮᠵᠢ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠨ᠎ᠡ᠃"
+msgstr[1] "ᠰᠢᠨ᠎ᠡ ᠢᠯᠭᠠᠮᠵᠢ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ {count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠮᠦᠨᠡᠬᠢ ᠢᠯᠭᠠᠮᠵᠢ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "ᠡᠨᠡ ᠢᠯᠭᠠᠮᠵᠢ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ᠂ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠪᠢᠰᠢ)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "ᠰᠤᠯᠠ"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "ᠳᠤᠮᠳᠠ ᠵᠡᠷᠭᠡ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "ᠰᠠᠢᠨ"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "ᠮᠠᠰᠢ ᠰᠠᠢᠨ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "IP ᠬᠠᠶᠢᠭ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "ᠬᠤᠪᠢᠶᠠᠷᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠬᠠᠯᠬᠠᠪᠴᠢ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "ᠵᠠᠮ ᠴᠢᠭᠯᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠠᠶᠢᠭ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNS ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠨᠢ IP ᠬᠠᠶᠢᠭ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "ᠬᠠᠢᠬᠤ ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "ᠣᠷᠣᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ http:// ᠪᠤᠶᠤ https://᠎ᠢᠶᠡᠷ ᠡᠬᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠨᠡᠷ᠎ᠡ 1–32 ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠲᠡᠢ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠂ ᠪᠤᠶᠤ 《ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ》᠎ᠶᠢ ᠬᠠᠭᠠᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "ᠲᠠ᠎ᠳᠤ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "ᠡᠨᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠪᠠᠷ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠡᠮᠦᠨᠡᠬᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ᠃"
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠮᠦᠨᠡᠬᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠪᠠᠲᠤᠯᠠᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠵᠢᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋ (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "ᠭᠠᠷ᠎ᠢᠶᠠᠷ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "IPv4᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IP ᠬᠠᠶᠢᠭ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "ᠬᠤᠪᠢᠶᠠᠷᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠬᠠᠯᠬᠠᠪᠴᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "ᠵᠠᠮ ᠴᠢᠭᠯᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "IPv6᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS ᠪᠠ ᠣᠷᠣᠯᠠᠭᠴᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNS ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "ᠬᠠᠢᠬᠤ ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "ᠣᠷᠣᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ URL"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠯ"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠭᠠᠷᠤᠯ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "ᠡᠷᠬᠡᠪᠰᠢ ᠪᠢᠰᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠪᠣᠯᠤᠨ ᠬᠠᠭᠤᠷᠴᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠠᠪᠴᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "ᠬᠠᠮᠤᠭ ᠣᠢᠷᠠᠬᠢ ᠬᠣᠲᠠ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠲᠥᠯᠥᠪᠦᠷᠢ᠎ᠲᠡᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠᠭ᠎ᠠ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠲᠥᠯᠥᠪᠦᠷᠢ᠎ᠲᠡᠢ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "ᠳᠣᠬᠢᠶ᠎ᠠ"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "ᠰᠤᠪᠠᠭ"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6 ᠬᠠᠶᠢᠭ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ᠎ᠤᠨ ᠬᠠᠶᠢᠭ"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠵᠠᠭᠠᠭ ᠭᠠᠳᠠᠷᠭᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "VPN᠎ᠢ ᠬᠠᠰᠤᠬᠤ…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠮᠠᠷᠲᠠᠬᠤ…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "ᠠᠪᠴᠠᠯᠳᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠰᠠᠯᠭᠠᠬᠤ…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠪᠠ ᠴᠠᠭ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ {seconds} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠮᠦᠨᠡᠬᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠰᠢᠨ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠪᠤᠶᠤ ᠴᠠᠭ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "ᠠᠪᠴᠠᠯᠳᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠰᠠᠯᠭᠠᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "ᠳᠠᠬᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠠᠬᠢᠨ ᠠᠪᠴᠠᠯᠳᠤᠭᠤᠯᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃"
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "ᠮᠠᠷᠲᠠᠬᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠳᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠲᠠᠢ ᠴᠢᠬᠢᠪᠴᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "ᠴᠢᠬᠢᠪᠴᠢ"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "ᠴᠠᠩᠭᠠ ᠶᠠᠷᠢᠭᠴᠢ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "ᠺᠠᠮᠧᠷ"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "ᠬᠤᠷᠳᠤᠨ ᠬᠦᠷᠡᠩ ᠦᠨᠡᠭᠡ ᠵᠠᠯᠬᠠᠭᠤ ᠨᠣᠬᠠᠢ᠎ᠶᠢᠨ ᠳᠡᠭᠡᠭᠦᠷ ᠦᠰᠦᠷᠦᠨ ᠭᠠᠷᠪᠠ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠨᠢ ᠡᠪᠦᠭᠡᠨ ᠮᠣᠳᠤᠨ᠎ᠤ ᠰᠡᠭᠦᠳᠡᠷ᠎ᠲᠦ ᠲᠦᠷ ᠠᠮᠠᠷᠠᠵᠤ᠂ ᠭᠡᠷ᠎ᠲᠦ᠎ᠪᠡᠨ ᠬᠠᠷᠢᠬᠤ ᠵᠠᠮ᠎ᠢᠶᠠᠨ ᠪᠣᠳᠣᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Control ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠬᠣᠶᠠᠷ ᠤᠳᠠᠭ᠎ᠠ ᠳᠠᠷᠤᠬᠤ"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Alt ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠬᠣᠶᠠᠷ ᠤᠳᠠᠭ᠎ᠠ ᠳᠠᠷᠤᠬᠤ"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "ᠶᠠᠷᠢᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "ᠬᠤᠷᠳᠤᠨ"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "ᠲᠡᠩᠴᠡᠭᠦᠷᠢᠲᠡᠢ"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "ᠣᠨᠣᠪᠴᠢᠲᠠᠢ"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠡᠯᠡᠭᠰᠡᠨ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠡᠯᠡᠭᠰᠡᠨ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠬᠤ ᠪᠥᠭᠥᠳ ᠬᠠᠮᠢᠭ᠎ᠠ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠳᠤ ᠮᠢᠺᠷᠣᠹᠣᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠲᠠᠨᠢᠬᠤ"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "ᠶᠠᠷᠢᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠧᠺᠰᠲ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "ᠲᠤᠰ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠳᠠᠩᠰᠠ᠎ᠲᠠᠢ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠠᠩᠭᠠᠯᠲᠠᠲᠠᠢ ᠬᠤᠷᠳᠤᠨ ᠪᠣᠯ ᠶᠠᠷᠢᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ᠂ ᠦᠭᠡᠢ ᠪᠣᠯ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠧᠺᠰᠲ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "《ᠬᠤᠷᠳᠤᠨ》 ᠨᠢ ᠵᠥᠪᠬᠡᠨ ᠠᠩᠭᠯᠢ᠂ ᠭᠧᠷᠮᠠᠨ᠂ ᠢᠰᠫᠠᠨᠢ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠪᠤᠰᠤᠳ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠶᠡᠷᠦ᠎ᠳᠦ 《ᠣᠨᠣᠪᠴᠢᠲᠠᠢ》᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "《ᠣᠨᠣᠪᠴᠢᠲᠠᠢ》᠎ᠳᠤ ᠬᠤᠷᠳᠤᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠣᠣᠷ᠎ᠠ᠎ᠠᠴᠠ ᠨᠢᠭᠡ᠎ᠶᠢ᠎ᠨᠢ ᠪᠠᠭᠤᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠲᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ ᠦᠭᠡ᠎ᠶᠢᠨ ᠳᠣᠣᠷ᠎ᠠ ᠵᠢᠷᠤᠨ᠎ᠠ"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠯᠡ ᠨᠡᠮᠡᠲᠡᠯ᠎ᠡ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠡᠯᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "ᠬᠡᠯᠡ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (Beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋ ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠪᠠ ᠴᠠᠭ"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠬᠤ…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠴᠠᠭ"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "ᠭᠠᠵᠠᠷ ᠣᠷᠣᠨ᠎ᠢ ᠳᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 ᠴᠠᠭ"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 ᠴᠠᠭ"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠵᠢᠷᠭᠤᠭᠠᠨ"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "BYO/OS ᠪᠠ ᠲᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠭᠠᠳᠠᠭ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠬᠠᠮᠢᠶᠠᠷᠠᠨ᠎ᠠ᠃ ᠳᠠᠷᠤᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠲᠡᠢ ᠠᠳᠠᠯᠢ ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠪᠦᠷᠢᠨ ᠪᠤᠰᠤ ᠪᠥᠭᠥᠳ ᠡᠨᠡ ᠬᠡᠯᠡ᠎ᠶᠢ ᠤᠩᠰᠢᠳᠠᠭ ᠬᠦᠮᠦᠨ ᠬᠢᠨᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠪᠤᠰᠤᠳ ᠪᠦᠬᠦᠨ᠎ᠢ ᠡᠨᠡ ᠬᠡᠯᠡ᠎ᠪᠡᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ ᠮᠡᠲᠦ ᠳᠡᠭᠡᠷ᠎ᠡ᠎ᠡᠴᠡ ᠳᠣᠣᠭᠰᠢ ᠪᠢᠴᠢᠳᠡᠭ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠃ ᠵᠠᠷᠢᠮ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠡᠭᠦᠨ᠎ᠳᠦ ᠪᠡᠯᠡᠨ ᠪᠤᠰᠤ"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "ᠬᠡᠯᠡ᠎ᠶᠢ ᠳᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠤᠳᠠᠭ᠎ᠠ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠦᠴᠦᠨ᠎ᠲᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "ᠡᠳᠦᠷ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "ᠰᠠᠷ᠎ᠠ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "°C"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "°F"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "ᠮᠧᠲ᠋ᠷ᠎ᠦᠨ"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "ᠠᠮᠧᠷᠢᠺᠠ"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "ᠠᠩᠭᠯᠢ ᠤᠯᠤᠰ"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠡᠬᠢ ᠫᠷᠢᠨᠲ᠋ᠧᠷ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "ᠪᠡᠯᠡᠳᠬᠡᠭᠰᠡᠨ"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠂ ᠢᠯᠡᠭᠡᠭᠴᠢ᠄ {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "ᠮᠢᠨᠦ ᠳᠠᠩᠰᠠ"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "ᠵᠢᠷᠤᠭ ᠰᠣᠯᠢᠬᠤ…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "ᠪᠦᠲᠦᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠪᠠ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPN ᠹᠠᠢᠯ"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "ᠣᠷᠴᠢᠨ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "ᠪᠤᠰᠤᠳ"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme} – ᠡᠨᠡ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠦᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠵᠠᠷᠢᠮ ᠬᠡᠰᠡᠭ ᠪᠤᠷᠤᠭᠤ ᠪᠣᠯᠬᠣᠷ ᠲᠣᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠨᠢᠭᠤᠨ᠎ᠠ"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "《{name}》 ᠳᠣᠲᠣᠷ᠎ᠠ"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠦᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "ᠶᠠᠫᠣᠨ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "ᠪᠦᠲᠦᠨ ᠥᠷᠭᠡᠨ᠎ᠲᠡᠢ ᠵᠠᠢ"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "ᠶᠠᠫᠣᠨ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠃ ᠡᠩ᠎ᠦᠨ ᠵᠠᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ Shift᠎ᠢ ᠳᠠᠷᠤᠵᠤ ᠪᠠᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Shift᠎ᠢᠶᠡᠷ ᠠᠩᠭᠯᠢ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "ᠬᠢᠲᠠᠳ᠎ᠢᠶᠠᠷ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠵᠥᠪᠬᠡᠨ Shift᠎ᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "ᠬᠢᠲᠠᠳ ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr ",.?᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ，。？"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "ᠣᠢᠷᠠᠯᠴᠠᠭ᠎ᠠ Pinyin"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "z ᠪᠠ zh᠂ n ᠪᠠ ng ᠮᠡᠲᠦ ᠲᠥᠰᠲᠡᠢ ᠠᠪᠢᠶ᠎ᠠ᠎ᠶᠢ ᠠᠳᠠᠯᠢ ᠭᠡᠵᠦ ᠦᠵᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠡᠮᠦᠨ᠎ᠡ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡ᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠤᠨ᠎ᠠ"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Space ᠡᠮᠦᠨᠡᠬᠢ ᠬᠡᠯᠡᠨ᠎ᠳᠦ᠂ ⌃⌥Space ᠳᠠᠷᠠᠭᠠᠬᠢ ᠬᠡᠯᠡᠨ᠎ᠳᠦ ᠰᠣᠯᠢᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "ᠶᠠᠫᠣᠨ ᠪᠠ ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠬᠡᠯᠡ᠎ᠪᠡᠷ ᠪᠢᠴᠢᠬᠦ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠄ {languages}"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "ᠲᠧᠺᠰᠲ ᠵᠢᠭᠳᠦᠷᠡᠬᠦᠯᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠰᠡᠭᠦᠳᠡᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨᠲᠡᠢ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "ᠬᠠᠷᠢᠴᠠᠯ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "ᠪᠠᠭᠠᠰᠬᠠᠭᠰᠠᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "ᠰᠡᠭᠰᠢᠷᠡᠵᠤ ᠣᠯᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ᠎ᠦ ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "ᠴᠣᠩᠬᠣ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "ᠶᠡᠬᠡᠴᠢᠯᠡᠬᠦ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Dock᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠶᠠᠩᠵᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Dock᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠠᠷᠤ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠭᠤᠯᠬᠤ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "ᠪᠠᠭᠴᠠᠯᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠡᠬᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠰᠡᠳᠦᠪ"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠰᠣᠯᠢᠬᠤ ᠵᠠᠪᠰᠠᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "ᠪᠤᠲᠠᠷᠬᠠᠢ ᠲᠣᠭ᠎ᠠ᠎ᠪᠠᠷ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "ᠫᠢᠺᠰᠧᠯ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "ᠥᠨᠳᠥᠷ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨᠲᠦ ᠬᠡᠪᠴᠢᠶ᠎ᠡ (HDR)"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Dock᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Dock᠎ᠤᠨ ᠠᠷᠤ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠪᠦᠯᠦᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠤᠷᠢᠳᠴᠢᠯᠠᠵᠤ ᠦᠵᠡᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Dock ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠤᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "ᠲᠡᠮᠳᠡᠭ᠎ᠦᠨ ᠥᠩᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "ᠴᠠᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "ᠪᠣᠰᠣᠭ᠎ᠠ ᠪᠠᠢᠷᠢᠯᠠᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "ᠣᠬᠣᠷ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠨᠢᠭᠡᠴᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "ᠬᠡᠮᠵᠢᠬᠦ ᠨᠢᠭᠡᠴᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠡᠳᠦᠷ"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠲᠤᠩᠭᠠᠯᠠᠭ ᠪᠤᠰᠤ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠡᠮᠳᠡᠭ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠤᠳᠤᠷᠢᠳᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠴᠢᠴᠢᠷᠡᠯᠲᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠤᠨ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠦᠰᠦᠭ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠲᠣᠮᠣ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "ᠴᠡᠭ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠲᠦᠳᠡ ᠠᠷᠭ᠎ᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠵᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋ ᠵᠠᠯᠠᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "ᠦᠭᠡ ᠰᠤᠷᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "ᠬᠠᠰᠤᠭᠰᠠᠨ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ ᠦᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "Emoji ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "ᠬᠡᠯᠡ᠎ᠶᠢ ᠬᠠᠪᠰᠤᠷᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "ᠭᠤᠯᠠᠰᠤᠭᠤᠯᠵᠤ ᠪᠢᠴᠢᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "ᠬᠡᠯᠡᠯᠭᠡ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "ᠣᠶᠤᠨᠲᠤ ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "ᠲᠣᠭᠠᠨ ᠮᠥᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "ᠬᠠᠪᠰᠤᠷᠬᠤ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "ᠰᠤᠮᠤᠲᠤ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "ᠲᠣᠭᠠᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "ᠪᠢᠴᠢᠯᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "9 ᠳᠠᠷᠤᠪᠴᠢ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢᠨ ᠳᠠᠭᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "ᠨᠡᠮᠡᠯᠲᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠨᠡᠮᠡᠯᠲᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "ᠴᠢᠳᠠᠪᠬᠢ᠎ᠶᠢᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "ᠲᠧᠺᠰᠲ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢᠶᠠᠷ ᠰᠢᠯᠵᠢᠬᠦ"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "ᠲᠠᠯᠪᠢᠭᠤᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "ᠲᠠᠯᠪᠢᠭᠤᠷ᠎ᠤᠨ ᠪᠠᠢᠷᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "ᠭᠠᠷ᠎ᠤᠨ ᠳᠣᠬᠢᠶᠠᠨ᠎ᠤ ᠪᠠᠭᠠᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "ᠢᠳᠡᠪᠬᠢᠲᠡᠢ ᠪᠤᠯᠤᠩ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠡᠯᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠠᠨᠢᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "ᠠᠪᠢᠶᠠᠨ᠎ᠤ ᠣᠷᠣᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "ᠤᠩᠰᠢᠬᠤ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "ᠤᠩᠰᠢᠯᠲᠠ᠎ᠶᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ᠎ᠪᠡᠨ ᠬᠠᠢᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "ᠬᠡᠯᠬᠢᠶᠡᠰᠦ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠴᠠᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠦᠭᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠤᠨᠲᠠᠷᠠᠬᠤ ᠴᠠᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "ᠤᠨᠲᠠᠬᠤ ᠴᠠᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠬᠤ ᠴᠠᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "ᠤᠨᠲᠠᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ ᠴᠠᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ᠎ᠤᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ᠎ᠳᠡᠬᠢ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "ᠬᠥᠪᠥᠮᠡᠯ ᠪᠠᠭᠠᠰᠬᠠᠭᠰᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠰᠡᠭᠦᠳᠡᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠠᠭᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠮᠢᠨᠦ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "ᠪᠦᠲᠦᠨ ᠥᠷᠭᠡᠨ᠎ᠲᠡᠢ ᠵᠠᠢ"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Shift᠎ᠢᠶᠡᠷ ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "ᠬᠢᠲᠠᠳ ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "ᠰᠤᠷᠤᠯᠴᠠᠬᠤ"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "ᠬᠠᠩᠭᠠᠭᠴᠢ"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "ᠪᠣᠳᠣᠬᠤ ᠲᠦᠪᠰᠢᠨ"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN ᠺᠣᠳ᠋"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4–16 ᠣᠷᠣᠨᠲᠠᠢ ᠲᠣᠭ᠎ᠠ"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "ᠬᠡᠭᠡ"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "PIN᠎ᠡᠴᠡ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ USB᠎ᠢᠶᠡᠷ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ YubiKey"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "ᠨᠢᠭᠤᠷ ᠲᠠᠨᠢᠬᠤ"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "PIN᠎ᠡᠴᠡ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠪᠠᠭ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠰᠠᠢᠨ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠴᠤ ᠬᠠᠩᠭᠠᠯᠲᠠᠲᠠᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠮᠥᠨ ᠶᠡᠷᠦ᠎ᠳᠦ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠪᠥᠭᠥᠳ ᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠠᠯᠢ ᠨᠢᠭᠡ᠎ᠶᠢ ᠨᠡᠮᠡᠬᠦ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ 5 ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ ᠠᠷᠭ᠎ᠠ"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "ᠺᠠᠮᠧᠷ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "ᠴᠠᠭ ᠲᠤᠲᠤᠮ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "ᠡᠳᠦᠷ ᠪᠦᠷᠢ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "ᠭᠠᠷᠠᠭ ᠪᠦᠷᠢ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "ᠭᠠᠷ᠎ᠢᠶᠠᠷ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "byo-wallpapers ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠪᠣᠯᠬᠣᠷ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠡᠬᠢ ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "ᠰᠡᠳᠦᠪ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "ᠡᠨᠡ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠳᠠᠷᠤᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠡᠬᠢ᠄ {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "ᠡᠨᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠳᠦ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠪᠣᠯᠭᠠᠬᠤ ᠵᠢᠷᠤᠭ᠎ᠢᠶᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠬᠤ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "ᠵᠢᠷᠤᠭ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠢᠷᠡᠨ᠎ᠡ᠃ ᠲᠡᠷᠡ᠎ᠨᠢ ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠄ {server}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠯᠲᠠ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "ᠵᠢᠷᠤᠭ ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ᠎ᠲᠤ ᠭᠦᠨ ᠥᠩᠭᠡᠲᠦ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ ᠪᠦᠷᠢ᠎ᠳᠦ ᠥᠭᠡᠷ᠎ᠡ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠢᠷᠤᠭ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠴᠣᠩᠬᠣ"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠴᠣᠩᠬᠣ"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠭᠡᠭᠰᠢ ᠭᠤᠯᠭᠤᠪᠠᠯ ᠪᠦᠬᠦ ᠴᠣᠩᠬᠣ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠂ ᠬᠠᠵᠠᠭᠤ ᠲᠠᠯ᠎ᠠ᠎ᠪᠠᠷ ᠭᠤᠯᠭᠤᠪᠠᠯ ᠠᠵᠢᠯ᠎ᠤᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠰᠣᠯᠢᠭᠳᠠᠨ᠎ᠠ"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠪᠤᠯᠤᠩ᠎ᠳᠤ ᠬᠦᠷᠭᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠶᠠᠭᠤ ᠪᠣᠯᠬᠤ"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "ᠶᠠᠭᠤᠮ᠎ᠠ᠎ᠶᠢ ᠲᠠᠯᠪᠢᠭᠤᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠦᠷ ᠲᠠᠯᠪᠢᠵᠤ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠴᠢᠷᠵᠦ ᠠᠪᠬᠤ"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ᠂ ᠡᠰᠡᠪᠡᠯ ᠴᠢᠷᠵᠦ ᠪᠤᠢ ᠶᠠᠭᠤᠮ᠎ᠠ᠎ᠶᠢ ᠰᠡᠭᠰᠢᠷᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "ᠵᠠᠬ᠎ᠠ᠎ᠳᠤ ᠴᠢᠷᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "ᠴᠢᠷᠬᠦ ᠪᠦᠷᠢ᠎ᠳᠦ"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "ᠬᠠᠮᠤᠭ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "ᠪᠠᠭ᠎ᠠ"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "ᠳᠤᠮᠳᠠ"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "ᠥᠨᠳᠥᠷ"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "ᠬᠠᠮᠤᠭ ᠥᠨᠳᠥᠷ"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠠᠭᠪᠤᠷ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ Ollama (ollama.com) ᠪᠤᠶᠤ LM Studio (lmstudio.ai) ᠵᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "ᠲᠧᠺᠰᠲ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠲᠦᠳᠡ ᠲᠣᠪᠶᠣᠭ᠎ᠠᠴᠠ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠢᠨᠠᠨ ᠵᠠᠰᠠᠬᠤ᠂ ᠳᠠᠬᠢᠨ ᠪᠢᠴᠢᠬᠦ᠂ ᠬᠤᠷᠢᠶᠠᠩᠭᠤᠢᠯᠠᠬᠤ᠂ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "OpenAI API᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ API ᠪᠦᠬᠦᠢ ᠶᠠᠮᠠᠷᠪᠠ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "ᠵᠠᠭᠪᠤᠷ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "ᠡᠨᠡ ᠬᠠᠩᠭᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠵᠠᠭᠪᠤᠷ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠥᠭᠳᠡᠭ ᠦᠭᠡᠢ"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "ᠵᠠᠭᠪᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠤᠷᠢᠳᠠᠪᠠᠷ ᠡᠨᠡ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠳᠤ ᠲᠧᠺᠰᠲ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "ᠥᠨᠳᠥᠷ ᠵᠡᠷᠭᠡ ᠨᠢ ᠢᠯᠡᠭᠦᠦ ᠤᠳᠠᠭᠠᠨ ᠪᠥᠭᠥᠭᠡᠳ ᠣᠬᠣᠷ ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠨᠡᠩ ᠰᠠᠢᠨ ᠪᠠᠢᠬᠤ ᠨᠢ ᠴᠥᠭᠡᠨ"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "ᠬᠠᠮᠤᠭ ᠳᠣᠣᠷ᠎ᠠ"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠧᠺᠰᠲ᠎ᠢ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "ᠲᠧᠺᠰᠲ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"

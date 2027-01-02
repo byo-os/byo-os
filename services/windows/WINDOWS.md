@@ -59,6 +59,7 @@ the same batch. So the frame never has another size than what is in it.
 ```
 
 - Without `width` and `height`, the size is up to the app.
+- `direction` is `rtl` or `vertical` if the interface is laid out for such a language, as `appearance` says. It comes again if that changes.
 - `max-width` and `max-height` are how large it can be to fit on the screen. A new window
   that is larger is asked to be smaller.
 - `x` and `y` are where its content is on the screen.
@@ -359,6 +360,9 @@ and `.close`.
 [keys](#keys), with the menu Window, or by dragging it to an edge or a corner of the screen, which
 shows what it will fill. Close to the middle of the top edge, there is a picker with layouts to drop
 it on.
+
+`.switch-next`, `.switch-previous`, `.switch-done` and `.switch-cancel` to `windows:manager` are the window switcher for those without a key to hold, such as
+[controllers](../controllers/CONTROLLERS.md#without-a-game).
 
 `.move` and `.resize` follow the pointer until its button is released, so they are for apps
 that draw their own title bar: send them when it is pressed.

@@ -1,0 +1,1051 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can’t be checked on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠢᠯᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/devices/src/main.rs
+msgid "there can’t be any connections: {error}"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠡᠵᠡᠨ ᠪᠣᠯᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ sudo᠎ᠲᠠᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠄ {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠡᠢᠮᠦ ID ᠪᠤᠶᠤ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠡᠳ ᠬᠡᠳᠦᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ID᠎ᠢ ᠨᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠪᠡᠷ ᠪᠢᠰᠢ᠂ ᠬᠠᠷᠢᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠥᠪᠡᠷ᠎ᠦᠨ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠴᠤ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠭᠠᠷᠪᠠ᠃"
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠦᠲᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠦᠲᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠡᠢᠮᠦ ID ᠪᠤᠶᠤ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠡᠳ ᠬᠡᠳᠦᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "ᠡᠢᠮᠦ ᠡᠭᠦᠷᠭᠡ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ID ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 ᠳᠣᠲᠣᠷ᠎ᠠ ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠥᠭᠡᠷ᠎ᠡ ᠵᠦᠢᠯ ᠬᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "ᠬᠡᠨ ᠴᠤ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠭᠡᠵᠦ ᠮᠡᠳᠡᠭᠦᠯᠦᠭᠰᠡᠨ᠃"
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "ᠪᠦᠲᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠳᠦ byo-devices ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠵᠥᠪᠬᠡᠨ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠭᠰᠡᠨ᠃ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠭᠠᠪᠠ"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠨᠢ ᠬᠠᠭᠤᠴᠢᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠲᠦ ᠬᠠᠷᠢᠶᠠᠯᠠᠭᠳᠠᠵᠤ ᠪᠠᠢᠭᠰᠠᠨ᠃ ᠰᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠶᠢ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "ᠡᠨᠡ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠰᠠᠨ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "ᠲᠠ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡ ᠨᠢᠭᠡ᠎ᠪᠡᠷ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠦᠷᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "ᠲᠠ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠪᠠ"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "《{name}》 ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠬᠤ᠎ᠳᠤ ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠤᠲᠠᠰᠤᠳᠠᠭᠠᠷᠠᠢ᠃ ᠦᠨᠡᠭᠡᠷ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠮᠥᠨ ᠪᠣᠯ᠂ ᠲᠡᠭᠦᠨ᠎ᠦ ᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "《{name}》 ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ ᠪᠣᠯᠪᠠ"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠶᠠᠭᠤᠮ᠎ᠠ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠣᠷᠣᠯᠳᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠤᠭᠠᠳ᠂ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠠᠳᠠᠯᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠪᠠ"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠶᠠᠭᠤᠮ᠎ᠠ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃ ᠳᠠᠩᠰᠠ ᠨᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠲᠠᠢ ᠪᠠᠢᠭᠰᠠᠨ ᠪᠣᠯ ᠰᠢᠨ᠎ᠡ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ᠂ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠰᠠᠨ"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠵᠦ᠂ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠪᠡᠯ᠂ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠷᠤᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠵᠦ᠂ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠪᠡᠯ᠂ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+msgstr[1] "ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠵᠦ᠂ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠪᠡᠯ᠂ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ ᠳᠠᠩᠰᠠ ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠦᠮᠦᠨ ᠡᠨᠳᠡ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "《{name}》 ᠳᠠᠩᠰᠠ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠪᠡ"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠃"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠃ ᠲᠠᠨ᠎ᠤ ᠶᠠᠮᠠᠷ ᠴᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ᠂ ᠲᠡᠷᠡ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+msgstr[1] "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠃ ᠲᠠᠨ᠎ᠤ ᠶᠠᠮᠠᠷ ᠴᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ᠂ ᠲᠡᠷᠡ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ ᠳᠠᠩᠰᠠ ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠰᠠᠨ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠡᠴᠡ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠢᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "ᠲᠠ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ᠎ᠪᠡᠨ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ᠎ᠲᠡᠢ ᠪᠠᠢᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠪᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "ᠳᠠᠩᠰᠠ ᠣᠳᠣ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠪᠣᠯᠪᠠ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "ᠬᠡᠨ ᠨᠢᠭᠡᠨ"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "《{by}》 ᠲᠠᠨ᠎ᠤ 《{name}》 ᠳᠣᠲᠣᠷᠠᠬᠢ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "《{by}》 ᠲᠠᠨ᠎ᠢ 《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠤᠷᠢᠪᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠡᠰᠡᠪᠡᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ᠎ᠪᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "ᠲᠠ 《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠪᠠᠢᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠪᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "ᠬᠡᠦᠬᠡᠳ"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{about}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{about}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠣᠷᠣᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠭᠤᠶᠤᠪᠠ"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠡᠰᠡᠪᠡᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ᠎ᠪᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠭᠤᠶᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡ᠄ 《{what}》"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠭᠤᠶᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠄ 《{what}》"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "ᠣᠳᠣ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "ᠲᠠ ᠬᠣᠶᠠᠷ᠎ᠤᠨ ᠬᠠᠮᠲᠤ ᠪᠠᠢᠬᠤ ᠪᠦᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ᠎ᠪᠡᠷ ᠣᠷᠣᠯᠴᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "ᠲᠡᠷᠡ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠢ ᠬᠡᠨ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠵᠤ᠂ ᠶᠠᠮᠠᠷ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠣᠷᠣᠯᠴᠠᠵᠤ ᠪᠤᠶᠤ ᠭᠠᠷᠴᠤ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ᠃ ᠲᠡᠳᠡ ᠮᠥᠨ ᠲᠠᠨ᠎ᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠬᠤ᠎ᠳᠤ ᠲᠤᠰᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#. The button to become a member of a group
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "ᠣᠷᠣᠯᠴᠠᠬᠤ"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "《{person}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "《{person}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠦᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠤᠷᠢᠬᠤ᠂ ᠬᠠᠰᠤᠬᠤ ᠪᠠ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠨᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "《{person}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠨᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠡᠷᠬᠡ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "《{person}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠦ ᠡᠭᠦᠷᠭᠡ ᠥᠭᠭᠦᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "《{person}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ ᠥᠭᠭᠦᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠬᠡᠨ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠵᠤ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ᠃ ᠲᠡᠳᠡ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "《{person}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ ᠪᠦᠯᠦᠭ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "《{name}》 ᠣᠳᠣ ᠲᠤᠰᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠭᠤᠶᠤᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠲᠠᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "ᠭᠤᠶᠤᠴᠢᠯᠠᠯ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠡᠰᠡᠪᠡᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ᠎ᠪᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "ᠲᠠ ᠣᠳᠣ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠡᠷᠬᠡ ᠠᠪᠤᠭᠰᠠᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠡᠷᠬᠡ᠎ᠶᠢ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "ᠪᠠᠢᠳᠠᠯ᠎ᠢ ᠦᠵᠡᠭᠰᠡᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠦᠵᠡᠭᠰᠡᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "《{about}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ"
+
+#. What a person has done: restarted the device
+#: services/devices/src/service/manage.rs
+msgctxt "done"
+msgid "Restarted"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "《{text}》 ᠭᠡᠬᠦ ᠵᠠᠷᠯᠢᠭ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "《{text}》 ᠳᠠᠷᠤᠭᠰᠠᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "《{team}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?} team {《{name}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?} other {《{name}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "ᠲᠠ ᠣᠳᠣ ᠲᠠᠨᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "ᠲᠡᠳᠡ ᠡᠨᠳᠡ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠡᠷᠬᠡ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "ᠡᠨᠳᠡ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠲᠡᠳᠡ ᠡᠭᠦᠨ᠎ᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ᠂ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠨᠢ ᠤᠩᠰᠢᠬᠤ ᠪᠠ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠡᠷᠬᠡ᠎ᠲᠡᠢ᠃ Script ᠨᠢ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠪᠠᠢᠳᠠᠯ᠎ᠢ ᠨᠢ ᠦᠵᠡᠵᠦ᠂ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "ᠡᠨᠳᠡ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠲᠡᠳᠡ ᠡᠭᠦᠨ᠎ᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠬᠤ᠂ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠨᠢ ᠤᠩᠰᠢᠬᠤ ᠪᠠ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠡᠷᠬᠡ᠎ᠲᠡᠢ᠃"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?} team {《{name}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?} other {《{name}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠄ 《{name}》᠃ ᠡᠭᠦᠨ᠎ᠢ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 > 《ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠪᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ》 ᠳᠣᠲᠣᠷ᠎ᠠ ᠳᠠᠭᠤᠰᠬᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠤᠤ?"
+msgstr[1] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "ᠲᠡᠷᠡ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠳᠦ ᠬᠡᠨ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠰᠠᠨ᠎ᠢ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠨᠳᠡ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠶᠠᠭᠤᠮ᠎ᠠ ᠬᠠᠰᠤᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠰᠠᠨ ᠲᠤᠬᠠᠢ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠶᠠᠭᠤᠮ᠎ᠠ ᠬᠠᠰᠤᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠰᠢᠨ᠎ᠡ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠡᠳ᠂ ᠬᠠᠭᠤᠴᠢᠨ᠎ᠢ ᠨᠢ ᠦᠯᠡᠳᠡᠭᠡᠪᠡ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠳᠤ ᠶᠠᠭᠤᠮ᠎ᠠ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠬᠢᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠎ᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠬᠠᠷᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "《{name}》 ᠡᠨᠳᠡ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "《{name}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠨᠢᠭᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "《{name}》 ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠎ᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "《{name}》 ᠡᠨᠳᠡ ᠶᠠᠭᠤᠮ᠎ᠠ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "《{name}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠲᠠᠢ ᠬᠠᠮᠲᠤ ᠨᠢᠭᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠬᠠᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "《{name}》 ᠡᠨᠳᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠳᠤ ᠵᠠᠩᠭᠢ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "《{name}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "ᠡᠨᠡ ᠠᠰᠠᠭᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠪᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠡ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠄ 《{device}》᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠨᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢᠨ ᠲᠥᠯᠥᠪᠦᠷᠢ ᠠᠪᠴᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨᠢᠬᠤ ᠬᠦᠮᠦᠨ ᠪᠣᠯ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠳᠠᠯᠢ ᠲᠣᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠪᠠᠯ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠪᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠲᠠ ᠪᠠᠰᠠ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠥᠭᠡᠷ᠎ᠡ᠎ᠶᠢ ᠨᠢ ᠠᠯᠤᠰ᠎ᠠᠴᠠ ᠡᠵᠡᠮᠳᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠪᠦᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ 《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠨᠡᠮᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠳᠠᠯᠢ ᠲᠣᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠶᠣᠰᠤᠲᠠᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠳᠠᠯᠢ ᠲᠣᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠶᠣᠰᠤᠲᠠᠢ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠠᠳᠠᠯᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠠᠳᠠᠯᠢ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠪᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠲᠠᠨ᠎ᠤ ᠬᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠳᠦ ᠪᠢᠴᠢᠨ᠎ᠡ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "ᠲᠠ ᠬᠣᠶᠠᠷ᠎ᠤᠨ ᠨᠢᠭᠡ ᠨᠢ ᠳᠠᠭᠤᠰᠬᠠᠬᠤ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠠ ᠲᠡᠭᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠮᠥᠨ ᠡᠵᠡᠮᠳᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "《{name}》 ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠬᠢᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠶᠡᠷᠦ ᠨᠢ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠳᠡᠷᠭᠡᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠬᠦᠮᠦᠨ᠎ᠦ ᠳᠠᠷᠤᠵᠤ ᠪᠣᠯᠬᠤ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠷᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠬᠠᠷᠢᠨ ᠬᠡᠨ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠣᠷᠣᠵᠤ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠤᠳᠠᠭ᠎ᠠ"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "ᠡᠨᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠳᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "《{name}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "ᠡᠨᠳᠡ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠲᠡᠭᠦᠨ᠎ᠦ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠬᠤ᠂ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠨᠢ ᠤᠩᠰᠢᠬᠤ ᠪᠠ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠡᠷᠬᠡ᠎ᠲᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "ᠡᠨᠳᠡ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠲᠡᠳᠡ ᠡᠭᠦᠨ᠎ᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠬᠤ᠂ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠨᠢ ᠤᠩᠰᠢᠬᠤ ᠪᠠ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠡᠷᠬᠡ᠎ᠲᠡᠢ᠃ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "《{device}》 ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠮᠥᠨ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠡᠨᠳᠡ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠣᠯᠵᠤ ᠠᠪᠤᠭᠰᠠᠨ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠣᠷᠣᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠠ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠠᠬᠢᠨ ᠬᠠᠷᠢᠯᠴᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "{name} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠳᠠᠩᠰᠠ᠎ᠶᠢ 《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠶᠠᠭᠤᠮ᠎ᠠ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠣᠯ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠣᠷᠣᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠪᠢ ᠪᠢᠰᠢ"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "ᠲᠠ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠪᠠᠢᠭᠰᠠᠨ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠣᠯ ᠪᠦᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ 《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠳᠣ ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠂ ᠬᠠᠷᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠪᠦᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ 《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠂ ᠬᠠᠷᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠪᠦᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+msgstr[1] "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ 《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ {count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠂ ᠬᠠᠷᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠪᠦᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ 《{there}》 ᠳᠡᠭᠡᠷᠡᠬᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠣᠯᠭᠠᠨ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠳᠡᠬᠦ᠎ᠪᠡᠷ ᠳᠠᠷᠤᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠳᠠᠨ᠎ᠠ᠃ ᠲᠠ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠶᠠᠭᠤᠮ᠎ᠠ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. The verb, such as on a button
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠣᠯᠤᠭᠰᠠᠨ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "ᠣᠯᠳᠠᠭᠰᠠᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠭᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠲᠡᠳᠡᠭᠡᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ᠎ᠪᠠᠨ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠳᠠᠬᠢᠨ ᠶᠠᠭᠤᠮ᠎ᠠ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃ ᠲᠡᠨᠳᠡ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠬᠤ᠎ᠳᠤ ᠲᠤᠰᠠᠯᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠶᠤ ᠲᠠᠨ᠎ᠤ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠠᠮᠲᠤ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠣᠷᠣᠵᠤ ᠴᠢᠳᠠᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠬᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠶᠠᠮᠠᠷ ᠴᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ᠂ ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠮᠡᠳᠡᠬᠦ ᠪᠦᠭᠡᠳ ᠲᠠᠨ᠎ᠤ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠣᠷᠣᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "ᠳᠠᠩᠰᠠ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ᠂ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠣᠷᠣᠭᠰᠠᠨ ᠬᠦᠮᠦᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠨᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠᠯ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "ᠳᠠᠩᠰᠠ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠢᠯᠡᠭᠦᠦ ᠣᠬᠣᠷ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠨᠢ ᠵᠥᠪᠬᠡᠨ ᠣᠳᠣᠬᠠᠨ᠎ᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠮᠥᠨ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠰᠣᠩᠭᠣᠬᠤ ᠤᠤ?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠠᠯᠤᠰ᠎ᠠᠴᠠ ᠡᠵᠡᠮᠳᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "ᠬᠣᠶᠠᠷ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠠᠳᠠᠯᠢ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "ᠢᠯᠡᠭᠡᠭᠴᠢ᠄ 《{from}》"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠃ {from} ᠳᠠᠭᠤᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠭᠡᠵᠦ ᠮᠡᠳᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠪᠤᠷᠤᠭᠤ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ ᠨᠢ 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠢᠷᠡᠭᠰᠡᠨ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "《{name}》 ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠨᠡᠮᠡᠭᠳᠡᠪᠡ"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠰᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠭᠡᠵᠦ ᠮᠡᠳᠡᠭᠦᠯᠪᠡ"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ᠎ᠠᠴᠠ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠠ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠯᠴᠠᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠭᠤᠴᠢᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠬᠡᠷᠡᠭᠯᠡᠪᠡ"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "ᠲᠡᠷᠡ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠰᠣᠯᠤᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠡᠭᠦᠨ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠣᠯᠵᠤ ᠠᠪᠤᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠶᠠᠭᠤᠮ᠎ᠠ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "{name} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "{name} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠬᠢᠭᠰᠡᠨ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠨᠢ ᠠᠰᠠᠭᠤᠭᠠᠳ᠂ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ᠡᠳᠦᠷ"
+msgstr[1] "{count} ᠡᠳᠦᠷ"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "{left} ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ {old} ᠪᠠᠢᠭᠰᠠᠨ ᠨᠢ {new} ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "ᠣᠳᠣ {count} ᠡᠳᠦᠷ ᠪᠠᠢᠨ᠎ᠠ᠃"
+msgstr[1] "ᠣᠳᠣ {count} ᠡᠳᠦᠷ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠠᠭᠤᠴᠢᠨ᠎ᠢᠶᠠᠷ ᠨᠢ ᠪᠣᠯᠭᠠᠭᠠᠳ᠂ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "《{name}》 ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠲᠠᠨ᠎ᠤ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠪᠡ"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "《{app}》 ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠬᠢᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠄ {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠄ {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ᠄ {free} / {total}"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ᠴᠠᠭ"
+msgstr[1] "{count} ᠴᠠᠭ"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} ᠮᠢᠨᠦ᠋ᠲ"
+msgstr[1] "{count} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "ᠨᠢᠭᠡ ᠮᠢᠨᠦ᠋ᠲ᠎ᠡᠴᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ᠎ᠠᠴᠠ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"

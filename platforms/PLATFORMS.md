@@ -124,6 +124,12 @@ needs = ["own-files"]
 
 Which apps there are on a platform follows from that: iOS has no `other-programs`, so there is no Task Manager. Nobody keeps a list. See [`tool/APPS.md`](tool/APPS.md).
 
+## Languages
+
+Apps are in the languages that people have chosen in the settings of the system, with its dates and clocks. macOS, iOS and Windows are asked for that, and
+elsewhere, it is in the environment (`byo_kit::language`). To try another one, set `LC_ALL`, such as `LC_ALL=ar_EG.UTF-8`. In Arabic and Hebrew, all is turned
+around, also what the platform draws: the engine says `rtl` for a widget and `is_rtl` for the whole app.
+
 ## Building them
 
 ```sh

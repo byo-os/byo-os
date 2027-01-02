@@ -92,7 +92,7 @@ pub fn window(map: &Map, page: &mut Page) {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
                 split::phone_bar(page, "w", tr!("Character Map"));
-                page.view("side-top", "w-full desktop:h-safe-top shrink-0", |_| ());
+                page.view("side-top", split::ABOVE_ALL, |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "cats", &list);
             };
@@ -280,7 +280,7 @@ fn bar(map: &Map) -> Vec<Part> {
         ];
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
-                val("class", "w-[180px]"),
+                val("class", "w-[180px] grow"),
                 // The arrow down leads to the characters.
                 val("events", "keydown capture"),
             ];
@@ -332,8 +332,10 @@ fn categories(map: &mut Map, page: &mut Page) {
                     let class = "w-5 shrink-0 flex-row items-center justify-center \
                                      pointer-events-none";
                     page.view(&format!("{id}-box"), class, |page| {
-                        let class = "text-sm leading-none text-fg whitespace-nowrap";
-                        page.text(&format!("{id}-glyph"), &category.glyph, class);
+                        let writing = byo_kit::mirror::writing_of(&category.glyph);
+                        let class =
+                            format!("text-sm leading-none text-fg whitespace-nowrap {writing}");
+                        page.text(&format!("{id}-glyph"), &category.glyph, class.trim_end());
                     });
                 });
             });
@@ -415,7 +417,10 @@ fn info_parts(map: &Map) -> Vec<Part> {
         Part::new("view", "picture", |id, page| {
             let class = format!("{CARD} h-[150px] flex-row items-center justify-center");
             page.view(id, &class, |page| {
-                page.text("picture-text", of("shown"), picture_class(details));
+                let shown = of("shown");
+                let class = picture_class(details);
+                let class = format!("{class} {}", byo_kit::mirror::writing_of(shown));
+                page.text("picture-text", shown, class.trim_end());
             });
         }),
         Part::new("view", "names", |id, page| {

@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "הזינו סיסמה"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "לא ניתן להעביר את זה למערכת החדשה"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "הדיסק כבר לא מחובר"
 
@@ -91,6 +95,40 @@ msgstr "הדיסק ״{name}״ השתנה מאז שבחרתם בו. לא נכתב
 msgid "There is no longer enough free space on the disk"
 msgstr "אין יותר מספיק שטח פנוי בדיסק"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "מוגדר"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "אף אחד"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "חשבון מקומי"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "מכשירים אחרים"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "הוספת מכשיר…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "משפחה"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "הוספת בן או בת משפחה…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "החשבון הזה עובר איתכם למערכת המותקנת. אפשר לשנות אותו בהגדרות בכל עת."
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "התקנת {system}"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "ברוכים הבאים אל {system}"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "אזור זמן"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "החשבון שלכם"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "המכשירים שלכם"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "הפעילו מחדש את המחשב כדי להשתמש בה. הוצי
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "אפשר גם להמשיך להתנסות במערכת. שינויים שתבצעו יאבדו בהפעלה מחדש."
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "אפשר להתנסות ב-{system} בלי לשנות דבר במחשב הזה, או להתקין אותה בדיסק. כל מה שתעשו בזמן ההתנסות יאבד בהפעלה מחדש."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "אף אחד לא יוכל לקרוא את הקבצים בלי הסיסמה, גם אם הדיסק יועבר למחשב אחר."
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "אבטחה"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "הצפנת הדיסק"
 
@@ -234,6 +271,15 @@ msgstr "מזינים אותה בכל פעם שהמחשב מופעל. אם תשכ
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "הסיסמה שוב"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs מזהה קבצים פגומים ותומכת בתמונות מצב. ext4 פשוטה יותר וקיימת זמן רב יותר."
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "מערכת קבצים"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "עדיין לא שונה דבר בדיסק."
 msgid "Starting"
 msgstr "בהפעלה"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "בסגנון שלכם"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "בחרו ערכת נושא, צבעים, סמלים ותמונת רקע בהגדרות. חלונות יכולים לעבור ל-Dock או לשורת המשימות."
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "יישומים לכל יום"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "דואר, לוחות שנה, תמונות, מפות, פתקים ועוד רבים אחרים כבר מותקנים."
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "המכשירים שלכם עובדים יחד"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "העתיקו במכשיר אחד והדביקו באחר, שלחו קבצים ושתפו תיקיות עם משפחה וחברים."
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "פרטי מההתחלה"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "שום דבר לא נשלח לשירות מקוון לפני שתסכימו. יישומים אחרים שואלים לפני שהם משתמשים בלוחות השנה, באנשי הקשר או במסך שלכם."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "שמרו על הקבצים שלכם"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "גיבויים מעתיק את הקבצים שלכם לדיסק, לתיקייה או למכשיר אחר, ומציג אותם כפי שהיו קודם."
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "גם יישומים אחרים משתלבים"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "יישומים שנוצרו עבור GNOME ו-KDE מקבלים את אותם צבעים ופקדים כמו שאר שולחן העבודה."
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "לגלות עוד"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "תפריט העזרה של כל יישום מסביר מה הוא יודע לעשות. בעזרה יש גם את דפי המדריך של כל הפקודות."
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "קודם מנסים"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "הכול עובד מהדיסק או מכונן ה-USB. השינויים שתבצעו יאבדו בהפעלה מחדש."
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "התקנת {system} על דיסק"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "השתמשו בדיסק שלם, או רק במקום הפנוי בו לצד מערכת אחרת. שום דבר לא משתנה לפני שתסכימו בסוף."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "ממשיכים לעבוד בינתיים"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "כמה שאלות, ואז המערכת מועתקת בזמן שאתם משתמשים ביישומים אחרים."
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "שלב {step, number} מתוך {count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "לא ניתן להפעיל את המתקין: {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "ההתקנה הסתיימה באופן לא צפוי."
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "ברוכים הבאים"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "סיכום"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "הסיסמאות לא תואמות"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "התקנה"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "לא הותקן דבר, כי לא ניתן היה להכין לכך את חשבון המכשירים שלכם."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "למחוק את ״{name}״ ולהתקין את {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "כל הקבצים והמערכות בדיסק הזה יימחקו. לא ניתן לבטל את הפעולה הזו."
+msgid "You can’t undo this action."
+msgstr "לא ניתן לבטל את הפעולה הזו."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "חשבון"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "לא מוגדר"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "הפעילו את המחשב מדיסק או מכונן USB כדי להתקין את המערכת."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "כל הקבצים והמערכות בדיסק הזה יימחקו. לא ניתן לבטל את הפעולה הזו."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "אפשר להתנסות ב-{system} בלי לשנות דבר במחשב הזה, או להתקין אותה בדיסק. כל מה שתעשו בזמן ההתנסות יאבד בהפעלה מחדש."
+
+#~ msgid "Security"
+#~ msgstr "אבטחה"

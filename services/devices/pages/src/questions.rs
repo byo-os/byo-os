@@ -9,7 +9,7 @@ impl Pages {
         self.question = Some(question);
         // It has to be above the sheet, if there is one.
         let parent = self.parent();
-        let app = self.home.app_id();
+        let app = self.app_id;
         self.page(|page| {
             alert
                 .parent(&parent)

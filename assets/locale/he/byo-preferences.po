@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "ערכת צבעים"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "התאמה אישית…"
@@ -311,6 +312,263 @@ msgid_plural "{count} available"
 msgstr[0] "אחד זמין"
 msgstr[1] "שניים זמינים"
 msgstr[2] "{count} זמינים"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Left stick"
+msgstr "סטיק שמאלי"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "סטיק ימני"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "כפתורי הכיוונים"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "היפוך הסטיק השמאלי"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "היפוך הסטיק הימני"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "בקר"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "כפתור תחתון"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "כפתור ימני"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "כפתור שמאלי"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "כפתור עליון"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "כפתור כתף שמאלי"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "כפתור כתף ימני"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "הדק שמאלי"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "הדק ימני"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "כפתור הסטיק השמאלי"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "כפתור הסטיק הימני"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "כפתור כיוון למעלה"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "כפתור כיוון למטה"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "כפתור כיוון שמאלה"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "כפתור כיוון ימינה"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "חברו בקר בכבל, או בהגדרות ה-Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "אין בקרים"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "שחקן {player} · {charge}, בטעינה"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "שחקן {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "שחקן {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "שימוש"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "עברו בין הפקדים בכפתורי הכיוונים, וגללו בסטיק הימני"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "ניווט בבקרים"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "אישור בכפתור שמשמש בדרך כלל לחזרה"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "החלפה בין אישור לחזרה"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "הזזת המצביע"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "זהה לכפתורי הכיוונים"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "מהירות המצביע"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "מהירות הגלילה"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "רטט"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "כמה צריך להזיז סטיק עד שהוא מגיב"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "אזור מת של הסטיק"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "זהה לבקר"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "כללי"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "תוויות הכפתורים"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "לטלפונים ולמסכי מגע"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "בקר על המסך"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "במשחקים שתומכים בבקרים, אם אף בקר לא מחובר"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "גם מחוץ למשחקים"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "לפי בחירת המשחקים"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "מעוגנת"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "מפוצלת"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "מעל המשחק"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "צפה"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "מיקום"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "אטימות"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "יישומים אחרים"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "למשחקי Linux ו-Windows שלא מכירים את הבקר שעל המסך"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "מקלדת ועכבר"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "ללא פעולה"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "פעולה בתור"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "סטיקים"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "כפתורים"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "לחצו על כפתור כדי לראות איזה כפתור הוא, ובחרו מה הוא עושה. בסיום, לחצו לחיצה ארוכה על Start."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -740,12 +998,6 @@ msgstr "שורת המשימות"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "צלמיות בשולחן העבודה"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "מיקום"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2279,6 +2531,15 @@ msgid "cursor cursors"
 msgstr "סמן סמנים חץ"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "בקרים"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "בקר משחק שלט ג׳ויסטיק גיימפד gamepad joystick controller xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "הדפסה מדפסת תור משימות סורק"
@@ -3071,6 +3332,71 @@ msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape מקלדת על המסך חלונית"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "שלט בקר כפתורי כיוונים חיצים סטיק קונסולה gamepad d-pad stick console"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "בקר שלט כפתורים אישור חזרה איקס עיגול a b cross circle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "בקר עכבר מצביע סמן מיקוד"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "רטט הבקר"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "רטט רעידה משוב מישושי rumble haptics"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "בקר שלט סטיק סחיפה דריפט drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "תוויות כפתורי הבקר"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "אקסבוקס פלייסטיישן נינטנדו xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "בקר על המסך"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "שלט בקר וירטואלי ג׳ויסטיק מגע משחקים virtual gamepad joystick touch"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "מיקום הבקר על המסך"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay floating"
+msgstr "מעוגן מפוצל מעל המשחק docked split overlay צף"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "בקרים ביישומים אחרים"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "מקלדת עכבר wayland x11 wine keyboard mouse"
+
+#: apps/preferences/src/pages.rs
 msgid "Input languages"
 msgstr "שפות קלט"
 
@@ -3282,6 +3608,26 @@ msgstr "12 שעות תבנית שעון am pm לפני הצהריים אחר ה�
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "תרגום לתרגם שפה"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "טקסטים חסרים"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "שפה תרגום חלקי לא מלא חלופה"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "פריסה אנכית (בטא)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "מונגולית עמודות כיוון"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -4127,11 +4473,6 @@ msgid "Dictation key"
 msgstr "מקש הכתבה"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "רטט"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "במכשירים שיכולים לרטוט"
 
@@ -4146,16 +4487,6 @@ msgstr "יד שמאל"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "יד ימין"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "מפוצלת"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "צפה"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4233,10 +4564,6 @@ msgstr "הקלדה עם 9 מקשים"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "כדי לעבור בין מקלדות, לחצו על מקש הגלובוס."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "לטלפונים ולמסכי מגע"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4371,10 +4698,6 @@ msgstr "מקלדת מחשב לעכבר או למסך מגע"
 msgctxt "computer"
 msgid "Desktop"
 msgstr "מחשב שולחני"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "מעוגנת"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5022,6 +5345,14 @@ msgid "Add language"
 msgstr "הוספת שפה"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (בטא)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "אוטומטי ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "תאריך ושעה"
 
@@ -5079,12 +5410,20 @@ msgid "Same as system ({language})"
 msgstr "זהה למערכת ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "השינויים ייכנסו לתוקף בהתחברות הבאה שלכם"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "התרגום אינו מלא ולא נבדק על ידי אנשים שקוראים את השפה. כל השאר מוצג בשפה הזו"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "לשפות שנכתבות מלמעלה למטה, כגון מונגולית. חלק מהיישומים עדיין לא מוכנים לכך"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "לפי השפה"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "השינויים ייכנסו לתוקף בהתחברות הבאה שלכם"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5541,6 +5880,10 @@ msgid "Clock"
 msgstr "שעון"
 
 #: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "פריסה אנכית"
+
+#: apps/preferences/src/undo.rs
 msgid "Short Dates"
 msgstr "תאריכים קצרים"
 
@@ -5568,6 +5911,58 @@ msgstr "היום הראשון בשבוע"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "כרטיסיות"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "מיקום הבקר"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "גודל הבקר"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "אטימות הבקר"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "תוויות הכפתורים"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "אזור מת של הסטיק"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "כפתור האישור"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "ניווט בבקר"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "רטט הבקר"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "מהירות הגלילה"
+
+#: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "סטיק שמאלי"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "מהירות המצביע"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "בקרים ביישומים אחרים"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "כפתורי הבקר"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"
@@ -6125,6 +6520,13 @@ msgstr "טקסט נשלח רק כשאתם בוחרים בכלי כתיבה"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "מורשה לקבל טקסט"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "עברו בין הפקדים בכפתורי הכיוונים או בסטיק השמאלי, וגללו בסטיק הימני"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "מעוגן מפוצל מעל המשחק docked split overlay"
 
 #~ msgid "Power"
 #~ msgstr "חשמל"

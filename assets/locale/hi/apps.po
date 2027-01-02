@@ -1227,8 +1227,8 @@ msgstr "अपने दूसरे डिवाइस का पॉइंट�
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "टचपैड;ट्रैकपैड;माउस;पॉइंटर;कीबोर्ड;रिमोट;कंट्रोल;प्रेज़ेंटेशन;वॉल्यूम;touchpad;mouse;remote"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "टचपैड;ट्रैकपैड;माउस;पॉइंटर;कीबोर्ड;रिमोट;कंट्रोल;प्रेज़ेंटेशन;वॉल्यूम;गेम कंट्रोलर;गेमपैड;touchpad;mouse;remote;gamepad;controller"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "वेब ऐप"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "ऐप के रूप में इंस्टॉल की गई वेबसाइटें चलाता है"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "टचपैड;ट्रैकपैड;माउस;पॉइंटर;कीबोर्ड;रिमोट;कंट्रोल;प्रेज़ेंटेशन;वॉल्यूम;touchpad;mouse;remote"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "प्राथमिकताएँ;खाता;परिवार;लोग;समूह;सिंक;थीम;डार्क;गहरा;हल्का;रंग;कंट्रास्ट;कीबोर्ड;शॉर्टकट;वॉलपेपर;dock;पॉइंटर;नेटवर्क;वाई-फ़ाई;ब्लूटूथ;ध्वनि;बैटरी;स्क्रीनशॉट;settings;wifi;bluetooth;wallpaper"

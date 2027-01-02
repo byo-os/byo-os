@@ -519,6 +519,10 @@ msgstr "טקסט רגיל"
 msgid "Wrap lines"
 msgstr "גלישת שורות"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "כיוון הטקסט"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

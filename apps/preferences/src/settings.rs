@@ -15,7 +15,7 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 190] = [
+const KEYS: [(&str, &str, &str); 205] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -111,6 +111,7 @@ const KEYS: [(&str, &str, &str); 190] = [
     ("panel", "clock-seconds", "false"),
     ("region", "locale", "auto"),
     ("region", "language", "auto"),
+    ("region", "vertical", "auto"),
     ("region", "short-date", "auto"),
     ("region", "numbers", "auto"),
     ("region", "digits", "auto"),
@@ -127,6 +128,20 @@ const KEYS: [(&str, &str, &str); 190] = [
     ("home", "dock-size", "4"),
     // A list of input methods, which the page “Input Sources” changes
     ("input", "sources", "abc"),
+    ("controllers", "show", "auto"),
+    ("controllers", "place", "auto"),
+    ("controllers", "left-stick", "auto"),
+    ("controllers", "size", "1"),
+    ("controllers", "opacity", "1"),
+    ("controllers", "labels", "auto"),
+    ("controllers", "rest", "0.12"),
+    ("controllers", "swap-confirm", "false"),
+    ("controllers", "navigate", "true"),
+    ("controllers", "rumble", "1"),
+    ("controllers", "speed", "1"),
+    ("controllers", "pointer-speed", "1"),
+    ("controllers", "others", "auto"),
+    ("controllers", "changes", ""),
     ("keyboard", "show", "auto"),
     ("keyboard", "layouts", "auto"),
     ("keyboard", "size", "normal"),
@@ -472,6 +487,11 @@ impl Settings {
             self.put(name, new);
             return position(name).is_some() || self.of_themes.contains_key(name);
         }
+        // They are in the same setting as the language, after it.
+        let id = match id {
+            "missing-texts" => "opt-region-language",
+            _ => id,
+        };
         let Some(name) = id.strip_prefix("opt-").filter(|n| position(n).is_some()) else {
             return false;
         };

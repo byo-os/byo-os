@@ -39,15 +39,15 @@ ca-certificates
 
 # What people expect from a computer
 sudo
-bash-completion
+? bash-completion
 locales
 tzdata
-less
-nano
-man-db
-git
-openssh-client
-cups
+? less
+? nano
+? man-db
+? git
+? openssh-client
+? cups
 ? libspa-0.2-bluetooth
 ? power-profiles-daemon
 ? avahi-daemon

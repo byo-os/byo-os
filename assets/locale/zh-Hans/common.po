@@ -723,3 +723,19 @@ msgstr "选项"
 
 msgid "Not Now"
 msgstr "以后再说"
+
+#. Where lines of a text go
+msgid "Text Direction"
+msgstr "文字方向"
+
+#. A text whose lines go from left to right, or from right to left in Arabic
+msgid "Horizontal"
+msgstr "横排"
+
+#. A text whose lines go from top to bottom, and the next one is at the left, as in Japanese books
+msgid "Vertical, Right to Left"
+msgstr "竖排，从右到左"
+
+#. A text whose lines go from top to bottom, and the next one is at the right, as in Mongolian
+msgid "Vertical, Left to Right"
+msgstr "竖排，从左到右"

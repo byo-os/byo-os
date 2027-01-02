@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "Мессежийг энэ төхөөрөмжид хадгалж чадсангүй."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "Энэ төхөөрөмжийг бүртгэлд хараахан холбоогүй байна."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "Энэ бүлэгт өөр хүн хараахан алга."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "Та энэ бүлэгт байхаа больсон."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "Та {person} гэдэг хүнийг блоклосон."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} таны харилцагчдын дунд алга."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "Ийм харилцан яриа байхгүй."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "Мессеж хоосон байна."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "Нэг мессежид хамгийн ихдээ {count} файл байж болно."
+msgstr[1] "Нэг мессежид хамгийн ихдээ {count} файл байж болно."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "Зөвхөн өөрийн мессежийг өөрчлөх боломжтой."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "Энэ мессеж байхгүй болсон."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "Үүнийг хариу үйлдэл болгон ашиглах боломжгүй."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "Хуучин харилцан яриа"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "Энэ хүнийг блоклосон."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "Энэ хүн таны харилцагч байхаа больсон."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "“{device}” төхөөрөмж хүлээж авсангүй."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "Нөгөө төхөөрөмж хүлээж авсангүй."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "30 хоногийн дотор хүргэж чадсангүй."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "Мессеж хэт урт байна. Оронд нь файл болгож илгээнэ үү."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "Мессежийг устгасан"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файл"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "Харилцан яриаг өөрчилж чадсангүй: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "Мессежээс хайж чадсангүй."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}” төхөөрөмж энэ файлыг санал болгохоо больсон."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "Нөгөө төхөөрөмж энэ файлыг санал болгохоо больсон."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "Өмнө нь {count} мессеж"
+msgstr[1] "Өмнө нь {count} мессеж"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "Чат"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "Хариулах"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "Уншсан гэж тэмдэглэх"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "“{name}” файлыг унших боломжгүй."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "“{name}” нь файл биш байна. Хавтсыг илгээхийн тулд шахна уу."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "Нэргүй төхөөрөмж"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "Нэргүй хүн"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "Нэргүй бүлэг"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "Хуучин гишүүн"

@@ -166,7 +166,9 @@ pub fn window(page: &mut Page) {
             let place = [val("class", BESIDE), val("events", "resize")];
             page.put_with("view", "side-place", &place, |page| {
                 page.view("side", "hidden", |page| {
-                    page.view("top", "w-full flex-col shrink-0 px-3 gap-2 pb-2", |_| ());
+                    let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2 flow-auto vertical-ui:w-auto \
+                                 vertical-ui:h-full vertical-ui:max-w-full";
+                    page.view("top", class, |_| ());
                     let list = [
                         val("count", "0"),
                         val("item-height", "48"),
@@ -214,7 +216,7 @@ pub fn window(page: &mut Page) {
 }
 
 /// The panel, if there is space for it next to the map
-const BESIDE: &str = "w-full h-full flex-col bg-raised";
+const BESIDE: &str = "w-full h-full flex-col vertical-ui:flex-row vertical-ui:pt-safe bg-raised";
 
 /// Where the panel and the scale are
 #[derive(Debug, Clone, PartialEq)]
@@ -386,7 +388,7 @@ pub fn top(maps: &Maps) -> Vec<Part> {
     };
     let mut all = match (maps.is_narrow(), maps.is_routing) {
         (true, _) => vec![panel::grip()],
-        (_, true) => vec![space("w-full h-safe-top-or-3 shrink-0")],
+        (_, true) => vec![space("w-full h-safe-top-or-3 vertical-ui:h-3 shrink-0")],
         // The row with the field has it.
         _ => Vec::new(),
     };

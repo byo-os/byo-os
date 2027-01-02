@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠲᠥᠷᠦᠯ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "ᠰᠤᠮᠤ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "ᠬᠣᠯᠪᠣᠭ᠎ᠠ ᠬᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#. A group of symbols, such as a pencil and scissors
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "ᠹᠠᠢᠯ ᠪᠠ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "ᠡᠷᠡᠭᠦᠯ ᠮᠡᠨᠳᠦ"
+
+#. A category of symbols: houses, furniture and so on
+#: apps/icon-browser/src/catalog.rs
+msgctxt "house"
+msgid "Home"
+msgstr "ᠭᠡᠷ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "ᠳᠠᠭᠤ ᠪᠠ ᠸᠢᠳᠧᠣ᠋"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "ᠵᠣᠭᠣᠰ ᠪᠠ ᠬᠤᠳᠠᠯᠳᠤᠭ᠎ᠠ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "ᠪᠠᠢᠭᠠᠯᠢ"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
+msgid "People"
+msgstr "ᠬᠦᠮᠦᠰ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr "ᠴᠠᠭ"
+
+#. A category of icons, such as cars and trains
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "ᠵᠠᠮ ᠬᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "ᠦᠰᠦᠭ ᠪᠠ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "ᠳᠦᠷᠰᠦ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "ᠨᠢᠭᠡ ᠥᠩᠭᠡ᠎ᠲᠡᠢ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "ᠵᠠᠭᠠᠭ ᠭᠠᠳᠠᠷᠭᠤ᠎ᠶᠢᠨ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ"
+
+#. Icons of faces, such as smileys
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "ᠴᠠᠷᠠᠢ"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "ᠲᠤᠰᠬᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠪᠠ ᠺᠠᠷᠲ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "ᠪᠦᠬᠦ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "{theme} ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "ᠵᠢᠷᠤᠭ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "ᠵᠢᠷᠤᠭ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+msgstr[1] "{count} ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "{count} ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+msgstr[1] "{count} ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ (byo-icons) ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#. A heading above the names with which programs use this icon
+#: apps/icon-browser/src/draw.rs
+msgctxt "icon"
+msgid "Usage"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "ᠢᠵᠢᠯ ᠤᠳᠬᠠᠲᠤ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/icon-browser/src/draw.rs
+msgctxt "noun"
+msgid "Export"
+msgstr "ᠭᠠᠷᠭᠠᠯᠲᠠ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠹᠠᠢᠯ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "《{theme}》 ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠦᠭᠡᠢ᠂ 《{other}》 ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠡᠴᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "《{theme}》 ᠭᠡᠬᠦ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠦᠭᠡᠢ᠂ ᠥᠭᠡᠷ᠎ᠡ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠡᠴᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ᠎ᠲᠡᠢ ᠠᠷᠤ ᠦᠵᠡᠭᠳᠡᠯ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "ᠵᠠᠮ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "ᠶᠠᠮᠠᠷ ᠴᠦ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠬᠠᠩᠭᠠᠭᠰᠠᠨ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "ᠶᠠᠮᠠᠷ ᠴᠤ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠲᠦ ᠦᠭᠡᠢ᠂ ᠰᠢᠰᠲ᠋ᠧᠮ ᠵᠢᠷᠤᠭᠰᠠᠨ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ (ᠫᠢᠺᠰᠧᠯ)"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "ᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "ᠳᠤᠲᠠᠭᠤ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "ᠵᠢᠷᠤᠭ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "ᠵᠢᠷᠤᠭ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "ᠵᠢᠷᠤᠭ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠮᠠᠰᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "ᠵᠥᠪᠬᠡᠨ {count} ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+msgstr[1] "ᠵᠥᠪᠬᠡᠨ {count} ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠵᠢᠷᠤᠭ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"

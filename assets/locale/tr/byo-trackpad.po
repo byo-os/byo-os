@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "İzleme Dörtgeni"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "Oyun Kumandası"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "Metin Alanı"
 
@@ -26,11 +35,6 @@ msgstr "Normal İmleç"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "Hızlı İmleç"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "İzleme Dörtgeni"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

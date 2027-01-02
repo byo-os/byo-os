@@ -209,17 +209,15 @@ fn toolbar(app: &App) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    // In a narrow window, there is only the sidebar or the rest.
-    let toggle = (!app.is_narrow()).then(|| split::toggle("nav"));
-    let rest = [
+    vec![
+        split::toggle("nav"),
         button("add", ADD, tr!("Add Place"), app.is_adding),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
         button("refresh", REFRESH, tr!("Refresh"), false),
         share::button("do-share", can(app, "share")),
-    ];
-    toggle.into_iter().chain(rest).collect()
+    ]
 }
 
 fn side(app: &App, i: usize, place: &Spot) -> Part {

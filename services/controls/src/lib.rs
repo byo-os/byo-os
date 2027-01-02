@@ -297,6 +297,7 @@ impl StdinHandler {
                     "scroll-bar-side",
                     "group-look",
                     "switch-look",
+                    "direction",
                     "tab-look",
                     "stepper-look",
                     "navigation-look",
@@ -589,6 +590,9 @@ impl StdinHandler {
             let answer =
                 self.sidebars
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            if self.sidebars.take_left() {
+                self.fold_fields(&owner.0, props)?;
+            }
             return self.answer(name, seq, answer);
         }
 
@@ -625,7 +629,13 @@ impl StdinHandler {
         // Buttons in the expansion of a control of ours tell us that they are pressed.
         // Another control can have an ID that begins like that of a part of one.
         let is_control = self.daemon.resolve(id).is_some() || self.lists.owner_of(id).is_some();
-        if let Some(owner) = self.forms.owner_of(id).filter(|_| !is_control) {
+        // So the one that has most of the ID gets it, such as the select `fruit-menu` instead of the toolbar item `fruit`.
+        let (form, bar) = (self.forms.owner_of(id), self.bars.owner_of(id));
+        let select = self.selects.owner_of(id);
+        let rests = [&form, &bar, &select].into_iter().flatten();
+        let least = rests.map(|(_, part)| part.len()).min();
+        let is_it = |owner: &(String, String)| !is_control && Some(owner.1.len()) == least;
+        if let Some(owner) = form.filter(is_it) {
             let name = kind.as_str();
             let handled =
                 self.forms
@@ -639,7 +649,7 @@ impl StdinHandler {
             });
         }
 
-        if let Some(owner) = self.bars.owner_of(id).filter(|_| !is_control) {
+        if let Some(owner) = bar.filter(is_it) {
             let name = kind.as_str();
             let view = self.bars.page_behind_bar(&owner.0);
             if let Some(view) = view.filter(|_| name == "back" && owner.1 == "root") {
@@ -690,7 +700,7 @@ impl StdinHandler {
             return em.frame(|em| byo_write!(em, !ack {name} {seq} handled={handled}));
         }
 
-        if let Some(owner) = self.selects.owner_of(id).filter(|_| !is_control) {
+        if let Some(owner) = select.filter(is_it) {
             let name = kind.as_str();
             let handled = self
                 .selects
@@ -779,7 +789,10 @@ impl StdinHandler {
             }
             EventKind::KeyDown => self.on_key_down(seq, &source_qid, props)?,
             EventKind::KeyUp => self.on_key_up(seq, &source_qid, props)?,
-            EventKind::Focus | EventKind::Blur => self.on_focus(ack_kind, seq, &source_qid)?,
+            EventKind::Focus | EventKind::Blur => {
+                let is_directed = props.iter().any(|p| p.key() == "directional");
+                self.on_focus(ack_kind, seq, &source_qid, is_directed)?;
+            }
             EventKind::Scroll => {
                 self.on_scroll(ack_kind, seq, &source_qid, props)?;
                 self.on_list_moved(&source_qid, props, true)?;
@@ -802,9 +815,10 @@ impl StdinHandler {
         let Some((list, target)) = self.sidebars.tab_of(name, owner, props) else {
             return Ok(false);
         };
+        let list = list.to_owned();
+        self.fold_fields(&owner.0, props)?;
         match target {
             Target::Entry(index) => {
-                let list = list.to_owned();
                 self.sources
                     .choose_for(&mut self.stdout, &mut self.daemon, &list, index, props)?;
             }
@@ -814,6 +828,13 @@ impl StdinHandler {
             }
         }
         Ok(true)
+    }
+
+    /// It is another page now, also if someone was just searching in the one before.
+    fn fold_fields(&mut self, view: &str, props: &[Prop]) -> io::Result<()> {
+        let app = view.split_once(':').map_or("", |(app, _)| app);
+        self.bars
+            .fold_all(&mut self.stdout, &mut self.daemon, app, props)
     }
 
     /// What is only there on a phone or in narrow windows, after anything may have changed
@@ -855,6 +876,10 @@ impl StdinHandler {
 
     /// If a scroll-view is that of a list, it shows other items now.
     fn on_list_moved(&mut self, id: &str, props: &[Prop], is_scroll: bool) -> io::Result<()> {
+        if !is_scroll {
+            byo_read_props!(props, width: f64 = "width");
+            self.sources.resized(id, width);
+        }
         let Some(owner) = self.lists.owner_of(id) else {
             return Ok(());
         };
@@ -867,7 +892,9 @@ impl StdinHandler {
             true => (None, Some(scroll_y)),
             false => (Some((width, height)), None),
         };
-        self.lists.moved(&mut self.stdout, &owner, id, size, scroll)
+        let is_turned = mirror::is_turned(props);
+        self.lists
+            .moved(&mut self.stdout, &owner, id, size, scroll, is_turned)
     }
 
     /// The theme can want scroll bars that are always there, buttons at their ends, and other switches
@@ -876,6 +903,15 @@ impl StdinHandler {
         for prop in props {
             let is = |wanted: &str| matches!(prop, Prop::Value { value, .. } if &**value == wanted);
             match prop.key() {
+                "direction" => {
+                    let is_vertical = is("vertical");
+                    self.lists.set_vertical(&mut self.stdout, is_vertical)?;
+                    self.sources.set_vertical(is_vertical);
+                    self.alerts.set_vertical(is_vertical);
+                    if mirror::set_vertical(is_vertical) {
+                        self.bars.turned(&mut self.stdout)?;
+                    }
+                }
                 "group-look" => self.rows.set_etched(&mut self.stdout, is("etched"))?,
                 "switch-look" => {
                     let look = match prop {
@@ -887,6 +923,7 @@ impl StdinHandler {
                 "tab-look" => {
                     self.forms
                         .set_look(&mut self.stdout, "tabs", is("folder"))?;
+                    self.forms.set_wide_tabs(&mut self.stdout, is("wide"))?;
                     self.tabs.set_folders(&mut self.stdout, is("folder"))?;
                 }
                 "stepper-look" => {
@@ -1009,6 +1046,12 @@ impl StdinHandler {
             let bar = bar.map(str::to_owned);
             ack_only(&mut self.stdout, "fire", seq)?;
             return bar.map_or(Ok(()), |bar| self.scroll_while_held(&bar, AGAIN));
+        }
+        if let Some(prefix) = id.strip_suffix("-settle") {
+            let slider = self.daemon.resolve(&format!("{prefix}-root"));
+            let slider = slider.map(str::to_owned);
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return slider.map_or(Ok(()), |slider| self.settle_slider(&slider));
         }
         if let Some(prefix) = id.strip_suffix("-dropped") {
             ack_only(&mut self.stdout, "fire", seq)?;

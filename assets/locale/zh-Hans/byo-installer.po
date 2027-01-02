@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "输入密码"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "无法将此项带到新系统"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "磁盘已断开连接"
 
@@ -91,6 +95,40 @@ msgstr "“{name}”在你选择后发生了更改。未向其中写入任何内
 msgid "There is no longer enough free space on the disk"
 msgstr "磁盘上的可用空间已不足"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "已设置"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "无"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "本地账户"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "其他设备"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "添加设备…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "家庭"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "添加家人…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "此账户会一并带到安装好的系统中。你可以随时在“设置”中更改。"
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "安装 {system}"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "欢迎使用 {system}"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "时区"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "你的账户"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "你的设备"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "重新启动电脑即可使用。屏幕变黑时，请移除光盘或 US
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "你也可以继续试用系统。你所做的更改会在重新启动时丢失。"
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "你可以试用 {system} 而不更改这台电脑上的任何内容，也可以将其安装到磁盘。试用期间所做的一切都会在重新启动时丢失。"
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "没有密码，任何人都无法读取文件，即使将磁盘移到其他电脑上也不行。"
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "安全性"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "加密磁盘"
 
@@ -234,6 +271,15 @@ msgstr "每次电脑启动时都要输入此密码。如果忘记密码，你的
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "重复密码"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs 能检测到损坏的文件，并支持快照。ext4 更简单，使用的历史也更久。"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "文件系统"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "尚未对磁盘进行任何更改。"
 msgid "Starting"
 msgstr "正在启动"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "打造你的风格"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "在“设置”中选取主题、颜色、图标和壁纸。窗口可以收进程序坞或任务栏。"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "日常所需的 App"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "邮件、日历、照片、地图、备忘录等众多 App 均已安装。"
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "设备协同工作"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "在一台设备上拷贝，在另一台上粘贴；发送文件，并与家人和朋友共享文件夹。"
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "从一开始就保护隐私"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "在你同意之前，不会向在线服务发送任何内容。其他 App 在使用你的日历、通讯录或屏幕前会先询问。"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "保护文件安全"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "“备份”会将你的文件拷贝到磁盘、文件夹或其他设备，并按以前的样子显示。"
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "其他 App 也能融入"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "为 GNOME 和 KDE 制作的 App 会采用与桌面其他部分相同的颜色和控件。"
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "了解更多"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "每个 App 的“帮助”菜单都会说明它能做什么。“帮助”中还有所有命令的手册页。"
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "先试用"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "一切都从光盘或 USB 驱动器运行。你所做的更改会在重新启动后丢失。"
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "将 {system} 安装到磁盘"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "使用整个磁盘，或仅使用其他系统旁边的可用空间。在你最后同意之前，不会更改任何内容。"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "同时继续工作"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "回答几个问题后，系统会在你使用其他 App 时进行拷贝。"
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "第 {step, number} 步，共 {count, number} 步"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "无法启动安装器：{reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "安装意外结束。"
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "欢迎"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "摘要"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "密码不一致"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "安装"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "未安装任何内容，因为无法为此准备你的设备账户。"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "抹掉“{name}”并安装 {system}？"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "此磁盘上的所有文件和系统都将被删除。此操作无法撤销。"
+msgid "You can’t undo this action."
+msgstr "此操作无法撤销。"
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "账户"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "未设置"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "从光盘或 USB 驱动器启动电脑以安装系统。"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "此磁盘上的所有文件和系统都将被删除。此操作无法撤销。"
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "你可以试用 {system} 而不更改这台电脑上的任何内容，也可以将其安装到磁盘。试用期间所做的一切都会在重新启动时丢失。"
+
+#~ msgid "Security"
+#~ msgstr "安全性"

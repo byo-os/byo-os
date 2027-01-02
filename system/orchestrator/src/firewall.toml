@@ -52,6 +52,10 @@ rules = [
   "deny  ask     screen-settings?turn",
   # It takes a part of the screen away from all others. Only a keyboard that is always there does.
   "deny  make    screen-inset",
+  # Only `byo-controllers` knows what people have in their hands. Games hear of what is pressed in an event.
+  "deny  make    game-controller,controller-system",
+  "deny  ask     controller-system?*",
+  "deny  event   game-controls!*",
   # Only the compositor has screens. More of them, and what is on one, are for `screens`.
   "deny  make    screen,virtual-screen,screen-copy",
   "deny  ask     screen?add,remove",
@@ -272,6 +276,22 @@ rules = [
   "allow handle  remote-control?*",
   "allow ask     *?pass,serve to devices",
 ]
+
+# Controllers of games: says what is pressed on them, and goes through everything else with them
+[profile.controllers]
+rules = [
+  "allow make    game-controller,controller-system,keyboard,screen-inset,on-top",
+  "allow event   game-controls!*",
+  "allow handle  game-controls?rumble",
+  "allow handle  controller-system?hold,leave",
+  # It moves the mouse for games that only know that.
+  "allow ask     pointer?point,press,release,scroll to compositor",
+  "allow ask     @shown?measure",
+]
+
+# What is held on a controller of another device
+[profile.controller-links]
+rules = ["allow ask controller-system?hold,leave"]
 
 # Is the trackpad and keyboard of another device
 [profile.trackpad]
@@ -937,6 +957,11 @@ profile = ["peers", "remote-desktop"]
 [[match]]
 process = "app-byo-backup-browser*"
 profile = "backups"
+
+# It asks for an account, too.
+[[match]]
+process = "app-byo-installer*"
+profile = ["devices", "people"]
 
 [[match]]
 process = "app-byo-device-center*"

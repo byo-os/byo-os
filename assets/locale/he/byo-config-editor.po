@@ -253,6 +253,10 @@ msgid "Containers"
 msgstr "מכולות"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "בקרי משחק"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "תמונת רקע וקבצים על שולחן העבודה"
 
@@ -1036,6 +1040,66 @@ msgid "The format of color values."
 msgstr "הפורמט של ערכי הצבע."
 
 #: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "מתי הבקר שעל המסך מופיע. ״auto״ פירושו במשחקים שזקוקים לבקר, אם אף בקר לא מחובר."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "היכן נמצא הבקר שעל המסך. ״auto״ פירושו מה שהמשחק רוצה."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "המיקום של הבקר הצף, למשל ”120 400“."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "גודל הבקר שעל המסך, מ-0.6 עד 1.6."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "אטימות הבקר שעל המסך, מ-0.2 עד 1."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "מה כתוב על הכפתורים. ״auto״ פירושו מה שכתוב על הבקר שלכם."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "כמה צריך להזיז סטיק עד שהוא מגיב, מ-0 עד 0.5."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "החלפה בין כפתורי האישור והחזרה."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "שימוש בבקרים מחוץ למשחקים."
+
+#: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "מה הסטיק השמאלי עושה מחוץ למשחקים: מזיז את המצביע, או את המיקוד כמו כפתורי הכיוונים. ”auto“ הוא המצביע, חוץ מאשר בטלפונים."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "עוצמת הרטט של הבקרים, מ-0 עד 1."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "מהירות הגלילה בסטיק הימני."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "המהירות שבה הסטיק השמאלי מזיז את המצביע."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "מהו הבקר עבור יישומים שלא נוצרו עבור BYO/OS. ״keys״ פירושו מקלדת ועכבר."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "מה הכפתורים עושים במקום פעולתם הרגילה, עם שורה לכל בקר, למשל ״045e-028e app=org.example.Game south=east״."
+
+#: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
 msgstr "הנתיב של תמונת הרקע."
 
@@ -1226,6 +1290,10 @@ msgstr "פתיחת קבצים בכרטיסיות במקום בחלונות חד�
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "קבצים שנפתחו לאחרונה."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "אם הטקסט אופקי או אנכי. ״auto״ תואם את הטקסט."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1772,6 +1840,10 @@ msgid "The languages of apps, the best first, such as “pt-BR en”. Without on
 msgstr "השפות של היישומים, הטובה ביותר תחילה, למשל ״pt-BR en״. אם לא הוגדר, שפת המערכת."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "האם היישומים מסודרים מלמעלה למטה, שזו תכונת בטא. “auto” פועל לפי השפה, כגון מונגולית."
+
+#: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
 msgstr "הצגת טמפרטורות בצלזיוס או בפרנהייט. ״auto״ תואם את האזור."
 
@@ -2138,6 +2210,10 @@ msgstr "המהירות של המצביע."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "הצגת מקשים מתחת למשטח המגע."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "האם המכשיר הזה הוא משטח מגע או בקר משחק."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

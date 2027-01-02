@@ -1227,8 +1227,8 @@ msgstr "Управление указателем и клавиатурой др
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "тачпад;трекпад;мышь;указатель;клавиатура;пульт;управление;презентация;громкость"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "тачпад;трекпад;мышь;указатель;клавиатура;пульт;управление;презентация;громкость;игровой контроллер;геймпад;джойстик;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "Веб-приложение"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Запускает сайты, установленные как приложения"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "тачпад;трекпад;мышь;указатель;клавиатура;пульт;управление;презентация;громкость"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "параметры;настройки;учетная запись;аккаунт;семья;люди;группы;синхронизация;тема;темное;светлое;акцент;контраст;движение;клавиатура;сочетания клавиш;обои;dock;указатель;сеть;bluetooth;звук;аккумулятор;снимки экрана"

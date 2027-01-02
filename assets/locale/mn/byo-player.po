@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Тоглуулалт"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Тоглуулах эсвэл түр зогсоох"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 секунд урагшлуулах"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 секунд ухраах"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Илүү хурдан"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Илүү удаан"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Хэвийн хурд"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Давтах"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Тоглуулах жагсаалт"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Тоглуулахын тулд видео эсвэл хөгжим нээнэ үү"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Аудио"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Хадмал"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Дууг чангаруулах"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Дууг намсгах"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Тоглуулагч"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Видео ба хөгжим"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Дараагийн файлыг автоматаар тоглуулах"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Цонхны хэмжээг видеонд тааруулах"

@@ -62,6 +62,19 @@ the last events that weren't confirmed yet. So a datagram that is lost doesn't m
 
 The tests of both sides have a network between them that loses, delays, doubles and reorders ([`session_tests.rs`](src/session_tests.rs)).
 
+### A controller of a game
+
+With `kind=controller`, a `remote-control` is the [controller](../controllers/CONTROLLERS.md) of a game instead, and is only told one thing, whenever something is pressed or let go of:
+
+```
++remote-control pad device=<id> kind=controller
+.hold pad state="south=1 left-stick=0,-1"
+```
+
+`!game 0 pad wants=…` says what the game there wants, as `Wants::text` of `byo-pads` has it, so that this one can look like it. Several devices can be controllers at the same time, and someone else can have
+the pointer. What goes over the network is all that is held, every 25 ms after something has changed and then every 150 ms ([`pad.rs`](src/pad.rs)). Without news for 1.2 seconds, the controller is gone there, and without an answer
+for a second, the state is `lost` here. Stop in the menu bar there ends these, too, until `.retry`.
+
 ### The other side
 
 It has a `keyboard` of its own and moves the pointer of the compositor, both with the flag `remote` (see [`INPUT.md`](../../system/compositor/INPUT.md#a-mouse-somewhere-else)). So nothing gets through while the
@@ -110,6 +123,7 @@ In the domain `devices`: `arrangement` and `one-pointer` (`true`).
 | [`service.rs`](src/service.rs) | Brings everything together, and makes the objects |
 | [`arm.rs`](src/arm.rs), [`sender.rs`](src/sender.rs) | A device that is controlled from here |
 | [`guest.rs`](src/guest.rs), [`receiver.rs`](src/receiver.rs), [`hands.rs`](src/hands.rs) | This one being controlled |
+| [`pad.rs`](src/pad.rs) | Controllers of games, on both sides |
 | [`side.rs`](src/side.rs), [`cross.rs`](src/cross.rs) | Where devices are, and getting there |
 | [`sound/`](src/sound) | Sound |
 | [`peers.rs`](src/peers.rs), [`outside.rs`](src/outside.rs) | Streams and programs, which tests have others for |

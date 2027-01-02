@@ -508,7 +508,7 @@ fn several_lines_have_scroll_bars() {
     let out = t.send(&format!("?expand 1 app:g kind=text-field {LINES}"));
     has(
         &out,
-        "+scroll-view app_-g-scroll class=\"flex-1 min-h-0 w-full\"",
+        "+scroll-view app_-g-scroll class=\"flex-1 min-block-0 inline-full\"",
     );
     has(&out, "+view app_-g-line");
     let out = t.send(&format!(
@@ -516,7 +516,7 @@ fn several_lines_have_scroll_bars() {
     ));
     has(
         &out,
-        "+scroll-view app_-h-scroll class=\"shrink min-h-0 w-full\"",
+        "+scroll-view app_-h-scroll class=\"shrink min-block-0 inline-full\"",
     );
     has(&out, "direction=both");
     has_not(&t.send("?expand 3 app:i kind=text-field"), "scroll-view");
@@ -1002,6 +1002,29 @@ fn rich_text() {
 }
 
 #[test]
+fn search_fields_hang_down_from_toolbars() {
+    let mut t = Test::new("purpose=search variant=bubble value=ab");
+    let out = t.send("+appearance settings:look direction=vertical");
+    has(&out, "-view app_-f-line");
+    has(&out, "+view app_-f-pill");
+    has(&out, "h-full");
+    let out = t.event("focus", "");
+    has(&out, "@view app_-f-pill");
+    has(&out, "h-[280px] flow-vertical");
+    let out = t.event("blur", "");
+    has_not(&out, "flow-vertical");
+    let out = t.send("@appearance settings:look ~direction");
+    has(&out, "-view app_-f-pill");
+    has(&out, "+view app_-f-line");
+    // Only those for searching
+    let mut t = Test::new("variant=bubble");
+    has_not(
+        &t.send("+appearance settings:look direction=vertical"),
+        "-pill",
+    );
+}
+
+#[test]
 fn search_fields_have_a_sign_in_some_themes() {
     let mut t = Test::new("purpose=search variant=bubble");
     let sign = "+icon app_-f-sign ";
@@ -1140,6 +1163,37 @@ fn whoever_shows_a_field_can_edit_its_text() {
 }
 
 #[test]
+fn arrows_in_vertical_text() {
+    let mut t = Test::new("value='one two' multiline");
+    let caret = |t: &mut Test| t.0.fields.get_mut("app:f").unwrap().editor.seat("c:s").head;
+    t.event("keydown", "key=Home mod-ctrl");
+    // ↓ goes along the line, and → or ← to another one.
+    t.event("keydown", "key=ArrowDown writing=vertical-lr");
+    assert_eq!(caret(&mut t), 1);
+    t.event("keydown", "key=ArrowUp writing=vertical-rl");
+    assert_eq!(caret(&mut t), 0);
+    has(
+        &t.event("keydown", "key=ArrowRight writing=vertical-lr"),
+        "to=forward",
+    );
+    has(
+        &t.event("keydown", "key=ArrowLeft writing=vertical-rl"),
+        "to=forward",
+    );
+    // Words, the end of a line and what is selected follow as well.
+    t.event("keydown", "key=Home mod-ctrl");
+    t.event("keydown", "key=ArrowDown mod-ctrl writing=vertical-lr");
+    assert_eq!(caret(&mut t), 3);
+    let out = t.event(
+        "keydown",
+        "key=ArrowDown mod-ctrl mod-shift writing=vertical-lr",
+    );
+    has(&out, "marks=\"3-7 bg-selected");
+    t.event("keydown", "key=Delete");
+    assert_eq!(caret(&mut t), 3);
+}
+
+#[test]
 fn left_and_right_are_for_the_eye() {
     // All of it is read from the right.
     let mut t = Test::new("default-value=\"אבג\" events=\"input,selection\"");
@@ -1182,4 +1236,18 @@ fn left_and_right_are_for_the_eye() {
     // Words are as in the paragraph, which begins at the left.
     let out = t.event("keydown", "key=ArrowRight mod-ctrl");
     has_not(&out, "?text-move");
+}
+
+#[test]
+fn a_controller_gets_out_of_a_field() {
+    let mut t = Test::new("default-value=ab");
+    let mut go = |key: &str| {
+        let out = t.event("keydown", &format!("key={key} directional"));
+        !out.contains("handled=false")
+    };
+    assert!(go("ArrowLeft") && go("ArrowLeft"));
+    assert!(!go("ArrowLeft"));
+    assert!(go("ArrowRight") && go("ArrowRight"));
+    assert!(!go("ArrowRight"));
+    assert!(!go("ArrowDown") && !go("ArrowUp"));
 }

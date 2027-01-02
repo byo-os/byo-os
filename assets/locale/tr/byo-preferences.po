@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "Renk düzeni"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "Özelleştir…"
@@ -309,6 +310,263 @@ msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count} kullanılabilir"
 msgstr[1] "{count} kullanılabilir"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Left stick"
+msgstr "Sol çubuk"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Sağ çubuk"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "Yön tuşları"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Sol çubuğu ters çevir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Sağ çubuğu ters çevir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Kumanda"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Alt düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Sağ düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Sol düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Üst düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Sol omuz düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Sağ omuz düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Sol tetik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Sağ tetik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Sol çubuk düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Sağ çubuk düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "Yön tuşu yukarı"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "Yön tuşu aşağı"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "Yön tuşu sol"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "Yön tuşu sağ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Kabloyla veya Bluetooth ayarlarından bir kumanda bağlayın"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Kumanda yok"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Oyuncu {player} · {charge}, şarj oluyor"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Oyuncu {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Oyuncu {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Kullanım"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "Yön tuşlarıyla denetimler arasında gezinin, sağ çubukla kaydırın"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Kumandalarla gezin"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Genellikle geri dönen düğmeyle onaylayın"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Onaylama ile geri dönmeyi değiştir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "İmleci Hareket Ettir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "Yön Tuşlarıyla Aynı"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "İmleç hızı"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Kaydırma hızı"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Titreşim"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Çubuğun tepki vermesi için ne kadar hareket ettirilmesi gerektiği"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Çubuk ölü bölgesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Kumandayla Aynı"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Genel"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Düğme etiketleri"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Telefonlar ve dokunmatik ekranlar için"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Ekran Kumandası"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "Bağlı kumanda yoksa, kumanda destekleyen oyunlarda"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Oyunların dışında da"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Oyunlar Belirler"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Kenara Sabit"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Bölünmüş"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Oyunun Üstünde"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Kayan"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Konum"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Opaklık"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Diğer Uygulamalar"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Ekran kumandasını tanımayan Linux ve Windows oyunları için"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Klavye ve Fare"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Hiçbir Şey"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Şunun gibi davran"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Çubuklar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Düğmeler"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Hangisi olduğunu görmek için bir düğmeye basın ve ne yapacağını seçin. Bitirdiğinizde Start düğmesini basılı tutun."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -738,12 +996,6 @@ msgstr "Görev çubuğu"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "Masaüstünde simgeler"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "Konum"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2272,6 +2524,15 @@ msgid "cursor cursors"
 msgstr "imleç imleçler fare oku"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Kumandalar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "oyun kumandası oyun kolu gamepad joystick xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "yazdır yazdırma kuyruk işler tarayıcı"
@@ -3064,6 +3325,71 @@ msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape ekran klavyesi panel"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "oyun kolu gamepad yön tuşları d-pad çubuk analog konsol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "kumanda oyun kolu düğmeler tuşlar a b çarpı daire"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "kumanda fare imleç işaretçi odak"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Kumanda titreşimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "titreşim titreme rumble haptik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "kumanda oyun kolu analog kayma drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Kumanda düğmesi etiketleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Ekran kumandası"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "sanal oyun kolu gamepad joystick dokunmatik oyunlar"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Ekran kumandasının konumu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay floating"
+msgstr "kenara sabit bölünmüş üstte kayan"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Diğer uygulamalarda kumandalar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine klavye fare"
+
+#: apps/preferences/src/pages.rs
 msgid "Input languages"
 msgstr "Giriş dilleri"
 
@@ -3275,6 +3601,26 @@ msgstr "12 saat biçimi öö ös am pm"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "yerel çeviri çevir"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Eksik metinler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "dil çeviri eksik yedek"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Dikey yerleşim (Beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "moğolca sütun yön"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -4115,11 +4461,6 @@ msgid "Dictation key"
 msgstr "Dikte tuşu"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "Titreşim"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "Titreşebilen aygıtlarda"
 
@@ -4134,16 +4475,6 @@ msgstr "Sol El"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Sağ El"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "Bölünmüş"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "Kayan"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4221,10 +4552,6 @@ msgstr "9 tuşla yazma"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "Klavyeler arasında geçiş yapmak için küre tuşuna basın."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "Telefonlar ve dokunmatik ekranlar için"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4359,10 +4686,6 @@ msgstr "Fare veya dokunmatik ekran için bir bilgisayar klavyesi"
 msgctxt "computer"
 msgid "Desktop"
 msgstr "Masaüstü bilgisayar"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "Kenara Sabit"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5009,6 +5332,14 @@ msgid "Add language"
 msgstr "Dil ekle"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (Beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Otomatik ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Tarih ve saat"
 
@@ -5066,12 +5397,20 @@ msgid "Same as system ({language})"
 msgstr "Sistemle aynı ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Değişiklikler bir sonraki oturum açışınızda geçerli olur"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Çeviri tamamlanmadı ve bu dili okuyan kişilerce denetlenmedi. Diğer her şey bu dilde gösterilir"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Moğolca gibi yukarıdan aşağıya yazılan diller için. Bazı uygulamalar henüz buna hazır değil"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Dile göre"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Değişiklikler bir sonraki oturum açışınızda geçerli olur"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5528,6 +5867,10 @@ msgid "Clock"
 msgstr "Saat"
 
 #: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Dikey Yerleşim"
+
+#: apps/preferences/src/undo.rs
 msgid "Short Dates"
 msgstr "Kısa Tarihler"
 
@@ -5555,6 +5898,58 @@ msgstr "Haftanın İlk Günü"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Sekmeler"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Kumanda Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Kumanda Boyutu"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Kumanda Opaklığı"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Düğme Etiketleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Çubuk Ölü Bölgesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Onaylama Düğmesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Kumandayla Gezinme"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Kumanda Titreşimi"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Kaydırma Hızı"
+
+#: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "Sol Çubuk"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "İmleç Hızı"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Diğer Uygulamalarda Kumandalar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Kumanda Düğmeleri"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"
@@ -6112,6 +6507,13 @@ msgstr "Metin yalnızca siz bir yazma aracı seçtiğinizde gönderilir"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Metin almasına izin verildi"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "Yön tuşlarıyla veya sol çubukla denetimler arasında gezinin, sağ çubukla kaydırın"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "kenara sabit bölünmüş üstte"
 
 #~ msgid "Power"
 #~ msgstr "Güç"

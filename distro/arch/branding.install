@@ -12,5 +12,7 @@ post_install() {
     set_menu CMDLINE_LINUX_DEFAULT "quiet splash"
     set_menu THEME "/usr/share/grub/themes/@ID@/theme.txt"
     set_menu DISABLE_OS_PROBER false
+    # Entries of the firmware for what it can start, which has the other systems a second time
+    set_menu DISABLE_BOOTNEXT true
   fi
 }

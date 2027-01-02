@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "ᠪᠠᠰᠠ᠄ {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "ᠬᠣᠴᠢ ᠨᠡᠷ᠎ᠡ"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "ᠺᠣᠮᠫᠠᠨᠢ"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "ᠬᠡᠯᠲᠡᠰ"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "ᠠᠯᠪᠠᠨ ᠲᠤᠰᠢᠶᠠᠯ"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ᠄ {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠨᠢ 1985-04-12 ᠪᠤᠶᠤ --04-12 ᠬᠡᠯᠪᠡᠷᠢ᠎ᠲᠡᠢ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠨᠢ ᠳᠡᠮᠵᠢᠭᠳᠡᠬᠦ ᠵᠢᠷᠤᠭ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "ᠡᠢᠮᠦ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "ᠡᠨᠡ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠳᠤ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ᠃"
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠳᠡᠪᠲᠡᠷ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ ᠬᠣᠶᠠᠷ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "ᠡᠢᠮᠦ ᠪᠦᠯᠦᠭ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "ᠹᠠᠢᠯ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "ᠡᠢᠮᠦ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠳᠡᠪᠲᠡᠷ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"

@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠭᠠᠨ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "ᠡᠨᠡ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠨᠳᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠶᠠᠭᠤ ᠴᠤ ᠦᠭᠡᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠠᠰᠠᠭᠤᠳᠠᠯ ᠭᠠᠷᠪᠠ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ ᠦᠭᠡᠢ᠃"
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠠᠶᠢᠭ ᠪᠢᠰᠢ᠃"

@@ -17,7 +17,6 @@ use byo_kit::props::{get, has};
 mod apps;
 mod calendar;
 mod list;
-mod mirrored;
 mod tiles;
 mod tint;
 
@@ -406,17 +405,17 @@ impl Icons {
                 Some(Found::Picture {
                     image,
                     is_shape,
-                    key: (name, .., tile),
+                    key: (names, .., tile),
                 }) => {
                     // The compositor knows which way lines go around it.
-                    let class = match mirrored::is(&name) {
+                    let class = match byo_symbols::mirrored::is(&names) {
                         true => "w-full h-full rtl:-scale-x-100",
                         false => "w-full h-full",
                     };
                     let mut props = vec![val("class", class), image];
                     if is_shape {
                         props.push(val("background-image-color", color_of(&shown.class)));
-                    } else if tile.is_none() && is_symbol(&name) {
+                    } else if tile.is_none() && is_symbol(&names) {
                         props.push(val("background-image-key", key));
                     }
                     page.put("view", &id, &props);

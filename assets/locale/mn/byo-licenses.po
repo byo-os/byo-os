@@ -1,0 +1,293 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Код"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "Фонт ба зураг"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "Өгөгдөл"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "Нэмэлт программ хангамж"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian багц"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine багц"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (стандарт текст)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "Зориулалт: {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "файл бүрэн биш байна"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "файл хэт том байна"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "Вебсайтыг нээх"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Лицензийн текстийг хуулах"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "Тойм"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "Бүх шүүлтүүрийг арилгах"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} багц"
+msgstr[1] "{count} багц"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "Бүгд"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "Энэ компьютер"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} багц, ачаалж байна…"
+msgstr[1] "{count} багц, ачаалж байна…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "{count} багцыг харуулах"
+msgstr[1] "{count} багцыг харуулах"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "Бүгдийг арилгах"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "BYO/OS-ийн бүрэлдэхүүн хэсгийн жагсаалт алга."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "BYO/OS-ийн бүрэлдэхүүн хэсгийн жагсаалтыг үүсгэж байна…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "Жагсаалтыг үүсгэж чадсангүй: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "Жагсаалт үүсгэх"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "Үүнийг үүсгэхийн тулд эх кодын хавтаст byo-licenses-collect тушаалыг ажиллуулна уу."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Лиценз тодорхойгүй"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "{license} байх магадлалтай"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "Энэ компьютер дээр лицензийн мэдээлэл олдсонгүй."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "Шүүлтүүрт тохирох багц алга."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "Энэ багцад лицензийн текст алга."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "Лицензийн файлыг унших боломжгүй."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} багц энэ текстийг ашигладаг."
+msgstr[1] "{count} багц энэ текстийг ашигладаг."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "Текст маш урт тул зөвхөн эхлэлийг нь харуулсан."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "BYO/OS-ийн бүх программд ашигласан"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "Ашигласан программ: {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "Ашигласан программ: {programs} болон өөр {count}"
+msgstr[1] "Ашигласан программ: {programs} болон өөр {count}"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "Зохиогчийн эрх"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ба өөр {count}"
+msgstr[1] "ба өөр {count}"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "{count} зохиогчийн эрх эзэмшигч"
+msgstr[1] "{count} зохиогчийн эрх эзэмшигч"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "Гол зохиогчийн эрх эзэмшигчид"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#. Title of the window with information about an app
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "Тухай"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "Хувилбар {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "{name} аппын тухай"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "Нээлттэй эхийн зохиогчид"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Лиценз"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "{program} программыг эхлүүлж чадсангүй: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "Шалтгааныг заагаагүй."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "Энэ вебсайтыг нээх апп алга"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Файлыг харуулж чадсангүй"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "Хавтас нээх апп алга."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "Лицензийн жагсаалтыг үүсгэж байна"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "Зүйлийг нээж чадсангүй"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "Зохиогчийн эрх эзэмшигч"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "Дэлгэрэнгүй…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "Ашигласан газар"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "Нийтийн өмч"
+
+#. A kind of software licenses that allow almost everything
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "Чөлөөтэй"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Сул копилефт"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Хүчтэй копилефт"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "Нөхцөлгүй"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "Цөөн нөхцөлтэй, жишээ нь мэдэгдлийг хэвээр үлдээх"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "Өөрчлөлт нь нээлттэй эхтэй хэвээр байх ёстой"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "Үүнийг агуулсан бүтээл нээлттэй эхтэй хэвээр байх ёстой"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "Тодорхойгүй эсвэл өөрийн гэсэн нөхцөлтэй"

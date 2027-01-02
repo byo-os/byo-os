@@ -6,7 +6,7 @@ use crate::frame::FrameRequests;
 use crate::render::skip::{Drawn, NeedsFrame};
 use crate::screens::MainCamera;
 use crate::screenshot::ScreenshotRequests;
-use crate::tests::{app, send};
+use crate::tests::{STACKS, app, send};
 
 /// An app that draws into memory, in the size of its window
 fn drawing(software: Software) -> App {
@@ -37,27 +37,35 @@ fn picture(app: &mut App) -> Pixmap {
     painter.picture(main).expect("it was drawn").clone()
 }
 
-/// The same from the start, by someone who knows nothing about what was before
-fn whole(app: &mut App) -> Pixmap {
+/// What one sees of that, which is the same if there are all colors
+fn shown(app: &mut App) -> Pixmap {
+    let shown = app.world().non_send::<Painter>().shown().cloned();
+    shown.unwrap_or_else(|| picture(app))
+}
+
+/// Both from the start, by someone who knows nothing about what was before
+fn whole(app: &mut App) -> [Pixmap; 2] {
     let software = app.world().resource::<Software>().clone();
     let world = app.world_mut();
     let old = world.remove_non_send::<Painter>();
     world.insert_non_send(Painter::new(&software));
     draw(world);
-    let new = picture(app);
+    let new = [picture(app), shown(app)];
     app.world_mut().insert_non_send(old.expect("it was there"));
     new
 }
 
 fn check(app: &mut App, what: &str) {
-    let (own, new) = (picture(app), whole(app));
-    assert_eq!(own.size(), new.size());
-    let width = own.size().x as usize;
-    let pairs = own.pixels.iter().zip(&new.pixels).enumerate();
-    let other: Vec<_> = pairs.filter(|(_, (a, b))| a != b).collect();
-    if let Some((i, (a, b))) = other.first() {
-        let (x, y, count) = (i % width, i / width, other.len());
-        panic!("{what}: {count} are others, such as {x}, {y}: {a:08x} instead of {b:08x}");
+    let (own, new) = ([picture(app), shown(app)], whole(app));
+    for (own, new) in own.iter().zip(&new) {
+        assert_eq!(own.size(), new.size());
+        let width = own.size().x as usize;
+        let pairs = own.pixels.iter().zip(&new.pixels).enumerate();
+        let other: Vec<_> = pairs.filter(|(_, (a, b))| a != b).collect();
+        if let Some((i, (a, b))) = other.first() {
+            let (x, y, count) = (i % width, i / width, other.len());
+            panic!("{what}: {count} are others, such as {x}, {y}: {a:08x} instead of {b:08x}");
+        }
     }
 }
 
@@ -210,6 +218,44 @@ fn letters_of_whole_pixels_are_even() {
                     continue;
                 }
                 assert_eq!(strokes(c), vec![usual; count], "{name} {size} {c}");
+            }
+        }
+    }
+}
+
+/// The corners of a large bold B are where its stem is, and nothing sticks out of round letters.
+#[test]
+fn large_letters_have_straight_edges() {
+    use bevy::text::{hard::HardCx, tuned::Tuned};
+    for name in ["Inter", "LiberationSans-Bold"] {
+        let data = font(name);
+        let mut face = ttf_parser::Face::parse(&data, 0).unwrap();
+        face.set_variation(ttf_parser::Tag::from_bytes(b"wght"), 700.0);
+        let coords = face.variation_coordinates().iter().map(|c| c.get());
+        let coords: Vec<i16> = coords.collect();
+        let mut hard = HardCx::default();
+        hard.tuned = std::sync::Arc::new(Tuned::new(crate::font::folders_of_tuned()));
+        for size in 18..=40 {
+            let mut rows = |c: char| -> Vec<Vec<bool>> {
+                let id = face.glyph_index(c).unwrap().0;
+                let glyph = hard.glyph((&data, 1, 0), size as f32, &coords, id).unwrap();
+                let rows = glyph.pixels.chunks_exact(glyph.width as usize);
+                rows.filter(|row| row.contains(&true))
+                    .map(<[bool]>::to_vec)
+                    .collect()
+            };
+            for c in "BDEFHKLPR".chars() {
+                let rows = rows(c);
+                let first = |row: &Vec<bool>| row.iter().position(|is_on| *is_on);
+                let is_straight = rows.iter().all(|row| first(row) == first(&rows[0]));
+                assert!(is_straight, "{name} {size} {c}: {rows:?}");
+            }
+            for c in "OSaeos".chars() {
+                let rows = rows(c);
+                for row in [&rows[0], &rows[rows.len() - 1]] {
+                    let count = row.iter().filter(|is_on| **is_on).count();
+                    assert!(count >= 3, "{name} {size} {c}: {rows:?}");
+                }
             }
         }
     }
@@ -714,6 +760,57 @@ fn letters_use_the_strips_of_pixels() {
     assert_eq!(seen(&mut app, "text-smoothing=subpixel").0, 0);
 }
 
+/// Put the main camera where it sees planes as with a GPU.
+fn look_at_planes(app: &mut App) {
+    // As in `setup` and `frame_layers`
+    let fov = crate::CAMERA_3D_FOV;
+    let away = 720.0 * crate::WORLD_SCALE / 2.0 / (fov / 2.0).tan();
+    let place = Transform::from_xyz(0.0, 0.0, away);
+    let camera = main(app);
+    let projection = PerspectiveProjection { fov, ..default() };
+    app.world_mut().entity_mut(camera).insert((
+        Projection::from(projection),
+        place,
+        GlobalTransform::from(place),
+    ));
+}
+
+/// What has a higher order is in front, also if that changes later.
+#[test]
+fn planes_are_stacked_by_where_they_are() {
+    for is_direct in [false, true] {
+        let mut app = drawing(Software {
+            is_direct,
+            ..default()
+        });
+        look_at_planes(&mut app);
+        for (step, order) in STACKS {
+            send(&mut app, step);
+            // Bevy's own system for this needs a window.
+            let world = app.world_mut();
+            let mut cameras = world.query_filtered::<&mut Camera, Without<MainCamera>>();
+            for mut camera in cameras.iter_mut(world) {
+                camera.computed.target_info = Some(bevy::camera::RenderTargetInfo {
+                    physical_size: UVec2::new(900, 500),
+                    scale_factor: 1.0,
+                });
+            }
+            send(&mut app, "");
+            app.update();
+            let seen = picture(&mut app);
+            let pixel = seen.row(seen.size().y / 2)[seen.size().x as usize / 2];
+            let [_, red, green, blue] = pixel.to_be_bytes();
+            let front = match red.max(green).max(blue) {
+                most if most == red => "back",
+                most if most == green => "a",
+                _ => "c",
+            };
+            assert_eq!(front, order[2], "{is_direct}: {step}: {pixel:08x}");
+            check(&mut app, step);
+        }
+    }
+}
+
 /// The side that is farther away is smaller, also without pictures of groups, and what changes in it is drawn again.
 #[test]
 fn tilted_layers_have_perspective() {
@@ -722,17 +819,7 @@ fn tilted_layers_have_perspective() {
             is_direct,
             ..default()
         });
-        // As in `setup` and `frame_layers`
-        let fov = crate::CAMERA_3D_FOV;
-        let away = 720.0 * crate::WORLD_SCALE / 2.0 / (fov / 2.0).tan();
-        let place = Transform::from_xyz(0.0, 0.0, away);
-        let camera = main(&mut app);
-        let projection = PerspectiveProjection { fov, ..default() };
-        app.world_mut().entity_mut(camera).insert((
-            Projection::from(projection),
-            place,
-            GlobalTransform::from(place),
-        ));
+        look_at_planes(&mut app);
         send(
             &mut app,
             "+layer a width=400 height=300 rotate-y=50 {
@@ -810,6 +897,55 @@ fn bit_by_bit_is_the_same_with_few_colors() {
             send(&mut app, step);
             app.update();
             check(&mut app, &format!("{screen:?}: {step}"));
+        }
+    }
+}
+
+/// A list with grays that need dots, whose rows are in it at places that no pattern fits
+const LIST: &str =
+    "+view a class=\"absolute left-[7px] top-[5px] w-[300px] h-[240px] bg-[#cfcfcf] p-3\" {
+     +view list class=\"w-60 h-40 overflow-y-scroll flex flex-col\" {
+       +view l1 class=\"w-full h-[93px] bg-[#8a8a8a] shrink-0\"
+       +view l2 class=\"w-full h-[71px] shrink-0\"
+       +view l3 class=\"w-40 h-[300px] ml-5 bg-gradient-to-r from-black to-white shrink-0\" } }";
+
+/// The dots of what is scrolled move with it, and they are those that someone else would draw.
+#[test]
+fn dots_move_with_what_is_scrolled() {
+    // The last one is drawn on its own, and then composited.
+    let effect = LIST.replace("p-3", "p-3 opacity-90 drop-shadow-lg");
+    for (is_direct, scene) in [(false, LIST), (true, LIST), (false, effect.as_str())] {
+        for screen in [
+            Screen::Mono,
+            Screen::Gray(4),
+            Screen::Bits(5, 6, 5),
+            Screen::Inks(byo_raster::Inks::vga()),
+        ] {
+            let mut app = drawing(Software {
+                paper: Some(screen),
+                is_direct,
+                ..default()
+            });
+            send(&mut app, scene);
+            app.update();
+            let mut before = shown(&mut app);
+            for (from, to) in [(0, 1), (1, 8), (8, 47), (47, 30), (30, 120)] {
+                send(&mut app, &format!(".scroll-to list y={to}"));
+                app.update();
+                let what = format!("{screen:?} {is_direct} {from} {to}");
+                check(&mut app, &what);
+                let after = shown(&mut app);
+                let by = to - from;
+                // All rows of the list that one sees in both
+                for y in 20..170 {
+                    if !(20..170).contains(&(y + by)) {
+                        continue;
+                    }
+                    let row = |p: &Pixmap, y: i32| p.row(y as u32)[20..250].to_vec();
+                    assert!(row(&after, y) == row(&before, y + by), "{what}: {y}");
+                }
+                before = after;
+            }
         }
     }
 }

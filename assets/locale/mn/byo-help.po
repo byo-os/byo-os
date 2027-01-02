@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "Хуудсыг хуулах"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "Бүх сэдвээс хайх"
+
+#. Goes to the first page of the help
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "Тавтай морилно уу"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "Сэдэв"
+
+#. The table of contents
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "Гарчиг"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "Гарын авлагын хуудас"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "Олдсонгүй"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} олдсон"
+msgstr[1] "{count} олдсон"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "Энэ хуудаснаас хайх"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” гэсэн хайлтад илэрц алга"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "Хуудас алга"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} илэрц"
+msgstr[1] "{count} илэрц"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "Хайлтын үр дүн"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} хуудас"
+msgstr[1] "{count} хуудас"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "Үндсэн ойлголт"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "Аппууд"
+
+#: apps/help/src/lib.rs
+msgctxt "book"
+msgid "Manual"
+msgstr "Гарын авлага"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” гэснийг нээж чадсангүй"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "Хуудас байхгүй эсвэл гэмтсэн байж магадгүй."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "Хажуугийн самбараас сэдэв сонгох эсвэл хайна уу."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "Энэ сэдвээр тусламж алга"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "Тушаалууд"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "Системийн удирдлага"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "Файлын формат"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "Тойм ба дүрэм"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "Тоглоом"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "Системийн дуудлага"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "Сангийн функц"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "Цөмийн функц"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Tcl тушаал"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "Дотоод хуудас"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "Ийм хуудас алга"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "Ийм файл алга"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "Хуудас байхгүй эсвэл хоосон байна"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "Хэт удаан үргэлжиллээ"

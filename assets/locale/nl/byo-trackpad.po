@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "Gamecontroller"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "Tekstveld"
 
@@ -26,11 +35,6 @@ msgstr "Normale aanwijzer"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "Snelle aanwijzer"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "Trackpad"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

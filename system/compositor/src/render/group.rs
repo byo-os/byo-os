@@ -113,6 +113,10 @@ pub struct Effects {
     pub bubble: f32,
     /// How strong the colors of the film of a bubble are, up to 1.
     pub film: f32,
+    /// The background, relief and bubble are a cross, whose arms are as wide as this part of it. 0 if they aren't.
+    pub cross: f32,
+    /// Of its background, as that of the node would be a box
+    pub cross_color: Color,
     /// How much what is behind it is bent by ripples, up to 1.
     pub ripple: f32,
     /// It looks like a pane of glass.
@@ -200,6 +204,8 @@ impl Default for Effects {
             relief: 0.0,
             bubble: 0.0,
             film: 1.0,
+            cross: 0.0,
+            cross_color: Color::NONE,
             ripple: 0.0,
             glass: None,
             emerge: 1.0,
@@ -213,6 +219,11 @@ impl Default for Effects {
 }
 
 impl Effects {
+    /// How wide the narrowest part of it is, as a part of all of it
+    pub fn arms(&self) -> f32 {
+        if self.cross > 0.0 { self.cross } else { 1.0 }
+    }
+
     /// Whether what is behind has to be known.
     pub fn has_backdrop(&self) -> bool {
         self.backdrop_invert || self.has_glass()
@@ -457,6 +468,7 @@ impl GroupMaterial {
                 max: p.half_size,
                 corners: Corners(radii),
             },
+            cross: p.cross,
             opacity: p.opacity,
             clips_corners: p.clip_corners > 0.0,
             emerge: p.emerge,
@@ -537,6 +549,7 @@ struct GroupParams {
     emerge_flat: f32,
     /// Something is drawn in it. Otherwise, its texture has nothing in it.
     has_content: f32,
+    cross: f32,
     /// How strong the light of glass is, that of its lines, and how far its shadow goes. The last one
     /// isn't used.
     glass: Vec4,
@@ -1335,7 +1348,7 @@ pub fn arrange_groups(
                 false => 0.0,
             },
             edge: match effects.bubble > 0.0 {
-                true => super::relief::bubble_depth(node.size, scale),
+                true => super::relief::bubble_depth(node.size * effects.arms(), scale),
                 false => (super::relief::edge(effects.relief) * scale).max(1.0),
             },
             reach: match effects.bubble > 0.0 {
@@ -1350,6 +1363,7 @@ pub fn arrange_groups(
             clip_corners: f32::from(u8::from(effects.clip_corners)),
             emerge_flat: f32::from(u8::from(effects.emerge_flat)),
             has_content: f32::from(u8::from(has_content)),
+            cross: effects.cross,
             invert: f32::from(u8::from(effects.backdrop_invert)),
             glass: effects.glass.map_or(Vec4::ZERO, |g| {
                 Vec4::new(g.strength, g.lines, g.shadow * scale, 0.0)

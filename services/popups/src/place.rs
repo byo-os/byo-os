@@ -19,6 +19,16 @@ impl Rect {
         }
     }
 
+    /// With its two axes exchanged, for menus whose items are next to each other: what was at the right is below
+    pub fn exchanged(self) -> Rect {
+        Rect {
+            x: self.y,
+            y: self.x,
+            w: self.h,
+            h: self.w,
+        }
+    }
+
     pub fn has(&self, (x, y): Point) -> bool {
         (self.x..self.x + self.w).contains(&x) && (self.y..self.y + self.h).contains(&y)
     }
@@ -102,6 +112,23 @@ pub fn beside(item: Rect, size: (f64, f64), screen: Rect) -> (f64, f64) {
     )
 }
 
+/// Below an item of a menu whose items go from top to bottom, or above it: what [`beside`] does, turned
+pub fn beside_turned(item: Rect, (w, h): (f64, f64), screen: Rect) -> Point {
+    let (y, x) = beside(item.exchanged(), (h, w), screen.exchanged());
+    (x, y)
+}
+
+/// [`below`] if the interface is turned: at the right of what has opened it, or else at its left
+pub fn below_turned(anchor: Rect, (w, h): (f64, f64), screen: Rect) -> Point {
+    let (y, x) = below(anchor.exchanged(), (h, w), screen.exchanged());
+    (x, y)
+}
+
+/// [`aims_at`] for such a menu
+pub fn aims_at_turned(from: Point, to: Point, menu: Rect) -> bool {
+    aims_at((from.1, from.0), (to.1, to.0), menu.exchanged())
+}
+
 /// Where [`below`] or [`beside`] puts something if people read from right to left: it ends where the other begins, and submenus open
 /// to the left.
 pub fn turned(
@@ -138,6 +165,33 @@ mod tests {
         let from = (600.0, 390.0);
         assert!(aims_at(from, (560.0, 350.0), menu));
         assert!(!aims_at(from, (620.0, 350.0), menu));
+    }
+
+    #[test]
+    fn submenus_below_items() {
+        let rect = |x, y, w, h| Rect { x, y, w, h };
+        let screen = rect(0.0, 0.0, 1000.0, 800.0);
+        let size = (300.0, 200.0);
+        let item = rect(400.0, 100.0, 28.0, 180.0);
+        assert_eq!(beside_turned(item, size, screen), (394.0, 281.0));
+        // Above, if there is no space
+        let item = rect(400.0, 500.0, 28.0, 180.0);
+        assert_eq!(beside_turned(item, size, screen), (394.0, 299.0));
+        let menu = rect(394.0, 281.0, 300.0, 200.0);
+        assert!(aims_at_turned((410.0, 200.0), (450.0, 230.0), menu));
+        assert!(!aims_at_turned((410.0, 200.0), (450.0, 200.0), menu));
+    }
+
+    #[test]
+    fn menus_next_to_buttons() {
+        let rect = |x, y, w, h| Rect { x, y, w, h };
+        let screen = rect(0.0, 0.0, 1000.0, 800.0);
+        let size = (100.0, 200.0);
+        let button = rect(400.0, 100.0, 24.0, 90.0);
+        assert_eq!(below_turned(button, size, screen), (428.0, 100.0));
+        // At its left, if there is no space
+        let button = rect(950.0, 700.0, 24.0, 90.0);
+        assert_eq!(below_turned(button, size, screen), (846.0, 592.0));
     }
 
     #[test]

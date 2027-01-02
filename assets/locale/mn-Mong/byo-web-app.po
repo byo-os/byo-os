@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠲᠧᠺᠰᠲ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠨᠢᠭᠤᠷ"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "ᠰᠢᠯᠵᠢᠬᠦ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "ᠪᠤᠰᠤᠳ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠡᠨᠳᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "ᠪᠤᠴᠠᠬᠤ ᠪᠠ ᠤᠷᠠᠭᠰᠢᠯᠠᠬᠤ"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠠᠴᠠ ᠡᠷᠢᠬᠦ"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} / {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} ᠪᠣᠯ {name} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠡᠰᠡᠭ ᠪᠢᠰᠢ ᠲᠤᠯᠠ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠪᠡ᠃"
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} ᠳᠠᠷᠠᠭᠠᠬᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ᠎ᠡ᠄ {site}᠃ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "ᠡᠨᠳᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠪᠡᠷ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ {site} ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ 《{new}》 ᠭᠡᠵᠦ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ ᠦᠦ?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠣᠯᠢᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠰᠣᠯᠢᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠰᠢᠨ᠎ᠡ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠨᠥᠯᠥᠭᠡ ᠦᠭᠡᠢ᠃ ᠲᠠ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠡᠴᠡ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠳᠤ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠰᠠᠨ ᠪᠠᠢᠳᠠᠯ ᠪᠠᠭᠲᠠᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠪᠠᠰᠠ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ᠎ᠳᠦ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠪᠠ᠃"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠬᠦᠰᠡᠭᠰᠡᠨ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠪᠤᠷᠤᠭᠤ ᠬᠠᠷᠢᠭᠤ ᠢᠯᠡᠭᠡᠪᠡ᠃"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ (https) ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "《{file}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ 《{app}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠪᠡᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ 《{app}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠪᠡᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠦ?"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ 《{app}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠪᠡᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "《{file}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "ᠨᠢᠭᠡ ᠳᠣᠷ ᠬᠠᠮᠤᠭ ᠣᠯᠠᠨ᠎ᠳᠤ {count} ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+msgstr[1] "ᠨᠢᠭᠡ ᠳᠣᠷ ᠬᠠᠮᠤᠭ ᠣᠯᠠᠨ᠎ᠳᠤ {count} ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠨᠢᠭᠡ ᠳᠣᠷ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ᠎ᠳᠦ {most} MB ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ᠄ {site}"

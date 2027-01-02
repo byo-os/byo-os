@@ -362,7 +362,7 @@ msgstr "Letreiro de Neon"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Blueprint"
-msgstr "Planta de arquiteto"
+msgstr "Planta de Arquiteto"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Echo"

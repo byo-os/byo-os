@@ -1,0 +1,558 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠠᠯᠪᠤᠷᠢ ᠡᠭᠦᠷᠭᠡ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgctxt "state"
+msgid "Completed"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+msgctxt "state"
+msgid "Flagged"
+msgstr "ᠲᠤᠭ᠎ᠲᠠᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "ᠲᠡᠷᠢᠭᠦᠯᠡᠬᠦ ᠵᠡᠷᠭᠡ"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "ᠰᠢᠭᠵᠢᠬᠦ ᠭᠠᠵᠠᠷ"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠡᠮᠦᠨᠡᠬᠢ ᠵᠠᠢ᠎ᠶᠢ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠡᠮᠦᠨᠡᠬᠢ ᠵᠠᠢ᠎ᠶᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "ᠭᠠᠷ᠎ᠢᠶᠠᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠎ᠪᠠᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "ᠲᠡᠷᠢᠭᠦᠯᠡᠬᠦ ᠵᠡᠷᠭᠡ᠎ᠪᠡᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "ᠭᠠᠷᠴᠠᠭ᠎ᠢᠶᠠᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#. The list of reminders with a date
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "ᠴᠠᠭ ᠲᠣᠭᠲᠠᠭᠰᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "ᠲᠤᠭ ᠲᠠᠯᠪᠢᠭᠰᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "ᠥᠨᠥᠳᠥᠷ ᠣᠷᠣᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "ᠨᠢᠭᠡ ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "ᠬᠥᠬᠡ"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "ᠣᠶᠤ ᠥᠩᠭᠡ"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "ᠠᠯᠲᠠᠨ ᠥᠩᠭᠡ"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "ᠤᠯᠠᠪᠤᠷ ᠥᠩᠭᠡ"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "ᠤᠯᠠᠭᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "ᠶᠠᠭᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr ""
+
+#. The icon of a house, for a list of what there is to do at home
+#: apps/reminders/src/draw.rs
+msgctxt "house"
+msgid "Home"
+msgstr "ᠭᠡᠷ"
+
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "ᠠᠵᠢᠯ"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "ᠰᠤᠷᠭᠠᠭᠤᠯᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "ᠬᠤᠳᠠᠯᠳᠤᠨ ᠠᠪᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "ᠬᠣᠭᠣᠯᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "ᠪᠡᠯᠡᠭ"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "ᠵᠢᠭᠤᠯᠴᠢᠯᠠᠯ"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "ᠨᠣᠮ"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠲᠠᠮᠢᠷ"
+
+#: apps/reminders/src/draw.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "ᠡᠷᠡᠭᠦᠯ ᠮᠡᠨᠳᠦ"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "ᠲᠡᠵᠢᠭᠡᠪᠦᠷᠢ ᠠᠮᠢᠲᠠᠨ"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "ᠴᠡᠴᠡᠷᠯᠢᠭ"
+
+#. An icon for a list of reminders
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "ᠵᠠᠰᠠᠪᠠᠷᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "ᠵᠣᠭᠣᠰ"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "ᠣᠳᠤ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. The verb: mark a reminder as completed
+#. The verb: mark a reminder with a flag
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "ᠲᠤᠭ ᠲᠠᠯᠪᠢᠬᠤ"
+
+#. The verb: mark a reminder as completed
+#: apps/reminders/src/draw.rs
+msgctxt "complete"
+msgid "Done"
+msgstr "ᠳᠠᠭᠤᠰᠬᠠᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "ᠲᠡᠷᠢᠭᠦᠯᠡᠬᠦ ᠵᠡᠷᠭᠡ ᠳᠣᠣᠷ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "ᠲᠡᠷᠢᠭᠦᠯᠡᠬᠦ ᠵᠡᠷᠭᠡ ᠳᠤᠮᠳᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "ᠲᠡᠷᠢᠭᠦᠯᠡᠬᠦ ᠵᠡᠷᠭᠡ ᠥᠨᠳᠥᠷ"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "ᠲᠧᠺᠰᠲ ᠬᠡᠪᠡᠷ ᠦᠯᠡᠳᠡᠭᠡᠭᠰᠡᠨ"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "ᠲᠧᠺᠰᠲ ᠬᠡᠪᠡᠷ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "ᠥᠨᠥᠳᠥᠷ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "ᠲᠤᠭ᠎ᠲᠠᠢ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "ᠴᠠᠭ ᠲᠣᠭᠲᠠᠭᠰᠠᠨ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#. Label: when something has to be done
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#. A label for how often the reminder repeats
+#: apps/reminders/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "ᠳᠠᠪᠬᠤᠷᠳᠠᠯᠲᠠ"
+
+#. A label for the date on which a reminder stops repeating
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠡᠳᠦᠷ"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠡᠰᠡᠪᠡᠯ 《{example}》"
+
+#. A label for when to be reminded, such as “5 minutes before”
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠬᠤ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "ᠭᠡᠷ᠂ ᠴᠡᠴᠡᠷᠯᠢᠭ"
+
+#. A web address. The noun
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "ᠰᠠᠯᠪᠤᠷᠢ ᠡᠭᠦᠷᠭᠡ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ᠂ ᠪᠤᠶᠤ 《ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠄ {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠄ {date}᠂ {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "ᠠᠩᠬᠠᠨ᠎ᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "7:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "8:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "9:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "10:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "12:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "18:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠦᠵᠡᠮᠵᠢ"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠣᠯ"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "ᠨᠠᠳᠤᠷ ᠰᠠᠨᠠᠭᠤᠯᠬᠤ"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "ᠡᠳᠦᠷ᠎ᠲᠡᠢ ᠪᠣᠯᠪᠠᠴᠤ ᠴᠠᠭ ᠦᠭᠡᠢ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#. A heading above reminders that are late
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠬᠡᠲᠦᠷᠡᠭᠰᠡᠨ"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "ᠡᠳᠦᠷ ᠪᠦᠷᠢ"
+msgstr[1] "{count} ᠡᠳᠦᠷ ᠲᠤᠲᠤᠮ"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠡᠳᠦᠷ ᠪᠦᠷᠢ"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "ᠭᠠᠷᠠᠭ ᠪᠦᠷᠢ"
+msgstr[1] "{count} ᠭᠠᠷᠠᠭ ᠲᠤᠲᠤᠮ"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2 ᠭᠠᠷᠠᠭ ᠪᠦᠷᠢ"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "ᠰᠠᠷ᠎ᠠ ᠪᠦᠷᠢ"
+msgstr[1] "{count} ᠰᠠᠷ᠎ᠠ ᠲᠤᠲᠤᠮ"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "ᠵᠢᠯ ᠪᠦᠷᠢ"
+msgstr[1] "{count} ᠵᠢᠯ ᠲᠤᠲᠤᠮ"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "ᠲᠤᠬᠠᠢ ᠡᠳᠦᠷ᠎ᠦᠨ 9:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "ᠲᠤᠬᠠᠢ ᠡᠳᠦᠷ᠎ᠦᠨ 18:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 ᠡᠳᠦᠷ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ 9:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ 9:00 ᠴᠠᠭ᠎ᠲᠤ"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠪᠣᠯᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 ᠴᠠᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 ᠡᠳᠦᠷ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#. The priority of a reminder
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "ᠳᠣᠣᠷ᠎ᠠ"
+
+#: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "Medium"
+msgstr "ᠳᠤᠮᠳᠠ"
+
+#: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "High"
+msgstr "ᠥᠨᠳᠥᠷ"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#. It is repeated in some way that can’t be said in short
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "ᠳᠠᠪᠲᠠᠭᠳᠠᠨ᠎ᠠ"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "{days} ᠪᠦᠷᠢ"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every}᠂ {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every}᠂ ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠡᠳᠦᠷ"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every}᠂ {day} ᠳᠤᠭᠠᠷ ᠡᠳᠦᠷ"

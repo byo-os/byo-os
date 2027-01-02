@@ -1,0 +1,731 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "“{name}” диск алга."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "“{name}” дискийг нээж чадсангүй: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "“{name}” нь QCOW2 форматтай дискийн имиж биш."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "“{name}” диск өөр файлаас хамаардаг бөгөөд үүнийг дэмждэггүй."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Тодорхойгүй дискийн формат"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Ийм нэртэй хэд хэдэн агшны хуулбар байна. Аль нэгийг нь устгахын тулд машиныг эхлүүлнэ үү."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Энэ имиж өөр хавтас дахь файлаас хамаардаг бөгөөд үүнийг дэмждэггүй."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "“{format}” форматтай имижийг дэмждэггүй."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Шалтгааныг заагаагүй."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Дискийн имиж"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Дискийн имиж"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Шинэ машин…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Хогийн саванд хийх…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Машин"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Эхлүүлэх"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Унтраах"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Дахин эхлүүлэх…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Хүчээр зогсоох…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Дискийн имиж сонгох…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Дискийн имижийг гаргах"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Агшны хуулбар авах…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Ctrl+Alt+Delete илгээх"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Машины тохиргоог харуулах"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Виртуал машинууд"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Дэлгэцийг харуулах"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Машины тохиргоо"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Шинэ машин"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Машин хайж байна…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Машин сонгоогүй"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Машин алга"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Машин үүсгэх эсвэл дискийн имижийг энд тавина уу."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Эхлүүлж байна…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Энэ машиныг нээх боломжгүй"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Гарыг чөлөөлөхийн тулд {keys} дарна уу"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Машиныг ашиглахын тулд дэлгэцийг нь сонгоно уу"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} МБ"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} ГБ"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "ГБ"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "Энэ машины процессорын төрөл энэ компьютерийнхээс өөр тул удаан ажиллана."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Энэ машин удаан ажиллана. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Энэ машиныг ажиллуулахын тулд {arch} архитектурт зориулсан QEMU суулгана уу."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "Өөрчлөлт дараагийн удаа эхлэхэд хэрэгжинэ."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Системд драйвер нь байгаа төхөөрөмжүүдийг сонгоно"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "Систем"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Техник хангамж"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Архитектур"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "Процессор"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Суулгасан систем ихэвчлэн зөвхөн суулгах үеийн тохиргоогоор эхэлдэг."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Фирмвэр"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Өндөр нягтралтай дэлгэц дээр илүү тод боловч удаан"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Бүрэн нягтрал"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} ашигласан"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Томсгох…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Дискийн имиж"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Гаргах"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Дискийн имижээс эхлүүлэх"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Агшны хуулбар дискийг агуулах боловч санах ойд нээлттэй байгаа зүйлийг агуулдаггүй."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Агшны хуулбар"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Сэргээх…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "Эхлээд энэ компьютерийн порт, дараа нь машин доторх порт. Зөвхөн энэ компьютер тэдгээрийг ашиглаж чадна."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Дамжуулсан порт"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "Хуваалцалт"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Машинд “spice-vdagent” шаардлагатай"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "QEMU-гийн энэ хувилбар үүнийг дэмждэггүй."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Түр санах ойг хуваалцах"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Хуваалцсан хавтас"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Өөрчлөхийг зөвшөөрөх"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "“/mnt” дотор нээхийн тулд машин дээр энэ тушаалыг ажиллуулна уу: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Тушаал"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Суулгах дискийн имиж"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Дискийн имиж"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Хоосон диск"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "ISO файлаас систем суулгана."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Системтэй бэлэн дискийг хуулна. Эх хувь хэвээр үлдэнэ."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Системгүй машин үүсгэнэ."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "Имиж"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Ашиглаж эхэлсний дараа л энэ компьютер дээр зай эзэлнэ"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Дискийн хэмжээ"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 системд TPM шаардлагатай боловч эдгээр машинд байхгүй."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Шинэ виртуал машин"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "“{name}” машиныг үүсгэж байна…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Агшны хуулбар авах"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Та дискийг дараа нь энэ төлөвт сэргээж болно. Эхлээд машиныг унтраасан нь дээр."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "“{name}” хуулбарыг сэргээх үү?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "“{name}” машины диск дээрх бүх зүйл тухайн үеийнхээрээ болно. Түүнээс хойших өөрчлөлт устана."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Сэргээх"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "“{name}” агшны хуулбарыг устгах уу?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "“{name}” машин өөрөө хэвээр үлдэнэ. Үүнийг буцаах боломжгүй."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Дискийг томсгох"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Шинэ хэмжээг ГБ-аар оруулна уу. Дараа нь багасгах боломжгүй. Машин доторх систем хуваалтаа өөрөө томсгох ёстой."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "Хэмжээ (ГБ)"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Томсгох"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "“{name}” машиныг хүчээр зогсоох уу?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "Энэ нь залгуураас нь салгахтай адил. Хадгалаагүй ажил устана."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Хүчээр зогсоох"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "“{name}” машиныг унтраалгүйгээр дахин эхлүүлэх үү?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "Хадгалаагүй ажил устана."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Дахин эхлүүлэх"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "“{name}” машиныг хогийн саванд хийх үү?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Диск болон бүх агшны хуулбар нь хамт орно."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "“{name}” машиныг ажилласан хэвээр үлдээх үү?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "{count} машиныг ажилласан хэвээр үлдээх үү?"
+msgstr[1] "{count} машиныг ажилласан хэвээр үлдээх үү?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "Ажилласан хэвээр үлдсэн машин “Виртуал машинууд” аппыг дахин нээхэд энд байна."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Дахин асуухгүй"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Ажилласан хэвээр үлдээх"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "“{name}” машиныг хогийн саванд хийж чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Хавтсыг үүсгэж чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Аль хэдийн ажиллаж байна."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Фирмвэрийг тохируулж чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "QEMU эхлүүлж чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU хариу өгөхгүй байна."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "QEMU-тэй холбогдож чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "Энэ компьютерийн {port} порт аль хэдийн ашиглагдаж байна."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "Дискийг нь өөр программ ашиглаж байна."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Сул санах ой хүрэлцэхгүй байна."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Агшны хуулбар авч чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Агшны хуулбарыг сэргээж чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Агшны хуулбарыг устгаж чадсангүй: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Дискийг томсгож чадсангүй: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel эсвэл AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "“{file}” файл дахь “{key}” буруу байна. Боломжит утга: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "“{file}” файл дахь “{key}” нь ижил хавтаст байгаа файлын нэр байх ёстой."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "“{file}” файл дахь “{key}” нь {list} маягийн жагсаалт байх ёстой."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "“{file}” файлыг уншиж чадсангүй: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "“{file}” файлыг хадгалж чадсангүй: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "“{file}” файл дахь “{key}” нь текст байх ёстой."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "“{file}” файл дахь “{key}” нь true эсвэл false байх ёстой."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "“{file}” файл дахь “{key}” нь {least}–{most} хоорондын тоо байх ёстой."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "“{file}” файл дахь “{key}” нь бүтэн зам байх ёстой."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "“{file}” файл буруу байна: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Машин"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Нээх боломжгүй"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Унтрааж байна…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Ажиллаж байна"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "“{name}” машин унтарсангүй. Хариу өгөхгүй бол Машин > Хүчээр зогсоох гэснийг сонгоно уу."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Зарим машин хараахан унтраагүй байна."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "“{name}” гэснийг эхлүүлж чадсангүй: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "“{name}” машин гэнэт зогслоо: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "“{name}” машин агшны хуулбарыг өөрчилж чадсангүй: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "“{name}” машин дискийн имижийг оруулж чадсангүй: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "“{name}” машин дискийн имижийг гаргаж чадсангүй: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "“{name}” машин түр зогсож чадсангүй: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "“{name}” машин унтарч чадсангүй: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Машин үүсгэхийн тулд QEMU суулгана уу."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Виртуал машин үүсгэж байна"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Машиныг үүсгэж чадсангүй: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "“{name}” нь дискийн имиж биш."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Агшны хуулбар"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "Шинэ хэмжээ одоогийнхоос том байх ёстой."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Дискийн имиж сонгох"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Хуваалцах хавтас сонгох"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Энэ компьютерийн порт бүрийг зөвхөн нэг удаа ашиглаж болно."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "“{text}” буруу байна. Портыг “2222:22” эсвэл “5353:53/udp” хэлбэрээр оруулна уу."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Хавтсыг харуулж чадсангүй: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "QEMU-гийн энэ хувилбар техник хангамжийн виртуалчлалыг дэмждэггүй."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "“{path}” нэрнээсээ болж ашиглах боломжгүй байна."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "Энэ архитектурт зориулсан UEFI фирмвэрийг суулгаагүй байна."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "“{name}” дискийн имиж алга. Үүнийг гаргах эсвэл өөрийг сонгоно уу."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "“{path}” хуваалцсан хавтас алга."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Машины хавтас"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "Шинэ машины өгөгдмөл хавтас"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "Ажиллаж буй машинтай цонхыг хаахад"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Асуух"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Ажилласан хэвээр үлдээнэ"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Унтраана"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "Машин руу ⌘ товчлуурыг илгээх хэлбэр"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Command эсвэл Windows товчлуур"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "“{path}” файлыг бусад хүн нээх боломжтой"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Энэ Mac техник хангамжийн виртуалчлалыг дэмждэггүй."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "Танд KVM ашиглах зөвшөөрөл алга. Бүртгэлээ “kvm” бүлэгт нэмээд дахин нэвтэрнэ үү."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM-ийг ашиглах боломжгүй. Энэ компьютерийн фирмвэрийн тохиргоонд техник хангамжийн виртуалчлал унтраалттай байж магадгүй."

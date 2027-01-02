@@ -1,0 +1,468 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "ᠦᠵᠦᠭᠦᠷ ᠨᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "ᠰᠢᠤᠳᠠᠨ"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "ᠳᠠᠩᠰᠠ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "ᠡᠨᠡ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠨᠡᠮᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠪᠢᠴᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠵᠠᠷᠢᠮ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "ᠳᠠᠮᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠰᠢᠤᠳᠠᠨ"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "ᠢᠯᠡᠭᠡᠭᠴᠢ"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "ᠭᠠᠷᠴᠠᠭ"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} ᠪᠢᠴᠢᠭᠰᠡᠨ ᠨᠢ᠄"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date}᠂ {who} ᠪᠢᠴᠢᠭᠰᠡᠨ ᠨᠢ᠄"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ IMAP᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google ᠶᠡᠷᠦ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠱᠠᠭᠠᠷᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ 2 ᠠᠯᠬᠤᠮ᠎ᠤᠨ ᠪᠠᠲᠤᠯᠠᠭᠠᠵᠢᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple ᠶᠡᠷᠦ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠲᠤᠰᠬᠠᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠱᠠᠭᠠᠷᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft ᠵᠥᠪᠬᠡᠨ ᠥᠪᠡᠷ᠎ᠲᠦ ᠨᠢ ᠪᠦᠷᠢᠳᠬᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ᠂ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃ 《ᠰᠢᠤᠳᠠᠨ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠦᠷᠢᠳᠬᠡᠭᠳᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo ᠶᠡᠷᠦ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠱᠠᠭᠠᠷᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL ᠶᠡᠷᠦ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠱᠠᠭᠠᠷᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail ᠶᠡᠷᠦ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠱᠠᠭᠠᠷᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠨᠢ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠲᠤᠰᠠᠭᠠᠷ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠱᠠᠭᠠᠷᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠲᠥᠪ᠎ᠳᠦ ᠨᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠵᠥᠪᠬᠡᠨ Proton Mail Bridge᠎ᠢᠶᠡᠷ ᠳᠠᠮᠵᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠪᠠᠯ ᠲᠡᠭᠦᠨ᠎ᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠣᠯᠣᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "ᠡᠨᠡ ᠬᠠᠩᠭᠠᠭᠴᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ᠃"
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "《{address}》 ᠭᠡᠬᠦ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ ᠨᠢᠭᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "ᠳᠠᠭᠠᠯᠳᠠ ᠮᠠᠲ᠋ᠧᠷᠢᠶᠠᠯ ᠨᠡᠢᠲᠡ 50 MB᠎ᠠᠴᠠ ᠶᠡᠬᠡ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "ᠨᠣᠣᠷᠠᠭ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "《{file}》 ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ᠎ᠠᠴᠠ ᠡᠮᠦᠨ᠎ᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠡᠨᠲᠡ ᠢᠯᠡᠭᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ᠃ ᠳᠠᠬᠢᠨ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ 《ᠢᠯᠡᠭᠡᠭᠰᠡᠨ》 ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ ᠪᠤᠶᠤ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ᠎ᠠᠴᠠ ᠠᠰᠠᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ {port} ᠦᠵᠦᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠯ ᠬᠠᠩᠭᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠠᠭᠠᠪᠠ᠃"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "ᠹᠠᠢᠯ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "ᠹᠠᠢᠯ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "ᠵᠠᠮ ᠨᠢ ᠨᠠᠯᠠᠭᠤ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠡᠬᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠫᠷᠣᠭᠷᠠᠮ ᠪᠣᠯᠤᠨ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠲᠤᠯᠠ ᠵᠥᠪᠬᠡᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠂ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "ᠲᠤᠭ ᠲᠠᠯᠪᠢᠬᠤ"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "ᠲᠤᠭ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "ᠲᠡᠮᠳᠡᠭ ᠨᠢ seen ᠪᠤᠶᠤ flagged ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠬᠦ"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ᠎ᠳᠤ ᠰᠢᠭᠵᠢᠬᠦ"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "ᠰᠢᠭᠵᠢᠬᠦ"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠰᠢᠤᠳᠠᠨ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "ᠵᠥᠪᠬᠡᠨ 《ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ》 ᠪᠣᠯᠣᠨ 《ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ》᠎ᠢ ᠬᠣᠭᠣᠰᠣᠯᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "ᠪᠤᠴᠠᠭᠠᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "ᠬᠠᠢᠬᠤ ᠲᠧᠺᠰᠲ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠲᠤᠯᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "ᠣᠳᠣ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠤᠶᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠦᠨᠡᠮᠯᠡᠯ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠨᠢᠰᠤᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "ᠡᠨᠡ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(ᠭᠠᠷᠴᠠᠭ ᠦᠭᠡᠢ)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "《{subject}》 ᠭᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} ᠰᠢᠨ᠎ᠡ ᠵᠠᠩᠭᠢ"
+msgstr[1] "{count} ᠰᠢᠨ᠎ᠡ ᠵᠠᠩᠭᠢ"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "《{subject}》 ᠭᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠨᠡᠷ᠎ᠡ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "ᠦᠵᠦᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠯ ᠦᠭᠡᠢ ᠪᠣᠯ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠤᠶᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "{server} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠦᠨᠡᠮᠯᠡᠯ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠄ {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠄ {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠰᠠᠨᠠᠮᠰᠠᠷ ᠦᠭᠡᠢ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠢᠯᠡᠭᠡᠪᠡ᠄ {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠨᠢ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠂ ᠡᠰᠡᠪᠡᠯ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠴᠠᠭ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "ᠬᠠᠷᠠᠬᠠᠨ ᠬᠦᠴᠦᠨ᠎ᠲᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠴᠠᠭ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠭᠰᠠᠨ"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠢᠲᠡᠭᠡᠳᠡᠭ ᠪᠠᠢᠭᠤᠯᠭ᠎ᠠ ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ ᠵᠢᠷᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠡᠨ ᠨᠢᠭᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠤᠯᠠᠭᠠᠢᠯᠠᠨ ᠰᠣᠨᠣᠰᠵᠤ ᠪᠠᠢᠬᠤ ᠪᠣᠯᠤᠮᠵᠢ᠎ᠲᠠᠢ"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ {port} ᠦᠵᠦᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠬᠠᠩᠭᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ {limit} MB ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠰᠢᠤᠳᠠᠨ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠲᠤᠰᠬᠠᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "ᠨᠢᠭᠡ ᠬᠠᠶᠢᠭ ᠨᠢ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "ᠨᠣᠣᠷᠠᠭ"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "ᠪᠦᠬᠦ ᠰᠢᠤᠳᠠᠨ"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "ᠡᠨᠡ ᠨᠣᠣᠷᠠᠭ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "ᠡᠨᠡ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠃"
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "《{subject}》 ᠭᠡᠬᠦ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠳᠠᠩᠰᠠ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠂ ᠭᠡᠪᠡᠴᠦ 《ᠢᠯᠡᠭᠡᠭᠰᠡᠨ》 ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠨᠡᠮᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {reason}"

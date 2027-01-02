@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "ᠡᠨᠡ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠠᠪᠴᠢᠮᠠᠯ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠫᠷᠣᠭᠷᠠᠮ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠨᠢᠭᠡᠨ ᠵᠡᠷᠭᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠥᠪᠡᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ᠎ᠨᠢ ᠲᠠᠯᠪᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ ᠨᠢ ᠵᠥᠪᠬᠡᠨ ᠥᠭᠡᠷ᠎ᠡ ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ {size} ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "《{name}》 ᠵᠥᠪᠬᠡᠨ {small} ᠪᠠᠢᠨ᠎ᠠ᠂ ᠭᠡᠪᠡᠴᠦ ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠨᠢ {size} ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠢᠯᠡᠭᠦᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠳᠦᠭᠦᠷᠭᠡᠬᠦ ᠵᠣᠷᠢᠯᠭ᠎ᠠ᠎ᠪᠠᠷ ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ZIP ᠠᠪᠴᠢᠮᠠᠯ"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7z ᠠᠪᠴᠢᠮᠠᠯ"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tar ᠠᠪᠴᠢᠮᠠᠯ"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tar ᠠᠪᠴᠢᠮᠠᠯ᠂ {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "ᠠᠪᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠹᠣᠷᠮᠠᠲ᠋᠄ {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format} ᠠᠪᠴᠢᠮᠠᠯ"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "ᠡᠨᠡ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "ᠡᠨᠡ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠹᠠᠢᠯ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "ᠡᠨᠡ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ libarchive ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠲᠠᠢ RAR ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠠᠪᠴᠢᠮᠠᠯ ᠪᠢᠰᠢ"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "ᠡᠨᠡ ᠠᠪᠴᠢᠮᠠᠯ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠤᠶᠤ ᠳᠤᠲᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "ᠡᠨᠡ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠳᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "ᠡᠨᠡ ᠠᠪᠴᠢᠮᠠᠯ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠴᠢᠳᠠᠮᠵᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"

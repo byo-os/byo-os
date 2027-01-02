@@ -1,0 +1,169 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠹᠠᠢᠯ"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "ᠠᠭᠤᠯᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgctxt "done"
+msgid "Shared"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "ᠪᠤᠷᠤᠭᠤ ᠭᠠᠷᠪᠠ᠄ {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+msgctxt "noun"
+msgid "Share"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠯ"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "ᠡᠨᠳᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "《{action}》 ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠠᠯ᠎ᠠ᠎ᠲᠠᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠣᠷᠴᠢᠮ"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend᠂ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠢ ᠨᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠦᠢᠯ᠎ᠢ ᠴᠢᠷᠦᠭᠡᠷᠡᠢ"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "ᠬᠡᠨ᠎ᠳᠦ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ…"
+
+#. A heading above apps that can open the file
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "ᠰᠠᠶᠢᠬᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ᠎ᠢ ᠡᠮᠦᠨ᠎ᠡ ᠨᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "ᠨᠡᠮᠡᠵᠦ ᠣᠷᠣᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ~/.config/byo-os/share ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠹᠠᠢᠯ ᠬᠢᠭᠡᠷᠡᠢ"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠪᠤᠶᠤ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠪᠠᠷ ᠢᠯᠡᠭᠡᠬᠦ…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "ᠲᠧᠺᠰᠲ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"

@@ -1,0 +1,11 @@
+#!/bin/sh
+# The system as it was before updates. /usr/lib/byo-os/snapshots writes what is in there.
+set -e
+[ -x /usr/lib/byo-os/snapshots ] || exit 0
+cat <<'END'
+if [ -s ${prefix}/snapshots.cfg ]; then
+  submenu "Before Updates" {
+    source ${prefix}/snapshots.cfg
+  }
+fi
+END

@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "نظام الألوان"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "تخصيص…"
@@ -317,6 +318,263 @@ msgstr[2] "اثنان متوفران"
 msgstr[3] "{count} متوفرة"
 msgstr[4] "{count} متوفرًا"
 msgstr[5] "{count} متوفر"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Left stick"
+msgstr "العصا اليسرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "العصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "لوحة الاتجاهات"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "عكس العصا اليسرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "عكس العصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "وحدة التحكم"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "الزر السفلي"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "الزر الأيمن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "الزر الأيسر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "الزر العلوي"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "زر الكتف الأيسر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "زر الكتف الأيمن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "الزناد الأيسر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "الزناد الأيمن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "زر العصا اليسرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "زر العصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "لوحة الاتجاهات لأعلى"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "لوحة الاتجاهات لأسفل"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "لوحة الاتجاهات لليسار"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "لوحة الاتجاهات لليمين"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "صِل واحدة بكابل، أو من إعدادات Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "لا توجد وحدات تحكم"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "اللاعب {player} · {charge}، جارٍ الشحن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "اللاعب {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "اللاعب {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "الاستخدام"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "تنقل بين عناصر التحكم بلوحة الاتجاهات، ومرر بالعصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "التنقل بوحدات التحكم"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "التأكيد بالزر المخصص عادةً للرجوع"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "تبديل التأكيد والرجوع"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "تحريك المؤشر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "مثل لوحة الاتجاهات"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "سرعة المؤشر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "سرعة التمرير"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "الاهتزاز"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "مقدار تحريك العصا اللازم قبل أن تستجيب"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "المنطقة الميتة للعصا"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "مثل وحدة التحكم"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "عام"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "تسميات الأزرار"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "للهواتف وشاشات اللمس"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "في الألعاب التي تدعم وحدات التحكم، إذا لم تكن هناك وحدة متصلة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "خارج الألعاب أيضًا"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "حسب اختيار الألعاب"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "ملتصقة بالحافة"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "مقسومة"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "فوق اللعبة"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "عائمة"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "الموضع"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "العتامة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "التطبيقات الأخرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "لألعاب Linux و Windows التي لا تعرف وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "لوحة المفاتيح والماوس"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "لا شيء"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "العمل بصفة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "العصي"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "الأزرار"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "اضغط على زر لمعرفة أي زر هو، واختر ما يفعله. اضغط باستمرار على Start عند الانتهاء."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -746,12 +1004,6 @@ msgstr "شريط المهام"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "أيقونات على سطح المكتب"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "الموضع"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2300,6 +2552,15 @@ msgid "cursor cursors"
 msgstr "مؤشر مؤشرات سهم فأرة"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "وحدات التحكم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "وحدة تحكم بالألعاب يد تحكم ذراع عصا جويستيك gamepad joystick controller xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "طباعة طابعة قائمة الانتظار مهام ماسحة ضوئية"
@@ -3092,6 +3353,71 @@ msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape لوحة المفاتيح على الشاشة مفاتيح الوظائف"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "يد تحكم لوحة الاتجاهات عصا أسهم بلايستيشن gamepad d-pad stick console"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "وحدة التحكم يد تحكم أزرار تأكيد رجوع a b cross circle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "وحدة تحكم فأرة ماوس مؤشر تركيز"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "اهتزاز وحدة التحكم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "اهتزاز ارتجاج ردود فعل لمسية rumble haptics"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "انحراف عصا وحدة التحكم يد تحكم drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "تسميات أزرار وحدة التحكم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "إكس بوكس بلايستيشن نينتندو xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "يد تحكم افتراضية عصا لمس ألعاب virtual gamepad joystick touch"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "موضع وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay floating"
+msgstr "مثبتة مقسومة منفصلة فوق اللعبة docked split overlay عائمة"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "وحدات التحكم في التطبيقات الأخرى"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "لوحة المفاتيح ماوس فأرة wayland x11 wine keyboard mouse"
+
+#: apps/preferences/src/pages.rs
 msgid "Input languages"
 msgstr "لغات الإدخال"
 
@@ -3303,6 +3629,26 @@ msgstr "12 ساعة تنسيق الساعة ص م صباحًا مساءً"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "لغة ترجمة تعريب"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "النصوص الناقصة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "لغة ترجمة ناقصة غير مكتملة بديل"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "التخطيط العمودي (تجريبي)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "منغولية أعمدة اتجاه"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -4163,11 +4509,6 @@ msgid "Dictation key"
 msgstr "مفتاح الإملاء"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "الاهتزاز"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "على الأجهزة التي يمكنها الاهتزاز"
 
@@ -4182,16 +4523,6 @@ msgstr "اليد اليسرى"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "اليد اليمنى"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "مقسومة"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "عائمة"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4269,10 +4600,6 @@ msgstr "الكتابة بالمفاتيح التسعة"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "للتبديل بين لوحات المفاتيح، اضغط على مفتاح الكرة الأرضية."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "للهواتف وشاشات اللمس"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4407,10 +4734,6 @@ msgstr "لوحة مفاتيح كمبيوتر للماوس أو لشاشة لمس
 msgctxt "computer"
 msgid "Desktop"
 msgstr "كمبيوتر مكتبي"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "ملتصقة بالحافة"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -5061,6 +5384,14 @@ msgid "Add language"
 msgstr "إضافة لغة"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (تجريبي)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "تلقائي ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "التاريخ والوقت"
 
@@ -5118,12 +5449,20 @@ msgid "Same as system ({language})"
 msgstr "مثل النظام ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "تسري التغييرات عند تسجيل الدخول في المرة القادمة"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "الترجمة غير مكتملة ولم يراجعها أشخاص يقرؤون هذه اللغة. يظهر كل ما عدا ذلك بهذه اللغة"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "للغات التي تُكتب من أعلى إلى أسفل، مثل المنغولية. بعض التطبيقات ليست جاهزة له بعد"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "حسب اللغة"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "تسري التغييرات عند تسجيل الدخول في المرة القادمة"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5580,6 +5919,10 @@ msgid "Clock"
 msgstr "الساعة"
 
 #: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "التخطيط العمودي"
+
+#: apps/preferences/src/undo.rs
 msgid "Short Dates"
 msgstr "التواريخ القصيرة"
 
@@ -5607,6 +5950,58 @@ msgstr "أول أيام الأسبوع"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "علامات التبويب"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "موضع وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "حجم وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "عتامة وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "تسميات الأزرار"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "المنطقة الميتة للعصا"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "زر التأكيد"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "التنقل بوحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "اهتزاز وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "سرعة التمرير"
+
+#: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "العصا اليسرى"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "سرعة المؤشر"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "وحدات التحكم في التطبيقات الأخرى"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "أزرار وحدة التحكم"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"
@@ -6164,6 +6559,13 @@ msgstr "لا يُرسل النص إلا عند اختيار إحدى أدوات 
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "مسموح له باستلام النصوص"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "تنقل بين عناصر التحكم بلوحة الاتجاهات أو العصا اليسرى، ومرر بالعصا اليمنى"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "مثبتة مقسومة منفصلة فوق اللعبة docked split overlay"
 
 #~ msgid "Power"
 #~ msgstr "الطاقة"

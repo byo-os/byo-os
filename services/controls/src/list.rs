@@ -217,6 +217,13 @@ impl Space {
     }
 }
 
+/// Items of a list are in bands if it is this much higher than wide, and lines go from top to bottom. Otherwise, they are next to each
+/// other, as high as the list, which scrolls to the side.
+const HIGH: f64 = 1.2;
+/// How high a band is at least, for items with one line, and for those with more. They fill the height of the list.
+const BAND: f64 = 168.0;
+const BAND_OF_MORE: f64 = 240.0;
+
 /// How wide a list on a phone probably is, until that is known
 const PHONE_WIDTH: f64 = 380.0;
 
@@ -262,6 +269,12 @@ struct List {
     letters: letters::Letters,
     /// The platform draws what is behind its rows.
     is_native: bool,
+    /// The language is written from top to bottom.
+    is_vertical: bool,
+    /// Then items can be in bands that are below each other, each from top to bottom.
+    has_bands: bool,
+    /// What is around it isn't turned, although lines go from top to bottom elsewhere. So it stays as it is, too.
+    is_kept: bool,
 }
 
 struct Item {
@@ -293,6 +306,7 @@ pub struct Lists {
     swipes: swipe::Swipes,
     /// Whether the platform draws what is behind items
     has_native: bool,
+    is_vertical: bool,
 }
 
 /// What the platform calls that
@@ -482,7 +496,38 @@ impl List {
         })
     }
 
+    /// Whether several items are next to each other
+    fn has_cells(&self) -> bool {
+        self.is_grid() || self.has_bands
+    }
+
     fn item_height(&self) -> f64 {
+        if !self.has_bands || self.is_grid() {
+            return self.line_height();
+        }
+        let least = if self.line_height() > 36.0 {
+            BAND_OF_MORE
+        } else {
+            BAND
+        };
+        let space = self.size.1 - self.space.top - self.space.bottom;
+        space.max(least) / (space / least).floor().max(1.0)
+    }
+
+    fn item_width(&self) -> f64 {
+        match self.is_grid() {
+            true => self.length("item-width", 112.0),
+            false => self.line_height(),
+        }
+    }
+
+    /// Whether its items should be in bands, and it is `size` on the screen
+    fn wants_bands(&self, size: (f64, f64)) -> bool {
+        self.is_vertical && !self.is_kept && self.columns.is_empty() && size.1 > size.0 * HIGH
+    }
+
+    /// How high an item is if lines are horizontal
+    fn line_height(&self) -> f64 {
         let own = self.length("item-height", if self.is_grid() { 112.0 } else { LINE });
         let is_exact = self.props.get("exact").is_some_and(|v| v != "false");
         let own = match self.line {
@@ -498,10 +543,8 @@ impl List {
 
     /// How many are next to each other.
     fn columns(&self) -> usize {
-        match self.is_grid() {
-            true => (self.size.0 / self.length("item-width", 112.0))
-                .floor()
-                .max(1.0) as usize,
+        match self.has_cells() {
+            true => (self.size.0 / self.item_width()).floor().max(1.0) as usize,
             false => 1,
         }
     }
@@ -525,6 +568,20 @@ impl List {
         if self.is_native { "native" } else { "view" }
     }
 
+    /// Bands scroll down, and everything else goes to the side if lines go from top to bottom.
+    fn flow(&self) -> &'static str {
+        if self.has_bands {
+            "flow-normal"
+        } else {
+            "flow-auto"
+        }
+    }
+
+    fn scroll_look(&self) -> Prop {
+        let (flow, inside) = (self.flow(), self.classes().1);
+        Prop::val("class", format!("{flow} flex-1 min-h-0 {inside}"))
+    }
+
     fn root_look(&self) -> Prop {
         let around = self.classes().0;
         // The letters are next to the items and their scroll bar.
@@ -533,7 +590,9 @@ impl List {
         } else {
             letters::SPACE
         };
-        let class = format!("relative flex flex-col overflow-clip skin-list {around} {space}");
+        let flow = self.flow();
+        let class =
+            format!("relative flex flex-col overflow-clip {flow} skin-list {around} {space}");
         Prop::val("class", class.trim_end().to_owned())
     }
 
@@ -630,7 +689,7 @@ impl List {
             false => (corners, look),
         };
         let class = format!(
-            "absolute overflow-hidden {corners} {look} {icon} {}",
+            "absolute overflow-hidden flow-auto {corners} {look} {icon} {}",
             item.class
         );
         if self.is_native {
@@ -642,9 +701,13 @@ impl List {
         let is_selected = self.selected.contains(item.index);
         props.push(aria::role("option"));
         props.push(aria::state("aria-selected", is_selected));
-        if self.is_grid() {
+        if self.has_bands && !self.is_grid() {
+            let width = (self.size.0 / columns as f64).max(self.item_width());
+            props.push(px("start", column as f64 * width));
+            props.push(px("width", width));
+        } else if self.is_grid() {
             // What is left over goes between them.
-            let width = self.length("item-width", 112.0);
+            let width = self.item_width();
             let space = (self.size.0 / columns as f64).max(width);
             props.push(px("start", column as f64 * space + (space - width) / 2.0));
             props.push(px("width", width));
@@ -665,8 +728,8 @@ impl List {
     /// Where a new item comes from, if it comes out of another one: how `enter` says it
     fn way_from(&self, from: usize, to: usize) -> String {
         let columns = self.columns();
-        let width = match self.is_grid() {
-            true => (self.size.0 / columns as f64).max(self.length("item-width", 112.0)),
+        let width = match self.has_cells() {
+            true => (self.size.0 / columns as f64).max(self.item_width()),
             false => 0.0,
         };
         let far = |from: usize, to: usize, size: f64| ((from as f64 - to as f64) * size).round();
@@ -711,7 +774,7 @@ impl List {
             return match key {
                 "ArrowDown" | "Home" => Some(0),
                 "ArrowUp" | "End" => Some(last),
-                "ArrowRight" | "ArrowLeft" if self.is_grid() => Some(0),
+                "ArrowRight" | "ArrowLeft" if self.has_cells() => Some(0),
                 _ => None,
             };
         };
@@ -724,8 +787,8 @@ impl List {
             // From the row before the last, which isn't full
             "ArrowDown" if at / columns < last / columns => last,
             "ArrowDown" => at,
-            "ArrowLeft" if self.is_grid() => at.saturating_sub(1),
-            "ArrowRight" if self.is_grid() => (at + 1).min(last),
+            "ArrowLeft" if self.has_cells() => at.saturating_sub(1),
+            "ArrowRight" if self.has_cells() => (at + 1).min(last),
             "Home" => 0,
             "End" => last,
             "PageUp" => at.checked_sub(page).unwrap_or(at % columns),
@@ -772,16 +835,11 @@ impl List {
 /// How far one has to move something that is pressed until it is dragged.
 const FAR: f64 = 6.0;
 
-/// Where on the screen an event was
-fn place(props: &[Prop]) -> (f64, f64) {
-    let number = |name| text(props, name).parse().unwrap_or(0.0);
-    (number("client-x"), number("client-y"))
-}
-
-/// The same, but to the side it is how far it is from where lines begin. Only the distance between two of them means
-/// something.
+/// Where on the screen an event was, as how far it is from where lines begin, and from the first one. Only the distance between two
+/// of them means something.
 fn along(props: &[Prop]) -> (f64, f64) {
-    (mirror::across(props).unwrap_or(0.0), place(props).1)
+    let across = mirror::across(props).unwrap_or(0.0);
+    (across, mirror::down(props).unwrap_or(0.0))
 }
 
 type Out<'a> = &'a mut dyn Write;
@@ -941,9 +999,13 @@ impl Lists {
             is_late: false,
             letters: letters::Letters::default(),
             is_native: false,
+            is_vertical: false,
+            has_bands: false,
+            is_kept: false,
             pressed: None,
             touched: None,
         });
+        list.is_vertical = self.is_vertical;
         list.kind = kind;
         list.is_native = self.has_native && !list.is_grid();
         list.update(props, space);
@@ -956,7 +1018,6 @@ impl Lists {
             self.parts.insert(format!("{prefix}-h{i}"), id.to_owned());
             self.parts.insert(format!("{prefix}-g{i}"), id.to_owned());
         }
-        let (_, inside) = list.classes();
         let mut root = vec![
             list.root_look(),
             Prop::val("events", "keydown, focus, blur, pointerdown"),
@@ -982,10 +1043,7 @@ impl Lists {
                         list.draw_header(em)?;
                     }
                     // It tells this daemon anyway, without events to itself.
-                    let mut class = vec![
-                        Prop::val("class", format!("flex-1 min-h-0 {inside}")),
-                        Prop::val("events", "none"),
-                    ];
+                    let mut class = vec![list.scroll_look(), Prop::val("events", "none")];
                     let is_set = |n: &&str| list.props.get(*n).is_some_and(|v| v != "false");
                     let pulls = ["refreshes", "refreshing"].into_iter().filter(is_set);
                     class.extend(pulls.map(Prop::flag));
@@ -1170,9 +1228,9 @@ impl Lists {
         self.line = line;
         let mut changed = Vec::new();
         for (id, list) in &mut self.lists {
-            let old = list.item_height();
+            let old = (list.line_height(), list.item_height());
             list.line = line;
-            if list.item_height() != old {
+            if (list.line_height(), list.item_height()) != old {
                 let part = format!("{}-content", list.prefix);
                 changed.push((id.clone(), part, px("height", list.height())));
             }
@@ -1184,6 +1242,36 @@ impl Lists {
         Ok(())
     }
 
+    /// The language is written from top to bottom now, or isn't any more.
+    pub fn set_vertical(&mut self, out: Out, is_vertical: bool) -> io::Result<()> {
+        if self.is_vertical == is_vertical {
+            return Ok(());
+        }
+        self.is_vertical = is_vertical;
+        let mut all = Vec::new();
+        for (id, list) in &mut self.lists {
+            list.is_vertical = is_vertical;
+            list.has_bands = false;
+            all.push(id.clone());
+        }
+        all.iter().try_for_each(|id| self.turn(&mut *out, id))
+    }
+
+    /// The items of a list are in bands now, or in a row.
+    fn turn(&mut self, out: Out, id: &str) -> io::Result<()> {
+        let Some(list) = self.lists.get(id) else {
+            return Ok(());
+        };
+        let part = |name: &str| format!("{}-{name}", list.prefix);
+        Emitter::new(&mut *out).frame(|em| {
+            em.patch("view", &part("root"), &[list.root_look()])?;
+            em.patch("scroll-view", &part("scroll"), &[list.scroll_look()])?;
+            let height = px("height", list.height());
+            em.patch("view", &part("content"), &[height])
+        })?;
+        self.refresh(out, id)
+    }
+
     /// The scroll-view of a list has another size, or is somewhere else.
     pub fn moved(
         &mut self,
@@ -1192,6 +1280,7 @@ impl Lists {
         view: &str,
         size: Option<(f64, f64)>,
         scroll: Option<f64>,
+        is_turned: bool,
     ) -> io::Result<()> {
         let Some(list) = self.lists.get_mut(id) else {
             return Ok(());
@@ -1205,6 +1294,19 @@ impl Lists {
         let height = list.height();
         let first = (!list.columns.is_empty()).then(|| list.width_of(0));
         let was_folded = list.is_folded();
+        // On the screen: it says it along its lines if it is turned.
+        if size.is_some() && !list.has_bands {
+            list.is_kept = list.is_vertical && !is_turned;
+        }
+        let is_turned = list.is_vertical && !list.has_bands && !list.is_kept;
+        let on_screen = size.map(|s| if is_turned { (s.1, s.0) } else { s });
+        if on_screen.is_some_and(|s| list.wants_bands(s) != list.has_bands) {
+            list.has_bands = !list.has_bands;
+            list.scroll = 0.0;
+            self.turn(&mut *out, id)?;
+            // It says its new size soon.
+            return Ok(());
+        }
         if let Some((width, height)) = size {
             list.stretch_letters(height - list.size.1);
             let sides = list.space.left + list.space.right;
@@ -1454,7 +1556,7 @@ impl Lists {
                 let is_plain = is_primary && !extend && !toggle;
                 let is_in = list.selected.contains(index);
                 list.pressed = (is_primary && list.props.contains_key("draggable"))
-                    .then(|| (index, place(props), is_plain && is_in));
+                    .then(|| (index, along(props), is_plain && is_in));
                 // Then it could be about all that are selected.
                 if list.pressed.is_some_and(|(.., waits)| waits) {
                     list.current = Some(index);
@@ -1469,7 +1571,7 @@ impl Lists {
                 let Some((_, (x, y), _)) = list.pressed else {
                     return Ok(false);
                 };
-                let to_there = place(props);
+                let to_there = along(props);
                 if (to_there.0 - x).hypot(to_there.1 - y) >= FAR {
                     list.pressed = None;
                     let mut drag = vec![Prop::val("index", index.to_string())];
@@ -1536,6 +1638,11 @@ impl Lists {
                     let Some(index) = list.target_of(key) else {
                         return Ok(false);
                     };
+                    // At an end, a controller goes on to what is next to the list.
+                    let is_end = list.current == Some(index);
+                    if is_end && flag(props, "directional") && key.starts_with("Arrow") {
+                        return Ok(false);
+                    }
                     let (index, seen) = list.past_heading(index, key);
                     to = list.scroll_for(seen);
                     list.choose(index, extend, false)

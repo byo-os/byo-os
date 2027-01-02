@@ -249,6 +249,10 @@ msgid "Containers"
 msgstr "कंटेनर"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "गेम कंट्रोलर"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "वॉलपेपर और डेस्कटॉप की फ़ाइलें"
 
@@ -1032,6 +1036,66 @@ msgid "The format of color values."
 msgstr "रंगों के मान का फ़ॉर्मैट।"
 
 #: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "ऑन-स्क्रीन कंट्रोलर कब दिखता है। “auto” होने पर उन गेम में, जिन्हें कंट्रोलर चाहिए, अगर कोई कनेक्टेड न हो।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "ऑन-स्क्रीन कंट्रोलर कहाँ होता है। “auto” होने पर वहाँ, जहाँ गेम चाहता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "फ़्लोटिंग कंट्रोलर कहाँ है, जैसे “120 400”।"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "ऑन-स्क्रीन कंट्रोलर कितना बड़ा है, 0.6 से 1.6।"
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "ऑन-स्क्रीन कंट्रोलर कितना अपारदर्शी है, 0.2 से 1।"
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "बटन पर क्या लिखा होता है। “auto” होने पर वही, जो आपके कंट्रोलर पर है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "स्टिक के असर करने से पहले उसे कितना हिलाना पड़ता है, 0 से 0.5।"
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "पुष्टि करने और वापस जाने वाले बटन आपस में बदलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "गेम के बाहर भी कंट्रोलर इस्तेमाल करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "गेम के बाहर बाईं स्टिक क्या करती है: यह पॉइंटर को ले जाती है, या डी-पैड की तरह फ़ोकस को। “auto” पॉइंटर है, फ़ोन को छोड़कर।"
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "कंट्रोलर कितना वाइब्रेट करते हैं, 0 से 1।"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "दाईं स्टिक कितनी तेज़ी से स्क्रोल करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "बाईं स्टिक पॉइंटर को कितनी तेज़ी से ले जाती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "जो ऐप BYO/OS के लिए नहीं बने हैं, उनके लिए कंट्रोलर क्या होता है। “keys” का मतलब है कीबोर्ड और माउस।"
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "बटन अपने सामान्य काम के बजाय क्या करते हैं, हर कंट्रोलर के लिए एक पंक्ति, जैसे “045e-028e app=org.example.Game south=east”।"
+
+#: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
 msgstr "वॉलपेपर इमेज का पाथ।"
 
@@ -1222,6 +1286,10 @@ msgstr "फ़ाइलें नई विंडो के बजाय टै�
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "हाल में खोली गई फ़ाइलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "टेक्स्ट क्षैतिज हो या लंबवत। “auto” टेक्स्ट के अनुसार चलता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1768,6 +1836,10 @@ msgid "The languages of apps, the best first, such as “pt-BR en”. Without on
 msgstr "ऐप की भाषाएँ, सबसे अच्छी पहले, जैसे “pt-BR en”। कोई न होने पर सिस्टम की भाषा।"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "ऐप ऊपर से नीचे की ओर व्यवस्थित हों या नहीं, जो अभी बीटा है। “auto” भाषा के अनुसार चलता है, जैसे मंगोलियाई।"
+
+#: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
 msgstr "तापमान सेल्सियस या फ़ारेनहाइट में दिखाएँ। “auto” क्षेत्र के अनुसार चलता है।"
 
@@ -2134,6 +2206,10 @@ msgstr "पॉइंटर की गति।"
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "ट्रैकपैड के नीचे कुंजियाँ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "यह डिवाइस ट्रैकपैड है या गेम कंट्रोलर।"
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

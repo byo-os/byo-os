@@ -1,0 +1,209 @@
+#!/bin/sh
+# The system as it was before updates, to go back to. See SNAPSHOTS.md. Files of people aren't in it, so those stay as they are.
+#
+#   snapshots before-update     make one, which is what the package manager does
+#   snapshots list              their names, the newest one first
+#   snapshots restore [name]    have the computer start that one from now on. Without a name, the one that has been started
+set -eu
+export LC_ALL=C.UTF-8
+umask 077
+
+# How many there are at most, and how many minutes are between two
+KEEP=5
+PAUSE=30
+# What has to stay free for an update, in MiB
+SPARE=3072
+SPARE_BOOT=250
+
+say() { echo "snapshots: $*" >&2; }
+
+# What is mounted here is nobody else's business, and goes away by itself.
+if [ "${1:-}" != apart ]; then
+  exec unshare --mount --propagation private -- "$0" apart "$@"
+fi
+shift
+
+fs() { findmnt --noheadings --output "$1" --target / | tail -1; }
+own=$(fs FSROOT)
+case $(fs FSTYPE)$own in
+  btrfs/@ | btrfs/@snapshots/*) ;;
+  *)
+    [ "${1:-}" = before-update ] && exit 0
+    say "the system isn’t on btrfs in a volume “@”"
+    exit 1
+    ;;
+esac
+top=/run/byo-os-snapshots/disk
+all=$top/@snapshots
+mkdir -p "$top"
+mount -t btrfs -o subvolid=5,noatime "$(findmnt --noheadings --nofsroot --output SOURCE --target / | tail -1)" "$top"
+mkdir -p "$all"
+
+# With encryption, kernels are on a disk of their own.
+has_boot() { mountpoint --quiet /boot; }
+names() { find "$all" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -r; }
+free_in() { df --output=avail --block-size=1M "$1" | tail -1 | tr -d ' '; }
+
+delete() {
+  btrfs --quiet subvolume delete --recursive "$1" 2>/dev/null || btrfs --quiet subvolume delete "$1"
+}
+
+forget() {
+  # Without a name, it would be all of them. The one that runs right now can't go away.
+  [ -n "$1" ] && [ "$own" != "/@snapshots/$1" ] || return 1
+  delete "$all/$1"
+  rm -f "$all/$1.cfg"
+}
+
+# The oldest one that isn't needed
+oldest() { names | grep -vxF "${own#/@snapshots/}" | tail -1; }
+
+# Have the system in the folder `$1` know that it is in the volume `$2`.
+set_volume() {
+  sed -i "s#^\([^ ]* / btrfs subvol=\)[^, ]*#\1$2#" "$1/etc/fstab"
+}
+
+# The part of the menu of the boot loader in `$1` that starts the kernel `$2`, or else the first one
+entry() {
+  awk -v image="$2" '
+    { gsub("\t", " ") }
+    $1 == "menuentry" { block = ""; inside = 1; hit = 0 }
+    inside { block = block $0 "\n" }
+    inside && $1 == "linux" && (image == "" || $2 == image) { hit = 1 }
+    inside && $1 == "}" { inside = 0; if (hit) { printf "%s", block; exit } }
+  ' "$1"
+}
+
+# The same for a snapshot. `$1` is its name, and its title the time.
+write_entry() {
+  local name block title file key kept need
+  name=$1
+  block=$(entry "$2" "$3")
+  [ -n "$block" ] || { say "the boot loader has no entry for “$3”"; return 1; }
+  title=$(date --date="$(echo "$name" | sed 's/_\(..\)-\(..\)$/ \1:\2/')" '+%-d %B %Y, %H:%M')
+  if has_boot; then
+    # The kernel and its initramfs, of which there is only one copy, however many snapshots have them
+    set -- $(echo "$block" | awk '$1 == "linux" { print $2 } $1 == "initrd" { for (i = 2; i <= NF; i++) print $i }')
+    key=$(for file; do cat "/boot$file"; done | sha256sum | cut -c1-16)
+    kept=/boot/snapshots/$key
+    if [ ! -d "$kept" ]; then
+      rm -rf "$kept.new"
+      mkdir -p "$kept.new"
+      for file; do
+        need=$(du --block-size=1M "/boot$file" | cut -f1)
+        [ "$(free_in /boot)" -ge $((need + SPARE_BOOT)) ] || { rm -rf "$kept.new"; return 2; }
+        cp "/boot$file" "$kept.new/"
+      done
+      sync -f /boot
+      mv "$kept.new" "$kept"
+    fi
+    for file; do block=$(echo "$block" | sed "s# $file\( \|\$\)# /snapshots/$key/${file##*/}\1#"); done
+  fi
+  echo "$block" | sed -e "1s#.*#menuentry \"$title\" {#" -e '/^ *recordfail *$/d' \
+    -e "s# /@/# /@snapshots/$name/#g" -e "s#subvol=@\( \|,\|\$\)#subvol=@snapshots/$name\1#" >"$all/$name.cfg"
+  grep -q "subvol=@snapshots/$name" "$all/$name.cfg" || { say "the entry doesn’t say where the system is"; return 1; }
+}
+
+# What is in the menu, in the folder of the boot loader, and only those kernels that something needs
+write_menu() {
+  local name kept
+  : >"$1/snapshots.new"
+  for name in $(names); do
+    [ ! -f "$all/$name.cfg" ] || cat "$all/$name.cfg" >>"$1/snapshots.new"
+  done
+  mv "$1/snapshots.new" "$1/snapshots.cfg"
+  for kept in /boot/snapshots/*/; do
+    [ -d "$kept" ] || continue
+    grep -qF "/snapshots/$(basename "$kept")/" "$1/snapshots.cfg" || rm -rf "$kept"
+  done
+  sync
+}
+
+before_update() {
+  local newest since name image status old
+  # Someone who looks at an old one and updates that has the others to go back to.
+  [ "$own" = /@ ] || return 0
+  [ -f /boot/grub/grub.cfg ] || return 0
+  newest=$(names | head -1)
+  since=$(date --date="$PAUSE minutes ago" +%Y-%m-%d_%H-%M)
+  # An update can be several steps, and all of them have the one from before.
+  if [ -n "$newest" ] && ! [ "$newest" \< "$since" ]; then return 0; fi
+  while [ "$(names | wc -l)" -ge "$KEEP" ]; do forget "$(oldest)"; done
+  while [ "$(free_in /)" -lt "$SPARE" ]; do
+    name=$(oldest)
+    [ -n "$name" ] || { say "there isn’t enough free space"; return 0; }
+    forget "$name"
+    btrfs subvolume sync "$top" >/dev/null || true
+  done
+  name=$(date +%Y-%m-%d_%H-%M)
+  # It has what the boot loader has started, as that is known to work.
+  image=$(sed -n 's/^.*BOOT_IMAGE=\(([^)]*)\)\{0,1\}\([^ ]*\).*$/\2/p' /proc/cmdline)
+  while :; do
+    status=0
+    write_entry "$name" /boot/grub/grub.cfg "$image" || status=$?
+    [ "$status" = 2 ] || break
+    old=$(oldest)
+    [ -n "$old" ] || break
+    forget "$old"
+    write_menu /boot/grub
+  done
+  [ "$status" = 0 ] || { rm -f "$all/$name.cfg"; write_menu /boot/grub; return 1; }
+  btrfs --quiet subvolume snapshot / "$all/$name"
+  set_volume "$all/$name" "@snapshots/$name"
+  write_menu /boot/grub
+}
+
+restore() {
+  local name now grub new key kernel version here folder
+  name=${1:-${own#/@snapshots/}}
+  case $name in */* | @* | .* | '') say "which one?"; return 1 ;; esac
+  [ -d "$all/$name" ] && [ -f "$all/$name.cfg" ] || { say "there is no “$name”"; return 1; }
+  now=$(date +%Y-%m-%d_%H-%M)
+  [ ! -e "$all/$now" ] || { say "wait a minute"; return 1; }
+  # What is replaced stays, too, in case that was a mistake.
+  grub=$top/@/boot/grub
+  ! has_boot || grub=/boot/grub
+  write_entry "$now" "$grub/grub.cfg" '' || rm -f "$all/$now.cfg"
+  new=$top/@new
+  [ ! -e "$new" ] || delete "$new"
+  btrfs --quiet subvolume snapshot "$all/$name" "$new"
+  set_volume "$new" @
+  set_volume "$top/@" "@snapshots/$now"
+  sync
+  # There is always an “@” if the system can do that.
+  if mv --exchange --no-target-directory "$new" "$top/@" 2>/dev/null; then
+    mv "$new" "$all/$now"
+  else
+    mv "$top/@" "$all/$now"
+    mv "$new" "$top/@"
+  fi
+  sync
+  if has_boot; then
+    # Its kernel comes back, and those without modules would be started first, but not work.
+    key=$(sed -n 's#^.* /snapshots/\([0-9a-f]*\)/.*$#\1#p' "$all/$name.cfg" | head -1)
+    cp "/boot/snapshots/$key/"* /boot/
+    for kernel in /boot/vmlinuz-*; do
+      version=${kernel#/boot/vmlinuz-}
+      [ ! -e "/boot/snapshots/$key/${kernel##*/}" ] || continue
+      if [ ! -d "$top/@/usr/lib/modules/$version" ] && ! grep -qsxF "$version" "$top"/@/usr/lib/modules/*/pkgbase; then
+        rm -f "$kernel" "/boot/initrd.img-$version" "/boot/initramfs-$version.img"
+      fi
+    done
+    here=/run/byo-os-snapshots/restored
+    mkdir -p "$here"
+    mount -t btrfs -o subvol=@ "$(findmnt --noheadings --nofsroot --output SOURCE --target "$top")" "$here"
+    for folder in dev proc sys boot run; do mount --rbind "/$folder" "$here/$folder"; done
+    chroot "$here" grub-mkconfig -o /boot/grub/grub.cfg
+    write_menu /boot/grub
+  else
+    write_menu "$top/@/boot/grub"
+  fi
+  say "the computer starts the system of “$name” from now on"
+}
+
+case ${1:-} in
+  before-update) before_update ;;
+  list) names ;;
+  restore) restore "${2:-}" ;;
+  *) say "before-update, list or restore?"; exit 2 ;;
+esac

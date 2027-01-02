@@ -152,7 +152,10 @@ pub fn window(page: &mut Page) {
                         ];
                         page.put_with("view", "left", &left, |page| {
                             split::phone_bar(page, "w", tr!("Font Book"));
-                            page.view("left-top", split::ABOVE_LIST, |_| ());
+                            let class = "w-full flex-1 min-h-0 flex-col vertical-ui:flex-row";
+                            page.view("left-in", class, |page| {
+                                page.view("left-top", split::ABOVE_LIST, |_| ());
+                            });
                         });
                     });
                     page.view("right", "w-full h-full flex-col", |page| {
@@ -539,7 +542,7 @@ fn middle(book: &mut Book, page: &mut Page) {
         };
         page.put(kind, id, &[val("class", class)]);
     });
-    book.middle.update("left", vec![view], page);
+    book.middle.update("left-in", vec![view], page);
     let total = book.shown.len();
     let family = |i: usize| &book.families[book.shown[i]];
     let at = (0..total).find(|i| book.family() == Some(&family(*i).name));
@@ -633,8 +636,9 @@ fn card(book: &Book, i: usize, family: &Family, size: u32, height: u32) -> Part 
         let class_of_card = "w-full h-full flex-col items-center justify-center gap-0.5 px-2";
         let props = [val("index", i.to_string()), val("class", class_of_card)];
         page.put_with("list-item", id, &props, |page| {
+            let flow = byo_kit::mirror::flow_of(&text);
             let class_of_box = format!(
-                "w-full h-[{height}px] shrink-0 flex-col items-center justify-center overflow-clip"
+                "w-full h-[{height}px] shrink-0 flex-col items-center justify-center overflow-clip {flow}"
             );
             page.view(&format!("{id}-box"), &class_of_box, |page| {
                 let mut props = vec![
@@ -766,6 +770,15 @@ fn new_files(book: &Book, details: &Details, id: &str, page: &mut Page) {
     });
 }
 
+/// Fonts for scripts that are only horizontal are shown like that, whatever the interface is.
+pub(crate) fn flow(book: &Book, details: &Details, name: &str) -> &'static str {
+    byo_kit::mirror::flow_of(match name {
+        "pane-pangrams" => reading(book, details).1,
+        "pane-about" => return "",
+        _ => texts::letters(&details.category, &details.scripts),
+    })
+}
+
 /// What is chosen above it
 fn stage(book: &mut Book, page: &mut Page) {
     let details = book.details.as_ref();
@@ -776,13 +789,19 @@ fn stage(book: &mut Book, page: &mut Page) {
         (Some(details), "about") => ("pane-about", about(details)),
         (Some(details), _) => ("pane-specimen", specimen(book, details)),
     };
+    let flow = details.map_or("", |details| flow(book, details, name));
     let scrolls = |inside: &'static str| {
         Part::new("scroll-view", format!("{name}-scroll"), move |_, page| {
-            page.scroll(name, "w-full flex-1 min-h-0", inside, |_| ());
+            let class = format!("w-full flex-1 min-h-0 {flow}");
+            page.scroll(name, class.trim_end(), inside, |_| ());
         })
     };
-    let stays =
-        |class: &'static str| Part::new("view", name, move |id, page| page.view(id, class, |_| ()));
+    let stays = |class: &'static str| {
+        let class = format!("{class} {flow}");
+        Part::new("view", name, move |id, page| {
+            page.view(id, class.trim_end(), |_| ());
+        })
+    };
     let (pane, id) = match name {
         "empty" => (stays("w-full h-full flex-col"), name.to_owned()),
         "pane-characters" => (
@@ -1105,7 +1124,7 @@ fn readings(book: &Book, details: &Details) -> Vec<Part> {
 }
 
 fn characters(book: &Book) -> Vec<Part> {
-    let find = Part::new("view", "find-row", |id, page| {
+    let find = Part::new("view", "find-glyph-row", |id, page| {
         page.view(id, "w-full shrink-0 flex-col px-6", |page| {
             let props = [
                 val("placeholder", tr!("Search by name, code or character")),

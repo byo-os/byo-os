@@ -9,6 +9,7 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::mirror;
 use byo_kit::native::Native;
 use byo_kit::{tr, trc_later};
 
@@ -16,7 +17,7 @@ use crate::customize::Dialog;
 use crate::native_bars;
 use crate::phone;
 use crate::state::{Daemon, expansion_prefix, number};
-use crate::toolbar::{self, AT_END, GroupSpot, OPENS_MENU, SOLID};
+use crate::toolbar::{self, AT_END, GroupSpot, OPENS_MENU, SOLID, UNFOLDS};
 
 pub type Out<'a> = &'a mut dyn Write;
 pub type Em = Emitter<Vec<u8>>;
@@ -35,6 +36,12 @@ const GAP: f64 = 8.0;
 fn more(is_phone: bool) -> f64 {
     GAP + if is_phone { 38.0 } else { 32.0 }
 }
+
+/// The button that a field is folded into
+const UNFOLD: &str = "unfold";
+
+/// The one at the start that goes back to the page before
+const GO_BACK: &str = "goback";
 
 /// For things without a `min-width` that get smaller by themselves. On a phone, others go sooner, so that one
 /// can still read a title.
@@ -56,6 +63,21 @@ pub struct Item {
     place: Place,
     /// Its name is below it.
     has_caption: bool,
+    /// The button that it is folded into is there.
+    has_button: bool,
+    /// Its toolbar is on top of a picture or so.
+    is_solid: bool,
+}
+
+/// Whether there is only a button for a field to search in, as a phone has no space for it next to the title
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub enum Fold {
+    /// It is as the app has it.
+    #[default]
+    Never,
+    Folded,
+    /// Someone has pressed that button, so the field has all of the toolbar.
+    Unfolded,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -67,6 +89,7 @@ pub struct Place {
     /// Its toolbar is being changed.
     pub is_open: bool,
     pub is_on_phone: bool,
+    pub fold: Fold,
 }
 
 impl Place {
@@ -114,9 +137,47 @@ impl Item {
         (self.kind == "toolbar-item" && !self.is("flexible") && !label.is_empty()).then_some(label)
     }
 
+    /// Whether it is a field that there can be a button for. One that is flexible gets smaller by itself.
+    fn can_fold(&self) -> bool {
+        self.is("field") && self.caption().is_some()
+    }
+
+    fn fold(&self) -> Fold {
+        match self.can_fold() {
+            true => self.place.fold,
+            false => Fold::Never,
+        }
+    }
+
+    /// The button for a field that is folded
+    fn draw_button(&self, em: &mut Em) -> io::Result<()> {
+        let mut props = vec![
+            Prop::val("icon", "sf:magnifyingglass fd:system-search"),
+            Prop::val("label", self.get("label").to_owned()),
+            Prop::val("variant", "bubble"),
+            Prop::flag(UNFOLDS),
+            Prop::val(SOLID, self.is_solid.to_string()),
+        ];
+        // Something is in the field, as only the app can know.
+        props.extend(self.is("selected").then(|| Prop::flag("selected")));
+        em.upsert("button", &self.button_part(), &props)
+    }
+
+    fn button_part(&self) -> String {
+        format!("{}-{UNFOLD}", expansion_prefix(&self.id))
+    }
+
     /// Of the view that is around what such an item has in it
     fn inner(&self) -> [Prop; 1] {
         let own = self.get("class");
+        match self.fold() {
+            Fold::Never => {}
+            Fold::Folded => return [Prop::val("class", "hidden")],
+            Fold::Unfolded => {
+                let class = format!("flex-row items-center w-full {own}");
+                return [Prop::val("class", class)];
+            }
+        }
         let height = match toolbar::shows_captions(self.place.is_on_phone) {
             true => format!("h-[{}px]", toolbar::row_height()),
             false => String::new(),
@@ -150,6 +211,15 @@ impl Item {
         }
         em.patch("view", &self.inner_part(), &self.inner())?;
         em.patch("view", &self.part(), &self.look())?;
+        let is_folded = self.fold() == Fold::Folded;
+        let was_folded = std::mem::replace(&mut self.has_button, is_folded);
+        match (was_folded, is_folded) {
+            (false, true) => {
+                em.patch_with("view", &self.part(), &[], |em| self.draw_button(em))?;
+            }
+            (true, false) => em.destroy("button", &self.button_part())?,
+            _ => {}
+        }
         match is_about_caption {
             true => em.patch_with("view", &self.part(), &[], |em| self.patch_caption(em)),
             false => Ok(()),
@@ -164,6 +234,7 @@ impl Item {
     fn look(&self) -> Vec<Prop> {
         let own = self.get("class");
         let class = match self.name() {
+            _ if self.fold() == Fold::Unfolded => "flex-col flex-1 min-w-0".to_owned(),
             _ if self.caption().is_some() => toolbar::place_class(""),
             name if is_common(name) => common_class(name, self.place.is_open).to_owned(),
             _ if self.is("flexible") => format!("flex-row items-center flex-1 min-w-0 {own}"),
@@ -174,7 +245,12 @@ impl Item {
             false if self.place.is_held => format!("{class} opacity-0"),
             false => class,
         };
-        let mut props = vec![Prop::val("class", class), Prop::val("events", "resize")];
+        // An app can give the focus to its field while that is folded.
+        let events = match self.fold() {
+            Fold::Never => "resize",
+            _ => "resize,focus capture,blur capture",
+        };
+        let mut props = vec![Prop::val("class", class), Prop::val("events", events)];
         props.extend(self.place.props());
         props
     }
@@ -250,6 +326,12 @@ pub struct Bar {
     beside: f64,
     menu: Option<&'static str>,
     head: Head,
+    /// What of that is drawn
+    drawn: Head,
+    /// The field that has all of it now
+    unfolded: Option<String>,
+    /// That has the focus, or is about to get it.
+    is_typing: bool,
     /// Something else in it takes the space that is left, so the title doesn't.
     has_flexible: bool,
     drawn_by: DrawnBy,
@@ -349,6 +431,22 @@ impl Bar {
         shown
     }
 
+    /// Whether fields are folded: on a phone, where a title needs the space. While things are moved, all are there.
+    fn folds(&self, is_open: bool) -> bool {
+        self.is_on_phone() && !is_open && !self.head.title.is_empty()
+    }
+
+    /// What is at the start now. A field that is unfolded has the place of the title, and there is always a way back.
+    fn head_now(&self) -> Head {
+        match self.unfolded {
+            Some(_) => Head {
+                back: Some(self.head.back.clone().unwrap_or_default()),
+                title: String::new(),
+            },
+            None => self.head.clone(),
+        }
+    }
+
     /// What the button for more takes, with the space before it
     fn more(&self) -> f64 {
         self.more_width
@@ -356,13 +454,16 @@ impl Bar {
     }
 
     /// Those that have to go for the rest to fit, the least important first, and of those the last.
-    fn too_much(&self, shown: &[String]) -> HashSet<String> {
+    /// With `folds`, only the button of a field counts, which always stays, as there is no other way to get to the field.
+    /// It is as wide as the one for more, whatever was measured before.
+    fn too_much(&self, shown: &[String], folds: bool) -> HashSet<String> {
         let mut over = HashSet::new();
         if self.width <= 0.0 {
             return over;
         }
         let is_phone = self.is_on_phone();
         let needs = |name: &String| match self.item(name) {
+            Some(item) if folds && item.can_fold() => self.more() - GAP,
             Some(item) => item.needs(is_phone),
             None if name == "space" => 16.0,
             None => 1.0,
@@ -380,7 +481,7 @@ impl Bar {
         }
         let items = shown.iter().filter_map(|n| self.item(n)).enumerate();
         let mut items: Vec<_> = items
-            .filter(|(_, i)| !i.is("always") && !i.is_common())
+            .filter(|(_, i)| !i.is("always") && !i.is_common() && !(folds && i.can_fold()))
             .map(|(at, i)| (number(i.get("priority")).unwrap_or(0.0), at, i.name()))
             .collect();
         items.sort_by(|a, b| a.0.total_cmp(&b.0).then(b.1.cmp(&a.1)));
@@ -445,7 +546,7 @@ impl Bar {
         };
         // Without our own title, nothing else would move them to the end.
         let is_after_title = self.drawn_by == DrawnBy::PlatformWithTitle
-            && !(self.is_open || self.has_flexible || self.head.title.is_empty());
+            && !(self.is_open || self.has_flexible || self.drawn.title.is_empty());
         let end = if is_after_title { "justify-end" } else { "" };
         let class = format!("flex-row flex-1 min-w-0 items-center gap-tool {class} {end}");
         [Prop::val("class", class), Prop::val("events", events)]
@@ -492,6 +593,8 @@ impl Bar {
             // Tab goes to one of the buttons, and arrows to the others.
             Prop::flag("focus-group"),
         ];
+        // Fields for searching hang down from it, over what is below.
+        props.extend(mirror::is_vertical().then(|| Prop::val("z", "1")));
         // It is the last one of a column then.
         let order = self.is_at_bottom().then(|| Prop::val("order", "1000000"));
         props.extend(order);
@@ -505,11 +608,11 @@ impl Bar {
     /// The title and the button to go back, for a platform that has places of its own for them
     fn platform_head(&self) -> [Prop; 2] {
         // While things are moved, only they are there.
-        let title = Some(&self.head.title).filter(|t| !t.is_empty() && !self.is_open);
+        let title = Some(&self.drawn.title).filter(|t| !t.is_empty() && !self.is_open);
         [
             title.map_or(Prop::remove("title"), |t| Prop::val("title", t.clone())),
-            match self.head.back {
-                Some(_) => Prop::flag("back"),
+            match self.drawn.back {
+                Some(_) => Prop::val("back", tr!("Back")),
                 None => Prop::remove("back"),
             },
         ]
@@ -539,15 +642,17 @@ impl Bar {
         Ok(())
     }
 
-    /// Have the button to go back and the title at the start, or don't. `old` is what there was.
-    fn draw_head(&self, em: &mut Em, old: &Head) -> io::Result<()> {
+    /// Have the button to go back and the title at the start, or don't.
+    fn draw_head(&mut self, em: &mut Em) -> io::Result<()> {
+        let now = self.head_now();
+        let old = std::mem::replace(&mut self.drawn, now);
         if self.drawn_by == DrawnBy::PlatformWithTitle {
             self.patch_root(em, &self.platform_head(), |_| Ok(()))?;
             return em.patch("view", &self.part("row"), &self.row_props());
         }
         // It is before everything else, whatever order that has.
         let first = || Prop::val("order", "-1");
-        match (&self.head.back, &old.back) {
+        match (&self.drawn.back, &old.back) {
             (Some(_), None) => self.patch_root(em, &[], |em| {
                 let place = [Prop::val("class", "shrink-0"), first()];
                 em.upsert_with("view", &self.part("start"), &place, |em| {
@@ -558,13 +663,13 @@ impl Bar {
                         Prop::flag(toolbar::GOES_BACK),
                         Prop::val(SOLID, self.is_solid().to_string()),
                     ];
-                    em.upsert("button", &self.part("goback"), &props)
+                    em.upsert("button", &self.part(GO_BACK), &props)
                 })
             })?,
             (None, Some(_)) => em.destroy("view", &self.part("start"))?,
             _ => {}
         }
-        if self.head.title.is_empty() {
+        if self.drawn.title.is_empty() {
             return match old.title.is_empty() {
                 true => Ok(()),
                 false => em.destroy("text", &self.part("heading")),
@@ -578,7 +683,7 @@ impl Bar {
         };
         let look = format!("min-w-0 px-1 text-sm font-semibold text-fg truncate {room}");
         let props = [
-            Prop::val("content", self.head.title.clone()),
+            Prop::val("content", self.drawn.title.clone()),
             Prop::val("class", look),
             first(),
         ];
@@ -722,6 +827,7 @@ impl Bars {
         let kind = props.get("kind").cloned().unwrap_or_default();
         self.prefixes.insert(expansion_prefix(id), id.to_owned());
         let place = self.join(id, &kind, &props);
+        let is_solid = self.is_solid(id);
         let loose = Item {
             id: id.to_owned(),
             kind,
@@ -729,6 +835,8 @@ impl Bars {
             width: 0.0,
             place: place.unwrap_or_default(),
             has_caption: false,
+            has_button: false,
+            is_solid,
         };
         frame(out, |em| {
             em.expanded_with(seq, |em| {
@@ -740,6 +848,9 @@ impl Bars {
                         })?;
                         if toolbar::shows_captions(loose.place.is_on_phone) {
                             loose.patch_caption(em)?;
+                        }
+                        if loose.fold() == Fold::Folded {
+                            loose.draw_button(em)?;
                         }
                     } else if loose.kind == "toolbar-item" {
                         em.slot_push("_")?;
@@ -776,6 +887,9 @@ impl Bars {
             beside: 0.0,
             menu: None,
             head: Head::default(),
+            drawn: Head::default(),
+            unfolded: None,
+            is_typing: false,
             has_flexible: false,
             drawn_by: DrawnBy::Us,
         });
@@ -783,7 +897,11 @@ impl Bars {
         bar.drawn_by = self.drawn_by;
         // What isn't part of the expansion is gone.
         (bar.has_more, bar.extras) = (false, Vec::new());
-        bar.head = Head::default();
+        bar.drawn = Head::default();
+        // On a phone, someone may just be typing into a field.
+        if !bar.is_on_phone() {
+            (bar.head, bar.unfolded) = (Head::default(), None);
+        }
         let name = bar.get("name").to_owned();
         let is_new = !name.is_empty() && !self.saved.contains_key(&name);
         if is_new {
@@ -834,7 +952,7 @@ impl Bars {
         let inside = inside?.clone();
         let bar = self.bars.get_mut(&inside)?;
         self.places.insert(id.to_owned(), inside);
-        let is_on_phone = bar.is_on_phone();
+        let (is_on_phone, is_solid) = (bar.is_on_phone(), bar.is_solid());
         let at = bar.items.iter().position(|i| i.id == id);
         let item = match at {
             Some(at) => &mut bar.items[at],
@@ -846,6 +964,8 @@ impl Bars {
                     width: 0.0,
                     place: Place::default(),
                     has_caption: false,
+                    has_button: false,
+                    is_solid,
                 });
                 bar.items.last_mut()?
             }
@@ -858,6 +978,7 @@ impl Bars {
         }
         item.place.is_on_phone = is_on_phone;
         item.has_caption = toolbar::shows_captions(is_on_phone);
+        item.has_button = item.fold() == Fold::Folded;
         Some(item.place)
     }
 
@@ -868,6 +989,18 @@ impl Bars {
     /// Others may draw toolbars from now on.
     pub fn set_native(&mut self, native: &Native) {
         self.drawn_by = DrawnBy::new(native);
+    }
+
+    /// The interface goes in another direction.
+    pub fn turned(&mut self, out: Out) -> io::Result<()> {
+        let z = match mirror::is_vertical() {
+            true => Prop::val("z", "1"),
+            false => Prop::remove("z"),
+        };
+        frame(out, |em| {
+            let mut bars = self.bars.values();
+            bars.try_for_each(|b| b.patch_root(em, std::slice::from_ref(&z), |_| Ok(())))
+        })
     }
 
     /// Everything in toolbars looks different now.
@@ -996,7 +1129,19 @@ impl Bars {
             .map(|i| i.name().to_owned())
             .collect();
         shown.retain(|name| !idle.contains(name));
-        let over = bar.too_much(&shown);
+        let folds = bar.folds(is_open);
+        let unfolded = bar.unfolded.clone().filter(|id| {
+            let mut items = shown.iter().filter_map(|n| bar.item(n));
+            folds && items.any(|i| i.id == *id && i.can_fold())
+        });
+        let over = match &unfolded {
+            // Nothing else is there then.
+            Some(field) => {
+                shown.retain(|n| bar.item(n).is_some_and(|i| i.id == *field));
+                HashSet::new()
+            }
+            None => bar.too_much(&shown, folds),
+        };
         let is_custom = custom.is_some();
         let has_more = over.iter().any(|n| {
             let item = bar.item(n);
@@ -1012,18 +1157,24 @@ impl Bars {
         };
         // On a phone, all buttons are after the title, also those before a flexible space.
         let is_on_phone = bar.is_on_phone();
-        let has_title = is_on_phone && !is_open && !bar.head.title.is_empty();
-        let is_left_out = |item: &Item| has_title && item.name() == "flexible-space";
+        let is_left_out = |item: &Item| match &unfolded {
+            Some(field) => item.id != *field,
+            None => folds && item.name() == "flexible-space",
+        };
         let has_flexible = shown
             .iter()
             .filter(|n| !over.contains(*n))
             .filter(|n| !bar.item(n).is_some_and(is_left_out))
             .any(|n| is_flexible(&n));
+        let has_flexible = has_flexible || unfolded.is_some();
         frame(out, |em| {
-            if (bar.is_open, bar.has_flexible) != (is_open, has_flexible) {
-                bar.has_flexible = has_flexible;
-                bar.is_open = is_open;
-                bar.draw_head(em, &bar.head)?;
+            bar.unfolded.clone_from(&unfolded);
+            let is_new = (bar.is_open, bar.has_flexible) != (is_open, has_flexible);
+            (bar.is_open, bar.has_flexible) = (is_open, has_flexible);
+            if is_new || bar.drawn != bar.head_now() {
+                bar.draw_head(em)?;
+            }
+            if is_new {
                 bar.patch_root(em, &bar.root_props(), |_| Ok(()))?;
                 em.patch("view", &bar.part("row"), &bar.row_props())?;
             }
@@ -1034,6 +1185,11 @@ impl Bars {
                 // What opens the sidebar is next to it, before the title.
                 let is_first = at == Some(0) && item.props.contains_key("toggles");
                 let before = is_first.then_some(BEFORE_HEAD);
+                let fold = match &unfolded {
+                    _ if !folds || !item.can_fold() => Fold::Never,
+                    Some(field) if item.id == *field => Fold::Unfolded,
+                    _ => Fold::Folded,
+                };
                 let place = match is_custom {
                     // The common ones are ours then.
                     true if item.is_common() => Place {
@@ -1042,6 +1198,7 @@ impl Bars {
                         is_held: false,
                         is_open,
                         is_on_phone,
+                        fold,
                     },
                     true => Place {
                         order: before.or(at.map(|a| a as i32 + 1)),
@@ -1049,6 +1206,7 @@ impl Bars {
                         is_held: held_name.as_ref() == Some(&name),
                         is_open,
                         is_on_phone,
+                        fold,
                     },
                     false => Place {
                         order: before,
@@ -1059,6 +1217,7 @@ impl Bars {
                         is_held: !item.is_common() && held_name.as_ref() == Some(&name),
                         is_open,
                         is_on_phone,
+                        fold,
                     },
                 };
                 if item.place == place {
@@ -1119,8 +1278,11 @@ impl Bars {
             }
             let head = heads.remove(id).unwrap_or_default();
             if bar.head != head {
-                let old = std::mem::replace(&mut bar.head, head);
-                frame(&mut *out, |em| bar.draw_head(em, &old))?;
+                bar.head = head;
+                // It is another page, unless that is what was found while someone types. Many apps have another title then.
+                if !bar.is_typing {
+                    bar.unfolded = None;
+                }
                 if changed.last() != Some(id) {
                     changed.push(id.clone());
                 }
@@ -1131,16 +1293,99 @@ impl Bars {
             .try_for_each(|id| self.arrange(&mut *out, daemon, id))
     }
 
-    /// The `navigation-view` that a button goes back in, if it is one of those in toolbars
+    /// Someone has pressed the button of a field, or an app has given the focus to one that is folded.
+    fn unfold(&mut self, out: Out, daemon: &mut Daemon, field: &str) -> io::Result<()> {
+        let bar = self.places.get(field).and_then(|b| self.bars.get_mut(b));
+        if let Some(bar) = bar {
+            bar.unfolded = Some(field.to_owned());
+            bar.is_typing = true;
+        }
+        self.arrange_around(out, daemon, field)
+    }
+
+    /// Have a button for the field again that has all of a toolbar. What is in the field stays there.
+    fn fold(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        seat: Option<Prop>,
+    ) -> io::Result<()> {
+        let Some(bar) = self.bars.get_mut(id) else {
+            return Ok(());
+        };
+        let Some(field) = bar.unfolded.take() else {
+            return Ok(());
+        };
+        if std::mem::take(&mut bar.is_typing) {
+            let part = format!("{}-root", expansion_prefix(&field));
+            let props: Vec<Prop> = seat.into_iter().chain([Prop::flag("inside")]).collect();
+            frame(&mut *out, |em| em.message("blur", &part, &props))?;
+        }
+        self.arrange(out, daemon, id)
+    }
+
+    /// Someone goes to another page of an app with something that doesn't take the focus from a field, such as a tab.
+    pub fn fold_all(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        app: &str,
+        props: &[Prop],
+    ) -> io::Result<()> {
+        let is_of_app = |id: &String| id.split_once(':').is_some_and(|(a, _)| a == app);
+        let bars = self.bars.iter().filter(|(_, b)| b.unfolded.is_some());
+        let bars: Vec<String> = bars.map(|(id, _)| id.clone()).filter(is_of_app).collect();
+        let seat = || get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
+        bars.iter()
+            .try_for_each(|id| self.fold(&mut *out, daemon, id, seat()))
+    }
+
+    /// Something about a thing in a toolbar, not the toolbar itself
+    fn on_item(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        kind: &str,
+        (id, part): (&str, &str),
+        props: &[Prop],
+    ) -> io::Result<Answer> {
+        let bar = self.places.get(id).and_then(|b| self.bars.get_mut(b));
+        match (kind, part) {
+            ("resize", _) => self.measure(out, daemon, id, props)?,
+            ("press", UNFOLD) => {
+                self.unfold(&mut *out, daemon, id)?;
+                // The field is that of the app, and another daemon draws it. Only the compositor knows what is in there.
+                let seat = get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
+                let props: Vec<Prop> = seat.into_iter().chain([Prop::flag("inside")]).collect();
+                let part = format!("{}-root", expansion_prefix(id));
+                frame(out, |em| em.message("focus", &part, &props))?;
+            }
+            ("focus", "root") => match bar {
+                Some(bar) if bar.unfolded.as_deref() == Some(id) => bar.is_typing = true,
+                _ => self.unfold(out, daemon, id)?,
+            },
+            ("blur", "root") => {
+                if let Some(bar) = bar.filter(|b| b.unfolded.as_deref() == Some(id)) {
+                    bar.is_typing = false;
+                }
+            }
+            _ => return Ok(false.into()),
+        }
+        Ok(true.into())
+    }
+
+    /// The `navigation-view` that a button goes back in, if it is one of those in toolbars. While a field is unfolded, it
+    /// is only about that.
     pub fn page_behind(&self, button: &str) -> Option<String> {
         let (id, part) = self.owner_of(button)?;
-        let bar = self.bars.get(&id).filter(|_| part == "goback")?;
-        bar.head.back.clone()
+        self.page_behind_bar(&id).filter(|_| part == GO_BACK)
     }
 
     /// The same for a toolbar whose button is one of the platform
     pub fn page_behind_bar(&self, bar: &str) -> Option<String> {
-        self.bars.get(bar)?.head.back.clone()
+        let bar = self.bars.get(bar)?;
+        bar.head.back.clone().filter(|_| bar.unfolded.is_none())
     }
 
     fn arrange_all(&mut self, out: Out, daemon: &mut Daemon, name: &str) -> io::Result<()> {
@@ -1163,6 +1408,8 @@ impl Bars {
         };
         let item = bar.items.iter_mut().find(|i| i.id == id);
         // What is hidden has none, but needs as much as before to be there again.
+        // While a field is folded or has everything, that says nothing about how wide it is otherwise.
+        let item = item.filter(|i| i.fold() == Fold::Never);
         match item.filter(|i| width > 0.0 && i.width != width) {
             Some(item) => item.width = width,
             None => return Ok(()),
@@ -1238,10 +1485,8 @@ impl Bars {
             return self.on_dialog(out, daemon, kind, part, props);
         }
         let Some(bar) = self.bars.get_mut(id) else {
-            if kind == "resize" {
-                self.measure(out, daemon, id, props)?;
-            }
-            return Ok((kind == "resize").into());
+            let item = (id.as_str(), part.as_str());
+            return self.on_item(out, daemon, kind, item, props);
         };
         let seat = get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
         match (kind, part.as_str()) {
@@ -1310,6 +1555,9 @@ impl Bars {
                         em.upsert("menu-item", &bar.part("customize"), &label)
                     })
                 })?;
+            }
+            ("press", GO_BACK) | ("back", "root") if bar.unfolded.is_some() => {
+                self.fold(out, daemon, id, seat)?;
             }
             ("press", "more") => {
                 let mut popup = vec![Prop::val("at", bar.part("end"))];

@@ -125,6 +125,8 @@ pub struct Sidebars {
     gestures: Gestures,
     finger: Option<Finger>,
     is_still: bool,
+    /// Someone has just gone back from a page.
+    has_left: bool,
     /// What people have chosen for apps, once we have asked for it
     chosen: Option<String>,
     /// How many there have been
@@ -612,7 +614,7 @@ impl Side {
             shield.push(Prop::val("events", "scroll"));
             em.upsert("view", &self.part("shield"), &shield)?;
             match &self.tabs {
-                Some(tabs) => tabs.draw(em, &self.prefix, false),
+                Some(tabs) => tabs.draw(em, &self.prefix, self.native.tabs),
                 None => Ok(()),
             }
         })
@@ -1001,6 +1003,7 @@ impl Sidebars {
         }
         let goes = is_done && side.can_go_back() && gesture.is_enough(side.total, now);
         let tells = goes && !side.go_inside();
+        self.has_left |= goes;
         side.is_ahead = tells;
         let speed = match goes {
             true => -gesture.speed(now) / side.total.max(1.0),
@@ -1046,7 +1049,7 @@ impl Sidebars {
             ids: Vec::new(),
             at: Point {
                 x: mirror::across(props).unwrap_or(0.0),
-                y: at("client-y").unwrap_or(0.0),
+                y: mirror::down(props).unwrap_or(0.0),
             },
         });
         finger.ids.push(id.to_owned());
@@ -1092,10 +1095,9 @@ impl Sidebars {
             self.forget_finger(&mut *out)?;
             return self.let_go(out, daemon, &who, kind == "pointerup", props);
         }
-        let at = |name| get(props, name).and_then(number);
         let at = Point {
             x: mirror::across(props).unwrap_or(finger.at.x),
-            y: at("client-y").unwrap_or(finger.at.y),
+            y: mirror::down(props).unwrap_or(finger.at.y),
         };
         let by = Point {
             x: at.x - finger.at.x,
@@ -1157,6 +1159,7 @@ impl Sidebars {
             _ => false,
         };
         if goes_back && side.can_go_back() {
+            self.has_left = true;
             let before = side.page();
             if side.go_inside() {
                 self.show_turn(out, id, before)?;
@@ -1292,6 +1295,11 @@ impl Sidebars {
                 false => Ok(()),
             }
         })
+    }
+
+    /// Whether someone has gone back from a page since the last time
+    pub fn take_left(&mut self) -> bool {
+        std::mem::take(&mut self.has_left)
     }
 
     /// The tab that a part is, if it is one: the view, its list, and the entry

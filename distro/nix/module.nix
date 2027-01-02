@@ -96,6 +96,12 @@ in
     boot.kernelParams = [ "quiet" ];
     boot.consoleLogLevel = lib.mkDefault 3;
     system.nixos.distroName = lib.mkDefault branding.brand.NAME;
+    # The installer shows these.
+    system.nixos.extraOSReleaseArgs = {
+      LOGO = lib.mkDefault "${branding.brand.ID}-logo";
+      BYO_VERSION = branding.brand.VERSION;
+      BYO_BASE = "NixOS ${config.system.nixos.release}";
+    };
 
     fonts.packages = [ cfg.package ];
     hardware.graphics.enable = true;

@@ -211,6 +211,30 @@ fn in_line(block: &ComputedTextBlock, rect: Rect) -> Rect {
     }
 }
 
+/// Where something in a line is in the text: somewhere else if its lines go from top to bottom
+fn on_page(block: &ComputedTextBlock, rect: Rect) -> Rect {
+    if !block.place.writing.is_vertical() {
+        return rect;
+    }
+    let y = rect.center().y;
+    let is_after = |i: usize| block.line_box(i).is_some_and(|l| l.max > y);
+    let count = block.buffer().len();
+    let line = (0..count).find(|i| is_after(*i));
+    block.to_page(line.unwrap_or(count.saturating_sub(1)), rect)
+}
+
+/// The line that is closest to a point in a text with vertical lines, and where in that it is
+fn line_at(block: &ComputedTextBlock, point: Vec2) -> (usize, f32) {
+    let distance = |i: usize| {
+        let line = block.line_box(i)?;
+        let rect = Rect::new(0.0, line.min, 0.0, line.max);
+        Some((block.to_page(i, rect).center().x - point.x).abs())
+    };
+    let all = (0..block.buffer().len()).filter_map(|i| Some((i, distance(i)?)));
+    let closest = all.min_by(|a, b| a.1.total_cmp(&b.1));
+    (closest.map_or(0, |(i, _)| i), point.y)
+}
+
 /// Everything about a text that has been laid out
 type Laid = (
     &'static ByoNode,
@@ -247,6 +271,7 @@ pub fn caret_in_window(
 ) -> Rect {
     let caret = caret_box_at(block.buffer(), byte_of(content, index), is_upstream);
     let rect = in_line(block, caret);
+    let rect = on_page(block, rect);
     let to = Affine2::from(*transform) * Affine2::from_translation(node.content_box().min);
     Rect::from_corners(to.transform_point2(rect.min), to.transform_point2(rect.max))
 }
@@ -402,7 +427,10 @@ fn shorten(
     >,
 ) {
     for (layout, block, node, mut info, mut dots, mut color, is_cut) in &mut texts {
-        let width = node.content_box().width();
+        let is_vertical = layout.writing.is_vertical();
+        // How much space there is for the line, and where something is along it
+        let along = |v: Vec2| if is_vertical { v.y } else { v.x };
+        let width = along(node.content_box().size());
         // On a single line, Bevy doesn't look at how much space there is, so it is always at the left.
         let is_new = info.is_changed();
         let info = info.bypass_change_detection();
@@ -421,7 +449,11 @@ fn shorten(
                     _ => 0.0,
                 };
                 if is_new && shift > 0.0 {
-                    letters.for_each(|g| g.position.x += shift.round());
+                    let shift = match is_vertical {
+                        true => Vec2::Y * shift.round(),
+                        false => Vec2::X * shift.round(),
+                    };
+                    letters.for_each(|g| g.position += shift);
                 }
                 continue;
             }
@@ -437,11 +469,11 @@ fn shorten(
             }
             // How far the end of a letter is from where the line begins
             let end_of = |g: &PositionedGlyph| {
-                let half = g.atlas_info.rect.width() / 2.0;
+                let half = along(g.atlas_info.rect.size()) / 2.0;
                 half + if is_rtl {
-                    width - g.position.x
+                    width - along(g.position)
                 } else {
-                    g.position.x
+                    along(g.position)
                 }
             };
             let most = width - 3.0 * step;
@@ -455,8 +487,15 @@ fn shorten(
                     if is_rtl { width - at - dot } else { at },
                     block.line_box(i).map_or(metrics.baseline, |b| b.baseline) - dot,
                 );
+                let mut rect = Rect::from_corners(min, min + Vec2::splat(dot));
+                if is_vertical {
+                    // In the middle of the line
+                    let line = block.line_box(i).map_or(0.0, |l| (l.min + l.max) / 2.0);
+                    (rect.min.y, rect.max.y) = (line - dot / 2.0, line + dot / 2.0);
+                    rect = block.to_page(i, rect);
+                }
                 new.push(Drawn {
-                    rect: Rect::from_corners(min, min + Vec2::splat(dot)),
+                    rect,
                     color: color.0,
                     radius: dot / 2.0,
                     is_over: true,
@@ -512,7 +551,7 @@ impl Mark {
         let mut drawn = Vec::new();
         let mut draw = |rect: Rect, color, radius, is_over| {
             drawn.push(Drawn {
-                rect,
+                rect: on_page(block, rect),
                 color,
                 radius,
                 is_over,
@@ -839,8 +878,11 @@ fn answer_requests(
                 is_upstream,
                 ..
             } => {
-                let height = root.and_then(|r| nodes.get(r).ok()).map(|n| n.size().y);
+                let size = root.and_then(|r| nodes.get(r).ok()).map(|n| n.size());
                 let from = id_map.get_entity(text);
+                let writing = from.and_then(|f| texts.get(f).ok());
+                let writing = writing.map_or_default(|t| t.2.place.writing);
+                let height = size.map(|s| writing.exchanged(s).y);
                 let from = from.and_then(|e| all.iter().position(|a| *a == e));
                 if let Way::Side(is_right) = *way {
                     let found = from.and_then(|from| {
@@ -882,7 +924,11 @@ fn hit<'a>(all: &[Entity], texts: &'a Query<Laid>, point: Vec2) -> Option<(&'a s
         let half = node.size() / 2.0;
         let distance = (point.abs() - half).max(Vec2::ZERO);
         // Lines matter more than how far away it is in one.
-        let distance = distance.y * 1e4 + distance.x;
+        let is_vertical = block.place.writing.is_vertical();
+        let distance = match is_vertical {
+            true => distance.x * 1e4 + distance.y,
+            false => distance.y * 1e4 + distance.x,
+        };
         if closest.is_some_and(|(d, ..)| d <= distance) {
             continue;
         }
@@ -892,9 +938,12 @@ fn hit<'a>(all: &[Entity], texts: &'a Query<Laid>, point: Vec2) -> Option<(&'a s
         let line = lines
             .take_while(|l| l.metrics().block_max_coord <= point.y)
             .count();
-        let line = line.min(layout.len().saturating_sub(1));
+        let (line, along) = match is_vertical {
+            true => line_at(block, point),
+            false => (line.min(layout.len().saturating_sub(1)), point.x),
+        };
         let id = object.id.as_deref()?;
-        closest = Some((distance, id, index_in_line(&text, line, point.x)));
+        closest = Some((distance, id, index_in_line(&text, line, along)));
     }
     closest.map(|(_, id, index)| (id, index))
 }
@@ -915,7 +964,11 @@ fn go<'a>(
     let caret = caret_box(layout, byte_of(content(&text), index));
     let mut line = line_of(layout, byte_of(content(&text), index));
     let scale = text.3.inverse_scale_factor;
-    let here = to_window(&text).transform_point2(caret.center()).x * scale;
+    // Where it is along its line: how far down if that goes down
+    let is_vertical = text.2.place.writing.is_vertical();
+    let along = |v: Vec2| if is_vertical { v.y } else { v.x };
+    let center = on_page(text.2, caret).center();
+    let here = along(to_window(&text).transform_point2(center)) * scale;
     let id = |text: &LaidItem<'a>| text.0.id.as_deref();
     let count = match way {
         Way::Edge(is_end) => {
@@ -958,8 +1011,12 @@ fn go<'a>(
             };
         }
     }
-    let point = Vec2::new(goal / scale, text.4.translation.y);
-    let x = to_window(&text).inverse().transform_point2(point).x;
+    let middle = text.4.translation;
+    let point = match is_vertical {
+        true => Vec2::new(middle.x, goal / scale),
+        false => Vec2::new(goal / scale, middle.y),
+    };
+    let x = along(to_window(&text).inverse().transform_point2(point));
     Some((id(&text)?, index_in_line(&text, line, x).0, goal, is_end))
 }
 

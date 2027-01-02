@@ -362,6 +362,14 @@ msgstr "Historik"
 msgid "Other Devices"
 msgstr "Andra enheter"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Mongoliska (kyrillisk)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Mongoliska (traditionell)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -406,6 +414,14 @@ msgstr "Det gick inte att ansluta till ”{name}”."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "”{name}” tillåter inte fjärråtkomst."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "Version {version}, baserad på {base}"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "Baserat på {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

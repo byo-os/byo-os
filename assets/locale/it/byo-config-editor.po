@@ -249,6 +249,10 @@ msgid "Containers"
 msgstr "Container"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "Controller di gioco"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "Sfondo e file sulla scrivania"
 
@@ -1032,6 +1036,66 @@ msgid "The format of color values."
 msgstr "Il formato dei valori dei colori."
 
 #: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "Quando appare il controller su schermo. “auto”: nei giochi che ne richiedono uno, se nessuno è connesso."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "Dove si trova il controller su schermo. “auto”: dove richiesto dal gioco."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "Dove si trova il controller fluttuante, ad esempio “120 400”."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "Quanto è grande il controller su schermo, da 0.6 a 1.6."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "Quanto è opaco il controller su schermo, da 0.2 a 1."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "Cosa è scritto sui pulsanti. “auto”: come sul controller in uso."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "Di quanto occorre spostare una levetta prima che risponda, da 0 a 0.5."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "Scambia i pulsanti per confermare e tornare indietro."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "Usa i controller al di fuori dei giochi."
+
+#: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "Cosa fa la levetta sinistra fuori dai giochi: sposta il puntatore, oppure il focus come la croce direzionale. “auto” è il puntatore, tranne che sui telefoni."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "Quanto vibrano i controller, da 0 a 1."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "La velocità di scorrimento della levetta destra."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "La velocità con cui la levetta sinistra sposta il puntatore."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "Cos’è un controller per le app non create per BYO/OS. “keys”: una tastiera e un mouse."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "Cosa fanno invece i pulsanti, con una riga per ogni controller, ad esempio “045e-028e app=org.example.Game south=east”."
+
+#: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
 msgstr "Il percorso dell’immagine di sfondo."
 
@@ -1222,6 +1286,10 @@ msgstr "Apre i file in schede anziché in nuove finestre."
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "File aperti di recente."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Se il testo è orizzontale o verticale. “auto” segue il testo."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1768,6 +1836,10 @@ msgid "The languages of apps, the best first, such as “pt-BR en”. Without on
 msgstr "Le lingue delle app, a partire dalla preferita, ad esempio “it en”. Se vuoto, quella del sistema."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Se le app sono disposte dall’alto in basso, il che è una beta. “auto” segue la lingua, come il mongolo."
+
+#: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
 msgstr "Mostra le temperature in Celsius o Fahrenheit. “auto” segue la zona."
 
@@ -2134,6 +2206,10 @@ msgstr "La velocità del puntatore."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "Mostra i tasti sotto il trackpad."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "Se questo dispositivo è un trackpad o un controller di gioco."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

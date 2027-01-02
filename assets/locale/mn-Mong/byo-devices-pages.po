@@ -1,0 +1,3169 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The verb: shows the files of another device
+#: services/devices/pages/src/actions.rs
+msgid "Open Files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ᠎ᠨᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. The verb: shows the apps of another device
+#: services/devices/pages/src/actions.rs
+msgid "Open Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ᠎ᠨᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Show Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t show the screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t send the files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠪᠣᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Trackpad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t control this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠵᠡᠮᠳᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. Makes the other device play a sound so that it can be found
+#: services/devices/pages/src/actions.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Ring"
+msgstr "ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠬᠤ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t ring this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t unlock this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change who can send you files"
+msgstr "ᠬᠡᠨ ᠲᠠᠨ᠎ᠳᠤ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your Name"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. To sign in again, you need another device or a way to recover your account."
+msgstr "ᠹᠠᠢᠯ ᠲᠡᠨᠳᠡ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠳᠤ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠤᠶᠤ ᠳᠠᠩᠰᠠ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+msgstr "ᠹᠠᠢᠯ ᠲᠡᠨᠳᠡ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠭᠠᠭᠴᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠤᠯᠠ ᠵᠥᠪᠬᠡᠨ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠭᠠᠭᠴᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠦᠭᠡᠳ ᠰᠡᠷᠭᠦᠭᠡᠯᠲᠡ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠪᠠᠯ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠭᠡᠭᠡᠨ᠎ᠡ᠃ ᠹᠠᠢᠯ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Sign out on this device?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete your account?"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ᠎ᠪᠠᠨ ᠪᠤᠶᠤ ᠲᠠᠨ᠎ᠤ ᠲᠠᠨᠢᠬᠤ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠨ᠎ᠠ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠲᠠᠨ᠎ᠤ ᠲᠤᠬᠠᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠮᠠᠷᠲᠠᠨ᠎ᠠ᠃ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete Account"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the email address and password?"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can’t recover your account with them any more. The server forgets both."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠢᠶᠡᠷ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠣᠶᠠᠭᠤᠯᠠ᠎ᠶᠢ ᠨᠢ ᠮᠠᠷᠲᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t set the passphrase"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠲᠣᠭᠲᠠᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the passphrase for remote access?"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can then only allow a device to control another one at that one itself."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠷ ᠡᠵᠡᠮᠳᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ ᠡᠵᠡᠮᠳᠡᠭᠳᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Stop using this server?"
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠪᠡᠨ ᠪᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠪᠠᠯ ᠪᠡᠶ᠎ᠡ ᠪᠡᠶ᠎ᠡ᠎ᠪᠡᠨ ᠣᠯᠤᠨ᠎ᠠ᠃ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠳᠦ ᠵᠥᠪᠬᠡᠨ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠬᠠᠩᠭᠠᠯᠲᠠᠢ ᠪᠢᠰᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Refuse the new device?"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠡᠷᠡ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠡᠨᠡ ᠬᠡᠨ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/rare.rs
+msgid "Refuse"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#: services/devices/pages/src/acts.rs
+msgid "New List"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Group"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠪᠦᠯᠦᠭ"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Team"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠪᠠᠭ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Group"
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename This Device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/acts.rs
+msgid "This person can’t connect to your devices or see when you’re online, and isn’t told. What they have already received stays with them."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠮᠡᠳᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠨᠢ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Block “{title}”?"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠬᠣᠷᠢᠭᠯᠠᠬᠤ ᠤᠤ?"
+
+#. The verb, on a button: block a person
+#: services/devices/pages/src/acts.rs
+msgid "Block"
+msgstr "ᠬᠣᠷᠢᠭᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change sharing"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your other devices, or to the people that you know. Files aren’t changed."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠤᠶᠤ ᠲᠠᠨ᠎ᠤ ᠲᠠᠨᠢᠬᠤ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠳᠠᠬᠢᠨ ᠬᠣᠯᠪᠣᠭᠳᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠹᠠᠢᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove this device from your account?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ᠎ᠪᠠᠨ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It gets nothing from this device then. Your other devices decide by themselves, so do the same on them."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠡᠷᠡ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠶᠠᠭᠤᠮ᠎ᠠ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠬᠦ ᠲᠤᠯᠠ ᠲᠡᠳᠡᠭᠡᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠮᠥᠨ ᠠᠳᠠᠯᠢ᠎ᠪᠠᠷ ᠬᠢᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}” from your devices?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your devices, or use your account. Files that are already on it stay there. To add it again, you have to pair it."
+msgstr "ᠲᠡᠷᠡ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠳᠠᠬᠢᠨ ᠬᠣᠯᠪᠣᠭᠳᠠᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠨᠢᠭᠡᠨᠲᠡ ᠲᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠳᠠᠬᠢᠨ ᠨᠡᠮᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠠᠬᠢᠨ ᠠᠪᠴᠠᠯᠳᠤᠭᠤᠯᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices can no longer connect to those of this person. Shared folders are no longer shared, but copies stay with both of you."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠳᠠᠬᠢᠨ ᠬᠣᠯᠪᠣᠭᠳᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠳᠠᠬᠢᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠦᠭᠡᠢ᠂ ᠬᠠᠷᠢᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ ᠨᠢ ᠲᠠ ᠬᠣᠶᠠᠷ᠎ᠲᠤ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "The people in it stay connected, but can no longer do what only this list allowed."
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠪᠠᠢᠭ᠎ᠠ ᠬᠦᠮᠦᠨ ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠰᠠᠨ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠠᠷᠢᠨ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the list “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Send to “{name}”"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ᠄ 《{name}》"
+
+#: services/devices/pages/src/answers.rs
+msgid "This address can’t be used. Check it, then try again."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/answers.rs
+msgid "These words are incorrect. Check them, then try again."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠦᠭᠡ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/answers.rs
+msgid "This server has no account for this recovery kit. Check its address, then try again."
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠡᠨᠡ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ᠎ᠶᠢᠨ ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠠᠶᠢᠭ᠎ᠢ ᠨᠢ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/answers.rs
+msgid "One of these addresses can’t be found. Check them, then try again."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠨᠢᠭᠡ ᠨᠢ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t make a recovery kit"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/answers.rs
+msgid "If nobody else helps, they may have to wait until they can use their account."
+msgstr "ᠬᠡᠷᠡᠪ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ᠂ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠬᠦᠯᠢᠶᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/pages/src/answers.rs
+msgid "You’ve helped “{name}”"
+msgstr "ᠲᠠ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠪᠠ"
+
+#: services/devices/pages/src/answers.rs
+msgid "The code has expired. Sign in again."
+msgstr "ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t choose this person for recovery"
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠯᠲᠡ᠎ᠳᠦ ᠰᠣᠩᠭᠣᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "The service gave an answer that this app doesn’t understand."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠣᠢᠯᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t change what is allowed"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t open this"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t make this change"
+msgstr "ᠡᠨᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t allow these things without asking. Clear the checkboxes, then try again."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠵᠦᠢᠯ᠎ᠢ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃ ᠰᠣᠩᠭᠣᠬᠤ ᠨᠢᠳᠦᠨ᠎ᠦ ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠰᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/begin.rs
+msgid "Test Server"
+msgstr "ᠲᠤᠷᠰᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Other…"
+msgstr "ᠪᠤᠰᠤᠳ…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Local Account"
+msgstr "ᠲᠤᠰ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠳᠠᠩᠰᠠ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Provider"
+msgstr "ᠬᠠᠩᠭᠠᠭᠴᠢ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Address of the provider"
+msgstr "ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠠᠶᠢᠭ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Step {step} of {count}"
+msgstr "ᠠᠯᠬᠤᠮ {step} / {count}"
+
+#: services/devices/pages/src/begin.rs
+msgid "e.g. ana"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ᠄ ana"
+
+#: services/devices/pages/src/begin.rs
+msgid "Only letters from a to z, digits, dots, and dashes"
+msgstr "ᠵᠥᠪᠬᠡᠨ a᠎ᠠᠴᠠ z ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠦᠰᠦᠭ᠂ ᠲᠣᠭ᠎ᠠ᠂ ᠴᠡᠭ ᠪᠠ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your devices only find each other in the same network."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠪᠠᠯ ᠪᠡᠶ᠎ᠡ ᠪᠡᠶ᠎ᠡ᠎ᠪᠡᠨ ᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Invitation"
+msgstr "ᠤᠷᠢᠯᠭ᠎ᠠ"
+
+#: services/devices/pages/src/begin.rs
+msgid "New accounts need one here. Ask whoever runs it."
+msgstr "ᠡᠨᠳᠡ ᠰᠢᠨ᠎ᠡ ᠳᠠᠩᠰᠠ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠳᠤ ᠤᠷᠢᠯᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠴᠢ᠎ᠠᠴᠠ ᠠᠰᠠᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/begin.rs
+msgid "Create Account"
+msgstr "ᠳᠠᠩᠰᠠ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Choose how you get back in if you lose all of your devices."
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ᠎ᠪᠠᠨ ᠬᠡᠷᠬᠢᠨ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠬᠤ᠎ᠪᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/begin.rs
+msgid "You also get a code by email."
+msgstr "ᠲᠠ ᠮᠥᠨ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢᠶᠠᠷ ᠺᠣᠳ᠋ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Email and password"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: services/devices/pages/src/begin.rs
+msgid "A page or file for a safe place"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠪᠤᠶᠤ ᠹᠠᠢᠯ"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/paper.rs
+#: services/devices/pages/src/recovery.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Recovery Kit"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Someone confirms that it’s you"
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠢ ᠮᠥᠨ ᠭᠡᠵᠦ ᠪᠠᠲᠤᠯᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Trusted person"
+msgstr "ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ"
+
+#. How to get back into an account if all devices are lost
+#: services/devices/pages/src/begin.rs
+msgid "Recovery"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠯᠲᠡ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share files, the clipboard, and notifications between them."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠹᠠᠢᠯ᠂ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ ᠪᠠ ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠃"
+
+#: services/devices/pages/src/begin.rs
+msgid "Without a second device, your account is lost if you lose this one."
+msgstr "ᠬᠣᠶᠠᠳᠤᠭᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠭᠡᠢ ᠪᠣᠯ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠬᠦ᠎ᠳᠦ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠮᠥᠨ ᠭᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/begin.rs
+msgid "Have it turned on and with you"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠳ ᠳᠡᠷᠭᠡᠳᠡ᠎ᠪᠡᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Another device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Add Device…"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ…"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your Devices"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share folders and calendars, and help each other."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ᠂ ᠪᠡᠶ᠎ᠡ ᠪᠡᠶ᠎ᠡ᠎ᠳᠦ᠎ᠪᠡᠨ ᠲᠤᠰᠠᠯᠠᠬᠤ᠃"
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up Family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/family.rs
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/groups.rs
+msgid "Family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ"
+
+#: services/devices/pages/src/begin.rs
+msgid "An adult"
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Has their own account"
+msgstr "ᠥᠪᠡᠷ᠎ᠦᠨ ᠳᠠᠩᠰᠠ᠎ᠲᠠᠢ"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+msgid "A child"
+msgstr "ᠬᠡᠦᠬᠡᠳ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Adults approve who they get to know"
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠬᠡᠨ᠎ᠲᠡᠢ ᠲᠠᠨᠢᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your account already has:"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠄"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "People"
+msgstr "ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/begin.rs
+msgid "You’re Signed In"
+msgstr "ᠲᠠ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠪᠠ"
+
+#: services/devices/pages/src/begin.rs
+msgid "One moment…"
+msgstr "ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠷᠡᠢ…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A new device wants to use your account"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now. It can use your account from {time}."
+msgstr "ᠬᠡᠷᠡᠪ ᠲᠠ ᠶᠠᠭ ᠣᠳᠣ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠠᠷᠠᠢ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ {time} ᠦᠶ᠎ᠡ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now."
+msgstr "ᠬᠡᠷᠡᠪ ᠲᠠ ᠶᠠᠭ ᠣᠳᠣ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse…"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changes to recovery"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Trusted people"
+msgstr "ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Something else"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠵᠦᠢᠯ"
+
+#. The word is in “It counts from tomorrow”.
+#: services/devices/pages/src/draw/account.rs
+msgid "tomorrow"
+msgstr "ᠮᠠᠷᠭᠠᠰᠢ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on this device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠃ {time} ᠦᠶ᠎ᠡ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠨ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on “{device}”. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠃ {time} ᠦᠶ᠎ᠡ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠨ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on another device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠃ {time} ᠦᠶ᠎ᠡ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠨ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠪ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Sign-In and Recovery"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠪᠠ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Shared Between My Devices"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Shared Folders"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "What Adults Decide"
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠦ ᠰᠢᠢᠳᠡᠬᠦ ᠵᠦᠢᠯ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "My devices"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/words.rs
+msgid "This device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Sign Out…"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password, or a Recovery Kit."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠭᠠᠭᠴᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠭᠡᠭᠡᠪᠡᠯ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ᠂ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠶᠤ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Delete Account…"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ways to recover your account"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not available without a server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠦᠭᠡᠢ ᠪᠣᠯ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "If you lose all of your devices, you can’t recover your account."
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠲᠠ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#. A button to choose a passphrase
+#: services/devices/pages/src/draw/account.rs
+msgid "Set…"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "On. Anyone who has this page can use your account."
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ᠃ ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠲᠠᠢ ᠶᠠᠮᠠᠷ ᠴᠤ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "They can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ ᠲᠠᠨ᠎ᠢ ᠮᠥᠨ ᠭᠡᠵᠦ ᠪᠠᠲᠤᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No waiting"
+msgstr "ᠬᠦᠯᠢᠶᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} week"
+msgid_plural "{count} weeks"
+msgstr[0] "{count} ᠭᠠᠷᠠᠭ"
+msgstr[1] "{count} ᠭᠠᠷᠠᠭ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ᠡᠳᠦᠷ"
+msgstr[1] "{count} ᠡᠳᠦᠷ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠡᠷᠭᠦᠭᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery. Your server always uses this time."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠡᠷᠭᠦᠭᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠨᠡ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠎ᠶᠢ ᠪᠠᠢᠩᠭᠤ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Waiting time"
+msgstr "ᠬᠦᠯᠢᠶᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#. {duration} is such as “1 week”, and {time} is when that is the new waiting time.
+#: services/devices/pages/src/draw/account.rs
+msgid "“{duration}” from {time}"
+msgstr "《{duration}》᠂ ᠡᠬᠢᠯᠡᠬᠦ ᠴᠠᠭ᠄ {time}"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A shorter time only counts once the current one has passed."
+msgstr "ᠨᠡᠩ ᠣᠬᠣᠷ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠨᠢ ᠣᠳᠣ᠎ᠶᠢᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠰᠠᠶᠢ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Cancel Change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/sheets.rs
+#: services/devices/pages/src/words.rs
+msgid "Server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Use a Server…"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Even someone who gets a device into your account can’t control the others without it. It is never sent to a server."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠬᠦᠮᠦᠨ ᠴᠤ ᠡᠭᠦᠨ ᠦᠭᠡᠢ ᠪᠣᠯ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠵᠡᠮᠳᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Remote access"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ"
+
+#. There is a passphrase; the other state is “Not set”
+#: services/devices/pages/src/draw/account.rs
+msgctxt "state"
+msgid "Set"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not set"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Passphrase"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ask for it"
+msgstr "ᠠᠰᠠᠭᠤᠬᠤ ᠴᠠᠭ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Can’t find out what is allowed. The service gave no answer that this app understands."
+msgstr "ᠶᠠᠭᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠨᠢ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠣᠢᠯᠠᠭᠠᠬᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What my devices may do here"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠡᠨᠳᠡ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What “{name}” may do here"
+msgstr "《{name}》 ᠡᠨᠳᠡ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What members can do on my devices"
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "New choices last"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠦᠴᠦᠨ᠎ᠲᠡᠢ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Until changed"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠬᠦᠷᠲᠡᠯ᠎ᠡ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 hour"
+msgstr "1 ᠴᠠᠭ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 day"
+msgstr "1 ᠡᠳᠦᠷ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 week"
+msgstr "1 ᠭᠠᠷᠠᠭ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "30 days"
+msgstr "30 ᠡᠳᠦᠷ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Only you decide this. The others don’t see it."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠠ ᠰᠢᠢᠳᠡᠨ᠎ᠡ᠃ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Who this is for"
+msgstr "ᠬᠡᠨ᠎ᠳᠦ ᠬᠠᠮᠢᠶᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Different for Children…"
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠥᠭᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ…"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Members"
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Children"
+msgstr "ᠬᠡᠦᠬᠡᠳ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "For All My Devices"
+msgstr "ᠮᠢᠨᠤ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ"
+
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
+#: services/devices/pages/src/draw/allowed.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/words.rs
+msgid "Until {time}"
+msgstr "{time} ᠬᠦᠷᠲᠡᠯ᠎ᠡ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used recently"
+msgstr "ᠰᠠᠶᠠᠬᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Managed this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used something else"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠵᠦᠢᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Not allowed"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Allow…"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ…"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Guest passes"
+msgstr "ᠵᠣᠴᠢᠨ᠎ᠤ ᠡᠷᠬᠡ᠎ᠶᠢᠨ ᠪᠢᠴᠢᠭ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Waiting for a Trusted Person"
+msgstr "ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "They have to enter digits that you tell them."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Show Digits…"
+msgstr "ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Another Way…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠠᠷᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You Can Use Your Account From {time}"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠡᠬᠢᠯᠡᠬᠦ ᠴᠠᠭ᠄ {time}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "This Device Was Removed"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Your Devices Together"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠬᠠᠮᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can sign in again."
+msgstr "ᠲᠠ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Works everywhere, and can be recovered"
+msgstr "ᠬᠠᠮᠢᠭ᠎ᠠ ᠴᠤ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠂ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Cloud Account"
+msgstr "ᠡᠭᠦᠯᠡᠨ ᠳᠠᠩᠰᠠ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Only in the same network, without a server"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ᠂ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Set Up for a Child…"
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ…"
+
+#. The state of a device that its owner can’t find
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost"
+msgstr "ᠠᠯᠳᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not confirmed"
+msgstr "ᠪᠠᠲᠤᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not rejoined"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠡᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you have confirmed it here."
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠡᠨᠳᠡ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠡᠷᠡ ᠨᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠶᠠᠭᠤ ᠴᠤ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Review…"
+msgstr "ᠰᠢᠯᠭᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm it there. Until then, it doesn’t share anything with this one."
+msgstr "ᠲᠡᠨᠳᠡ ᠪᠠᠲᠤᠯᠠᠭᠠᠷᠠᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠡᠮᠦᠨ᠎ᠡ ᠲᠡᠷᠡ ᠨᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠶᠠᠭᠤ ᠴᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Remove This Device…"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ…"
+
+#. {list} is what a guest may do there, such as “Play and Print”.
+#: services/devices/pages/src/draw/devices.rs
+msgid "You’re a guest here: {list}"
+msgstr "ᠲᠠ ᠡᠨᠳᠡ ᠵᠣᠴᠢᠨ ᠪᠠᠢᠨ᠎ᠠ᠄ {list}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Belongs to {name}"
+msgstr "ᠡᠵᠡᠮᠰᠢᠭᠴᠢ᠄ {name}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Also used by {names}"
+msgstr "ᠪᠠᠰᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠄ {names}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you confirm it here, at this device. If this wasn’t you, someone else is in your account. Remove it."
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠶᠠᠭ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠡᠷᠡ ᠨᠢ ᠡᠨᠳᠡᠴᠡ ᠶᠠᠭᠤ ᠴᠤ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠡᠷᠪᠡ ᠲᠠ ᠪᠢᠰᠢ ᠪᠣᠯ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠣᠷᠣᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠰᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm…"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Locked, because it’s lost"
+msgstr "ᠭᠡᠭᠡᠭᠰᠡᠨ ᠲᠤᠯᠠ ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It’s locked as soon as it is online"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠮᠡᠭᠴᠡ ᠣᠨᠢᠰᠤᠯᠠᠭᠳᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "I Found It"
+msgstr "ᠪᠢ ᠣᠯᠤᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "“{device}” hasn’t rejoined"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/grants.rs
+msgid "Permissions"
+msgstr "ᠡᠷᠬᠡ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost Device…"
+msgstr "ᠠᠯᠳᠠᠭᠳᠠᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can manage this device"
+msgstr "ᠲᠠ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "What you do is in a log that its users can read."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠢ ᠤᠩᠰᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠳᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#. The title of a list of what it can do. The device asks before everything else.
+#: services/devices/pages/src/draw/devices.rs
+msgid "Without asking, “{device}” can"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Otherwise, this device asks first."
+msgstr "ᠪᠤᠰᠤᠳ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "More…"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that you manage"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠮᠢᠶᠠᠷᠤᠳᠠᠭ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. {names} are people who use a device, and {state} is such as “Online”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{names}. {state}"
+msgstr "{names} — {state}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that this group knows"
+msgstr "ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠮᠡᠳᠡᠳᠡᠭ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Of the others, members only see that there are more."
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ᠂ ᠵᠥᠪᠬᠡᠨ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠠᠢᠬᠤ᠎ᠶᠢ ᠮᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What members can do"
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ᠎ᠦ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Only you can see this list."
+msgstr "ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠠ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You’re invited to “{name}”"
+msgstr "ᠲᠠᠨ᠎ᠢ 《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠤᠷᠢᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Share folders and calendars, and set limits for children."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ᠂ ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ ᠲᠣᠭᠲᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Add Member…"
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ ᠨᠡᠮᠡᠬᠦ…"
+
+#. The state of a person who hasn’t joined a group yet
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Invited"
+msgstr "ᠤᠷᠢᠭᠰᠠᠨ"
+
+#. {role} is such as “Adult”. It was checked that it’s really this person.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{role}, verified"
+msgstr "{role} (ᠪᠠᠲᠤᠯᠠᠭᠠᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ)"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone sees the same members"
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠠᠳᠠᠯᠢ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠢ ᠬᠠᠷᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You"
+msgstr "ᠲᠠ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone in it sees who else is. What the others can do on your devices is still up to you."
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ ᠪᠦᠷᠢ ᠪᠤᠰᠤᠳ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃ ᠪᠤᠰᠤᠳ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠲᠠ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠰᠢᠢᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The others see which devices you have."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠶᠠᠮᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠠᠢᠬᠤ᠎ᠶᠢ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You choose which of your devices the others know."
+msgstr "ᠶᠠᠮᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠪᠤᠰᠤᠳ᠎ᠲᠤ ᠮᠡᠳᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠲᠠ ᠰᠣᠩᠭᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "As a child, adults in it decide who you get to know outside of it, and you need one of them to leave."
+msgstr "ᠲᠠ ᠬᠡᠦᠬᠡᠳ ᠲᠤᠯᠠ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠬᠡᠨ᠎ᠲᠡᠢ ᠲᠠᠨᠢᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠲᠠᠨ᠎ᠢ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠰᠢᠢᠳᠡᠨ᠎ᠡ᠃ ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ᠎ᠳᠤ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠨᠢᠭᠡ᠎ᠶᠢᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You always see in Settings what they have decided. Nobody can secretly see your screen, files, or messages."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠰᠢᠢᠳᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠲᠠ ᠪᠠᠢᠩᠭᠤ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠂ ᠹᠠᠢᠯ ᠪᠤᠶᠤ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠬᠡᠨ ᠴᠤ ᠨᠢᠭᠤᠴᠠ᠎ᠪᠠᠷ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You help to decide who the children in it get to know."
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠬᠡᠦᠬᠡᠳ ᠬᠡᠨ᠎ᠲᠡᠢ ᠲᠠᠨᠢᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠰᠢᠢᠳᠡᠬᠦ᠎ᠳᠦ ᠲᠠ ᠣᠷᠣᠯᠴᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You can leave at any time."
+msgstr "ᠲᠠ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠭᠠᠷᠴᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Someone"
+msgstr "ᠬᠡᠨ ᠨᠢᠭᠡᠨ"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Decline"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#. The button to become a member of a group
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Join"
+msgstr "ᠣᠷᠣᠯᠴᠠᠬᠤ"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Create Setup Code…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠬᠤ…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Family…"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Team…"
+msgstr "ᠪᠠᠭ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Group…"
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "To leave, make someone else an organizer first."
+msgstr "ᠭᠠᠷᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Requests"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees what you decide."
+msgstr "ᠬᠡᠦᠬᠡᠳ ᠲᠠᠨ᠎ᠤ ᠰᠢᠢᠳᠪᠦᠷᠢ᠎ᠶᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Update BYO/OS to allow this."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ BYO/OS ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#. Heading of a list of requests of a child that were answered
+#: services/devices/pages/src/draw/groups.rs
+msgid "Decided"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ"
+
+#. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by {name}, {time}."
+msgstr "{what} — ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ᠄ {name} ({time})"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by {name}, {time}."
+msgstr "{what} — ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠄ {name} ({time})"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by you, {time}."
+msgstr "{what} — ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ({time})"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by you, {time}."
+msgstr "{what} — ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ({time})"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed, {time}."
+msgstr "{what} — ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ({time})"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed, {time}."
+msgstr "{what} — ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ({time})"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What “{name}” can do"
+msgstr "《{name}》 ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees all of this. If the child is in two families, the stricter answer counts. Someone who can reinstall the device can get around it."
+msgstr "ᠬᠡᠦᠬᠡᠳ ᠡᠨᠡ ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃ ᠬᠡᠷᠪᠡ ᠬᠡᠦᠬᠡᠳ ᠬᠣᠶᠠᠷ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠪᠠᠢᠪᠠᠯ ᠨᠡᠩ ᠬᠠᠲᠠᠭᠤ ᠰᠢᠢᠳᠪᠦᠷᠢ ᠨᠢ ᠬᠦᠴᠦᠨᠲᠡᠢ᠃ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠳᠠᠬᠢᠨ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠲᠣᠢᠷᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults who decide"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢ ᠭᠠᠷᠭᠠᠬᠤ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What you can do"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults can also help you recover your account. They can’t see your screen, files, or messages without this device showing it while it happens."
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠳᠦ ᠮᠥᠨ ᠲᠤᠰᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠳᠡᠭᠡᠷ ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠂ ᠹᠠᠢᠯ ᠪᠤᠶᠤ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠬᠠᠷᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠲᠠᠨ᠎ᠳᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Whoever has your code"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠺᠣᠳ᠋᠎ᠢ ᠮᠡᠳᠡᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Waiting for an answer"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can make administrator changes"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees and controls this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠡᠵᠡᠮᠳᠡᠨ᠎ᠡ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees your screen"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Someone sees your screen, for as long as you want."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠦᠰᠡᠭᠰᠡᠨ ᠬᠤᠭᠤᠴᠠᠭᠠᠨ᠎ᠳᠤ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help with this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠤᠰᠠᠯᠠᠮᠵᠢ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Get Help…"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠠᠪᠬᠤ…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help someone else"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help Someone…"
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "New Team…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠪᠠᠭ…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "They can change settings, install apps, and restart this device, also when nobody is here."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠵᠤ᠂ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠨᠳᠡ ᠬᠡᠨ ᠴᠤ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠠᠳᠠᠯᠢ᠃"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Who can manage this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠵᠤ ᠪᠣᠯᠬᠤ"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your device"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Administrators of this team"
+msgstr "ᠡᠨᠡ ᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Nobody"
+msgstr "ᠬᠡᠨ ᠴᠦ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Someone else"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Enter Setup Code…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠬᠤ…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Allow Management By…"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠦᠮᠦᠨ…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "What administrators did here"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠡᠨᠳᠡ ᠬᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can’t show this"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Once for each device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠦᠷᠢ᠎ᠳᠦ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "After 30 days"
+msgstr "30 ᠬᠣᠨᠣᠭ᠎ᠤᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Every time"
+msgstr "ᠤᠳᠠᠭ᠎ᠠ ᠪᠦᠷᠢ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Only at the computer itself"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠲᠡᠷᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "The service for connected devices isn’t running"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Pause sharing with this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "It appears offline to all others, which can still share with each other"
+msgstr "ᠪᠤᠰᠤᠳ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠮᠡᠲᠦ ᠬᠠᠷᠠᠭᠳᠠᠨ᠎ᠠ᠂ ᠭᠡᠪᠡᠴᠦ ᠲᠡᠳᠡᠭᠡᠷ ᠥᠪᠡᠷ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ᠎ᠪᠠᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "For files from someone who isn’t one of your contacts. You’re always asked."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠪᠢᠰᠢ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠹᠠᠢᠯ ᠠᠪᠬᠤ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠤᠳᠠᠭᠰᠠᠨ᠃ ᠲᠠᠨ᠎ᠠᠴᠠ ᠪᠠᠢᠩᠭᠤ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Allow for 10 Minutes"
+msgstr "10 ᠮᠢᠨᠦ᠋ᠲ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Receive from anyone nearby"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠬᠠᠪᠢ᠎ᠶᠢᠨ ᠶᠠᠮᠠᠷ ᠴᠦ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Needs help"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#. This person has recovered their account
+#: services/devices/pages/src/draw/people.rs
+msgid "Recovered"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New role"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠡᠭᠦᠷᠭᠡ"
+
+#. This person was asked to connect, and hasn’t answered yet
+#: services/devices/pages/src/draw/people.rs
+msgid "Asked"
+msgstr "ᠭᠤᠶᠤᠴᠢᠯᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Verified"
+msgstr "ᠪᠠᠲᠤᠯᠠᠭᠠᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Groups"
+msgstr "ᠪᠦᠯᠦᠭ"
+
+#: services/devices/pages/src/draw/people.rs
+msgctxt "people"
+msgid "Blocked"
+msgstr "ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Guest Pass…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠣᠴᠢᠨ᠎ᠤ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠦᠨᠡᠮᠯᠡᠯ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New List…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Group…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠪᠦᠯᠦᠭ…"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person…"
+msgstr "ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠬᠦ…"
+
+#. The verb, on a button: a guest pass ends now
+#: services/devices/pages/src/draw/people.rs
+msgid "End"
+msgstr "ᠳᠠᠭᠤᠰᠬᠠᠬᠤ"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other device…"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This is the new device of a child."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This person wants to connect with you."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠲᠠᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This device wants to be added to your devices."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠨᠡᠮᠡᠭᠳᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Continue…"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠲᠠᠨᠢᠳᠠᠭ ᠪᠣᠯ ᠰᠠᠶᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠲᠠᠨ᠎ᠳᠤ ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠵᠦ᠂ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠭᠤᠶᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect with you"
+msgstr "ᠲᠠᠨ᠎ᠲᠠᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Block…"
+msgstr "ᠬᠣᠷᠢᠭᠯᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to recover their account"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You’ve confirmed that it’s them. Their other devices can still refuse it."
+msgstr "ᠲᠠ ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠮᠥᠨ ᠭᠡᠵᠦ ᠪᠠᠲᠤᠯᠠᠭᠰᠠᠨ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠳᠣ ᠴᠤ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "They have chosen you to confirm that it’s them."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠮᠥᠨ ᠭᠡᠵᠦ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠲᠠᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ᠃"
+
+#. The verb: helps a person to recover their account
+#: services/devices/pages/src/draw/people.rs
+msgid "Help…"
+msgstr "ᠲᠤᠰᠠᠯᠠᠬᠤ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "The account of “{name}” was recovered"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare the numbers with “{name}” again, in person or in a call. Until then, you’re asked about everything."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠤᠴᠠᠷᠠᠵᠤ ᠪᠤᠶᠤ ᠤᠲᠠᠰᠤᠳᠠᠵᠤ᠂ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠡᠮᠦᠨ᠎ᠡ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠲᠠᠨ᠎ᠠᠴᠠ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare Numbers…"
+msgstr "ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠬᠤ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Unblock"
+msgstr "ᠬᠣᠷᠢᠭᠯᠠᠯᠲᠠ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Custom Permissions"
+msgstr "ᠥᠪᠡᠰᠦᠪᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠡᠷᠬᠡ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Messages and files only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠵᠠᠩᠭᠢ ᠪᠠ ᠹᠠᠢᠯ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Also shared folders and printers"
+msgstr "ᠪᠠᠰᠠ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠ ᠫᠷᠢᠨᠲ᠋ᠧᠷ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Make sure that these are really their devices. You both have to be there, or in a call."
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠨᠢ ᠦᠨᠡᠬᠡᠷ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠮᠥᠨ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃ ᠲᠠ ᠬᠣᠶᠠᠷ ᠬᠣᠶᠠᠭᠤᠯᠠ ᠲᠡᠨᠳᠡ ᠪᠠᠢᠬᠤ ᠪᠤᠶᠤ ᠤᠲᠠᠰᠤ᠎ᠪᠠᠷ ᠶᠠᠷᠢᠵᠤ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#. The keys of a person haven’t been compared yet
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Not verified"
+msgstr "ᠪᠠᠲᠤᠯᠠᠭᠠᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "No contact chosen"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Name and photo are from a contact"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠠᠴᠠ ᠠᠪᠤᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Choose Contact…"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠬᠤ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You can help to recover this account"
+msgstr "ᠲᠠ ᠡᠨᠡ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "If {name} loses all devices, tell them the address of their account ({theirs}) and yours ({yours})."
+msgstr "ᠬᠡᠷᠪᠡ {name} ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠬᠣᠶᠠᠷ ᠬᠠᠶᠢᠭ᠎ᠢ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠡᠯᠡᠵᠦ ᠥᠭᠭᠦᠭᠡᠷᠡᠢ᠄ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ ({theirs})᠂ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ ({yours})᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Only you can see these lists."
+msgstr "ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠠ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Lists"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t change when the passphrase is asked for"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠠᠰᠠᠭᠤᠬᠤ ᠴᠠᠭ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t stop the session"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. The role of a person who manages a family
+#: services/devices/pages/src/family.rs
+msgid "Organizer"
+msgstr "ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also invite and remove people, and change roles."
+msgstr "ᠮᠥᠨ ᠬᠦᠮᠦᠨ ᠤᠷᠢᠵᠤ᠂ ᠬᠠᠰᠤᠵᠤ᠂ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/family.rs
+msgid "Adult"
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/family.rs
+msgid "Has their own account, and helps to decide for the children."
+msgstr "ᠥᠪᠡᠷ᠎ᠦᠨ ᠳᠠᠩᠰᠠ᠎ᠲᠠᠢ ᠪᠥᠭᠥᠭᠡᠳ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠲᠤᠬᠠᠢ ᠰᠢᠢᠳᠪᠦᠷᠢ ᠭᠠᠷᠭᠠᠬᠤ᠎ᠳᠤ ᠣᠷᠣᠯᠴᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/family.rs
+msgid "Child"
+msgstr "ᠬᠡᠦᠬᠡᠳ"
+
+#: services/devices/pages/src/family.rs
+msgid "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules."
+msgstr "ᠬᠡᠦᠬᠡᠳ ᠬᠡᠨ᠎ᠲᠡᠢ ᠲᠠᠨᠢᠯᠴᠠᠬᠤ᠂ ᠬᠡᠨ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ ᠪᠤᠶᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠨᠢ ᠬᠠᠷᠠᠬᠤ᠎ᠶᠢ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃ ᠬᠡᠦᠬᠡᠳ ᠡᠳᠡᠭᠡᠷ ᠳᠦᠷᠢᠮ᠎ᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/family.rs
+msgid "Administrator"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also manage devices that allow it."
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠮᠥᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/family.rs
+msgid "Member"
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ"
+
+#: services/devices/pages/src/family.rs
+msgid "Uses what the team shares."
+msgstr "ᠪᠠᠭ᠎ᠤᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/family.rs
+msgid "Group"
+msgstr "ᠪᠦᠯᠦᠭ"
+
+#: services/devices/pages/src/family.rs
+msgid "Team"
+msgstr "ᠪᠠᠭ"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}"
+msgstr "{kind, select, family {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ᠎ᠪᠠᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} team {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠲᠤ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ᠎ᠪᠠᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} other {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ᠎ᠪᠠᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an adult} team {{name} invites you to the team “{group}” as an adult} other {{name} invites you to the group “{group}” as an adult}}"
+msgstr "{kind, select, family {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} team {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠲᠤ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} other {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a child} team {{name} invites you to the team “{group}” as a child} other {{name} invites you to the group “{group}” as a child}}"
+msgstr "{kind, select, family {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ᠎ᠪᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} team {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠲᠤ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ᠎ᠪᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} other {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ᠎ᠪᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an administrator} team {{name} invites you to the team “{group}” as an administrator} other {{name} invites you to the group “{group}” as an administrator}}"
+msgstr "{kind, select, family {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠪᠠᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} team {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠲᠤ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠪᠠᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} other {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠪᠠᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a member} team {{name} invites you to the team “{group}” as a member} other {{name} invites you to the group “{group}” as a member}}"
+msgstr "{kind, select, family {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} team {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠲᠤ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ} other {{name} ᠲᠠᠨ᠎ᠢ 《{group}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠤᠷᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an organizer"
+msgstr "ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠲᠠᠨ᠎ᠢ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an adult"
+msgstr "ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠲᠠᠨ᠎ᠳᠤ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠦ ᠡᠭᠦᠷᠭᠡ ᠥᠭᠭᠦᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a child"
+msgstr "ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠲᠠᠨ᠎ᠳᠤ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ ᠥᠭᠭᠦᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an administrator"
+msgstr "ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠲᠠᠨ᠎ᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a member"
+msgstr "ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠲᠠᠨ᠎ᠢ ᠭᠡᠰᠢᠭᠦᠨ ᠪᠣᠯᠭᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "Get to know people outside the family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠲᠠᠨᠢᠯᠴᠠᠬᠤ"
+
+#: services/devices/pages/src/family.rs
+msgid "Join other groups"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠨᠡᠢᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/family.rs
+msgid "Leave the family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ"
+
+#: services/devices/pages/src/family.rs
+msgid "Get files from people outside the family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠹᠠᠢᠯ ᠠᠪᠬᠤ"
+
+#: services/devices/pages/src/family.rs
+msgid "Show their screen to people outside the family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠪᠡᠨ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/family.rs
+msgid "Let people outside the family control their devices"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠡᠵᠡᠮᠳᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/family.rs
+msgid "Ask an adult"
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to add “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠨᠡᠮᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to join “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠨᠡᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to get files from “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠹᠠᠢᠯ ᠠᠪᠬᠤ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to show their screen to “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠪᠡᠨ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to let their devices be controlled by “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠡᠵᠡᠮᠳᠡᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants something that this version doesn’t know: “{name}”"
+msgstr "《{child}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ ᠵᠦᠢᠯ᠎ᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠄ 《{name}》"
+
+#: services/devices/pages/src/family.rs
+msgid "Something that this version doesn’t know"
+msgstr "ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ ᠵᠦᠢᠯ"
+
+#: services/devices/pages/src/features.rs
+msgid "Ask the first time"
+msgstr "ᠠᠩᠬᠠᠨ᠎ᠤ ᠤᠳᠠᠭ᠎ᠠ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#. An option in the settings: ask each time
+#: services/devices/pages/src/features.rs
+msgid "Ask"
+msgstr "ᠠᠰᠠᠭᠤᠬᠤ"
+
+#. Heading: things for everyday life
+#: services/devices/pages/src/features.rs
+msgid "Everyday"
+msgstr "ᠡᠳᠦᠷ ᠲᠤᠲᠤᠮ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: services/devices/pages/src/features.rs
+msgid "See when I’m online"
+msgstr "ᠮᠢᠨᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw that you’re online"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me files, links, and text"
+msgstr "ᠨᠠᠳᠤ ᠹᠠᠢᠯ᠂ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠ ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you something"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me messages"
+msgstr "ᠨᠠᠳᠤ ᠵᠠᠩᠭᠢ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you a message"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠵᠠᠩᠭᠢ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Shared clipboard"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "Passwords are never shared."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/features.rs
+msgid "Used the clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Continue on other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "What you are working on can be continued on them."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠢᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠎ᠢ ᠲᠡᠳᠡᠭᠡᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/features.rs
+msgid "Continued in an app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Show and answer my notifications"
+msgstr "ᠮᠢᠨᠤ ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ᠂ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "Showed notifications"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronize settings and themes"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠪᠠ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠢ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronized settings"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Files and printing"
+msgstr "ᠹᠠᠢᠯ ᠪᠠ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠯᠲᠡ"
+
+#: services/devices/pages/src/features.rs
+msgid "Open shared folders"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Only folders that you share with them"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/devices/pages/src/features.rs
+msgid "Opened a shared folder"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep shared folders on their devices"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "Updated a copy of a shared folder"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my printers"
+msgstr "ᠮᠢᠨᠤ ᠫᠷᠢᠨᠲ᠋ᠧᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#. What a device has done here: “Printed”, in a list of what happened
+#: services/devices/pages/src/features.rs
+msgid "Printed"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep encrypted backups here"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠡᠨᠳᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "You can’t see what is in them."
+msgstr "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ ᠶᠠᠭᠤ ᠪᠠᠢᠬᠤ᠎ᠶᠢ ᠲᠠ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/features.rs
+msgid "Stored a backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Search my files"
+msgstr "ᠮᠢᠨᠤ ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠬᠠᠢᠬᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "Searched your files"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠠᠴᠠ ᠬᠠᠢᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Sound and video"
+msgstr "ᠳᠠᠭᠤ ᠪᠠ ᠸᠢᠳᠧᠣ᠋"
+
+#: services/devices/pages/src/features.rs
+msgid "See and control what is playing"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠡᠵᠡᠮᠳᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled what is playing"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠎ᠢ ᠡᠵᠡᠮᠳᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Play sound and videos here"
+msgstr "ᠡᠨᠳᠡ ᠳᠠᠭᠤ ᠪᠠ ᠸᠢᠳᠧᠣ᠋ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Played something here"
+msgstr "ᠡᠨᠳᠡ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Screen and control"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠪᠠ ᠡᠵᠡᠮᠳᠡᠯ"
+
+#: services/devices/pages/src/features.rs
+msgid "See my screen"
+msgstr "ᠮᠢᠨᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw your screen"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Control the pointer and keyboard"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled the pointer and keyboard"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠡᠵᠡᠮᠳᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Use an app together with me"
+msgstr "ᠨᠠᠳᠲᠠᠢ ᠬᠠᠮᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an app with you"
+msgstr "ᠲᠠᠨ᠎ᠲᠠᠢ ᠬᠠᠮᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Use the terminal, apps, and all files"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠪᠦᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "This allows everything that you can do yourself."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/features.rs
+msgid "Used the terminal, apps, or files"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠤᠶᠤ ᠹᠠᠢᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my agents"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#. {answer} is what counts if nobody chooses anything, such as “Ask”.
+#: services/devices/pages/src/features.rs
+msgid "{answer} (default)"
+msgstr "{answer} (ᠠᠶᠠᠳᠠᠯ)"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow children in “{name}” to do this?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠩᠭᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow “{name}” to do this?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠩᠭᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#. {feature} is such as “Use my agents”.
+#: services/devices/pages/src/grants.rs
+msgid "“{feature}” is allowed without asking you, also while you aren’t at this device."
+msgstr "《{feature}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠲᠠᠨ᠎ᠠᠴᠠ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃ ᠲᠠ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠳᠡᠷᠭᠡᠳᠡ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠠᠳᠠᠯᠢ᠃"
+
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/rare.rs
+msgid "Always Allow"
+msgstr "ᠪᠠᠢᠩᠭᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: services/devices/pages/src/grants.rs
+msgid "Account"
+msgstr "ᠳᠠᠩᠰᠠ"
+
+#: services/devices/pages/src/grants.rs
+msgid "People and Groups"
+msgstr "ᠬᠦᠮᠦᠰ ᠪᠠ ᠪᠦᠯᠦᠭ"
+
+#: services/devices/pages/src/grants.rs
+msgid "Help and Management"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠪᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ"
+
+#: services/devices/pages/src/grants.rs
+msgid "This Device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” a child in the family?} team {Make “{name}” a child in the team?} other {Make “{name}” a child in the group?}}"
+msgstr "{kind, select, family {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠳᠦ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ ᠥᠭᠭᠦᠬᠦ ᠦᠦ?} team {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠪᠠᠭ᠎ᠲᠤ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ ᠥᠭᠭᠦᠬᠦ ᠦᠦ?} other {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠡᠭᠦᠷᠭᠡ ᠥᠭᠭᠦᠬᠦ ᠦᠦ?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "Adults then decide who “{name}” gets to know. “{name}” has to accept this first."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ 《{name}》 ᠬᠡᠨ᠎ᠲᠡᠢ ᠲᠠᠨᠢᠯᠴᠠᠬᠤ᠎ᠶᠢ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠰᠢᠢᠳᠡᠨ᠎ᠡ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ 《{name}》 ᠡᠭᠦᠨ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an administrator of the family?} team {Make “{name}” an administrator of the team?} other {Make “{name}” an administrator of the group?}}"
+msgstr "{kind, select, family {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?} team {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?} other {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then manage devices that allow it, and give out codes for new ones."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ 《{name}》 ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠵᠤ᠂ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠺᠣᠳ᠋ ᠥᠭᠴᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}"
+msgstr "{kind, select, family {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?} team {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠪᠠᠭ᠎ᠤᠨ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?} other {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ ᠤᠤ?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then invite and remove people, and change roles, also yours."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ 《{name}》 ᠬᠦᠮᠦᠨ ᠤᠷᠢᠵᠤ᠂ ᠬᠠᠰᠤᠵᠤ᠂ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/groups.rs
+msgid "Change Role"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the role"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Remove “{name}” from the family?} team {Remove “{name}” from the team?} other {Remove “{name}” from the group?}}"
+msgstr "{kind, select, family {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?} team {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠪᠠᠭ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?} other {《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠦᠬᠦ ᠭᠡᠰᠢᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠮᠢᠶᠠᠷᠠᠨ᠎ᠠ᠃ 《{name}》 ᠡᠨᠳᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t join this group"
+msgstr "ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠨᠡᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t decline the invitation"
+msgstr "ᠤᠷᠢᠯᠭ᠎ᠠ᠎ᠠᠴᠠ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t refuse this role"
+msgstr "ᠡᠨᠡ ᠡᠭᠦᠷᠭᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Leave the family “{name}”?} team {Leave the team “{name}”?} other {Leave the group “{name}”?}}"
+msgstr "{kind, select, family {《{name}》 ᠭᠡᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ ᠤᠤ?} team {《{name}》 ᠭᠡᠬᠦ ᠪᠠᠭ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠤᠤ?} other {《{name}》 ᠭᠡᠬᠦ ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ ᠤᠤ?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "An adult has to allow this first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/groups.rs
+msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+msgstr "ᠲᠠ ᠡᠨᠳᠡ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠪᠤᠰᠤᠳ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠪᠤᠴᠠᠵᠤ ᠢᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠢ ᠤᠷᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#. The button to leave a group of people
+#: services/devices/pages/src/groups.rs
+msgid "Leave"
+msgstr "ᠭᠠᠷᠬᠤ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t answer this"
+msgstr "ᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠷᠢᠭᠤᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change what this child can do"
+msgstr "ᠡᠨᠡ ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the lists"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/management.rs
+msgid "Don’t allow “{name}” to manage this device any more?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠳᠤ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠣᠳᠣ᠎ᠠᠴᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠦᠦ?"
+
+#: services/devices/pages/src/management.rs
+msgid "What was changed stays as it is."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on {count} device"
+msgid_plural "Install an app on {count} devices"
+msgstr[0] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+msgstr[1] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/management.rs
+msgid "Name of the app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart “{device}”?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart {count} device?"
+msgid_plural "Restart {count} devices?"
+msgstr[0] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠦ?"
+msgstr[1] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on “{device}”?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on {count} device?"
+msgid_plural "Install updates on {count} devices?"
+msgstr[0] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠤᠤ?"
+msgstr[1] "{count} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Device"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Person"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Group"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠦᠯᠦᠭ"
+
+#: services/devices/pages/src/model.rs
+msgid "someone without a name"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/model.rs
+msgid "Friends"
+msgstr "ᠨᠠᠢᠵᠠ"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Administrator"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ"
+
+#: services/devices/pages/src/pairing.rs
+#: services/devices/pages/src/recovery.rs
+msgid "This code is for something else."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋ ᠥᠭᠡᠷ᠎ᠡ ᠵᠦᠢᠯ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠳᠠᠭᠰᠠᠨ᠃"
+
+#: services/devices/pages/src/paper.rs
+msgid "With this page, you can recover your BYO/OS account if you lose all of your devices."
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠲᠠ ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠪᠠᠷ BYO/OS ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/paper.rs
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠳ᠂ 《ᠳᠠᠩᠰᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ》 ᠪᠠ 《ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ…》᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/paper.rs
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠲᠠᠢ ᠶᠠᠮᠠᠷ ᠴᠤ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠂ ᠬᠡᠨ᠎ᠳᠦ ᠴᠤ ᠬᠡᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/paper.rs
+msgid "The same as words:"
+msgstr "ᠦᠭᠡ᠎ᠪᠡᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠪᠡᠯ᠄"
+
+#: services/devices/pages/src/paper.rs
+msgid "Server of the account:"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠄"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t choose this contact"
+msgstr "ᠡᠨᠡ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t accept the request"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t decline the request"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t unblock this person"
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠬᠣᠷᠢᠭᠯᠠᠯᠲᠠ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this person"
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t block this person"
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠬᠣᠷᠢᠭᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t change your name"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t sign out"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the group"
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the list"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this group"
+msgstr "ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the list"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t leave this group"
+msgstr "ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠡᠴᠡ ᠭᠠᠷᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t end management"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ᠎ᠶᠢ ᠳᠠᠭᠤᠰᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t delete your account"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the new device"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/rare.rs
+msgid "Replace “{name}” with this device?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠷ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{name}” is no longer one of your devices. Files that are on it stay there."
+msgstr "《{name}》 ᠴᠠᠭᠠᠰᠢᠳᠠ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠢᠰᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠪᠠᠢᠭ᠎ᠠ ᠹᠠᠢᠯ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change this"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/rare.rs
+msgid "Removed Device"
+msgstr "ᠬᠠᠰᠤᠭᠰᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/rare.rs
+msgid "Allow “{name}” to do this?"
+msgstr "《{name}》 ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/rare.rs
+msgid "This version doesn’t know what it wanted"
+msgstr "ᠶᠠᠭᠤ ᠬᠦᠰᠡᠭᠰᠡᠨ᠎ᠢ ᠨᠢ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{what}”. If you’re asked again, you can decide each time."
+msgstr "《{what}》᠃ ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠤᠪᠠᠯ ᠲᠠ ᠤᠳᠠᠭ᠎ᠠ ᠪᠦᠷᠢ ᠰᠢᠢᠳᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/rare.rs
+msgid "Ask Me Again"
+msgstr "ᠨᠠᠳᠠ᠎ᠠᠴᠠ ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: services/devices/pages/src/rare.rs
+msgid "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices."
+msgstr "ᠪᠦᠬᠦ ᠵᠦᠢᠯ ᠡᠮᠦᠨᠡᠬᠢ ᠬᠡᠪᠡᠭᠡᠷ᠎ᠢᠶᠡᠨ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃ ᠬᠡᠷᠪᠡ ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠣᠯ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/pages/src/rare.rs
+msgid "Refuse this change?"
+msgstr "ᠡᠨᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change what this group knows"
+msgstr "ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠮᠡᠳᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Save Recovery Kit"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t print the recovery kit"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ᠎ᠶᠢ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file isn’t a recovery kit, or was changed. Enter the words instead."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ ᠪᠢᠰᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠦᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file doesn’t say where your account is. Enter the address of your server."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ ᠬᠠᠮᠢᠭ᠎ᠠ ᠪᠠᠢᠬᠤ᠎ᠶᠢ ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠳᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t choose this person"
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t change the waiting time"
+msgstr "ᠬᠦᠯᠢᠶᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t save the recovery kit"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Choose a folder on this device."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This code doesn’t say where your account is. Enter the words and the address of your server."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ ᠬᠠᠮᠢᠭ᠎ᠠ ᠪᠠᠢᠬᠤ᠎ᠶᠢ ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠲᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠦᠭᠡ ᠪᠠ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Play videos and music here"
+msgstr "ᠡᠨᠳᠡ ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠬᠥᠭᠵᠢᠮ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Send files to this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your name"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ana Silva"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ Ana Silva"
+
+#: services/devices/pages/src/sheets.rs
+msgid "People you connect with see this name."
+msgstr "ᠲᠠᠨ᠎ᠲᠠᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠭᠰᠠᠨ ᠬᠦᠮᠦᠰ ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Another Device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter a code that it shows"
+msgstr "ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠢᠯᠡᠷᠡᠭᠰᠡᠨ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Then confirm on a device or by email"
+msgstr "ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠤᠶᠤ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢᠶᠠᠷ ᠪᠠᠲᠤᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you’ve lost all of your devices"
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠣᠯ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of your account"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Turn on one of your other devices. It asks you to confirm."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃ ᠲᠡᠷᠡ ᠨᠢ ᠲᠠᠨ᠎ᠠᠴᠠ ᠪᠠᠲᠤᠯᠠᠬᠤ᠎ᠶᠢ ᠭᠤᠶᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm if both show the same numbers:"
+msgstr "ᠬᠣᠶᠠᠭᠤᠯᠠ ᠠᠳᠠᠯᠢ ᠲᠣᠭ᠎ᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠪᠠᠯ ᠰᠠᠶᠢ ᠪᠠᠲᠤᠯᠠᠭᠠᠷᠠᠢ᠄"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the other device."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠲᠤᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Match"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠠᠳᠠᠯᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on Another Device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠲᠤᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "I’ve Lost Them…"
+msgstr "ᠪᠢ ᠭᠡᠭᠡᠭᠰᠡᠨ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠬᠡᠷᠪᠡ ᠲᠠᠨ᠎ᠳᠤ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠠᠢᠪᠠᠯ ᠲᠡᠳᠡᠭᠡᠷ ᠪᠦᠷᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#. A code that one enters to sign in or connect
+#: services/devices/pages/src/sheets.rs
+msgid "Code"
+msgstr "ᠺᠣᠳ᠋"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Check Your Email"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢᠶᠠᠨ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can use your account from {time}."
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠡᠬᠢᠯᠡᠬᠦ ᠴᠠᠭ᠄ {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recover Account"
+msgstr "ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, you can sign in with these on a new one, and enter a code that comes by email."
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠲᠠ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠡᠳᠡᠭᠡᠷ᠎ᠢᠶᠡᠷ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠵᠤ᠂ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠢᠶᠠᠷ ᠢᠷᠡᠭᠰᠡᠨ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email address"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "New password"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Repeat the password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠳᠠᠪᠲᠠᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The passwords are different."
+msgstr "ᠬᠣᠶᠠᠷ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠠᠳᠠᠯᠢ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email and Password"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the page in front of the camera."
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠺᠠᠮᠧᠷ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠪᠠᠷᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recovering…"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Words…"
+msgstr "ᠦᠭᠡ ᠣᠷᠣᠭᠤᠯᠬᠤ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open the file that you saved, or enter what is on the page."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠢᠭ᠎ᠠ ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "24 words"
+msgstr "24 ᠦᠭᠡ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Server of the account"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open File…"
+msgstr "ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Have the child’s device in front of you."
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠮᠦᠨ᠎ᠡ᠎ᠪᠡᠨ ᠪᠡᠯᠡᠨ ᠪᠠᠢᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Name of the child"
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ben"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ Ben"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Child’s Name"
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Someone wants to recover the account of “{name}”. Call them on a number that you know, or meet them."
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠠ ᠥᠪᠡᠷ᠎ᠦᠨ ᠮᠡᠳᠡᠬᠦ ᠨᠣᠮᠧᠷ᠎ᠢᠶᠡᠷ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠤᠲᠠᠰᠤᠳᠠᠭᠠᠷᠠᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠲᠡᠭᠦᠨ᠎ᠲᠡᠢ ᠤᠴᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if you’re sure that it’s them. Messages can be from someone else, who could then use the account."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠮᠥᠨ ᠭᠡᠵᠦ ᠢᠲᠡᠭᠡᠵᠦ ᠪᠠᠢᠪᠠᠯ ᠰᠠᠶᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The six digits that they tell you"
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠠᠨ᠎ᠳᠤ ᠬᠡᠯᠡᠭᠰᠡᠨ 6 ᠣᠷᠣᠨ᠎ᠲᠠᠢ ᠲᠣᠭ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Is This “{name}”?"
+msgstr "ᠡᠨᠡ 《{name}》 ᠮᠥᠨ ᠦᠦ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It’s Them"
+msgstr "ᠮᠥᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠬᠦᠮᠦᠨ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ 《ᠶᠡᠷᠦᠩᠬᠡᠢ》᠂ 《ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠪᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ》᠂ 《ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠠᠪᠬᠤ…》᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠳ᠂ ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠨ᠎ᠳᠤ ᠬᠡᠯᠡᠨ᠎ᠡ᠃ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠨᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Help Someone"
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other person to allow it…"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An administrator of your team has this code. They can then change settings, install apps, and restart this device, also when nobody is here."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠳᠤ ᠡᠨᠡ ᠺᠣᠳ᠋ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠵᠤ᠂ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠨᠳᠡ ᠬᠡᠨ ᠴᠤ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠠᠳᠠᠯᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Setup Code"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠴᠤ ᠬᠠᠷᠢᠯᠴᠠᠨ᠎ᠢᠶᠠᠨ ᠣᠯᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠬᠠᠶᠢᠭ᠂ ᠠᠯᠢ ᠠᠯᠢ ᠨᠢ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ᠂ ᠬᠡᠳᠦᠢ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠵᠦᠢᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠎ᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠠᠷᠠᠨ᠎ᠠ᠃ ᠭᠡᠪᠡᠴᠦ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠵᠥᠪᠬᠡᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠴᠢ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠨ ᠣᠯᠪᠠᠯ ᠲᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The name and photo of the contact are shown for this person. It doesn’t change what they can do."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ ᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Contact"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "No contacts found"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose Contact"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever runs the server could try to guess the password. Choose a long one that you don’t use anywhere else."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠴᠢ ᠬᠦᠮᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠬᠤ᠎ᠶᠢ ᠣᠷᠣᠯᠳᠤᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠬᠠᠮᠢᠭ᠎ᠠ ᠴᠤ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ ᠦᠭᠡᠢ ᠤᠷᠲᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your other devices are told, and can refuse this until then."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠨ᠎ᠡ᠃ ᠲᠡᠷᠡ ᠴᠠᠭ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠡᠳᠡᠭᠡᠷ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The page or file that you’ve kept"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠪᠤᠶᠤ ᠹᠠᠢᠯ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Trusted Person"
+msgstr "ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They confirm that it’s you"
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠢ ᠮᠥᠨ ᠭᠡᠵᠦ ᠪᠠᠲᠤᠯᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you."
+msgstr "ᠢᠲᠡᠭᠡᠳᠡᠭ ᠬᠦᠮᠦᠨ᠎ᠳᠦ᠎ᠪᠡᠨ ᠤᠲᠠᠰᠤᠳᠠᠵᠤ ᠪᠤᠶᠤ ᠤᠴᠠᠷᠠᠵᠤ ᠡᠳᠡᠭᠡᠷ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠯᠡᠭᠡᠷᠡᠢ᠃ ᠵᠠᠩᠭᠢ᠎ᠪᠠᠷ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ 《ᠬᠦᠮᠦᠰ ᠪᠠ ᠪᠦᠯᠦᠭ》᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠲᠠᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You may have to wait after that. Your other devices are told, and can refuse it."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠ ᠬᠦᠯᠢᠶᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠬᠦ ᠪᠥᠭᠥᠭᠡᠳ ᠲᠡᠳᠡᠭᠡᠷ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The person you trust finds both addresses in Settings: they choose People and Groups, and then you."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠢᠲᠡᠭᠡᠳᠡᠭ ᠬᠦᠮᠦᠨ ᠬᠣᠶᠠᠷ ᠬᠠᠶᠢᠭ᠎ᠢ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠠᠴᠠ ᠣᠯᠤᠨ᠎ᠠ᠄ 《ᠬᠦᠮᠦᠰ ᠪᠠ ᠪᠦᠯᠦᠭ》᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠲᠠᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the person you trust"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠢᠲᠡᠭᠡᠳᠡᠭ ᠬᠦᠮᠦᠨ᠎ᠦ ᠬᠠᠶᠢᠭ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for one of their devices to answer…"
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, they can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠢ ᠮᠥᠨ ᠭᠡᠵᠦ ᠪᠠᠲᠤᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two of them together, or one of them and whoever runs your server, can recover your account, so they could also use it without you. Choose people that you trust."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠬᠣᠶᠠᠷ ᠨᠢ ᠬᠠᠮᠲᠤ᠂ ᠡᠰᠡᠪᠡᠯ ᠨᠢᠭᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠴᠢ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠠᠮᠲᠤ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠢᠮᠦ᠎ᠡᠴᠡ ᠲᠠᠨ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠲᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠢᠲᠡᠭᠡᠳᠡᠭ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person to choose them here."
+msgstr "ᠡᠨᠳᠡ ᠰᠣᠩᠭᠣᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Adult in “{family}”"
+msgstr "《{family}》 ᠭᠡᠬᠦ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose a Trusted Person"
+msgstr "ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "A child without an account"
+msgstr "ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ ᠬᠡᠦᠬᠡᠳ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Can help me recover my account"
+msgstr "ᠮᠢᠨᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two trusted people together, or one and whoever runs your server, can recover your account."
+msgstr "ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠣᠶᠠᠷ ᠬᠦᠮᠦᠨ ᠬᠠᠮᠲᠤ᠂ ᠡᠰᠡᠪᠡᠯ ᠨᠢᠭᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠴᠢ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠠᠮᠲᠤ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Member"
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨᠢᠳᠠᠭ ᠬᠦᠮᠦᠨ᠎ᠳᠦ᠎ᠪᠡᠨ ᠬᠡᠯᠡᠭᠡᠷᠡᠢ᠃ ᠪᠠᠩᠬᠢ᠂ ᠳᠡᠯᠭᠡᠭᠦᠷ᠂ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠎ᠤᠨ ᠺᠣᠮᠫᠠᠨᠢ᠎ᠠᠴᠠ ᠬᠡᠨ ᠴᠤ ᠤᠲᠠᠰᠤᠳᠠᠵᠤ ᠡᠭᠦᠨ᠎ᠢ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They go to Settings > General > Help and Management, and choose Help Someone."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 > 《ᠶᠡᠷᠦᠩᠬᠡᠢ》 > 《ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠪᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ》᠎ᠳᠤ ᠣᠷᠣᠭᠠᠳ᠂ 《ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠲᠤᠰᠠᠯᠠᠬᠤ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Creating a code…"
+msgstr "ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Or ask"
+msgstr "ᠡᠰᠡᠪᠡᠯ ᠭᠤᠶᠤᠴᠢᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ ᠭᠠᠷᠭᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Get Help"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠠᠪᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the device, go to Settings > General > Help and Management, and choose Enter Setup Code. Your team’s administrators can then manage it. The code can be used for a week, on one device."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 > 《ᠶᠡᠷᠦᠩᠬᠡᠢ》 > 《ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠪᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ》᠎ᠳᠤ ᠣᠷᠣᠭᠠᠳ᠂ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠬᠤ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠᠨ᠎ᠤ ᠪᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠲᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠺᠣᠳ᠋᠎ᠢ ᠨᠢᠭᠡ ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠳᠣᠲᠣᠷ᠎ᠠ᠂ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Setup Code"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠺᠣᠳ᠋"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠦᠮᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠵᠤ᠂ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠨᠳᠡ ᠬᠡᠨ ᠴᠤ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠴᠤ ᠠᠳᠠᠯᠢ᠃ ᠲᠠ ᠲᠡᠭᠦᠨ᠎ᠦ ᠬᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠭᠤᠰᠬᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person or another device first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠬᠦᠮᠦᠨ ᠪᠤᠶᠤ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Allow Management"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device gets the shared folders and backups of the old one, and may do what that was allowed. The old one is removed. Some things are asked again."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠭᠤᠴᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠠᠪᠴᠤ᠂ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠢᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠬᠠᠭᠤᠴᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠨ᠎ᠠ᠃ ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Which one does this device replace?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠯᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠰᠣᠯᠢᠬᠤ ᠪᠤᠢ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Replace a Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠣᠯᠢᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lost Device"
+msgstr "ᠭᠡᠭᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. The title of a window about a device that someone has lost
+#: services/devices/pages/src/sheets.rs
+msgid "Lost “{device}”"
+msgstr "ᠭᠡᠭᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠄ 《{device}》"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Message on its lock screen"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠵᠠᠩᠭᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Phone number or message"
+msgstr "ᠤᠲᠠᠰᠤᠨ᠎ᠤ ᠨᠣᠮᠧᠷ ᠪᠤᠶᠤ ᠵᠠᠩᠭᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It isn’t online, and is locked as soon as it is."
+msgstr "ᠲᠡᠷᠡ ᠨᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠴᠥᠷᠬᠡᠯᠡᠮᠡᠭᠴᠡ ᠣᠨᠢᠰᠤᠯᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Remove from Account…"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ…"
+
+#. The verb, such as on a button
+#: services/devices/pages/src/sheets.rs
+msgid "Lock"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever has the pass can do this without being asked who they are. They don’t become one of your contacts."
+msgstr "ᠡᠨᠡ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠪᠦᠷᠢ ᠬᠡᠨ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠨᠢ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠳᠡᠭᠡᠷ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until"
+msgstr "ᠬᠦᠴᠦᠨᠲᠡᠢ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of today"
+msgstr "ᠥᠨᠥᠳᠦᠷ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of tomorrow"
+msgstr "ᠮᠠᠷᠭᠠᠰᠢ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Guest Pass"
+msgstr "ᠵᠣᠴᠢᠨ᠎ᠤ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠦᠨᠡᠮᠯᠡᠯ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it."
+msgstr "ᠵᠣᠴᠢᠨ 《ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ 《ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ…》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ᠂ ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠰᠢᠷᠪᠢᠬᠦ ᠪᠤᠶᠤ ᠲᠧᠺᠰᠲ᠎ᠢᠶᠡᠷ ᠣᠷᠣᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠺᠣᠳ᠋᠎ᠲᠠᠢ ᠬᠦᠮᠦᠨ ᠪᠦᠷᠢ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until {time}"
+msgstr "ᠬᠦᠴᠦᠨᠲᠡᠢ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠄ {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Copy as Text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢᠶᠡᠷ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for an answer…"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use files, apps and the terminal"
+msgstr "ᠹᠠᠢᠯ᠂ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "See this screen"
+msgstr "ᠡᠨᠡ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Control this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠵᠡᠮᠳᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, “{device}” can:"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ᠄"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, the other device can:"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ᠄"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can change this later in Settings."
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ ᠳᠠᠷᠠᠭ᠎ᠠ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 ᠳᠣᠲᠣᠷ᠎ᠠ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your child’s device, open Settings, and choose Set Up Account and Set Up for a Child…. Then enter this code."
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠳ᠂ 《ᠳᠠᠩᠰᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ》 ᠪᠠ 《ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ…》᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your own device, add a child in Settings > Family. Then enter the code that you get."
+msgstr "ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 > 《ᠭᠡᠷ ᠪᠦᠯᠢ》 ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠡᠦᠬᠡᠳ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠠᠪᠤᠭᠰᠠᠨ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person chooses Add Person… and Enter Code… in Settings > People and Groups."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠬᠦᠮᠦᠨ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 > 《ᠬᠦᠮᠦᠰ ᠪᠠ ᠪᠦᠯᠦᠭ》 ᠳᠣᠲᠣᠷ᠎ᠠ 《ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠬᠦ…》 ᠪᠠ 《ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠬᠤ…》᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠨ ᠰᠣᠩᠭᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code or the address of the other person."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠺᠣᠳ᠋ ᠪᠤᠶᠤ ᠬᠠᠶᠢᠭ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠳ᠂ 《ᠳᠠᠩᠰᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ》᠂ 《ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ…》᠂ 《ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ》᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠥᠭᠴᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On a device with your account, choose Add Device… in Settings > Account. Then enter the code that it shows."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠲᠠᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》 > 《ᠳᠠᠩᠰᠠ》 ᠳᠣᠲᠣᠷ᠎ᠠ 《ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ…》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠢᠯᠡᠷᠡᠭᠰᠡᠨ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Both devices have to be in the same network."
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "With different providers, both devices have to be in the same network."
+msgstr "ᠬᠠᠩᠭᠠᠭᠴᠢ ᠨᠢ ᠠᠳᠠᠯᠢ ᠪᠤᠰᠤ ᠪᠣᠯ ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Compare Numbers"
+msgstr "ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up a Child’s Device"
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person"
+msgstr "ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter your name on the other device."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Answer the question that this device shows in another window."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠥᠭᠡᠷ᠎ᠡ ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠢᠯᠡᠷᠡᠭᠰᠡᠨ ᠠᠰᠠᠭᠤᠳᠠᠯ᠎ᠳᠤ ᠬᠠᠷᠢᠭᠤᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Their code or address"
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠺᠣᠳ᠋ ᠪᠤᠶᠤ ᠬᠠᠶᠢᠭ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code from the other device"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠺᠣᠳ᠋"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Looking for the other device… Both have to be on, and in the same network."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ… ᠬᠣᠶᠠᠭᠤᠯᠠ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ᠂ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Show a Code Instead"
+msgstr "ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠺᠣᠳ᠋ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Code…"
+msgstr "ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠬᠤ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan Code…"
+msgstr "ᠺᠣᠳ᠋ ᠰᠢᠷᠪᠢᠬᠦ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the code of the other device in front of the camera."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠺᠣᠳ᠋᠎ᠢ ᠺᠠᠮᠧᠷ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠪᠠᠷᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "QR code"
+msgstr "QR ᠺᠣᠳ᠋"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan this code there, or copy it as text."
+msgstr "ᠲᠡᠨᠳᠡ ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠰᠢᠷᠪᠢᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠲᠧᠺᠰᠲ᠎ᠢᠶᠡᠷ ᠬᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Nearby devices"
+msgstr "ᠣᠢᠷ᠎ᠠ ᠬᠠᠪᠢ᠎ᠶᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An adult has to confirm this on their device."
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the child’s device."
+msgstr "ᠬᠡᠦᠬᠡᠳ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠲᠤᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” has to confirm this, too."
+msgstr "《{name}》 ᠮᠥᠨ ᠡᠭᠦᠨ᠎ᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up this device for a child?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
+msgstr "ᠬᠡᠦᠬᠡᠳ ᠬᠡᠨ᠎ᠲᠡᠢ ᠲᠠᠨᠢᠯᠴᠠᠬᠤ᠎ᠶᠢ 《{name}》 ᠪᠠ ᠭᠡᠷ ᠪᠦᠯᠢ᠎ᠶᠢᠨ ᠪᠤᠰᠤᠳ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠰᠢᠢᠳᠡᠨ᠎ᠡ᠃ ᠬᠡᠦᠬᠡᠳ ᠡᠨᠡ ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add this device to “{name}”?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ 《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠨᠡᠮᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if that is you. Your other devices can then use its clipboard and send files to it."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠮᠥᠨ ᠪᠣᠯ ᠰᠠᠶᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠡᠭᠦᠨ᠎ᠦ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ᠂ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device can then do what the pass allows on the other one, until it ends. The other device sees the name of this one."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠦᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use this guest pass?"
+msgstr "ᠡᠨᠡ ᠵᠣᠴᠢᠨ᠎ᠤ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use Pass"
+msgstr "ᠦᠨᠡᠮᠯᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass has ended. Ask for a new one."
+msgstr "ᠡᠨᠡ ᠵᠣᠴᠢᠨ᠎ᠤ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠦᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠪᠠ᠃ ᠰᠢᠨ᠎ᠡ ᠦᠨᠡᠮᠯᠡᠯ ᠭᠤᠶᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Too many devices have used this guest pass. Ask for a new one."
+msgstr "ᠡᠨᠡ ᠵᠣᠴᠢᠨ᠎ᠤ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠢᠨ᠎ᠡ ᠦᠨᠡᠮᠯᠡᠯ ᠭᠤᠶᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass can’t be used any more. Ask for a new one."
+msgstr "ᠡᠨᠡ ᠵᠣᠴᠢᠨ᠎ᠤ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠦᠨᠡᠮᠯᠡᠯ᠎ᠢ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃ ᠰᠢᠨ᠎ᠡ ᠦᠨᠡᠮᠯᠡᠯ ᠭᠤᠶᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This took too long. Try again."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠭᠠᠨ ᠪᠣᠯᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This code was used already."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The code was entered incorrectly too many times. This is a new one."
+msgstr "ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠪᠣᠯ ᠰᠢᠨ᠎ᠡ ᠺᠣᠳ᠋᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to the other account?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠨᠥᠭᠥᠭᠡ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to {name}’s account?"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ {name} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if the other device is yours, too. For someone else’s, choose “Add Person” instead."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠮᠥᠨ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠪᠣᠯ ᠰᠠᠶᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠣᠯ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ 《ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠬᠦ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+msgstr "ᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠬᠦᠮᠦᠨ᠂ ᠪᠦᠯᠦᠭ ᠪᠠ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠠᠮᠲᠤ ᠰᠢᠯᠵᠢᠨ᠎ᠡ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠣᠳᠣ᠎ᠶᠢᠨ ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Move"
+msgstr "ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ"
+
+#. The verb, such as on a button
+#: services/devices/pages/src/sheets.rs
+msgid "Move"
+msgstr "ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Does “{name}” see the same numbers? Ask in person or in a call, not in a message."
+msgstr "《{name}》 ᠠᠳᠠᠯᠢ ᠲᠣᠭ᠎ᠠ ᠬᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ ᠤᠤ? ᠵᠠᠩᠭᠢ᠎ᠪᠠᠷ ᠪᠢᠰᠢ᠂ ᠤᠴᠠᠷᠠᠵᠤ ᠪᠤᠶᠤ ᠤᠲᠠᠰᠤᠳᠠᠵᠤ ᠠᠰᠠᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Do both devices show these numbers?"
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠣᠶᠠᠭᠤᠯᠠ ᠡᠳᠡᠭᠡᠷ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ ᠤᠤ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Don’t Match"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠠᠳᠠᠯᠢ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can install apps and updates, and restart it. The child sees this."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠵᠤ᠂ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠬᠡᠦᠬᠡᠳ ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Let adults manage this device"
+msgstr "ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for a child?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for “{child}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ 《{child}》 ᠭᠡᠬᠦ ᠬᠡᠦᠬᠡᠳ᠎ᠲᠦ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The child gets an account of their own, and sees what adults decide. Someone who can reinstall the device can get around these rules."
+msgstr "ᠬᠡᠦᠬᠡᠳ ᠥᠪᠡᠷ᠎ᠦᠨ ᠳᠠᠩᠰᠠ᠎ᠲᠠᠢ ᠪᠣᠯᠵᠤ᠂ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ᠎ᠦ ᠰᠢᠢᠳᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠷᠠᠨ᠎ᠠ᠃ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠳᠠᠬᠢᠨ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠬᠦᠮᠦᠨ ᠡᠳᠡᠭᠡᠷ ᠳᠦᠷᠢᠮ᠎ᠢ ᠲᠣᠢᠷᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Set Up"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Connect with “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed."
+msgstr "ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠲᠠᠨ᠎ᠳᠤ ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠵᠦ᠂ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠭᠤᠶᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠪᠤᠰᠤᠳ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠲᠠᠨ᠎ᠠᠴᠠ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Connect"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add “{name}” to your devices?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠨᠡᠮᠡᠬᠦ ᠦᠦ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only add a device that is yours, and in front of you."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠥᠪᠡᠷ᠎ᠦᠨ ᠪᠥᠭᠥᠭᠡᠳ ᠡᠮᠦᠨ᠎ᠡ᠎ᠪᠡᠨ ᠪᠠᠢᠭ᠎ᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Add"
+msgstr "ᠨᠡᠮᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm it if you have added it yourself. It then gets your messages, clipboard and shared settings from this device."
+msgstr "ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠨᠡᠮᠡᠭᠰᠡᠨ ᠪᠣᠯ ᠰᠠᠶᠢ ᠪᠠᠲᠤᠯᠠᠭᠠᠷᠠᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠡᠷᠡ ᠨᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠲᠠᠨ᠎ᠤ ᠵᠠᠩᠭᠢ᠂ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ ᠪᠠ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/state.rs
+msgid "Nobody has approved this in time. Sign in again."
+msgstr "ᠬᠤᠭᠤᠴᠠᠭᠠᠨ᠎ᠳᠤ ᠨᠢ ᠬᠡᠨ ᠴᠤ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/steps.rs
+msgid "Enter an address such as devices.example.org."
+msgstr "devices.example.org ᠮᠡᠲᠦ ᠬᠠᠶᠢᠭ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/steps.rs
+msgid "Open Recovery Kit"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/devices/pages/src/steps.rs
+msgid "Remove “{device}” from your account?"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ᠎ᠪᠠᠨ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/devices/pages/src/steps.rs
+msgid "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+msgstr "ᠲᠡᠷᠡ ᠨᠢ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠵᠤ᠂ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠭᠰᠠᠨ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢᠶᠡᠨ ᠭᠡᠭᠡᠨ᠎ᠡ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠵᠤ᠂ ᠲᠡᠭᠦᠨ᠎ᠢ ᠣᠨᠢᠰᠤᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Status"
+msgstr "ᠪᠠᠢᠳᠠᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Logs"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Logs"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Updates"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Apps may close, and the device may have to be restarted afterward."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠭᠠᠭᠳᠠᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install App…"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ…"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install App"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: services/devices/pages/src/tasks.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: services/devices/pages/src/tasks.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Whoever uses the device can lose what isn’t saved."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠬᠦᠮᠦᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠦᠢᠯ᠎ᠢᠶᠡᠨ ᠭᠡᠭᠡᠵᠦ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Laptop"
+msgstr "ᠭᠠᠷ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: services/devices/pages/src/words.rs
+msgid "Desktop computer"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: services/devices/pages/src/words.rs
+msgid "Tablet"
+msgstr "ᠬᠠᠪᠲᠠᠭᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: services/devices/pages/src/words.rs
+msgid "TV"
+msgstr "ᠲᠧᠯᠧᠸᠢᠰ"
+
+#: services/devices/pages/src/words.rs
+msgid "a long time ago"
+msgstr "ᠨᠢᠯᠡᠶᠡᠳ ᠡᠷᠲᠡ"
+
+#. When something was, such as after “Last seen”
+#: services/devices/pages/src/words.rs
+msgid "on {date}"
+msgstr "{date}"
+
+#: services/devices/pages/src/words.rs
+msgid "As a guest"
+msgstr "ᠵᠣᠴᠢᠨ᠎ᠤ ᠪᠡᠶᠡᠪᠡᠷ"
+
+#: services/devices/pages/src/words.rs
+msgid "Online"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ"
+
+#. The state of a device
+#: services/devices/pages/src/words.rs
+msgid "Asleep"
+msgstr "ᠤᠨᠲᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. “Last seen 5 minutes ago” or “Last seen on 3 May 2026”
+#: services/devices/pages/src/words.rs
+msgid "Last seen {time}"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠭᠰᠠᠨ ᠴᠠᠭ᠄ {time}"
+
+#: services/devices/pages/src/words.rs
+msgid "Offline"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ"
+
+#: services/devices/pages/src/words.rs
+msgid "Local network only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect without a valid invitation"
+msgstr "ᠬᠦᠴᠦᠨᠲᠡᠢ ᠤᠷᠢᠯᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with email and password"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠨᠡᠮᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with the help of a trusted person"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠤᠰᠠᠯᠠᠮᠵᠢ᠎ᠪᠠᠷ ᠨᠡᠮᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with a recovery kit"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ᠎ᠪᠠᠷ ᠨᠡᠮᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added without your other devices"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠨᠡᠮᠡᠭᠰᠡᠨ"
+
+#: services/devices/pages/src/words.rs
+msgid "Something went wrong. Try again."
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠭᠠᠷᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device didn’t allow this."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The service for this isn’t running."
+msgstr "ᠡᠭᠦᠨ᠎ᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠠᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device can’t be reached. Make sure that it is on and connected to a network."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠲᠡᠷᠡ ᠨᠢ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ᠂ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is asleep."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠤᠨᠲᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠨ᠎ᠡ ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠨ᠎ᠡ ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠨ᠎ᠡ ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋ ᠥᠭᠡᠷ᠎ᠡ ᠵᠦᠢᠯ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠳᠠᠭᠰᠠᠨ᠃ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠺᠣᠳ᠋ ᠪᠠ ᠬᠦᠮᠦᠰ᠎ᠦᠨ ᠺᠣᠳ᠋ ᠠᠳᠠᠯᠢ ᠪᠤᠰᠤ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "ᠲᠣᠭ᠎ᠠ ᠲᠣᠬᠢᠷᠠᠯᠴᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠶᠠᠭᠤ ᠴᠤ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠰᠠᠭᠠᠳ ᠬᠢᠵᠦ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This was canceled on the other device."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The connection was lost. Try again."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This device was reported as lost."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠭᠡᠭᠡᠭᠰᠡᠨ ᠭᠡᠵᠦ ᠮᠡᠳᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody answered. Try again."
+msgstr "ᠬᠡᠨ ᠴᠤ ᠬᠠᠷᠢᠭᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "You’re already connected with this device."
+msgstr "ᠲᠠ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠺᠣᠳ᠋᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Both devices have an account already. Open Devices on one of them, and choose “Remove This Device…”, then try again."
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠳᠠᠩᠰᠠ᠎ᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠠᠯᠢ ᠨᠢᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ 《ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ 《ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ…》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Neither device has an account yet. Try again, and enter your name on one of them."
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠠᠯᠢ ᠠᠯᠢ᠎ᠳᠤ ᠨᠢ ᠳᠠᠩᠰᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠵᠤ᠂ ᠠᠯᠢ ᠨᠢᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "ᠣᠬᠣᠷ ᠺᠣᠳ᠋᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ᠂ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ QR ᠺᠣᠳ᠋ ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠦ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠷᠠᠬᠠᠨ ᠪᠡᠯᠡᠳᠬᠡᠭᠳᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This is no longer available."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠪᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This is too large to be sent."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠳᠦ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The server has no more room for this."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This server requires an invitation. Ask the person who runs it for one."
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠤᠷᠢᠯᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠴᠢ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠤᠷᠢᠯᠭ᠎ᠠ ᠭᠤᠶᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "ᠡᠢᠮᠦ ᠬᠠᠶᠢᠭ᠎ᠲᠠᠢ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ᠃ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ ᠡᠮᠦᠨᠡᠬᠢ᠎ᠡᠴᠡ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠬᠠᠷᠢᠶᠠᠯᠠᠭᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠵᠥᠪ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠠᠰᠠᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠢ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device hasn’t confirmed this one. Confirm it there, then try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠪᠠᠲᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠨᠳᠡ ᠪᠠᠲᠤᠯᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "Set a passphrase for remote access first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠲᠣᠭᠲᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "ᠲᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠬᠦᠮᠦᠨ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠤᠰᠤ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠳᠤ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠭᠡᠷ ᠪᠦᠯᠢ ᠪᠤᠶᠤ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠳᠦᠷᠢᠮ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠭᠤᠶᠤᠴᠢᠯᠠᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠭᠠᠮᠠᠬᠤ᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠬᠢᠯᠪᠠᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠡᠩ ᠤᠷᠲᠤ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "ᠬᠠᠶᠢᠭ ᠪᠤᠶᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠣᠶᠠᠭᠤᠯᠠ᠎ᠶᠢ ᠨᠢ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "ᠲᠠ ᠭᠠᠭᠴᠠ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "One of your devices has refused this."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "No app can open this."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device isn’t responding."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ BYO/OS ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠪᠯᠡᠯ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠣᠶᠠᠭᠤᠯᠠ᠎ᠶᠢ ᠨᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"

@@ -1,0 +1,2 @@
+// Keep the system as it was, so that one can go back. Without it, updates go on.
+DPkg::Pre-Invoke { "if [ -x /usr/lib/byo-os/snapshots ]; then /usr/lib/byo-os/snapshots before-update || true; fi"; };

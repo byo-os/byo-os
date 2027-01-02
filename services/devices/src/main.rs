@@ -5,7 +5,7 @@
 
 use std::io::{self, BufRead, IsTerminal};
 use std::os::unix::net::UnixStream;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
@@ -18,8 +18,9 @@ use byo_devices::service::{Input, Outside, Service};
 use byo_devices::store::Store;
 use byo_devices::{folder, here, sleep, system, tasks};
 use byo_kit::out::{SharedOut, val};
+use byo_kit::props::has;
 use byo_kit::web::Curl;
-use byo_kit::{component, folders};
+use byo_kit::{component, files, folders, live};
 use byo_kit::{tr, trn};
 use byo_peers::wire::{Answer, Hello, LONGEST, read_message, write_message};
 use zeroize::Zeroizing;
@@ -27,6 +28,10 @@ use zeroize::Zeroizing;
 const SECOND: Duration = Duration::from_secs(1);
 /// How often to see whether the other session has ended
 const AGAIN: Duration = Duration::from_secs(5);
+/// The request of the installer, which takes the account along
+const HAND_OVER: &str = "hand-over";
+/// A file that says so, next to the others
+const MOVED: &str = "moved";
 
 fn main() -> ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
@@ -73,17 +78,37 @@ fn run() -> Result<(), String> {
         });
     }
     byo_kit::formats::observe(&out);
-    let Some(store) = open(&out, &inputs).map_err(|e| e.to_string())? else {
-        return Ok(());
-    };
+    listen_for_sleep(&sender);
+    while let Some(store) = open(&out, &inputs).map_err(|e| e.to_string())? {
+        let Some(seq) = serve(&out, &sender, &inputs, store)? else {
+            return Ok(());
+        };
+        // All of it is written now, and nothing changes it any more.
+        let left = leave(&state(), true);
+        let error = left.err().map(|e| {
+            tracing::error!("the account can't be handed over: {e}");
+            val("error", "failed")
+        });
+        let answer: Vec<_> = error.into_iter().collect();
+        out.batch(|em| em.response(HAND_OVER, seq, &answer));
+    }
+    Ok(())
+}
+
+/// Connect devices until we end, or until the account goes to another system. Then, this returns the number of the request.
+fn serve(
+    out: &SharedOut,
+    sender: &Sender<Input>,
+    inputs: &Receiver<Input>,
+    store: Store,
+) -> Result<Option<u64>, String> {
     let folder = folder::private().map_err(|e| e.to_string())?;
     let events = sender.clone();
     let net = Net::start(&folder, move |event| drop(events.send(Input::Net(event))));
-    listen_for_sleep(&sender);
     let lock = program("byo-lock");
     let outside = Outside {
         net: net.map_err(|e| tr!("there can’t be any connections: {error}", error = e))?,
-        inputs: sender,
+        inputs: sender.clone(),
         info: system::info(),
         folder,
         pipe: program("byo-devices-pipe"),
@@ -96,11 +121,28 @@ fn run() -> Result<(), String> {
         is_findable: true,
         bind: None,
     };
-    let mut service = Service::new(out, store, outside).map_err(|e| e.to_string())?;
+    let mut service = Service::new(out.clone(), store, outside).map_err(|e| e.to_string())?;
     let mut last = Instant::now();
     loop {
         match inputs.recv_timeout(SECOND) {
-            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => return Ok(()),
+            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => return Ok(None),
+            Ok(Input::Commands(mut commands)) => {
+                let wanted = take_hand_over(&mut commands);
+                service.hear(Input::Commands(commands));
+                match wanted {
+                    Some((seq, true)) if live::is_live() => {
+                        service.end();
+                        return Ok(Some(seq));
+                    }
+                    Some((seq, is_over)) => {
+                        // It never was anywhere else.
+                        let error = is_over.then(|| val("error", "denied"));
+                        let answer: Vec<_> = error.into_iter().collect();
+                        out.batch(|em| em.response(HAND_OVER, seq, &answer));
+                    }
+                    None => {}
+                }
+            }
             Ok(input) => service.hear(input),
             Err(RecvTimeoutError::Timeout) => {}
         }
@@ -108,6 +150,36 @@ fn run() -> Result<(), String> {
             last = Instant::now();
             service.tick();
         }
+    }
+}
+
+// -- To the system that is being installed ---------------------------------------------------------------------------
+
+/// Where the keys and the account are
+fn state() -> PathBuf {
+    folders::state().join("byo-os/devices")
+}
+
+/// Say that the account is used by another system now, or that it isn't. Two with the same keys would contradict each other.
+fn leave(folder: &Path, is_over: bool) -> io::Result<()> {
+    let note = folder.join(MOVED);
+    match is_over {
+        true => files::store(&note, b""),
+        false => match std::fs::remove_file(note) {
+            Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
+            _ => Ok(()),
+        },
+    }
+}
+
+/// The number of `?hand-over`, and whether the account goes, or comes back because that has failed
+fn take_hand_over(commands: &mut Vec<Command>) -> Option<(u64, bool)> {
+    let at = commands
+        .iter()
+        .position(|c| matches!(c, Command::Request { kind, .. } if kind.as_str() == HAND_OVER))?;
+    match commands.remove(at) {
+        Command::Request { seq, props, .. } => Some((seq, !has(&props, "back"))),
+        _ => None,
     }
 }
 
@@ -122,25 +194,37 @@ fn listen_for_sleep(sender: &Sender<Input>) {
     });
 }
 
-/// There is only one for each person, also if they are logged in twice. The others wait until that one ends. `None` if we end first.
+/// There is only one for each person, also if they are logged in twice. The others wait until that one ends, as they do if the
+/// account was taken along to another system. `None` if we end first.
 fn open(out: &SharedOut, inputs: &Receiver<Input>) -> io::Result<Option<Store>> {
-    let folder = folders::state().join("byo-os/devices");
+    let folder = state();
     let config = folders::config();
     let mut is_told = false;
     loop {
-        if let Some(store) = Store::open(&folder, &config)? {
+        let has_moved = folder.join(MOVED).exists();
+        if !has_moved && let Some(store) = Store::open(&folder, &config)? {
             return Ok(Some(store));
         }
         if !is_told {
             is_told = true;
-            tracing::info!("another session of this person has the connections");
+            tracing::info!("another session or system of this person has the connections");
             out.batch(|em| em.upsert("link", "link", &[]));
         }
         let until = Instant::now() + AGAIN;
         while let Some(left) = until.checked_duration_since(Instant::now()) {
             match inputs.recv_timeout(left) {
                 Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => return Ok(None),
-                Ok(Input::Commands(commands)) => not_ready(out, &commands),
+                Ok(Input::Commands(mut commands)) => {
+                    let wanted = take_hand_over(&mut commands);
+                    not_ready(out, &commands);
+                    if let Some((seq, is_over)) = wanted {
+                        let is_fine = has_moved && (is_over || leave(&folder, false).is_ok());
+                        let error = (!is_fine).then(|| val("error", "not-ready"));
+                        let answer: Vec<_> = error.into_iter().collect();
+                        out.batch(|em| em.response(HAND_OVER, seq, &answer));
+                        break;
+                    }
+                }
                 Ok(_) | Err(RecvTimeoutError::Timeout) => {}
             }
         }
@@ -347,4 +431,37 @@ fn ask_password() -> Result<Zeroizing<String>, String> {
     eprintln!();
     result.map_err(|e| e.to_string())?;
     Ok(Zeroizing::new(line.trim_end_matches('\n').to_owned()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accounts_go_and_come_back() {
+        let request = |props: &[byo::Prop]| Command::Request {
+            kind: byo::protocol::RequestKind::Other(HAND_OVER.into()),
+            seq: 7,
+            targets: Vec::new(),
+            props: props.to_vec(),
+        };
+        let mut all = vec![request(&[])];
+        assert_eq!(take_hand_over(&mut all), Some((7, true)));
+        assert!(all.is_empty());
+        let back = byo_kit::out::flag("back");
+        assert_eq!(
+            take_hand_over(&mut vec![request(&[back])]),
+            Some((7, false))
+        );
+        assert_eq!(take_hand_over(&mut all), None);
+
+        let folder = std::env::temp_dir().join(format!("byo-devices-moved-{}", std::process::id()));
+        leave(&folder, true).unwrap();
+        assert!(folder.join(MOVED).exists());
+        // Both also work twice.
+        leave(&folder, false).unwrap();
+        leave(&folder, false).unwrap();
+        assert!(!folder.join(MOVED).exists());
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
 }

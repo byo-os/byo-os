@@ -271,6 +271,8 @@ struct View {
     is_old: bool,
     /// The bar gets the keys of someone.
     has_focus: bool,
+    /// It was reached with a controller, and the compositor shows that around it.
+    is_directed: bool,
     /// Tabs look like folders in the theme, and nothing about them moves.
     is_folders: bool,
     /// How wide the part of the bar with the tabs is
@@ -835,6 +837,7 @@ impl Tabs {
             is_pulsing: false,
             is_old: false,
             has_focus: false,
+            is_directed: false,
             is_folders,
             strip: 0.0,
             glides: false,
@@ -1729,6 +1732,7 @@ impl Tabs {
             }
             ("focus" | "blur", "tabs") => {
                 view.has_focus = kind == "focus";
+                view.is_directed = byo_kit::props::has(props, "directional");
                 frame(out, |em| view.draw_bar(em))?;
             }
             ("keydown", _) => {
@@ -1741,8 +1745,10 @@ impl Tabs {
                     let next = next.and_then(|next| tabs.get(next)).map(|t| t.name.clone());
                     if let Some(name) = next {
                         self.select(out, daemon, id, &name, seat)?;
+                        return Ok(true.into());
                     }
-                    return Ok(true.into());
+                    // With a controller, one goes on to what is next to them.
+                    return Ok((!byo_kit::props::has(props, "directional")).into());
                 }
                 let Some(act) = act(props) else {
                     return Ok(false.into());
@@ -1812,10 +1818,13 @@ impl Tabs {
                 let at = view.index(name);
                 let place = |x, y| (side(x).unwrap_or(0.0), side(y).unwrap_or(0.0));
                 let from = place("client-x", "client-y");
-                let grip = (mirror::from_left(props).unwrap_or(0.0), place("x", "y").1);
+                let grip = (
+                    mirror::from_left(props).unwrap_or(0.0),
+                    mirror::from_top(props).unwrap_or(0.0),
+                );
                 let card = Card {
                     grip,
-                    size: place("width", "height"),
+                    size: mirror::size(props).unwrap_or((0.0, 0.0)),
                     at: from,
                     home: (from.0 - grip.0, from.1 - grip.1),
                     ..Card::default()
@@ -1946,7 +1955,7 @@ mod tests {
     fn pictures_fit() {
         for (width, count) in [(300.0, 1), (800.0, 3), (1600.0, 40), (0.0, 2)] {
             let (wide, high) = picture((width, 600.0), count);
-            assert!(wide >= 1.0 && wide <= MOST, "{wide}");
+            assert!((1.0..=MOST).contains(&wide), "{wide}");
             assert!(wide <= width.max(1.0) && high.is_finite());
         }
         assert_eq!(

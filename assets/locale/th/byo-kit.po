@@ -350,6 +350,14 @@ msgstr "ประวัติ"
 msgid "Other Devices"
 msgstr "อุปกรณ์อื่นๆ"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "มองโกเลีย (ซีริลลิก)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "มองโกเลีย (อักษรดั้งเดิม)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -394,6 +402,14 @@ msgstr "เชื่อมต่อกับ “{name}” ไม่ได้"
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "“{name}” ไม่อนุญาตการเข้าถึงระยะไกล"
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "เวอร์ชัน {version} พัฒนาจาก {base}"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "พัฒนาจาก {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

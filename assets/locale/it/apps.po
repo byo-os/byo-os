@@ -1227,8 +1227,8 @@ msgstr "Controlla il puntatore e la tastiera degli altri tuoi dispositivi"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "touchpad;mouse;puntatore;tastiera;remoto;telecomando;controllo;presentazione;volume"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "touchpad;trackpad;mouse;puntatore;tastiera;remoto;telecomando;controllo;presentazione;volume;controller di gioco;controller;joypad;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "App web"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Esegue i siti web installati come app"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "touchpad;mouse;puntatore;tastiera;remoto;telecomando;controllo;presentazione;volume"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "preferenze;account;famiglia;persone;gruppi;sincronizzazione;tema;scuro;chiaro;colore;contrasto;movimento;tastiera;scorciatoie;sfondo;dock;puntatore;mouse;rete;wi-fi;bluetooth;suono;batteria;schermate"

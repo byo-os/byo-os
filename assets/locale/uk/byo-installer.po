@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "Введіть пароль"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "Це не можна перенести в нову систему"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "Диск більше не під’єднано"
 
@@ -91,6 +95,40 @@ msgstr "Диск «{name}» змінився після того, як ви йо
 msgid "There is no longer enough free space on the disk"
 msgstr "На диску більше немає достатньо вільного місця"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "Налаштовано"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "Нікого"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "Локальний обліковий запис"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "Інші пристрої"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "Додати пристрій…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "Родина"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "Додати члена родини…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "Цей обліковий запис переноситься у встановлену систему. Змінити його можна в Параметрах будь-коли."
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "Установити {system}"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "Вітаємо в {system}"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "Часовий пояс"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "Ваш обліковий запис"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "Ваші пристрої"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "Щоб почати роботу, перезапустіть комп’
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "Можна й далі пробувати систему. Після перезапуску внесені зміни буде втрачено."
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "Можна спробувати {system}, нічого не змінюючи на цьому комп’ютері, або встановити систему на диск. Усе, що ви зробите в пробному режимі, буде втрачено після перезапуску."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "Без пароля ніхто не зможе прочитати файли, навіть якщо переставити диск в інший комп’ютер."
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "Безпека"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "Зашифрувати диск"
 
@@ -234,6 +271,15 @@ msgstr "Його потрібно вводити під час кожного з
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "Повторіть пароль"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs виявляє пошкоджені файли й підтримує знімки стану. ext4 простіша й існує довше."
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "Файлова система"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "На диску поки нічого не змінено."
 msgid "Starting"
 msgstr "Запуск"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "Налаштуйте по-своєму"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "Виберіть тему, кольори, значки й шпалери в Параметрах. Вікна можуть потрапляти в Dock або на панель завдань."
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "Програми на щодень"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "Пошта, календарі, фото, карти, нотатки й багато іншого вже встановлено."
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "Ваші пристрої працюють разом"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "Копіюйте на одному пристрої та вставляйте на іншому, надсилайте файли й діліться папками з родиною та друзями."
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "Приватність із самого початку"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "Без вашої згоди нічого не надсилається до онлайн-служб. Інші програми запитують, перш ніж використовувати ваші календарі, контакти чи екран."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "Бережіть свої файли"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "Програма «Резервні копії» копіює ваші файли на диск, у папку чи на інший пристрій і показує їх такими, якими вони були раніше."
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "Інші програми теж пасують"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "Програми для GNOME і KDE отримують ті самі кольори й елементи керування, що й решта робочого стола."
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "Дізнайтеся більше"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "Меню «Довідка» в кожній програмі пояснює, що вона вміє. У Довідці є також сторінки посібників для всіх команд."
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "Спершу спробуйте"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "Усе працює з диска або USB-накопичувача. Внесені зміни зникнуть після перезапуску."
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "Установити {system} на диск"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "Використайте весь диск або лише вільне місце поруч з іншою системою. Нічого не зміниться, доки ви не погодитеся наприкінці."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "Продовжуйте працювати"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "Кілька запитань, а потім система копіюється, поки ви користуєтеся іншими програмами."
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "Крок {step, number} із {count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "Не вдалося запустити програму встановлення: {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "Установлення неочікувано перервалося."
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "Вітаємо"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "Підсумок"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "Паролі не збігаються"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "Установлення"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "Нічого не встановлено, бо не вдалося підготувати до цього ваш обліковий запис пристроїв."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "Стерти «{name}» і встановити {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Усі файли й системи на цьому диску буде видалено. Цю дію не можна відмінити."
+msgid "You can’t undo this action."
+msgstr "Цю дію не можна відмінити."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "Обліковий запис"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "Не налаштовано"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Щоб установити систему, запустіть комп’ютер із диска або USB-накопичувача."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Усі файли й системи на цьому диску буде видалено. Цю дію не можна відмінити."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "Можна спробувати {system}, нічого не змінюючи на цьому комп’ютері, або встановити систему на диск. Усе, що ви зробите в пробному режимі, буде втрачено після перезапуску."
+
+#~ msgid "Security"
+#~ msgstr "Безпека"

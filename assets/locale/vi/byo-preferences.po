@@ -175,6 +175,7 @@ msgid "Color scheme"
 msgstr "Bảng màu"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "Tùy chỉnh…"
@@ -307,6 +308,263 @@ msgstr "Hiển thị tất cả"
 msgid "{count} available"
 msgid_plural "{count} available"
 msgstr[0] "{count} mục có sẵn"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Left stick"
+msgstr "Cần bên trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Cần bên phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "D-pad"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Đảo ngược cần trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Đảo ngược cần phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Tay cầm"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Nút dưới"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Nút phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Nút trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Nút trên"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Nút vai trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Nút vai phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Nút cò trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Nút cò phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Nút của cần bên trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Nút của cần bên phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "D-pad lên"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "D-pad xuống"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "D-pad trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "D-pad phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Kết nối tay cầm bằng cáp hoặc trong cài đặt Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Không có tay cầm"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Người chơi {player} · {charge}, đang sạc"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Người chơi {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Người chơi {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Sử dụng"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "Di chuyển giữa các mục bằng D-pad, và cuộn bằng cần phải"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Điều hướng bằng tay cầm"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Xác nhận bằng nút thường dùng để quay lại"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Hoán đổi xác nhận và quay lại"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "Di chuyển con trỏ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "Giống như D-pad"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "Tốc độ con trỏ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Tốc độ cuộn"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Rung"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Phải đẩy cần bao xa thì cần mới phản hồi"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Vùng chết của cần"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Giống như tay cầm"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Chung"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Nhãn nút"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Cho điện thoại và màn hình cảm ứng"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Tay cầm trên màn hình"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "Trong trò chơi hỗ trợ tay cầm, nếu chưa kết nối tay cầm nào"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Cả bên ngoài trò chơi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Do trò chơi chọn"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Gắn vào cạnh"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Tách đôi"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Đè lên trò chơi"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Nổi"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Vị trí"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Độ mờ đục"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Ứng dụng khác"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Cho trò chơi Linux và Windows không nhận biết tay cầm trên màn hình"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Bàn phím và chuột"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Không làm gì"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Hoạt động như"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Cần"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Nút"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Nhấn một nút để xem đó là nút nào và chọn chức năng cho nút đó. Giữ Start khi bạn làm xong."
 
 #: apps/preferences/src/defaults.rs
 msgid "Web browser"
@@ -736,12 +994,6 @@ msgstr "Thanh tác vụ"
 #: apps/preferences/src/matching.rs
 msgid "Icons on desktop"
 msgstr "Biểu tượng trên màn hình nền"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/windows.rs
-msgid "Position"
-msgstr "Vị trí"
 
 #: apps/preferences/src/dock.rs
 msgid "Automatically hide the taskbar"
@@ -2265,6 +2517,15 @@ msgid "cursor cursors"
 msgstr "con trỏ cursor"
 
 #: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Tay cầm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "tay cầm chơi game gamepad joystick xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "print printing queue jobs scanner"
 msgstr "in hàng đợi lệnh in máy quét"
@@ -3057,6 +3318,71 @@ msgid "f1 f12 escape on-screen keyboard panel"
 msgstr "f1 f12 escape bảng bàn phím trên màn hình"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "tay cầm gamepad d-pad cần analog máy chơi game console"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "tay cầm nút a b chéo x tròn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "tay cầm chuột con trỏ tiêu điểm"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Rung tay cầm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "rung phản hồi xúc giác rumble haptic"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "tay cầm trôi cần analog drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Nhãn nút tay cầm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Tay cầm trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "tay cầm ảo gamepad joystick cảm ứng trò chơi game"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Vị trí tay cầm trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay floating"
+msgstr "gắn vào cạnh tách đôi lớp phủ nổi"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Tay cầm trong ứng dụng khác"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine bàn phím chuột"
+
+#: apps/preferences/src/pages.rs
 msgid "Input languages"
 msgstr "Ngôn ngữ nhập"
 
@@ -3268,6 +3594,26 @@ msgstr "đồng hồ 12 giờ định dạng sáng chiều am pm"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "bản địa dịch bản dịch"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Văn bản chưa dịch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "ngôn ngữ bản dịch chưa đầy đủ thay thế"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Bố cục dọc (Beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "mông cổ cột hướng"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -4103,11 +4449,6 @@ msgid "Dictation key"
 msgstr "Phím đọc chính tả"
 
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/undo.rs
-msgid "Vibration"
-msgstr "Rung"
-
-#: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
 msgstr "Trên thiết bị có thể rung"
 
@@ -4122,16 +4463,6 @@ msgstr "Tay trái"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Tay phải"
-
-#. The on-screen keyboard in two halves, one for each hand
-#: apps/preferences/src/screen_keys.rs
-msgid "Split"
-msgstr "Tách đôi"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "Nổi"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4209,10 +4540,6 @@ msgstr "Cách gõ với 9 phím"
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
 msgstr "Để chuyển đổi giữa các bàn phím, nhấn phím quả địa cầu."
-
-#: apps/preferences/src/screen_keys.rs
-msgid "For phones and touchscreens"
-msgstr "Cho điện thoại và màn hình cảm ứng"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4347,10 +4674,6 @@ msgstr "Bàn phím máy tính dành cho chuột hoặc màn hình cảm ứng"
 msgctxt "computer"
 msgid "Desktop"
 msgstr "Máy tính để bàn"
-
-#: apps/preferences/src/screen_keys.rs
-msgid "Docked"
-msgstr "Gắn vào cạnh"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -4996,6 +5319,14 @@ msgid "Add language"
 msgstr "Thêm ngôn ngữ"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (Beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Tự động ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Ngày và giờ"
 
@@ -5053,12 +5384,20 @@ msgid "Same as system ({language})"
 msgstr "Giống hệ thống ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Thay đổi có hiệu lực vào lần đăng nhập tiếp theo"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Bản dịch chưa đầy đủ và chưa được người đọc ngôn ngữ này kiểm tra. Mọi nội dung khác sẽ hiển thị bằng ngôn ngữ này"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Dành cho các ngôn ngữ viết từ trên xuống dưới, chẳng hạn như tiếng Mông Cổ. Một số ứng dụng chưa sẵn sàng"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Dựa theo ngôn ngữ"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Thay đổi có hiệu lực vào lần đăng nhập tiếp theo"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5515,6 +5854,10 @@ msgid "Clock"
 msgstr "Đồng hồ"
 
 #: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Bố cục dọc"
+
+#: apps/preferences/src/undo.rs
 msgid "Short Dates"
 msgstr "Ngày dạng ngắn"
 
@@ -5542,6 +5885,58 @@ msgstr "Ngày đầu tuần"
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Tab"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Vị trí tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Kích cỡ tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Độ mờ đục của tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Nhãn nút"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Vùng chết của cần"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Nút xác nhận"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Điều hướng bằng tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Rung tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Tốc độ cuộn"
+
+#: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "Cần trái"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "Tốc độ con trỏ"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Tay cầm trong ứng dụng khác"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Nút tay cầm"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Layouts"
@@ -6099,6 +6494,13 @@ msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Được phép nhận văn bản"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "Di chuyển giữa các mục bằng D-pad hoặc cần trái, và cuộn bằng cần phải"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "gắn vào cạnh tách đôi lớp phủ"
 
 #~ msgid "Power"
 #~ msgstr "Nguồn điện"

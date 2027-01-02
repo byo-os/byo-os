@@ -187,8 +187,8 @@ fn sidebar(page: &mut Page) {
     };
     // The other one has the route.
     split::split_below_at(page, APP, 200, split::Route::Private, places, |page| {
-        let class = "relative w-full h-full flex-col";
-        page.view("list-box", class, |page| {
+        let class = format!("relative {}", split::LIST_AREA);
+        page.view("list-box", &class, |page| {
             page.view("head", HEAD, |_| ());
             let list = [
                 val("count", "0"),
@@ -207,7 +207,7 @@ fn sidebar(page: &mut Page) {
 }
 
 /// What is above the list if there is space for the folders next to it
-const HEAD: &str = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
+const HEAD: &str = split::LIST_HEAD;
 
 fn head_class(mail: &Mail) -> &'static str {
     match (
@@ -403,7 +403,7 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            search_field(mail, "w-40 shrink-0").draw(page);
+            search_field(mail, "w-40 shrink-0 grow").draw(page);
         });
     });
     let space = |id: &str| {

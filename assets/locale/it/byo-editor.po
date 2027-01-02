@@ -515,6 +515,10 @@ msgstr "Solo testo"
 msgid "Wrap lines"
 msgstr "A capo automatico"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Direzione del testo"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

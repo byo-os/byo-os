@@ -245,6 +245,10 @@ msgid "Containers"
 msgstr "容器"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "游戏控制器"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "壁纸和桌面上的文件"
 
@@ -1028,6 +1032,66 @@ msgid "The format of color values."
 msgstr "颜色值的格式。"
 
 #: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "屏幕控制器何时显示。“auto”表示在未连接控制器时，在需要控制器的游戏中显示。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "屏幕控制器所在的位置。“auto”表示由游戏决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "浮动控制器的位置，例如“120 400”。"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "屏幕控制器的大小，0.6 到 1.6。"
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "屏幕控制器的不透明度，0.2 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "按钮上显示的标识。“auto”表示与你的控制器上的一致。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "摇杆需要移动多远才会响应，0 到 0.5。"
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "互换确认按钮和返回按钮。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "在游戏之外使用控制器。"
+
+#: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "左摇杆在游戏之外的作用：移动指针，或像方向键一样移动焦点。“auto”为移动指针，手机除外。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "控制器振动的强度，0 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "右摇杆滚动的速度。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "左摇杆移动指针的速度。"
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "在并非为 BYO/OS 开发的应用中，控制器用作什么。“keys”表示键盘和鼠标。"
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "按钮改为执行的操作，每个控制器一行，例如“045e-028e app=org.example.Game south=east”。"
+
+#: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
 msgstr "壁纸图像的路径。"
 
@@ -1218,6 +1282,10 @@ msgstr "在标签页而不是新窗口中打开文件。"
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "最近打开的文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "文字是横排还是竖排。“auto”表示跟随文本。"
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1764,6 +1832,10 @@ msgid "The languages of apps, the best first, such as “pt-BR en”. Without on
 msgstr "应用的语言，首选语言在前，例如“pt-BR en”。如果未设定，则为系统语言。"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "App 是否从上到下布局，此功能为测试版。“auto”会跟随语言，例如蒙古语。"
+
+#: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
 msgstr "以摄氏度或华氏度显示温度。“auto”表示跟随地区。"
 
@@ -2130,6 +2202,10 @@ msgstr "指针的速度。"
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "在触控板下方显示按键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "此设备用作触控板还是游戏控制器。"
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

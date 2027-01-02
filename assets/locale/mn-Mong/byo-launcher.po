@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — {device} ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — ᠭᠠᠷ ᠤᠲᠠᠰᠤᠨ᠎ᠠᠴᠠ"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "ᠠᠯᠪᠠᠨ ᠠᠵᠢᠯ"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "ᠳᠠᠭᠤ ᠪᠠ ᠸᠢᠳᠧᠣ᠋"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "ᠨᠡᠭᠡᠭᠡᠨ ᠬᠥᠭᠵᠢᠭᠦᠯᠦᠯᠲᠡ"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "ᠰᠤᠷᠭᠠᠨ ᠬᠥᠮᠦᠵᠢᠯ"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "ᠪᠠᠭᠠᠵᠢ"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠪᠡᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "{app} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠴᠣᠩᠬᠣ"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠢ ᠵᠠᠳᠠᠯᠬᠤ"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Dock ᠳᠡᠭᠡᠷ᠎ᠡ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Dock ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "ᠪᠦᠬᠦ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "ᠤᠳᠤᠷᠢᠳᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠠᠪᠴᠠᠩ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Dock ᠪᠤᠶᠤ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Dock ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "ᠵᠡᠭᠦᠨ ᠲᠠᠯ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "ᠳᠣᠣᠷ᠎ᠠ ᠲᠠᠯ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠲᠠᠯ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠠᠯ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠷᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "ᠠᠷᠤ ᠦᠵᠡᠭᠳᠡᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠲᠤ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "ᠪᠠᠭᠠᠴᠢᠯᠠᠬᠤ"

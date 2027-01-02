@@ -311,6 +311,20 @@ impl Service {
         Ok(service)
     }
 
+    /// Nobody sees anything of us any more, and another one can begin anew in this program. What there was is in files.
+    pub fn end(&mut self) {
+        self.out.page(|page| {
+            for (id, (kind, _)) in std::mem::take(&mut self.shown) {
+                page.remove(kind, &id);
+            }
+        });
+        self.out.batch(|em| {
+            em.destroy("setting", "gives-notifications")?;
+            em.destroy(LINK, LINK)?;
+            em.unobserve_many(&OBSERVED)
+        });
+    }
+
     // -- What comes in -----------------------------------------------------------------------------------
 
     pub fn hear(&mut self, input: Input) {

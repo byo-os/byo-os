@@ -1,0 +1,741 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "ᠹᠠᠢᠯ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "ᠦᠵᠡᠬᠦ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "ᠬᠡᠯᠪᠡᠷᠢ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "ᠣᠴᠢᠬᠤ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "ᠴᠣᠩᠬᠣ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "ᠪᠠᠭᠠᠵᠢ"
+
+msgid "OK"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ"
+
+msgid "Cancel"
+msgstr "ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+
+msgid "Done"
+msgstr "ᠳᠠᠭᠤᠰᠪᠠ"
+
+msgid "Save"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+msgid "Save As…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+msgid "Save…"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+msgid "Don’t Save"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ"
+
+msgid "Don't Save"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ"
+
+msgid "Delete"
+msgstr "ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+msgid "Delete…"
+msgstr "ᠤᠰᠠᠳᠬᠠᠬᠤ…"
+
+msgid "Remove"
+msgstr "ᠬᠠᠰᠤᠬᠤ"
+
+msgid "Remove…"
+msgstr "ᠬᠠᠰᠤᠬᠤ…"
+
+msgid "Add"
+msgstr "ᠨᠡᠮᠡᠬᠦ"
+
+msgid "Add…"
+msgstr "ᠨᠡᠮᠡᠬᠦ…"
+
+msgid "Create"
+msgstr "ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+msgid "Continue"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+msgid "Skip"
+msgstr "ᠠᠯᠭᠠᠰᠠᠬᠤ"
+
+msgid "Try Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠬᠤ"
+
+msgid "Allow"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+msgid "Don’t Allow"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+msgid "Don't Allow"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+msgid "Allow Once"
+msgstr "ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+msgid "More Info"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠮᠡᠳᠡᠭᠡ"
+
+msgid "Restore Defaults"
+msgstr "ᠠᠶᠠᠳᠠᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+msgid "Settings"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+msgid "Settings…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ…"
+
+msgid "Search"
+msgstr "ᠬᠠᠢᠬᠤ"
+
+msgid "Print"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ"
+
+msgid "Print…"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ…"
+
+msgid "Share"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+msgid "Share…"
+msgstr "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ…"
+
+msgid "Undo"
+msgstr "ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+msgid "Redo"
+msgstr "ᠳᠠᠬᠢᠵᠤ ᠬᠢᠬᠦ"
+
+msgid "Cut"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠬᠤ"
+
+msgid "Copy"
+msgstr "ᠬᠠᠭᠤᠯᠬᠤ"
+
+msgid "Paste"
+msgstr "ᠨᠠᠭᠠᠬᠤ"
+
+msgid "Select All"
+msgstr "ᠪᠦᠬᠦᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+msgid "Quit"
+msgstr "ᠭᠠᠷᠬᠤ"
+
+msgid "Find"
+msgstr "ᠡᠷᠢᠬᠦ"
+
+msgid "Find…"
+msgstr "ᠡᠷᠢᠬᠦ…"
+
+msgid "Find Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ᠎ᠶᠢ ᠡᠷᠢᠬᠦ"
+
+msgid "Find Previous"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ᠎ᠶᠢ ᠡᠷᠢᠬᠦ"
+
+msgid "Replace"
+msgstr "ᠰᠣᠯᠢᠬᠤ"
+
+msgid "Replace…"
+msgstr "ᠰᠣᠯᠢᠬᠤ…"
+
+msgid "Replace All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠰᠣᠯᠢᠬᠤ"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "ᠬᠠᠭᠠᠬᠤ"
+
+msgid "Close Window"
+msgstr "ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠬᠠᠭᠠᠬᠤ"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+msgid "Open…"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+msgid "Open With"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ"
+
+msgid "Open With…"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ…"
+
+#. To the page before
+msgid "Back"
+msgstr "ᠪᠤᠴᠠᠬᠤ"
+
+msgid "Forward"
+msgstr "ᠤᠷᠤᠭᠰᠢᠯᠠᠬᠤ"
+
+msgid "Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ"
+
+msgid "Previous"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+msgid "Edit…"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ…"
+
+msgid "Rename"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+msgid "Rename…"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ…"
+
+msgid "Duplicate"
+msgstr "ᠬᠤᠪᠢᠯᠠᠬᠤ"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "ᠰᠢᠨ᠎ᠡ᠎ᠪᠡᠷ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+msgid "New Window"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠴᠣᠩᠬᠣ"
+
+msgid "New Tab"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+msgid "New Folder"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+msgid "Close Tab"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠭᠠᠬᠤ"
+
+msgid "Choose…"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ…"
+
+msgid "Change…"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ…"
+
+msgid "Apply"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+msgid "Reset"
+msgstr "ᠳᠠᠬᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+msgid "Refresh"
+msgstr "ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+msgid "Reload"
+msgstr "ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+msgid "Update"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ"
+
+msgid "Install"
+msgstr "ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+msgid "Install…"
+msgstr "ᠤᠭᠰᠠᠷᠠᠬᠤ…"
+
+msgid "Uninstall"
+msgstr "ᠠᠴᠢᠶ᠎ᠠ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+msgid "Download"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+msgid "Export…"
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ…"
+
+msgid "Import…"
+msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ…"
+
+#. The verb
+msgid "Show"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+msgid "Hide"
+msgstr "ᠨᠢᠭᠤᠬᠤ"
+
+msgid "Show in Files"
+msgstr "ᠹᠠᠢᠯ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+msgid "Show Info"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+msgid "Move to Trash"
+msgstr "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠬᠦ"
+
+msgid "Zoom In"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+msgid "Zoom Out"
+msgstr "ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+msgid "Actual Size"
+msgstr "ᠪᠣᠳᠠᠲᠠᠢ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+msgid "Zoom to Fit"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+msgid "Enter Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡᠨ᠎ᠳᠦ ᠣᠷᠣᠬᠤ"
+
+msgid "Exit Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡᠨ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ"
+
+msgid "Customize Toolbar…"
+msgstr "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠢ ᠥᠪᠡᠰᠦᠪᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ…"
+
+msgid "Hide Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+msgid "Show Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+msgid "Play"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+msgid "Pause"
+msgstr "ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+msgid "Resume"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+msgid "Stop"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+msgid "Mute"
+msgstr "ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+msgid "Connect"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+msgid "Connect…"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ…"
+
+msgid "Disconnect"
+msgstr "ᠰᠠᠯᠭᠠᠬᠤ"
+
+msgid "Connecting…"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+msgid "Connected"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ"
+
+msgid "Not connected"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+msgid "Loading…"
+msgstr "ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+msgid "Waiting…"
+msgstr "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+msgid "Searching…"
+msgstr "ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+msgid "Paused"
+msgstr "ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ"
+
+msgid "No Results"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
+
+msgid "No results"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
+
+msgid "Untitled"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ"
+
+#. No item is chosen
+msgid "None"
+msgstr "ᠦᠭᠡᠢ"
+
+#. Everything of a list
+msgid "All"
+msgstr "ᠪᠦᠭᠦᠳᠡ"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "ᠪᠤᠰᠤᠳ"
+
+msgid "Unknown"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ"
+
+msgid "Automatic"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋"
+
+msgid "Default"
+msgstr "ᠠᠶᠠᠳᠠᠯ"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "ᠥᠪᠡᠰᠦᠪᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+msgid "Custom…"
+msgstr "ᠥᠪᠡᠰᠦᠪᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ…"
+
+#. A state
+msgid "On"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ"
+
+#. A state
+msgid "Off"
+msgstr "ᠬᠠᠭᠠᠭᠰᠠᠨ"
+
+msgid "Yes"
+msgstr "ᠲᠡᠢᠮᠦ"
+
+msgid "No"
+msgstr "ᠪᠢᠰᠢ"
+
+msgid "Never"
+msgstr "ᠶᠡᠷᠦ᠎ᠡᠴᠡ ᠦᠭᠡᠢ"
+
+msgid "Always"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢ"
+
+msgid "Today"
+msgstr "ᠥᠨᠥᠳᠥᠷ"
+
+msgid "Yesterday"
+msgstr "ᠥᠴᠥᠭᠡᠳᠦᠷ"
+
+msgid "Tomorrow"
+msgstr "ᠮᠠᠷᠭᠠᠰᠢ"
+
+msgid "Name"
+msgstr "ᠨᠡᠷ᠎ᠡ"
+
+msgid "Title"
+msgstr "ᠭᠠᠷᠴᠠᠭ"
+
+msgid "Size"
+msgstr "ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "ᠲᠥᠷᠥᠯ"
+
+msgid "Type"
+msgstr "ᠲᠥᠷᠥᠯ"
+
+msgid "Status"
+msgstr "ᠪᠠᠢᠳᠠᠯ"
+
+msgid "Date"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+msgid "Time"
+msgstr "ᠴᠠᠭ"
+
+msgid "Description"
+msgstr "ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+msgid "Details"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ"
+
+msgid "Version"
+msgstr "ᠬᠡᠪᠯᠡᠯ"
+
+msgid "Password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+msgid "Username"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+msgid "Email"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "ᠬᠠᠶᠢᠭ"
+
+msgid "Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#. A file, not the menu
+msgid "File"
+msgstr "ᠹᠠᠢᠯ"
+
+msgid "Files"
+msgstr "ᠹᠠᠢᠯ"
+
+msgid "Device"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+msgid "Devices"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+msgid "Computer"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+msgid "Phone"
+msgstr "ᠭᠠᠷ ᠤᠲᠠᠰᠤ"
+
+msgid "Color"
+msgstr "ᠥᠩᠭᠡ"
+
+msgid "Font"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+msgid "Language"
+msgstr "ᠬᠡᠯᠡ"
+
+msgid "Region"
+msgstr "ᠭᠠᠵᠠᠷ ᠣᠷᠣᠨ"
+
+msgid "General"
+msgstr "ᠶᠡᠷᠦᠩᠬᠡᠢ"
+
+msgid "Appearance"
+msgstr "ᠭᠠᠳᠠᠭᠠᠳᠤ ᠦᠵᠡᠮᠵᠢ"
+
+msgid "Advanced"
+msgstr "ᠥᠨᠳᠥᠷ ᠳᠡᠰ"
+
+msgid "Privacy"
+msgstr "ᠬᠤᠪᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ"
+
+msgid "Notifications"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ"
+
+msgid "Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#. The hardware
+msgid "Display"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+msgid "Sound"
+msgstr "ᠳᠠᠭᠤ"
+
+msgid "Network"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+msgid "Battery"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ"
+
+msgid "Storage"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ"
+
+#. RAM
+msgid "Memory"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ"
+
+msgid "Help"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ"
+
+msgid "Learn More"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠦᠵᠡᠬᠦ"
+
+msgid "Get Started"
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ"
+
+msgid "Sign In"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ"
+
+msgid "Sign In…"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ…"
+
+msgid "Sign Out"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ"
+
+msgid "Turn On"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+msgid "Turn Off"
+msgstr "ᠬᠠᠭᠠᠬᠤ"
+
+#. The side
+msgid "Left"
+msgstr "ᠵᠡᠭᠦᠨ"
+
+#. The side
+msgid "Right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ"
+
+msgid "Center"
+msgstr "ᠲᠥᠪ"
+
+#. The edge
+msgid "Top"
+msgstr "ᠳᠡᠭᠡᠳᠦ"
+
+msgid "Bottom"
+msgstr "ᠳᠣᠣᠷᠠᠳᠤ"
+
+msgid "Small"
+msgstr "ᠵᠢᠵᠢᠭ"
+
+msgid "Medium"
+msgstr "ᠳᠤᠮᠳᠠ"
+
+msgid "Large"
+msgstr "ᠲᠣᠮᠣ"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ"
+
+msgid "Dark"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ"
+
+msgid "Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ"
+
+msgid "Downloads"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ"
+
+msgid "Documents"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+msgid "Pictures"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+msgid "Music"
+msgstr "ᠬᠥᠭᠵᠢᠮ"
+
+msgid "Videos"
+msgstr "ᠸᠢᠳᠧᠣ᠋"
+
+#. The place
+msgid "Trash"
+msgstr "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ"
+
+msgid "Quick Look"
+msgstr "ᠲᠦᠷᠭᠡᠨ ᠦᠵᠡᠬᠦ"
+
+#. The verb
+msgid "Send"
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ"
+
+msgid "Send…"
+msgstr "ᠢᠯᠡᠭᠡᠬᠦ…"
+
+msgid "Receive"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "ᠣᠢᠷᠠᠬᠢ"
+
+msgid "Favorites"
+msgstr "ᠳᠤᠷᠠᠲᠠᠢ"
+
+msgid "Sort By"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+msgid "View As"
+msgstr "ᠦᠵᠡᠬᠦ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#. A way to show items
+msgid "List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+msgid "Grid"
+msgstr "ᠲᠣᠣᠷ"
+
+msgid "Error"
+msgstr "ᠪᠤᠷᠤᠭᠤ"
+
+msgid "Warning"
+msgstr "ᠰᠡᠷᠡᠮᠵᠢᠯᠡᠭᠦᠯᠭᠡ"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+msgid "Move Up"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+msgid "Move Down"
+msgstr "ᠳᠣᠷᠣᠭᠰᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+msgid "Rotate Left"
+msgstr "ᠵᠡᠭᠦᠨ ᠲᠡᠰᠢ ᠡᠷᠭᠢᠭᠦᠯᠬᠦ"
+
+msgid "Rotate Right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠲᠡᠰᠢ ᠡᠷᠭᠢᠭᠦᠯᠬᠦ"
+
+msgid "Previous Tab"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+msgid "Next Tab"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+msgid "Unpin"
+msgstr "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ᠎ᠢ ᠪᠣᠯᠢᠬᠤ"
+
+msgid "Preview"
+msgstr "ᠤᠷᠢᠳᠴᠢᠯᠠᠵᠤ ᠦᠵᠡᠬᠦ"
+
+msgid "Options"
+msgstr "ᠰᠣᠩᠭᠣᠯᠲᠠ"
+
+msgid "Not Now"
+msgstr "ᠣᠳᠣ ᠪᠢᠰᠢ"
+
+#. Where lines of a text go
+msgid "Text Direction"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠴᠢᠭᠯᠡᠯ"
+
+#. A text whose lines go from left to right, or from right to left in Arabic
+msgid "Horizontal"
+msgstr "ᠬᠥᠨᠳᠡᠯᠡᠨ"
+
+#. A text whose lines go from top to bottom, and the next one is at the left, as in Japanese books
+msgid "Vertical, Right to Left"
+msgstr "ᠪᠣᠰᠣᠭ᠎ᠠ᠂ ᠪᠠᠷᠠᠭᠤᠨ᠎ᠠᠴᠠ ᠵᠡᠭᠦᠨᠰᠢ"
+
+#. A text whose lines go from top to bottom, and the next one is at the right, as in Mongolian
+msgid "Vertical, Left to Right"
+msgstr "ᠪᠣᠰᠣᠭ᠎ᠠ᠂ ᠵᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠪᠠᠷᠠᠭᠤᠨᠰᠢ"
