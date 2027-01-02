@@ -679,6 +679,13 @@ Expansion response (daemon → orchestrator, grammar-scoped body):
 sidebar or one page after the other, depending on how much space there is. Classes such as `md:flex-row`
 and `@md:flex-row` depend on that, too.
 
+There are also `dial`, `spinner`, `status-light`, `help-button` and `hyperlink` (not `link`, which connected devices have). What says something only with a color has to say
+it with a shape or word, too, if `appearance` has `differentiate-without-color`.
+
+Numbers, money, phone numbers, card numbers, IP addresses and so on are a `text-field` with a `format`, such as `format=currency`, `format=br.cpf` or a mask of your own, which
+also says what is wrong in `problem`. Never write such checks again: they are in `libs/masks`. A `combo-box` suggests what one can also write, and a
+`token-field` has several things, such as people. See [`services/text/FIELDS.md`](services/text/FIELDS.md) and [`MASKS.md`](libs/masks/MASKS.md).
+
 The documents of a window are tabs of a `tab-view`, which can also be at the side, and has an overview of them. See
 [`services/controls/TABS.md`](services/controls/TABS.md).
 

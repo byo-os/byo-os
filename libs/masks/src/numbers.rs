@@ -200,7 +200,7 @@ fn nif(t: &str) -> bool {
             'X' => "0",
             'Y' => "1",
             'Z' => "2",
-            'K' | 'L' | 'M' => "",
+            'K'..='M' => "",
             _ => &t[..1],
         };
         let number = self::number(&format!("{start}{}", &t[1..8]));
