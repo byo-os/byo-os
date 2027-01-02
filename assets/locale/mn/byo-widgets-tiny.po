@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "Шинэ сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "Шинийн хавирган сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "Эхний хагас сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "Дүүрч буй сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "Тэргэл сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "Хорогдож буй сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "Сүүлийн хагас сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "Хуучны хавирган сар"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "{share} гэрэлтсэн"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "{count} хоногийн дараа тэргэл сар"
+msgstr[1] "{count} хоногийн дараа тэргэл сар"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "Зураг алга"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "Таймер"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "{count} минутын таймер дууслаа."
+msgstr[1] "{count} минутын таймер дууслаа."
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "Хугацаа дууслаа"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "Дахин эхлүүлэх"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "Товч {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "мин"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "ӨДРИЙН ҮГ"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "Утгыг нь харахын тулд “Толь бичиг” аппаас толь бичиг татна уу."

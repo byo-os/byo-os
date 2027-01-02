@@ -12,6 +12,7 @@ use bevy::picking::backend::HitData;
 use bevy::picking::hover::HoverMap;
 use bevy::picking::pointer::{PointerId, PointerLocation, PointerPressState};
 use bevy::prelude::*;
+use bevy::text::Writing;
 use bevy::ui::{InlineDirection, OverflowAxis, ScrollPosition, UiGlobalTransform};
 use bevy::window::CursorLeft;
 
@@ -24,6 +25,7 @@ use crate::screens::Screens;
 use crate::screens::guests::Guest;
 use crate::scroll::FingerPhase;
 use crate::style::FromRight;
+use crate::style::breakpoint::Lines;
 
 /// Query filter matching any BYO entity type.
 type ByoEntityFilter = Or<(
@@ -69,10 +71,26 @@ pub fn register_observers(app: &mut App) {
 }
 
 /// Where objects are, and at which side their lines begin
-type Places<'w, 's> = Query<'w, 's, (&'static UiGlobalTransform, Has<FromRight>)>;
+type Places<'w, 's> = Query<
+    'w,
+    's,
+    (
+        &'static UiGlobalTransform,
+        Has<FromRight>,
+        Option<&'static ViewProps>,
+    ),
+>;
 
-fn is_rtl(entity: Entity, places: &Places) -> bool {
-    (places.get(entity)).is_ok_and(|(_, is_rtl)| is_rtl)
+/// Where lines in it begin and go
+fn lines(entity: Entity, places: &Places) -> Lines {
+    let Ok((_, is_from_right, props)) = places.get(entity) else {
+        return default();
+    };
+    let lines = props.map_or_default(|p| p.around.lines());
+    Lines {
+        is_rtl: is_from_right && !lines.writing.is_vertical(),
+        ..lines
+    }
 }
 
 /// Build the propagation spine from a hit entity up to the root.
@@ -137,7 +155,7 @@ fn build_spine(
                     local_y,
                     width: w,
                     height: h,
-                    is_rtl: is_rtl(e, ui_transforms),
+                    lines: lines(e, ui_transforms),
                     forward_spine,
                 });
             }
@@ -216,7 +234,7 @@ fn build_forward_spine(
                     local_y,
                     width: w,
                     height: h,
-                    is_rtl: is_rtl(e, ui_transforms),
+                    lines: lines(e, ui_transforms),
                     forward_spine: None, // No nested forwards in forward spines
                 });
             }
@@ -278,7 +296,7 @@ fn build_spine_node(
         local_y,
         width: w,
         height: h,
-        is_rtl: is_rtl(entity, ui_transforms),
+        lines: lines(entity, ui_transforms),
         forward_spine: None,
     })
 }
@@ -297,7 +315,7 @@ fn compute_local_coords(
     ui_transforms: &Places,
 ) -> (f64, f64, f64, f64) {
     if let Ok(computed) = node_query.get(entity)
-        && let Ok((&transform, _)) = ui_transforms.get(entity)
+        && let Ok((&transform, _, _)) = ui_transforms.get(entity)
     {
         let isf = computed.inverse_scale_factor as f64;
         let phys_size = computed.size();
@@ -657,9 +675,8 @@ impl Dispatcher<'_, '_> {
         let (x, y, width, height) = compute_local_coords(entity, x, y, nodes, &self.ui_transforms);
         let props = [("x", x), ("y", y), ("width", width), ("height", height)];
         let props = props.map(|(name, value)| Prop::val(name, value.to_string()));
-        let is_rtl = is_rtl(entity, &self.ui_transforms);
-        let rtl = is_rtl.then(|| Prop::flag("rtl"));
-        props.into_iter().chain(rtl).collect()
+        let lines = lines(entity, &self.ui_transforms);
+        props.into_iter().chain(lines.props()).collect()
     }
 
     /// The object that has captured a pointer, as of the start of the frame.
@@ -881,7 +898,7 @@ impl Dispatcher<'_, '_> {
                 );
                 let id = resolve_target_id(captured, &self.id_map, &self.parent_query);
                 let mut node = SpineNode::direct(id, x, y, w, h);
-                node.is_rtl = is_rtl(captured, &self.ui_transforms);
+                node.lines = lines(captured, &self.ui_transforms);
                 // It gets what it has asked for, such as `pointer-id`, also while it has captured the pointer.
                 if let Ok(subs) = self.subs_query.get(captured)
                     && let Some(sub) = subs.get(&kind)
@@ -1187,6 +1204,7 @@ fn on_pointer_scroll(
         return;
     }
 
+    let (delta_x, delta_y) = scrolling.turned(event.entity, (delta_x, delta_y), &parent_query);
     let Some((event_target, scroll_entity)) =
         scrolling.find(event.entity, (delta_x, delta_y), &parent_query)
     else {
@@ -1319,6 +1337,7 @@ fn on_pointer_scroll(
 pub struct Scrolling<'w, 's> {
     subscriptions: Query<'w, 's, &'static EventSubscriptions>,
     nodes: Query<'w, 's, (&'static Node, &'static ComputedNode)>,
+    views: Query<'w, 's, &'static ViewProps>,
     ids: Res<'w, IdMap>,
 }
 
@@ -1367,6 +1386,28 @@ impl Scrolling<'_, '_> {
             axis == OverflowAxis::Scroll
         });
         scrolls && !self.has_more(entity, delta)
+    }
+
+    /// What a wheel does there. It only turns up and down, so if lines go that way, and what is around the pointer only goes on to
+    /// the side, it goes to the next line.
+    fn turned(&self, entity: Entity, delta: (f64, f64), parents: &Query<&ChildOf>) -> (f64, f64) {
+        if delta.0.abs() >= delta.1.abs() {
+            return delta;
+        }
+        let mut around = std::iter::once(entity).chain(parents.iter_ancestors(entity));
+        let found = around.find_map(|e| {
+            let sideways = self.has_more(e, (1.0, 0.0));
+            (sideways || self.has_more(e, (0.0, 1.0))).then(|| {
+                let is_both = self.has_more(e, (0.0, 1.0));
+                let writing = self.views.get(e).ok().map(|v| v.around.writing());
+                writing.filter(|_| !is_both).unwrap_or_default()
+            })
+        });
+        match found.unwrap_or_default() {
+            Writing::Horizontal => delta,
+            Writing::VerticalLr => (delta.1, 0.0),
+            Writing::VerticalRl => (-delta.1, 0.0),
+        }
     }
 
     /// The nearest object that wants to know if something is scrolled there, and what scrolls.

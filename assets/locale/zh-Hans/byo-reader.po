@@ -618,6 +618,14 @@ msgid "Justify text"
 msgstr "两端对齐文本"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "文字方向"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "“自动”按出版时的方向显示文本"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "检查新文章"
 

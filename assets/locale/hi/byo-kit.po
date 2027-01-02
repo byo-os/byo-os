@@ -362,6 +362,14 @@ msgstr "इतिहास"
 msgid "Other Devices"
 msgstr "अन्य डिवाइस"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "मंगोलियाई (सिरिलिक)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "मंगोलियाई (पारंपरिक)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -406,6 +414,14 @@ msgstr "“{name}” से कनेक्ट नहीं किया जा 
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "“{name}” रिमोट ऐक्सेस की अनुमति नहीं देता।"
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "संस्करण {version}, {base} पर आधारित"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "{base} पर आधारित"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Системийн дуу хоолой"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Яриа үүсгэгч программ суулгаастай байхаа больсон."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Яриа үүсгэгч программ ямар ч дуу гаргасангүй."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Яриа үүсгэгч программ гэнэт зогслоо."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Дуу гаргах төхөөрөмж олдсонгүй."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "{other} дууны форматыг дэмждэггүй."
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "Яриа"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "{language} хэлний дуу хоолой алга."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Текстийг чангаар унших боломжгүй"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Уншиж байна"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Илүү удаан"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Илүү хурдан"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Чангаар уншихыг зогсоох"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Дуу хоолой суулгах…"

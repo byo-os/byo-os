@@ -1,0 +1,274 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "Компьютер нэмэх…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "Тушаал ажиллуулах…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "Компьютерийг хасах…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Компьютер"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "Аппуудыг шинэчлэх"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "Туслах программ суулгах…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "Холбосон төхөөрөмжийг терминалд ашиглах"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "Алсын аппууд"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "Компьютер нэмэх"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "Тушаал ажиллуулах"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "Хариу өгөхгүй байна"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Дахин холбогдож байна…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "Холболт тасарсан"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "Холбогдож чадсангүй"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "Алсын аппын үйлчилгээ ажиллахгүй байна"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "Компьютер алга"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "Компьютер нэмээд апп, файлыг нь SSH-ээр ашиглана уу."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "Апп алга"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "Зөвхөн BYO/OS-тэй ажилладаг аппуудыг харуулна."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "Холбосон төхөөрөмж"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} мс"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "Дахин холбогдох"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "Туслах программыг суулгаж байна…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "Энэ компьютерт туслах программ суулгаагүй байна"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "Энэ компьютерийн туслах программ өөр хувилбартай байна"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "Шинэчлэх…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "Тэнд байгаа аппуудыг жагсааж, холболт тасарсан үед ч ажиллуулсаар байдаг."
+
+#. A small program that runs on the other computer
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "Туслах программ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "Нээлттэй апп"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "Нээж байна…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "Холболт тасарлаа. Апп нөгөө компьютер дээр ажилласаар байна."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "Ажиллахаа больсон"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "Дахин нээх"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "Өөр {count} апп BYO/OS-тэй ажилладаггүй."
+msgstr[1] "Өөр {count} апп BYO/OS-тэй ажилладаггүй."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "Аппууд"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "Апп эхлүүлэгчээс хасах"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "Апп эхлүүлэгчид нэмэх"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "Заавал биш"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "Порт"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "Бусад хүний төхөөрөмж"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "Туслах программ суулгах"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "Энэ компьютертэй холболт алга."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "Энэ нь байхгүй болсон."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "Энэ зүйлийг нээх апп алга."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "Алсын аппын үйлчилгээ хариу өгөхгүй байна."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "Апп эхлүүлэгчийг өөрчилж чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "“{name}” компьютерт туслах программ суулгах боломжгүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "Энэ компьютерийг хасаж чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "Тушаалыг ажиллуулж чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "SSH тохиргоог өөрчилж чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "Салгаж чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "Жагсаалтыг шинэчилж чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "Файлуудыг харуулж чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "“{name}” компьютер дээр тушаал ажиллуулах"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "Тушаал нь BYO/OS-тэй ажилладаг апп байх ёстой. Холболт тасрахад энэ нь хаагдана."
+
+#. A button that starts a program
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "Ажиллуулах"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” гэснийг хасах уу?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "Үүний аппуудыг мөн энэ компьютерийн апп эхлүүлэгч болон Dock дээрээс хасна. Нөгөө компьютер дээр юу ч өөрчлөгдөхгүй."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "“{name}” компьютерт туслах программ суулгах уу?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper программыг тэр компьютерийн ~/.local/bin хавтаст хуулна. Энэ нь тэнд байгаа аппуудыг жагсааж, холболт тасарсан үед ч ажиллуулсаар байдаг. Хэрэв тэр системд зориулсан нь хараахан байхгүй бол эхлээд бүтээнэ."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "“ssh laptop” мэт тушаал аль ч терминалд ажилладаг болгохын тулд ~/.ssh/config файлд нэг мөр нэмнэ. Төхөөрөмж нь эндээс нэг удаа холбогдсоны дараа үүнд орно."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "Холбосон төхөөрөмжийг терминалд ашиглах уу?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "Зогсоож чадсангүй"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "Аппыг нээж чадсангүй"

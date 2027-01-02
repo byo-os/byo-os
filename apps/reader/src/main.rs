@@ -33,6 +33,7 @@ use byo::{Command, Prop};
 use byo_feeds::{Answer, Ask, Outline, address, markup};
 use byo_kit::alert::{self, Alert};
 use byo_kit::copied::Copied;
+use byo_kit::mirror::Writing;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has, number};
@@ -729,7 +730,17 @@ impl App {
             article.map(|a| article_blocks(a, self.full == Full::On, self.settings.is("images")));
         self.article
             .set(blocks.unwrap_or_default(), Some(paper::Spot::default()));
+        self.show_article_writing();
         self.is_dirty = true;
+    }
+
+    /// Feeds don't say how they are written, but their letters do for Mongolian.
+    fn show_article_writing(&mut self) {
+        let blocks = &self.article.paper.blocks;
+        let text: String = blocks.iter().take(5).map(|b| &*b.rich.text).collect();
+        let own = Writing::of_text(&text);
+        let writing = settings::writing(self.settings.get("writing"), own, "");
+        self.article.set_writing(writing);
     }
 
     fn mark(&mut self, key: &Key, is_read: bool) {
@@ -1507,6 +1518,10 @@ impl App {
                 self.books.iter_mut().for_each(|b| b.reading.restyle());
             }
             "layout" => self.show_layout(),
+            "writing" => {
+                self.show_article_writing();
+                self.show_layout();
+            }
             _ => {}
         }
     }

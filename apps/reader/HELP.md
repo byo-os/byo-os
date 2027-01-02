@@ -58,6 +58,8 @@ Bookmarks and highlights are at the side, below the menu that says *Contents*.
 
 Choose *Text Appearance* in the toolbar to change the size and colors, and whether books have pages or scroll. The font and line spacing are in Settings.
 
+Lines of a book can go from top to bottom, as in many books in Japanese, Chinese and Mongolian. Reader shows them like that if the book says so. To read any book or article in another way, choose *Horizontal* or one of both kinds of *Vertical* in the menu with the size of the text.
+
 To have text read aloud, choose *Speak Text* in the menu Article or Go.
 
 ## Go on reading from Control Center

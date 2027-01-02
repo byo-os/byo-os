@@ -1,0 +1,1624 @@
+# Sources that were read for this file:
+# - Microsoft Mongolian (Cyrillic) Localization Style Guide: https://aka.ms/mongolian-cyrillic-styleguide (menus, errors, plurals, pronouns, capitals)
+# - Android in Mongolian (Google): values-mn/strings.xml of frameworks/base, SystemUI, Settings, Contacts, Calendar, Email and PackageInstaller (github.com/aosp-mirror)
+# - Chromium and ChromeOS in Mongolian: *_strings_mn.xtb (github.com/chromium/chromium)
+# - Telegram for macOS in Mongolian: https://translations.telegram.org/mn/macos
+# - Nextcloud in Mongolian: l10n/mn.json of core and files (github.com/nextcloud/server)
+# - GNOME in Mongolian: po/mn.po of GTK and Nautilus. Old, and often not what people say now
+# - Unicode CLDR, locale mn: quotes, numbers, units, dates, lists, plurals
+# No Mongolian texts of macOS were found, so this follows what people see most in Mongolian: Android, Chrome and Telegram. Where these differ, it is the most usual one.
+
+language = "mn"
+name = "Монгол"
+
+[style]
+plural_forms = "nplurals=2; plural=(n != 1);"
+address = "“Та” with a capital only at the beginning of a sentence, “та” otherwise; never “чи”. Mostly leave it out, also “таны” and “танд” (English “your”): “Төхөөрөмжөө тохируулах”, with the ending -аа/-ээ/-оо/-өө for one's own things. Instructions in sentences end in “… уу/үү”: “Дахин оролдоно уу.”, “Файл сонгоно уу.”, never the bare stem (“сонго”) or “… хэрэгтэй” for a request."
+buttons = "Buttons, menu items, checkboxes and switches that do something are the verbal noun in -х, with the object before it: “Хадгалах”, “Нээх”, “Шинэ хавтас үүсгэх”, “Хогийн савыг хоослох”. Never “-на уу” or “-ъя” there. Not doing it is -хгүй: “Хадгалахгүй”."
+states = "Finished: -сан/-сэн/-сон/-сөн without “байна”: “Хадгалсан”, “Холбогдсон”, “Хуваалцсан”. In progress: -ж/-ч байна with “…” as in English: “Хадгалж байна…”, “Татаж байна…”, “Хүлээж байна…”. A state that lasts is an adjective: “Асаалттай”, “Унтраалттай”, “Идэвхтэй”, “Боломжгүй”."
+headings = "Titles of windows, pages, sections and columns are nouns without an ending: “Тохиргоо”, “Мэдэгдэл”, “Холбогдсон төхөөрөмж”. Mostly singular. Titles of sheets where one does something are the same as the button: “Шинэ хавтас үүсгэх”."
+questions = "Alerts ask with the verbal noun and уу/үү: “Энэ файлыг устгах уу?”, “Өөрчлөлтийг хадгалах уу?”, “Дахин эхлүүлэх үү?”. уу after words with а, о, у, я, ё; үү after words with э, ө, ү or only и. The particle is a word of its own. Don't write “… хүсэж байна уу?” or “… итгэлтэй байна уу?”, where the short question is enough. Don't ask negative questions. The text below: “Үүнийг буцаах боломжгүй.”"
+errors = "What failed, in the past: -ж/-ч чадсангүй: “Файлыг нээж чадсангүй.”, “Серверт холбогдож чадсангүй.”. What can't be done at all: “… боломжгүй.”. What isn't there: “… олдсонгүй.”, “… алга.”, “… байхгүй.”. Then the reason as a sentence of its own, or before it with “тул”: “Диск дүүрсэн тул файлыг хадгалж чадсангүй.”. Then what to do: “Дахин оролдоно уу.”. Don't translate “Sorry”, “Oops” and “please” word for word."
+capitals = "Sentence case everywhere, also for menus, buttons, titles and names of apps with several words: “Бүгдийг сонгох”, “Дэлгэцийг түгжих”. Languages, nationalities, months and weekdays are lowercase within a sentence: “монгол хэл”, “даваа гараг”. Lowercase after a colon."
+quotes = "“ ”, with ‘ ’ inside, as in CLDR. Not « » (also seen in print), nor straight ones, except in code. Names of files, folders and things people have named, and of buttons and menus in sentences, are in quotes: “Засах” цэс."
+punctuation = "… as one character, without a space before it. A period after full sentences, none after labels, buttons and titles. Not the English dash “—” between sentences: use a new sentence, a comma, a colon or parentheses (“ — ” only stands between a subject and what it is). “–” without spaces for ranges: 3–5. Write “ба”, “болон” or a comma for “&”, and “эсвэл” for “or”. No comma before “ба”, “болон”, “эсвэл”. Menus that follow each other: Тохиргоо > Дэлгэц, as in English."
+letters = "Always the Mongolian letters Ө ө (U+04E8, U+04E9) and Ү ү (U+04AE, U+04AF), never Є, Ї, V, Y, Θ or О/У instead. No Latin lookalikes (a, c, e, o, p, x, y) within Mongolian words: “ОК” and “МБ” are Cyrillic. Names and standards stay Latin: BYO/OS, Dock, Wi-Fi, Bluetooth, USB, PDF, IP, API, GitHub, and keys on the keyboard (Enter, Tab, Space)."
+numbers = "1,234.5 (comma for thousands, a period for decimals); 50% without a space; 12 МБ with a space (байт, кБ, МБ, ГБ, ТБ); 5 мин, 20 сек, 3 км, 21°C; 24-hour clock 18:30; dates 2027 оны 1-р сарын 1, short 2027.01.01. Ordinal numbers: 3-р. Duration in days is “хоног”, a date is “өдөр”. “{n} years” is “{n} жил”."
+plurals = "No plural ending after a number or after “олон”, “бүх”, “зарим”, “хэдэн”: “1 файл”, “5 файл”, “Бүх файл”. So both forms are the same, and the case goes on the noun: “{count} файлыг устгах уу?”. Without a number, the singular is mostly enough, too: “Сонгосон зүйл”; -ууд/-үүд (хүмүүс, найзууд) only where several is the point. Counting words: зүйл (items), ширхэг (pieces), хүн (people), удаа (times). If the English text for one has no number, write “нэг” only if it matters."
+inserted = "THE MOST IMPORTANT TRAP: never put an ending on a placeholder, not even with a hyphen (not “{name}-г”, “{name}-ийн”, “{name} руу”), as the vowels of endings and also руу/рүү/лүү, уу/үү depend on the word. 1. Put a noun after it that takes the ending: “{name}” файлыг нээх, “{name}” хавтас руу зөөх, {app} аппаас гарах, {device} төхөөрөмж рүү илгээх, {device} төхөөрөмжөөс, {network} сүлжээнд холбогдох, {person} гэдэг хүнтэй хуваалцах. 2. If it isn't known what it is, “{name}” нэртэй зүйлийг or “{name}” гэснийг. 3. Or put it at the end after a colon: “Илгээгч: {person}”, “Байршил: {path}”, “Нээж чадсангүй: {name}”. 4. As the subject it needs no ending: “{person} файл илгээлээ”, “{app} хариу өгөхгүй байна”. 5. Words that follow without an ending are fine: {name} нэртэй, {time} цагт, {person} болон {other}, {date} хүртэл, {count} хоногийн өмнө. After a number, the ending is on the noun: “{total} файлаас {done}” for “{done} of {total} files”. If a question ends in a placeholder, turn it around so that it ends in a verb. Keep the placeholders exactly as they are; their order may change."
+carriers = "Nouns with their endings (object; from; to): файлыг, файлаас, файл руу. хавтсыг, хавтаснаас, хавтас руу. аппыг, аппаас, апп руу. төхөөрөмжийг, төхөөрөмжөөс, төхөөрөмж рүү. компьютерийг, компьютерээс, компьютер лүү. серверийг, серверээс, сервер лүү. дискийг, дискээс, диск рүү. сүлжээг, сүлжээнээс, сүлжээнд. дэлгэцийг, дэлгэцээс, дэлгэц рүү. цонхыг, цонхноос, цонх руу. зүйлийг, зүйлээс, зүйл рүү. жагсаалтыг, жагсаалтаас, жагсаалт руу. бүртгэлийг, бүртгэлээс, бүртгэл рүү. мессежийг, имэйлийг, зургийг, видеог, тэмдэглэлийг, түлхүүрийг, нууц үгийг."
+endings = "Endings follow the vowels of the word: а, о, у, я, ё are back (-аар, -аас, -ыг, -ын, руу), э, ө, ү are front (-ээр, -ээс, -ийг, -ийн, рүү), и alone is front. руу/рүү becomes луу/лүү after р. Fixed Latin names and abbreviations get a hyphen and the ending as they are spoken: “Wi-Fi-д холбогдох”, “USB-ээр”, “PDF-ийг”; a noun after them is better: “Wi-Fi сүлжээнд”, “PDF файлыг”."
+pairs = "English words that are noun, verb and state need different ones. Archive: архив (noun), архивлах (verb), архивласан (state). Record: бичлэг хийх (verb; sound: дуу бичих), бичлэг (noun), бичиж байна. Link: холбоос (address), холбох (devices), холбосон. Connect: холбогдох (to a network or server), холбох (something else to this). Backup: нөөцлөлт (noun), нөөцлөх (verb), нөөцөлсөн. Search: хайлт (noun), хайх (verb and field). Share: хуваалцах, хуваалцсан; the noun is хуваалцалт. Open: нээх (verb), нээлттэй (state). Lock: түгжих (verb), түгжээ (noun), түгжээтэй (state); Unlock: түгжээг тайлах. Display: дэлгэц (noun), харуулах (verb). Repeat: давтах (verb), давталт (noun). Update: шинэчлэлт, шинэчлэх, шинэчилсэн. Download: татах, таталт, татсан. Copy: хуулах (verb), хуулбар (noun), хуулсан. Translate: орчуулах, орчуулга. Filter: шүүх (verb), шүүлтүүр (noun). Print: хэвлэх. Play: тоглуулах; a game: тоглох. Turn on/off: асаах/унтраах; on/off: асаалттай/унтраалттай. Delete устгах, Remove хасах, Erase and Clear арилгах. Cancel цуцлах, Undo буцаах, Back буцах. Try Again: дахин оролдох. Retry, Repeat and Redo aren't the same."
+loanwords = "Loanwords that everyone uses are fine: файл, апп, сервер, видео, таб, фонт, веб, имэйл, спам, диск, драйв, порт, модель, терминал, лог, скан. Mongolian words where they are usual: хавтас (not фолдер), цонх, товч, цэс, дүрс, нууц үг, тохиргоо, хөтөч, хэвлэгч, хулгана, гар, сүлжээ, төхөөрөмж, холбоос, бүртгэл (not акаунт), татах, суулгах. Spell веб, интернэт, имэйл, программ, онлайн, офлайн, формат."
+gender = "Mongolian has no grammatical gender; “тэр” covers he, she and they, mostly left out."
+mistakes = "English word order (the verb is last, and what says more about a noun comes before it); an ending on a placeholder; a plural after a number; “нэг” for every “a”; “таны” for every “your”; passive sentences where “-сан” is enough; Title Case; О or У instead of Ө or Ү; Russian words where there is a usual Mongolian one; word for word translations of figures of speech."
+
+[[term]]
+en = "File"
+to = "Файл"
+note = "object: файлыг"
+
+[[term]]
+en = "Edit"
+to = "Засах"
+avoid = ["Засварлах", "Боловсруулах"]
+note = "menu and verb; the noun is “засвар”"
+
+[[term]]
+en = "View"
+to = "Харагдац"
+note = "menu; the verb is “Харах”, not for a command that shows something (“Харуулах”)"
+
+[[term]]
+en = "Window"
+to = "Цонх"
+note = "object: цонхыг"
+
+[[term]]
+en = "Help"
+to = "Тусламж"
+
+[[term]]
+en = "Go"
+to = "Очих"
+note = "menu; “Go to …”: “… руу очих”"
+
+[[term]]
+en = "Folder"
+to = "Хавтас"
+avoid = ["Фолдер", "Каталог"]
+note = "object: хавтсыг, in: хавтаст"
+
+[[term]]
+en = "Document"
+to = "Документ"
+avoid = ["Бичиг баримт"]
+note = "“баримт бичиг” is one on paper"
+
+[[term]]
+en = "Desktop"
+to = "Ажлын талбар"
+avoid = ["Дэлгэц", "Десктоп"]
+note = "desktop computer: “суурин компьютер”"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "Latin, without an ending: “Dock дээр”"
+
+[[term]]
+en = "Taskbar"
+to = "Даалгаврын мөр"
+avoid = ["Таскбар"]
+
+[[term]]
+en = "Menu"
+to = "Цэс"
+avoid = ["Меню"]
+note = "object: цэсийг"
+
+[[term]]
+en = "Menu bar"
+to = "Цэсний мөр"
+
+[[term]]
+en = "Toolbar"
+to = "Хэрэгслийн мөр"
+avoid = ["Багаж самбар"]
+
+[[term]]
+en = "Sidebar"
+to = "Хажуугийн самбар"
+
+[[term]]
+en = "Tab"
+to = "Таб"
+note = "in: табд; the key is “Tab”"
+
+[[term]]
+en = "Button"
+to = "Товч"
+avoid = ["Товчлуур"]
+note = "object: товчийг; “товчлуур” is a key of the keyboard"
+
+[[term]]
+en = "Checkbox"
+to = "Чагтлах нүд"
+
+[[term]]
+en = "Slider"
+to = "Гулсуулагч"
+
+[[term]]
+en = "Field"
+to = "Талбар"
+
+[[term]]
+en = "Dialog"
+to = "Харилцах цонх"
+avoid = ["Диалог"]
+
+[[term]]
+en = "Notification"
+to = "Мэдэгдэл"
+
+[[term]]
+en = "Alert"
+to = "Сэрэмжлүүлэг"
+note = "warning: “Анхааруулга”"
+
+[[term]]
+en = "Shortcut"
+to = "Товчлол"
+note = "in full: “гарын товчлол”"
+
+[[term]]
+en = "Setting"
+to = "Тохиргоо"
+
+[[term]]
+en = "Settings"
+to = "Тохиргоо"
+avoid = ["Тохиргоонууд"]
+note = "the app, too; no plural"
+
+[[term]]
+en = "Defaults"
+to = "Өгөгдмөл тохиргоо"
+avoid = ["Анхдагч"]
+note = "Restore Defaults: “Өгөгдмөл тохиргоог сэргээх”; before a noun: “өгөгдмөл”"
+
+[[term]]
+en = "Preferences"
+to = "Тохиргоо"
+note = "same as “Settings”"
+
+[[term]]
+en = "Appearance"
+to = "Харагдах байдал"
+avoid = ["Гадаад төрх"]
+
+[[term]]
+en = "Theme"
+to = "Загвар"
+note = "dark theme: “бараан загвар”; also “Template”, which is “Бэлэн загвар”"
+
+[[term]]
+en = "Accent color"
+to = "Тодруулах өнгө"
+
+[[term]]
+en = "Wallpaper"
+to = "Дэвсгэр зураг"
+avoid = ["Дэлгэцийн зураг"]
+note = "“дэлгэцийн зураг” is taken for a screenshot"
+
+[[term]]
+en = "Icon"
+to = "Дүрс"
+avoid = ["Икон"]
+note = "in full: “дүрс тэмдэг”"
+
+[[term]]
+en = "Font"
+to = "Фонт"
+
+[[term]]
+en = "Typeface"
+to = "Үсгийн хэв"
+
+[[term]]
+en = "Bold"
+to = "Тод"
+
+[[term]]
+en = "Italic"
+to = "Налуу"
+
+[[term]]
+en = "Underline"
+to = "Доогуур зураас"
+
+[[term]]
+en = "Clipboard"
+to = "Түр санах ой"
+avoid = ["Санах ой", "Клипборд"]
+note = "“санах ой” alone is the memory"
+
+[[term]]
+en = "Cut"
+to = "Хайчлах"
+avoid = ["Огтлох"]
+note = "also “Таслах” in Android"
+
+[[term]]
+en = "Copy"
+to = "Хуулах"
+note = "noun: “Хуулбар”"
+
+[[term]]
+en = "Paste"
+to = "Буулгах"
+avoid = ["Оруулах"]
+note = "“оруулах” is to insert or enter"
+
+[[term]]
+en = "Undo"
+to = "Буцаах"
+avoid = ["Болих"]
+note = "with an action: “{action} үйлдлийг буцаах”; Back is “Буцах”"
+
+[[term]]
+en = "Redo"
+to = "Дахин хийх"
+
+[[term]]
+en = "Select"
+to = "Сонгох"
+note = "also “Choose”"
+
+[[term]]
+en = "Select All"
+to = "Бүгдийг сонгох"
+
+[[term]]
+en = "Find"
+to = "Хайх"
+avoid = ["Олох"]
+note = "found: “олдсон”"
+
+[[term]]
+en = "Replace"
+to = "Орлуулах"
+avoid = ["Солих"]
+note = "“солих” is to change or swap"
+
+[[term]]
+en = "Search"
+to = "Хайлт"
+note = "noun; the verb, and what is in an empty field: “Хайх”"
+
+[[term]]
+en = "Filter"
+to = "Шүүлтүүр"
+note = "verb: “Шүүх”"
+
+[[term]]
+en = "Sort"
+to = "Эрэмбэлэх"
+note = "“Sort by”: “Эрэмбэлэх”, then “Нэрээр”, “Огноогоор”, “Хэмжээгээр”"
+
+[[term]]
+en = "Delete"
+to = "Устгах"
+
+[[term]]
+en = "Remove"
+to = "Хасах"
+avoid = ["Устгах"]
+note = "from a list, not from the disk"
+
+[[term]]
+en = "Move to Trash"
+to = "Хогийн саванд хийх"
+
+[[term]]
+en = "Trash"
+to = "Хогийн сав"
+note = "the place; object: хогийн савыг, from: хогийн савнаас"
+
+[[term]]
+en = "Empty Trash"
+to = "Хогийн савыг хоослох"
+
+[[term]]
+en = "Restore"
+to = "Сэргээх"
+
+[[term]]
+en = "Rename"
+to = "Нэр өөрчлөх"
+avoid = ["Нэр солих"]
+note = "with an object: “{name}” файлын нэрийг өөрчлөх"
+
+[[term]]
+en = "Duplicate"
+to = "Хувилах"
+note = "to copy in the same place; duplicates: “давхардсан”"
+
+[[term]]
+en = "New"
+to = "Шинэ"
+note = "before a noun: “Шинэ цонх”"
+
+[[term]]
+en = "Open"
+to = "Нээх"
+note = "state: “Нээлттэй”"
+
+[[term]]
+en = "Open With"
+to = "Өөр аппаар нээх"
+avoid = ["Дараахаар нээх"]
+note = "before the name of an app: “{app} аппаар нээх”"
+
+[[term]]
+en = "Close"
+to = "Хаах"
+
+[[term]]
+en = "Save"
+to = "Хадгалах"
+
+[[term]]
+en = "Save As…"
+to = "Өөр нэрээр хадгалах…"
+avoid = ["Өөрөөр хадгалах"]
+
+[[term]]
+en = "Don't Save"
+to = "Хадгалахгүй"
+
+[[term]]
+en = "Cancel"
+to = "Цуцлах"
+avoid = ["Болих", "Болиулах"]
+
+[[term]]
+en = "OK"
+to = "ОК"
+note = "Cyrillic letters"
+
+[[term]]
+en = "Done"
+to = "Болсон"
+avoid = ["Дууссан"]
+note = "button; a state that is finished: “Дууссан”"
+
+[[term]]
+en = "Apply"
+to = "Хэрэгжүүлэх"
+avoid = ["Хэрэглэх"]
+note = "“хэрэглэх” is to use"
+
+[[term]]
+en = "Add"
+to = "Нэмэх"
+
+[[term]]
+en = "Create"
+to = "Үүсгэх"
+
+[[term]]
+en = "Continue"
+to = "Үргэлжлүүлэх"
+
+[[term]]
+en = "Skip"
+to = "Алгасах"
+
+[[term]]
+en = "Back"
+to = "Буцах"
+avoid = ["Буцаах"]
+note = "“буцаах” is Undo"
+
+[[term]]
+en = "Next"
+to = "Дараах"
+avoid = ["Цааш"]
+note = "button; before a noun: “Дараагийн хуудас”"
+
+[[term]]
+en = "Previous"
+to = "Өмнөх"
+note = "“Өмнөх хуудас”"
+
+[[term]]
+en = "Quit"
+to = "Гарах"
+note = "“Quit {app}”: “{app} аппаас гарах”"
+
+[[term]]
+en = "Force Quit"
+to = "Хүчээр хаах"
+avoid = ["Албадан гаргах"]
+
+[[term]]
+en = "Restart"
+to = "Дахин эхлүүлэх"
+avoid = ["Ахин эхлүүлэх"]
+
+[[term]]
+en = "Shut Down"
+to = "Унтраах"
+note = "also “Turn Off”; where unclear: “Компьютерийг унтраах”"
+
+[[term]]
+en = "Sleep"
+to = "Нойрсуулах"
+avoid = ["Унтуулах"]
+note = "too close to “Унтраах” otherwise; noun: “нойр”, “Нойрноос сэрэх”"
+
+[[term]]
+en = "Lock Screen"
+to = "Дэлгэцийг түгжих"
+note = "the command; noun: “Түгжээтэй дэлгэц”"
+
+[[term]]
+en = "Log In"
+to = "Нэвтрэх"
+
+[[term]]
+en = "Log Out"
+to = "Системээс гарах"
+note = "of an account: “Бүртгэлээс гарах”; Quit is “Гарах”"
+
+[[term]]
+en = "User"
+to = "Хэрэглэгч"
+
+[[term]]
+en = "Account"
+to = "Бүртгэл"
+avoid = ["Акаунт", "Данс"]
+note = "“данс” is one at a bank"
+
+[[term]]
+en = "Administrator"
+to = "Админ"
+avoid = ["Администратор"]
+
+[[term]]
+en = "Guest"
+to = "Зочин"
+
+[[term]]
+en = "Password"
+to = "Нууц үг"
+avoid = ["Пасворд"]
+note = "object: нууц үгийг"
+
+[[term]]
+en = "Passkey"
+to = "Нэвтрэх түлхүүр"
+
+[[term]]
+en = "Username"
+to = "Хэрэглэгчийн нэр"
+
+[[term]]
+en = "Email"
+to = "Имэйл"
+avoid = ["И-мэйл", "Э-шуудан", "Цахим шуудан"]
+note = "the app and the medium: “Шуудан”"
+
+[[term]]
+en = "Email address"
+to = "Имэйл хаяг"
+
+[[term]]
+en = "Mailbox"
+to = "Шуудангийн хайрцаг"
+
+[[term]]
+en = "Inbox"
+to = "Ирсэн имэйл"
+avoid = ["Ирсэн мэйл"]
+note = "from: “Ирсэн имэйл хавтаснаас”"
+
+[[term]]
+en = "Drafts"
+to = "Ноорог"
+avoid = ["Нооргууд"]
+
+[[term]]
+en = "Sent"
+to = "Илгээсэн"
+note = "mailbox and state"
+
+[[term]]
+en = "Junk"
+to = "Спам"
+avoid = ["Жанк"]
+note = "unwanted mail"
+
+[[term]]
+en = "Attachment"
+to = "Хавсралт"
+note = "verb: “Хавсаргах”"
+
+[[term]]
+en = "Reply"
+to = "Хариулах"
+avoid = ["Хариу бичих"]
+note = "noun: “Хариулт”"
+
+[[term]]
+en = "Forward"
+to = "Дамжуулах"
+avoid = ["Урагш"]
+note = "mail; to go forward: “Урагш”"
+
+[[term]]
+en = "Message"
+to = "Мессеж"
+avoid = ["Мэссэж"]
+note = "“зурвас” in Telegram; a mail is “имэйл”"
+
+[[term]]
+en = "Chat"
+to = "Чат"
+
+[[term]]
+en = "Contact"
+to = "Харилцагч"
+note = "the app: “Харилцагчид”"
+
+[[term]]
+en = "Group"
+to = "Бүлэг"
+note = "object: бүлгийг"
+
+[[term]]
+en = "Invite"
+to = "Урих"
+note = "noun: “Урилга”"
+
+[[term]]
+en = "Share"
+to = "Хуваалцах"
+avoid = ["Түгээх"]
+note = "noun: “Хуваалцалт”"
+
+[[term]]
+en = "Shared"
+to = "Хуваалцсан"
+note = "“with me”: “Надтай хуваалцсан”"
+
+[[term]]
+en = "Link"
+to = "Холбоос"
+avoid = ["Линк"]
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Холбох"
+note = "verb: devices; state: “Холбосон”"
+
+[[term]]
+en = "Device"
+to = "Төхөөрөмж"
+
+[[term]]
+en = "Computer"
+to = "Компьютер"
+avoid = ["Тооцоолуур"]
+note = "object: компьютерийг"
+
+[[term]]
+en = "Phone"
+to = "Утас"
+note = "object: утсыг"
+
+[[term]]
+en = "Tablet"
+to = "Таблет"
+
+[[term]]
+en = "Display"
+to = "Дэлгэц"
+note = "the hardware; a separate one: “Монитор”; the verb is “Харуулах”"
+
+[[term]]
+en = "Screen"
+to = "Дэлгэц"
+
+[[term]]
+en = "Resolution"
+to = "Нягтрал"
+
+[[term]]
+en = "Brightness"
+to = "Гэрэлтүүлэг"
+avoid = ["Тодрол"]
+
+[[term]]
+en = "Battery"
+to = "Батарей"
+avoid = ["Зай"]
+
+[[term]]
+en = "Charging"
+to = "Цэнэглэж байна"
+note = "state; noun: “Цэнэглэлт”"
+
+[[term]]
+en = "Power"
+to = "Тэжээл"
+avoid = ["Эрчим хүч"]
+note = "power button: “Асаах/унтраах товч”"
+
+[[term]]
+en = "Network"
+to = "Сүлжээ"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+note = "“Wi-Fi сүлжээнд”"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+avoid = ["Блютүүт"]
+
+[[term]]
+en = "Connect"
+to = "Холбогдох"
+note = "to a network, server or device; something else to this: “Холбох”"
+
+[[term]]
+en = "Disconnect"
+to = "Салгах"
+note = "by itself: “Салах”, state: “Салсан”"
+
+[[term]]
+en = "Connected"
+to = "Холбогдсон"
+
+[[term]]
+en = "Offline"
+to = "Офлайн"
+note = "“Online” is “Онлайн”"
+
+[[term]]
+en = "Airplane mode"
+to = "Нислэгийн горим"
+avoid = ["Онгоцны горим"]
+
+[[term]]
+en = "Hotspot"
+to = "Сүлжээний цэг"
+avoid = ["Хотспот"]
+
+[[term]]
+en = "Router"
+to = "Чиглүүлэгч"
+avoid = ["Рутер"]
+
+[[term]]
+en = "Server"
+to = "Сервер"
+
+[[term]]
+en = "Address"
+to = "Хаяг"
+
+[[term]]
+en = "Port"
+to = "Порт"
+note = "in a network"
+
+[[term]]
+en = "Proxy"
+to = "Прокси"
+
+[[term]]
+en = "Firewall"
+to = "Галт хана"
+
+[[term]]
+en = "Permission"
+to = "Зөвшөөрөл"
+avoid = ["Эрх"]
+note = "object: зөвшөөрлийг"
+
+[[term]]
+en = "Allow"
+to = "Зөвшөөрөх"
+
+[[term]]
+en = "Don't Allow"
+to = "Зөвшөөрөхгүй"
+avoid = ["Татгалзах"]
+note = "“Deny” and “Decline”: “Татгалзах”"
+
+[[term]]
+en = "Allow Once"
+to = "Нэг удаа зөвшөөрөх"
+
+[[term]]
+en = "Block"
+to = "Блоклох"
+avoid = ["Хориглох"]
+note = "verb; state: “Блоклосон”"
+
+[[term]]
+en = "Privacy"
+to = "Нууцлал"
+
+[[term]]
+en = "Security"
+to = "Аюулгүй байдал"
+
+[[term]]
+en = "Encryption"
+to = "Шифрлэлт"
+note = "verb: “Шифрлэх”"
+
+[[term]]
+en = "Encrypted"
+to = "Шифрлэсэн"
+
+[[term]]
+en = "Certificate"
+to = "Сертификат"
+avoid = ["Гэрчилгээ"]
+
+[[term]]
+en = "Key"
+to = "Түлхүүр"
+note = "cryptography; of the keyboard: “товчлуур”"
+
+[[term]]
+en = "Fingerprint"
+to = "Хурууны хээ"
+
+[[term]]
+en = "Update"
+to = "Шинэчлэлт"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Шинэчлэх"
+note = "verb; state: “Шинэчилсэн”"
+
+[[term]]
+en = "Install"
+to = "Суулгах"
+note = "state: “Суулгасан”"
+
+[[term]]
+en = "Uninstall"
+to = "Устгах"
+note = "with the object, so that it is clear what: “{app} аппыг устгах”"
+
+[[term]]
+en = "Version"
+to = "Хувилбар"
+
+[[term]]
+en = "Download"
+to = "Таталт"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "Татах"
+avoid = ["Татаж авах"]
+note = "verb; state: “Татсан”"
+
+[[term]]
+en = "Upload"
+to = "Байршуулах"
+avoid = ["Илгээх"]
+
+[[term]]
+en = "Downloads"
+to = "Татсан файлууд"
+avoid = ["Таталтууд"]
+note = "the folder"
+
+[[term]]
+en = "Sync"
+to = "Синк хийх"
+avoid = ["Синхрончлох"]
+note = "noun: “Синк”"
+
+[[term]]
+en = "Backup"
+to = "Нөөцлөлт"
+avoid = ["Нөөшлөлт"]
+note = "the files themselves: “нөөц хуулбар”"
+
+[[term]]
+en = "Back Up"
+to = "Нөөцлөх"
+avoid = ["Нөөшлөх"]
+
+[[term]]
+en = "Disk"
+to = "Диск"
+
+[[term]]
+en = "Drive"
+to = "Драйв"
+avoid = ["Хөтлөгч"]
+note = "USB; “драйвер” is a driver"
+
+[[term]]
+en = "Volume"
+to = "Боть"
+avoid = ["Эзлэхүүн"]
+note = "on a disk; where unclear: “дискийн боть”"
+
+[[term]]
+en = "Volume"
+to = "Дууны түвшин"
+avoid = ["Дууны хэмжээ"]
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Хуваалт"
+note = "in full: “дискийн хуваалт”; verb: “Хуваах”"
+
+[[term]]
+en = "Format"
+to = "Форматлах"
+note = "verb: a disk; noun, such as of a file: “формат”"
+
+[[term]]
+en = "Erase"
+to = "Арилгах"
+avoid = ["Устгах"]
+note = "also “Clear”"
+
+[[term]]
+en = "Mount"
+to = "Залгах"
+avoid = ["Холбох"]
+
+[[term]]
+en = "Eject"
+to = "Гаргах"
+avoid = ["Салгах"]
+
+[[term]]
+en = "Storage"
+to = "Хадгалах сан"
+note = "free space: “сул зай”"
+
+[[term]]
+en = "Memory"
+to = "Санах ой"
+note = "object: санах ойг"
+
+[[term]]
+en = "Processor"
+to = "Процессор"
+
+[[term]]
+en = "Graphics"
+to = "График"
+
+[[term]]
+en = "Process"
+to = "Процесс"
+avoid = ["Явц"]
+
+[[term]]
+en = "Task"
+to = "Даалгавар"
+note = "one that runs in the background: “Ажил”"
+
+[[term]]
+en = "App"
+to = "Апп"
+avoid = ["Аппликейшн"]
+note = "object: аппыг; plural: “Аппууд”"
+
+[[term]]
+en = "Application"
+to = "Программ"
+avoid = ["Аппликейшн", "Програм"]
+note = "nearly always “апп” is better, as for “App”"
+
+[[term]]
+en = "Service"
+to = "Үйлчилгээ"
+avoid = ["Сервис"]
+
+[[term]]
+en = "Component"
+to = "Бүрэлдэхүүн хэсэг"
+avoid = ["Компонент"]
+
+[[term]]
+en = "Extension"
+to = "Өргөтгөл"
+note = "also of a file name"
+
+[[term]]
+en = "Browser"
+to = "Хөтөч"
+avoid = ["Броузер"]
+note = "object: хөтчийг"
+
+[[term]]
+en = "Website"
+to = "Вебсайт"
+avoid = ["Вэбсайт", "Цахим хуудас"]
+
+[[term]]
+en = "Web page"
+to = "Веб хуудас"
+avoid = ["Вэб хуудас"]
+
+[[term]]
+en = "Bookmark"
+to = "Хавчуурга"
+
+[[term]]
+en = "History"
+to = "Түүх"
+
+[[term]]
+en = "Private window"
+to = "Нууцлалтай цонх"
+avoid = ["Хувийн цонх"]
+note = "as in Chrome"
+
+[[term]]
+en = "Cookie"
+to = "Күүки"
+
+[[term]]
+en = "Reload"
+to = "Дахин ачаалах"
+avoid = ["Сэргээх"]
+note = "a page"
+
+[[term]]
+en = "Home page"
+to = "Нүүр хуудас"
+
+[[term]]
+en = "Address bar"
+to = "Хаягийн мөр"
+
+[[term]]
+en = "Terminal"
+to = "Терминал"
+
+[[term]]
+en = "Command"
+to = "Тушаал"
+avoid = ["Команд"]
+note = "command line: “тушаалын мөр”"
+
+[[term]]
+en = "Console"
+to = "Консол"
+
+[[term]]
+en = "Log"
+to = "Лог"
+avoid = ["Бүртгэл"]
+note = "noun; “бүртгэл” is an account"
+
+[[term]]
+en = "Error"
+to = "Алдаа"
+
+[[term]]
+en = "Warning"
+to = "Анхааруулга"
+avoid = ["Сануулга"]
+
+[[term]]
+en = "Crash"
+to = "Гэмтэл"
+avoid = ["Сүйрэл"]
+note = "“{app} crashed”: “{app} гэнэт зогслоо”"
+
+[[term]]
+en = "Report"
+to = "Тайлан"
+note = "verb: “Мэдэгдэх”; of a crash: “гэмтлийн тайлан”"
+
+[[term]]
+en = "Feedback"
+to = "Санал хүсэлт"
+
+[[term]]
+en = "License"
+to = "Лиценз"
+
+[[term]]
+en = "Source code"
+to = "Эх код"
+
+[[term]]
+en = "Repository"
+to = "Репозитори"
+avoid = ["Агуулах"]
+
+[[term]]
+en = "Branch"
+to = "Салбар"
+avoid = ["Мөчир"]
+note = "version control"
+
+[[term]]
+en = "Commit"
+to = "Коммит"
+note = "version control; verb: “Коммит хийх”"
+
+[[term]]
+en = "Merge"
+to = "Нэгтгэх"
+note = "noun: “Нэгтгэл”"
+
+[[term]]
+en = "Conflict"
+to = "Зөрчил"
+note = "object: зөрчлийг"
+
+[[term]]
+en = "Container"
+to = "Контейнер"
+avoid = ["Сав"]
+
+[[term]]
+en = "Virtual machine"
+to = "Виртуал машин"
+
+[[term]]
+en = "Image"
+to = "Имиж"
+avoid = ["Зураг"]
+note = "of a container or disk: “дискийн имиж”"
+
+[[term]]
+en = "Snapshot"
+to = "Агшны хуулбар"
+avoid = ["Агшин зураг"]
+note = "of a state, not a picture"
+
+[[term]]
+en = "Photo"
+to = "Зураг"
+note = "where pictures that aren't photos are meant, too: “Гэрэл зураг”"
+
+[[term]]
+en = "Picture"
+to = "Зураг"
+note = "object: зургийг"
+
+[[term]]
+en = "Image"
+to = "Зураг"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Видео"
+avoid = ["Бичлэг"]
+note = "object: видеог"
+
+[[term]]
+en = "Album"
+to = "Цомог"
+avoid = ["Альбом"]
+note = "object: цомгийг"
+
+[[term]]
+en = "Camera"
+to = "Камер"
+
+[[term]]
+en = "Microphone"
+to = "Микрофон"
+
+[[term]]
+en = "Screenshot"
+to = "Дэлгэцийн агшин"
+avoid = ["Дэлгэцийн зураг"]
+note = "take one: “Дэлгэцийн агшин авах”"
+
+[[term]]
+en = "Screen recording"
+to = "Дэлгэцийн бичлэг"
+
+[[term]]
+en = "Record"
+to = "Бичлэг хийх"
+avoid = ["Бичих"]
+note = "verb; “бичих” alone is to write; for sound only: “Дуу бичих”"
+
+[[term]]
+en = "Recording"
+to = "Бичлэг"
+note = "noun; in progress: “Бичиж байна”"
+
+[[term]]
+en = "Crop"
+to = "Тайрах"
+avoid = ["Огтлох"]
+
+[[term]]
+en = "Rotate"
+to = "Эргүүлэх"
+
+[[term]]
+en = "Flip"
+to = "Толин эргүүлэх"
+note = "horizontally: “Хэвтээ толин эргүүлэх”"
+
+[[term]]
+en = "Zoom In"
+to = "Томруулах"
+avoid = ["Ойртуулах"]
+
+[[term]]
+en = "Zoom Out"
+to = "Жижигрүүлэх"
+avoid = ["Холдуулах"]
+
+[[term]]
+en = "Full Screen"
+to = "Бүтэн дэлгэц"
+note = "leave it: “Бүтэн дэлгэцээс гарах”"
+
+[[term]]
+en = "Play"
+to = "Тоглуулах"
+note = "media; a game: “Тоглох”"
+
+[[term]]
+en = "Pause"
+to = "Түр зогсоох"
+avoid = ["Завсарлах"]
+note = "state: “Түр зогссон”"
+
+[[term]]
+en = "Stop"
+to = "Зогсоох"
+
+[[term]]
+en = "Mute"
+to = "Дууг хаах"
+avoid = ["Дуугүй болгох"]
+note = "again on: “Дууг нээх”"
+
+[[term]]
+en = "Playlist"
+to = "Тоглуулах жагсаалт"
+
+[[term]]
+en = "Episode"
+to = "Анги"
+note = "of a podcast, too: “3-р анги”"
+
+[[term]]
+en = "Podcast"
+to = "Подкаст"
+
+[[term]]
+en = "Audiobook"
+to = "Аудио ном"
+avoid = ["Дуут ном"]
+
+[[term]]
+en = "Chapter"
+to = "Бүлэг"
+note = "also “Group”; where both occur: “номын бүлэг”"
+
+[[term]]
+en = "Feed"
+to = "Мэдээний урсгал"
+avoid = ["Фийд"]
+note = "RSS; where clear: “Урсгал”"
+
+[[term]]
+en = "Article"
+to = "Нийтлэл"
+avoid = ["Өгүүлэл"]
+
+[[term]]
+en = "Book"
+to = "Ном"
+
+[[term]]
+en = "Dictionary"
+to = "Толь бичиг"
+
+[[term]]
+en = "Translation"
+to = "Орчуулга"
+note = "verb: “Орчуулах”"
+
+[[term]]
+en = "Calendar"
+to = "Календарь"
+avoid = ["Хуанли"]
+note = "object: календарийг"
+
+[[term]]
+en = "Event"
+to = "Арга хэмжээ"
+note = "in a calendar; of a program: “Үйл явдал”"
+
+[[term]]
+en = "Reminder"
+to = "Сануулга"
+avoid = ["Сануулагч"]
+note = "verb: “Сануулах”"
+
+[[term]]
+en = "Due date"
+to = "Дуусах хугацаа"
+avoid = ["Эцсийн хугацаа"]
+note = "overdue: “Хугацаа хэтэрсэн”"
+
+[[term]]
+en = "List"
+to = "Жагсаалт"
+
+[[term]]
+en = "Note"
+to = "Тэмдэглэл"
+avoid = ["Нот"]
+note = "the app “Notes”: “Тэмдэглэл”"
+
+[[term]]
+en = "Spreadsheet"
+to = "Цахим хүснэгт"
+
+[[term]]
+en = "Table"
+to = "Хүснэгт"
+
+[[term]]
+en = "Row"
+to = "Мөр"
+
+[[term]]
+en = "Column"
+to = "Багана"
+note = "object: баганыг"
+
+[[term]]
+en = "Cell"
+to = "Нүд"
+note = "object: нүдийг"
+
+[[term]]
+en = "Page"
+to = "Хуудас"
+note = "object: хуудсыг"
+
+[[term]]
+en = "Print"
+to = "Хэвлэх"
+
+[[term]]
+en = "Printer"
+to = "Хэвлэгч"
+avoid = ["Принтер"]
+
+[[term]]
+en = "Scanner"
+to = "Сканер"
+note = "verb: “Скан хийх”"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+note = "“PDF файлыг”"
+
+[[term]]
+en = "Location"
+to = "Байршил"
+note = "of a file, too"
+
+[[term]]
+en = "Map"
+to = "Газрын зураг"
+avoid = ["Зураг"]
+note = "object: газрын зургийг"
+
+[[term]]
+en = "Directions"
+to = "Чиглэл"
+note = "“Get Directions”: “Чиглэл авах”; a route: “Маршрут”"
+
+[[term]]
+en = "Weather"
+to = "Цаг агаар"
+
+[[term]]
+en = "Forecast"
+to = "Урьдчилсан мэдээ"
+avoid = ["Прогноз"]
+note = "in full: “цаг агаарын урьдчилсан мэдээ”"
+
+[[term]]
+en = "Temperature"
+to = "Температур"
+note = "of the weather: “Агаарын хэм”"
+
+[[term]]
+en = "Language"
+to = "Хэл"
+
+[[term]]
+en = "Region"
+to = "Бүс нутаг"
+
+[[term]]
+en = "Time zone"
+to = "Цагийн бүс"
+
+[[term]]
+en = "Keyboard"
+to = "Гар"
+avoid = ["Клавиатур"]
+note = "also “hand”; where unclear: “компьютерийн гар”"
+
+[[term]]
+en = "Keyboard layout"
+to = "Гарын бүдүүвч"
+avoid = ["Гарын байршил"]
+
+[[term]]
+en = "Input method"
+to = "Оруулах арга"
+
+[[term]]
+en = "Mouse"
+to = "Хулгана"
+note = "object: хулганыг"
+
+[[term]]
+en = "Trackpad"
+to = "Мэдрэгч самбар"
+avoid = ["Тачпад"]
+
+[[term]]
+en = "Pointer"
+to = "Заагч"
+avoid = ["Курсор"]
+note = "of the mouse; the caret in a text is “курсор”"
+
+[[term]]
+en = "Scroll"
+to = "Гүйлгэх"
+
+[[term]]
+en = "Scroll bar"
+to = "Гүйлгэх мөр"
+
+[[term]]
+en = "Click"
+to = "Товших"
+avoid = ["Клик хийх"]
+note = "also “Tap”; keys and buttons are “дарах”; right-click: “баруун товчийг товших”"
+
+[[term]]
+en = "Double-click"
+to = "Хоёр товших"
+avoid = ["Давхар товших"]
+
+[[term]]
+en = "Drag"
+to = "Чирэх"
+
+[[term]]
+en = "Drop"
+to = "Тавих"
+avoid = ["Буулгах"]
+note = "let go of something that is dragged; “Drop files here”: “Файлаа энд тавина уу”"
+
+[[term]]
+en = "Accessibility"
+to = "Хүртээмж"
+avoid = ["Хандалт"]
+note = "“хандалт” is access, though Android's settings use it, too"
+
+[[term]]
+en = "Contrast"
+to = "Ялгарал"
+avoid = ["Контраст"]
+note = "object: ялгарлыг"
+
+[[term]]
+en = "Dark"
+to = "Бараан"
+avoid = ["Харанхуй"]
+note = "appearance"
+
+[[term]]
+en = "Light"
+to = "Цайвар"
+avoid = ["Гэрэлтэй"]
+note = "appearance"
+
+[[term]]
+en = "Automatic"
+to = "Автомат"
+note = "as an adverb: “Автоматаар”"
+
+[[term]]
+en = "On"
+to = "Асаалттай"
+note = "state of a switch; the verb: “Асаах”"
+
+[[term]]
+en = "Off"
+to = "Унтраалттай"
+note = "state of a switch; the verb: “Унтраах”"
+
+[[term]]
+en = "Enabled"
+to = "Идэвхтэй"
+note = "verb: “Идэвхжүүлэх”"
+
+[[term]]
+en = "Disabled"
+to = "Идэвхгүй"
+note = "verb: “Идэвхгүй болгох”"
+
+[[term]]
+en = "None"
+to = "Байхгүй"
+avoid = ["Хоосон"]
+note = "none of these: “Аль нь ч биш”"
+
+[[term]]
+en = "All"
+to = "Бүгд"
+note = "before a noun: “Бүх файл”"
+
+[[term]]
+en = "Other"
+to = "Бусад"
+note = "before a noun in the singular: “Өөр”"
+
+[[term]]
+en = "Unknown"
+to = "Тодорхойгүй"
+avoid = ["Үл мэдэгдэх"]
+
+[[term]]
+en = "Untitled"
+to = "Нэргүй"
+
+[[term]]
+en = "Loading…"
+to = "Ачаалж байна…"
+avoid = ["Уншиж байна"]
+
+[[term]]
+en = "Waiting…"
+to = "Хүлээж байна…"
+
+[[term]]
+en = "Progress"
+to = "Явц"
+note = "progress bar: “явцын мөр”"
+
+[[term]]
+en = "Agent"
+to = "Агент"
+note = "AI"
+
+[[term]]
+en = "Assistant"
+to = "Туслах"
+avoid = ["Туслагч"]
+note = "AI"
+
+[[term]]
+en = "Model"
+to = "Модель"
+avoid = ["Загвар"]
+note = "AI; “загвар” is a theme"
+
+[[term]]
+en = "Prompt"
+to = "Промпт"
+avoid = ["Заавар"]
+note = "AI; “заавар” are instructions, such as of a manual"
+
+[[term]]
+en = "Provider"
+to = "Үйлчилгээ үзүүлэгч"
+avoid = ["Нийлүүлэгч"]
+note = "of a service"
+
+[[term]]
+en = "API key"
+to = "API түлхүүр"
+
+[[term]]
+en = "Plug-in"
+to = "Плагин"
+avoid = ["Залгаас"]
+note = "“Extension” is “Өргөтгөл”"
+
+[[term]]
+en = "Pin"
+to = "Бэхлэх"
+avoid = ["Тогтоох"]
+note = "keep at the top; undo it: “Бэхэлснийг болиулах”; the number is “PIN код”"
+
+[[term]]
+en = "Archive"
+to = "Архив"
+note = "noun, .zip; verb: “Архивлах”"
+
+[[term]]
+en = "Extract"
+to = "Задлах"
+avoid = ["Гаргаж авах"]
+note = "an archive"
+
+[[term]]
+en = "Compress"
+to = "Шахах"
+note = "state: “Шахсан”"
+
+[[term]]
+en = "Torrent"
+to = "Торрент"
+
+[[term]]
+en = "Seed"
+to = "Түгээх"
+avoid = ["Сид хийх"]
+note = "torrents, verb; in progress: “Түгээж байна”"
+
+[[term]]
+en = "Peer"
+to = "Пир"
+note = "who one downloads from; in sentences: “оролцогч”"
+
+[[term]]
+en = "Shelf"
+to = "Тавиур"
+note = "holds what someone drags"
+
+[[term]]
+en = "Workspace"
+to = "Ажлын орчин"
+avoid = ["Ажлын талбар"]
+note = "virtual desktop; “ажлын талбар” is the desktop"
+
+[[term]]
+en = "Gallery"
+to = "Галерей"
+avoid = ["Галлерей"]
+
+[[term]]
+en = "Draft"
+to = "Ноорог"
+note = "object: ноорогийг"
+
+[[term]]
+en = "Template"
+to = "Бэлэн загвар"
+avoid = ["Маягт"]
+note = "“загвар” alone is a theme; “маягт” is a form"
+
+[[term]]
+en = "Glossary"
+to = "Нэр томьёоны толь"
+avoid = ["Нэр томъёо"]
+note = "a single term: “нэр томьёо”"
+
+[[term]]
+en = "String"
+to = "Текст"
+avoid = ["Мөр", "Тэмдэгт мөр"]
+note = "a text to be translated"
+
+[[term]]
+en = "Fuzzy"
+to = "Хянах шаардлагатай"
+avoid = ["Бүрхэг"]
+note = "a translation that needs work"

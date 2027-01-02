@@ -172,7 +172,7 @@ fn inner(page: &mut Page) {
     page.put_with("navigation-view", "inner", &nav, |page| {
         page.slot("sidebar", |page| {
             let around = [
-                val("class", "w-full h-full flex-col"),
+                val("class", split::LIST_AREA),
                 val("events", "pointerdown"),
             ];
             page.put_with("view", "list-area", &around, |page| {

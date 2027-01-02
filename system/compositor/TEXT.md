@@ -8,6 +8,8 @@ With `truncate`, it is on one line, and ends with an ellipsis if there isn't eno
 among others work as for views: `hidden`, `flex-1`, `shrink-0`, `w-24`, `max-w-full`, `self-end`, margins and paddings. For a
 background, a border or a height, put it into a view.
 
+Lines can also go from top to bottom, for Japanese and Mongolian, see [`VERTICAL.md`](VERTICAL.md).
+
 ## Parts in other styles
 
 ```
@@ -108,7 +110,8 @@ Hebrew or Arabic. Where text changes its direction, one index is at two places: 
 means the first one. `.text-move` and `.text-hit` have it in their answers, `?text-move` and `?measure` with `index` take it, and a mark with the class
 `upstream` is drawn there. Without it, it is the second one.
 
-Lines begin where the direction of their paragraph does with `text-auto`, whatever the language of the interface is. `text-start` is where those of the view begin.
+Lines begin where the direction of their paragraph does with `text-auto`, whatever the language of the interface is. Text without letters, such as a number, begins where the view does, as
+it does with `text-start`.
 
 Text with the class `select-none`, such as numbers of lines, is left out of all this.
 

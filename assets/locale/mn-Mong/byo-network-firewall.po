@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "ᠰᠢᠤᠳᠠᠨ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "ᠴᠠᠭ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ DNS"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "{protocol} ᠦᠵᠦᠭᠦᠷ {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ {to} ᠭᠡᠬᠦ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠤᠤ?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ {to} ᠭᠡᠬᠦ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠤᠤ?"
+
+#. How long an answer counts: only this time
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠲᠡᠯ᠎ᠡ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "ᠵᠥᠪᠬᠡᠨ {to} ᠭᠡᠬᠦ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "ᠲᠠ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "ᠲᠠ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠨ᠎ᠠ"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "ᠪᠠᠰᠠ {count} ᠬᠦᠰᠡᠯᠲᠡ"
+msgstr[1] "ᠪᠠᠰᠠ {count} ᠬᠦᠰᠡᠯᠲᠡ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "ᠡᠨᠡ ᠦᠵᠦᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "ᠡᠨᠡ ᠰᠢᠰᠲ᠋ᠧᠮ systemd᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠪᠤᠷᠤᠭᠤ"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "OpenSnitch ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "ᠡᠢᠮᠦ ᠪᠦᠰᠡ ᠦᠭᠡᠢ᠃"
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "ᠡᠨᠡ ᠳᠦᠷᠢᠮ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "《{typed}》 ᠨᠢ ᠮᠡᠳᠡᠭᠳᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠪᠤᠶᠤ ᠦᠵᠦᠭᠦᠷ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡ ᠤᠭᠰᠠᠷᠠᠯᠲᠠ ᠶᠠᠪᠤᠭᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "ᠡᠨᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠨᠢᠭᠡᠨᠲᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳᠦᠷᠢᠮ ᠡᠭᠦᠨ᠎ᠢ ᠬᠣᠷᠢᠭᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠲᠡᠷᠡ ᠳᠦᠷᠢᠮ᠎ᠢ ᠬᠠᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "ᠬᠦᠷᠬᠦ ᠬᠠᠶᠢᠭ᠄ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠄ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "ᠦᠵᠦᠭᠦᠷ᠄ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr ""
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "ᠵᠠᠷᠯᠢᠭ᠄ 《{data}》"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠄ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠄ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr ""
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠄ {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "ᠳᠠᠮᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠄ {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ufw ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠡᠨᠳᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠠᠰᠠᠭᠤᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"

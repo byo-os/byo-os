@@ -36,9 +36,10 @@ pub fn is_phone(window: &str) -> bool {
     known.unwrap_or(EXPECTED.get())
 }
 
-/// Learn it from the `!configure` of a window. Returns whether that is something new.
+/// Learn it from the `!configure` of a window, and also in which direction all is laid out. Returns whether that is something new.
 pub fn configured(window: &str, props: &[Prop]) -> bool {
-    set(window, says_phone(props))
+    let is_turned = crate::mirror::configured(props);
+    set(window, says_phone(props)) || is_turned
 }
 
 /// For those who know it from something else. Returns whether that is something new.

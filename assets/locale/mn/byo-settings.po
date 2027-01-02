@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "түлхүүр алга"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "“{name}” нь хүснэгт биш"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "“{new}” аль хэдийн байна"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "“{domain}” гэсэн домэйны нэр буруу"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "тохиргооны хавтас алга"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "файлд алдаа байна: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{domain}” домэйнд “{name}” гэсэн түлхүүрийн нэр буруу"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{domain}” домэйнд “{key}” гэсэн түлхүүрийн нэр буруу"

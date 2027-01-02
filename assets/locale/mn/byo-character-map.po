@@ -1,0 +1,121 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "Кодын цэгийг хуулах"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "HTML-д зориулж хуулах"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "Нэрийг хуулах"
+
+#. Adds this to the favorites, or removes it
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "Дуртай зүйл"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "Блокт нь харуулах"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "Кодын цэг"
+
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Block"
+msgstr "Блок"
+
+#. A writing system, such as Latin or Arabic
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "Бичиг үсэг"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "Ангилал"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "Эможи хувилбар"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "Орлуулах дараалал"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "Тэмдэгтийн хүснэгт"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "Мэдээлэл"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "Эможи"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "Тэмдэг"
+
+#. Writing systems, such as Latin and Arabic
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "Бичиг үсэг"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "Блок"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} тэмдэгт"
+msgstr[1] "{count} тэмдэгт"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "Ангилал"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Дуртай зүйлсээс хасах"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Дуртай зүйлст нэмэх"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "Нэр, код эсвэл тэмдэгт"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "Дэлгэрэнгүйг харахын тулд тэмдэгт сонгоно уу"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "Өөр нэр"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "Түлхүүр үг"
+
+#. A heading above characters that are related to this one
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Related"
+msgstr "Холбоотой тэмдэгт"

@@ -350,6 +350,14 @@ msgstr "瀏覽記錄"
 msgid "Other Devices"
 msgstr "其他裝置"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "蒙古文（西里爾文）"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "蒙古文（傳統蒙古文）"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -394,6 +402,14 @@ msgstr "無法連接「{name}」。"
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "「{name}」不允許遠端取用。"
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "版本 {version}，以 {base} 為基礎"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "以 {base} 為基礎"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

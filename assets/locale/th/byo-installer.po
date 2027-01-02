@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "ป้อนรหัสผ่าน"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "ไม่สามารถนำสิ่งนี้ไปยังระบบใหม่ได้"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "ดิสก์ไม่ได้เชื่อมต่ออยู่แล้ว"
 
@@ -91,6 +95,40 @@ msgstr "“{name}” เปลี่ยนไปหลังจากที่�
 msgid "There is no longer enough free space on the disk"
 msgstr "ดิสก์มีพื้นที่ว่างไม่พอแล้ว"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "ตั้งค่าแล้ว"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "ไม่มี"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "บัญชีในเครื่อง"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "อุปกรณ์อื่นๆ"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "เพิ่มอุปกรณ์…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "ครอบครัว"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "เพิ่มสมาชิกครอบครัว…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "บัญชีนี้จะถูกนำไปยังระบบที่ติดตั้งด้วย คุณเปลี่ยนได้ในการตั้งค่าทุกเมื่อ"
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "ติดตั้ง {system}"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "ยินดีต้อนรับสู่ {system}"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "เขตเวลา"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "บัญชีของคุณ"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "อุปกรณ์ของคุณ"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "เริ่มระบบคอมพิวเตอร์ใหม่
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "คุณจะทดลองใช้ระบบต่อก็ได้ สิ่งที่คุณเปลี่ยนแปลงจะหายไปเมื่อเริ่มระบบใหม่"
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "คุณทดลองใช้ {system} ได้โดยไม่เปลี่ยนแปลงสิ่งใดบนคอมพิวเตอร์เครื่องนี้ หรือจะติดตั้งลงบนดิสก์ก็ได้ ทุกสิ่งที่ทำระหว่างทดลองใช้จะหายไปเมื่อเริ่มระบบใหม่"
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "ไม่มีใครอ่านไฟล์ได้หากไม่มีรหัสผ่าน แม้จะย้ายดิสก์ไปยังคอมพิวเตอร์เครื่องอื่น"
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "ความปลอดภัย"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "เข้ารหัสดิสก์"
 
@@ -234,6 +271,15 @@ msgstr "คุณต้องป้อนทุกครั้งที่คอ
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "ป้อนรหัสผ่านอีกครั้ง"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs ตรวจพบไฟล์ที่เสียหายและมีสแนปช็อตได้ ส่วน ext4 เรียบง่ายกว่าและใช้กันมานานกว่า"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "ระบบไฟล์"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "ยังไม่มีสิ่งใดบนดิสก์เปล
 msgid "Starting"
 msgstr "กำลังเริ่ม"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "ปรับให้เป็นสไตล์ของคุณ"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "เลือกธีม สี ไอคอน และภาพพื้นหลังในการตั้งค่า หน้าต่างจะไปอยู่ใน Dock หรือแถบงานก็ได้"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "แอปสำหรับทุกวัน"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "เมล ปฏิทิน รูปภาพ แผนที่ โน้ต และอื่นๆ อีกมากมายติดตั้งไว้ให้แล้ว"
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "อุปกรณ์ของคุณทำงานร่วมกัน"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "คัดลอกบนอุปกรณ์หนึ่งแล้ววางบนอีกอุปกรณ์ ส่งไฟล์ และแชร์โฟลเดอร์กับครอบครัวและเพื่อน"
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "เป็นส่วนตัวตั้งแต่เริ่มต้น"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "จะไม่มีการส่งสิ่งใดไปยังบริการออนไลน์ก่อนที่คุณจะยินยอม แอปอื่นจะถามก่อนใช้ปฏิทิน รายชื่อ หรือหน้าจอของคุณ"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "ดูแลไฟล์ของคุณให้ปลอดภัย"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "แอปข้อมูลสำรองจะคัดลอกไฟล์ของคุณไปยังดิสก์ โฟลเดอร์ หรืออุปกรณ์อื่น และแสดงไฟล์ตามที่เคยเป็นก่อนหน้านี้"
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "แอปอื่นก็เข้ากันได้ดี"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "แอปที่สร้างมาสำหรับ GNOME และ KDE จะใช้สีและตัวควบคุมเดียวกับส่วนอื่นๆ ของเดสก์ท็อป"
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "ดูข้อมูลเพิ่มเติม"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "เมนูช่วยเหลือของแต่ละแอปอธิบายว่าแอปทำอะไรได้บ้าง ช่วยเหลือยังมีหน้าคู่มือของคำสั่งทั้งหมดด้วย"
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "ลองใช้ก่อน"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "ทุกอย่างทำงานจากแผ่นดิสก์หรือไดรฟ์ USB การเปลี่ยนแปลงของคุณจะหายไปเมื่อเริ่มระบบใหม่"
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "ติดตั้ง {system} ลงในดิสก์"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "ใช้ทั้งดิสก์ หรือเฉพาะพื้นที่ว่างข้างระบบอื่น จะไม่มีการเปลี่ยนแปลงใดๆ ก่อนที่คุณจะยินยอมในตอนท้าย"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "ทำงานต่อได้ในระหว่างนั้น"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "ตอบคำถามไม่กี่ข้อ แล้วระบบจะถูกคัดลอกขณะที่คุณใช้แอปอื่น"
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "ขั้นตอนที่ {step, number} จาก {count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "เริ่มตัวติดตั้งไม่ได้: {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "การติดตั้งสิ้นสุดลงโดยไม่คาดคิด"
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "ยินดีต้อนรับ"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "สรุป"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "รหัสผ่านไม่ตรงกัน"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "การติดตั้ง"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "ไม่มีการติดตั้งใดๆ เนื่องจากไม่สามารถเตรียมบัญชีอุปกรณ์ของคุณสำหรับการติดตั้งได้"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "ลบข้อมูล “{name}” และติดตั้ง {system} หรือไม่"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "ไฟล์และระบบทั้งหมดบนดิสก์นี้จะถูกลบ คุณเลิกทำการดำเนินการนี้ไม่ได้"
+msgid "You can’t undo this action."
+msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "บัญชี"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "เริ่มคอมพิวเตอร์จากแผ่นดิสก์หรือไดรฟ์ USB เพื่อติดตั้งระบบ"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "ไฟล์และระบบทั้งหมดบนดิสก์นี้จะถูกลบ คุณเลิกทำการดำเนินการนี้ไม่ได้"
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "คุณทดลองใช้ {system} ได้โดยไม่เปลี่ยนแปลงสิ่งใดบนคอมพิวเตอร์เครื่องนี้ หรือจะติดตั้งลงบนดิสก์ก็ได้ ทุกสิ่งที่ทำระหว่างทดลองใช้จะหายไปเมื่อเริ่มระบบใหม่"
+
+#~ msgid "Security"
+#~ msgstr "ความปลอดภัย"

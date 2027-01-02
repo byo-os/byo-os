@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠡᠰᠡᠪᠡᠯ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠤᠷᠠᠭᠰᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠤᠬᠤᠷᠢᠭᠠᠬᠤ"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠬᠤᠷᠳᠤᠨ"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠤᠳᠠᠭᠠᠨ"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "ᠬᠡᠪ᠎ᠦᠨ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "ᠳᠠᠪᠬᠤᠷᠳᠠᠬᠤ"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠤᠶᠤ ᠬᠥᠭᠵᠢᠮ᠎ᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "ᠳᠠᠭᠤ"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠦᠰᠦᠭ"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠬᠥᠭᠵᠢᠮ"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠸᠢᠳᠧᠣ᠋᠎ᠳᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"

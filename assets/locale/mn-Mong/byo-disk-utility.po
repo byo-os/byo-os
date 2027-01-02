@@ -1,0 +1,1019 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠡᠴᠡ ᠰᠢᠨ᠎ᠡ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠠᠢᠭᠤᠯᠬᠤ…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "ᠡᠯᠭᠦᠬᠦ"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "ᠦᠰᠦᠷᠴᠦ ᠭᠠᠷᠬᠤ"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "ᠰᠢᠯᠭᠠᠵᠤ ᠵᠠᠰᠠᠬᠤ"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "ᠬᠤᠪᠢᠶᠠᠬᠤ"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "ᠠᠷᠢᠯᠭᠠᠬᠤ…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠡᠴᠡ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠠᠭᠠᠵᠢ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "ᠰᠠᠯᠭᠠᠬᠤ"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ ᠡᠪᠳᠡᠷᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠹᠠᠢᠯ᠎ᠢᠶᠠᠨ ᠥᠭᠡᠷ᠎ᠡ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠭᠤᠯᠤᠭᠠᠳ ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠰᠣᠯᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠦᠭᠡᠢ"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "{disk} ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠠᠷᠢᠯᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠨᠢ᠄ {by, select, swap {ᠰᠢᠰᠲ᠋ᠧᠮ (ᠰᠣᠯᠢᠯᠴᠠᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ)} pool {ZFS pool} group {ᠡᠪᠬᠡᠮᠡᠯ᠎ᠦᠨ ᠪᠦᠯᠦᠭ} raid {RAID ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠦᠯᠦᠭ} btrfs {ᠬᠡᠳᠦ ᠬᠡᠳᠦᠨ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ Btrfs ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ} other {ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ}}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format} (ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ)"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ ᠬᠣᠭᠣᠰᠣᠨ᠂ ᠡᠰᠡᠪᠡᠯ ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "SSD ᠳ᠋ᠢᠰᠺ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "ᠬᠡᠪ᠎ᠦᠨ"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "ᠡᠪᠳᠡᠷᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "ᠪᠠᠭᠲᠠᠭᠠᠮᠵᠢ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART ᠪᠠᠢᠳᠠᠯ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "ᠴᠤᠪᠤᠷᠢᠯ᠎ᠤᠨ ᠨᠣᠮᠧᠷ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "ᠡᠯᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "ᠡᠯᠭᠦᠬᠦ ᠴᠡᠭ"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "ᠹᠣᠷᠮᠠᠲ᠋"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠪᠤᠶᠤ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "《ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "ᠲᠥᠯᠥᠪᠯᠡᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "ᠰᠡᠭᠦᠯᠴᠢ᠎ᠶᠢᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "{size} ᠬᠦᠷᠲᠡᠯ᠎ᠡ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ᠄ 《{name}》"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "{least} – {most} ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠪᠠᠢᠬᠤ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "ᠡᠨᠡ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠳ᠋ᠢᠰᠺ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠤᠶᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠶᠠᠭᠤ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠡᠴᠡ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠪᠬᠡᠮᠡᠯ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠭᠠᠷᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ ᠦᠭᠡᠢ᠃ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠦᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠳᠦ ᠡᠯᠭᠦᠵᠦ ᠪᠣᠯᠬᠤ ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠡᠯᠭᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠡᠯᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "《{disk}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠮᠥᠨ ᠲᠡᠷᠡ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ 《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "《{name}》 ᠨᠢ ᠹᠠᠢᠯ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "《{name}》 ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "《{name}》 ᠠᠪᠴᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠵᠠᠳᠠᠯᠤᠭᠠᠳ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "《{name}》 ᠪᠣᠯ {program} ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠬᠡᠢᠰᠪᠦᠷᠢ ᠳ᠋ᠢᠰᠺ᠃ ᠵᠥᠪᠬᠡᠨ .iso ᠪᠠ .img ᠹᠠᠢᠯ ᠮᠡᠲᠦ ᠪᠣᠯᠪᠠᠰᠤᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "《{name}》 ᠪᠣᠯ Apple ᠺᠣᠮᠫᠠᠨᠢ᠎ᠶᠢᠨ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠃ ᠵᠥᠪᠬᠡᠨ .iso ᠪᠠ .img ᠹᠠᠢᠯ ᠮᠡᠲᠦ ᠪᠣᠯᠪᠠᠰᠤᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "ᠨᠡᠢᠲᠡ {total} ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠠᠴᠠ {done} ᠤᠩᠰᠢᠭᠠᠳ ᠵᠣᠭᠰᠣᠪᠠ᠃"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "{done} ᠤᠩᠰᠢᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠠᠯᠳᠠᠭ᠎ᠠ ᠭᠠᠷᠪᠠ᠄ {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠳᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "ᠪᠢᠴᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Microsoft᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠵᠤ ᠦᠯᠡᠳᠡᠭᠡᠭᠰᠡᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠴᠢ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "ᠰᠣᠯᠢᠯᠴᠠᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD ᠺᠠᠷᠲ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr ""
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ᠴᠠᠭ"
+msgstr[1] "{count} ᠴᠠᠭ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠨ ᠴᠠᠭ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠪᠠᠢᠭ᠎ᠠ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠭᠠᠷᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "ᠨᠢᠭᠡᠨᠲᠡ ᠡᠯᠭᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "ᠡᠯᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠵᠠᠰᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "《{name}》 ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "《authopen》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠭᠠᠷᠭᠠᠯᠲᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "《authopen》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠤᠯᠲᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "ᠡᠨᠡ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS ᠪᠦᠬᠦ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "ᠦᠭᠡᠢᠰᠬᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠲᠥᠯᠥᠪᠯᠡᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠦᠭᠡᠢᠰᠬᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠲᠤᠯᠠ ᠲᠥᠯᠥᠪᠯᠡᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠪᠡ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "《ᠰᠢᠯᠭᠠᠵᠤ ᠵᠠᠰᠠᠬᠤ》 ᠭᠡᠬᠦ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ 《{name}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠡᠴᠡ ᠪᠤᠷᠤᠭᠤ ᠣᠯᠪᠠ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠣᠳᠣ᠎ᠶᠢᠨ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ ᠬᠦᠯᠢᠶᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠂ ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ 20 GB᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠣᠭ᠎ᠠ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "ᠡᠢᠮᠦ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠡᠴᠡ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "{format} ᠹᠣᠷᠮᠠᠲ᠋ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ᠎ᠪᠡᠷ {count} ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠲᠡᠢ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+msgstr[1] "{format} ᠹᠣᠷᠮᠠᠲ᠋ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ᠎ᠪᠡᠷ {count} ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠲᠡᠢ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "{format} ᠹᠣᠷᠮᠠᠲ᠋ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ᠎ᠳᠦ 《{character}》 ᠭᠡᠬᠦ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "ᠨᠡᠷ᠎ᠡ 《-》 ᠪᠤᠶᠤ 《%》 ᠲᠡᠮᠳᠡᠭ᠎ᠢᠶᠡᠷ ᠡᠬᠢᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠨᠢ᠄ {by, select, swap {ᠰᠢᠰᠲ᠋ᠧᠮ (ᠰᠣᠯᠢᠯᠴᠠᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ)} pool {ZFS pool} group {ᠡᠪᠬᠡᠮᠡᠯ᠎ᠦᠨ ᠪᠦᠯᠦᠭ} raid {RAID ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠦᠯᠦᠭ} btrfs {ᠬᠡᠳᠦ ᠬᠡᠳᠦᠨ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ Btrfs ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ} other {ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ}}"
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "ᠭᠠᠳᠠᠭᠠᠳᠤ"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "ᠡᠨᠡ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "ᠡᠨᠡ ᠰᠢᠨ᠎ᠡ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠭᠠᠳ᠂ ᠥᠭᠡᠷ᠎ᠡ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠲᠠᠢ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠲᠡᠢ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ {format} ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠠᠢ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "ᠬᠡᠳᠦᠢ ᠵᠢᠵᠢᠭ ᠪᠣᠯᠠᠲᠠᠯ᠎ᠠ ᠪᠠᠭᠠᠰᠬᠠᠵᠤ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠮᠡᠳᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠡᠯᠭᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "ᠡᠨᠡ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠳᠦ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠨᠢ {least} – {most} ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Master Boot Record᠎ᠲᠠᠢ ᠳ᠋ᠢᠰᠺ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ᠎ᠪᠡᠷ 4 ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠲᠡᠢ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "ᠡᠨᠡ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠲᠦ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠥᠷᠭᠡᠳᠬᠡᠭᠰᠡᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠣᠳᠣᠬᠠᠨ᠎ᠳᠤ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠤ GUID ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠤ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ {size} ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} ᠹᠣᠷᠮᠠᠲ᠋ ᠬᠠᠮᠤᠭ ᠶᠡᠬᠡ᠎ᠪᠡᠷ {size} ᠪᠠᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "《{name}》 ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "ᠴᠤᠪᠤᠷᠢᠯ᠎ᠤᠨ ᠨᠣᠮᠧᠷ {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "ᠪᠠᠰᠠ {count} ᠡᠪᠬᠡᠮᠡᠯ"
+msgstr[1] "ᠪᠠᠰᠠ {count} ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "{disk} ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "ᠡᠯᠭᠦᠭᠰᠡᠨ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠰᠠᠯᠭᠠᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠪᠠᠢᠭ᠎ᠠ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠪᠠᠢᠭ᠎ᠠ ᠪᠦᠬᠦ ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠠᠮᠲᠤ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠄"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ 《{image}》 ᠭᠡᠬᠦ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠪᠡᠷ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠹᠠᠢᠯ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠹᠠᠢᠯ᠎ᠢᠶᠠᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠡᠷᠡᠢ᠃ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠰᠠᠯᠭᠠᠵᠤ ᠪᠤᠶᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "《ᠰᠢᠯᠭᠠᠵᠤ ᠵᠠᠰᠠᠬᠤ》 ᠨᠢ ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠭ᠎ᠠ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠰᠢᠯᠭᠠᠨ᠎ᠠ᠃ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "《ᠰᠢᠯᠭᠠᠵᠤ ᠵᠠᠰᠠᠬᠤ》 ᠨᠢ ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠭ᠎ᠠ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠰᠢᠯᠭᠠᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠲᠦ 《ᠰᠢᠯᠭᠠᠵᠤ ᠵᠠᠰᠠᠬᠤ》 ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠶᠠᠪᠤᠭᠤᠯᠬᠤ ᠤᠤ?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "《ᠰᠢᠯᠭᠠᠵᠤ ᠵᠠᠰᠠᠬᠤ》 ᠭᠡᠬᠦ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠡᠴᠡ ᠪᠤᠷᠤᠭᠤ ᠣᠯᠪᠠ᠃ ᠵᠠᠰᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠭᠡᠮᠲᠦᠭᠰᠡᠨ ᠹᠠᠢᠯ ᠤᠰᠠᠳᠬᠠᠭᠳᠠᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠡᠨᠡ ᠡᠪᠬᠡᠮᠡᠯ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠥᠭᠡᠷ᠎ᠡ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠵᠠᠰᠠᠬᠤ ᠤᠤ?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "ᠵᠠᠰᠠᠬᠤ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠨᠡᠮᠡᠬᠦ ({format} – {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠨᠡᠮᠡᠬᠦ ({format} – {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠄ {old} → {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠨᠡᠮᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠨᠡᠮᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠡᠯᠭᠦᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠰᠠᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠦᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠰᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠵᠠᠰᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠪᠡ᠃ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠠᠷᠢᠯᠭᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠵᠠᠰᠠᠪᠠ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ ᠬᠡᠪ᠎ᠦᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠵᠠᠰᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠹᠠᠢᠯ᠎ᠢᠶᠠᠨ ᠥᠭᠡᠷ᠎ᠡ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠭᠤᠯᠤᠭᠠᠳ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠪᠠ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠪᠡ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠡᠯᠭᠦᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠰᠠᠯᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠦᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠰᠢᠯᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠵᠠᠰᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠰᠠᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "《{name}》 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠭᠰᠡᠭᠡᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠭᠠᠷᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠰᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠵᠠᠰᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "ᠠᠷᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "ᠤᠩᠰᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ {size} ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠨᠢ 《{name}》 ᠭᠡᠬᠦ ᠭᠠᠵᠠᠷ᠎ᠠᠴᠠ ({space}) ᠶᠡᠬᠡ᠃"
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "ᠳᠠᠭᠤᠰᠬᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "{count} ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠵᠥᠪᠬᠡᠨ {done} ᠨᠢ ᠬᠢᠭᠳᠡᠪᠡ᠃"
+msgstr[1] "{count} ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠵᠥᠪᠬᠡᠨ {done} ᠨᠢ ᠬᠢᠭᠳᠡᠪᠡ᠃"
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"

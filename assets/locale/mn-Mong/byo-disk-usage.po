@@ -1,0 +1,255 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠢᠷᠪᠢᠯᠲᠡ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠢᠷᠪᠢᠬᠦ…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠰᠢᠷᠪᠢᠬᠦ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "ᠰᠢᠷᠪᠢᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠳᠠᠬᠢᠨ ᠰᠢᠷᠪᠢᠬᠦ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "ᠵᠠᠮ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠪᠠ ᠪᠦᠲᠦᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠪᠦᠲᠦᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "ᠳᠡᠭᠡᠳᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠤᠶᠤ ᠨᠢᠭᠤᠬᠤ"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "ᠡᠵᠡᠯᠡᠬᠦ ᠬᠤᠪᠢ"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "ᠲᠥᠷᠥᠯ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠪᠦᠲᠦᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "ᠦᠵᠡᠬᠦ"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "ᠰᠢᠷᠪᠢᠬᠦ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "ᠨᠡᠢᠲᠡ {total} ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠠᠴᠠ {free} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠷᠪᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "ᠵᠠᠷᠢᠮ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠨᠢ ᠳᠤᠲᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "ᠰᠢᠷᠪᠢᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ ᠨᠢ ᠪᠦᠷᠢᠨ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠪᠣᠳᠣᠭᠰᠠᠨ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "ᠡᠭᠦᠯᠡᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ᠎ᠳᠤ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "ᠰᠢᠷᠪᠢᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "ᠵᠢᠵᠢᠭ ᠹᠠᠢᠯ᠄ {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠭᠰᠡᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "ᠳᠠᠬᠢᠵᠤ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠬᠦ"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "ᠳᠠᠭᠤ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ ᠪᠠ ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "ᠡᠬᠢ ᠺᠣᠳ᠋"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "ᠨᠡᠷ᠎ᠡ᠎ᠳᠦ ᠨᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠪᠡ᠃ ᠡᠵᠡᠯᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠶᠢ ᠨᠢ ᠰᠤᠯᠠᠯᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠶᠢ ᠬᠣᠭᠣᠰᠣᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "ᠡᠨᠡ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ ᠡᠵᠡᠯᠡᠬᠦ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "ᠪᠤᠰᠤᠳ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠪᠠᠭᠲᠠᠭᠠᠬᠤ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠰᠢᠷᠪᠢᠯᠲᠡ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠨ᠎ᠡ"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠹᠠᠢᠯ"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

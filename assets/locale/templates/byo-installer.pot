@@ -74,6 +74,10 @@ msgid "Enter a password"
 msgstr ""
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr ""
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr ""
 
@@ -89,6 +93,40 @@ msgstr ""
 msgid "There is no longer enough free space on the disk"
 msgstr ""
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr ""
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr ""
@@ -98,11 +136,18 @@ msgid "Welcome to {system}"
 msgstr ""
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr ""
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
 msgstr ""
 
 #: apps/installer/src/window/draw.rs
@@ -147,10 +192,6 @@ msgstr ""
 
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
-msgstr ""
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 msgstr ""
 
 #: apps/installer/src/window/draw.rs
@@ -218,10 +259,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr ""
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr ""
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr ""
 
@@ -231,6 +268,15 @@ msgstr ""
 
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
 msgstr ""
 
 #: apps/installer/src/window/draw.rs
@@ -270,6 +316,90 @@ msgstr ""
 msgid "Starting"
 msgstr ""
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr ""
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr ""
@@ -279,7 +409,23 @@ msgid "The installation ended unexpectedly."
 msgstr ""
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr ""
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
 msgstr ""
 
 #: apps/installer/src/window.rs
@@ -307,7 +453,7 @@ msgid "Erase “{name}” and install {system}?"
 msgstr ""
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgid "You can’t undo this action."
 msgstr ""
 
 #: apps/installer/src/window.rs
@@ -332,6 +478,10 @@ msgstr ""
 
 #: apps/installer/src/window.rs
 msgid "Account"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Not set up"
 msgstr ""
 
 #: apps/installer/src/window.rs

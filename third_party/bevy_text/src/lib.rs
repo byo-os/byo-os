@@ -52,6 +52,7 @@ mod scroll;
 mod text;
 mod text_access;
 mod text_edit;
+mod vertical;
 
 pub use bounds::*;
 pub use cursor::*;
@@ -69,6 +70,7 @@ pub use scroll::*;
 pub use text::*;
 pub use text_access::*;
 pub use text_edit::*;
+pub use vertical::{Place, Turn, Writing};
 
 /// The text prelude.
 ///

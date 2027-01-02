@@ -1,0 +1,741 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "Файл"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "Засах"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "Харагдац"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "Оруулах"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "Формат"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "Очих"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "Цонх"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "Тусламж"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "Хэрэгсэл"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Cancel"
+msgstr "Цуцлах"
+
+msgid "Done"
+msgstr "Болсон"
+
+msgid "Save"
+msgstr "Хадгалах"
+
+msgid "Save As…"
+msgstr "Өөр нэрээр хадгалах…"
+
+msgid "Save…"
+msgstr "Хадгалах…"
+
+msgid "Don’t Save"
+msgstr "Хадгалахгүй"
+
+msgid "Don't Save"
+msgstr "Хадгалахгүй"
+
+msgid "Delete"
+msgstr "Устгах"
+
+msgid "Delete…"
+msgstr "Устгах…"
+
+msgid "Remove"
+msgstr "Хасах"
+
+msgid "Remove…"
+msgstr "Хасах…"
+
+msgid "Add"
+msgstr "Нэмэх"
+
+msgid "Add…"
+msgstr "Нэмэх…"
+
+msgid "Create"
+msgstr "Үүсгэх"
+
+msgid "Continue"
+msgstr "Үргэлжлүүлэх"
+
+msgid "Skip"
+msgstr "Алгасах"
+
+msgid "Try Again"
+msgstr "Дахин оролдох"
+
+msgid "Allow"
+msgstr "Зөвшөөрөх"
+
+msgid "Don’t Allow"
+msgstr "Зөвшөөрөхгүй"
+
+msgid "Don't Allow"
+msgstr "Зөвшөөрөхгүй"
+
+msgid "Allow Once"
+msgstr "Нэг удаа зөвшөөрөх"
+
+msgid "More Info"
+msgstr "Дэлгэрэнгүй"
+
+msgid "Restore Defaults"
+msgstr "Өгөгдмөл тохиргоог сэргээх"
+
+msgid "Settings"
+msgstr "Тохиргоо"
+
+msgid "Settings…"
+msgstr "Тохиргоо…"
+
+msgid "Search"
+msgstr "Хайх"
+
+msgid "Print"
+msgstr "Хэвлэх"
+
+msgid "Print…"
+msgstr "Хэвлэх…"
+
+msgid "Share"
+msgstr "Хуваалцах"
+
+msgid "Share…"
+msgstr "Хуваалцах…"
+
+msgid "Undo"
+msgstr "Буцаах"
+
+msgid "Redo"
+msgstr "Дахин хийх"
+
+msgid "Cut"
+msgstr "Хайчлах"
+
+msgid "Copy"
+msgstr "Хуулах"
+
+msgid "Paste"
+msgstr "Буулгах"
+
+msgid "Select All"
+msgstr "Бүгдийг сонгох"
+
+msgid "Quit"
+msgstr "Гарах"
+
+msgid "Find"
+msgstr "Хайх"
+
+msgid "Find…"
+msgstr "Хайх…"
+
+msgid "Find Next"
+msgstr "Дараагийнхыг хайх"
+
+msgid "Find Previous"
+msgstr "Өмнөхийг хайх"
+
+msgid "Replace"
+msgstr "Орлуулах"
+
+msgid "Replace…"
+msgstr "Орлуулах…"
+
+msgid "Replace All"
+msgstr "Бүгдийг орлуулах"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "Хаах"
+
+msgid "Close Window"
+msgstr "Цонхыг хаах"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "Нээх"
+
+msgid "Open…"
+msgstr "Нээх…"
+
+msgid "Open With"
+msgstr "Өөр аппаар нээх"
+
+msgid "Open With…"
+msgstr "Өөр аппаар нээх…"
+
+#. To the page before
+msgid "Back"
+msgstr "Буцах"
+
+msgid "Forward"
+msgstr "Урагш"
+
+msgid "Next"
+msgstr "Дараах"
+
+msgid "Previous"
+msgstr "Өмнөх"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "Засах"
+
+msgid "Edit…"
+msgstr "Засах…"
+
+msgid "Rename"
+msgstr "Нэр өөрчлөх"
+
+msgid "Rename…"
+msgstr "Нэр өөрчлөх…"
+
+msgid "Duplicate"
+msgstr "Хувилах"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "Шинээр үүсгэх"
+
+msgid "New Window"
+msgstr "Шинэ цонх"
+
+msgid "New Tab"
+msgstr "Шинэ таб"
+
+msgid "New Folder"
+msgstr "Шинэ хавтас"
+
+msgid "Close Tab"
+msgstr "Табыг хаах"
+
+msgid "Choose…"
+msgstr "Сонгох…"
+
+msgid "Change…"
+msgstr "Өөрчлөх…"
+
+msgid "Apply"
+msgstr "Хэрэгжүүлэх"
+
+msgid "Reset"
+msgstr "Анхны байдалд оруулах"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "Арилгах"
+
+msgid "Refresh"
+msgstr "Шинэчлэх"
+
+msgid "Reload"
+msgstr "Дахин ачаалах"
+
+msgid "Update"
+msgstr "Шинэчлэх"
+
+msgid "Install"
+msgstr "Суулгах"
+
+msgid "Install…"
+msgstr "Суулгах…"
+
+msgid "Uninstall"
+msgstr "Устгах"
+
+msgid "Download"
+msgstr "Татах"
+
+msgid "Export…"
+msgstr "Экспортлох…"
+
+msgid "Import…"
+msgstr "Импортлох…"
+
+#. The verb
+msgid "Show"
+msgstr "Харуулах"
+
+msgid "Hide"
+msgstr "Нуух"
+
+msgid "Show in Files"
+msgstr "“Файл” аппад харуулах"
+
+msgid "Show Info"
+msgstr "Мэдээллийг харуулах"
+
+msgid "Move to Trash"
+msgstr "Хогийн саванд хийх"
+
+msgid "Zoom In"
+msgstr "Томруулах"
+
+msgid "Zoom Out"
+msgstr "Жижигрүүлэх"
+
+msgid "Actual Size"
+msgstr "Бодит хэмжээ"
+
+msgid "Zoom to Fit"
+msgstr "Цонхонд тааруулах"
+
+msgid "Enter Full Screen"
+msgstr "Бүтэн дэлгэцэд шилжих"
+
+msgid "Exit Full Screen"
+msgstr "Бүтэн дэлгэцээс гарах"
+
+msgid "Customize Toolbar…"
+msgstr "Хэрэгслийн мөрийг өөрчлөх…"
+
+msgid "Hide Sidebar"
+msgstr "Хажуугийн самбарыг нуух"
+
+msgid "Show Sidebar"
+msgstr "Хажуугийн самбарыг харуулах"
+
+msgid "Play"
+msgstr "Тоглуулах"
+
+msgid "Pause"
+msgstr "Түр зогсоох"
+
+msgid "Resume"
+msgstr "Үргэлжлүүлэх"
+
+msgid "Stop"
+msgstr "Зогсоох"
+
+msgid "Mute"
+msgstr "Дууг хаах"
+
+msgid "Connect"
+msgstr "Холбогдох"
+
+msgid "Connect…"
+msgstr "Холбогдох…"
+
+msgid "Disconnect"
+msgstr "Салгах"
+
+msgid "Connecting…"
+msgstr "Холбогдож байна…"
+
+msgid "Connected"
+msgstr "Холбогдсон"
+
+msgid "Not connected"
+msgstr "Холбогдоогүй"
+
+msgid "Loading…"
+msgstr "Ачаалж байна…"
+
+msgid "Waiting…"
+msgstr "Хүлээж байна…"
+
+msgid "Searching…"
+msgstr "Хайж байна…"
+
+msgid "Paused"
+msgstr "Түр зогссон"
+
+msgid "No Results"
+msgstr "Илэрц олдсонгүй"
+
+msgid "No results"
+msgstr "Илэрц олдсонгүй"
+
+msgid "Untitled"
+msgstr "Нэргүй"
+
+#. No item is chosen
+msgid "None"
+msgstr "Байхгүй"
+
+#. Everything of a list
+msgid "All"
+msgstr "Бүгд"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "Бусад"
+
+msgid "Unknown"
+msgstr "Тодорхойгүй"
+
+msgid "Automatic"
+msgstr "Автомат"
+
+msgid "Default"
+msgstr "Өгөгдмөл"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "Өөрийн сонголт"
+
+msgid "Custom…"
+msgstr "Өөрийн сонголт…"
+
+#. A state
+msgid "On"
+msgstr "Асаалттай"
+
+#. A state
+msgid "Off"
+msgstr "Унтраалттай"
+
+msgid "Yes"
+msgstr "Тийм"
+
+msgid "No"
+msgstr "Үгүй"
+
+msgid "Never"
+msgstr "Хэзээ ч үгүй"
+
+msgid "Always"
+msgstr "Үргэлж"
+
+msgid "Today"
+msgstr "Өнөөдөр"
+
+msgid "Yesterday"
+msgstr "Өчигдөр"
+
+msgid "Tomorrow"
+msgstr "Маргааш"
+
+msgid "Name"
+msgstr "Нэр"
+
+msgid "Title"
+msgstr "Гарчиг"
+
+msgid "Size"
+msgstr "Хэмжээ"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "Төрөл"
+
+msgid "Type"
+msgstr "Төрөл"
+
+msgid "Status"
+msgstr "Төлөв"
+
+msgid "Date"
+msgstr "Огноо"
+
+msgid "Time"
+msgstr "Цаг"
+
+msgid "Description"
+msgstr "Тайлбар"
+
+msgid "Details"
+msgstr "Дэлгэрэнгүй"
+
+msgid "Version"
+msgstr "Хувилбар"
+
+msgid "Password"
+msgstr "Нууц үг"
+
+msgid "Username"
+msgstr "Хэрэглэгчийн нэр"
+
+msgid "Email"
+msgstr "Имэйл"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "Хаяг"
+
+msgid "Folder"
+msgstr "Хавтас"
+
+#. A file, not the menu
+msgid "File"
+msgstr "Файл"
+
+msgid "Files"
+msgstr "Файл"
+
+msgid "Device"
+msgstr "Төхөөрөмж"
+
+msgid "Devices"
+msgstr "Төхөөрөмж"
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "Phone"
+msgstr "Утас"
+
+msgid "Color"
+msgstr "Өнгө"
+
+msgid "Font"
+msgstr "Фонт"
+
+msgid "Language"
+msgstr "Хэл"
+
+msgid "Region"
+msgstr "Бүс нутаг"
+
+msgid "General"
+msgstr "Ерөнхий"
+
+msgid "Appearance"
+msgstr "Харагдах байдал"
+
+msgid "Advanced"
+msgstr "Нарийвчилсан"
+
+msgid "Privacy"
+msgstr "Нууцлал"
+
+msgid "Notifications"
+msgstr "Мэдэгдэл"
+
+msgid "Keyboard"
+msgstr "Гар"
+
+#. The hardware
+msgid "Display"
+msgstr "Дэлгэц"
+
+msgid "Sound"
+msgstr "Дуу"
+
+msgid "Network"
+msgstr "Сүлжээ"
+
+msgid "Battery"
+msgstr "Батарей"
+
+msgid "Storage"
+msgstr "Хадгалах сан"
+
+#. RAM
+msgid "Memory"
+msgstr "Санах ой"
+
+msgid "Help"
+msgstr "Тусламж"
+
+msgid "Learn More"
+msgstr "Дэлгэрэнгүй үзэх"
+
+msgid "Get Started"
+msgstr "Эхлэх"
+
+msgid "Sign In"
+msgstr "Нэвтрэх"
+
+msgid "Sign In…"
+msgstr "Нэвтрэх…"
+
+msgid "Sign Out"
+msgstr "Бүртгэлээс гарах"
+
+msgid "Turn On"
+msgstr "Асаах"
+
+msgid "Turn Off"
+msgstr "Унтраах"
+
+#. The side
+msgid "Left"
+msgstr "Зүүн"
+
+#. The side
+msgid "Right"
+msgstr "Баруун"
+
+msgid "Center"
+msgstr "Төв"
+
+#. The edge
+msgid "Top"
+msgstr "Дээд"
+
+msgid "Bottom"
+msgstr "Доод"
+
+msgid "Small"
+msgstr "Жижиг"
+
+msgid "Medium"
+msgstr "Дунд"
+
+msgid "Large"
+msgstr "Том"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "Цайвар"
+
+msgid "Dark"
+msgstr "Бараан"
+
+msgid "Desktop"
+msgstr "Ажлын талбар"
+
+msgid "Downloads"
+msgstr "Татсан файлууд"
+
+msgid "Documents"
+msgstr "Документ"
+
+msgid "Pictures"
+msgstr "Зураг"
+
+msgid "Music"
+msgstr "Хөгжим"
+
+msgid "Videos"
+msgstr "Видео"
+
+#. The place
+msgid "Trash"
+msgstr "Хогийн сав"
+
+msgid "Quick Look"
+msgstr "Түргэн харах"
+
+#. The verb
+msgid "Send"
+msgstr "Илгээх"
+
+msgid "Send…"
+msgstr "Илгээх…"
+
+msgid "Receive"
+msgstr "Хүлээн авах"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "Саяхны"
+
+msgid "Favorites"
+msgstr "Дуртай"
+
+msgid "Sort By"
+msgstr "Эрэмбэлэх"
+
+msgid "View As"
+msgstr "Харагдац"
+
+#. A way to show items
+msgid "List"
+msgstr "Жагсаалт"
+
+msgid "Grid"
+msgstr "Тор"
+
+msgid "Error"
+msgstr "Алдаа"
+
+msgid "Warning"
+msgstr "Анхааруулга"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "Хуулсан"
+
+msgid "Move Up"
+msgstr "Дээш зөөх"
+
+msgid "Move Down"
+msgstr "Доош зөөх"
+
+msgid "Rotate Left"
+msgstr "Зүүн тийш эргүүлэх"
+
+msgid "Rotate Right"
+msgstr "Баруун тийш эргүүлэх"
+
+msgid "Previous Tab"
+msgstr "Өмнөх таб"
+
+msgid "Next Tab"
+msgstr "Дараагийн таб"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "Бэхлэх"
+
+msgid "Unpin"
+msgstr "Бэхэлснийг болиулах"
+
+msgid "Preview"
+msgstr "Урьдчилан харах"
+
+msgid "Options"
+msgstr "Сонголт"
+
+msgid "Not Now"
+msgstr "Одоо биш"
+
+#. Where lines of a text go
+msgid "Text Direction"
+msgstr "Текстийн чиглэл"
+
+#. A text whose lines go from left to right, or from right to left in Arabic
+msgid "Horizontal"
+msgstr "Хэвтээ"
+
+#. A text whose lines go from top to bottom, and the next one is at the left, as in Japanese books
+msgid "Vertical, Right to Left"
+msgstr "Босоо, баруунаас зүүн"
+
+#. A text whose lines go from top to bottom, and the next one is at the right, as in Mongolian
+msgid "Vertical, Left to Right"
+msgstr "Босоо, зүүнээс баруун"

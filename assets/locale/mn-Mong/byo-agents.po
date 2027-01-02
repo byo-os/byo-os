@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "ᠠᠳᠠᠯᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠬᠤ…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "ᠵᠢᠷᠤᠭ ᠡᠰᠡᠪᠡᠯ ᠹᠠᠢᠯ ᠨᠠᠭᠠᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠡᠷᠢᠬᠦ…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠳᠤ ᠣᠴᠢᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "ᠲᠡᠭᠦᠰᠭᠡᠯ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠰᠠᠩ᠎ᠠᠴᠠ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "ᠪᠣᠳᠣᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent}᠂ ᠬᠠᠪᠴᠢᠭᠤᠷ᠄ {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "ᠲᠠᠨ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Claude Code, Codex ᠵᠡᠷᠭᠡ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠹᠠᠢᠯ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {first}"
+msgstr[1] "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ {count} ᠵᠠᠩᠭᠢ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠳᠠᠷᠠᠭᠠᠬᠢ᠄ {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠬᠦ᠄ {name}᠃ ᠹᠠᠢᠯ ᠨᠡᠮᠡᠬᠦ ᠪᠣᠯ @ ᠭᠡᠵᠦ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} / {total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠳᠤ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠰᠠᠩ᠎ᠠᠴᠠ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} ᠪᠠᠭᠤᠯᠭᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "ᠪᠤᠶᠤ {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ᠂ ᠫᠷᠣᠭᠷᠠᠮ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "ᠲᠣᠪᠴᠢ ᠮᠡᠳᠡᠭᠡ"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠦᠨ ᠴᠣᠩᠬᠣ ᠨᠡᠭᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠣᠯ ᠲᠡᠨᠳᠡ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠶᠠᠪᠤᠴᠠ᠎ᠶᠢ ᠥᠪᠡᠷ ᠬᠠᠷᠢᠭᠤᠴᠠᠵᠤ᠂ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠵᠦᠢᠯ᠎ᠢᠶᠡᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠳᠠᠭ᠃ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠂ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠶᠡᠷᠦ᠎ᠡᠴᠡ ᠦᠵᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "ᠡᠨᠡ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠬᠡᠷᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠭᠦᠨ᠎ᠢ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr ""
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ᠄ {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ᠄ {command}᠂ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ᠄ {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Agent Client Protocol᠎ᠢ stdin ᠪᠠ stdout᠎ᠢᠶᠠᠷ ᠳᠡᠮᠵᠢᠳᠡᠭ ᠶᠠᠮᠠᠷ ᠴᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠵᠠᠷᠯᠢᠭ ᠨᠢ ᠲᠡᠭᠦᠨ᠎ᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡᠨ᠎ᠳᠦ ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "ᠵᠠᠷᠯᠢᠭ᠂ ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "ᠣᠷᠴᠢᠨ᠎ᠤ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ᠂ ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ NAME=value᠂ ᠮᠥᠷ ᠪᠦᠷᠢ᠎ᠳᠦ ᠨᠢᠭᠡ"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠰᠠᠩ᠎ᠠᠴᠠ…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agent Client Protocol᠎ᠤᠨ ᠳᠠᠩᠰᠠᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠰᠠᠩ ᠳᠠᠬᠢ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠃ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠢ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠵᠣᠬᠢᠶᠠᠭᠰᠠᠨ᠂ BYO/OS᠎ᠦᠨ ᠬᠡᠨ ᠴᠤ ᠰᠢᠯᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ᠃"
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "ᠡᠨᠡ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠪᠢᠴᠢᠭᠰᠡᠨ᠃ ᠣᠴᠢᠬᠤ ᠬᠠᠶᠢᠭ᠄"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "ᠡᠨᠡ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠪᠢᠴᠢᠭᠰᠡᠨ᠃ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠪᠢᠰᠢ ᠲᠤᠯᠠ ᠵᠥᠪᠬᠡᠨ ᠬᠠᠭᠤᠯᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠄"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠪᠣᠳᠣᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠳᠠᠭᠤᠰᠬᠤ ᠪᠤᠶᠤ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠬᠦ"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠨᠢ ᠬᠠᠷᠠᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "ᠪᠠᠰᠠ {count} ᠮᠥᠷ"
+msgstr[1] "ᠪᠠᠰᠠ {count} ᠮᠥᠷ"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "ᠰᠢᠨ᠎ᠡ᠂ {count} ᠮᠥᠷ"
+msgstr[1] "ᠰᠢᠨ᠎ᠡ᠂ {count} ᠮᠥᠷ"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "ᠮᠥᠷ {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "ᠪᠠᠰᠠ {count} ᠮᠥᠷ᠎ᠢ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+msgstr[1] "ᠪᠠᠰᠠ {count} ᠮᠥᠷ᠎ᠢ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "ᠦᠵᠦᠭᠦᠷ᠎ᠦᠨ ᠭᠠᠷᠭᠠᠯᠲᠠ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠂ ᠪᠠᠢᠳᠠᠯ᠄ {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠂ ᠳᠣᠬᠢᠶ᠎ᠠ᠄ {signal}"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "ᠢᠯᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "ᠶᠠᠮᠠᠷ ᠨᠢᠭᠡ ᠵᠦᠢᠯ"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ᠄ {name}"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "ᠪᠣᠳᠣᠯ"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} ᠮᠢᠨᠦ᠋ᠲ)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "ᠡᠨᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠬᠠᠭᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "ᠡᠨᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠬᠠᠷᠠᠬᠠᠨ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "{name} ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠣᠯ ᠤᠷᠢᠳᠠᠪᠠᠷ ᠪᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠳᠦ ᠪᠠᠭ᠎ᠠ ᠵᠡᠷᠭᠡ ᠴᠠᠭ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "{name} ᠵᠣᠭᠰᠣᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ {name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "ᠲᠥᠯᠥᠪᠯᠡᠭᠡ"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "ᠲᠥᠯᠥᠪᠯᠡᠭᠡ᠂ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠄ {done} / {total}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠵᠠᠷᠯᠢᠭ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠶᠠᠮᠠᠷ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠬᠢᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠶᠠᠮᠠᠷ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠤᠰᠠᠳᠬᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠶᠠᠮᠠᠷ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠶᠠᠮᠠᠷ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠬᠠᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠺᠣᠳ᠋ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠥᠭᠡᠷ᠎ᠡ ᠵᠠᠭᠪᠤᠷ᠎ᠲᠤ ᠰᠢᠯᠵᠢᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠪᠠᠭᠠᠵᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠥᠪᠡᠷ᠎ᠦᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ ᠭᠠᠳᠠᠭᠤᠷᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠡᠷᠬᠡ᠎ᠶᠢ ᠲᠣᠭᠲᠠᠭᠠᠳᠠᠭ ᠹᠠᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠥᠪᠡᠷ᠎ᠦᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ ᠭᠠᠳᠠᠭᠤᠷᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} ᠠᠰᠠᠭᠤᠬᠤ ᠵᠦᠢᠯ᠎ᠲᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "{name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}᠂ ᠡᠬᠢᠯᠡᠬᠦ ᠮᠥᠷ᠄ {line}"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "ᠮᠥᠷ"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "ᠬᠤᠪᠢᠰᠤᠭᠴᠢ"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (ᠡᠷᠬᠡᠪᠰᠢ ᠪᠢᠰᠢ)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "ᠡᠨᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠳᠤ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "ᠡᠨᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠳᠤ ᠹᠠᠢᠯ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "ᠡᠨᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ᠎ᠳᠤ ᠵᠠᠷᠯᠢᠭ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠᠰᠠ {count}"

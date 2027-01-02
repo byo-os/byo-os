@@ -1,0 +1,1909 @@
+# Glossary: ᠮᠣᠩᠭᠣᠯ (Mongolian in the traditional script, Hudum), a beta that nobody who reads the script has reviewed
+#
+# Sources used:
+# - https://www.unicode.org/notes/tn57/ (UTN #57, version 4: encoding)
+# - https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-13/ (U+180E before endings)
+# - https://gitee.com/openkylin and https://github.com/ukui (translations of openKylin and UKUI for Inner Mongolia: most words. They are typed by shape, so only the words are from there, not the spelling)
+# - https://www.7-zip.org/ (Lang/mng.txt of 7-Zip 24.09, “Mongolian (Unicode)” by Saqirilatu and others)
+# - https://github.com/DB-DB09/mongolian-weather (an app in the script)
+# - https://github.com/suragch/mongol-library (Cut, Copy, Paste)
+# - https://github.com/amjil/mgl-notes-app (the trash)
+# - https://github.com/sainaaBL3SSyou/Cryllic2Script (toli_data.csv: a dictionary from Cyrillic to the script)
+# - https://kaikki.org/dictionary/Mongolian/ (Wiktionary, with the script)
+# - https://github.com/Montlok/mn-orthography (words as Inner Mongolia types them)
+# - https://github.com/gege-mn/gege-converter (its rules for spelling)
+# - https://github.com/unicode-org/cldr (common/main/mn_Mong*.xml)
+# Not reachable when this was written: mongoltoli.mn, Menksoft, Delehi. Nothing of Microsoft for mn-Mong was found.
+#
+# Above each term is where it is from:
+# - from: the word is used for this in that software. “dictionary” alone: the word of a dictionary for what Mongolia says, or for the meaning
+# - composed: put together from words of openKylin/UKUI, but not found as a whole
+# - unsure: the best that we know, not found in any software
+# “Mongolia:” in a note is what mn.toml has, in Cyrillic.
+
+language = "mn-Mong"
+name = "ᠮᠣᠩᠭᠣᠯ"
+
+[style]
+address = "Sentences to people are polite, with ᠲᠠ where “you” is needed at all. Requests end in -ᠭᠠᠷᠠᠢ/-ᠭᠡᠷᠡᠢ (ᠬᠦᠯᠢᠶᠡᠭᠡᠷᠡᠢ, ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ), never in a bare imperative. Leave out “your” and “please” where the verb says enough"
+buttons = "Buttons and menu items are verbal nouns in -ᠬᠤ/-ᠬᠦ, never imperatives: ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ, ᠨᠡᠭᠡᠭᠡᠬᠦ, ᠤᠰᠠᠳᠬᠠᠬᠤ. Titles of menus, pages and settings are nouns, or the same form"
+states = "Finished: -ᠭᠰᠠᠨ/-ᠭᠰᠡᠨ as a label (ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ), -ᠪᠠ/-ᠪᠡ in a sentence (ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠪᠠ). Going on: -ᠵᠤ/-ᠵᠦ or -ᠴᠤ/-ᠴᠦ with ᠪᠠᠢᠨ᠎ᠠ and “…”: ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…. Failed: -ᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ, such as ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ. Not possible: -ᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+questions = "Verbal noun and ᠤᠤ or ᠦᠦ as a word of its own after a space, then ?: ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?. The button repeats the verb: ᠤᠰᠠᠳᠬᠠᠬᠤ, ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+negation = "ᠦᠭᠡᠢ as a word of its own after the verbal noun: ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ"
+capitals = "The script has none. Keep the capitals of Latin names (Wi-Fi, PDF, Dock)"
+quotes = "《 》 with 〈 〉 inside, for names of files and so on: 《{name}》"
+punctuation = "᠂ for a comma, ᠃ at the end of sentences, ᠄ for a colon, each after the word without a space and with one behind it. ? and ! as they are, ⁈ for both. “…” is the one character U+2026, at the end, without a space. No ᠃ after labels, buttons and titles"
+numbers = "European digits, never ᠐–᠙: 1,234.5; 50%; 12 MB. A space between a number and the noun after it. No plural marker (-ᠨᠠᠷ, -ᠤᠳ, -ᠨᠤᠭᠤᠳ) after numbers: {count} ᠹᠠᠢᠯ, not ᠹᠠᠢᠯᠨᠤᠭᠤᠳ. Labels have none either. Dates: 2027 ᠣᠨ᠎ᠤ 1 ᠰᠠᠷ᠎ᠠ᠎ᠶᠢᠨ 5"
+spacing = "One space between words. Never a space before a case ending or a separated ᠎ᠠ: that is U+180E, see encoding"
+encoding = "Letters are what is spoken, as in UTN #57, never what looks the same: ᠣ U+1823 and ᠤ U+1824, ᠥ U+1825 and ᠦ U+1826, ᠲ U+1832 and ᠳ U+1833, ᠬ U+182C and ᠭ U+182D, ᠩ U+1829. Separate case endings, and the separated final ᠠ/ᠡ, come after MVS U+180E, never after NNBSP U+202F or a space: ᠹᠠᠢᠯ᠎ᠤᠨ, ᠰᠢᠨ᠎ᠡ. Unicode 16 and UTN #57 want that, and Noto Sans Mongolian 3.103 draws the endings the same after both. No U+180E before ᠦᠭᠡᠢ, ᠤᠤ, ᠦᠦ, ᠪᠠ and ᠪᠣᠯᠣᠨ, which are words"
+vowels = "ᠣ and ᠥ also after a first syllable with them, as Inner Mongolia types it: ᠮᠣᠩᠭᠣᠯ, ᠰᠣᠩᠭᠣᠬᠤ, ᠴᠣᠩᠬᠣ, ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ. Dictionaries that follow the transliteration have ᠤ and ᠦ there; both look the same. Diphthongs are a vowel and ᠢ, not ᠶᠢ: ᠪᠠᠢᠬᠤ, ᠰᠠᠢᠨ, ᠦᠭᠡᠢ; only ᠬᠠᠶᠢᠭ has ᠶᠢ"
+selectors = "FVS only where the letter would else look wrong: U+180B after ᠲ inside loanwords (ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ), after ᠳ at their start or end (ᠳ᠋ᠢᠰᠺ, ᠺᠣᠳ᠋), after ᠦ in their later syllables, after a final ᠣ (ᠸᠢᠳᠧᠣ᠋), after ᠨ before ᠲ (ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ). Never in Mongolian words or endings"
+endings = "Genitive ᠎ᠶᠢᠨ after vowels, ᠎ᠤᠨ/᠎ᠦᠨ after consonants, ᠎ᠤ/᠎ᠦ after ᠨ. Accusative ᠎ᠶᠢ after vowels, ᠎ᠢ after consonants. Dative ᠎ᠳᠤ/᠎ᠳᠦ, after b, g, r, s, d ᠎ᠲᠤ/᠎ᠲᠦ. Ablative ᠎ᠠᠴᠠ/᠎ᠡᠴᠡ. Instrumental ᠎ᠪᠠᠷ/᠎ᠪᠡᠷ, ᠎ᠢᠶᠠᠷ/᠎ᠢᠶᠡᠷ. With: ᠎ᠲᠠᠢ/᠎ᠲᠡᠢ. Which of two it is follows the vowels of the word"
+placeholders = "Never put an ending on a variable such as {name}, as it depends on the last letter and vowels. Put a noun after it that takes the ending: 《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?, {app} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ. Or put it after ᠄, or make it the subject. Nouns for that: ᠹᠠᠢᠯ, ᠬᠠᠪᠴᠢᠭᠤᠷ, ᠬᠡᠷᠡᠭᠯᠡᠭᠡ, ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ, ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ, ᠰᠦᠯᠵᠢᠶ᠎ᠡ, ᠵᠦᠢᠯ for anything. After a number, the noun takes the ending: {count} ᠹᠠᠢᠯ᠎ᠢ"
+loanwords = "Inner Mongolian words come before international ones (ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ, not ᠰᠧᠷᠸᠧᠷ). Loanwords are written with ᠧ, ᠺ, ᠹ, ᠫ. Names of products and standards stay in Latin letters: Wi-Fi, PDF, USB, Cookie, Dock. Endings on them also come after U+180E, if they can't be avoided: PDF ᠹᠠᠢᠯ᠎ᠢ"
+other = "The verb is last. Leave out “it” and “successfully”. Keep to one word for each term here, as this is a beta that nobody has reviewed yet. Lines run from top to bottom, and columns from left to right, so never write “left”, “above” or “the row below” without looking"
+plural_forms = "nplurals=2; plural=(n != 1);"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "File"
+to = "ᠹᠠᠢᠯ"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "Edit"
+to = "ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+avoid = ["ᠵᠠᠰᠠᠬᠤ"]
+note = "Mongolia: Засах"
+
+# from: 7-Zip, openKylin/UKUI
+[[term]]
+en = "View"
+to = "ᠦᠵᠡᠬᠦ"
+note = "openKylin also has ᠪᠠᠢᠴᠠᠭᠠᠨ ᠦᠵᠡᠬᠦ; Mongolia: Харагдац"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Window"
+to = "ᠴᠣᠩᠬᠣ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Help"
+to = "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ"
+note = "7-Zip: ᠬᠠᠪᠰᠤᠷᠤᠮᠵᠢ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Go"
+to = "ᠣᠴᠢᠬᠤ"
+note = "verbal noun, as a menu title"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Folder"
+to = "ᠬᠠᠪᠴᠢᠭᠤᠷ"
+avoid = ["ᠬᠠᠪᠲᠠᠰᠤ"]
+note = "7-Zip, and openKylin in places: ᠬᠠᠪᠲᠠᠰᠤ, which is Clipboard’s word here; Mongolia: Хавтас"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Document"
+to = "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+avoid = ["ᠠᠯᠪᠠᠨ ᠪᠢᠴᠢᠭ"]
+note = "openKylin also has ᠠᠯᠪᠠᠨ ᠪᠢᠴᠢᠭ, which is an official paper; Mongolia: Документ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Desktop"
+to = "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ"
+note = "Mongolia: Ажлын талбар"
+
+# a name
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "the name stays in Latin letters"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Taskbar"
+to = "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Menu"
+to = "ᠲᠣᠪᠶᠣᠭ"
+note = "Mongolia: Цэс"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Menu bar"
+to = "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Toolbar"
+to = "ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Sidebar"
+to = "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Tab"
+to = "ᠱᠣᠰᠢᠭ᠎ᠠ"
+note = "openKylin: ᠱᠣᠰᠢᠭ᠎ᠠ ᠬᠠᠭᠤᠳᠠᠰᠤ or ᠱᠣᠰᠢᠭ᠎ᠠ ᠴᠠᠭᠠᠰᠤ. The same word as Bookmark: say ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ there; Mongolia: Таб"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Button"
+to = "ᠳᠠᠷᠤᠭᠤᠯ"
+note = "openKylin uses ᠳᠠᠷᠤᠪᠴᠢ for keys and some buttons; Mongolia: Товч"
+
+# unsure
+[[term]]
+en = "Checkbox"
+to = "ᠰᠣᠩᠭᠣᠬᠤ ᠨᠢᠳᠦ"
+
+# unsure
+[[term]]
+en = "Slider"
+to = "ᠭᠤᠯᠠᠰᠤᠭᠤᠯᠤᠭᠴᠢ"
+
+# unsure
+[[term]]
+en = "Field"
+to = "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ"
+note = "what one types into"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Dialog"
+to = "ᠬᠠᠷᠢᠯᠴᠠᠬᠤ ᠴᠣᠩᠬᠣ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Notification"
+to = "ᠮᠡᠳᠡᠭᠳᠡᠯ"
+
+# from: dictionary
+[[term]]
+en = "Alert"
+to = "ᠠᠩᠬᠠᠷᠤᠭᠤᠯᠭ᠎ᠠ"
+note = "openKylin has ᠰᠠᠨᠠᠭᠤᠯᠤᠮᠵᠢ for alerts, which is Prompt here; Mongolia: Сэрэмжлүүлэг"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Shortcut"
+to = "ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+note = "keys; Mongolia: Товчлол"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Setting"
+to = "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Settings"
+to = "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+note = "no plural marker"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Defaults"
+to = "ᠠᠶᠠᠳᠠᠯ"
+note = "Restore Defaults: ᠠᠶᠠᠳᠠᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Preferences"
+to = "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+note = "the same as Settings"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Appearance"
+to = "ᠭᠠᠳᠠᠭᠠᠳᠤ ᠦᠵᠡᠮᠵᠢ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Theme"
+to = "ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ"
+note = "Mongolia: Загвар"
+
+# unsure
+[[term]]
+en = "Accent color"
+to = "ᠲᠣᠳᠤᠳᠬᠠᠬᠤ ᠥᠩᠭᠡ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Wallpaper"
+to = "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ"
+note = "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ where the desktop is clear from the context"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Icon"
+to = "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+note = "Mongolia: Дүрс"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Font"
+to = "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+note = "Mongolia: Фонт"
+
+# unsure
+[[term]]
+en = "Typeface"
+to = "ᠦᠰᠦᠭ᠎ᠦᠨ ᠬᠡᠪ"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Bold"
+to = "ᠪᠦᠳᠦᠭᠦᠨ"
+note = "the word is in dictionaries, but not found in an interface"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Italic"
+to = "ᠨᠠᠯᠠᠭᠤ"
+note = "the word is in dictionaries, but not found in an interface"
+
+# unsure
+[[term]]
+en = "Underline"
+to = "ᠳᠣᠣᠭᠤᠷ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Clipboard"
+to = "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+# from: openKylin/UKUI, mongol-library
+[[term]]
+en = "Cut"
+to = "ᠬᠠᠢᠴᠢᠯᠠᠬᠤ"
+note = "openKylin also has ᠡᠰᠬᠡᠬᠦ"
+
+# from: mongol-library, dictionary
+[[term]]
+en = "Copy"
+to = "ᠬᠠᠭᠤᠯᠬᠤ"
+avoid = ["ᠺᠣᠫᠢᠳᠠᠬᠤ"]
+note = "openKylin: ᠺᠣᠫᠢᠳᠠᠬᠤ; 7-Zip: ᠬᠣᠣᠰᠯᠠᠬᠤ"
+
+# from: openKylin/UKUI, mongol-library
+[[term]]
+en = "Paste"
+to = "ᠨᠠᠭᠠᠬᠤ"
+note = "Mongolia: Буулгах"
+
+# from: dictionary
+[[term]]
+en = "Undo"
+to = "ᠪᠤᠴᠠᠭᠠᠬᠤ"
+avoid = ["ᠬᠠᠰᠤᠬᠤ"]
+note = "openKylin: ᠬᠠᠰᠤᠬᠤ or ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠬᠤ, which read like Delete and Cancel; Mongolia: Буцаах"
+
+# unsure
+[[term]]
+en = "Redo"
+to = "ᠳᠠᠬᠢᠵᠤ ᠬᠢᠬᠦ"
+note = "Mongolia: Дахин хийх"
+
+# from: openKylin/UKUI, 7-Zip, mongol-library, dictionary
+[[term]]
+en = "Select"
+to = "ᠰᠣᠩᠭᠣᠬᠤ"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "Select All"
+to = "ᠪᠦᠬᠦᠨ᠎ᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+note = "library by suragch: ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Find"
+to = "ᠡᠷᠢᠬᠦ"
+note = "in the text one is looking at; Mongolia: Хайх"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Replace"
+to = "ᠰᠣᠯᠢᠬᠤ"
+
+# from: openKylin/UKUI, mongolian-weather, dictionary
+[[term]]
+en = "Search"
+to = "ᠬᠠᠢᠬᠤ"
+note = "openKylin also has ᠬᠠᠢᠯᠲᠠ (noun) and ᠡᠷᠢᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Filter"
+to = "ᠰᠢᠭᠰᠢᠨ ᠰᠣᠩᠭᠣᠬᠤ"
+note = "Mongolia: Шүүлтүүр"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Sort"
+to = "ᠳᠠᠷᠠᠭᠠᠯᠠᠯ"
+note = "openKylin: ᠳᠡᠰ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ; by something: ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠳᠠᠷᠠᠭᠠᠯᠠᠬᠤ"
+
+# from: 7-Zip, openKylin/UKUI
+[[term]]
+en = "Delete"
+to = "ᠤᠰᠠᠳᠬᠠᠬᠤ"
+avoid = ["ᠬᠠᠰᠤᠬᠤ"]
+note = "openKylin mostly has ᠬᠠᠰᠤᠬᠤ, which is Remove here; Mongolia: Устгах"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Remove"
+to = "ᠬᠠᠰᠤᠬᠤ"
+note = "from a list, not from the disk"
+
+# from: mgl-notes-app
+[[term]]
+en = "Move to Trash"
+to = "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠬᠦ"
+
+# from: mgl-notes-app
+[[term]]
+en = "Trash"
+to = "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ"
+note = "openKylin: ᠬᠣᠭᠯᠠᠭᠤᠷ; 7-Zip: ᠬᠣᠭ ᠬᠤᠷᠢᠶᠠᠭᠴᠢ"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Empty Trash"
+to = "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠶᠢ ᠬᠣᠭᠣᠰᠣᠯᠠᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Restore"
+to = "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "Rename"
+to = "ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+note = "Mongolia: Нэр өөрчлөх"
+
+# from: dictionary
+[[term]]
+en = "Duplicate"
+to = "ᠬᠤᠪᠢᠯᠠᠬᠤ"
+avoid = ["ᠬᠠᠭᠤᠯᠬᠤ"]
+note = "Copy is ᠬᠠᠭᠤᠯᠬᠤ; openKylin has ᠬᠠᠭᠤᠯᠪᠤᠷᠢ ᠳᠡᠪᠲᠡᠷ for the noun"
+
+# from: openKylin/UKUI
+[[term]]
+en = "New"
+to = "ᠰᠢᠨ᠎ᠡ"
+note = "with what is made: ᠰᠢᠨ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Open"
+to = "ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Open With"
+to = "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ"
+note = "followed by “…” where a dialog opens"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Close"
+to = "ᠬᠠᠭᠠᠬᠤ"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Save"
+to = "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Save As…"
+to = "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+note = "Mongolia: Өөр нэрээр хадгалах…"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Don't Save"
+to = "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Cancel"
+to = "ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+note = "7-Zip, and openKylin in places: ᠪᠣᠯᠢᠬᠤ; Mongolia: Цуцлах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "OK"
+to = "ᠪᠠᠲᠤᠯᠠᠬᠤ"
+note = "7-Zip: ᠲᠡᠭᠡ; Mongolia: ОК"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Done"
+to = "ᠳᠠᠭᠤᠰᠪᠠ"
+note = "the button that closes something finished"
+
+# unsure
+[[term]]
+en = "Apply"
+to = "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+avoid = ["ᠪᠠᠲᠤᠯᠠᠬᠤ"]
+note = "openKylin has ᠪᠠᠲᠤᠯᠠᠬᠤ, which is OK here; Mongolia: Хэрэгжүүлэх"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Add"
+to = "ᠨᠡᠮᠡᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Create"
+to = "ᠪᠠᠢᠭᠤᠯᠬᠤ"
+note = "7-Zip: ᠡᠭᠦᠰᠬᠡᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Continue"
+to = "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+note = "openKylin: ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠬᠦ"
+
+# from: dictionary
+[[term]]
+en = "Skip"
+to = "ᠠᠯᠭᠠᠰᠠᠬᠤ"
+note = "openKylin has ᠦᠰᠦᠷᠦᠨ ᠭᠠᠷᠬᠤ"
+
+# from: openKylin/UKUI, mongolian-weather, dictionary
+[[term]]
+en = "Back"
+to = "ᠪᠤᠴᠠᠬᠤ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Next"
+to = "ᠳᠠᠷᠠᠭᠠᠬᠢ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Previous"
+to = "ᠡᠮᠦᠨᠡᠬᠢ"
+note = "openKylin also has ᠳᠡᠭᠡᠷᠡᠬᠢ"
+
+# from: 7-Zip, openKylin/UKUI
+[[term]]
+en = "Quit"
+to = "ᠭᠠᠷᠬᠤ"
+note = "openKylin: ᠪᠤᠴᠠᠵᠤ ᠭᠠᠷᠬᠤ"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Force Quit"
+to = "ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ"
+note = "from openKylin's ᠠᠯᠪᠠ᠎ᠪᠠᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Restart"
+to = "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Shut Down"
+to = "ᠮᠠᠰᠢᠨ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ"
+note = "Mongolia: Унтраах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Sleep"
+to = "ᠤᠨᠲᠠᠬᠤ"
+note = "Mongolia: Нойрсуулах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Lock Screen"
+to = "ᠳᠡᠯᠭᠡᠴᠡ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+note = "Mongolia: Дэлгэцийг түгжих"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Log In"
+to = "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ"
+note = "Mongolia: Нэвтрэх"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Log Out"
+to = "ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ"
+note = "openKylin: ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ; Mongolia: Системээс гарах"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "User"
+to = "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Account"
+to = "ᠳᠠᠩᠰᠠ"
+note = "Mongolia: Бүртгэл"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Administrator"
+to = "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ"
+note = "Mongolia: Админ"
+
+# from: dictionary
+[[term]]
+en = "Guest"
+to = "ᠵᠣᠴᠢᠨ"
+note = "openKylin: ᠵᠣᠷᠴᠢᠭᠴᠢ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Password"
+to = "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+note = "7-Zip: ᠨᠢᠭᠤᠴᠠ ᠨᠣᠮᠧᠷ; Mongolia: Нууц үг"
+
+# unsure
+[[term]]
+en = "Passkey"
+to = "ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Username"
+to = "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Email"
+to = "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ"
+note = "openKylin also has ᠢᠮᠧᠯ; Mongolia: Имэйл"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Email address"
+to = "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Mailbox"
+to = "ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠢᠷᠴᠠᠭ"
+
+# unsure
+[[term]]
+en = "Inbox"
+to = "ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ"
+note = "Mongolia: Ирсэн имэйл"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Drafts"
+to = "ᠨᠣᠣᠷᠠᠭ"
+note = "no plural marker"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Sent"
+to = "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+# unsure
+[[term]]
+en = "Junk"
+to = "ᠬᠣᠭ ᠰᠢᠤᠳᠠᠨ"
+note = "Mongolia: Спам"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Attachment"
+to = "ᠳᠠᠭᠠᠯᠳᠠ ᠮᠠᠲ᠋ᠧᠷᠢᠶᠠᠯ"
+note = "Mongolia: Хавсралт"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Reply"
+to = "ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Forward"
+to = "ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ"
+note = "from openKylin's word for transferring; sending mail on isn't in it"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Message"
+to = "ᠵᠠᠩᠭᠢ"
+note = "openKylin: ᠰᠤᠷᠠᠭ ᠵᠠᠩᠭᠢ (information); Mongolia: Мессеж"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Chat"
+to = "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+note = "as a verb: ᠶᠠᠷᠢᠯᠴᠠᠬᠤ; Mongolia: Чат"
+
+# unsure
+[[term]]
+en = "Contact"
+to = "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "Group"
+to = "ᠪᠦᠯᠦᠭ"
+
+# from: dictionary
+[[term]]
+en = "Invite"
+to = "ᠤᠷᠢᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Share"
+to = "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+note = "openKylin also has ᠬᠠᠮᠲᠤᠪᠠᠷ ᠡᠳᠯᠡᠬᠦ"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Shared"
+to = "ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠭᠰᠠᠨ"
+
+# from: dictionary
+[[term]]
+en = "Link"
+to = "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+note = "address; openKylin has ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Link"
+to = "ᠬᠣᠯᠪᠣᠬᠤ"
+note = "verb: devices"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Device"
+to = "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Computer"
+to = "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+note = "a laptop is ᠭᠠᠷ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Phone"
+to = "ᠭᠠᠷ ᠤᠲᠠᠰᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Tablet"
+to = "ᠬᠠᠪᠲᠠᠭᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+note = "Mongolia: Таблет"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Display"
+to = "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ"
+note = "the hardware; Mongolia: Дэлгэц"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Screen"
+to = "ᠳᠡᠯᠭᠡᠴᠡ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Resolution"
+to = "ᠢᠯᠭᠠᠮᠵᠢ"
+note = "Mongolia: Нягтрал"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Brightness"
+to = "ᠭᠡᠷᠡᠯᠲᠦᠴᠡ"
+note = "openKylin also has ᠭᠡᠷᠡᠯ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ; Mongolia: Гэрэлтүүлэг"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Battery"
+to = "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ"
+note = "openKylin writes the Chinese word, ᠳ᠋ᠢᠶᠠᠨ ᠴᠢ; Mongolia: Батарей"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Charging"
+to = "ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+note = "openKylin has ᠴᠡᠨᠡᠭ for the charge"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Power"
+to = "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠭᠦᠰᠭᠡᠭᠴᠢ"
+note = "Mongolia: Тэжээл"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Network"
+to = "ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+note = "before endings ᠰᠦᠯᠵᠢᠶᠡᠨ"
+
+# a name
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+note = "the name stays in Latin letters"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Bluetooth"
+to = "ᠯᠠᠨᠶᠠ"
+note = "from Chinese, as people say it; openKylin also has ᠬᠥᠬᠡ ᠰᠢᠳᠦ; Mongolia: Bluetooth"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Connect"
+to = "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ"
+note = "openKylin also has ᠵᠠᠯᠭᠠᠬᠤ; Mongolia: Холбогдох"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Disconnect"
+to = "ᠰᠠᠯᠭᠠᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Connected"
+to = "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ"
+note = "openKylin: ᠨᠢᠭᠡᠨᠲᠡ ᠴᠥᠷᠬᠡᠯᠡᠪᠡ"
+
+# unsure
+[[term]]
+en = "Offline"
+to = "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ"
+note = "Mongolia: Офлайн"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Airplane mode"
+to = "ᠨᠢᠰᠦᠯᠲᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ"
+note = "Mongolia: Нислэгийн горим"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Hotspot"
+to = "ᠬᠠᠯᠠᠭᠤᠨ ᠴᠡᠭ"
+note = "Mongolia: Сүлжээний цэг"
+
+# unsure
+[[term]]
+en = "Router"
+to = "ᠵᠠᠮ ᠴᠢᠭᠯᠡᠭᠦᠯᠦᠭᠴᠢ"
+note = "Mongolia: Чиглүүлэгч"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Server"
+to = "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+note = "Mongolia: Сервер"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Address"
+to = "ᠬᠠᠶᠢᠭ"
+note = "in a network"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Port"
+to = "ᠦᠵᠦᠭᠦᠷ"
+note = "in a network; openKylin also writes port; Mongolia: Порт"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Proxy"
+to = "ᠣᠷᠣᠯᠠᠭᠴᠢ"
+note = "Mongolia: Прокси"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Firewall"
+to = "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ"
+note = "Mongolia: Галт хана"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Permission"
+to = "ᠡᠷᠬᠡ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Allow"
+to = "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Don't Allow"
+to = "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Allow Once"
+to = "ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Block"
+to = "ᠬᠣᠷᠢᠭᠯᠠᠬᠤ"
+note = "Mongolia: Блоклох"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Privacy"
+to = "ᠬᠤᠪᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ"
+note = "Mongolia: Нууцлал"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Security"
+to = "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ"
+note = "Mongolia: Аюулгүй байдал"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Encryption"
+to = "ᠨᠢᠭᠤᠴᠠᠯᠠᠯ"
+note = "Mongolia: Шифрлэлт"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Encrypted"
+to = "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Certificate"
+to = "ᠦᠨᠡᠮᠯᠡᠯ"
+note = "Mongolia: Сертификат"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Key"
+to = "ᠨᠢᠭᠤᠴᠠ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+note = "cryptography"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Fingerprint"
+to = "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ"
+note = "Mongolia: Хурууны хээ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Update"
+to = "ᠰᠢᠨᠡᠴᠢᠯᠡᠯ"
+note = "noun"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Update"
+to = "ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ"
+note = "verb; openKylin also has ᠰᠢᠨᠡᠳᠬᠡᠬᠦ, which is Reload here"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Install"
+to = "ᠤᠭᠰᠠᠷᠠᠬᠤ"
+note = "Mongolia: Суулгах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Uninstall"
+to = "ᠠᠴᠢᠶ᠎ᠠ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+avoid = ["ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"]
+note = "never only ᠪᠠᠭᠤᠯᠭᠠᠬᠤ, which is Download; Mongolia: Устгах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Version"
+to = "ᠬᠡᠪᠯᠡᠯ"
+note = "Mongolia: Хувилбар"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Download"
+to = "ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ"
+note = "noun; Mongolia: Таталт"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Download"
+to = "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+note = "verb; Mongolia: Татах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Upload"
+to = "ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ"
+note = "Mongolia: Байршуулах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Downloads"
+to = "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ"
+note = "the folder; Mongolia: Татсан файлууд"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Sync"
+to = "ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ"
+note = "Mongolia: Синк хийх"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Backup"
+to = "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Back Up"
+to = "ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Disk"
+to = "ᠳ᠋ᠢᠰᠺ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Drive"
+to = "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ"
+note = "a USB one: USB ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ; Mongolia: Драйв"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "Volume"
+to = "ᠡᠪᠬᠡᠮᠡᠯ"
+note = "on a disk"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Volume"
+to = "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+note = "of sound; Mongolia: Дууны түвшин"
+
+# unsure
+[[term]]
+en = "Partition"
+to = "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+note = "openKylin has only ᠬᠡᠰᠡᠭ; Mongolia: Хуваалт"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Format"
+to = "ᠹᠣᠷᠮᠠᠲ᠋ᠯᠠᠬᠤ"
+note = "verb: a disk"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Erase"
+to = "ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Mount"
+to = "ᠡᠯᠭᠦᠬᠦ"
+note = "Mongolia: Залгах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Eject"
+to = "ᠦᠰᠦᠷᠴᠦ ᠭᠠᠷᠬᠤ"
+note = "Mongolia: Гаргах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Storage"
+to = "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ"
+note = "Mongolia: Хадгалах сан"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Memory"
+to = "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ"
+note = "Mongolia: Санах ой"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Processor"
+to = "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ"
+note = "Mongolia: Процессор"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Graphics"
+to = "ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ"
+note = "Mongolia: График"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Process"
+to = "ᠶᠠᠪᠤᠴᠠ"
+note = "Mongolia: Процесс"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Task"
+to = "ᠡᠭᠦᠷᠭᠡ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "App"
+to = "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+note = "openKylin also has ᠰᠣᠹᠲ; Mongolia: Апп"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Application"
+to = "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+note = "the same as App"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Service"
+to = "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ"
+note = "Mongolia: Үйлчилгээ"
+
+# unsure
+[[term]]
+en = "Component"
+to = "ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ"
+note = "Mongolia: Бүрэлдэхүүн хэсэг"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Extension"
+to = "ᠥᠷᠭᠡᠳᠬᠡᠯ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Browser"
+to = "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+note = "openKylin also has ᠬᠠᠢᠭᠤᠷ; Mongolia: Хөтөч"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Website"
+to = "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
+note = "Mongolia: Вебсайт"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Web page"
+to = "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Bookmark"
+to = "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ"
+note = "openKylin: ᠱᠣᠰᠢᠭ᠎ᠠ; Mongolia: Хавчуурга"
+
+# from: openKylin/UKUI
+[[term]]
+en = "History"
+to = "ᠲᠡᠦᠬᠡ"
+
+# unsure
+[[term]]
+en = "Private window"
+to = "ᠨᠢᠭᠤᠴᠠ ᠴᠣᠩᠬᠣ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Cookie"
+to = "Cookie"
+note = "openKylin keeps it in Latin letters; Mongolia: Күүки"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Reload"
+to = "ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+note = "openKylin's Refresh; Mongolia: Дахин ачаалах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Home page"
+to = "ᠲᠡᠷᠢᠭᠦᠨ ᠨᠢᠭᠤᠷ"
+
+# unsure
+[[term]]
+en = "Address bar"
+to = "ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Terminal"
+to = "ᠦᠵᠦᠭᠦᠷ"
+note = "the same word as Port; the app: Terminal ᠦᠵᠦᠭᠦᠷ; Mongolia: Терминал"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Command"
+to = "ᠵᠠᠷᠯᠢᠭ"
+note = "Mongolia: Тушаал"
+
+# unsure
+[[term]]
+en = "Console"
+to = "ᠤᠳᠤᠷᠢᠳᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠲᠠᠪᠴᠠᠩ"
+note = "Mongolia: Консол"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Log"
+to = "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+note = "noun; Mongolia: Лог"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Error"
+to = "ᠪᠤᠷᠤᠭᠤ"
+note = "ᠠᠯᠳᠠᠭ᠎ᠠ is also understood; Mongolia: Алдаа"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Warning"
+to = "ᠰᠡᠷᠡᠮᠵᠢᠯᠡᠭᠦᠯᠭᠡ"
+note = "Mongolia: Анхааруулга"
+
+# unsure
+[[term]]
+en = "Crash"
+to = "ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠬᠤ"
+note = "openKylin: ᠭᠠᠯᠵᠠᠭᠤᠷᠠᠬᠤ, of the whole system"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Report"
+to = "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ"
+note = "Mongolia: Тайлан"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Feedback"
+to = "ᠬᠠᠷᠢᠭᠤ ᠲᠤᠰᠬᠠᠯ"
+note = "Mongolia: Санал хүсэлт"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "License"
+to = "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+note = "openKylin: ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠯᠡᠯᠴᠡᠭᠡᠷ; Mongolia: Лиценз"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Source code"
+to = "ᠡᠬᠢ ᠺᠣᠳ᠋"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Repository"
+to = "ᠬᠥᠮᠥᠷᠭᠡ"
+note = "openKylin has it for a store of pictures; not found for version control; Mongolia: Репозитори"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Branch"
+to = "ᠰᠠᠯᠠᠭ᠎ᠠ"
+note = "version control"
+
+# unsure
+[[term]]
+en = "Commit"
+to = "ᠲᠤᠰᠢᠶᠠᠬᠤ"
+note = "version control; Mongolia: Коммит"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "Merge"
+to = "ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Conflict"
+to = "ᠮᠥᠷᠭᠦᠯᠳᠦᠭᠡᠨ"
+note = "Mongolia: Зөрчил"
+
+# unsure
+[[term]]
+en = "Container"
+to = "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+note = "Mongolia: Контейнер"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Virtual machine"
+to = "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+note = "openKylin has ᠬᠡᠢᠰᠪᠦᠷᠢ for “virtual”; Mongolia: Виртуал машин"
+
+# unsure
+[[term]]
+en = "Image"
+to = "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+note = "of a container or disk"
+
+# unsure
+[[term]]
+en = "Snapshot"
+to = "ᠠᠭᠰᠠᠨ᠎ᠤ ᠵᠢᠷᠤᠭ"
+note = "Mongolia: Агшны хуулбар"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Photo"
+to = "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ"
+note = "Mongolia: Зураг"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Picture"
+to = "ᠵᠢᠷᠤᠭ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Image"
+to = "ᠵᠢᠷᠤᠭ"
+note = "picture"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Video"
+to = "ᠸᠢᠳᠧᠣ᠋"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Album"
+to = "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ"
+note = "of music, openKylin has ᠲᠤᠰᠬᠠᠢ ᠹᠢᠯᠢᠮ; Mongolia: Цомог"
+
+# from: dictionary
+[[term]]
+en = "Camera"
+to = "ᠺᠠᠮᠧᠷ"
+
+# from: dictionary
+[[term]]
+en = "Microphone"
+to = "ᠮᠢᠺᠷᠣᠹᠣᠨ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Screenshot"
+to = "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ"
+note = "Mongolia: Дэлгэцийн агшин"
+
+# unsure
+[[term]]
+en = "Screen recording"
+to = "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+note = "openKylin has ᠲᠡᠮᠳᠡᠭᠯᠡᠯ for recordings"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Record"
+to = "ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+note = "verb"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Recording"
+to = "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+note = "Mongolia: Бичлэг"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Crop"
+to = "ᠲᠠᠭᠠᠷᠢᠬᠤ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Rotate"
+to = "ᠡᠷᠭᠢᠭᠦᠯᠬᠦ"
+
+# unsure
+[[term]]
+en = "Flip"
+to = "ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
+avoid = ["ᠡᠷᠭᠢᠬᠦ"]
+note = "openKylin has ᠡᠷᠭᠢᠬᠦ, which is Rotate here; Mongolia: Толин эргүүлэх"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Zoom In"
+to = "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Zoom Out"
+to = "ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Full Screen"
+to = "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Play"
+to = "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+note = "Mongolia: Тоглуулах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Pause"
+to = "ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+# from: openKylin/UKUI, 7-Zip, dictionary
+[[term]]
+en = "Stop"
+to = "ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Mute"
+to = "ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+note = "Mongolia: Дууг хаах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Playlist"
+to = "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+# unsure
+[[term]]
+en = "Episode"
+to = "ᠠᠩᠭᠢ"
+
+# unsure
+[[term]]
+en = "Podcast"
+to = "ᠫᠣᠳᠺᠠᠰᠲ"
+note = "a loanword; say Podcast in Latin letters if it is unclear"
+
+# unsure
+[[term]]
+en = "Audiobook"
+to = "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ"
+
+# from: dictionary
+[[term]]
+en = "Chapter"
+to = "ᠪᠦᠯᠦᠭ"
+note = "the same word as Group"
+
+# unsure
+[[term]]
+en = "Feed"
+to = "ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ"
+note = "RSS"
+
+# from: dictionary
+[[term]]
+en = "Article"
+to = "ᠥᠭᠦᠯᠡᠯ"
+note = "Mongolia: Нийтлэл"
+
+# from: dictionary
+[[term]]
+en = "Book"
+to = "ᠨᠣᠮ"
+
+# from: dictionary
+[[term]]
+en = "Dictionary"
+to = "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+# from: dictionary
+[[term]]
+en = "Translation"
+to = "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Calendar"
+to = "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+note = "Mongolia: Календарь"
+
+# from: dictionary
+[[term]]
+en = "Event"
+to = "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+note = "the phrase is in the dictionary, but not found in an interface; Mongolia: Арга хэмжээ"
+
+# from: dictionary
+[[term]]
+en = "Reminder"
+to = "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+note = "openKylin has ᠰᠠᠨᠠᠭᠤᠯᠤᠮᠵᠢ"
+
+# unsure
+[[term]]
+en = "Due date"
+to = "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "List"
+to = "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+# from: dictionary
+[[term]]
+en = "Note"
+to = "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+note = "the same word as Recording"
+
+# unsure
+[[term]]
+en = "Spreadsheet"
+to = "ᠬᠦᠰᠦᠨᠦᠭᠲᠦ ᠪᠢᠴᠢᠭ"
+note = "Mongolia: Цахим хүснэгт"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Table"
+to = "ᠬᠦᠰᠦᠨᠦᠭᠲᠦ"
+
+# from: dictionary
+[[term]]
+en = "Row"
+to = "ᠮᠥᠷ"
+
+# from: dictionary
+[[term]]
+en = "Column"
+to = "ᠪᠠᠭᠠᠨ᠎ᠠ"
+
+# unsure
+[[term]]
+en = "Cell"
+to = "ᠬᠦᠰᠦᠨᠦᠭᠲᠦ᠎ᠶᠢᠨ ᠨᠢᠳᠦ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Page"
+to = "ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Print"
+to = "ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ"
+note = "openKylin also has ᠳᠠᠷᠤᠮᠠᠯᠠᠬᠤ; Mongolia: Хэвлэх"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Printer"
+to = "ᠫᠷᠢᠨᠲ᠋ᠧᠷ"
+note = "Mongolia: Хэвлэгч"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Scanner"
+to = "ᠰᠢᠷᠪᠢᠭᠦᠷ"
+note = "Mongolia: Сканер"
+
+# a name
+[[term]]
+en = "PDF"
+to = "PDF"
+note = "stays in Latin letters"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Location"
+to = "ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+# from: mongolian-weather, dictionary
+[[term]]
+en = "Map"
+to = "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+# unsure
+[[term]]
+en = "Directions"
+to = "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ"
+note = "on a map"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Weather"
+to = "ᠴᠠᠭ ᠠᠭᠤᠷ"
+note = "Mongolia: Цаг агаар"
+
+# from: mongolian-weather, dictionary
+[[term]]
+en = "Forecast"
+to = "ᠤᠷᠢᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠮᠡᠳᠡᠭᠡ"
+
+# from: openKylin/UKUI, mongolian-weather
+[[term]]
+en = "Temperature"
+to = "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+note = "openKylin also has ᠳᠤᠯᠠᠭᠠᠴᠠ; degrees are written °C"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Language"
+to = "ᠬᠡᠯᠡ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Region"
+to = "ᠭᠠᠵᠠᠷ ᠣᠷᠣᠨ"
+note = "Mongolia: Бүс нутаг"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Time zone"
+to = "ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ"
+note = "Mongolia: Цагийн бүс"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Keyboard"
+to = "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+note = "Mongolia: Гар"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Keyboard layout"
+to = "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Input method"
+to = "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Mouse"
+to = "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ"
+note = "openKylin also has ᠬᠤᠯᠤᠭᠠᠨᠴᠢᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Trackpad"
+to = "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+note = "Mongolia: Мэдрэгч самбар"
+
+# unsure
+[[term]]
+en = "Pointer"
+to = "ᠵᠢᠭᠠᠭᠴᠢ"
+note = "of the mouse; openKylin has ᠵᠢᠭᠠᠯᠲᠠ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Scroll"
+to = "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ"
+note = "Mongolia: Гүйлгэх"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Scroll bar"
+to = "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠪᠠᠭᠠᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Click"
+to = "ᠲᠣᠪᠴᠢᠳᠠᠬᠤ"
+note = "Mongolia: Товших"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Double-click"
+to = "ᠬᠣᠣᠰ ᠲᠣᠪᠴᠢᠳᠠᠬᠤ"
+note = "openKylin also has ᠬᠣᠶᠠᠷ instead of ᠬᠣᠣᠰ"
+
+# from: dictionary
+[[term]]
+en = "Drag"
+to = "ᠴᠢᠷᠬᠦ"
+
+# from: dictionary
+[[term]]
+en = "Drop"
+to = "ᠲᠠᠯᠪᠢᠬᠤ"
+note = "let go of something that is dragged"
+
+# unsure
+[[term]]
+en = "Accessibility"
+to = "ᠰᠠᠭᠠᠳ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+note = "from Chinese 无障碍; Mongolia: Хүртээмж"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Contrast"
+to = "ᠬᠠᠷᠢᠴᠠᠯ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+note = "Mongolia: Ялгарал"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Dark"
+to = "ᠭᠦᠨ ᠥᠩᠭᠡ"
+note = "appearance; Mongolia: Бараан"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Light"
+to = "ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ"
+note = "appearance; literally “light colour”; Mongolia: Цайвар"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Automatic"
+to = "ᠠᠦ᠋ᠲ᠋ᠣ᠋"
+note = "before a verb ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ; Mongolia: Автомат"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "On"
+to = "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ"
+note = "the state; openKylin has ᠨᠡᠭᠡᠭᠡᠬᠦ for the action; Mongolia: Асаалттай"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Off"
+to = "ᠬᠠᠭᠠᠭᠰᠠᠨ"
+note = "the state; Mongolia: Унтраалттай"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Enabled"
+to = "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+note = "Mongolia: Идэвхтэй"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Disabled"
+to = "ᠴᠠᠭᠠᠵᠠᠯᠠᠭᠰᠠᠨ"
+note = "Mongolia: Идэвхгүй"
+
+# from: openKylin/UKUI
+[[term]]
+en = "None"
+to = "ᠦᠭᠡᠢ"
+note = "Mongolia: Байхгүй"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "All"
+to = "ᠪᠦᠭᠦᠳᠡ"
+
+# from: openKylin/UKUI, dictionary
+[[term]]
+en = "Other"
+to = "ᠪᠤᠰᠤᠳ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Unknown"
+to = "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ"
+note = "Mongolia: Тодорхойгүй"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Untitled"
+to = "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Loading…"
+to = "ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Waiting…"
+to = "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Progress"
+to = "ᠠᠬᠢᠴᠠ"
+note = "Mongolia: Явц"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Agent"
+to = "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+note = "AI; Mongolia: Агент"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Assistant"
+to = "ᠬᠠᠪᠰᠤᠷᠤᠭᠴᠢ"
+note = "AI; Mongolia: Туслах"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Model"
+to = "ᠵᠠᠭᠪᠤᠷ"
+note = "AI; Mongolia: Модель"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Prompt"
+to = "ᠰᠠᠨᠠᠭᠤᠯᠤᠮᠵᠢ᠎ᠶᠢᠨ ᠦᠭᠡ"
+note = "AI; Mongolia: Промпт"
+
+# from: 7-Zip, dictionary
+[[term]]
+en = "Provider"
+to = "ᠬᠠᠩᠭᠠᠭᠴᠢ"
+note = "of a service; Mongolia: Үйлчилгээ үзүүлэгч"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "API key"
+to = "API ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Plug-in"
+to = "ᠤᠭᠯᠠᠭᠤᠷᠭ᠎ᠠ ᠲᠣᠨᠣᠭ"
+note = "Mongolia: Плагин"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Pin"
+to = "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+note = "keep at the top; openKylin has ᠣᠷᠣᠢ᠎ᠳᠤ ᠭᠠᠷᠭᠠᠬᠤ; Mongolia: Бэхлэх"
+
+# from: 7-Zip
+[[term]]
+en = "Archive"
+to = "ᠠᠪᠴᠢᠮᠠᠯ"
+note = "noun, .zip; openKylin has ᠡᠪᠬᠡᠮᠡᠯ, which is Volume here; Mongolia: Архив"
+
+# from: 7-Zip
+[[term]]
+en = "Extract"
+to = "ᠵᠠᠳᠠᠯᠬᠤ"
+note = "an archive; openKylin: ᠰᠤᠯᠠᠯᠠᠬᠤ"
+
+# from: openKylin/UKUI, 7-Zip
+[[term]]
+en = "Compress"
+to = "ᠠᠪᠴᠢᠭᠤᠯᠬᠤ"
+note = "Mongolia: Шахах"
+
+# unsure
+[[term]]
+en = "Torrent"
+to = "ᠲᠣᠷᠷᠧᠨᠲ"
+note = "a loanword; say Torrent in Latin letters if it is unclear; Mongolia: Торрент"
+
+# unsure
+[[term]]
+en = "Seed"
+to = "ᠦᠷ᠎ᠡ ᠲᠠᠷᠬᠠᠭᠠᠬᠤ"
+note = "torrents, verb; Mongolia: Түгээх"
+
+# unsure
+[[term]]
+en = "Peer"
+to = "ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ"
+note = "Mongolia: Пир"
+
+# unsure (dictionary word, not found in software)
+[[term]]
+en = "Shelf"
+to = "ᠲᠠᠯᠪᠢᠭᠤᠷ"
+note = "holds what someone drags"
+
+# composed: openKylin/UKUI
+[[term]]
+en = "Workspace"
+to = "ᠠᠵᠢᠯ᠎ᠤᠨ ᠣᠷᠣᠨ ᠵᠠᠢ"
+note = "virtual desktop; openKylin has ᠣᠷᠣᠨ ᠵᠠᠢ for these; Mongolia: Ажлын орчин"
+
+# unsure
+[[term]]
+en = "Gallery"
+to = "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠵᠡᠰᠬᠦᠯᠡᠩ"
+note = "Mongolia: Галерей"
+
+# from: dictionary
+[[term]]
+en = "Draft"
+to = "ᠨᠣᠣᠷᠠᠭ"
+note = "openKylin: ᠡᠬᠡ ᠨᠣᠣᠷᠠᠭ or ᠡᠬᠡ ᠪᠢᠴᠢᠭ"
+
+# from: openKylin/UKUI
+[[term]]
+en = "Template"
+to = "ᠬᠡᠪ ᠬᠠᠪᠲᠠᠰᠤ"
+note = "Mongolia: Бэлэн загвар"
+
+# from: dictionary
+[[term]]
+en = "Glossary"
+to = "ᠨᠡᠷ᠎ᠡ ᠲᠣᠮᠢᠶᠠᠨ᠎ᠤ ᠲᠣᠯᠢ"
+
+# unsure
+[[term]]
+en = "String"
+to = "ᠲᠡᠮᠳᠡᠭᠲᠦ ᠮᠥᠷ"
+note = "a text to be translated; Mongolia: Текст"
+
+# unsure
+[[term]]
+en = "Fuzzy"
+to = "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+note = "a translation that needs work; “not settled”; Mongolia: Хянах шаардлагатай"
+
+# unsure
+[[term]]
+en = "Game controller"
+to = "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+note = "Always both words. The second one alone is a handle"
+
+# unsure
+[[term]]
+en = "D-pad"
+to = "ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠳᠠᠷᠤᠪᠴᠢ"
+
+# composed
+[[term]]
+en = "Recovery kit"
+to = "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠪᠠᠭᠴᠠ"
+
+# composed
+[[term]]
+en = "Trusted person"
+to = "ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ"
+
+# composed
+[[term]]
+en = "Passphrase"
+to = "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ"
+
+# dictionary
+[[term]]
+en = "Exchange rate"
+to = "ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠬᠠᠨᠰᠢ"
+
+# composed
+[[term]]
+en = "Cryptocurrency"
+to = "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠵᠣᠭᠣᠰ"
+
+# composed
+[[term]]
+en = "Glyph"
+to = "ᠦᠰᠦᠭ᠎ᠦᠨ ᠳᠦᠷᠰᠦ"
+
+# composed
+[[term]]
+en = "Domain"
+to = "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠪᠦᠯᠦᠭ"
+note = "Settings of a program in Config Editor. Domains of the web are ᠣᠷᠣᠨ ᠨᠡᠷ᠎ᠡ"

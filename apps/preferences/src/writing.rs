@@ -30,7 +30,7 @@ const KEYS: [(&str, &str); 6] = [
 ];
 
 /// Those that can be added: their codes, and what the setting has, which is always in English
-const LANGUAGES: [(&str, &str); 32] = [
+const LANGUAGES: [(&str, &str); 33] = [
     ("ar", "Arabic"),
     ("bn", "Bengali"),
     ("bg", "Bulgarian"),
@@ -51,6 +51,7 @@ const LANGUAGES: [(&str, &str); 32] = [
     ("it", "Italian"),
     ("ja", "Japanese"),
     ("ko", "Korean"),
+    ("mn", "Mongolian"),
     ("no", "Norwegian"),
     ("pl", "Polish"),
     ("pt", "Portuguese"),

@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "Юу ч тоглуулаагүй байна"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "Ажил алга"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} ажил"
+msgstr[1] "{count} ажил"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "Амжилтгүй"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Дууссан"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "Хараахан юу ч хуулаагүй"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "Апп {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "Дэлгэц"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "Сонгосон хэсэг"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "Цонх"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "Бичлэг хийх"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "Бичиж байна…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "Нөөцлөлт тохируулаагүй байна"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "Нөөцөлж байна…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "Нөөцөлж чадсангүй"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "Нөөцлөлт хуучирсан"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "Нөөцөлсөн"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "Одоо нөөцлөх"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "Тохиргоонд дэвсгэр зургийн эх сурвалж сонгоно уу"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "Шинэ арга хэмжээ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "Өдөржин"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "Удахгүй болох арга хэмжээ алга"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "Сануулга"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "Хугацаа хэтэрсэн"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "Бүгд дууссан"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "Долоо хоногийн эхний өдөр"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "Даваа"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "Ням"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "Бямба"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr "Анкориж"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "Лос Анжелес"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "Денвер"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "Мехико"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "Чикаго"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "Нью-Йорк"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "Торонто"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "Сан-Пауло"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "Буэнос-Айрес"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "Рейкьявик"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "Лиссабон"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "Лондон"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "Лагос"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "Парис"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "Берлин"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "Киев"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "Каир"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "Найроби"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "Истанбул"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "Дубай"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "Дели"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "Дакка"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "Бангкок"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "Шанхай"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "Сингапур"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "Сөүл"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "Токио"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "Сидней"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "Тэмдэглэлт өдөр"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "Шинэ жил"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "{count} хоног үлдсэн"
+msgstr[1] "{count} хоног үлдсэн"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "өнөөдөр"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, one {хоног өнгөрсөн} other {хоног өнгөрсөн}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, one {хоног үлдсэн} other {хоног үлдсэн}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "Орон нутгийн цаг"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "Секундийг харуулах"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "Хот {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "Жишээ нь 2027-06-21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "Улбар шар"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "Цэнхэр"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "Ногоон"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "Ягаан"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "Хот"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "Цагийн нүүр"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Бүү саад бол"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "Бараан горим"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "Микрофон"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "Дууны гаралт алга"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "Дууны түвшин"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "Гэрэлтүүлэг"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "Холбогдоогүй"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "Хавтас байхгүй байна"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "{name} хоосон байна"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "Бүрэн цэнэглэгдсэн"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Залгаатай, цэнэглэхгүй байна"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "Дүүрэхэд {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "Цэнэглэж байна"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} үлдсэн"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "Батарейгаар"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "Энэ компьютер батарейгүй"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "Батарей олдсонгүй"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "“Шуудан” аппад бүртгэл нэмнэ үү"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, one {Уншаагүй имэйл} other {Уншаагүй имэйл}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "Ирсэн имэйл"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "Ирсэн имэйл · {count, number} уншаагүй"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "Имэйл алга"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, one {Уншаагүй мессеж} other {Уншаагүй мессеж}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "Мессеж алга"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "{count} хоногийн дараа"
+msgstr[1] "{count} хоногийн дараа"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "Ойрын үед төрсөн өдөр алга"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · {age} нас хүрнэ"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "Төрсөн өдөр"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "{age} нас хүрнэ"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used} / {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/сек"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "Диск олдсонгүй"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "сул зай, {name}"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "{size} сул"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "Өнөөдөр нар жаргахгүй"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "Өнөөдөр нар мандахгүй"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "Энд нар хэзээ жаргахыг мэдэх боломжгүй"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "Нар мандах"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "Нар жаргасан цаг"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "Нар жаргах"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "Урьдчилсан мэдээг асаахын тулд “Цаг агаар” аппыг нээнэ үү"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "Цаг агаарын мэдээ авах боломжгүй байна"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "“Цаг агаар” аппад газар нэмнэ үү"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "Цэсний мөртэй ижил"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "Байршил"

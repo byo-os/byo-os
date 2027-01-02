@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠢᠯᠡᠭᠡᠪᠡ᠃"
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠢ ᠲᠡᠪᠴᠢᠪᠡ᠃"
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠮᠡᠳᠡᠭᠳᠡᠪᠡ᠃"
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "ᠭᠠᠵᠠᠷ ᠨᠡᠮᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "ᠡᠨᠡ ᠭᠠᠵᠠᠷ ᠦᠭᠡᠢ᠃"
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "ᠪᠤᠴᠠᠭᠠᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "ᠺᠣᠣᠷᠳ᠋ᠢᠨᠠᠲ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "ᠨᠡᠷ᠎ᠡ ᠳᠤᠲᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "ᠬᠠᠢᠬᠤ ᠦᠭᠡ ᠳᠤᠲᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ᠎ᠤᠨ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠡᠬᠢ᠄ MET Norway"
+
+#: services/weather/src/symbols.rs
+msgctxt "sky"
+msgid "Clear"
+msgstr "ᠴᠡᠯᠮᠡᠭ"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "ᠶᠡᠷᠦ᠎ᠳᠦ᠎ᠪᠡᠨ ᠴᠡᠯᠮᠡᠭ"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠰᠠᠭᠠ ᠡᠭᠦᠯᠡ᠎ᠲᠡᠢ"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "ᠡᠭᠦᠯᠡ᠎ᠲᠡᠢ"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "ᠮᠠᠨᠠᠩ"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "ᠠᠭᠠᠳᠠᠷ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠠᠭᠠᠳᠠᠷ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠪᠠᠭ᠎ᠠ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠠᠭᠠᠳᠠᠷ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠪᠠᠭ᠎ᠠ ᠠᠭᠠᠳᠠᠷ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "ᠶᠡᠬᠡ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠶᠡᠬᠡ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "ᠶᠡᠬᠡ ᠠᠭᠠᠳᠠᠷ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠶᠡᠬᠡ ᠠᠭᠠᠳᠠᠷ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "ᠠᠭᠠᠳᠠᠷ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠠᠭᠠᠳᠠᠷ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠪᠠᠭ᠎ᠠ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠠᠭᠠᠳᠠᠷ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠪᠠᠭ᠎ᠠ ᠠᠭᠠᠳᠠᠷ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "ᠶᠡᠬᠡ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠶᠡᠬᠡ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "ᠶᠡᠬᠡ ᠠᠭᠠᠳᠠᠷ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠶᠡᠬᠡ ᠠᠭᠠᠳᠠᠷ ᠨᠣᠢᠲᠠᠨ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "ᠠᠭᠠᠳᠠᠷ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠠᠭᠠᠳᠠᠷ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠪᠠᠭ᠎ᠠ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠠᠭᠠᠳᠠᠷ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠪᠠᠭ᠎ᠠ ᠠᠭᠠᠳᠠᠷ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "ᠶᠡᠬᠡ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠶᠡᠬᠡ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "ᠶᠡᠬᠡ ᠠᠭᠠᠳᠠᠷ ᠴᠠᠰᠤ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "ᠠᠶᠤᠩᠭ᠎ᠠ᠎ᠲᠠᠢ ᠶᠡᠬᠡ ᠠᠭᠠᠳᠠᠷ ᠴᠠᠰᠤ"

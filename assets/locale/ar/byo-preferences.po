@@ -361,11 +361,11 @@ msgstr "الزر العلوي"
 
 #: apps/preferences/src/controllers.rs
 msgid "Left bumper"
-msgstr "المصد الأيسر"
+msgstr "زر الكتف الأيسر"
 
 #: apps/preferences/src/controllers.rs
 msgid "Right bumper"
-msgstr "المصد الأيمن"
+msgstr "زر الكتف الأيمن"
 
 #: apps/preferences/src/controllers.rs
 msgid "Left trigger"
@@ -3608,6 +3608,26 @@ msgstr "لغة ترجمة تعريب"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "النصوص الناقصة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "لغة ترجمة ناقصة غير مكتملة بديل"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "التخطيط العمودي (تجريبي)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "منغولية أعمدة اتجاه"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "لغة النظام"
 
@@ -5345,6 +5365,14 @@ msgid "Add language"
 msgstr "إضافة لغة"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (تجريبي)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "تلقائي ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "التاريخ والوقت"
 
@@ -5402,12 +5430,20 @@ msgid "Same as system ({language})"
 msgstr "مثل النظام ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "تسري التغييرات عند تسجيل الدخول في المرة القادمة"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "الترجمة غير مكتملة ولم يراجعها أشخاص يقرؤون هذه اللغة. يظهر كل ما عدا ذلك بهذه اللغة"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "للغات التي تُكتب من أعلى إلى أسفل، مثل المنغولية. بعض التطبيقات ليست جاهزة له بعد"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "حسب اللغة"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "تسري التغييرات عند تسجيل الدخول في المرة القادمة"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5862,6 +5898,10 @@ msgstr "لون الشعار"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "الساعة"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "التخطيط العمودي"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

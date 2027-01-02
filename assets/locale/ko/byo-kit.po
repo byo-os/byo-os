@@ -350,6 +350,14 @@ msgstr "기록"
 msgid "Other Devices"
 msgstr "다른 기기"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "몽골어(키릴 문자)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "몽골어(전통 문자)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -394,6 +402,14 @@ msgstr "‘{name}’에 연결할 수 없습니다."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "‘{name}’에서 원격 접근을 허용하지 않습니다."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "버전 {version}, {base} 기반"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "{base} 기반"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

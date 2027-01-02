@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠷᠢᠭᠤ ᠲᠤᠰᠬᠠᠯ"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "ᠠᠰᠠᠭᠤᠳᠠᠯ᠎ᠤᠨ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠲᠤᠰᠬᠠᠯ᠎ᠤᠨ ᠬᠠᠪᠰᠤᠷᠤᠭᠴᠢ"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ ᠵᠦᠢᠯ"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠳᠦ ᠣᠷᠣᠨ᠎ᠠ᠃ ᠡᠨᠳᠡ ᠶᠠᠮᠠᠷ ᠴᠤ ᠵᠦᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠤᠶᠤ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "ᠡᠨᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠭᠠᠷᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠠ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠠᠢᠭᠰᠠᠨ"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "ᠲᠠ ᠶᠠᠭᠤ ᠬᠢᠭᠰᠡᠨ᠂ ᠶᠠᠭᠤ ᠪᠣᠯᠤᠨ᠎ᠠ ᠭᠡᠵᠦ ᠪᠣᠳᠣᠭᠰᠠᠨ᠂ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠶᠠᠭᠤ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "ᠲᠠ ᠶᠠᠭᠤ ᠬᠢᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠶᠠᠭᠤ᠎ᠶᠢ ᠰᠠᠢᠵᠢᠷᠠᠭᠤᠯᠵᠤ ᠪᠣᠯᠬᠤ"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "ᠠᠰᠠᠭᠤᠳᠠᠯ"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "ᠰᠠᠨᠠᠯ"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠮᠡᠳᠡᠭᠡ ᠴᠤᠭᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "《{app}》 ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "ᠡᠨᠡ ᠠᠰᠠᠭᠤᠳᠠᠯ᠎ᠢ ᠵᠠᠰᠠᠬᠤ᠎ᠳᠤ ᠲᠤᠰᠠᠯᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠶᠠᠭᠤ ᠪᠣᠯᠤᠭᠰᠠᠨ᠎ᠢ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ᠃"
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠣᠷᠣᠨ᠎ᠠ"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "ᠡᠨᠡ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ GitHub᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠣᠢᠷᠣᠯᠴᠠᠭ᠎ᠠ᠎ᠪᠠᠷ {count} ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠬᠠᠰᠤᠵᠤ ᠣᠬᠣᠷ ᠪᠣᠯᠭᠠᠭᠠᠷᠠᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+msgstr[1] "ᠡᠨᠡ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ GitHub᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠣᠢᠷᠣᠯᠴᠠᠭ᠎ᠠ᠎ᠪᠠᠷ {count} ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠬᠠᠰᠤᠵᠤ ᠣᠬᠣᠷ ᠪᠣᠯᠭᠠᠭᠠᠷᠠᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "ᠲᠠᠨ᠎ᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ᠎ᠠᠴᠠ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "GitHub ᠳᠡᠭᠡᠷ᠎ᠡ ᠮᠡᠳᠡᠭᠦᠯᠬᠦ"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "ᠡᠨᠡ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠶᠠᠬᠤ ᠤᠤ?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "ᠬᠠᠶᠠᠬᠤ"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ᠃ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠪᠡᠨ ᠲᠡᠨᠳᠡ ᠢᠯᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠪᠠ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ ᠲᠠᠨ᠎ᠤ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠳᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠭᠠᠷᠴᠠᠭ᠂ ᠲᠠᠢᠯᠪᠤᠷᠢ ᠪᠣᠯᠣᠨ ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ GitHub᠎ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠲᠠ ᠲᠡᠨᠳᠡ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ ᠨᠡᠢᠲᠡ᠎ᠳᠦ ᠢᠯ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠳᠦ GitHub ᠳᠠᠩᠰᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠣᠷᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "ᠡᠨᠡ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ GitHub ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠵᠢᠷᠤᠭ ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠨᠢ ᠵᠢᠷᠤᠭ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"

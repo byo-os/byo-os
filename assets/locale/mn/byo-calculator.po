@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The simple mode of the calculator, next to Scientific
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Энгийн"
+
+#. The calculator with functions such as sine and logarithm
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Шинжлэх ухааны"
+
+#. A mode of the calculator, with binary and hexadecimal numbers
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Программистын"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Илэрхийлэл буруу байна"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Тэгд хуваах боломжгүй"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Бодит тоо биш"
+
+#. The result of a calculation such as 0 ÷ 0
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Тодорхойлогдоогүй"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Хэт том"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Зөвхөн 0-ээс эхлэх бүхэл тоо"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Өнцөг хэт том"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Тооцоог хуулах"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Сонгосон үр дүнг ашиглах"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Сонгосон үр дүнг хуулах"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Түүхийг арилгах"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Санах ой"
+
+#. Shows the number in the memory of the calculator
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Санах ойгоос дуудах"
+
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr "Нэмэх"
+
+#. Subtracts what is shown from the number in the memory
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Хасах"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "Түүх"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Тоо"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Градус"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Радиан"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Арван зургаат"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Аравт"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Наймт"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Хоёрт"
+
+#. Whole numbers that can be negative; nothing to do with signatures
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Тэмдэгтэй"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Тооны машин"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Горим"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Үүнийг энд буулгах боломжгүй"
+
+#. Puts the old result into the calculation
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Ашиглах"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Град"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Рад"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Сан."

@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "Введите пароль"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "Это нельзя перенести в новую систему"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "Диск больше не подключен"
 
@@ -91,6 +95,40 @@ msgstr "Диск «{name}» изменился после того, как вы 
 msgid "There is no longer enough free space on the disk"
 msgstr "На диске больше нет достаточно свободного места"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "Настроена"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "Никого"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "Локальная учетная запись"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "Другие устройства"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "Добавить устройство…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "Семья"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "Добавить члена семьи…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "Эта учетная запись переносится в установленную систему. Изменить ее можно в Настройках в любое время."
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "Установить {system}"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "Добро пожаловать в {system}"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "Часовой пояс"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "Ваша учетная запись"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "Ваши устройства"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "Чтобы начать работу, перезагрузите ком�
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "Можно и дальше пробовать систему. При перезагрузке внесенные изменения будут потеряны."
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "Можно попробовать {system}, ничего не меняя на этом компьютере, или установить систему на диск. Все, что вы сделаете в пробном режиме, будет потеряно при перезагрузке."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "Без пароля никто не сможет прочитать файлы, даже если переставить диск в другой компьютер."
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "Безопасность"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "Зашифровать диск"
 
@@ -234,6 +271,15 @@ msgstr "Его нужно вводить при каждом включении 
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "Повторите пароль"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs обнаруживает поврежденные файлы и поддерживает снимки. ext4 проще и существует дольше."
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "Файловая система"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "На диске пока ничего не изменено."
 msgid "Starting"
 msgstr "Запуск"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "Настройте по-своему"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "Выберите тему, цвета, значки и обои в Настройках. Окна могут попадать в Dock или на панель задач."
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "Приложения на каждый день"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "Почта, календари, фото, карты, заметки и многое другое уже установлено."
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "Устройства работают вместе"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "Копируйте на одном устройстве и вставляйте на другом, отправляйте файлы и делитесь папками с семьей и друзьями."
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "Конфиденциальность с самого начала"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "Без вашего согласия ничего не отправляется в онлайн-службы. Другие приложения спрашивают, прежде чем использовать ваши календари, контакты или экран."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "Берегите свои файлы"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "Приложение «Резервные копии» копирует ваши файлы на диск, в папку или на другое устройство и показывает их такими, какими они были раньше."
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "Другие приложения тоже вписываются"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "Приложения для GNOME и KDE получают те же цвета и элементы управления, что и остальной рабочий стол."
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "Узнайте больше"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "Меню «Справка» в каждом приложении объясняет, что оно умеет. В Справке есть и страницы руководства по всем командам."
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "Сначала попробуйте"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "Все работает с диска или USB-накопителя. Внесенные изменения пропадут после перезагрузки."
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "Установить {system} на диск"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "Используйте весь диск или только свободное место рядом с другой системой. Ничего не изменится, пока вы не согласитесь в конце."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "Продолжайте работать"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "Несколько вопросов, а затем система копируется, пока вы пользуетесь другими приложениями."
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "Шаг {step, number} из {count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "Не удалось запустить программу установки: {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "Установка неожиданно прервалась."
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "Сводка"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "Пароли не совпадают"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "Установка"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "Ничего не установлено, так как не удалось подготовить к этому вашу учетную запись устройств."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "Стереть «{name}» и установить {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Все файлы и системы на этом диске будут удалены. Отменить это действие нельзя."
+msgid "You can’t undo this action."
+msgstr "Отменить это действие нельзя."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "Учетная запись"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "Не настроена"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Чтобы установить систему, загрузите компьютер с диска или USB-накопителя."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Все файлы и системы на этом диске будут удалены. Отменить это действие нельзя."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "Можно попробовать {system}, ничего не меняя на этом компьютере, или установить систему на диск. Все, что вы сделаете в пробном режиме, будет потеряно при перезагрузке."
+
+#~ msgid "Security"
+#~ msgstr "Безопасность"

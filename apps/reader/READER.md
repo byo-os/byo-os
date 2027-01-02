@@ -49,7 +49,9 @@ Books are ordinary files in `Books` in the folder for documents, or another one 
 ## Settings
 
 In the domain `reader`: `font`, `font-size`, `spacing` (`tight`, `normal`, `wide`), `theme` (`system`, `light`, `sepia`, `dark`), `justify`, `refresh` (minutes,
-or 0), `mark-scrolled`, `images`, `closed` (folders at the side), `layout` (`pages`, `scroll`) and `folder`.
+or 0), `mark-scrolled`, `images`, `closed` (folders at the side), `layout` (`pages`, `scroll`), `writing` (`auto` as the book says, `horizontal`, `vertical-rl`, `vertical-lr`) and `folder`.
+
+Books in Japanese, Chinese and Mongolian can go from top to bottom, see [`VERTICAL.md`](../../system/compositor/VERTICAL.md#books-and-documents). People can have any book and article in any direction. With `vertical-rl`, pages go to the left.
 
 ## What it opens
 
@@ -59,5 +61,6 @@ notifications: then it goes on asking without one.
 ## Limits
 
 - **No DRM.** A book with `encryption.xml` for anything but fonts, or a license of LCP, isn't opened, and we say why.
-- Vertical text, formulas (MathML), drawings (SVG) in a page, and fixed layouts aren't shown as they are meant. Such books are read as text.
+- How characters are read (ruby) is in brackets after them, not next to them.
+- Formulas (MathML), drawings (SVG) in a page, and fixed layouts aren't shown as they are meant. Such books are read as text.
 - Two pages next to each other, and notes in several lines, aren't there yet.

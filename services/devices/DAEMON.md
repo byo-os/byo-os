@@ -82,6 +82,7 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 | `?lost device= do=ring\|lock\|sign-out\|found message=` | See below |
 | `?wake device=` | `offline` if no own device is in its network now |
 | `?delete-account` | See below |
+| `?hand-over`, `?hand-over back` | Only in a live system: see “To the system that is being installed” |
 | `?trust person=`, `.distrust person=`, `?recovery-kit` | `text` (for a QR code, with the server after a `/`, which `?recover words=` takes, too), `words`, `server`. Those who trust each other hear the `address` of the other one, which is in `linked-person`, also with `trusts-me` |
 | `?set-password email= password=`, `.forget-password` | |
 | `?sign-in address= password=` | `digits` or `waiting`, and `invite`. Another device has to approve it, then `?confirm invite=` here |
@@ -131,6 +132,13 @@ shared, only for `shell`, `screen`, `control`, `search` and `agents`, and only c
 
 If neither has an account, `link-invite` has `state=name` on both, and `found` on the one that has shown the code. `?create-account name=` there makes the account, and the same pairing goes on
 with `asks` on both. On the other one, `?create-account` ends the pairing first. An account from another way (such as signing in) goes on or ends it in the same way. There are 5 minutes to enter the name.
+
+### To the system that is being installed
+
+The installer has people make or use an account in the live system. An account is keys and a log that only one device may write with them, so it can't be used in both
+systems. With `?hand-over`, `byo-devices` ends all connections, writes everything, and answers. From then on, the file `moved` in its folder keeps it from using the account here, and it answers
+`not-ready`. The installer then copies the folder, without `moved` and `lock`, and `devices.toml`. If the installation fails, `?hand-over back` has it go on here. In a
+system that isn't a live one, it says `denied`.
 
 ## Groups
 

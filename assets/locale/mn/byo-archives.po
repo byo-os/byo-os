@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "Ийм төрлийн архив үүсгэх боломжгүй"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "Өөр программ архивыг зэрэг өөрчилсөн байна"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Хавтсыг өөрийнх нь дотор хийх боломжгүй"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "Энэ нь зөвхөн өөр зүйл рүү заасан холбоос"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "Дискэнд зай хүрэлцэхгүй байна. Агуулгад {size} хэрэгтэй."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "“{name}” ердөө {small} боловч агуулгад нь {size} эсвэл түүнээс их зай хэрэгтэй. Дискийг дүүргэх зорилгоор үүсгэсэн байж магадгүй."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ZIP архив"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7z архив"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tar архив"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tar архив, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "{format} форматаар шахсан"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format} архив"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "Энэ файл хоосон байна"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "Ийм төрлийн архивыг дэмждэггүй"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "Энэ архивт хэт олон файл байна"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "Ийм төрлийн архивт libarchive хэрэгтэй, гэвч суулгаагүй байна"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "Нууц үгээр хамгаалсан RAR архивыг дэмждэггүй"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "“{name}” гэснийг өөрчлөх боломжгүй"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "Энэ нэрийг архивт ашиглах боломжгүй"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "Архив өөрчлөгдсөн байна. Дахин оролдоно уу."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "Энэ нь архив биш байна"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "Энэ архив гэмтсэн эсвэл дутуу байна"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "Энэ архив нууц үг шаардаж байна"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "Нууц үг буруу байна"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "Үйлдлийг гүйцэтгэж чадсангүй: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "Энэ архив дэмждэггүй боломж ашигласан байна"

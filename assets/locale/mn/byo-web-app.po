@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "Аппыг шинэчлэх боломжгүй"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "Аппын өгөгдлийг устгах боломжгүй: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "Үүнийг аппад нээх боломжгүй"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "Дотор нь хэт их текст байна."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "Хөтчөөр нээх"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "Аппыг хасах…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "Нүүр"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "Хуудсыг дахин ачаалах"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "Навигацын товчийг харуулах"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "Гарчгийн мөрийг нуух"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "Бусад вебсайтыг энд нээх"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "Буцах ба урагшлах"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "Хуудаснаас хайх"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "Олдсонгүй"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} нь {name} аппад хамаарахгүй тул хөтчид нээсэн."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} нь {site} сайт дээр үргэлжилнэ. Энэ нь нэвтрэхэд зориулагдсан байж магадгүй."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "Энд нээх"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "Энэ аппаар нээсэн зүйлийн хуулбарыг {site} авна."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Дахин асуухгүй"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "“{name}” аппын нэрийг “{new}” болгож өөрчлөх үү?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "“{name}” аппын дүрсийг өөрчлөх үү?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} энэ аппын нэр болон дүрсийг өөрчлөх хүсэлтэй байна."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} энэ аппын нэрийг өөрчлөх хүсэлтэй байна."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} энэ аппад шинэ дүрс санал болгож байна."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "Өөрчлөх"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "Өөрчлөхгүй"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "Вебсайтад нөлөөлөхгүй бөгөөд аппыг хөтчөөс дахин суулгах боломжтой. Таны нэвтэрсэн байдал зэрэг нь аппын өгөгдөлд багтдаг."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” гэснийг хасах уу?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "Аппын өгөгдлийг мөн устгах"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "Вебсайттай үүсгэсэн холболт шифрлэгдээгүй байна."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "Вебсайтад холбогдож чадсангүй."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "Вебсайт хариу өгөхөд хэт удсан."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "Вебсайт хүссэн өгөгдлийг илгээсэнгүй."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "Вебсайт буруу хариу илгээлээ."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "Зөвхөн вебсайтыг апп болгож суулгах боломжтой."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "Зөвхөн шифрлэсэн вебсайтыг (https) апп болгож суулгах боломжтой."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "“{file}” файлыг “{app}” аппаар нээх үү?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "{count} зүйлийг “{app}” аппаар нээх үү?"
+msgstr[1] "{count} зүйлийг “{app}” аппаар нээх үү?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "“{file}” файлыг нээх боломжгүй"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "{count} зүйлийг нээх боломжгүй"
+msgstr[1] "{count} зүйлийг нээх боломжгүй"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "Нэг удаад {count} хүртэлх файл нээх боломжтой."
+msgstr[1] "Нэг удаад {count} хүртэлх файл нээх боломжтой."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "“{name}” файлыг унших боломжгүй: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "Веб апп нэг удаад {most} МБ хүртэл нээх боломжтой."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "Эх сурвалж: {site}"

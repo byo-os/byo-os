@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "ᠪᠦᠬᠦ ᠵᠦᠢᠯ"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ᠃ ᠰᠢᠨ᠎ᠡ ᠵᠦᠢᠯ ᠨᠡᠮᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃ ᠨᠠᠭᠠᠬᠤ ᠪᠣᠯ ᠶᠠᠮᠠᠷ ᠴᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ {keys} ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠰᠠ ᠣᠷᠣᠯᠴᠠᠭᠤᠯᠤᠨ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠭᠠᠪᠠᠯ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠣᠷᠣᠯᠴᠠᠭᠤᠯᠤᠨ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠷᠤᠢ ᠨᠠᠭᠠᠬᠤ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠬᠠᠭᠤᠯᠤᠨ᠎ᠠ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ᠄ Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠲᠣᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 ᠡᠳᠦᠷ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 ᠡᠳᠦᠷ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 ᠡᠳᠦᠷ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 ᠵᠢᠯ"
+
+#. How long what was copied is kept
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "ᠡᠭᠦᠷᠢᠳᠡ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "ᠨᠡᠢᠲᠡ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠳᠡᠭᠡᠳᠦ ᠬᠢᠵᠠᠭᠠᠷ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "ᠨᠢᠭᠡ ᠵᠦᠢᠯ᠎ᠦᠨ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠪᠠᠭᠲᠠᠭᠠᠬᠤ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ᠎ᠳᠤ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "ᠲᠣᠭᠤᠬᠤ ᠦᠭᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ID᠎ᠶᠢ ᠵᠠᠢ᠎ᠪᠠᠷ ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠨ᠎ᠠ᠃ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ᠎ᠢ ᠶᠠᠮᠠᠭᠲᠠ ᠲᠣᠭᠤᠬᠤ ᠦᠭᠡᠢ᠃"

@@ -49,13 +49,17 @@ fn safe(id: &str) -> String {
     id.replace('_', "__").replace(':', "_-")
 }
 
-/// The best language for a program, and its translations for that. Common words only count if the rest is in the
-/// same language, or there is no rest.
-fn choose(
-    languages: &[String],
-    catalogs: &mut [(String, Catalog)],
-    client: &str,
-) -> (String, Vec<Rc<Po>>, bool) {
+/// Where the texts of a program come from in one language
+struct Source {
+    language: String,
+    own: Vec<Rc<Po>>,
+    has_common: bool,
+}
+
+/// The best languages for a program, and its translations for those. What the first one doesn't have comes from the next. Common words only
+/// count if the rest is in the same language, or there is no rest.
+fn choose(languages: &[String], catalogs: &mut [(String, Catalog)], client: &str) -> Vec<Source> {
+    let mut all = Vec::new();
     let mut own: Vec<&mut Catalog> = Vec::new();
     for (id, catalog) in catalogs.iter_mut() {
         if owner(id) == client {
@@ -68,7 +72,12 @@ fn choose(
             let has_own = own.iter().any(|c| c.languages().any(|l| l == wanted));
             // Such as British English for a text in American English
             if !has_own {
-                return (wanted.clone(), Vec::new(), false);
+                all.push(Source {
+                    language: wanted.clone(),
+                    own: Vec::new(),
+                    has_common: false,
+                });
+                return all;
             }
         }
         let mut found = Vec::new();
@@ -77,10 +86,14 @@ fn choose(
             found.extend(language.and_then(|l| catalog.po(&l)));
         }
         if !found.is_empty() || (own.is_empty() && localized::common(wanted).is_some()) {
-            return (wanted.clone(), found, true);
+            all.push(Source {
+                language: wanted.clone(),
+                own: found,
+                has_common: true,
+            });
         }
     }
-    (source, Vec::new(), false)
+    all
 }
 
 impl Localization {
@@ -102,7 +115,7 @@ impl Localization {
     }
 
     fn say(&mut self, id: &str, props: &[Prop]) -> String {
-        let (language, own, has_common) = choose(&self.languages, &mut self.catalogs, owner(id));
+        let sources = choose(&self.languages, &mut self.catalogs, owner(id));
         let message = get(props, "message").unwrap_or_default();
         let context = get(props, "context");
         let argument = |name: &str| get(props, &format!("arg-{name}"));
@@ -110,10 +123,17 @@ impl Localization {
 
         let has_plural = get(props, "plural").is_some();
         let amount = count.filter(|_| has_plural);
-        let common = has_common.then(|| localized::common(&language)).flatten();
-        // What was added last is likely to be newer.
-        let mut all = own.iter().rev().map(|po| &**po).chain(common);
-        let translation = all.find_map(|po| po.find(context, message, amount));
+        let translation = sources.iter().find_map(|source| {
+            let language = &*source.language;
+            let common = source.has_common.then(|| localized::common(language));
+            // What was added last is likely to be newer.
+            let own = source.own.iter().rev().map(|po| &**po);
+            let mut all = own.chain(common.flatten());
+            Some((
+                all.find_map(|po| po.find(context, message, amount))?,
+                language,
+            ))
+        });
         let source = match get(props, "plural") {
             Some(plural) if count != Some(1.0) => plural,
             _ => message,
@@ -131,8 +151,8 @@ impl Localization {
                 },
             )
         };
-        if let Some(translation) = translation {
-            if let Some(text) = fill(translation, &language) {
+        if let Some((translation, language)) = translation {
+            if let Some(text) = fill(translation, language) {
                 return text;
             }
             tracing::warn!(
@@ -199,8 +219,8 @@ impl Localization {
                     formats_changed = true;
                     let (set, _) = props_to_patch(&props);
                     if let Some(byo::tree::PropValue::Str(languages)) = set.get("language") {
-                        let languages = language::wanted(languages);
-                        self.languages = languages;
+                        // This has what comes instead of what is missing already.
+                        self.languages = language::wanted(languages);
                     }
                 }
                 Command::Destroy { kind, id } if kind == "t" => {

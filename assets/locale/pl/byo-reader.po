@@ -622,6 +622,14 @@ msgid "Justify text"
 msgstr "Justuj tekst"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Kierunek tekstu"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "Opcja Automatycznie pokazuje tekst tak, jak został opublikowany"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Sprawdzaj nowe artykuły"
 

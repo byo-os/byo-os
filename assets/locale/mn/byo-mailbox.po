@@ -1,0 +1,810 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Ноорогийг нээж чадсангүй"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Энэ имэйлийг аль хэдийн илгээсэн"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "“Шуудан” апп үүнийг “Илгээсэн” хавтаст нэмэхээр дахин оролдож байна."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Ноорогийг хадгалж чадсангүй"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "Шуудангийн үйлчилгээ ажиллахгүй байна. Боломжтой болмогц өөрчлөлтийг хадгална."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Өөрчлөлтийг хадгалж чадсангүй. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "Дор хаяж нэг хүлээн авагч оруулна уу."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "Илгээж байна…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "“{subject}” имэйлийг илгээж байна…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Шуудан"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Илгээснийг буцаах"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Мессежийг илгээж чадсангүй"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Хавсаргах"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Шинэ имэйл"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Шинэ имэйл татах"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Хавсралтыг хадгалах…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Бүртгэл нэмэх…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Бүртгэл"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Хавтсыг хоослох"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Сервер дээр хайх"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "Имэйл"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Ноорогийг засах"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Хариулах"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Бүгдэд хариулах"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Дамжуулах"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Уншсан"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "Туг тавьсан"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Хураангуйлах"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Архивлах"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "Спам"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "Спам биш"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Зөөх газар"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Харилцан яриагаар бүлэглэх"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Зөвхөн уншаагүй"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Зургийг ачаалах"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Энгийн текстээр харуулах"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Бүх хүлээн авагчийг харуулах"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "Имэйлийг дахин ачаалах"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Хавтас"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Туг тавих"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Хариулах ба дамжуулах"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Архивлах ба устгах"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Бүх ирсэн имэйл"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Ирсэн имэйл"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Туг тавьсан"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Ноорог"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Илгээгдэх имэйл"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "офлайн"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "нэвтрэх шаардлагатай"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Нууц үг…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "аюулгүй биш"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "Хянах…"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "түгжээтэй"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Түгжээг тайлах"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Сервер дээрх илэрц"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Үр дүн"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Бүгдийг харуулах"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "Шуудангийн үйлчилгээ ажиллахгүй байна, эсвэл “Шуудан” аппад үүнийг ашиглах зөвшөөрөл алга."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Бүртгэл алга"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Уншаагүй имэйл алга"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Мессеж алга"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Хүлээн авагч алга"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Хүлээн авагч: {people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "Уншсан"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "Уншаагүй"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Гарчиггүй"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "Илгээхээр хүлээж байна"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "Имэйл сонгоогүй"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} имэйл"
+msgstr[1] "{count} имэйл"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Уншаагүй гэж тэмдэглэх"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Уншсан гэж тэмдэглэх"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Энэ имэйлийг илгээж чадсангүй. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "Илгээхээр хүлээж байна. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Цуцлаад засах"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Хуулбар: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Цөөнийг харуулах"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "Илгээгчийн нэр имэйл хаяг шиг харагдаж байгаа боловч энэ имэйлийг {address} хаягаас илгээсэн."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "{address} хаягт төстэй харагддаг тэмдэгт байна. Илгээгч нь таны бодсон хүн биш байж магадгүй."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "Хариулт илгээгчийнхээс өөр домэйн рүү очно."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Энэ имэйл шифрлэгдсэн тул харуулах боломжгүй."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "Алсын {count} зургийг ачаалаагүй. Ачаалбал илгээгч таныг энэ имэйлийг уншсаныг мэдэж болзошгүй."
+msgstr[1] "Алсын {count} зургийг ачаалаагүй. Ачаалбал илгээгч таныг энэ имэйлийг уншсаныг мэдэж болзошгүй."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Бүгдийг хадгалах…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, программ болон ажиллаж чадна"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Имэйлийг энэ компьютер болон серверээс устгана. Үүнийг буцаах боломжгүй."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Энэ холбоосыг нээх үү?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Энэ хаягт ер бусын тэмдэгт байна. Таны мэдэх вебсайтыг дуурайсан байж магадгүй."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Энэ вебсайт шифрлэгдээгүй. Таны оруулсан зүйлийг сүлжээн дэх бусад хүн уншиж чадна."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Ноорог хадгалах"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Файл хавсаргах…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Ноорогийг устгах"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Форматтай текст"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Тод"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "Налуу"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Доогуур зураас"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Тэмдэгтэй жагсаалт"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Дугаарласан жагсаалт"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Эшлэл"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Холбоос нэмэх…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Холбоосыг хасах"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Хуулбар ба нууц хуулбарыг харуулах"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Файл хавсаргах"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Холбоос нэмэх"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Текстийн хэв маяг"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Жагсаалт"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Оруулах"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Хүлээн авагч"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Хуулбар"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Нууц хуулбар"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Гарчиг"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Хуулбар, нууц хуулбар"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "Илгээгч"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "Хавсаргаж байна…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Холбоосын хаяг"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count} имэйл устгасан"
+msgstr[1] "{count} имэйл устгасан"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count} имэйл архивласан"
+msgstr[1] "{count} имэйл архивласан"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count} имэйл зөөсөн"
+msgstr[1] "{count} имэйл зөөсөн"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count} имэйлийг “Спам” руу зөөсөн"
+msgstr[1] "{count} имэйлийг “Спам” руу зөөсөн"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count} имэйлийг “Ирсэн имэйл” рүү зөөсөн"
+msgstr[1] "{count} имэйлийг “Ирсэн имэйл” рүү зөөсөн"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "Имэйл хараахан ирээгүй байна"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "Энэ төхөөрөмж дээрх “Шуудан” апп үүнийг хүлээж аваагүй, эсвэл тухайн бүртгэл байхгүй байж магадгүй."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Сервер дээр хайж чадсангүй"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Энэ зүйлийг нээх апп алга, эсвэл “Шуудан” аппад бусад аппыг нээх зөвшөөрөл алга."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Энэ зүйлийг нээж чадсангүй"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "Хэт урт байна."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "Бичих хэрэгсэл “Тохиргоо” хэсэгт унтраалттай байна."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "Бичих хэрэгслийн үйлчилгээ ажиллахгүй байна, эсвэл “Шуудан” аппад үүнийг ашиглах зөвшөөрөл алга."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "Имэйлийг хураангуйлж чадсангүй"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "Хавсралтыг нээж чадсангүй"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "Хавсралтыг хадгалж чадсангүй"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "Файлыг хавсаргаж чадсангүй"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Энэ имэйлийг устгах уу?"
+msgstr[1] "Эдгээр {count} имэйлийг устгах уу?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Энэ холбоосыг нээх боломжгүй"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Энэ нь вебсайт руу хөтлөхгүй байна."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Файл, холбоос нээдэг үйлчилгээ ажиллахгүй байна."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Энд хадгалах"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Серверт холбогдох боломжгүй"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Энэ хавтас дахь имэйлийг устгах уу?"
+msgstr[1] "Энэ хавтас дахь бүх {count} имэйлийг устгах уу?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "Минут тутам"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "5 минут тутам"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "15 минут тутам"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30 минут тутам"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "Цаг тутам"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 секунд"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 секунд"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 секунд"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "Асуух"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Шинэ имэйл шалгах"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "Шинэ имэйлийг мэдэгддэггүй серверт зориулсан"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Шинэ имэйлийн мэдэгдэл"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "Унших"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Харилцан яриагаар бүлэглэх"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Алсын зургийг ачаалах"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Таныг имэйлийг нь уншсаныг илгээгч мэдэх боломжтой"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Бичих"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Илгээснийг буцаах хугацаа"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Байхгүй (зөвхөн энэ компьютер дээр)"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Бүртгэл"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Өөрчлөөгүй"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Шифрлэлт"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Бүртгэл нэмэх"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Серверийг шалгана уу"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "Сервер жинхэнэ эсэхийг баталгаажуулах боломжгүй"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Энэ бүртгэлийг хасах уу?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "{address} хаягийн нууц үгийг оруулна уу. Үүнийг “Нууц үг” аппад хадгална."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "Хасаж байна…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Ямартай ч итгэх"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "“Шуудан” апп таны хаягийн “@” тэмдгийн дараах хэсгээр серверийг хайна. Нууц үгээ илгээхээс өмнө серверийг шалгаж болно."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Хүлээн авагчид харагдана"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "Имэйл хаяг"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Эдгээр нь энэ үйлчилгээ үзүүлэгчийн мэдэгдэж буй сервер."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "Үйлчилгээ үзүүлэгч эдгээр серверийг заасан."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "Домэйн эдгээр серверийг заасан."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Энэ хаягт заасан сервер алга. Эдгээр нь таамаг тул анхааралтай шалгана уу."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Ямар сервер оруулахаа үйлчилгээ үзүүлэгчээсээ асууна уу."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} Таны нууц үгийг эдгээр сервер рүү илгээнэ."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "{website} вебсайтыг нээх"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Ирэх имэйл"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Илгээх имэйл"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Хэрэглэгчийн нэр"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Шифрлэлтгүй бол сүлжээн дэх хэн ч таны имэйл, нууц үгийг уншиж чадна. Үүнийг зөвхөн энэ компьютер дээрх серверт зөвшөөрнө."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Энэ компьютер {server} серверийн сертификатад итгэдэггүй. Хэн нэгэн холболтыг таслан барьж, таны нууц үгийг мэдэж магадгүй. Зөвхөн энэ нь таны өөрийн сервер бөгөөд дараах нь түүний хурууны хээ (SHA-256) мөн бол үргэлжлүүлнэ үү:"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Та өмнө нь өөр сертификатад итгэсэн. Үүнийг сольсныг мэдэхгүй бол үргэлжлүүлж болохгүй."
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "Гарын үсэг"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Бүртгэлийн нэр"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "{address} хаягийн имэйлийг энэ компьютерээс устгана. Үүнд серверт хараахан хүрээгүй өөрчлөлт орно. Сервер дээрх имэйл хэвээр үлдэнэ."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Хадгалсан нууц үгийг мөн устгах"

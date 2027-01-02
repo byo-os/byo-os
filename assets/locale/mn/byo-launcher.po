@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — {device} төхөөрөмжөөс"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — Утаснаас"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Бүх апп"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Интернэт"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Оффис"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "График"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Аудио ба видео"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Хөгжүүлэлт"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Тоглоом"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Боловсрол"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Хэрэгсэл"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "Бэхэлсэн"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Үндсэн хавтас"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "“Файл” аппаар нээх"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "{app} аппын нээлттэй цонх"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Бүлгийг задлах"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Dock дээрээс хасах"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Dock дээр нэмэх"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Бүх цонхыг харуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Консолыг харуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Dock эсвэл даалгаврын мөрөнд байлгах"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Dock дээр байлгах"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Даалгаврын мөрөнд байлгах"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Ажлын талбарыг харуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Зүүн талд байрлуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Доод талд байрлуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Баруун талд байрлуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Дээд талд байрлуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Автоматаар нуух"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Дэвсгэрийг харуулах"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Аппын дүрс рүү багасгах"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Даалгаврын мөрөөс хасах"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Ажлын талбар дээр файлыг харуулах"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Дүрс"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Хавтас"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Бэхэлсэн апп алга"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Багасгах"

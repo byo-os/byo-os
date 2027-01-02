@@ -958,6 +958,11 @@ profile = ["peers", "remote-desktop"]
 process = "app-byo-backup-browser*"
 profile = "backups"
 
+# It asks for an account, too.
+[[match]]
+process = "app-byo-installer*"
+profile = ["devices", "people"]
+
 [[match]]
 process = "app-byo-device-center*"
 profile = ["devices", "people", "shared-folders"]

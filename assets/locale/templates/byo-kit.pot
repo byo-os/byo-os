@@ -360,6 +360,14 @@ msgstr ""
 msgid "Other Devices"
 msgstr ""
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr ""
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr ""
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -403,6 +411,14 @@ msgstr ""
 
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
 msgstr ""
 
 #: libs/kit/src/settings.rs

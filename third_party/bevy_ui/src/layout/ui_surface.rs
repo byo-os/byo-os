@@ -262,19 +262,15 @@ impl UiSurface {
                                         buffer: None,
                                         style,
                                     };
+                                    // BYO/OS: what it needs depends on where its lines go.
+                                    let needs_buffer = match ctx {
+                                        NodeMeasure::Text(text) => {
+                                            text.needs_buffer_for(&measure_args)
+                                        }
+                                        _ => false,
+                                    };
                                     let buffer = get_text_buffer(
-                                        crate::widget::TextMeasure::needs_buffer(
-                                            // BYO/OS: see `ResolvedAxis::for_text`
-                                            measure_args
-                                                .resolve_width()
-                                                .for_text(known_dimensions.width)
-                                                .effective,
-                                            measure_args
-                                                .resolve_height()
-                                                .for_text(known_dimensions.height)
-                                                .effective,
-                                            available_space.width,
-                                        ),
+                                        needs_buffer,
                                         ctx,
                                         buffer_query,
                                     );
@@ -422,7 +418,7 @@ pub fn get_text_buffer<'a>(
     if !needs_buffer {
         return None;
     }
-    let NodeMeasure::Text(crate::widget::TextMeasure { info }) = ctx else {
+    let NodeMeasure::Text(crate::widget::TextMeasure { info, .. }) = ctx else {
         return None;
     };
     let Ok(computed) = query.get_mut(info.entity) else {

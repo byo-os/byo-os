@@ -12,6 +12,7 @@ console-setup
 squashfs-tools
 fdisk
 e2fsprogs
+btrfs-progs
 dosfstools
 mtools
 efibootmgr

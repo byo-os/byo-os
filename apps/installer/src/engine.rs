@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use crate::disks::{BIOS_BOOT, ESP, GIB, MIB};
 use crate::flavor::Flavor;
-use crate::plan::{Place, Plan};
+use crate::plan::{DEVICES, Files, Place, Plan};
 
 const TARGET: &str = "/run/byo-os/target";
 /// The name of the unlocked disk, as in `/dev/mapper`
@@ -132,6 +132,12 @@ pub struct Engine<'a> {
     target: PathBuf,
 }
 
+/// The subvolumes of btrfs, with where they are in the system. Each can be put back to how it was without the others. These names
+/// are what other tools for snapshots expect, too.
+const VOLUMES: [(&str, &str); 3] = [("@", ""), ("@home", "home"), ("@swap", "swap")];
+/// How they are mounted, apart from `subvol`
+const HOW: &str = "compress=zstd:1,noatime";
+
 type Done = Result<(), String>;
 
 impl<'a> Engine<'a> {
@@ -161,12 +167,15 @@ impl<'a> Engine<'a> {
         self.step(tr!("Preparing the disk"), 0);
         let parts = self.partition()?;
         self.format_and_mount(&parts)?;
-        let variables = self.variables(&parts);
+        let swap = self.make_swap()?;
+        let mut variables = self.variables(&parts);
+        variables.push(("SWAP", swap.clone().unwrap_or_default()));
         if let Some(install) = self.flavor.install.clone() {
             self.step(tr!("Installing the system"), 5);
             let login = format!("{}:{}\n", self.plan.user, self.plan.password);
             let install = install.to_string_lossy().into_owned();
-            return self.system.run_with(&variables, &install, &[], &login);
+            self.system.run_with(&variables, &install, &[], &login)?;
+            return self.take_along();
         }
         self.step(tr!("Copying the system"), 5);
         let (image, target) = (self.flavor.image.clone(), self.target.clone());
@@ -174,10 +183,11 @@ impl<'a> Engine<'a> {
         let tell = &mut |percent: u8| say(Say::Percent(5 + (u32::from(percent) * 75 / 100) as u8));
         self.system.unpack(&image, &target, tell)?;
         self.step(tr!("Setting up your account"), 80);
-        self.configure(&parts)?;
+        self.configure(&parts, swap.as_deref())?;
         self.add_user()?;
         self.step(tr!("Making the disk start up"), 88);
-        self.finish(&variables)
+        self.finish(&variables)?;
+        self.take_along()
     }
 
     fn step(&mut self, name: &'static str, percent: u8) {
@@ -198,6 +208,24 @@ impl<'a> Engine<'a> {
         let disk = self.plan.disk.path.as_str();
         let has_uefi = self.system.has_uefi();
         let (wanted, script) = layout(self.plan, has_uefi);
+        for part in self.plan.disk.parts.iter().filter(|p| p.is_open) {
+            // Where everybody else is. We hear of it, but others don't hear what is unmounted here.
+            let arguments = [
+                "--target=1",
+                "--mount",
+                "umount",
+                "--all-targets",
+                &part.path,
+            ];
+            let name = if part.label.is_empty() {
+                &part.path
+            } else {
+                &part.label
+            };
+            let why =
+                format!("“{name}” is still in use. Close the apps that have files of it open.");
+            self.run("nsenter", &arguments).map_err(|_| why)?;
+        }
         if self.plan.place == Place::Whole {
             // What is left of an old file system could be found again at the same place.
             for part in &self.plan.disk.parts {
@@ -250,8 +278,13 @@ impl<'a> Engine<'a> {
             self.system.run("cryptsetup", &open, password)?;
             root = format!("/dev/mapper/{UNLOCKED}");
         }
-        self.run("mkfs.ext4", &["-q", "-F", "-L", "byo-root", &root])?;
-        self.mount("ext4", &root, "")?;
+        match self.plan.files {
+            Files::Ext4 => {
+                self.run("mkfs.ext4", &["-q", "-F", "-L", "byo-root", &root])?;
+                self.mount("ext4", &root, "")?;
+            }
+            Files::Btrfs => self.make_volumes(&root)?,
+        }
         if let Some(boot) = &parts.boot {
             self.run("mkfs.ext4", &["-q", "-F", "-L", "byo-boot", boot])?;
             self.mount("ext4", boot, "boot")?;
@@ -260,9 +293,60 @@ impl<'a> Engine<'a> {
             if *is_new {
                 self.run("mkfs.vfat", &["-F", "32", "-n", "EFI", esp])?;
             }
-            self.mount("vfat", esp, "boot/efi")?;
+            // What is in there only concerns root, such as the seed for random numbers.
+            let place = self.at("boot/efi");
+            self.system.make_folder(&place)?;
+            let place = place.to_string_lossy();
+            let how = ["-t", "vfat", "-o", "umask=0077", esp, &place];
+            self.run("mount", &how)?;
         }
         Ok(())
+    }
+
+    fn make_volumes(&mut self, root: &str) -> Done {
+        self.run(
+            "mkfs.btrfs",
+            &["--quiet", "--force", "--label", "byo-root", root],
+        )?;
+        self.mount("btrfs", root, "")?;
+        for (name, _) in VOLUMES {
+            let path = self.at(name).to_string_lossy().into_owned();
+            self.run("btrfs", &["subvolume", "create", &path])?;
+        }
+        let target = self.target.to_string_lossy().into_owned();
+        self.run("umount", &[&target])?;
+        for (name, place) in VOLUMES {
+            let place = self.at(place);
+            self.system.make_folder(&place)?;
+            let how = format!("subvol={name},{HOW}");
+            let place = place.to_string_lossy();
+            self.run("mount", &["-t", "btrfs", "-o", &how, root, &place])?;
+        }
+        Ok(())
+    }
+
+    /// A file for swapping, if there is enough space for one. Returns where it is in the new system.
+    fn make_swap(&mut self) -> Result<Option<String>, String> {
+        let Some(size) = swap(self.system.memory(), self.size()) else {
+            return Ok(None);
+        };
+        let size = size.to_string();
+        let path = match self.plan.files {
+            // In a subvolume of its own, as there can't be a snapshot of one with a file that is swapped to
+            Files::Btrfs => "/swap/swapfile",
+            Files::Ext4 => "/swapfile",
+        };
+        let file = self.at(path).to_string_lossy().into_owned();
+        if self.plan.files == Files::Btrfs {
+            // It can't be compressed or copied when it is written to, which this takes care of.
+            let make = ["filesystem", "mkswapfile", "--size", &size, &file];
+            self.run("btrfs", &make)?;
+        } else {
+            self.run("fallocate", &["--length", &size, &file])?;
+            self.run("chmod", &["600", &file])?;
+            self.run("mkswap", &[&file])?;
+        }
+        Ok(Some(path.to_owned()))
     }
 
     /// The kind has to be said, as `mount` would ask udev, which may not have heard yet of what was just made.
@@ -295,17 +379,27 @@ impl<'a> Engine<'a> {
     }
 
     /// What is different on each computer
-    fn configure(&mut self, parts: &Parts) -> Done {
+    fn configure(&mut self, parts: &Parts, swap: Option<&str>) -> Done {
         let plan = self.plan;
         let mut fstab = "# <device> <folder> <type> <options> <dump> <check>\n".to_owned();
-        if plan.encryption.is_empty() {
-            let uuid = self.uuid(&parts.root)?;
-            fstab += &format!("UUID={uuid} / ext4 defaults,errors=remount-ro 0 1\n");
-        } else {
-            let uuid = self.uuid(&parts.root)?;
-            fstab += &format!("/dev/mapper/{UNLOCKED} / ext4 defaults,errors=remount-ro 0 1\n");
-            let line = format!("{UNLOCKED} UUID={uuid} none luks,discard\n");
-            self.write("etc/crypttab", &line)?;
+        let root = self.uuid(&parts.root)?;
+        let root = match plan.encryption.is_empty() {
+            true => format!("UUID={root}"),
+            false => {
+                let line = format!("{UNLOCKED} UUID={root} none luks,discard\n");
+                self.write("etc/crypttab", &line)?;
+                format!("/dev/mapper/{UNLOCKED}")
+            }
+        };
+        match plan.files {
+            Files::Ext4 => {
+                fstab += &format!("{root} / ext4 defaults,errors=remount-ro 0 1\n");
+            }
+            Files::Btrfs => {
+                for (name, place) in VOLUMES {
+                    fstab += &format!("{root} /{place} btrfs subvol={name},{HOW} 0 0\n");
+                }
+            }
         }
         if let Some(boot) = &parts.boot {
             let uuid = self.uuid(boot)?;
@@ -315,13 +409,8 @@ impl<'a> Engine<'a> {
             let uuid = self.uuid(esp)?;
             fstab += &format!("UUID={uuid} /boot/efi vfat umask=0077 0 1\n");
         }
-        if let Some(size) = swap(self.system.memory(), self.size()) {
-            let file = self.at("swapfile");
-            let file = file.to_string_lossy();
-            self.run("fallocate", &["--length", &size.to_string(), &file])?;
-            self.run("chmod", &["600", &file])?;
-            self.run("mkswap", &[&file])?;
-            fstab += "/swapfile none swap sw 0 0\n";
+        if let Some(swap) = swap {
+            fstab += &format!("{swap} none swap sw 0 0\n");
         }
         self.write("etc/fstab", &fstab)?;
 
@@ -411,6 +500,7 @@ impl<'a> Engine<'a> {
                     false => parts.root.clone(),
                 },
             ),
+            ("FILES", plan.files.name().to_owned()),
             ("LANGUAGE", plan.language.clone()),
             ("KEYBOARD_LAYOUT", layout.to_owned()),
             ("KEYBOARD_VARIANT", variant.to_owned()),
@@ -441,6 +531,36 @@ impl<'a> Engine<'a> {
         let arguments = [target.as_str(), finish.as_str()];
         self.system.run_with(variables, "chroot", &arguments, "")?;
         (self.say)(Say::Percent(98));
+        Ok(())
+    }
+
+    /// Copy what comes along from the live system into the new home folder, and have all of it on the disk
+    fn take_along(&mut self) -> Done {
+        if !self.plan.taken.is_empty() {
+            let users = self.system.read(&self.at("etc/passwd")).unwrap_or_default();
+            let (owner, home) = home_of(&users, &self.plan.user).ok_or(
+                "The new account has no home folder, so your devices account can’t go there",
+            )?;
+            let home = self.at(home);
+            for taken in &self.plan.taken {
+                let to = home.join(&taken.to);
+                if let Some(folder) = to.parent() {
+                    self.system.make_folder(folder)?;
+                }
+                let (from, to) = (taken.from.to_string_lossy(), to.to_string_lossy());
+                let how = ["--recursive", "--no-dereference", "--preserve=mode"];
+                let copy = [&how[..], &["--no-target-directory", "--", &from, &to]].concat();
+                self.run("cp", &copy)?;
+                // These two are only about the program that runs here.
+                let (lock, moved) = (format!("{to}/lock"), format!("{to}/moved"));
+                if taken.to == DEVICES {
+                    self.run("rm", &["--force", "--", &lock, &moved])?;
+                }
+            }
+            // The home folder is new, so there is nothing else in it.
+            let home = home.to_string_lossy().into_owned();
+            self.run("chown", &["--recursive", "--no-dereference", &owner, &home])?;
+        }
         self.run("sync", &[])?;
         Ok(())
     }
@@ -457,6 +577,15 @@ impl<'a> Engine<'a> {
         }
         Ok(())
     }
+}
+
+/// The numbers of an account as `chown` takes them, and its home folder, from `/etc/passwd`
+fn home_of<'a>(users: &'a str, name: &str) -> Option<(String, &'a str)> {
+    let fields = |line: &'a str| line.split(':').collect::<Vec<_>>();
+    let line = users.lines().map(fields).find(|f| f[0] == name)?;
+    let (user, group) = (line.get(2)?, line.get(3)?);
+    let home = line.get(5).filter(|home| home.starts_with("/home/"))?;
+    Some((format!("{user}:{group}"), home))
 }
 
 /// How large the swap file should be: as much as there is memory, but not more than 8 GB or a sixteenth of the disk
@@ -526,7 +655,7 @@ mod tests {
     use std::collections::HashMap;
 
     use super::*;
-    use crate::plan::tests::plan;
+    use crate::plan::{Taken, tests::plan};
 
     /// Writes down what would be done
     #[derive(Default)]
@@ -671,6 +800,7 @@ mod tests {
         };
         let mut plan = plan();
         plan.logs_in = true;
+        plan.disk.parts[1].is_open = true;
         system.files.insert(
             format!("{TARGET}/etc/byo-os/greetd.toml").into(),
             "[default_session]\nuser = \"greeter\"\n".into(),
@@ -678,16 +808,19 @@ mod tests {
         install(&plan, &mut system).unwrap();
         let log = system.log.join("\n");
         for part in [
-            "wipefs --all --force /dev/nvme0n1p2\n",
+            "nsenter --target=1 --mount umount --all-targets /dev/nvme0n1p2\nwipefs --all --force /dev/nvme0n1p1\n",
             "label: gpt\nstart=1MiB, size=1MiB, type=21686148",
             "start=2MiB, size=1024MiB, type=c12a7328",
             "start=1026MiB, type=4f68bce3",
-            "mkfs.ext4 -q -F -L byo-root /dev/nvme0n1p3",
+            "mkfs.btrfs --quiet --force --label byo-root /dev/nvme0n1p3\nmount -t btrfs /dev/nvme0n1p3 /run/byo-os/target/",
+            "btrfs subvolume create /run/byo-os/target/@home\n",
+            "umount /run/byo-os/target\nmount -t btrfs -o subvol=@,compress=zstd:1,noatime /dev/nvme0n1p3 /run/byo-os/target/\n",
+            "btrfs filesystem mkswapfile --size 8589934592 /run/byo-os/target/swap/swapfile",
             "mkfs.vfat -F 32 -n EFI /dev/nvme0n1p2",
             "unpack /live.img /run/byo-os/target",
             "--comment Ana Silva --groups sudo -- ana",
             "chpasswd < ana:a'b\"$c\n",
-            "UEFI=0 WHOLE_DISK=1 ENCRYPTED= LANGUAGE=pt_PT KEYBOARD_LAYOUT=pt KEYBOARD_VARIANT=nodeadkeys",
+            "UEFI=0 WHOLE_DISK=1 ENCRYPTED= FILES=btrfs LANGUAGE=pt_PT KEYBOARD_LAYOUT=pt KEYBOARD_VARIANT=nodeadkeys",
             "chroot /run/byo-os/target /usr/lib/finish",
         ] {
             #[cfg(target_arch = "aarch64")]
@@ -696,9 +829,10 @@ mod tests {
         }
         assert!(log.ends_with("umount --recursive /run/byo-os/target"));
         let fstab = file(&system, "etc/fstab");
-        assert!(fstab.contains("UUID=uuid-of-nvme0n1p3 / ext4"));
+        let home = "UUID=uuid-of-nvme0n1p3 /home btrfs subvol=@home,compress=zstd:1,noatime 0 0\n";
+        assert!(fstab.contains("UUID=uuid-of-nvme0n1p3 / btrfs subvol=@,") && fstab.contains(home));
         assert!(fstab.contains("UUID=uuid-of-nvme0n1p2 /boot/efi vfat"));
-        assert!(fstab.contains("/swapfile"));
+        assert!(fstab.contains("/swap/swapfile none swap"));
         assert!(
             file(&system, "etc/default/keyboard")
                 .contains("XKBLAYOUT=\"pt\"\nXKBVARIANT=\"nodeadkeys\"")
@@ -714,6 +848,7 @@ mod tests {
         let mut plan = plan();
         plan.place = Place::Free(plan.disk.gap().unwrap());
         plan.encryption = "secret".into();
+        plan.files = Files::Ext4;
         let mut system = Invented {
             has_uefi: true,
             after: after(&[
@@ -732,13 +867,19 @@ mod tests {
         );
         assert!(!log.contains("/dev/nvme0n1p2"));
         assert!(log.contains("sfdisk --append"));
-        assert!(log.contains("mount -t vfat /dev/nvme0n1p1 /run/byo-os/target/boot/efi"));
+        assert!(
+            log.contains("mount -t vfat -o umask=0077 /dev/nvme0n1p1 /run/byo-os/target/boot/efi")
+        );
         assert!(log.contains("mkfs.ext4 -q -F -L byo-boot /dev/nvme0n1p3"));
         assert!(log.contains("--key-file - /dev/nvme0n1p4 < secret"));
         assert!(log.contains("mkfs.ext4 -q -F -L byo-root /dev/mapper/byo-root"));
         assert_eq!(
             file(&system, "etc/crypttab"),
             "byo-root UUID=uuid-of-nvme0n1p4 none luks,discard\n"
+        );
+        let fstab = file(&system, "etc/fstab");
+        assert!(
+            fstab.contains("/dev/mapper/byo-root / ext4") && fstab.contains("\n/swapfile none")
         );
         // The passwords are only ever an input.
         let commands = system.log.iter().map(|l| l.split(" < ").next().unwrap());
@@ -784,6 +925,38 @@ mod tests {
         };
         assert!(install(&plan(), &mut system).is_err());
         assert!(!system.log.join("\n").contains("mkfs"));
+    }
+
+    #[test]
+    fn what_comes_along() {
+        let mut system = Invented {
+            after: after(&[(1, "/dev/a1"), (2, "/dev/a2"), (3, "/dev/a3")]),
+            ..Invented::default()
+        };
+        let mut plan = plan();
+        plan.taken.push(Taken {
+            from: "/home/live/.local/state/byo-os/devices".into(),
+            to: DEVICES.into(),
+        });
+        // Without an account, there is no place for it.
+        assert!(install(&plan, &mut system).is_err());
+        let users = "root:x:0:0::/root:/bin/sh\nana:x:1000:1001:Ana:/home/ana:/bin/bash\n";
+        system
+            .files
+            .insert(format!("{TARGET}/etc/passwd").into(), users.into());
+        system.log.clear();
+        install(&plan, &mut system).unwrap();
+        let log = system.log.join("\n");
+        let copied = log.find("-- /home/live/.local/state/byo-os/devices /run/byo-os/target/home/ana/.local/state/byo-os/devices");
+        let owned =
+            log.find("chown --recursive --no-dereference 1000:1001 /run/byo-os/target/home/ana\n");
+        let synced = log.rfind("sync");
+        assert!(
+            copied.is_some() && copied < owned && owned < synced,
+            "{log}"
+        );
+        assert_eq!(home_of(users, "root"), None);
+        assert_eq!(home_of(users, "an"), None);
     }
 
     #[test]

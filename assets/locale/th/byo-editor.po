@@ -511,6 +511,10 @@ msgstr "ข้อความธรรมดา"
 msgid "Wrap lines"
 msgstr "ตัดบรรทัดอัตโนมัติ"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "ทิศทางข้อความ"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

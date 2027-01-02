@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "Алсын аппууд"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "“{name}” энэ компьютерт нэвтэрсэн байна"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "Терминал болон таны бүх файлыг ашиглах боломжтой. Үүнийг “Тохиргоо” аппаас өөрчилж болно."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "Холболт тасарлаа."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "Нөгөө компьютер хариу өгөхгүй байна."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "Нөгөө компьютер ямар системтэйгээ мэдэгдэхгүй байна."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "Туслах программыг “{system}” системд зориулж энд бүтээх боломжгүй."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} Нөгөө компьютерт Rust суулгаагүй тул тэнд ч бүтээх боломжгүй."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "Туслах программыг нөгөө компьютер дээр бүтээсэн боловч тэнд ажиллахгүй байна."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "Туслах программыг уншиж чадсангүй: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "{system} системд зориулсан туслах программ нөгөө компьютер дээр ажиллахгүй байна."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "Туслах программыг хуулж чадсангүй. Нөгөө компьютерт хангалттай зай байгаа эсэхийг шалгана уу."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "Туслах программыг ~/.local/bin хавтаст хуулсан боловч тэнд ажиллахгүй байна."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "Эх кодыг нөгөө компьютер руу хуулж чадсангүй."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "Туслах программыг нөгөө компьютер дээр бүтээж чадсангүй."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "Нөгөө компьютер ~/.local/bin хавтаст файл хийхийг зөвшөөрөхгүй байна."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "буруу түлхүүр илгээсэн"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "macOS системд зориулсан туслах программыг зөвхөн Mac дээр бүтээх боломжтой."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "{system} системд зориулсан туслах программыг бүтээхэд Rust шаардлагатай боловч энэ компьютерт суулгаагүй байна."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "Эх кодыг бичиж чадсангүй: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Энэ компьютер дээрх Rust {system} системд зориулж бүтээх боломжгүй, учир нь {target} зорилтот платформыг суулгаагүй байна."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Rust-ийн {target} зорилтот платформыг татаж чадсангүй."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "{system} системд зориулсан туслах программыг энэ компьютер дээр бүтээж чадсангүй."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "Туслах программыг хадгалж чадсангүй: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "холболт шууд тасарч байна"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "Тэнд байгаа туслах программ өөр хувилбартай байна."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "Туслах программыг тэнд суулгаагүй байна."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "холболттой хамт зогссон"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "хоёр компьютерийн илгээсэн зүйлийн мэдээлэл зөрж байна"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "“{name}” гэснийг нээх боломжгүй"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "Аппыг энэ компьютерт хугацаандаа нэмж амжсангүй."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "Таны хариултыг хүлээж байна…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "Дахин нэвтрэхийн тулд дахин холбогдоно уу."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "“{name}” онлайн болохыг хүлээж байна"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "“{name}” компьютерт холбогдох боломжгүй"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "“{computer}” компьютерт BYO/OS-тэй ажилладаг, энэ файлыг нээж чадах апп алга."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "“{name}” компьютерт туслах программ суулгаж байна"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "“{name}” компьютерт зориулсан туслах программыг энэ компьютер дээр бүтээж болно. Үүний тулд rustup нь Rust төслөөс {target} зорилтот платформыг татна."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "{system} системд зориулж бүтээхэд Rust-д хэрэгтэй зүйлийг татах уу?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} “{name}” компьютерт Rust суулгасан тул тэнд бүтээж болно. Эх кодыг тэр компьютер руу хуулж, дараа нь устгана."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "Туслах программыг “{name}” компьютер дээр бүтээх үү?"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "Бүтээх"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "“{name}” компьютерт туслах программ суулгах боломжгүй"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "Компьютерийн жагсаалтыг хадгалж чадсангүй: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "Туслах программыг аль хэдийн суулгаж эхэлсэн."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/config файлыг өөрчилж чадсангүй: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "office.example.com эсвэл ana@office.example.com гэх мэт хаяг оруулна уу."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "Порт нь 1–65535 хооронд тоо байх ёстой."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "Компьютерийг нь “Алсын аппууд” аппаас хассан."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "“{computer}” компьютер дээрх “{app}” аппыг нээх боломжгүй"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "Туслах программ суулгах"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "Туслах программыг шинэчлэх"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"Энэ компьютерт анх удаа холбогдож байна. Түүний {kind} түлхүүрийн хурууны хээ “{name}” компьютер дээрхтэй ижил эсэхийг шалгана уу. Өөр бол хэн нэгэн холболтод дундаас нь нэвтэрсэн байж болзошгүй.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "“{name}” компьютерт итгэх үү?"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "Итгэх"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "“{name}” компьютерийн нууц үгийг оруулна уу"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "Таны компьютер дээрх энэ түлхүүрийг “{name}” компьютерт нэвтрэхэд ашигладаг."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "“{file}” файлын нууц хэллэгийг оруулна уу"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” нэмэлт мэдээлэл шаардаж байна"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "“{name}” компьютерт үүнийг зөвшөөрөх үү?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "“{computer}” компьютер дээрх “{app}” аппын холбоосыг нээх үү?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"Таны компьютер дээрх аппад нээгдэнэ:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "Мэдэгдсэн зүйл"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "Баталгаажуулахыг хүлээж байна…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "Нөгөө компьютер хүлээгдээгүй хариу илгээлээ"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "Алсын компьютер"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "“{name}” компьютерт холбогдоогүй байна"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "Энэ компьютерт OpenSSH суулгаагүй байна"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "“{address}” хаягтай компьютер олдсонгүй"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "“{name}” холболтоос татгалзлаа. Тэнд SSH сервер ажиллаж байгаа эсэхийг шалгана уу."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” хариу өгөхгүй байна"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "“{name}” компьютерт энэ сүлжээнээс холбогдох боломжгүй"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "“{name}” компьютерийн хостын түлхүүр өөрчлөгдсөн байна. Хэн нэгэн холболтод дундаас нь нэвтэрсэн байж болзошгүй, эсвэл компьютерийг шинээр тохируулсан байна. Хэрэв та үүнийг мэдэж байсан бол хуучин түлхүүрийг ~/.ssh/known_hosts файлаас хасна уу."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "“{name}” компьютер мөн эсэхийг баталгаажуулаагүй"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” хэрэглэгчийн нэр, нууц үг эсвэл түлхүүрийг хүлээн авсангүй"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "“{name}” офлайн эсвэл нойрсож байна"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "“{name}” үүнийг зөвшөөрдөггүй. Тэр компьютерийн Тохиргоо доторх “Терминал, апп ба файл” хэсэгт өөрчилж болно."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "“{name}” компьютер дээр хэн ч хариулсангүй"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” түгжээтэй байна"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "“{name}” компьютер дээр “Алсын аппууд” аппыг ашиглах боломжгүй"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "“{name}” компьютерт SSH сервер алга. Тэнд Тохиргоо > Бүрэлдэхүүн хэсэг дотроос OpenSSH Server суулгана уу."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "“{name}” компьютерийн SSH сервер эхэлж чадсангүй"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "Төхөөрөмжийн үйлчилгээг энэ компьютер дээр одоогоор ашиглах боломжгүй"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "x86-64 дээрх Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "64 битийн ARM дээрх Linux"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "32 битийн ARM дээрх Linux"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "Intel дээрх macOS"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "Apple silicon дээрх macOS"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "Бэлтгэж байна…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "Хуулж байна…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "{system} системд зориулсан Rust-ийн хэсгийг татаж байна…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "{system} системд зориулж бүтээж байна…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "Нөгөө компьютер дээр бүтээж байна…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "“{name}” эхэлж чадсангүй: {error}."

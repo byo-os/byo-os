@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "ᠤᠭᠰᠠᠷᠠᠯᠲᠠ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ᠃"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ᠎ᠢ ᠲᠠᠨ᠎ᠤ ᠰᠢᠰᠲ᠋ᠧᠮ ᠢᠲᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "ᠡᠨᠡ ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ᠎ᠳᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠤᠭᠰᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠪᠤᠷᠤᠭᠤ ᠮᠡᠳᠡᠭᠦᠯᠪᠡ᠃"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "ᠤᠭᠰᠠᠷᠠᠪᠠᠯ 《{name}》 ᠬᠠᠰᠤᠭᠳᠠᠬᠤ ᠪᠠᠢᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠤᠰᠤᠳ ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠲᠣᠳᠣᠷᠬᠠᠢᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ᠎ᠢ ᠰᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠤᠭᠰᠠᠷᠠᠯᠲᠠ ᠳᠠᠭᠤᠰᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ"
+msgstr[1] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠂ {size}"
+msgstr[1] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠂ {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠄ {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ᠎ᠠᠴᠠ 《{name}》 ᠭᠡᠬᠦ ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ D-Bus᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"

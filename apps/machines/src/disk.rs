@@ -152,7 +152,9 @@ impl Tool {
     pub fn create(&self, path: &Path, gigabytes: u32) -> Result<(), String> {
         let size = format!("{gigabytes}G");
         let rest = [path.as_os_str(), OsStr::new(&size)];
-        self.run(&["create", "-q", "-f", "qcow2"], &rest).map(drop)
+        // On btrfs, a file that is written to everywhere would soon be in very many pieces. Others ignore this.
+        let how = ["create", "-q", "-f", "qcow2", "-o", "nocow=on"];
+        self.run(&how, &rest).map(drop)
     }
 
     pub fn grow(&self, path: &Path, gigabytes: u32) -> Result<(), String> {
@@ -224,7 +226,16 @@ impl Tool {
                 format = info.format
             ));
         }
-        let words = ["convert", "-p", "-f", &*info.format, "-O", "qcow2"];
+        let words = [
+            "convert",
+            "-p",
+            "-f",
+            &*info.format,
+            "-O",
+            "qcow2",
+            "-o",
+            "nocow=on",
+        ];
         let mut command = self.command(&words, &[from.as_os_str(), to.as_os_str()]);
         let mut child = command.spawn().map_err(|e| e.to_string())?;
         // It writes little there, so nobody has to read it at the same time.

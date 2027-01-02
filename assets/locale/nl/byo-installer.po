@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "Voer een wachtwoord in"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "Dit kan niet worden meegenomen naar het nieuwe systeem"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "De schijf is niet meer verbonden"
 
@@ -91,6 +95,40 @@ msgstr "‘{name}’ is gewijzigd sinds je deze schijf koos. Er is niets op gesc
 msgid "There is no longer enough free space on the disk"
 msgstr "Er is niet meer genoeg vrije ruimte op de schijf"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "Ingesteld"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "Niemand"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "Lokaal account"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "Andere apparaten"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "Voeg apparaat toe…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "Gezin"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "Voeg gezinslid toe…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "Dit account gaat mee naar het geïnstalleerde systeem. Je kunt het op elk moment wijzigen in Instellingen."
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "Installeer {system}"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "Welkom bij {system}"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "Tijdzone"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "Je account"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "Je apparaten"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "Herstart de computer om het te gebruiken. Verwijder de schijf of het USB
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "Je kunt het systeem ook blijven proberen. Wijzigingen die je aanbrengt, gaan verloren wanneer je herstart."
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "Je kunt {system} proberen zonder iets aan deze computer te wijzigen, of het op een schijf installeren. Alles wat je tijdens het proberen doet, gaat verloren wanneer je herstart."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "Niemand kan de bestanden lezen zonder het wachtwoord, zelfs niet als de schijf in een andere computer wordt geplaatst."
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "Beveiliging"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "Versleutel de schijf"
 
@@ -234,6 +271,15 @@ msgstr "Je voert het in telkens wanneer de computer opstart. Als je het vergeet,
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "Herhaal wachtwoord"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs herkent beschadigde bestanden en ondersteunt momentopnamen. ext4 is eenvoudiger en bestaat al langer."
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "Bestandssysteem"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "Er is nog niets op de schijf gewijzigd."
 msgid "Starting"
 msgstr "Wordt gestart"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "Maak het van jou"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "Kies een thema, kleuren, symbolen en een achtergrond in Instellingen. Vensters kunnen naar een Dock of naar een taakbalk."
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "Apps voor elke dag"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "Mail, agenda’s, foto’s, kaarten, notities en nog veel meer zijn al geïnstalleerd."
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "Je apparaten werken samen"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "Kopieer op het ene apparaat en plak op het andere, verstuur bestanden en deel mappen met familie en vrienden."
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "Privé vanaf het begin"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "Er wordt niets naar een onlinedienst gestuurd voordat je akkoord gaat. Andere apps vragen het voordat ze je agenda’s, contacten of scherm gebruiken."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "Houd je bestanden veilig"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "Reservekopieën kopieert je bestanden naar een schijf, een map of een ander apparaat en toont ze zoals ze eerder waren."
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "Andere apps passen erbij"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "Apps voor GNOME en KDE krijgen dezelfde kleuren en regelaars als de rest van het bureaublad."
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "Ontdek meer"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "Het Help-menu van elke app legt uit wat de app kan. Help bevat ook de handleidingpagina’s van alle commando’s."
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "Probeer het eerst"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "Alles werkt vanaf de schijf of het USB-station. Wijzigingen die je aanbrengt, gaan verloren als je herstart."
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "Installeer {system} op een schijf"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "Gebruik een hele schijf, of alleen de vrije ruimte naast een ander systeem. Er wordt niets gewijzigd voordat je aan het eind akkoord gaat."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "Werk ondertussen door"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "Een paar vragen, en dan wordt het systeem gekopieerd terwijl je andere apps gebruikt."
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "Stap {step, number} van {count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "Het installatieprogramma kan niet worden gestart: {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "De installatie is onverwacht gestopt."
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "Welkom"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "Overzicht"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "De wachtwoorden komen niet overeen"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "Installatie"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "Er is niets geïnstalleerd, omdat je apparatenaccount er niet voor kon worden voorbereid."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "‘{name}’ wissen en {system} installeren?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Alle bestanden en systemen op deze schijf worden verwijderd. Dit kan niet ongedaan worden gemaakt."
+msgid "You can’t undo this action."
+msgstr "Dit kan niet ongedaan worden gemaakt."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "Account"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "Niet ingesteld"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Start de computer op vanaf een schijf of USB-station om het systeem te installeren."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Alle bestanden en systemen op deze schijf worden verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "Je kunt {system} proberen zonder iets aan deze computer te wijzigen, of het op een schijf installeren. Alles wat je tijdens het proberen doet, gaat verloren wanneer je herstart."
+
+#~ msgid "Security"
+#~ msgstr "Beveiliging"

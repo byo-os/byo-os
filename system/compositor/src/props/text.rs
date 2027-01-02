@@ -40,6 +40,11 @@ pub struct TextProps {
     pub color: Option<ByoColor>,
     pub font_size: Option<f32>,
     pub text_align: Option<ByoTextAlign>,
+    /// Whether lines go from top to bottom
+    pub writing_mode: Option<ByoWritingMode>,
+    /// Numbers with one or two digits stand upright in such lines: `combine-digits`
+    #[prop(skip)]
+    pub combine_digits: bool,
     pub white_space: Option<ByoWhiteSpace>,
     pub line_height: Option<f32>,
     /// CSS font-family list (e.g. `"Fira Code", monospace`).

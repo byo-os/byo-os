@@ -11,16 +11,20 @@ use bevy_platform::hash::FixedHasher;
 use bevy_reflect::{std_traits::ReflectDefault, Reflect};
 use core::hash::BuildHasher;
 use parley::style::{OverflowWrap, TextWrapMode, WordBreak};
-use parley::{FontFamily, FontFamilyName, Alignment, AlignmentOptions, Layout, PositionedLayoutItem, StyleProperty};
+use parley::{
+    Alignment, AlignmentOptions, FontFamily, FontFamilyName, Layout, PositionedLayoutItem,
+    StyleProperty,
+};
 use swash::FontRef;
 
+use crate::vertical::{self, Cell};
 use crate::{
     error::TextError,
     get_glyph_atlas_info,
     parley_context::{FontCx, LayoutCx, ScaleCx},
-    ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontHinting, FontSmoothing, FontSource,
-    Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph, TextBounds, TextEntity,
-    FontFeatureTag, FontFeatures, TextFont, TextLayout,
+    ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontFeatureTag, FontFeatures, FontHinting,
+    FontSmoothing, FontSource, Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph,
+    TextBounds, TextEntity, TextFont, TextLayout, Turn, Writing,
 };
 use crate::{RemSize, TextBrush};
 
@@ -84,6 +88,7 @@ impl TextPipeline {
     ) -> Result<(), TextError> {
         computed.entities.clear();
         computed.struts.clear();
+        computed.cells.clear();
         computed.needs_rerender = false;
         computed.uses_rem_sizes = false;
         computed.uses_viewport_sizes = false;
@@ -194,26 +199,13 @@ impl TextPipeline {
             });
             let text = self.text_buffer.as_str();
             let layout = &mut computed.layout;
-
-            let mut builder = layout_cx
-                .0
-                .ranged_builder(&mut (*font_cx), text, scale_factor, true);
-
-            match linebreak {
-                LineBreak::AnyCharacter => {
-                    builder.push_default(StyleProperty::WordBreak(WordBreak::BreakAll));
-                }
-                LineBreak::WordOrCharacter => {
-                    builder.push_default(StyleProperty::OverflowWrap(OverflowWrap::Anywhere));
-                }
-                LineBreak::NoWrap => {
-                    builder.push_default(StyleProperty::TextWrapMode(TextWrapMode::NoWrap));
-                }
-                LineBreak::WordBoundary => {
-                    builder.push_default(StyleProperty::WordBreak(WordBreak::Normal));
-                }
-            }
-
+            // BYO/OS: see `vertical.rs`
+            let writing = computed.place.writing;
+            let turns = match writing.is_vertical() {
+                true => vertical::parts(text, computed.combine_digits),
+                false => Vec::new(),
+            };
+            let has_cells = turns.iter().any(|t| matches!(t.1, Turn::Together(_)));
             // BYO/OS: see `ComputedTextBlock::line_box`.
             let mut probes: Vec<(u32, FontFamily<'static>, f32, &TextFont)> = Vec::new();
 
@@ -222,96 +214,155 @@ impl TextPipeline {
                 .set(FontFeatureTag::CONTEXTUAL_LIGATURES, 0)
                 .set(FontFeatureTag::CONTEXTUAL_ALTERNATES, 0)
                 .build();
-            let mut start = 0;
-            for section in sections.drain(..) {
-                match section.text_item {
-                    TextElement::Text {
-                        text,
-                        font: text_font,
-                        color: _,
-                        line_height,
-                        letter_spacing,
-                    } => {
-                        let end = start + text.len();
-                        let range = start..end;
-                        start = end;
+            // BYO/OS: again once it is known how wide digits are that share a place
+            loop {
+                probes.clear();
+                let mut builder =
+                    layout_cx
+                        .0
+                        .ranged_builder(&mut (*font_cx), text, scale_factor, true);
 
-                        if range.is_empty() {
-                            continue;
-                        }
-
-                        let resolved_family = text_font.font.resolve_font_family(fonts)?;
-
-                        // All fonts have the letters of ASCII.
-                        if !text.is_ascii()
-                            && let Some(first) = first_family(&resolved_family)
-                        {
-                            let index = section.index as u32;
-                            probes.push((index, first, section.logical_font_size, text_font));
-                        }
-
-                        builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
-                        builder.push(
-                            StyleProperty::Brush(TextBrush::new(
-                                section.index as u32,
-                                text_font.font_smoothing,
-                            )),
-                            range.clone(),
-                        );
-                        builder.push(
-                            StyleProperty::FontSize(section.logical_font_size),
-                            range.clone(),
-                        );
-                        builder.push(StyleProperty::LineHeight(line_height.eval()), range.clone());
-                        builder.push(
-                            StyleProperty::LetterSpacing(letter_spacing.eval(base_rem_size)),
-                            range.clone(),
-                        );
-                        builder.push(
-                            StyleProperty::FontWeight(text_font.weight.into()),
-                            range.clone(),
-                        );
-                        builder.push(
-                            StyleProperty::FontWidth(text_font.width.into()),
-                            range.clone(),
-                        );
-                        builder.push(
-                            StyleProperty::FontStyle(text_font.style.into()),
-                            range.clone(),
-                        );
-                        // BYO/OS: letters that are joined, or change next to others, have no drawing of their own, and no space for what makes
-                        // them special. Other scripts can't do without that.
-                        let is_hard = text_font.font_smoothing == FontSmoothing::None;
-                        let features = match is_hard && text.chars().all(|c| c < '\u{590}' || !c.is_alphabetic()) {
-                            true => &plain,
-                            false => &text_font.font_features,
-                        };
-                        builder.push(StyleProperty::FontFeatures(features.into()), range.clone());
-                        builder.push(
-                            StyleProperty::FontVariations((&text_font.font_variations).into()),
-                            range.clone(),
-                        );
-                        // BYO/OS: see `TextFont::language`
-                        let language = text_font.language.as_deref();
-                        if let Some(Ok(language)) = language.map(parley::style::Language::parse) {
-                            builder.push(StyleProperty::Locale(Some(language)), range);
-                        }
+                match linebreak {
+                    LineBreak::AnyCharacter => {
+                        builder.push_default(StyleProperty::WordBreak(WordBreak::BreakAll));
                     }
-                    TextElement::Box(inline_box) => {
-                        let size = inline_box.size * scale_factor;
-                        builder.push_inline_box(parley::InlineBox {
-                            id: section.entity.to_bits(),
-                            kind: inline_box.kind.into(),
-                            index: start,
-                            width: size.x,
-                            height: size.y,
-                        });
+                    LineBreak::WordOrCharacter => {
+                        builder.push_default(StyleProperty::OverflowWrap(OverflowWrap::Anywhere));
                     }
-                };
+                    LineBreak::NoWrap => {
+                        builder.push_default(StyleProperty::TextWrapMode(TextWrapMode::NoWrap));
+                    }
+                    LineBreak::WordBoundary => {
+                        builder.push_default(StyleProperty::WordBreak(WordBreak::Normal));
+                    }
+                }
+
+                let mut start = 0;
+                for section in &sections {
+                    match &section.text_item {
+                        TextElement::Text {
+                            text,
+                            font: text_font,
+                            color: _,
+                            line_height,
+                            letter_spacing,
+                        } => {
+                            let end = start + text.len();
+                            let range = start..end;
+                            start = end;
+
+                            if range.is_empty() {
+                                continue;
+                            }
+
+                            let text_font: &TextFont = text_font;
+                            let resolved_family = text_font.font.resolve_font_family(fonts)?;
+
+                            // All fonts have the letters of ASCII.
+                            if !text.is_ascii()
+                                && let Some(first) = first_family(&resolved_family)
+                            {
+                                let index = section.index as u32;
+                                probes.push((index, first, section.logical_font_size, text_font));
+                            }
+
+                            builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
+                            builder.push(
+                                StyleProperty::Brush(TextBrush::new(
+                                    section.index as u32,
+                                    text_font.font_smoothing,
+                                )),
+                                range.clone(),
+                            );
+                            builder.push(
+                                StyleProperty::FontSize(section.logical_font_size),
+                                range.clone(),
+                            );
+                            builder
+                                .push(StyleProperty::LineHeight(line_height.eval()), range.clone());
+                            builder.push(
+                                StyleProperty::LetterSpacing(letter_spacing.eval(base_rem_size)),
+                                range.clone(),
+                            );
+                            builder.push(
+                                StyleProperty::FontWeight(text_font.weight.into()),
+                                range.clone(),
+                            );
+                            builder.push(
+                                StyleProperty::FontWidth(text_font.width.into()),
+                                range.clone(),
+                            );
+                            builder.push(
+                                StyleProperty::FontStyle(text_font.style.into()),
+                                range.clone(),
+                            );
+                            // BYO/OS: letters that are joined, or change next to others, have no drawing of their own, and no space for what makes
+                            // them special. Other scripts can't do without that.
+                            let is_hard = text_font.font_smoothing == FontSmoothing::None;
+                            let is_plain = |c: char| c < '\u{590}' || !c.is_alphabetic();
+                            let features = match is_hard && text.chars().all(is_plain) {
+                                true => &plain,
+                                false => &text_font.font_features,
+                            };
+                            builder
+                                .push(StyleProperty::FontFeatures(features.into()), range.clone());
+                            builder.push(
+                                StyleProperty::FontVariations((&text_font.font_variations).into()),
+                                range.clone(),
+                            );
+                            // BYO/OS: see `TextFont::language`
+                            let language = text_font.language.as_deref();
+                            if let Some(Ok(language)) = language.map(parley::style::Language::parse)
+                            {
+                                builder.push(StyleProperty::Locale(Some(language)), range.clone());
+                            }
+                            for (part, turn) in &turns {
+                                let part = part.start.max(range.start)..part.end.min(range.end);
+                                if part.is_empty() || *turn == Turn::Turned {
+                                    continue;
+                                }
+                                let mut brush =
+                                    TextBrush::new(section.index as u32, text_font.font_smoothing);
+                                brush.turn = *turn;
+                                builder.push(StyleProperty::Brush(brush), part.clone());
+                                if let Turn::Together(number) = turn {
+                                    let cell = computed.cells.iter().find(|c| c.number == *number);
+                                    let spacing = cell.map_or(0.0, |c| c.spacing / scale_factor);
+                                    builder.push(StyleProperty::LetterSpacing(spacing), part);
+                                } else {
+                                    let features =
+                                        features.with(FontFeatureTag::new(b"vert"));
+                                    builder.push(
+                                        StyleProperty::FontFeatures((&features).into()),
+                                        part,
+                                    );
+                                }
+                            }
+                        }
+                        TextElement::Box(inline_box) => {
+                            let size = inline_box.size * scale_factor;
+                            builder.push_inline_box(parley::InlineBox {
+                                id: section.entity.to_bits(),
+                                kind: inline_box.kind.into(),
+                                index: start,
+                                width: size.x,
+                                height: size.y,
+                            });
+                        }
+                    };
+                }
+
+                builder.build_into(layout, text);
+                if !has_cells || !computed.cells.is_empty() {
+                    break;
+                }
+                layout.break_all_lines(None);
+                computed.cells.extend(cells_of(layout));
+                if computed.cells.is_empty() {
+                    break;
+                }
             }
-
-            builder.build_into(layout, text);
-            layout_with_bounds(layout, bounds, justify);
+            layout_with_bounds(layout, bounds.exchanged(writing), justify);
             for (index, family, size, font) in probes {
                 let mut probe = Layout::new();
                 let mut builder =
@@ -323,12 +374,16 @@ impl TextPipeline {
                 builder.push_default(StyleProperty::FontWeight(font.weight.into()));
                 builder.push_default(StyleProperty::FontWidth(font.width.into()));
                 builder.push_default(StyleProperty::FontStyle(font.style.into()));
-                builder.push_default(StyleProperty::FontVariations((&font.font_variations).into()));
+                builder.push_default(StyleProperty::FontVariations(
+                    (&font.font_variations).into(),
+                ));
                 builder.build_into(&mut probe, " ");
                 probe.break_all_lines(None);
                 if let Some(line) = probe.get(0) {
                     let metrics = line.metrics();
-                    computed.struts.push((index, metrics.ascent, metrics.descent));
+                    computed
+                        .struts
+                        .push((index, metrics.ascent, metrics.descent));
                 }
             }
             Ok(())
@@ -357,7 +412,10 @@ impl TextPipeline {
         logical_viewport_size: Vec2,
         base_rem_size: RemSize,
     ) -> Result<TextMeasureInfo, TextError> {
-        const MIN_WIDTH_CONTENT_BOUNDS: TextBounds = TextBounds::new_horizontal(0.0);
+        // BYO/OS: the page is turned if lines are vertical. What is measured here is always about the lines.
+        computed.place.writing = layout.writing;
+        computed.combine_digits = layout.combine_digits;
+        let min_content_bounds = TextBounds::new_horizontal(0.0).exchanged(layout.writing);
 
         computed.needs_rerender = false;
 
@@ -366,7 +424,7 @@ impl TextPipeline {
             text_spans,
             layout.linebreak,
             layout.justify,
-            MIN_WIDTH_CONTENT_BOUNDS,
+            min_content_bounds,
             scale_factor,
             computed,
             font_system,
@@ -403,7 +461,11 @@ impl TextPipeline {
         computed.needs_rerender = false;
         layout_info.clear();
 
-        layout_with_bounds(&mut computed.layout, bounds, justify);
+        // BYO/OS: see `vertical.rs`
+        let writing = computed.place.writing;
+        let is_vertical = writing.is_vertical();
+        layout_with_bounds(&mut computed.layout, bounds.exchanged(writing), justify);
+        computed.place.width = bounds.width.unwrap_or(computed.layout.height());
         let layout = &computed.layout;
         layout_info.scale_factor = layout.scale();
 
@@ -411,6 +473,14 @@ impl TextPipeline {
             // BYO/OS: letters of other fonts don't move the line.
             let line_box = computed.line_box(line_index);
             let line_shift = line_box.map_or(0.0, |b| b.baseline - line.metrics().baseline);
+            let (top, bottom) = line_box.map_or((0.0, 0.0), |b| (b.min, b.max));
+            let baseline = line_box.map_or(0.0, |b| b.baseline);
+            // The middle of a vertical line. Everything in it is around that, whatever font it has.
+            let middle_of_line = match writing {
+                Writing::VerticalRl => computed.place.width - (top + bottom) / 2.0,
+                _ => (top + bottom) / 2.0,
+            };
+            let mut cell_start = (0, 0.0, 0.0);
             // Lines that are centered or at the right start at a whole pixel, too, so that they aren't blurred.
             let start = line.metrics().offset;
             let start_shift = start.round() - start;
@@ -451,6 +521,12 @@ impl TextPipeline {
                             return Err(TextError::NoSuchFont);
                         };
 
+                        let turn = glyph_run.style().brush.turn;
+                        let middle = match is_vertical {
+                            true => vertical::middle(&font_ref, &mut scale_cx.0) * font_size,
+                            false => 0.0,
+                        };
+                        let mut last_upright = (0.0, Vec2::ZERO);
                         let mut maybe_scaler = None;
 
                         // BYO/OS: glyphs that are all whole pixels wide are those of a font that is made of
@@ -469,17 +545,28 @@ impl TextPipeline {
                                 continue;
                             };
 
+                            let is_upright = match turn {
+                                Turn::Turned => false,
+                                Turn::Upright | Turn::Together(_) => true,
+                                Turn::IfReplaced => vertical::is_replaced(&font_ref, glyph_id),
+                            };
+                            let is_turned = is_vertical && !is_upright;
+
                             let font_atlases = font_atlas_set.entry(font_atlas_key).or_default();
 
                             let atlas_info = match get_glyph_atlas_info(
                                 font_atlases,
-                                crate::GlyphCacheKey { glyph_id },
+                                crate::GlyphCacheKey {
+                                    glyph_id,
+                                    is_turned,
+                                },
                             ) {
                                 Some(info) => info,
                                 None => {
                                     if maybe_scaler.is_none() {
                                         let font_id = [font.data.id(), font.index.into()];
                                         let hint = hinting.is_enabled()
+                                            && !is_vertical
                                             && font_smoothing == FontSmoothing::AntiAliased;
                                         maybe_scaler = Some(
                                             scale_cx
@@ -497,6 +584,7 @@ impl TextPipeline {
                                         scaler,
                                         glyph_id,
                                         font_smoothing,
+                                        is_turned,
                                     );
                                     if font_smoothing == FontSmoothing::None
                                         && matches!(texture, Ok((_, _, true)))
@@ -507,7 +595,7 @@ impl TextPipeline {
                                             glyph_id,
                                         )
                                     {
-                                        texture = Ok(crate::font_atlas::hard_glyph_texture(&glyph));
+                                        texture = Ok(crate::font_atlas::hard_glyph_texture(&glyph, is_turned));
                                     }
                                     let added = texture.and_then(|texture| {
                                         crate::font_atlas::add_texture_to_atlas(
@@ -515,7 +603,10 @@ impl TextPipeline {
                                             textures,
                                             texture,
                                             font_smoothing,
-                                            glyph_id,
+                                            crate::GlyphCacheKey {
+                                                glyph_id,
+                                                is_turned,
+                                            },
                                         )
                                     });
                                     match added {
@@ -526,7 +617,40 @@ impl TextPipeline {
                                 }
                             };
 
-                            let glyph_pos = Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
+                            let mut glyph_pos =
+                                Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
+                            if is_vertical {
+                                // How far it is above what letters stand on, and where in the line
+                                let (rise, at) = (baseline - glyph_pos.y, glyph_pos.x);
+                                glyph_pos = if is_turned {
+                                    Vec2::new((middle_of_line - middle).round() + rise, at)
+                                } else if let Turn::Together(number) = turn
+                                    && let Some(cell) =
+                                        computed.cells.iter().find(|c| c.number == number)
+                                {
+                                    if cell_start.0 != number {
+                                        cell_start = (number, at, 0.0);
+                                    }
+                                    let (_, start, before) = cell_start;
+                                    cell_start.2 += cell.spacing;
+                                    Vec2::new(
+                                        (middle_of_line - cell.width / 2.0).round() + at
+                                            - start
+                                            - before,
+                                        (start + font_size / 2.0 + middle).round(),
+                                    )
+                                } else if glyph.advance > 0.0 {
+                                    let half = glyph.advance / 2.0;
+                                    let x = (middle_of_line - half).round();
+                                    let y = (at + half + middle).round();
+                                    last_upright = (at, Vec2::new(x, y));
+                                    Vec2::new(x, y - rise)
+                                } else {
+                                    // An accent, which belongs to what is before it
+                                    let (start, place) = last_upright;
+                                    place + Vec2::new(at - start, -rise)
+                                };
+                            }
                             let size = atlas_info.rect.size();
 
                             layout_info.glyphs.push(PositionedGlyph {
@@ -546,19 +670,37 @@ impl TextPipeline {
                             });
                         }
 
+                        let bounds = Rect::new(
+                            glyph_run.offset(),
+                            line.metrics().block_min_coord,
+                            glyph_run.offset() + glyph_run.advance(),
+                            line.metrics().block_max_coord,
+                        );
+                        if is_vertical {
+                            let metrics = run.metrics();
+                            layout_info.run_geometry.push(RunGeometry {
+                                section_index,
+                                bounds: computed.place.to_page((top, bottom), bounds),
+                                strikethrough_y: middle_of_line - metrics.strikethrough_size / 2.0,
+                                strikethrough_thickness: metrics.strikethrough_size,
+                                // At the right, in Mongolian and Japanese
+                                underline_y: (middle_of_line + font_size * 0.54).round(),
+                                // The same for all fonts in a line
+                                underline_thickness: (font_size / 14.0).round().max(1.0),
+                                is_vertical,
+                            });
+                            continue;
+                        }
                         layout_info.run_geometry.push(RunGeometry {
                             section_index,
-                            bounds: Rect::new(
-                                glyph_run.offset(),
-                                line.metrics().block_min_coord,
-                                glyph_run.offset() + glyph_run.advance(),
-                                line.metrics().block_max_coord,
-                            ),
+                            bounds,
                             strikethrough_y: glyph_run.baseline() + line_shift
                                 - run.metrics().strikethrough_offset,
                             strikethrough_thickness: run.metrics().strikethrough_size,
-                            underline_y: glyph_run.baseline() + line_shift - run.metrics().underline_offset,
+                            underline_y: glyph_run.baseline() + line_shift
+                                - run.metrics().underline_offset,
                             underline_thickness: run.metrics().underline_size,
+                            is_vertical,
                         });
                     }
                     PositionedLayoutItem::InlineBox(inline_box) => {
@@ -576,7 +718,8 @@ impl TextPipeline {
             }
         }
 
-        layout_info.size = Vec2::new(layout.full_width(), layout.height()).ceil();
+        layout_info.size =
+            writing.exchanged(Vec2::new(layout.full_width(), layout.height()).ceil());
 
         Ok(())
     }
@@ -687,33 +830,47 @@ pub struct RunGeometry {
     pub underline_y: f32,
     /// Underline stroke thickness.
     pub underline_thickness: f32,
+    /// BYO/OS: lines go from top to bottom, so that what is called `y` here is from the left.
+    pub is_vertical: bool,
 }
 
 impl RunGeometry {
     /// Returns the center of the strikethrough in the text layout.
     pub fn strikethrough_position(&self) -> Vec2 {
-        Vec2::new(
-            self.bounds.center().x,
-            self.strikethrough_y + 0.5 * self.strikethrough_thickness,
-        )
+        self.at(self.strikethrough_y + 0.5 * self.strikethrough_thickness)
     }
 
     /// Returns the size of the strikethrough.
     pub fn strikethrough_size(&self) -> Vec2 {
-        Vec2::new(self.bounds.size().x, self.strikethrough_thickness)
+        self.long(self.strikethrough_thickness)
     }
 
     /// Returns the center of the underline in the text layout.
     pub fn underline_position(&self) -> Vec2 {
-        Vec2::new(
-            self.bounds.center().x,
-            self.underline_y + 0.5 * self.underline_thickness,
-        )
+        self.at(self.underline_y + 0.5 * self.underline_thickness)
     }
 
     /// Returns the size of the underline.
     pub fn underline_size(&self) -> Vec2 {
-        Vec2::new(self.bounds.size().x, self.underline_thickness)
+        self.long(self.underline_thickness)
+    }
+
+    /// BYO/OS: the middle of a line along the run
+    fn at(&self, across: f32) -> Vec2 {
+        if self.is_vertical {
+            Vec2::new(across, self.bounds.center().y)
+        } else {
+            Vec2::new(self.bounds.center().x, across)
+        }
+    }
+
+    /// BYO/OS: the size of a line along the run
+    fn long(&self, thickness: f32) -> Vec2 {
+        if self.is_vertical {
+            Vec2::new(thickness, self.bounds.height())
+        } else {
+            Vec2::new(self.bounds.width(), thickness)
+        }
     }
 }
 
@@ -745,6 +902,39 @@ impl TextMeasureInfo {
         layout.align(Alignment::Start, AlignmentOptions::default());
         buffer_dimensions(layout)
     }
+}
+
+/// BYO/OS: how wide digits are that share a place, and how much closer they are in the line because of that
+fn cells_of(layout: &Layout<TextBrush>) -> Vec<Cell> {
+    let mut cells: Vec<(Cell, f32, f32)> = Vec::new();
+    for item in layout.lines().flat_map(|l| l.items()) {
+        let PositionedLayoutItem::GlyphRun(run) = item else {
+            continue;
+        };
+        let Turn::Together(number) = run.style().brush.turn else {
+            continue;
+        };
+        let (width, count) = (run.advance(), run.glyphs().count() as f32);
+        match cells.last_mut().filter(|c| c.0.number == number) {
+            Some(cell) => {
+                cell.0.width += width;
+                cell.1 += count;
+            }
+            None => {
+                let cell = Cell {
+                    number,
+                    width,
+                    spacing: 0.0,
+                };
+                cells.push((cell, count, run.run().font_size()));
+            }
+        }
+    }
+    let cells = cells.into_iter().map(|(mut cell, count, size)| {
+        cell.spacing = (size - cell.width) / count.max(1.0);
+        cell
+    });
+    cells.collect()
 }
 
 fn layout_with_bounds(layout: &mut Layout<TextBrush>, bounds: TextBounds, justify: Justify) {

@@ -186,9 +186,9 @@ fn read_plan() -> Result<Plan, String> {
     let read = std::io::stdin().take(1 << 20).read_to_string(&mut text);
     read.map_err(|e| e.to_string())?;
     // The error of the library could have a part of a password in it.
-    let plan: Plan = serde_json::from_str(&text).map_err(|_| "This isn’t a plan".to_owned())?;
+    let mut plan: Plan = serde_json::from_str(&text).map_err(|_| "This isn’t a plan".to_owned())?;
     plan.check()?;
-    plan.check_disk(&disks::list()?)?;
+    plan.disk = plan.check_disk(&disks::list()?)?;
     Ok(plan)
 }
 
@@ -223,11 +223,18 @@ fn set_keyboard(keyboard: &str) -> Result<(), String> {
 }
 
 /// Do this again where nobody else sees what is mounted. Otherwise, services that have their own view of the files would get the
-/// new system as well, keep it, and with it the disk, which couldn't be closed in the end.
+/// new system as well, keep it, and with it the disk, which couldn't be closed in the end. What others unmount is gone here, too.
 fn apart() -> Result<(), String> {
     let program = std::env::current_exe().map_err(|e| e.to_string())?;
-    let mut command = Command::new("unshare");
-    command.args(["--mount", "--propagation", "private"]);
+    let apart = ["unshare", "--mount", "--propagation", "slave"];
+    // A disk that is only half written doesn't start, so the computer doesn't sleep meanwhile, also if it is closed.
+    let mut awake = Command::new("systemd-inhibit");
+    awake.args(["--what=sleep:handle-lid-switch", "--who=Installer"]);
+    awake.arg("--why=The system is being installed").args(apart);
+    let _ = awake.arg(&program).args(["--install", "apart"]).exec();
+    // It only gets here without that program.
+    let mut command = Command::new(apart[0]);
+    command.args(&apart[1..]);
     let why = command.arg(program).args(["--install", "apart"]).exec();
     Err(format!("unshare can’t be started: {why}"))
 }

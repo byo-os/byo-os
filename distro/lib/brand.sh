@@ -28,6 +28,9 @@ mkdir -p "$root/usr/lib" "$root/etc"
   echo "SUPPORT_URL=\"$HOME_URL\""
   echo "BUG_REPORT_URL=\"$BUG_REPORT_URL\""
   echo "LOGO=$ID-logo"
+  # Shown by the installer: no standard field is only about this.
+  base_name=$(value PRETTY_NAME)
+  [ -z "$base_name" ] || echo "BYO_BASE=\"$base_name\""
   echo "DEFAULT_HOSTNAME=\"$COMPUTER\""
   # What repositories are called after
   for name in VERSION_CODENAME UBUNTU_CODENAME BUILD_ID; do

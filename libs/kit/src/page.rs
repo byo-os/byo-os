@@ -40,8 +40,10 @@ pub fn sheet(events: &str) -> [Prop; 3] {
     ]
 }
 
-/// What is in a sheet or dialog that apps draw themselves: the heading, the text, and the buttons at the end
-pub const SHEET: &str = "w-full h-full flex-col gap-3 p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip dir-auto";
+/// What is in a sheet or dialog that apps draw themselves: the heading, the text, and the buttons at the end. Nothing in it says
+/// how long lines are if they go from top to bottom, so that is decided here.
+pub const SHEET: &str = "w-full h-full flex-col gap-3 p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip \
+                         dir-auto flow-auto vertical-ui:h-[380px] vertical-ui:max-h-full";
 
 /// The heading of a sheet. If the theme has windows instead, their title says it already, and this isn't there.
 pub const SHEET_TITLE: &str =
@@ -129,11 +131,16 @@ impl Sent {
     }
 }
 
+/// What is at the end of a block
+pub(crate) const END: &[u8] = b"\n}";
+
 /// `icons` is whatever a program needs besides to draw something.
 #[derive(Default)]
 pub struct Page<I = ()> {
     pub commands: Vec<u8>,
     pub icons: I,
+    /// Where the commands after the bar of a sidebar on a phone begin, see [`crate::split::phone_bar`]
+    pub(crate) below_bar: Option<usize>,
     /// The types and IDs of everything that was put here
     made: Vec<(String, String)>,
     places: Places,
@@ -194,6 +201,7 @@ impl<I> Page<I> {
         Self {
             commands: Vec::new(),
             icons,
+            below_bar: None,
             made: Vec::new(),
             places: Places::default(),
         }
@@ -218,7 +226,7 @@ impl<I> Page<I> {
         self.places.around.push(self.places.last.clone());
         f(self);
         self.places.last = self.places.around.pop().unwrap_or_default();
-        self.commands.extend(b"\n}");
+        self.commands.extend(END);
     }
 
     pub fn put(&mut self, kind: &str, id: &str, props: &[Prop]) {

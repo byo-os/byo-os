@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠲᠧᠺᠰᠲ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠵᠢᠷᠤᠭ ᠪᠣᠯᠭᠠᠨ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "ᠲᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠥᠩᠭᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "ᠥᠩᠭᠡ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠲᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "ᠬᠠᠷᠢᠴᠠᠯ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "ᠪᠠᠢᠷᠢ᠎ᠶᠢ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "X᠎ᠢ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "Y᠎ᠢ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "ᠬᠡᠮᠵᠢᠬᠦ ᠲᠠᠯᠠᠪᠠᠢ᠎ᠶᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "ᠬᠡᠮᠵᠢᠬᠦ ᠲᠠᠯᠠᠪᠠᠢ᠎ᠶᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "0 – 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "ᠥᠩᠭᠡ ᠬᠡᠮᠵᠢᠭᠦᠷ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "ᠵᠢᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠣᠷᠴᠢᠨ ᠲᠣᠭᠣᠷᠢᠨ"
+
+#. The button that keeps the color that is shown, while the pointer moves on
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "ᠲᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 pixel"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} ᠫᠢᠺᠰᠧᠯ"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "size"
+msgid "Aperture"
+msgstr "ᠬᠡᠮᠵᠢᠬᠦ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "ᠹᠣᠷᠮᠠᠲ᠋"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "ᠥᠩᠭᠡ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠪᠣᠯ 《ᠲᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠲᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠪᠣᠯ Space ᠳᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "ᠬᠠᠷᠢᠴᠠᠯ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠨᠢ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠬᠤ ᠪᠣᠯ ᠬᠣᠶᠠᠷ ᠥᠩᠭᠡ ᠲᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "ᠠᠷᠤ ᠦᠵᠡᠭᠳᠡᠯ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠰᠣᠯᠢᠯᠴᠠᠭᠤᠯᠬᠤ"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠣᠨᠢᠰᠤᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠦᠵᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠥᠩᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠮᠠᠰᠢ ᠵᠣᠬᠢᠮᠵᠢᠲᠠᠢ"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠵᠣᠬᠢᠮᠵᠢᠲᠠᠢ"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠶᠡᠬᠡ ᠲᠧᠺᠰᠲ᠎ᠲᠦ"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠲᠦ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠪᠠᠭ᠎ᠠ"

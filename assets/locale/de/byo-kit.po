@@ -362,6 +362,14 @@ msgstr "Verlauf"
 msgid "Other Devices"
 msgstr "Andere Geräte"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Mongolisch (kyrillisch)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Mongolisch (traditionell)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -406,6 +414,14 @@ msgstr "Verbindung zu „{name}“ konnte nicht hergestellt werden."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "„{name}“ erlaubt keinen Fernzugriff."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "Version {version}, basiert auf {base}"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "Basiert auf {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

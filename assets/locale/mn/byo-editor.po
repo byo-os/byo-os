@@ -1,0 +1,545 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "Энэ нь хавтас байна."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Энэ нь энгийн файл биш байна."
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "Файлын хэмжээ {size} байна. Текст засагч хамгийн ихдээ {largest} файл нээх боломжтой."
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "Документ хэт их тексттэй тул хэв маягтай нь харуулах боломжгүй."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "Энэ нь текст файл биш байна."
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "Файл байхгүй болсон байна."
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "Танд энэ файлд хандах зөвшөөрөл байхгүй."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "Диск дүүрсэн байна."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "Диск зөвхөн уншигдана."
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — зөвхөн унших"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — зассан"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "Энгийн текст болгох"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "Жагсаалтыг арилгах"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "Үндсэн текст"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "Тод"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "Налуу"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "Доогуур зураас"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "Дундуур зураас"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "Тэмдэгтэй жагсаалт"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "Дугаарласан жагсаалт"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "Текстийн хэв маяг"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "Жагсаалт"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "Холбоос нэмэх"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "Олдсонгүй"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} / {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} олдсон"
+msgstr[1] "{count} олдсон"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "Том, жижиг үсгийг ялгах"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "Орлуулах текст"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "Орлуулах"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "Документын фонт"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "Энгийн текстийн фонт"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "Энэ файл хэт том тул засах боломжгүй. Зөвхөн эхний {count, number} мөрийг харуулж байна."
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "Энэ файл хэт том тул засах боломжгүй."
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "Мөр {line, number}, багана {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "{words, plural, one {# үг} other {# үг}}, {characters, plural, one {# тэмдэгт} other {# тэмдэгт}} сонгосон"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} мөр"
+msgstr[1] "{count} мөр"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} үг"
+msgstr[1] "{count} үг"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} тэмдэгт"
+msgstr[1] "{count} тэмдэгт"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "Файл байхгүй болсон байна"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "Өөрийн хувилбарыг үлдээх"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "Шинэ хувилбарыг ачаалах"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "Ямартай ч хадгалах"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "UTF-8 кодчиллоор хадгалах"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "Хөрвүүлэх"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "Өмнөх төлөвт буцаах"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "Холбоос тохируулах"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "Холбоосыг хасах"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "Очих"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "“{name}” файлын өөрчлөлтийг хадгалах уу?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Хадгалахгүй бол таны өөрчлөлт алга болно."
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” файлыг өөр апп өөрчилсөн байна"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Шинэ хувилбарыг ачаалбал таны өөрчлөлт алга болно."
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Шинэ хувилбарыг ачаалах эсвэл өөрийнхөө хувилбарыг үлдээх боломжтой."
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "Таныг нээснээс хойш файл өөрчлөгдсөн байна. Өөрийнхөө хувилбараар орлуулах уу?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "“{name}” файлд хадгалах боломжгүй агуулга байна"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "Текст засагч дараахыг хадгалах боломжгүй: {things}. Эх файлыг хэвээр үлдээхийн тулд өөр файл болгож хадгална уу."
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "“{c}” тэмдэгтийг энэ файлд хадгалах боломжгүй"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "Файл {encoding} кодчилол ашигладаг бөгөөд үүнд энэ тэмдэгт байхгүй. UTF-8 бүх тэмдэгтийг дэмждэг."
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "Энгийн текст болгож хөрвүүлэх үү?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "Хэв маяг, холбоос, жагсаалт болон буцаах түүх алга болно."
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” файлыг хадгалсан хувилбарт нь буцаах уу?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Сүүлд хадгалснаас хойш хийсэн өөрчлөлт алга болно."
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "Холбоос"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "Веб эсвэл имэйл хаяг оруулна уу."
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "Мөр лүү очих"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "Мөрийн дугаарыг 1-ээс {count, number} хүртэл оруулна уу."
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "Форматтай текст"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "Шинэ текст документ"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "Шинэ форматтай текстийн документ"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "Саяхныг нээх"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "Хадгалсан хувилбарт буцаах"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "Хайх ба орлуулах…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "Мөр лүү очих…"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Код"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "Холбоос нэмэх…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "Гарчиг 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "Гарчиг 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "Гарчиг 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "Кодын хэсэг"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "Фонт…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "Форматтай текст болгох"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "Урт мөрийг дараагийн мөрөнд шилжүүлэх"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "Тогтмол өргөнтэй фонт"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "Томруулах"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "Жижигрүүлэх"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "Өгөгдмөл хэмжээ"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "Файлыг табд нээх"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "Текст засагч"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "Нэргүй {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” файлыг нээж байна"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "Хуваалцсан текст"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” гэснийг нээж чадсангүй"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” файлыг хадгалж байна"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” файлыг хадгалж чадсангүй"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "Өөр нэрээр хадгалах"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "Файлыг нээж чадсангүй"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} хуулбар"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "олон давхар бүлэглэл"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "тэмдэг"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "хуучин кодчиллын тэмдэгт"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "өнгө"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "дээд ба доод индекс"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "зураг"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "толгой ба хөл хэсэг"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "зүүлт тайлбар"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "сэтгэгдэл"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "устгасан текст"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "хуудасны зааг"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "хүснэгт"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "хэмжээний хязгаараас хойших бүх зүйл"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "жагсаалтын түвшин"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "зэрэгцүүлэлт"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "догол мөр"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "фонт ба хэмжээ"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "Энгийн текст"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "Урт мөрийг дараагийн мөрөнд шилжүүлэх"
+
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Текстийн чиглэл"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "Цонх"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "Файлыг табд нээх"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "Тусдаа цонхны оронд"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "уншигдахгүй тэмдэгт"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "холимог мөрийн төгсгөл"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "удирдлагын тэмдэгт"

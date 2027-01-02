@@ -362,6 +362,14 @@ msgstr "Geçmiş"
 msgid "Other Devices"
 msgstr "Diğer Aygıtlar"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Moğolca (Kiril)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Moğolca (Geleneksel)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -406,6 +414,14 @@ msgstr "“{name}” aygıtına bağlanılamadı."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "“{name}” uzaktan erişime izin vermiyor."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "Sürüm {version}, {base} tabanlı"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "{base} tabanlı"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

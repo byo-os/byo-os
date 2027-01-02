@@ -31,6 +31,9 @@ pub struct Part {
     pub kind: String,
     /// Something in it is used right now.
     pub is_used: bool,
+    /// Someone has opened it, such as in Files or Disk Utility, which doesn't keep anyone from installing. It is unmounted then.
+    #[serde(default)]
+    pub is_open: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -134,11 +137,21 @@ fn children(of: &Value) -> impl Iterator<Item = &Value> {
     of["children"].as_array().into_iter().flatten()
 }
 
-/// Whether it, or something in it such as an unlocked volume, is mounted, or is swap
-fn is_used(of: &Value) -> bool {
+fn mounts(of: &Value) -> impl Iterator<Item = &str> {
     let places = of["mountpoints"].as_array().into_iter().flatten();
-    let is_mounted = places.filter_map(Value::as_str).any(|p| !p.is_empty());
-    is_mounted || children(of).any(is_used)
+    places.filter_map(Value::as_str).filter(|p| !p.is_empty())
+}
+
+/// Where volumes are that people open. Everything else belongs to the system.
+fn is_for_people(mount: &str) -> bool {
+    ["/run/media/", "/media/"]
+        .iter()
+        .any(|f| mount.starts_with(f))
+}
+
+/// Whether the system uses it, or something in it such as an unlocked volume: it is mounted, or is swap
+fn is_used(of: &Value) -> bool {
+    mounts(of).any(|m| !is_for_people(m)) || children(of).any(is_used)
 }
 
 /// Something that isn't a partition itself, such as a part of a RAID, also counts as used: whoever has it may write to it.
@@ -170,6 +183,7 @@ pub fn read(json: &str) -> Result<Vec<Disk>, String> {
             label: text(p, "label"),
             kind: text(p, "parttype").to_lowercase(),
             is_used: is_used(p) || has_owner(p),
+            is_open: mounts(p).any(is_for_people),
         };
         let parts: Vec<Part> = parts.map(part).collect();
         Disk {
@@ -180,7 +194,11 @@ pub fn read(json: &str) -> Result<Vec<Disk>, String> {
             table: text(d, "pttype"),
             is_removable: is(d, "rm") || is(d, "hotplug"),
             is_read_only: is(d, "ro"),
-            is_used: is_used(d) || has_owner(d) || parts.iter().any(|p| p.is_used),
+            // Only partitions are unmounted, so one without them, such as some sticks, can't be used while someone has it open.
+            is_used: is_used(d)
+                || has_owner(d)
+                || mounts(d).next().is_some()
+                || parts.iter().any(|p| p.is_used),
             parts,
         }
     };
@@ -231,6 +249,30 @@ pub mod tests {
         let flat = r#"{"blockdevices":[{"path":"/dev/vda","type":"disk","size":42949672960},
             {"path":"/dev/vda1","type":"part","size":42948624384}]}"#;
         assert!(read(flat).is_err());
+    }
+
+    #[test]
+    fn what_people_have_opened() {
+        let with = |mount: &str| {
+            let text = r#"{"blockdevices":[{"path":"/dev/vda","type":"disk","size":42949672960,"children":[
+                {"path":"/dev/vda1","type":"part","size":4294967296,"mountpoints":["MOUNT"]}]}]}"#;
+            read(&text.replace("MOUNT", mount)).unwrap().remove(0)
+        };
+        for place in ["/run/media/live/Photos", "/media/Photos"] {
+            let disk = with(place);
+            assert!(disk.parts[0].is_open && disk.problem().is_none(), "{place}");
+        }
+        for place in ["/", "/home", "[SWAP]", "/run/initramfs/live", "/iso"] {
+            let disk = with(place);
+            assert!(
+                !disk.parts[0].is_open && disk.problem() == Some("In use"),
+                "{place}"
+            );
+        }
+        // Without partitions
+        let stick = r#"{"blockdevices":[{"path":"/dev/sdc","type":"disk","size":42949672960,"fstype":"vfat",
+            "mountpoints":["/run/media/live/Photos"]}]}"#;
+        assert_eq!(read(stick).unwrap()[0].problem(), Some("In use"));
     }
 
     #[test]

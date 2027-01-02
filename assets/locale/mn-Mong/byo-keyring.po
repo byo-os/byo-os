@@ -1,0 +1,332 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠰᠠᠩ…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "KeePass ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠰᠠᠩ᠎ᠤᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ…"
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠬᠤ"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "ᠺᠣᠳ᠋᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "ᠺᠣᠳ᠋᠎ᠲᠠᠢ"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "ᠰᠤᠯᠠ ᠪᠤᠶᠤ ᠳᠠᠪᠲᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠨᠢᠭᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠨᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠠ ᠲᠠᠢᠯᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ KeePass ᠹᠠᠢᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠳᠠᠭ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠴᠤ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠰᠠᠩ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "ᠪᠠᠢᠭ᠎ᠠ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "《{name}》 ᠣᠨᠢᠰᠤᠯᠠᠭᠠᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠦᠭᠡᠢ"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠭᠠᠮᠠᠬᠤ᠎ᠳᠤ ᠬᠢᠯᠪᠠᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠪᠤᠶᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡᠳ᠂ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠡᠨᠳᠡ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "ᠲᠠ ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠴᠤ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠡᠨ ᠨᠢᠭᠡᠨ ᠡᠭᠦᠨ᠎ᠢ ᠮᠡᠳᠡᠪᠡᠯ ᠡᠳᠡᠭᠡᠷ ᠪᠦᠬᠦ ᠳᠠᠩᠰᠠ ᠠᠶᠤᠯ᠎ᠲᠠᠢ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "ᠲᠠ ᠡᠭᠦᠨ᠎ᠢ 30 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠤᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠠᠭᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠄ {time}"
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr "ᠺᠣᠳ᠋"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "ᠡᠭᠦᠰᠭᠡᠬᠦ"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ᠂ {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ᠂ ᠠᠵᠢᠯ"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠪᠤᠶᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "ᠪᠤᠶᠤ ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠠᠶᠢᠭ"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ QR ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠠᠮᠲᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠳᠡᠭ"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "ᠪᠦᠯᠦᠭ"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "ᠨᠢᠭᠤᠴᠠ"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "ᠤᠳᠬ᠎ᠠ"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "ᠳᠠᠬᠢᠵᠤ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠡᠭᠦᠷᠢᠳᠡ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠪᠡᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠪᠤᠶᠤ ᠦᠭᠡᠢᠰᠬᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSV ᠹᠠᠢᠯ"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "KeePass ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ 《ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠳᠦ ᠲᠡᠢᠮᠦ ᠮᠡᠳᠡᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠰᠠᠩ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count} ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ"
+msgstr[1] "{count} ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "ᠡᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠭᠠᠷᠠᠢ᠃ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠨ ᠴᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 ᠴᠠᠭ"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "ᠤᠷᠲᠤ"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠪᠠᠭᠲᠠᠭᠠᠬᠤ"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "ᠲᠥᠰᠲᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠡᠴᠡ ᠵᠠᠢᠯᠠᠰᠬᠢᠬᠤ"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ 0 ᠪᠠ O"

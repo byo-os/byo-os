@@ -21,9 +21,18 @@ export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
   if [ -n "$ENCRYPTED" ]; then
     uuid=$(blkid --probe --match-tag UUID --output value "$ENCRYPTED")
     echo "GRUB_CMDLINE_LINUX=\"\$GRUB_CMDLINE_LINUX rd.luks.name=$uuid=byo-root\"" >/etc/default/grub.d/90-encrypted.cfg
+    # The boot loader can only read what is in /boot.
+    theme=$(sed -n 's/^GRUB_THEME=//p' /etc/default/grub.d/50-*.cfg)
+    mkdir -p /boot/grub/themes
+    cp -r "${theme%/*}" /boot/grub/themes/
+    echo "GRUB_THEME=/boot/grub/themes/${theme#/usr/share/grub/themes/}" >>/etc/default/grub.d/90-encrypted.cfg
     # dracut would only add these if it sees by itself that the disk is encrypted.
     mkdir -p /etc/dracut.conf.d
     echo 'add_dracutmodules+=" crypt systemd-cryptsetup "' >/etc/dracut.conf.d/90-encrypted.conf
+  fi
+  if [ "$FILES" = btrfs ]; then
+    mkdir -p /etc/dracut.conf.d
+    echo 'add_dracutmodules+=" btrfs "' >/etc/dracut.conf.d/90-btrfs.conf
   fi
   for version in /lib/modules/*; do
     version=${version##*/}
@@ -35,8 +44,17 @@ export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
     amd64) efi=x86_64-efi ;;
     arm64) efi=arm64-efi ;;
   esac
+  if [ "$WHOLE_DISK" != 1 ]; then
+    # Another system on the disk may have its own there. Updates of GRUB ask this, too.
+    for package in grub-efi-amd64 grub-efi-arm64; do
+      echo "$package grub2/no_efi_extra_removable boolean true"
+    done | debconf-set-selections
+  fi
   if [ "$UEFI" = 1 ]; then
-    grub-install --target="$efi" --efi-directory=/boot/efi --bootloader-id=ubuntu --uefi-secure-boot
+    only=
+    [ "$WHOLE_DISK" = 1 ] || only=--no-extra-removable
+    # shellcheck disable=SC2086
+    grub-install --target="$efi" --efi-directory=/boot/efi --bootloader-id=ubuntu --uefi-secure-boot $only
   fi
   if [ "$WHOLE_DISK" = 1 ]; then
     # Also in the place where any computer looks, as entries of the firmware can get lost, and a disk can be moved.

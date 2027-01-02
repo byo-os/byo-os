@@ -1,0 +1,495 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Нэвтрэх"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Түгжээг тайлах"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "PIN код"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "PIN код ашиглах"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "Хээ ашиглах"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "Нууц үг ашиглах"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "Царай ашиглах"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Хэрэглэгчийн нэр"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Хэрэглэгч сонгоно уу"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Хэрэглэгч солих"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Өөр хэрэглэгч…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Гарыг нуух"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Гарыг харуулах"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Нойрсуулах"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Дахин эхлүүлэх"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Унтраах"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "Камер олдсонгүй."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "Царай таних моделийг суулгаагүй байна."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "Камер руу харна уу."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "Камерын өмнө зөвхөн нэг хүн байх ёстой."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "Камерт ойртоно уу."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "Таныг харахад бэрх байна. Урд талаа илүү гэрэлтэй, ард талаа бага гэрэлтэй болгоно уу."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "Толгойгоо аажуухан эргүүлнэ үү."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "Таны царайг бүртгэж чадсангүй. Илүү гэрэлтэй газар дахин оролдоно уу."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "Баруун долоовор хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "Баруун эрхий хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "Баруун дунд хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "Баруун ядам хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "Баруун чигчий хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "Зүүн долоовор хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "Зүүн эрхий хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "Зүүн дунд хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "Зүүн ядам хуруу"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "Зүүн чигчий хуруу"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "Хурууны хээ уншигч олдсонгүй."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "Хурууны хээ уншигчид бүртгэлтэй хуруу алга."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "Танд хурууны хээ уншигч ашиглах зөвшөөрөл алга."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "Өөр программ хурууны хээ уншигчийг ашиглаж байна."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "Хурууны хээ уншигч ажиллахгүй байна."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "Дахин оролдоно уу."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "Хуруугаа арай удаан гүйлгэнэ үү."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "Хуруугаа уншигчийн голд тавина уу."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "Хуруугаа аваад дахин оролдоно уу."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "Хурууны хээ уншигчид энэ хуруу аль хэдийн бүртгэлтэй байна."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "Хурууны хээ уншигчид өөр хуруу бүртгэх зай алга."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "Хурууны хээ уншигч салсан байна."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Нэвтэрч чадсангүй"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Сессийг эхлүүлж чадсангүй"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Дэлгэцийг түгжих боломжгүй"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Энэ компьютер дээр нууц үг шалгах боломжгүй."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "Түгжээ"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "Нууц үг буруу байна"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "PIN код зөвхөн цифрээс бүрдэнэ"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "Хээ буруу байна"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "PIN код буруу байна"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "Хэт олон удаа оролдлоо. Нууц үгээ оруулна уу."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "Түгжээтэй дэлгэц"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "Хэт олон удаа оролдлоо. PIN кодоо оруулна уу."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "Хэт олон удаа оролдлоо. Хээгээ зурна уу."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "Царайг таньсангүй"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "Хурууны хээг таньсангүй"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "Таны царайг хайж байна…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "Хурууны хээ уншигч эсвэл аюулгүй байдлын түлхүүртээ хүрнэ үү"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "Хурууны хээ уншигчид хүрнэ үү"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "Аюулгүй байдлын түлхүүртээ хүрнэ үү"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Энэ компьютер дээр нууц үг шалгах боломжгүй"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Энэ компьютер дээр нууц үг шалгах боломжгүй ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Хэт олон удаа оролдлоо. Дараа дахин оролдоно уу."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Баталгаажуулж чадсангүй ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "Хээ"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Түгжээг тайлахын тулд дээш шударна уу"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "PIN код тохируулах"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "Хээ тохируулах"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "Хурууны хээ нэмэх"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "Аюулгүй байдлын түлхүүр нэмэх"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "Царай таних тохиргоо хийх"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "Энэ нь уг компьютер дээр ажиллахгүй."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "Үүнийг хадгалж чадсангүй ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "Таны бүртгэлд нууц үг алга. Эхлээд нууц үг тохируулна уу."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "PIN код таарахгүй байна. Дахин оролдоно уу."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "Дор хаяж 4 цэг холбоно уу."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "Хээ таарахгүй байна. Дахин оролдоно уу."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "Өөр хуруу нэмэх…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "Өөр түлхүүр нэмэх…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "Хуруу нэмэх"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "Бүртгэлтэй хурууг ашиглах"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "Эхлүүлэх"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "Дэлгэцийн түгжээг тайлах аргыг өөрчлөхийн тулд нууц үгээ оруулна уу."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "Энэ компьютерийг шалгаж байна…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "4–16 цифртэй PIN код сонгоно уу."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "Шинэ PIN код"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "5 удаа буруу оролдсоны дараа дэлгэцийн түгжээг зөвхөн нууц үгээр тайлна."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "PIN кодыг дахин оруулна уу."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "Дор хаяж 4 цэг холбосон хээ зурна уу."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "Хээг дахин зурна уу."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "Таныг зурж байх үед бусад хүн хээг амархан харж чадна. PIN код илүү найдвартай."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: дуустал хурууны хээ уншигчид хүрч, хуруугаа аван, дахин хүрнэ үү."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "Уншигчид аль хэдийн бүртгэлтэй: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "Хуруу"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "Уншигчид бүртгэлтэй бүх хуруу дэлгэцийн түгжээг тайлна."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "Аюулгүй байдлын түлхүүрээ холбоод, анивчихад нь хүрнэ үү."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "Энэ түлхүүртэй хэн ч дэлгэцийн түгжээг тайлж чадна."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "Аюулгүй байдлын түлхүүрийнхээ PIN кодыг оруулна уу."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "Камер таны царайг хараад, энэ компьютер дээр үлдэх тоо болгон хувиргана. Зураг хадгалахгүй."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "Энэ нь PIN кодоос найдвар муутай: тантай төстэй хүн эсвэл таны сайн зураг дэлгэцийн түгжээг тайлж магадгүй."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "Одоо та дэлгэцийн түгжээг хурууны хээгээр тайлж болно."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "Одоо та дэлгэцийн түгжээг аюулгүй байдлын түлхүүрээр тайлж болно."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "Одоо та дэлгэцийн түгжээг царайгаараа тайлж болно."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "Аюулгүй байдлын түлхүүр"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "Зөвхөн нэмэх гэж буй аюулгүй байдлын түлхүүрээ холбоно уу."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "Энэ аюулгүй байдлын түлхүүрийг аль хэдийн нэмсэн байна."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "PIN кодыг хэт олон удаа буруу оруулсан тул энэ аюулгүй байдлын түлхүүр блоклогдсон."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "PIN кодыг хэт олон удаа буруу оруулсан. Аюулгүй байдлын түлхүүрийг салгаад дахин холбоно уу."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "Аюулгүй байдлын түлхүүр ажиллахгүй байна."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "Зөвхөн цифр ашиглана уу."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "Дор хаяж 4 цифр ашиглана уу."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "Хамгийн ихдээ 16 цифр ашиглана уу."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "Энэ PIN кодыг таахад хэтэрхий амархан."

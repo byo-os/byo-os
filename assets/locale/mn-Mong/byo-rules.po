@@ -1,0 +1,797 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠳᠦᠷᠢᠮ…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ ᠬᠠᠢᠬᠤ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "ᠪᠤᠴᠠᠭᠠᠬᠤ ᠪᠠ ᠳᠠᠬᠢᠵᠤ ᠬᠢᠬᠦ"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "ᠤᠤᠯ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. What was allowed and blocked recently
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ"
+
+#. The name of a page where one can try out which rule applies
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "ᠲᠤᠷᠰᠢᠯᠲᠠ"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "ᠢᠷᠡᠵᠦ ᠪᠤᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠳᠦᠷᠢᠮ"
+
+#. The verb: hide a message
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "ᠲᠠᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠬᠡᠷᠡᠭᠵᠢᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "ᠪᠠᠲᠤᠯᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "system.toml ᠹᠠᠢᠯ᠎ᠳᠤ “log-only” ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠦᠷᠢᠮ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠵᠤ᠂ 《ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ》᠎ᠳᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠣᠯᠪᠠᠴᠤ ᠬᠡᠷᠡᠭᠵᠢᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "ᠶᠠᠭᠤ᠎ᠴᠢ ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ --safe᠎ᠪᠡᠷ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ᠃ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠤᠳᠠᠭ᠎ᠠ ᠬᠡᠪ᠎ᠦᠨ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠᠨ᠎ᠤ ᠳᠦᠷᠢᠮ ᠳᠠᠬᠢᠨ ᠬᠡᠷᠡᠭᠵᠢᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠦᠷᠢᠮ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠵᠠᠷᠢᠮ ᠳᠦᠷᠢᠮ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "ᠳᠦᠷᠢᠮ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "ᠦᠢᠯᠡ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠢᠶᠡᠷ ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ ᠦᠢᠯᠡᠳᠦᠯ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "《{query}》 ᠭᠡᠬᠦ ᠬᠠᠢᠯᠲᠠ᠎ᠳᠤ ᠶᠠᠭᠤ ᠴᠤ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "《{name}》 ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "ᠡᠨᠡ ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠵᠢᠨ᠎ᠡ"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "ᠡᠨᠡ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "system.toml ᠹᠠᠢᠯ᠎ᠠᠴᠠ"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ 《{name}》"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "system.toml ᠹᠠᠢᠯ᠎ᠳᠤ"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠬᠤᠪᠢᠶᠠᠷᠢᠯᠠᠭᠰᠠᠨ ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ᠄ {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "ᠪᠠᠭᠲᠠᠭᠰᠠᠨ ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ᠄ {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "ᠠᠯᠢ ᠴᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠫᠷᠣᠭᠷᠠᠮ᠄ {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠡᠮᠦᠨ᠎ᠡ ᠪᠠᠢᠭ᠎ᠠ ᠳᠦᠷᠢᠮ ᠳᠠᠪᠠᠭᠤ ᠡᠷᠬᠡ᠎ᠲᠡᠢ᠃"
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠡᠨᠡ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠠᠴᠠ ᠰᠢᠯᠲᠠᠭᠠᠯᠠᠳᠠᠭ ᠲᠤᠯᠠ ᠲᠠᠨ᠎ᠤ ᠳᠦᠷᠢᠮ ᠡᠭᠦᠨ᠎ᠳᠦ ᠶᠠᠭᠤ᠎ᠶᠢ ᠴᠤ ᠬᠣᠷᠢᠭᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Deny"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "{name} ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "ᠡᠨᠡ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠨᠥᠯᠥᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "{name} ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "{name} ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "《{name}》 ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "《{name}》 ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "《{name}》 ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ᠎ᠲᠡᠢ ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "《{name}》 ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ᠎ᠲᠡᠢ ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "ᠡᠨᠡ ᠳᠦᠷᠢᠮ ᠬᠡᠷᠡᠭᠵᠢᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠡᠨᠲᠡ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "ᠵᠥᠪᠬᠡᠨ {program} ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠵᠢᠨ᠎ᠡ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠳᠦ ᠪᠢᠴᠢᠭᠰᠡᠨ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#. Column: how often something has happened
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "ᠲᠣᠭ᠎ᠠ"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "ᠳᠦᠷᠢᠮ᠄ {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠪᠠᠭᠲᠠᠭᠠᠬᠤ"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "ᠶᠠᠮᠠᠷ ᠳᠦᠷᠢᠮ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠴᠤ ᠪᠠᠭᠲᠠᠭᠠᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "ᠶᠠᠮᠠᠷ ᠳᠦᠷᠢᠮ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr "ᠲᠤᠷᠰᠢᠬᠤ"
+
+#. The program that gets a message, event or request
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ"
+
+#. In an empty field: objects of any program
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "ᠶᠠᠮᠠᠷᠪᠠ"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠳᠦ * ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠲᠥᠷᠥᠯ"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠭᠡᠷ᠎ᠡ"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠤᠢ"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠦᠷ ᠪᠤᠶᠤ Dock᠎ᠠᠴᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃ ᠦᠵᠦᠭᠦᠷ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠳᠦᠷᠢᠮ᠎ᠢ ᠦᠵᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "Orchestrator ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠳᠦᠷᠢᠮ᠎ᠢᠶᠡᠷ ᠶᠠᠭ ᠲᠣᠳᠣᠷᠬᠠᠢᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠬᠡᠨ system.toml ᠹᠠᠢᠯ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "ᠬᠠᠭᠠᠬᠤ᠎ᠠᠴᠠ ᠡᠮᠦᠨ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯ ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠳᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "ᠲᠤᠷᠰᠢᠯᠲᠠ᠎ᠶᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "Orchestrator ᠪᠤᠷᠤᠭᠤ ᠮᠡᠳᠡᠭᠦᠯᠪᠡ᠄ {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ ᠭᠤᠶᠤᠨ᠎ᠠ"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠪᠤᠶᠤ ᠦᠵᠦᠭᠦᠷ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠦᠷ ᠪᠤᠶᠤ Dock᠎ᠠᠴᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠤᠶᠤ 8080/tcp ᠮᠡᠲᠦ ᠦᠵᠦᠭᠦᠷ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "SSH᠎ᠦᠨ ᠳᠦᠷᠢᠮ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "ᠲᠠ ᠥᠭᠡᠷ᠎ᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠡᠴᠡ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "《{program}》 ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠳᠦᠷᠢᠮ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠤᠳᠠᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠠᠴᠠ ᠳᠠᠬᠢᠨ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "{name} ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ᠎ᠦᠨ ᠳᠦᠷᠢᠮ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠄ {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "ᠪᠤᠰᠤᠳ ᠢᠷᠡᠵᠦ ᠪᠤᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠪᠦᠰᠡ᠎ᠳᠦ ᠬᠤᠪᠢᠶᠠᠷᠢᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠪᠦᠰᠡ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "ᠢᠷᠡᠵᠦ ᠪᠤᠢ ᠪᠦᠬᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠣᠷᠢᠭᠯᠠᠬᠤ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "ᠨᠢᠭᠤᠭᠳᠠᠮᠠᠯ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "ᠳᠦᠷᠢᠮ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "《{zone}》 ᠪᠦᠰᠡ᠎ᠳᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠪᠤᠶᠤ ᠦᠵᠦᠭᠦᠷ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "ᠪᠦᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "《{zone}》 ᠪᠦᠰᠡ᠎ᠳᠦ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠪᠤᠶᠤ ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh ᠪᠤᠶᠤ 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠶᠠᠭᠤᠨ᠎ᠳᠤ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠢᠨᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠪᠠ ᠳᠦᠷᠢᠮ᠎ᠢ ᠨᠢ ᠡᠨᠳᠡ ᠦᠵᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ OpenSnitch ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠡᠴᠡ ᠭᠠᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠥᠭᠡᠷ᠎ᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch᠎ᠢ ᠠᠯᠤᠰ᠎ᠠᠴᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠢᠭᠰᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠤᠬᠠᠢ ᠠᠰᠠᠭᠤᠯᠲᠠ᠎ᠳᠤ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "ᠪᠠᠢᠩᠭᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "ᠳᠦᠷᠢᠮ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "ᠶᠠᠮᠠᠷᠪᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠲᠡᠯ᠎ᠡ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Remove the rule for “{app}”"
+msgstr "《{app}》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠳᠦᠷᠢᠮ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠢᠴᠢᠬᠦ᠂ ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠦᠵᠡᠬᠦ ᠵᠡᠷᠭᠡ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "ᠣᠨᠢᠰᠤ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠳᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ᠂ ᠲᠣᠪᠴᠢᠳᠠᠭᠰᠠᠨ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠪᠤᠶᠤ ᠳᠠᠭᠤᠷᠢᠶᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠤᠢ ᠵᠦᠢᠯ᠎ᠢ ᠦᠵᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "ᠪᠤᠰᠤᠳ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ᠂ ᠬᠠᠭᠠᠬᠤ ᠪᠤᠶᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠶᠠᠭᠤᠨ᠎ᠳᠤ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "ᠨᠢᠭᠡ᠎ᠡᠴᠡ ᠣᠯᠠᠨ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠠᠷᠢᠮ ᠬᠡᠰᠡᠭ ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "ᠡᠳ ᠵᠦᠢᠯ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "ᠡᠳ ᠵᠦᠢᠯ᠎ᠦᠨ ᠲᠥᠷᠥᠯ"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "ᠡᠳ ᠵᠦᠢᠯ ᠦᠵᠡᠬᠦ"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "ᠡᠳ ᠵᠦᠢᠯ ᠵᠢᠷᠤᠬᠤ"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: apps/rules/src/words.rs
+msgctxt "program"
+msgid "Event"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠤᠩᠰᠢᠬᠤ"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#. The kind of request that a program sends to another one
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "ᠣᠷᠴᠢᠨ᠎ᠤ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+#. An environment variable of a program
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "ᠬᠤᠪᠢᠰᠤᠭᠴᠢ"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "ᠪᠦᠭᠦᠳᠡ"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠡᠳ ᠵᠦᠢᠯ ᠪᠠᠢᠭᠤᠯᠬᠤ} other {{objects} ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠡᠳ ᠵᠦᠢᠯ ᠪᠠᠢᠭᠤᠯᠬᠤ}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠡᠳ ᠵᠦᠢᠯ ᠦᠵᠡᠬᠦ} other {{objects} ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠡᠳ ᠵᠦᠢᠯ ᠦᠵᠡᠬᠦ}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠡᠳ ᠵᠦᠢᠯ ᠵᠢᠷᠤᠬᠤ} other {{objects} ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠡᠳ ᠵᠦᠢᠯ ᠵᠢᠷᠤᠬᠤ}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠲᠥᠷᠥᠯ᠎ᠳᠦ} other {{objects} ᠲᠥᠷᠥᠯ᠎ᠳᠦ}} {names, select, all {ᠪᠦᠬᠦ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠢᠯᠡᠭᠡᠬᠦ} other {{names} ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠢᠯᠡᠭᠡᠬᠦ}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠲᠥᠷᠥᠯ᠎ᠦᠨ} other {{objects} ᠲᠥᠷᠥᠯ᠎ᠦᠨ}} {names, select, all {ᠪᠦᠬᠦ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠤᠩᠰᠢᠬᠤ} other {{names} ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠤᠩᠰᠢᠬᠤ}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠲᠥᠷᠥᠯ᠎ᠳᠦ} other {{objects} ᠲᠥᠷᠥᠯ᠎ᠳᠦ}} {names, select, all {ᠪᠦᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠬᠦ} other {{names} ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠬᠦ}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠲᠥᠷᠥᠯ᠎ᠦᠨ} other {{objects} ᠲᠥᠷᠥᠯ᠎ᠦᠨ}} {names, select, all {ᠪᠦᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ} other {{names} ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ} other {{objects} ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ} other {{objects} ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {ᠪᠦᠬᠦ ᠣᠷᠴᠢᠨ᠎ᠤ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ᠎ᠶᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ} other {{objects} ᠬᠤᠪᠢᠰᠤᠭᠴᠢ᠎ᠶᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ᠄ {action}"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{programs} ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ᠄ {action}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "ᠡᠨᠡ ᠳᠦᠷᠢᠮ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ᠄ {error}᠃"
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠪᠠᠲᠤᠯᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "ᠡᠨᠡ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠳᠦᠷᠢᠮ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠪᠡᠨ ᠪᠠᠢᠴᠠᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠹᠠᠢᠯ᠎ᠳᠤ ᠪᠢᠴᠢᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯᠪᠠᠴᠤ byo-permissions ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠵᠢᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ ᠡᠭᠦᠨ᠎ᠢ ᠥᠪᠡᠷ᠎ᠦᠨ ᠡᠳ ᠵᠦᠢᠯ᠎ᠳᠦ᠎ᠪᠡᠨ ᠶᠡᠷᠦ᠎ᠳᠦ᠎ᠪᠡᠨ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠠᠬᠢ 《{name}》 ᠡᠷᠬᠡ ᠡᠭᠦᠨ᠎ᠢ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "system.toml ᠹᠠᠢᠯ᠎ᠳᠤ ᠡᠨᠡ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ 《{rule}》 ᠳᠦᠷᠢᠮ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "《{name}》 ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠪᠦᠯᠦᠭ᠎ᠦᠨ 《{rule}》 ᠳᠦᠷᠢᠮ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ᠃"
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "ᠲᠠᠨ᠎ᠤ 《{rule}》 ᠳᠦᠷᠢᠮ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ᠃"
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "ᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠮᠢᠶ᠎ᠠ᠎ᠲᠠᠢ ᠳᠦᠷᠢᠮ ᠦᠭᠡᠢ᠃"

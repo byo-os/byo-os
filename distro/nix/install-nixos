@@ -26,6 +26,16 @@ if [ "$UEFI" = 1 ]; then
 else
   loader="boot.loader.grub.device = $(quoted "$DISK");"
 fi
+# Its compression isn't among what nixos-generate-config finds out.
+files=
+if [ "$FILES" = btrfs ]; then
+  for place in / /home /swap; do
+    files+="
+  fileSystems.$(quoted "$place").options = [ \"compress=zstd:1\" \"noatime\" ];"
+  done
+fi
+[ -z "$SWAP" ] || files+="
+  swapDevices = [ { device = $(quoted "$SWAP"); } ];"
 user=
 [ "$LOGS_IN" = 0 ] || user="user = $(quoted "$ACCOUNT");"
 
@@ -46,6 +56,7 @@ cat >"$folder/configuration.nix" <<END
   services.byo-os = { enable = true; $user };
 
   $loader
+$files
   networking.hostName = $(quoted "$COMPUTER");
   time.timeZone = $(quoted "$TIME_ZONE");
   i18n.defaultLocale = $(quoted "$LANGUAGE.UTF-8");

@@ -25,6 +25,7 @@ use super::gesture::{self, Pinch};
 use super::observers::GUESTS;
 use crate::io::StdoutEmitter;
 use crate::scroll::FingerPhase;
+use crate::style::breakpoint::Lines;
 
 /// Timeout for waiting for an ACK before moving to the next spine node.
 const ACK_TIMEOUT: Duration = match cfg!(test) {
@@ -228,8 +229,8 @@ pub struct SpineNode {
     pub width: f64,
     /// Computed height of this element (dispatch element / currentTarget).
     pub height: f64,
-    /// Whether its lines begin at the right
-    pub is_rtl: bool,
+    /// Where lines begin and go in it
+    pub lines: Lines,
     /// Pre-built forward spine: when this node is dispatched and not handled,
     /// splice these nodes into the dispatch order for a nested capture/bubble cycle.
     pub forward_spine: Option<Vec<SpineNode>>,
@@ -248,7 +249,7 @@ impl SpineNode {
             local_y,
             width,
             height,
-            is_rtl: false,
+            lines: Lines::default(),
             forward_spine: None,
         }
     }
@@ -942,7 +943,7 @@ impl Engine {
                 }
                 Event::Key(event) => {
                     let mut props = event.props.clone();
-                    props.extend(node.is_rtl.then(|| Prop::flag("rtl")));
+                    props.extend(node.lines.props());
                     props
                 }
             };
@@ -1349,7 +1350,7 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
     props.push(Prop::val("y", format!("{:.1}", node.local_y)));
     props.push(Prop::val("width", format!("{:.1}", node.width)));
     props.push(Prop::val("height", format!("{:.1}", node.height)));
-    props.extend(node.is_rtl.then(|| Prop::flag("rtl")));
+    props.extend(node.lines.props());
 
     // Hit target info
     if !pointer.target.is_empty() {

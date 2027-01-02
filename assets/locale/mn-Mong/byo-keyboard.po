@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "ᠣᠴᠢᠬᠤ"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ᠎ᠶᠢ ᠵᠠᠰᠠᠬᠤ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "ᠲᠣᠪᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "ᠨᠠᠢᠷᠰᠠᠭ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "ᠠᠯᠪᠠᠨ ᠶᠣᠰᠣᠲᠠᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "ᠨᠠᠭᠠᠮᠠᠯ ᠵᠢᠷᠤᠭ"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠰᠠᠨᠠᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "ᠪᠦᠲᠦᠨ ᠥᠷᠭᠡᠨ"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "ᠵᠡᠭᠦᠨ ᠭᠠᠷ᠎ᠤᠨ"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠭᠠᠷ᠎ᠤᠨ"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "ᠬᠥᠪᠦᠮᠡᠯ"

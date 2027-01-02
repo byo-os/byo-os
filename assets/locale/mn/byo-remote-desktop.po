@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "Тусдаа сесс"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "Хуваалцсан дэлгэц"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "Порт нь 1-ээс 65535 хүртэлх тоо байх ёстой"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "Хоёр дахь дэлгэц болгон ашиглаж байна"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "Энэ дэлгэцийг харуулж байна"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "Холбосон төхөөрөмж"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "Компьютер нэмэх…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Компьютер"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "Тусдаа сесс нээх"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "Миний дэлгэцийг тэнд харуулах"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "Хоёр дахь дэлгэц болгон ашиглах"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "Холболт"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "Дахин холбогдох"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "Удирдах хүсэлт илгээх"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "Сессийг дуусгах…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "Цонхны хэмжээнд тааруулах"
+
+#. Shows the other computer without controlling it
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "Зөвхөн үзэх"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "Алсын дэлгэц"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "Компьютер алга"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "Дэлгэцийг нь харж, удирдах компьютер нэмнэ үү."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "Компьютер нэмэх"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "Компьютерийг засах"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "BYO/OS-тэй компьютер дээрх таны өөрийн ажлын талбар. Холболт салсан үед ч аппууд нь ажилласаар байна."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "BYO/OS-тэй компьютер дээр хүмүүст харагдаж буй дэлгэц. Тэнд байгаа хүн зөвшөөрөх шаардлагатай."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "Mac эсвэл VNC сервертэй өөр компьютерийн дэлгэц"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "Хаягтай ижил"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "VNC порт"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "SSH порт"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "SSH ашиглахгүй бол дэлгэц болон таны бичсэн бүхэн шифрлэлтгүй дамжина"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "SSH-ээр холбогдох"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "Зөвхөн үзэх"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” гэснийг хасах уу?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "Компьютерийг жагсаалтаас хасна. Тэнд ажиллаж буй сесс дуусахгүй."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "Дэлгэц"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "{number}-р дэлгэц"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "Дахин холбогдохыг хүлээж байна…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Дахин холбогдож байна…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "Одоо дахин холбогдох"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "“{name}” компьютерт BYO/OS-ийн илүү шинэ хувилбар байгаа тул дэлгэцийг нь зургаар дамжуулж байна. Дэлгэцийг илүү тод, хурдан болгохын тулд энэ компьютерийн BYO/OS-ийг шинэчилнэ үү."
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"Та энэ компьютерт өмнө нь холбогдож байгаагүй тул мөн эсэхийг нь шалгах боломжгүй. Хурууны хээг тухайн компьютер дээр харагдаж байгаатай тулгана уу.\n"
+"{kind}: {fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "“{name}” компьютерт холбогдох уу?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "“{name}” компьютерийн нууц үгийг оруулна уу"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "Түлхүүрийг {path} файлд хадгалсан."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "SSH түлхүүрийнхээ нууц хэллэгийг оруулна уу"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” нэмэлт мэдээлэл шаардаж байна"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "“{name}” компьютерт үргэлжлүүлэн холбогдох уу?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "“{name}” компьютер дээрх сессийг дуусгах уу?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "Сессийн бүх апп хаагдаж, хадгалаагүй өөрчлөлт устана. Ажиллуулсаар байлгахыг хүсвэл оронд нь холболтыг салгана уу."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "Сессийг дуусгах"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "“{path}” файлд алдаа байгаа тул компьютерийн жагсаалтыг уншиж чадсангүй."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "Компьютерийн жагсаалтыг хадгалж чадсангүй."
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "“{name}” дэлгэцээ харахыг зөвшөөрөхгүй байна."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "Төхөөрөмжид холбогдох боломжгүй."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "Өөр төхөөрөмж"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "Хэт олон дэлгэц нээлттэй байна. Өөр компьютерт холбогдохын тулд нэгийг нь хаана уу."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "Миний дэлгэцийг тэнд харуулахаа зогсоох"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "Хоёр дахь дэлгэц болгон ашиглахаа зогсоох"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "Энэ дэлгэцийг “{name}” төхөөрөмж дээр харуулах боломжгүй."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "Компьютерийн хаягийг оруулна уу"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "Хаягт хоосон зай, тусгай тэмдэгт байж болохгүй"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{person}, {computer}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "Түр санах ойг хуваалцах"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "Нөгөө компьютерийн дэлгэцийг ашиглаж байхдаа эндээс хуулсан текст, зургийг тэнд, тэндээс хуулсныг энд буулгаж болно"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "Сүүлд харсан дэлгэцийг жагсаалтад харуулах"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "Дэлгэц бүрийн жижиг зургийг энэ компьютерт хадгална"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "Энэ компьютер"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "Өөр компьютер энэ дэлгэцийг хүсэх үед"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "Зөвхөн энэ компьютерт SSH-ээр нэвтэрч чаддаг хүн хүсэлт илгээх боломжтой"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "Асуух"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "Татгалзах"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "Энэ компьютерт OpenSSH суулгаагүй байна"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "“{name}” компьютерт BYO/OS суулгаагүй байна. Түүний өөрийн дэлгэц хуваалцах боломжийг ашиглахын тулд холболтыг засаж, VNC-г сонгоно уу."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "“{name}” олдсонгүй. Хаягаа шалгана уу."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "“{name}” холболтоос татгалзлаа. Тэнд дэлгэц хуваалцах асаалттай эсэхийг шалгана уу."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "“{name}” холболтоос татгалзлаа. Тэнд SSH сервер ажиллаж байгаа эсэхийг шалгана уу."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” хариу өгөхгүй байна"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "“{name}” компьютерт энэ сүлжээнээс холбогдох боломжгүй"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "“{name}” компьютерийн хостын түлхүүр өөрчлөгдсөн байна. Хэн нэгэн холболтод дундаас нь нэвтэрсэн байж болзошгүй, эсвэл компьютерийг шинээр тохируулсан байна. Хэрэв та үүнийг мэдэж байсан бол хуучин түлхүүрийг ~/.ssh/known_hosts файлаас хасна уу."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "“{name}” компьютер мөн эсэхийг баталгаажуулаагүй"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” хэрэглэгчийн нэр, нууц үг эсвэл түлхүүрийг хүлээн авсангүй"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "“{name}” компьютерт холбогдох боломжгүй"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "Энэ төхөөрөмжийг дэлгэц болгон ашиглаж байна"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "Дэлгэцээ энд харуулж байна"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "Удирдах хүсэлт илгээж байна…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "Хариу өгөхгүй байна"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 мс"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} мс"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "Зөвхөн үзэх · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "“{name}” компьютертэй холболт тасарлаа"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "Сесс эхлүүлж байна…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "“{name}” дээр зөвшөөрөхийг хүлээж байна…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "“{name}” хүсэлтээс татгалзлаа"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "“{name}” компьютер дээр BYO/OS-д нэвтэрсэн хүн алга"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "Өөр хүн “{name}” компьютерийн дэлгэцийг аль хэдийн харж байна"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "Энэ сессийг өөр компьютер дээр нээсэн"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "Сесс дууслаа"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "Шинэ сесс эхлүүлэх"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "“{name}” дэлгэцээ хуваалцахаа зогсоолоо"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "“{name}” компьютер дээр сесс эхлүүлж чадсангүй. Дэлгэрэнгүйг тэндхийн ~/.local/share/byo-os/remote/session.log файлаас харна уу."
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "“{name}” компьютер дээр дэлгэц хуваалцах унтраалттай байна"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "Та энэ дэлгэцийг зөвхөн үзэх боломжтой"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "Холболтыг цуцаллаа"

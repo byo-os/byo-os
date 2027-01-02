@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/about/src/lib.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. The model of a computer or a part, such as a product name
+#: apps/about/src/lib.rs
+msgid "Model"
+msgstr "ᠬᠡᠪ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/about/src/lib.rs
+msgid "Processor"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ"
+
+#: apps/about/src/lib.rs
+msgid "Base system"
+msgstr "ᠰᠠᠭᠤᠷᠢᠨ ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/about/src/lib.rs
+msgid "Kernel"
+msgstr "ᠴᠥᠮ᠎ᠡ"
+
+#: apps/about/src/lib.rs
+msgid "Version {number}"
+msgstr "ᠬᠡᠪᠯᠡᠯ {number}"
+
+#: apps/about/src/main.rs
+msgid "About This Computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠲᠤᠬᠠᠢ"
+
+#: apps/about/src/main.rs
+msgid "More Info…"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ ᠮᠡᠳᠡᠭᠡ…"

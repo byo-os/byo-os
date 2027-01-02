@@ -1,0 +1,700 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "Илгээх зүйл алга."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "Эдгээр файл энэ компьютер дээр алга."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "Текст хэт урт байна. Эхлээд файл болгон хадгална уу."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "Эхлээд нөгөө асуултад хариулна уу."
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "Холбоостой хэн ч {count} хоногийн турш танд файл илгээх боломжтой. Файлууд таны хүлээн авсан файлын хавтаст орно."
+msgstr[1] "Холбоостой хэн ч {count} хоногийн турш танд файл илгээх боломжтой. Файлууд таны хүлээн авсан файлын хавтаст орно."
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "Танд файл илгээх холбоос үүсгэх үү?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "Танд юу хэрэгтэй вэ?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "ихдээ {count} удаа"
+msgstr[1] "ихдээ {count} удаа"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "Холбоостой хэн ч {count} хоногийн турш авах боломжтой, {times}."
+msgstr[1] "Холбоостой хэн ч {count} хоногийн турш авах боломжтой, {times}."
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "Та мобайл дата ашиглаж байна."
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "Зөвхөн энэ сүлжээнд"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "Холбоос үүсгэх"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "Холбоос үүсгэж чадсангүй"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "Хэт олон холбоос байна. Эхлээд аль нэгийг нь хуваалцахаа зогсооно уу."
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "Танд ирсэн файл"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "Текст"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "Холбоост зориулж байршуулж байна"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "Холбоос хараахан бэлэн болоогүй байна."
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "Холбоосыг одоогоор ашиглах боломжгүй"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "Танд файл илгээх холбоос бэлэн боллоо"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "Холбоостой хэн ч хөтчөөр танд файл илгээх боломжтой."
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "Холбоостой хэн ч хөтчөөр нээх боломжтой."
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "Зөвхөн энэ сүлжээнд, энэ компьютер асаалттай үед ажиллана."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "Холбоосыг хуулах"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "Хуваалцахыг зогсоох"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "Хэн нэгэн"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "Файл дамжуулалт"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "Таны холбоосоор ирсэн файл"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name} унших боломжгүй зүйл илгээлээ."
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "Серверийг хүлээж байна"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "Таны сервер дээр үүнд хангалттай зай алга."
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "Холбоосын хугацаа дууссан."
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "Таны сервер үүнээс татгалзлаа."
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "Файлууд өөрчлөгдөж байна. Дууссаны дараа дахин оролдоно уу."
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "Файлууд байхгүй болсон."
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "Файлуудыг унших боломжгүй: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "Дотор нь илгээж болох зүйл алга."
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "Энэ нь холбоосоор илгээхэд хэт их байна."
+
+#: services/transfer/src/links.rs
+msgid "There are too many files for a link."
+msgstr "Холбоосоор илгээхэд хэт олон файл байна."
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "Файлууд өөрчлөгдсөн. Шинэ холбоос үүсгэнэ үү."
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "Холбоос гэмтсэн байна."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "Файлуудыг унших боломжгүй болсон."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "Файлуудыг хадгалах боломжгүй: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "Танд илгээсэн файлуудыг хадгалах хангалттай зай алга."
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "Бусад хүн энэ компьютерт холбогдох боломжгүй: {error}."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "Энэ төхөөрөмж ойролцоо байхаа больсон."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There are too many files. Put them in a folder first."
+msgstr "Хэт олон файл байна. Эхлээд хавтаст хийнэ үү."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "“{device}” төхөөрөмж рүү шифрлэлтгүй илгээх үү?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "Тэр төхөөрөмжийн LocalSend дээр шифрлэлт унтраалттай байна. Энэ сүлжээнд байгаа бусад хүн таны илгээсэн зүйлийг уншиж болзошгүй."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "Ямартай ч илгээх"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "Юу ч илгээгээгүй"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "“{device}” төхөөрөмж рүү"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "LocalSend аппаар “{device}” төхөөрөмж рүү"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "“{device}” төхөөрөмж зөвшөөрөхийг хүлээж байна"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "“{device}” төхөөрөмж PIN код шаардаж байна"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "“{device}” төхөөрөмж татгалзлаа."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "“{device}” төхөөрөмжийн PIN кодыг оруулна уу"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "Тэр төхөөрөмж дээрх LocalSend зөвхөн PIN код оруулсан үед файл хүлээн авдаг."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "PIN код"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "Энэ нь энэ сүлжээн дэх төхөөрөмжийн LocalSend аппаас ирсэн бөгөөд тэр төхөөрөмж ямар ч нэр ашиглах боломжтой. Зөвхөн хүлээж байсан зүйлээ хүлээн авна уу."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "Хүлээн авах"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "Татгалзах"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "LocalSend аппаар “{device}” төхөөрөмжөөс"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "{name} илгээсэн текст"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "{name} илгээсэн файл"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "Нөгөө төхөөрөмж илгээхээ зогсоосон."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "Энэ компьютерт хангалттай сул зай алга."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "Файлыг хадгалж чадсангүй: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "Файлыг уншиж чадсангүй."
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "Дотор нь файл алга."
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend ийм олон файлыг нэг дор илгээх боломжгүй. Эхлээд шахна уу."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "Нөгөө төхөөрөмж өөр файл дамжуулж байна."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "Нөгөө төхөөрөмж одоогоор юм хүлээн авахгүй байна."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "Нөгөө төхөөрөмж дээр алдаа гарлаа."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "Нөгөө төхөөрөмж ойлгомжгүй хариу өглөө."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "Илгээх явцад “{file}” файл өөрчлөгдсөн."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "“{file}” файлыг уншиж чадсангүй."
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "Нэг файл илгээснээсээ өөрөөр ирсэн."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "Нөгөө төхөөрөмж файлыг хадгалж чадсангүй."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "Нөгөө төхөөрөмж хариу өгсөнгүй."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "Холболт тасарлаа."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "Нөгөө төхөөрөмж долоо хоногийн турш холбогдох боломжгүй байсан."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "Илгээх боломжтой зүйл алга."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "“{file}” файл байхгүй болсон."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "“{file}” файлыг унших зөвшөөрөл танд алга."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "Нөгөө төхөөрөмж дээр файлыг хадгалж чадсангүй."
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "Холбоосыг нээх"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Энэ төхөөрөмж холбоогүй болсон байна."
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "Эдгээр файл юунд зориулагдсан нь тодорхойгүй байна."
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "Тодорхойгүй төхөөрөмж"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} татгалзлаа."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Офлайн байгаа “{device}” төхөөрөмжийг хүлээж байна"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "{name} зөвшөөрөхийг хүлээж байна"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "“{device}” төхөөрөмж дээр түр зогссон"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "“{device}” төхөөрөмжид хангалттай сул зай алга"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "Мобайл дата ашиглаж байгаа тул түр зогссон. Үүнийг ашиглах бол үргэлжлүүлнэ үү."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” төхөөрөмжийг хүлээж байна"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "Энэ компьютерт хангалттай сул зай алга"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "Файлыг хадгалж чадсангүй."
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "Хүлээн авагч: {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "Илгээгч: {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "“{device}” төхөөрөмж дээрх дугаартай тулгана уу"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "Нөгөө төхөөрөмж өөр дугаар харуулбал тэнд бүү зөвшөөрөөрэй."
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "Илгээхийг цуцлах"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "{name} илгээсэн холбоос"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "{count} зүйлийг илгээж чадсангүй."
+msgstr[1] "{count} зүйлийг илгээж чадсангүй."
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "Зочин"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "Зочин ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} зүйл, {size}"
+msgstr[1] "{count} зүйл, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "Энэ нь таны харилцагчдын нэг биш байна. Нөгөө төхөөрөмж яг ийм дугаар харуулж байвал л зөвшөөрнө үү."
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "“{device}” төхөөрөмжөөс илгээсэн."
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "{name} илгээсэн зүйлийг үргэлж хүлээн авах"
+
+#. What was sent, on its own in a list, next to “a link” and “files”
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "текст"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "холбоос"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "файл"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} зүйл"
+msgstr[1] "{count} зүйл"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "Текст илгээж байна"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "Холбоос илгээж байна"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "Файл илгээж байна"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "Илгээж байна: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "{count} зүйл илгээж байна"
+msgstr[1] "{count} зүйл илгээж байна"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "Текст илгээсэн"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "Холбоос илгээсэн"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "Файл илгээсэн"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "Илгээсэн: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "{count} зүйл илгээсэн"
+msgstr[1] "{count} зүйл илгээсэн"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "Текстийг илгээж чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "Холбоосыг илгээж чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "Файлыг илгээж чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "Илгээж чадсангүй: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "{count} зүйлийг илгээж чадсангүй"
+msgstr[1] "{count} зүйлийг илгээж чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "Текст хүлээн авч байна"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "Холбоос хүлээн авч байна"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "Файл хүлээн авах"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "Хүлээн авч байна: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "{count} зүйл хүлээн авч байна"
+msgstr[1] "{count} зүйл хүлээн авч байна"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "Текстийг хүлээн авч чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "Холбоосыг хүлээн авч чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "Файлыг хүлээн авч чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "Хүлээн авч чадсангүй: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "{count} зүйлийг хүлээн авч чадсангүй"
+msgstr[1] "{count} зүйлийг хүлээн авч чадсангүй"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "{from} текст илгээж байна. Хүлээн авах уу?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "{from} холбоос илгээж байна. Хүлээн авах уу?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "{from} файл илгээж байна. Хүлээн авах уу?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "{from} “{name}” илгээж байна. Хүлээн авах уу?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "{from} {count} зүйл илгээж байна. Хүлээн авах уу?"
+msgstr[1] "{from} {count} зүйл илгээж байна. Хүлээн авах уу?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "“{name}” одоо “{folder}” хавтаст байна."
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "{count} зүйл “{folder}” хавтаст байна."
+msgstr[1] "{count} зүйл “{folder}” хавтаст байна."
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "Файлууд “{folder}” хавтаст байна."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from} “{folder}” хавтас руу “{name}” илгээлээ."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from} “{folder}” хавтас руу {count} зүйл илгээлээ."
+msgstr[1] "{from} “{folder}” хавтас руу {count} зүйл илгээлээ."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from} “{folder}” хавтас руу файл илгээлээ."
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "“{name}” нэртэй зүйлийн холбоос үүсгэх үү?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "{count} зүйлийн холбоос үүсгэх үү?"
+msgstr[1] "{count} зүйлийн холбоос үүсгэх үү?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "Энэ текстийн холбоос үүсгэх үү?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "“{name}” нэртэй зүйлийн холбоос бэлэн боллоо"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "{count} зүйлийн холбоос бэлэн боллоо"
+msgstr[1] "{count} зүйлийн холбоос бэлэн боллоо"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "Текстийн холбоос бэлэн боллоо"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "{count} зүйлийг уншиж чадаагүй тул илгээсэнгүй."
+msgstr[1] "{count} зүйлийг уншиж чадаагүй тул илгээсэнгүй."

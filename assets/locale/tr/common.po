@@ -723,3 +723,19 @@ msgstr "Seçenekler"
 
 msgid "Not Now"
 msgstr "Şimdi Değil"
+
+#. Where lines of a text go
+msgid "Text Direction"
+msgstr "Metin Yönü"
+
+#. A text whose lines go from left to right, or from right to left in Arabic
+msgid "Horizontal"
+msgstr "Yatay"
+
+#. A text whose lines go from top to bottom, and the next one is at the left, as in Japanese books
+msgid "Vertical, Right to Left"
+msgstr "Dikey, Sağdan Sola"
+
+#. A text whose lines go from top to bottom, and the next one is at the right, as in Mongolian
+msgid "Vertical, Left to Right"
+msgstr "Dikey, Soldan Sağa"

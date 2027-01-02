@@ -229,6 +229,12 @@ impl Popups {
         Some(val("accent-from", popup.at.clone()?))
     }
 
+    /// Whether the items of a menu go from top to bottom, next to each other. Those that are as wide as a phone keep theirs.
+    fn is_turned(&self, popup: &Popup) -> bool {
+        let all = self.tree.objects_of_type("appearance");
+        all.iter().any(|a| text(a, "direction") == "vertical") && !self.is_stacked(popup)
+    }
+
     /// Whether what opens below a `select` is a list, instead of a menu
     fn has_lists(&self) -> bool {
         let all = self.tree.objects_of_type("appearance");
@@ -533,6 +539,16 @@ impl Popups {
         }
         let size = level.size?;
         if index > 0 {
+            if self.is_turned(popup) {
+                let (x, y) = place::beside_turned(anchor, size, screen);
+                let before = popup
+                    .stays
+                    .then(|| self.place_of(number, index - 1))
+                    .flatten();
+                let screen = screen.exchanged();
+                let x = before.map_or(x, |(x, _)| place::up_to_the_end(x, size.0, screen));
+                return Some((x, y));
+            }
             let (x, y) = placed(place::beside, anchor, size, screen);
             let above = popup
                 .stays
@@ -541,6 +557,10 @@ impl Popups {
             // All of them have a title, so they are as high as the one that they are from.
             let y = above.map_or(y, |(_, y)| place::up_to_the_end(y, size.1, screen));
             return Some((x, y));
+        }
+        // A button whose label goes down has the items next to it, as the next line would be.
+        if self.is_turned(popup) && anchor.h > anchor.w {
+            return Some(place::below_turned(anchor, size, screen));
         }
         let (x, y) = placed(place::below, anchor, size, screen);
         let is_choice = self.tree.get(&popup.id).is_some_and(|p| is(p, "choice"));
@@ -656,12 +676,17 @@ impl Popups {
             // It isn't there yet, so nobody can go to it.
             return false;
         };
-        let (x, y) = placed(place::beside, anchor, size, self.screen_of(anchor));
+        let screen = self.screen_of(anchor);
         let (w, h) = size;
-        match (popup.trail.front(), popup.trail.back()) {
-            (Some((_, from)), Some((_, to))) => place::aims_at(*from, *to, Rect { x, y, w, h }),
-            _ => false,
+        let (Some((_, from)), Some((_, to))) = (popup.trail.front(), popup.trail.back()) else {
+            return false;
+        };
+        if self.is_turned(popup) {
+            let (x, y) = place::beside_turned(anchor, size, screen);
+            return place::aims_at_turned(*from, *to, Rect { x, y, w, h });
         }
+        let (x, y) = placed(place::beside, anchor, size, screen);
+        place::aims_at(*from, *to, Rect { x, y, w, h })
     }
 
     /// Remember where the pointer is.
@@ -953,8 +978,14 @@ impl Popups {
     }
 
     fn key(&mut self, number: u32, key: &str, now: Instant) {
-        // Submenus are to the left then.
+        let popup = self.popups.iter().find(|p| p.number == number);
+        let is_turned = popup.is_some_and(|p| self.is_turned(p));
+        // Submenus are to the left then, or below if items are next to each other.
         let key = match key {
+            "ArrowLeft" if is_turned => "ArrowUp",
+            "ArrowRight" if is_turned => "ArrowDown",
+            "ArrowUp" if is_turned => "ArrowLeft",
+            "ArrowDown" if is_turned => "ArrowRight",
             "ArrowLeft" if is_mirrored() => "ArrowRight",
             "ArrowRight" if is_mirrored() => "ArrowLeft",
             key => key,

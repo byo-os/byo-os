@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "パスワードを入力してください"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "この項目は新しいシステムに引き継げません"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "ディスクが接続されていません"
 
@@ -91,6 +95,40 @@ msgstr "「{name}」は選択後に変更されました。何も書き込まれ
 msgid "There is no longer enough free space on the disk"
 msgstr "ディスクの空き領域が足りなくなりました"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "設定済み"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "なし"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "ローカルアカウント"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "ほかのデバイス"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "デバイスを追加…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "家族"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "家族を追加…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "このアカウントはインストールしたシステムに引き継がれます。設定でいつでも変更できます。"
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "{system}をインストール"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "{system}へようこそ"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "タイムゾーン"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "アカウント"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "自分のデバイス"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "使い始めるには、コンピューターを再起動してくださ
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "このままシステムを試すこともできます。変更した内容は再起動すると失われます。"
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "このコンピューターを何も変更せずに{system}を試すことも、ディスクにインストールすることもできます。試用中に行ったことは、再起動するとすべて失われます。"
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "ディスクを別のコンピューターに移しても、パスワードがなければファイルを読めません。"
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "セキュリティ"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "ディスクを暗号化"
 
@@ -234,6 +271,15 @@ msgstr "コンピューターの起動時に毎回入力します。忘れると
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "パスワードを再入力"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfsは破損したファイルを検出でき、スナップショットにも対応しています。ext4はよりシンプルで、長く使われてきました。"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "ファイルシステム"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "ディスクはまだ何も変更されていません。"
 msgid "Starting"
 msgstr "開始中"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "自分好みに"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "テーマ、色、アイコン、壁紙を設定で選べます。ウインドウの行き先はDockにもタスクバーにもできます。"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "毎日使うアプリ"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "メール、カレンダー、写真、地図、メモなど、多くのアプリがすでにインストールされています。"
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "デバイス同士が連携"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "あるデバイスでコピーして別のデバイスでペーストしたり、ファイルを送信したり、家族や友人とフォルダを共有したりできます。"
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "最初からプライベート"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "同意するまで、オンラインサービスには何も送信されません。ほかのアプリは、カレンダー、連絡先、画面を使用する前に確認します。"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "ファイルを安全に保管"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "「バックアップ」はファイルをディスク、フォルダ、別のデバイスにコピーし、以前の状態で表示します。"
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "ほかのアプリもなじむ"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "GNOMEやKDE用のアプリも、デスクトップのほかの部分と同じ色とコントロールになります。"
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "もっと詳しく"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "各アプリのヘルプメニューで、そのアプリでできることがわかります。ヘルプにはすべてのコマンドのマニュアルページもあります。"
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "まず試してみる"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "すべて光学ディスクまたはUSBドライブから動作します。行った変更は再起動すると失われます。"
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "{system}をディスクにインストール"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "ディスク全体を使うことも、別のシステムと並べて空き領域だけを使うこともできます。最後に同意するまで何も変更されません。"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "その間も作業を続ける"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "いくつかの質問に答えたら、ほかのアプリを使っている間にシステムがコピーされます。"
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "ステップ{step, number}/{count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "インストーラーを起動できません：{reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "インストールが予期せず終了しました。"
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "ようこそ"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "概要"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "パスワードが一致しません"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "インストール"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "デバイスアカウントを準備できなかったため、何もインストールされませんでした。"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "「{name}」を消去して{system}をインストールしますか？"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "このディスクにあるすべてのファイルとシステムが削除されます。この操作は取り消せません。"
+msgid "You can’t undo this action."
+msgstr "この操作は取り消せません。"
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "アカウント"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "未設定"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "システムをインストールするには、光学ディスクまたはUSBドライブからコンピューターを起動してください。"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "このディスクにあるすべてのファイルとシステムが削除されます。この操作は取り消せません。"
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "このコンピューターを何も変更せずに{system}を試すことも、ディスクにインストールすることもできます。試用中に行ったことは、再起動するとすべて失われます。"
+
+#~ msgid "Security"
+#~ msgstr "セキュリティ"

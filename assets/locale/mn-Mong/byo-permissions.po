@@ -1,0 +1,262 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ᠎ᠦᠨ ᠳᠦᠷᠢᠮ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "ᠪᠠᠰᠠ {count} ᠬᠦᠰᠡᠯᠲᠡ"
+msgstr[1] "ᠪᠠᠰᠠ {count} ᠬᠦᠰᠡᠯᠲᠡ"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "{count} ᠳᠦᠷᠢᠮ ᠨᠡᠮᠡᠬᠦ"
+msgstr[1] "{count} ᠳᠦᠷᠢᠮ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "{count} ᠳᠦᠷᠢᠮ ᠬᠠᠰᠤᠬᠤ"
+msgstr[1] "{count} ᠳᠦᠷᠢᠮ ᠬᠠᠰᠤᠬᠤ"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "ᠳᠦᠷᠢᠮ᠎ᠦᠨ ᠳᠡᠰ ᠳᠠᠷᠠᠭᠠᠯᠠᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "polkit᠎ᠳᠤ ᠬᠠᠷᠢᠶᠠᠯᠠᠭᠳᠠᠬᠤ polkit-agent-helper-1 ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ polkit ᠰᠠᠨᠠᠮᠰᠠᠷ ᠦᠭᠡᠢ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠭᠰᠡᠨ"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ polkit ᠭᠡᠨᠡᠳᠲᠡ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "{name} ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠨᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ ᠬᠦᠰᠡᠭᠰᠡᠨ"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "{program} ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ ᠬᠦᠰᠡᠭᠰᠡᠨ"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "ᠵᠠᠷᠯᠢᠭ᠄ {command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action} — ᠭᠠᠷᠭᠠᠭᠴᠢ᠄ {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "{number} ᠳᠤᠭᠠᠷ ᠶᠠᠪᠤᠴᠠ᠂ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠬᠠᠷᠢᠶᠠᠯᠠᠭᠳᠠᠬᠤ ᠪᠤᠶᠤ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠯᠴᠠᠭᠤᠯᠤᠨ ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠣᠷᠤᠨ᠎ᠳᠤ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠢᠴᠢᠵᠦ᠂ ᠲᠣᠪᠴᠢᠳᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "ᠡᠨᠡ ᠨᠢ QR ᠺᠣᠳ᠋ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠺᠠᠮᠧᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠺᠣᠳ᠋᠎ᠤᠨ ᠲᠧᠺᠰᠲ᠎ᠢ ᠠᠪᠤᠨ᠎ᠠ᠂ ᠭᠡᠪᠡᠴᠦ ᠵᠢᠷᠤᠭ ᠠᠪᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠳᠡᠪᠲᠡᠷ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠪᠦᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠰᠢᠤᠳᠠᠨ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠵᠠᠩᠭᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠪᠠᠷ ᠲᠧᠺᠰᠲ᠎ᠢ ᠳᠠᠬᠢᠨ ᠪᠢᠴᠢᠭᠦᠯᠵᠦ᠂ ᠣᠷᠴᠢᠭᠤᠯᠵᠤ᠂ ᠲᠣᠪᠴᠢᠯᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠣᠨᠢᠰᠤ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠳᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠪᠦᠬᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠵᠠᠷᠢᠮ ᠳᠠᠷᠤᠪᠴᠢ᠎ᠳᠤ ᠬᠠᠷᠢᠭᠤ ᠦᠢᠯᠡᠳᠦᠯ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠨᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠭᠰᠠᠨ ᠴᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "ᠲᠠ ᠵᠢᠵᠢᠭ ᠲᠣᠨᠣᠭ᠎ᠢ ᠨᠢ ᠦᠵᠡᠮᠡᠭᠴᠡ ᠳᠠᠷᠤᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠳᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠡᠷᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠠᠨ᠎ᠤ ᠬᠡᠵᠢᠶ᠎ᠡ ᠦᠵᠡᠭᠰᠡᠨ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠭᠡᠷ᠎ᠦᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠣᠯᠣᠨ ᠪᠤᠰᠤᠳ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ᠂ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠶᠠᠮᠠᠷ ᠴᠤ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠢᠶᠡᠷ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠢᠴᠢᠬᠦ᠂ ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠦᠵᠡᠬᠦ ᠵᠡᠷᠭᠡ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "ᠣᠨᠢᠰᠤ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠳᠠᠭᠰᠠᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ᠂ ᠲᠣᠪᠴᠢᠳᠠᠭᠰᠠᠨ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠪᠤᠶᠤ ᠳᠠᠭᠤᠷᠢᠶᠠᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠤᠢ ᠵᠦᠢᠯ᠎ᠢ ᠦᠵᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "ᠪᠤᠰᠤᠳ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ᠂ ᠬᠠᠭᠠᠬᠤ ᠪᠤᠶᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠶᠠᠭᠤᠨ᠎ᠳᠤ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "ᠨᠢᠭᠡ᠎ᠡᠴᠡ ᠣᠯᠠᠨ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠨ᠎ᠡ᠃"
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠠᠷᠢᠮ ᠬᠡᠰᠡᠭ ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ 《{question}》 ᠭᠡᠬᠦ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠦᠵᠡᠵᠦ᠂ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠳᠤᠷᠢᠳᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠺᠣᠳ᠋ ᠰᠢᠷᠪᠢᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠺᠠᠮᠧᠷ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠰᠢᠤᠳᠠᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠬᠦ ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢ ᠤᠩᠰᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠣᠢᠷ᠎ᠠ ᠣᠷᠴᠢᠮ᠎ᠤᠨ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠪᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠢᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠵᠢᠵᠢᠭ ᠲᠣᠨᠣᠭ᠎ᠢ ᠨᠢ ᠬᠡᠵᠢᠶ᠎ᠡ ᠦᠵᠡᠭᠰᠡᠨ᠎ᠢ ᠮᠡᠳᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠤᠤ?"

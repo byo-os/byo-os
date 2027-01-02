@@ -1,0 +1,300 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "ᠡᠳᠦᠷ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "ᠭᠠᠷᠠᠭ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "ᠰᠠᠷ᠎ᠠ"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "ᠬᠥᠬᠡ"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "ᠣᠶᠤ ᠥᠩᠭᠡ"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "ᠠᠯᠲᠠᠨ ᠥᠩᠭᠡ"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "ᠤᠯᠠᠪᠤᠷ ᠥᠩᠭᠡ"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "ᠤᠯᠠᠭᠠᠨ"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "ᠶᠠᠭᠠᠨ"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr ""
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "ᠰᠢᠯᠵᠢᠬᠦ"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "ᠦᠵᠡᠬᠦ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "ᠡᠨᠡ ᠪᠠ ᠳᠠᠷᠠᠭᠠᠬᠢ"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "ᠪᠦᠭᠦᠳᠡ"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "ᠪᠦᠲᠦᠨ ᠡᠳᠦᠷ"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "ᠳᠠᠪᠬᠤᠷᠳᠠᠯᠲᠠ"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠡᠳᠦᠷ"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠡᠰᠡᠪᠡᠯ 《{example}》"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠎ᠤᠨ ᠡᠳᠦᠷ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 ᠡᠳᠦᠷ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠡᠬᠢᠯᠡᠬᠦ ᠦᠶ᠎ᠡ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 ᠮᠢᠨᠦ᠋ᠲ᠎ᠦᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 ᠴᠠᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠦᠭᠡᠢ"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠᠰᠠ {count}"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠪᠤᠶᠤ 《ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠨ"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠵᠢᠷᠭᠤᠭᠠᠨ"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠡᠳᠦᠷ"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 ᠴᠠᠭ"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ ᠴᠠᠭ"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 ᠴᠠᠭ"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠦᠵᠡᠮᠵᠢ"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠡᠳᠦᠷ"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "ᠪᠦᠲᠦᠨ ᠡᠳᠦᠷ᠎ᠦᠨ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠎ᠳᠤ ᠬᠠᠮᠢᠶᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "ᠡᠳᠦᠷ ᠪᠦᠷᠢ"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠡᠳᠦᠷ ᠪᠦᠷᠢ"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "ᠭᠠᠷᠠᠭ ᠪᠦᠷᠢ"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2 ᠭᠠᠷᠠᠭ ᠪᠦᠷᠢ"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "ᠰᠠᠷ᠎ᠠ ᠪᠦᠷᠢ"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "ᠵᠢᠯ ᠪᠦᠷᠢ"

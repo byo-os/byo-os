@@ -188,11 +188,11 @@ impl StdinHandler {
             match target {
                 ScrollbarTarget::Thumb => {
                     byo_read_props!(props,
-                        cy: f64 = "client-y",
                         height: f64 = "height" | 1.0,
                         width: f64 = "width" | 1.0,
                     );
                     let cx = mirror::across(props).unwrap_or(0.0);
+                    let cy = mirror::down(props).unwrap_or(0.0);
                     let is_vertical = state.is_vertical();
                     let scroll_pos = get_f64(&state.props, "scroll-position", 0.0);
                     let thumb_pixels = if is_vertical { height } else { width };

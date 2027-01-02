@@ -397,6 +397,8 @@ pub fn update_editable_text_layout(
                                     font_atlases,
                                     GlyphCacheKey {
                                         glyph_id: glyph.id as u16,
+                                        // BYO/OS
+                                        is_turned: false,
                                     },
                                 )
                                 .map(Ok)
@@ -420,6 +422,7 @@ pub fn update_editable_text_layout(
                                         &mut scaler,
                                         text_font.font_smoothing,
                                         glyph.id as u16,
+                                        false,
                                     )
                                 }) else {
                                     continue;
@@ -488,6 +491,7 @@ pub fn update_editable_text_layout(
                                 strikethrough_thickness: metrics.strikethrough_size,
                                 underline_y,
                                 underline_thickness,
+                                is_vertical: false,
                             });
                         }
                         PositionedLayoutItem::InlineBox(_inline) => {

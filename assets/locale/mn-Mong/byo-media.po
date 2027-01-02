@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "ᠳᠠᠭᠤ ᠪᠠ ᠸᠢᠳᠧᠣ᠋"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "libmpv᠎ᠦᠨ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "libmpv ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "libmpv᠎ᠦᠨ ᠡᠨᠡ ᠬᠡᠪᠯᠡᠯ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠲᠤ ᠵᠢᠷᠤᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "ᠵᠢᠮ {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠹᠠᠢᠯ ᠪᠤᠰᠤ᠂ ᠬᠦᠴᠦᠨ᠎ᠲᠡᠢ ᠬᠠᠶᠢᠭ ᠴᠤ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"

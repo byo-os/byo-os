@@ -618,6 +618,14 @@ msgid "Justify text"
 msgstr "Ratakan teks kiri dan kanan"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Arah teks"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "Otomatis menampilkan teks sebagaimana diterbitkan"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Periksa artikel baru"
 

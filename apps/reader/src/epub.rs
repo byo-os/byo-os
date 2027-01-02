@@ -14,6 +14,8 @@ use byo_kit::tr;
 use byo_kit::uri;
 use zip::ZipArchive;
 
+use byo_kit::mirror::Writing;
+
 use crate::content::{self, Block, Places, Sheet};
 
 /// How large a file in it can be, also once it is unpacked
@@ -101,6 +103,8 @@ pub struct Book {
     pub contents: Vec<Entry>,
     /// Text goes from right to left, and so do pages.
     pub is_reversed: bool,
+    /// How the page that was read last is written, if it says so
+    pub writing: Option<Writing>,
     sheets: HashMap<String, Sheet>,
 }
 
@@ -145,6 +149,7 @@ impl Book {
             pages: Vec::new(),
             contents: Vec::new(),
             is_reversed: false,
+            writing: None,
             sheets: HashMap::new(),
         };
         if book.is_protected() {
@@ -433,9 +438,12 @@ impl Book {
             link: &link,
             picture: &picture,
         };
+        let writing = content::writing(&root, &sheet);
         // Broken ones can be without a `body`, or be a drawing.
         let body = root.find("body").unwrap_or(&root);
-        content::read(body, &places, &sheet)
+        let blocks = content::read(body, &places, &sheet);
+        self.writing = writing;
+        blocks
     }
 
     fn sheet(&mut self, path: &str) -> &Sheet {

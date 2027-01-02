@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "ᠲᠠᠢᠷᠠᠬᠤ"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠡᠰᠡᠪᠡᠯ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠤᠬᠤᠷᠢᠭᠠᠬᠤ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠤᠷᠠᠭᠰᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "ᠡᠬᠢᠯᠡᠯᠲᠡ᠎ᠳᠦ ᠣᠴᠢᠬᠤ"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "ᠳᠠᠭᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠦᠷ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "ᠳᠠᠭᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠮᠢᠺᠷᠣᠹᠣᠨ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ (mono, 16-bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "ᠬᠥᠭᠵᠢᠮ (stereo, 24-bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ ᠪᠣᠯ ᠤᠯᠠᠭᠠᠨ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠳᠠᠷᠤᠭᠠᠷᠠᠢ᠃ ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ ᠪᠣᠯ 《ᠳᠠᠭᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠠᠴᠠ ᠳᠠᠭᠤ ᠢᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠠᠴᠠ ᠳᠠᠭᠤ ᠢᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠭᠰᠠᠨ ᠪᠤᠶᠤ ᠥᠭᠡᠷ᠎ᠡ ᠮᠢᠺᠷᠣᠹᠣᠨ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠬᠡᠰᠡᠭ᠎ᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠪᠣᠯ ᠬᠣᠶᠠᠷ ᠲᠠᠯ᠎ᠠ᠎ᠶᠢᠨ ᠪᠠᠷᠢᠭᠤᠯ᠎ᠢ ᠴᠢᠷᠬᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length} ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "ᠲᠠᠢᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "ᠳᠠᠭᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (ᠡᠬᠢ ᠹᠠᠢᠯ)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "《.{kind}》 ᠹᠣᠷᠮᠠᠲ᠋᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "ᠡᠭᠦᠨ ᠦᠭᠡᠢ᠎ᠪᠡᠷ WAV ᠹᠠᠢᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠴᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg ᠪᠤᠷᠤᠭᠤ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠢᠯᠠᠭᠳᠠᠪᠠ᠃"
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "ᠡᠨᠡ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠲᠠᠰᠤᠯᠳᠠᠭᠰᠠᠨ᠂ ᠭᠡᠪᠡᠴᠦ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠃ ᠲᠠᠰᠤᠯᠳᠠᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨᠡᠬᠢ ᠪᠦᠬᠦ ᠬᠡᠰᠡᠭ ᠨᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ {date} {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠡᠬᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "《ᠹᠠᠢᠯ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠲᠠᠢᠷᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "ᠴᠢᠨᠠᠷ"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠭᠰᠡᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "ᠲᠠᠢᠷᠠᠭᠰᠠᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "ᠳᠠᠬᠢᠵᠤ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠬᠦ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "ᠳᠠᠬᠢᠵᠤ ᠲᠠᠢᠷᠠᠬᠤ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "WAV ᠹᠠᠢᠯ᠎ᠤᠨ ᠳᠡᠭᠡᠳᠦ ᠤᠷᠲᠤ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "WAV ᠹᠠᠢᠯ ᠪᠢᠰᠢ"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠪᠡᠷ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠰᠡᠨ ᠪᠢᠰᠢ"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠦᠯᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ"

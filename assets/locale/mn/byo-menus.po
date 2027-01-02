@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Зүүн тал"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Баруун тал"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Дээд тал"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Доод тал"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Зүүн дээд"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Баруун дээд"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Зүүн доод"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Баруун доод"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Зүүн гуравны нэг"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Голын гуравны нэг"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Баруун гуравны нэг"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Зүүн гуравны хоёр"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Баруун гуравны хоёр"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "{app} аппын тухай"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Консол"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "{app} аппыг нуух"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "{app} аппаас гарах"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Багасгах"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "Томруулах"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "Дэлгэц дүүргэх"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "Голлуулах"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Зөөх ба хэмжээг өөрчлөх"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Өмнөх хэмжээнд буцаах"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Хэв маягийг тааруулж буулгах"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Хайх ба орлуулах…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Чангаар уншиж эхлэх"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Чангаар уншихыг зогсоох"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Яриагаар бичиж эхлэх"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Өмнөх табыг харуулах"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Дараагийн табыг харуулах"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Бүх табыг харуулах"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Табыг шинэ цонх руу зөөх"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Бүх цонхыг нэгтгэх"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Эможи ба тэмдэгт"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app} аппын тусламж"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Ажлын орчин руу зөөх"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Шинэ ажлын орчин"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "{screen} дэлгэц рүү зөөх"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Бүгдийг урд гаргах"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Цонх"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (багасгасан)"

@@ -130,6 +130,35 @@ pub fn find(app: &App, id: &str) -> Option<Entity> {
     app.world().resource::<IdMap>().get_entity(id)
 }
 
+/// Planes that are in front of each other, with what changes, and their order after that, from the back to the front. Each
+/// is at the middle of the screen. Both with and without a GPU, it has to be like this.
+pub const STACKS: [(&str, [&str; 3]); 9] = [
+    (
+        "+layer back width=900 height=500 { +view b class=\"w-full h-full bg-red-500\" }
+         +layer a width=500 height=360 order=3 { +view av class=\"w-full h-full bg-green-500\" }
+         +layer c width=500 height=360 order=3 { +view cv class=\"w-full h-full bg-blue-500\" }",
+        ["back", "a", "c"],
+    ),
+    ("@layer a order=4", ["back", "c", "a"]),
+    ("@layer back order=5", ["c", "a", "back"]),
+    ("@layer c translate-z=100", ["a", "back", "c"]),
+    (
+        "@layer c ~translate-z @layer back order=0",
+        ["back", "c", "a"],
+    ),
+    ("@layer a order=-3", ["a", "back", "c"]),
+    // They are all as far away now.
+    (
+        "@layer a ~order @layer c ~order @layer back ~order",
+        ["back", "a", "c"],
+    ),
+    ("@layer back depth-bias=0.01", ["a", "c", "back"]),
+    (
+        "@layer a order=20 order-mode=depth-bias",
+        ["c", "back", "a"],
+    ),
+];
+
 /// The top-level object `id` and everything in it, as laid out by Bevy.
 fn show(app: &App, id: &str) -> String {
     fn walk(world: &World, entity: Entity, out: &mut String) {
@@ -2822,6 +2851,52 @@ fn carets_do_not_lay_text_out_again() {
 }
 
 #[test]
+fn moving_in_vertical_text() {
+    // The same text in lines that go down: forward is the next line, whichever side that is on.
+    for writing in ["vertical-lr", "vertical-rl"] {
+        let (mut app, output) = app_with_output();
+        send(
+            &mut app,
+            &format!(
+                "+view v width=200 height=120 class=\"flex-col items-stretch writing-{writing}\" {{
+                    +text a class=text-sm content=\"one two three four five six seven\"
+                    +text b class=text-sm content=mm
+                }}"
+            ),
+        );
+        for _ in 0..60 {
+            std::thread::sleep(Duration::from_millis(10));
+            app.update();
+        }
+        let mut ask = |payload: &str| {
+            queue(&mut app, payload);
+            app.update();
+            output.take()
+        };
+        let first = ask("?measure 0 a index=0");
+        let last = ask("?measure 0 a index=33");
+        let is_later = match writing {
+            "vertical-lr" => value(&last, "x") > value(&first, "x"),
+            _ => value(&last, "x") < value(&first, "x"),
+        };
+        assert!(is_later, "{writing}: {first} {last}");
+        let mut go = |text: &str, index: usize, more: &str| {
+            ask(&format!("?text-move 0 v text={text} index={index} {more}"))
+        };
+        let next = go("a", 0, "to=forward");
+        assert!(next.contains("target=a"), "{writing}: {next}");
+        let second = value(&next, "index");
+        assert!(second > 5.0, "{writing}: {next}");
+        let end = go("a", 0, "by=edge to=forward");
+        assert_eq!(value(&end, "index") + 1.0, second, "{writing}: {end}");
+        let back = go("a", second as usize, "to=backward");
+        assert_eq!(value(&back, "index"), 0.0, "{writing}: {back}");
+        let other = go("a", 33, "to=forward");
+        assert!(other.contains("target=b"), "{writing}: {other}");
+    }
+}
+
+#[test]
 fn moving_in_text() {
     let (mut app, output) = app_with_output();
     send(
@@ -2904,6 +2979,67 @@ fn moving_in_text() {
     assert!(app.world().get::<text::DrawnMarks>(c).unwrap().0.is_empty());
 }
 
+/// See `VERTICAL.md`. There are only letters that lie on their side here, as all of our fonts have those.
+#[test]
+fn lines_from_top_to_bottom() {
+    let (mut app, out) = app_with_output();
+    let text = "content=\"mm mm mm mm\"";
+    let page =
+        |width, height| format!("absolute left-0 top-0 items-start w-[{width}px] h-[{height}px]");
+    send(
+        &mut app,
+        &format!(
+            "+view a class=\"{}\" {{ +text across {text} class=\"w-full\" }}
+             +view b class=\"{}\" {{ +text rl {text} class=\"writing-vertical-rl h-full\" }}
+             +view c class=\"{}\" {{ +text lr {text} class=\"writing-vertical-lr h-full\" }}
+             +view d class=\"flow-vertical {}\" {{ +text turned {text} class=\"w-full\" }}",
+            page(70, 400),
+            page(400, 70),
+            page(400, 70),
+            // Its own size is as on the screen, as what is around it isn't turned.
+            page(400, 70),
+        ),
+    );
+    // Fonts load in the background.
+    for _ in 0..100 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let across = size(&app, "across");
+    assert!(across.y > 30.0, "it has several lines: {across}");
+    for id in ["rl", "lr", "turned"] {
+        assert_eq!(size(&app, id), Vec2::new(across.y, across.x), "{id}");
+    }
+
+    let glyphs = |app: &App, id: &str| -> Vec<Vec2> {
+        let info = get::<bevy::text::TextLayoutInfo>(app, id);
+        info.glyphs.iter().map(|g| g.position).collect()
+    };
+    let (rl, lr) = (glyphs(&app, "rl"), glyphs(&app, "lr"));
+    let (first, last) = (0, rl.len() - 1);
+    assert!(rl[first].y < rl[first + 1].y, "{rl:?}");
+    assert!(rl[first].x > rl[last].x && lr[first].x < lr[last].x);
+    assert_eq!(rl[first].y, lr[first].y);
+    assert!(rl.iter().all(|p| p.x > 0.0 && p.x < across.y), "{rl:?}");
+
+    // Each place is found again where it is drawn.
+    for index in [0, 1, 4, 10] {
+        for id in ["rl", "lr"] {
+            send(&mut app, &format!("@text {id} marks=\"{index} bg-fg\""));
+            app.update();
+            let rect = get::<text::DrawnMarks>(&app, id).0[0].rect;
+            assert!(rect.width() > rect.height(), "{rect:?}");
+            let at = rect.center();
+            let ask = format!("?text-hit 0 {id} client-x={} client-y={}", at.x, at.y);
+            out.take_now();
+            queue(&mut app, &ask);
+            app.update();
+            let answer = out.take();
+            assert!(answer.contains(&format!("index={index}")), "{id}: {answer}");
+        }
+    }
+}
+
 #[test]
 fn moving_where_text_changes_its_direction() {
     let (mut app, output) = app_with_output();
@@ -2913,6 +3049,10 @@ fn moving_where_text_changes_its_direction() {
         "+view v width=300 height=200 class=\"flex-col items-stretch\" {
             +text a class=\"text-sm text-auto\" content=\"abc אבג def\" marks=\"2-6 bg-selected\"
             +text b class=\"text-sm text-auto\" content=\"אבג abc דה\"
+        }
+        +view r width=300 height=200 class=\"flex-col items-stretch dir-rtl\" {
+            +text c class=\"text-sm text-auto\" content=\"abc אבג\"
+            +text d class=\"text-sm text-auto\" content=\"12\"
         }",
     );
     for _ in 0..60 {
@@ -2933,6 +3073,11 @@ fn moving_where_text_changes_its_direction() {
     // The start of a paragraph is where one begins to read it.
     assert!(place("a", (0, "")) < 5.0);
     assert!(place("b", (0, "")) > 295.0);
+    // So it is in a layout from right to left, where what has no letters begins as the rest does.
+    assert!(place("c", (0, "")) < 5.0);
+    // Digits go to the right, so the place before them is at their left.
+    let d = place("d", (0, ""));
+    assert!(d > 270.0 && d < 295.0, "{d}");
     let mut walk = |text: &str, from: (usize, &'static str), to: &str, count: usize| {
         let mut at = from;
         let mut places = vec![];

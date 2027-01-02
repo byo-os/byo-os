@@ -350,6 +350,14 @@ msgstr "Riwayat"
 msgid "Other Devices"
 msgstr "Perangkat Lain"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Mongolia (Sirilik)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Mongolia (Tradisional)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -394,6 +402,14 @@ msgstr "Tidak dapat menyambung ke “{name}”."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "“{name}” tidak mengizinkan akses jarak jauh."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "Versi {version}, berbasis {base}"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "Berbasis {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

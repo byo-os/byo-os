@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Зочны тасалбарыг нээх"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Энэ төхөөрөмжийг “Тохиргоо” апп дотор нэмэх"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Текстийг хуулах"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 секунд"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 секунд"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Сүүлийн зургийг нээх"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Камер"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Зураг авах"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Зураг"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Видео"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Дараагийн камер"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Урьдчилан харах дүрсийг толин эргүүлэх"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Тор харуулах"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Таймер"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Камер"
+
+#. The light of a camera
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Флаш"
+
+#. Waits some seconds before the photo is taken
+#: apps/camera/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "Таймер"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr "Тор"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Эффект"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Хадгалж байна…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Эхлүүлж байна…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Камер ашиглах боломжгүй"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS энэ төхөөрөмжийн камерыг одоогоор ашиглаж чадахгүй."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Зураг авч, видео бичихийн тулд камер холбоно уу."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Камер олдсонгүй"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Бичлэг хийх"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Таймерыг цуцлах"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Бичлэгийг зогсоох"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Видео бичих"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Бичлэгийг эхлүүлж чадсангүй: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Холбоосыг нээж чадсангүй: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "“Тохиргоо” аппыг нээж чадсангүй: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Файлыг нээж чадсангүй: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "“Файл” аппыг нээж чадсангүй: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Зургийг хадгалж чадсангүй. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Видео тасалдсан боловч сэргээгдсэн."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "“{folder}” хавтаст бичиж чадсангүй: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Өгөгдмөл микрофон"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Хадгалах байршил"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Нягтрал"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Микрофон"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Урьдчилан харах дүрсийг толин тусгалаар харуулах"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Ар талын камерын дүрсийг хэзээ ч толин тусгалаар харуулахгүй."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Урьдчилан харснаар хадгалах"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Зураг, видеог мөн толин тусгалаар хадгална."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Тор харуулах"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Видеог хадгалж чадсангүй: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Бичлэг төлөвлөснөөс эрт дууслаа. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Дууг цаашид бичихгүй. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Видеог дуугүй бичиж байна. {error}"

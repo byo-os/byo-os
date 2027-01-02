@@ -33,7 +33,8 @@ copy_source() {
 compile() {
   say "Building the programs"
   export CARGO_TARGET_DIR="$WORK/target"
-  (cd "$WORK/src" && cargo build --workspace --release --locked)
+  # Also what is only for other platforms, as the list of licenses is made without a network.
+  (cd "$WORK/src" && cargo fetch --locked && cargo build --workspace --release --locked)
 }
 
 # All that install.sh installs, in "$WORK/stage"
@@ -64,6 +65,8 @@ squash() {
   rm -f "$to/LiveOS/squashfs.img"
   mksquashfs "$root" "$to/LiveOS/squashfs.img" -noappend -no-progress -b 1M -comp zstd -Xcompression-level "${COMPRESSION:-15}" \
     -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*' 'var/tmp/*' 'var/cache/apt/archives/*.deb' 'var/cache/pacman/pkg/*'
+  # Both together would take twice the space.
+  rm -rf --one-file-system "${root:?}"
 }
 
 # Where the modules of GRUB for the processor of this computer are, and what its programs are called
@@ -133,4 +136,5 @@ image() {
   xorriso "$@" "$disc" 2>&1 | grep -v '% done' | tail -n 8
   [ -s "$file" ] || fail "The disc couldn’t be made"
   (cd "$(dirname "$file")" && sha256sum "$(basename "$file")" >"$(basename "$file").sha256")
+  rm -rf "${disc:?}"
 }

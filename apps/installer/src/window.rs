@@ -1,30 +1,39 @@
 //! The window of the installer. It asks for everything first, and only then starts `byo-install-system`, so nothing is changed before
 //! the last question.
 
+mod devices;
 mod draw;
+mod look;
 mod work;
 
-use byo_kit::tr;
 use std::collections::HashMap;
 use std::ops::Range;
-use std::sync::mpsc::{self, Sender};
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::time::{Duration, Instant};
 
 use byo::pipes::Io;
 use byo::{Command, Prop};
+use byo_devices_pages::{Home, Pages, Place as DevicesPlace};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::formats::{self, Since};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, Sent};
 use byo_kit::props::get;
 use byo_kit::{device, language, lists, live, opening, plain};
 
+use byo_kit::{tr, tr_later, tr_now};
+
 use crate::disks::{self, Disk};
 use crate::flavor;
 use crate::places::{self, Language};
-use crate::plan::{self, Place, Plan};
+use crate::plan::{self, Files, Place, Plan};
 use crate::{layouts, live_marker};
 
 const APP: &str = "org.byo.Installer";
+/// The service for connected devices
+const LINK: &str = "devices:link";
+/// How long it may take to let go of the account
+const PATIENCE: Duration = Duration::from_secs(20);
 
 /// The pages, in their order
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -34,6 +43,8 @@ enum Step {
     Zone,
     Disk,
     Account,
+    /// The account for connected devices, which isn't the one of this computer
+    Devices,
     Summary,
     /// It is being installed, and there is no way back.
     Work,
@@ -42,20 +53,31 @@ enum Step {
 }
 
 impl Step {
-    const ASKED: [Self; 6] = [
-        Self::Welcome,
-        Self::Keyboard,
-        Self::Zone,
-        Self::Disk,
-        Self::Account,
-        Self::Summary,
+    /// Those that ask something, with what they are called at the side. The first one only says what this is.
+    const ASKED: [(Self, &str); 7] = [
+        (Self::Welcome, tr_later!("Welcome")),
+        (Self::Keyboard, tr_later!("Keyboard")),
+        (Self::Zone, tr_later!("Time Zone")),
+        (Self::Disk, tr_later!("Disk")),
+        (Self::Account, tr_later!("Your Account")),
+        (Self::Devices, tr_later!("Your Devices")),
+        (Self::Summary, tr_later!("Summary")),
     ];
 
-    fn by(self, more: isize) -> Self {
-        let at = Self::ASKED.iter().position(|s| *s == self);
+    fn is_asked(self) -> bool {
+        Self::ASKED.iter().any(|(step, _)| *step == self)
+    }
+
+    /// The one before or after it. Without the service for devices, nothing is asked about them.
+    fn by(self, more: isize, has_devices: bool) -> Self {
+        let mut steps = Self::ASKED.iter().map(|(step, _)| *step);
+        let at = steps.position(|s| s == self);
         let next = at.and_then(|at| at.checked_add_signed(more));
-        next.and_then(|at| Self::ASKED.get(at).copied())
-            .unwrap_or(self)
+        match next.and_then(|at| Self::ASKED.get(at)) {
+            Some((Self::Devices, _)) if !has_devices => Self::Devices.by(more, has_devices),
+            Some((step, _)) => *step,
+            None => self,
+        }
     }
 }
 
@@ -73,6 +95,7 @@ struct Choices {
     keyboard: String,
     zone: String,
     target: usize,
+    files: Files,
     is_encrypted: bool,
     encryption: String,
     encryption_again: String,
@@ -117,6 +140,8 @@ struct App {
     targets: Vec<Target>,
     /// Why there is no list of disks
     problem: String,
+    /// The step that was drawn last
+    shown: Option<Step>,
     search: Search,
     sent: Sent,
     actions: byo_kit::dialog::Actions,
@@ -125,8 +150,16 @@ struct App {
     doing: String,
     percent: u8,
     error: String,
-    /// The number of the next request, which are all for opening Disk Utility
+    /// The number of the next request
     asked: u64,
+    look: look::Look,
+    /// The account for connected devices, and what of it is shown
+    pages: Pages,
+    devices: Parts,
+    /// What to install, and until when to wait, once the service has been told to let go of the account
+    leaving: Option<(Plan, Instant)>,
+    /// It has let go of it.
+    has_left: bool,
 }
 
 /// What can be chosen: whole disks and free space on them
@@ -189,6 +222,7 @@ impl Choices {
         Plan {
             disk: target.disk.clone(),
             place: target.place.clone(),
+            files: self.files,
             encryption: match self.is_encrypted {
                 true => self.encryption.clone(),
                 false => String::new(),
@@ -201,6 +235,7 @@ impl Choices {
             user: text(&self.user),
             password: self.password.clone(),
             logs_in: self.logs_in,
+            taken: Vec::new(),
         }
     }
 
@@ -213,6 +248,10 @@ impl Choices {
 
 impl App {
     fn new(out: SharedOut, inputs: Sender<Input>) -> Self {
+        let look = look::Look::new(&out);
+        // This is enough to know whether there is the service. The rest comes when someone is at that step.
+        out.batch(|em| em.observe("link-account"));
+        let pages = Pages::new(out.clone(), "w", Home::Settings).within(APP);
         let mut choices = Choices::default();
         let mut step = Step::Welcome;
         match work::remembered() {
@@ -235,6 +274,7 @@ impl App {
             own: HashMap::new(),
             targets: Vec::new(),
             problem: String::new(),
+            shown: None,
             search: Search::default(),
             sent: Sent::default(),
             actions: byo_kit::dialog::Actions::new(),
@@ -243,8 +283,13 @@ impl App {
             percent: 0,
             error: String::new(),
             asked: 0,
+            look,
+            pages,
+            devices: Parts::default(),
+            leaving: None,
+            has_left: false,
         };
-        app.page(draw::window);
+        app.page(|page| draw::window(&app.look, page));
         app.show();
         app
     }
@@ -265,7 +310,16 @@ impl App {
 
     /// The page as a whole, whenever there is another one
     fn show(&mut self) {
-        self.search = Search::default();
+        // If this page is drawn again, such as in another language, its list is still the same one, and doesn't ask for its items again.
+        let range = match self.shown == Some(self.step) {
+            true => std::mem::take(&mut self.search.range),
+            false => 0..0,
+        };
+        self.shown = Some(self.step);
+        self.search = Search {
+            range,
+            ..Search::default()
+        };
         self.sent = Sent::default();
         self.find();
         let mut page = Page::new(());
@@ -281,7 +335,35 @@ impl App {
         page.send(&self.out);
     }
 
+    fn has_devices(&self) -> bool {
+        self.has_left || self.leaving.is_some() || self.pages.model().account.is_some()
+    }
+
+    /// What is at the side, and where it is now
+    fn steps(&self) -> (Vec<&'static str>, Option<usize>) {
+        let asked = Step::ASKED.iter().skip(1);
+        let asked = asked.filter(|(step, _)| *step != Step::Devices || self.has_devices());
+        let (mut steps, mut names): (Vec<_>, Vec<_>) = asked.copied().unzip();
+        steps.push(Step::Work);
+        names.push(tr_later!("Installation"));
+        let names = names.into_iter().map(|name| tr_now!(name)).collect();
+        let at = match self.step {
+            // All of them are done.
+            Step::Done => Some(steps.len()),
+            Step::Failed => Some(steps.len() - 1),
+            step => steps.iter().position(|s| *s == step),
+        };
+        (names, at)
+    }
+
     fn go(&mut self, step: Step) {
+        if step == Step::Devices {
+            let name = self.choices.full_name.trim();
+            self.pages.name = Some(name.to_owned()).filter(|n| !n.is_empty());
+            self.pages.show(DevicesPlace::Account);
+        } else if self.step == Step::Devices {
+            self.pages.close();
+        }
         if step == Step::Disk && self.step != Step::Disk {
             self.look_for_disks();
         }
@@ -327,6 +409,82 @@ impl App {
             .batch(|em| em.request("launch", seq, "apps:byo-disk-utility", &props));
     }
 
+    /// Have the service for connected devices end here, so that nothing changes while the account is copied. The name of this
+    /// computer is still that of the live system until then.
+    fn leave(&mut self, plan: Plan) {
+        let seq = self.asked;
+        self.asked += 2;
+        let this = self.pages.model().this().map(|d| d.id.clone());
+        let name = plan.computer.replace('-', " ");
+        self.out.batch(|em| {
+            if let Some(this) = &this {
+                let props = [val("device", &**this), val("name", &*name)];
+                em.request("rename", seq, LINK, &props)?;
+            }
+            em.request("hand-over", seq + 1, LINK, &[])
+        });
+        self.leaving = Some((plan, Instant::now() + PATIENCE));
+    }
+
+    /// The service has answered, or hasn't in time.
+    fn left(&mut self, is_fine: bool) {
+        let Some((plan, _)) = self.leaving.take() else {
+            return;
+        };
+        if is_fine {
+            self.has_left = true;
+            return work::install(&plan, self.inputs.clone());
+        }
+        let why =
+            tr!("Nothing was installed, as your devices account couldn’t be prepared for it.");
+        self.fail(why.to_owned());
+    }
+
+    fn fail(&mut self, why: String) {
+        // The account is used here again, so that someone can try again with it.
+        if std::mem::take(&mut self.has_left) || self.pages.model().is_ready() {
+            let seq = self.asked;
+            self.asked += 1;
+            self.out
+                .batch(|em| em.request("hand-over", seq, LINK, &[flag("back")]));
+        }
+        self.error = why;
+        self.step = Step::Failed;
+        self.show();
+    }
+
+    fn tick(&mut self) {
+        self.pages.now = byo_devices_pages::now();
+        self.pages.tick();
+        if matches!(&self.leaving, Some((_, until)) if *until <= Instant::now()) {
+            self.left(false);
+        }
+        if self.step == Step::Work && self.look.tick() {
+            self.update();
+        }
+        self.follow_pages();
+    }
+
+    /// Show what has changed about connected devices.
+    fn follow_pages(&mut self) {
+        let has_changed = self.pages.has_changed();
+        // There is no other page here that they could go to.
+        let _ = self.pages.take_move();
+        if has_changed {
+            self.update();
+        }
+    }
+
+    /// How long nothing changes by itself
+    fn wait(&self) -> Duration {
+        let turn = self.look.wait().filter(|_| self.step == Step::Work);
+        let left = self.leaving.as_ref();
+        let left = left.map(|(_, until)| until.saturating_duration_since(Instant::now()));
+        let all = [turn, left, self.pages.wait()];
+        let least = all.into_iter().flatten().min();
+        least.unwrap_or(Duration::from_secs(60))
+    }
+
     /// The names of what is in the list of this page
     fn found_names(&self) -> Option<(Vec<usize>, usize)> {
         let words = &self.search.words;
@@ -359,7 +517,8 @@ impl App {
         match input {
             Input::Commands(commands) => {
                 if formats::is_new(&commands) && self.language.has_changed() {
-                    self.page(draw::window);
+                    self.look.draw_again();
+                    self.page(|page| draw::window(&self.look, page));
                     self.show();
                 }
                 return commands.into_iter().all(|command| self.command(command));
@@ -372,9 +531,7 @@ impl App {
                 return true;
             }
             Input::Ended(Err(why)) => {
-                self.error = why;
-                self.step = Step::Failed;
-                self.show();
+                self.fail(why);
                 return true;
             }
             Input::Keyboard(why) => {
@@ -391,11 +548,19 @@ impl App {
 
     /// Returns whether it goes on.
     fn command(&mut self, command: Command) -> bool {
-        if let Command::Response { props, .. } = &command {
-            if let Some(why) = get(props, "error") {
-                let alert = Alert::new(tr!("Disk Utility couldn’t be opened."))
-                    .text(&plain::line(why, 200));
-                self.alert(alert, "said");
+        if self.pages.hear(&command) {
+            self.follow_pages();
+            return true;
+        }
+        if let Command::Response { kind, props, .. } = &command {
+            let error = get(props, "error");
+            match (kind.as_str(), error) {
+                ("hand-over", _) => self.left(error.is_none()),
+                ("launch", Some(why)) => {
+                    let alert = Alert::new(tr!("Disk Utility couldn’t be opened."));
+                    self.alert(alert.text(&plain::line(why, 200)), "said");
+                }
+                _ => {}
             }
             return true;
         }
@@ -442,7 +607,7 @@ impl App {
             }
             ("body", "keydown") => match (get(props, "key"), self.step) {
                 (Some("Enter"), Step::Done) => self.press("restart"),
-                (Some("Enter"), step) if Step::ASKED.contains(&step) => self.press("next"),
+                (Some("Enter"), step) if step.is_asked() => self.press("next"),
                 _ => return false,
             },
             // A double click, or Enter
@@ -491,14 +656,26 @@ impl App {
                     self.choices.keyboard = keyboard;
                 }
             }
-            ("target", "change") => self.choices.target = value.parse().unwrap_or(usize::MAX),
+            // These only show what we say.
+            ("target", "change") => {
+                self.choices.target = value.parse().unwrap_or(usize::MAX);
+                self.page(|page| page.patch("radio-group", id, &[val("value", value)]));
+            }
+            ("files", "change") => {
+                self.choices.files = Files::parse(value);
+                self.page(|page| page.patch("select", id, &[val("value", value)]));
+            }
             ("encrypt", "change") => {
                 self.choices.is_encrypted = get(props, "checked") == Some("true");
                 // There are two more rows.
                 self.show();
                 return true;
             }
-            ("logs-in", "change") => self.choices.logs_in = get(props, "checked") == Some("true"),
+            ("logs-in", "change") => {
+                self.choices.logs_in = get(props, "checked") == Some("true");
+                let checked = val("checked", self.choices.logs_in.to_string());
+                self.page(|page| page.patch("switch", id, &[checked]));
+            }
             ("ask-install", "press") => {
                 let is_sure = Answer::of(props).button == "install";
                 self.page(|page| page.remove("alert", "ask-install"));
@@ -570,7 +747,8 @@ impl App {
 
     fn press(&mut self, id: &str) {
         match id {
-            "back" => self.go(self.step.by(-1)),
+            "back" => self.go(self.step.by(-1, self.has_devices())),
+            "earlier" | "later" => self.look.turn(id == "later"),
             "next" if self.problem().is_none() => self.next(),
             "again" => self.go(Step::Disk),
             "look" => {
@@ -596,7 +774,7 @@ impl App {
             return;
         }
         if self.step != Step::Summary {
-            self.go(self.step.by(1));
+            self.go(self.step.by(1, self.has_devices()));
             return;
         }
         let Some(target) = self.target() else { return };
@@ -607,8 +785,10 @@ impl App {
                 name,
                 system = live::system_name()
             ))
-            .text(tr!(
-                "All files and systems on this disk will be deleted. You can’t undo this action."
+            .text(&format!(
+                "{}\n\n{}",
+                draw::what_is_there(target),
+                tr!("You can’t undo this action.")
             ))
             .danger("install", tr!("Erase and Install")),
             Place::Free(_) => Alert::new(&tr!(
@@ -626,11 +806,18 @@ impl App {
 
     fn install(&mut self) {
         let Some(target) = self.target() else { return };
-        let plan = self.choices.plan(target);
+        let mut plan = self.choices.plan(target);
         self.doing.clear();
         self.percent = 0;
+        self.look.begin();
         self.step = Step::Work;
-        work::install(&plan, self.inputs.clone());
+        match self.pages.model().is_ready() {
+            true => {
+                plan.taken = devices::files();
+                self.leave(plan);
+            }
+            false => work::install(&plan, self.inputs.clone()),
+        }
         self.show();
         self.focus();
     }
@@ -651,7 +838,7 @@ impl App {
             "" => choices.user.clone(),
             name => format!("{name} ({})", choices.user),
         };
-        vec![
+        let mut all = vec![
             (
                 tr!("Language"),
                 places::language_of(&choices.language).name.to_owned(),
@@ -665,10 +852,17 @@ impl App {
                 zone.map_or(&choices.zone, |z| &z.name).clone(),
             ),
             (tr!("Disk"), disk),
+            (tr!("File system"), choices.files.name().to_owned()),
             (tr!("Encryption"), encryption.to_owned()),
             (tr!("Account"), account),
             (tr!("Computer name"), choices.computer.clone()),
-        ]
+        ];
+        if self.has_devices() {
+            let account = devices::account(&self.pages);
+            let account = account.unwrap_or_else(|| tr!("Not set up").to_owned());
+            all.push((tr!("Devices"), account));
+        }
+        all
     }
 
     fn items(&self) -> Vec<byo_kit::page::Part> {
@@ -713,10 +907,17 @@ pub fn run(io: Io, _: Vec<String>) -> i32 {
         // Nobody is there any more, but what goes on has to end.
         byo::pipes::exit(0);
     });
-    while let Ok(input) = inputs.recv() {
-        if !app.handle(input) {
+    loop {
+        let input = inputs.recv_timeout(app.wait());
+        let goes_on = match input {
+            Ok(input) => app.handle(input),
+            Err(RecvTimeoutError::Timeout) => true,
+            Err(RecvTimeoutError::Disconnected) => false,
+        };
+        if !goes_on {
             break;
         }
+        app.tick();
     }
     0
 }
@@ -728,10 +929,14 @@ mod tests {
 
     #[test]
     fn steps_have_an_order() {
-        assert_eq!(Step::Welcome.by(1), Step::Keyboard);
-        assert_eq!(Step::Welcome.by(-1), Step::Welcome);
-        assert_eq!(Step::Summary.by(1), Step::Summary);
-        assert_eq!(Step::Account.by(-1), Step::Disk);
+        assert_eq!(Step::Welcome.by(1, true), Step::Keyboard);
+        assert_eq!(Step::Welcome.by(-1, true), Step::Welcome);
+        assert_eq!(Step::Summary.by(1, true), Step::Summary);
+        assert_eq!(Step::Account.by(-1, true), Step::Disk);
+        // Without the service for it, that one isn't there.
+        assert_eq!(Step::Account.by(1, true), Step::Devices);
+        assert_eq!(Step::Account.by(1, false), Step::Summary);
+        assert_eq!(Step::Summary.by(-1, false), Step::Account);
     }
 
     #[test]
@@ -827,5 +1032,48 @@ mod tests {
             ("", "Ana Silva")
         );
         assert_eq!(plan.time_zone, "Europe/Lisbon");
+    }
+
+    #[test]
+    fn all_pages_can_be_drawn() {
+        let (out, take) = byo_kit::out::test_out();
+        let (sender, _inputs) = mpsc::channel();
+        let mut app = App::new(out, sender);
+        let steps = Step::ASKED.map(|(step, _)| step);
+        // What is in two places stops this.
+        for step in steps
+            .into_iter()
+            .chain([Step::Work, Step::Done, Step::Failed])
+        {
+            app.step = step;
+            app.show();
+        }
+        app.step = Step::Work;
+        app.show();
+        drop(take());
+        app.press("later");
+        app.update();
+        assert!(take().contains("words-title"));
+        // Without the service, there is no step for devices.
+        assert_eq!(app.steps().0.len(), 6);
+    }
+
+    #[test]
+    fn a_page_that_is_drawn_again_keeps_its_list() {
+        // Only where there is a list of layouts
+        if layouts::all().is_empty() {
+            return;
+        }
+        let (out, take) = byo_kit::out::test_out();
+        let (sender, _inputs) = mpsc::channel();
+        let mut app = App::new(out, sender);
+        app.go(Step::Keyboard);
+        app.event("range", "list", &[val("first", "0"), val("last", "9")]);
+        drop(take());
+        // As when the language changes. The list still has its size, so it doesn't ask again.
+        app.show();
+        assert!(take().contains("+list-item item-9"));
+        app.go(Step::Zone);
+        assert!(!take().contains("+list-item"));
     }
 }

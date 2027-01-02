@@ -1,0 +1,255 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Шинэ скан"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Хавтас скан хийх…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Дахин скан хийх"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Скан хийхийг зогсоох"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Сонгосон хавтсыг дахин скан хийх"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Замыг хуулах"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Жагсаалт ба зураглал"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Зөвхөн зураглал"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Зөвхөн жагсаалт"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Эцэг хавтсыг сонгох"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Хажуугийн самбарыг харуулах/нуух"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Эзлэх хувь"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Дискийн ашиглалт"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Төрөл"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Файлуудын зураглал"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Харагдац"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Боть"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Боть олдсонгүй"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Хавтас"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Үндсэн хавтас"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Скан хийх"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Өөр хавтас"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{total} зайнаас {free} сул"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "“{name}” гэснийг скан хийж байна"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "“{name}” гэснийг уншиж чадсангүй."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Зарим хавтсыг уншиж чадаагүй тул хэмжээ нь дутуу байна."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Скан хийхийг зогсоосон тул хэмжээ нь бүрэн бус байна."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Унших боломжгүй"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Өөр боть"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Өөр газарт тооцсон"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "Үүлэн санд"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Скан хийгээгүй"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "Холбоос"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Жижиг файлууд: {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Хогийн саванд хийснийг буцаах"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Дахин хогийн саванд хийх"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "“{name}” гэснийг сэргээж чадсангүй"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "“{name}” гэснийг хогийн саванд хийж чадсангүй"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Аудио"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Архив ба дискийн имиж"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Аппууд"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Эх код"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Өгөгдөл"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” гэснийг нээх боломжгүй"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Нэрэнд нь дэмжигддэггүй тэмдэгт байна."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Хавтас сонгох"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "“{name}” гэснийг хогийн саванд хийлээ. Зайг нь чөлөөлөхийн тулд хогийн савыг хоослоно уу."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Энэ төрлийн файлыг нээх апп алга."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Зүйлийг нээж чадсангүй"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Хэмжээ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Диск дээрх хэмжээ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Файлын хэмжээ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Бусад ботийг оруулах"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Дараагийн скан хийхэд хэрэгжинэ"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Дотоод диск"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файл"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

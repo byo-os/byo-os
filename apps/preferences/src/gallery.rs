@@ -18,11 +18,12 @@ use byo_scenes::walls;
 
 use crate::parts::ring;
 
-/// How wide tiles can be. As many are next to each other as there is space for, and they share what is left.
-pub const TILE: &str = "flex-1 min-w-[132px] max-w-[200px]";
+/// How wide tiles are at least. As many are next to each other as there is space for, and they share what is left. If text goes down,
+/// they are below each other, and the pictures aren't turned, so each only needs the height of one.
+pub const TILE: &str = "flex-1 min-w-[144px] max-w-[200px] vertical-ui:min-w-[90px]";
 
-/// How large a picture is in its tile, and with how many pixels
-const SIZE: &str = "w-full h-[90px]";
+/// How large a picture is in its tile, always with the shape of a screen, and with how many pixels
+pub const SIZE: &str = "w-[144px] h-[90px]";
 const PIXELS: (u32, u32) = (316, 198);
 
 /// What one sees of a screen saver is how it is after a while.
@@ -30,7 +31,7 @@ const LATER: usize = 130;
 const STEP: f32 = 0.07;
 
 /// More don't fit next to each other.
-const MOST_IN_ROW: usize = 7;
+const MOST_IN_ROW: usize = 12;
 
 /// How often new ones are shown while there are more to come
 const EVERY: Duration = Duration::from_millis(300);
@@ -66,7 +67,7 @@ fn saver(id: &str) -> Option<Picture> {
     let ask = savers::Ask::new(PIXELS, 11);
     let (mut saver, mut sheet) = (about.make(&ask), Sheet::new(PIXELS.0, PIXELS.1));
     let now = jiff::Zoned::now();
-    let of = |format| byo_kit::formats::time(&now, format);
+    let of = |format| byo_kit::formats::drawn_time(&now, format);
     let mut now = Now {
         time: 0.0,
         step: 0.0,
@@ -174,7 +175,8 @@ impl Gallery {
     /// Only the picture. `class` says how large it is.
     pub fn picture(&self, id: &str, of: &Of, class: &str, is_chosen: bool, page: &mut Page) {
         let class = format!(
-            "shrink-0 {} overflow-clip pointer-events-none flex {class}",
+            // It has the same shape wherever text goes.
+            "flow-horizontal shrink-0 {} overflow-clip pointer-events-none flex {class}",
             ring(is_chosen)
         );
         page.view(id, &class, |page| {
@@ -214,7 +216,7 @@ pub fn name(id: &str, label: &str, is_chosen: bool, page: &mut Page) {
     } else {
         "text-fg-muted"
     };
-    let class = format!("text-xs {color} truncate max-w-full");
+    let class = format!("text-xs {color} text-center break-words max-w-full");
     page.text(&format!("{id}-label"), label, &class);
 }
 

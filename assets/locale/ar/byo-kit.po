@@ -410,6 +410,14 @@ msgstr "المحفوظات"
 msgid "Other Devices"
 msgstr "الأجهزة الأخرى"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "المنغولية (السيريلية)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "المنغولية (الكتابة التقليدية)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -454,6 +462,14 @@ msgstr "تعذر الاتصال بالجهاز \"{name}\"."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "لا يسمح الجهاز \"{name}\" بالوصول عن بُعد."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "الإصدار {version}، مبني على {base}"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "مبني على {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

@@ -1,0 +1,1103 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠨᠡᠷ᠎ᠡ᠂ ᠬᠠᠶᠢᠭ ᠪᠠ ᠴᠤᠪᠤᠷᠢᠯ᠎ᠤᠨ ᠨᠣᠮᠧᠷ᠎ᠲᠠᠢ ᠨᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "ᠬᠡᠰᠡᠭ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠬᠡᠰᠡᠭ"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠬᠡᠰᠡᠭ"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+msgstr[1] "{count} ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "ᠬᠡᠰᠡᠭ"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "ᠮᠡᠳᠡᠭᠡ ᠴᠤᠭᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠮᠡᠳᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "ᠬᠠᠪᠰᠤᠷᠬᠤ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "ᠭᠠᠷ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "ᠬᠠᠪᠲᠠᠭᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "ᠨᠢᠭᠡᠨ ᠪᠡᠶ᠎ᠡ᠎ᠲᠦ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "ᠭᠠᠭᠴᠠ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠲᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "ᠬᠡᠪ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "ᠡᠬᠡ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "ᠴᠤᠪᠤᠷᠢᠯ᠎ᠤᠨ ᠨᠣᠮᠧᠷ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠦᠨ ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "ᠴᠥᠮ᠎ᠡ"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "ᠴᠤᠪᠤᠷᠢᠯ {family} / ᠵᠠᠭᠪᠤᠷ {model} / stepping {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "ᠦᠢᠯᠡᠳᠪᠦᠷᠢᠯᠡᠭᠴᠢ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "ᠪᠦᠲᠦᠴᠡ"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "ᠴᠥᠮ᠎ᠡ"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠳᠡᠭᠡᠳᠦ ᠳᠠᠪᠲᠠᠮᠵᠢ"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠳᠣᠣᠷ᠎ᠠ ᠳᠠᠪᠲᠠᠮᠵᠢ"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "ᠳᠠᠪᠲᠠᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠯᠲᠠ"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "ᠴᠢᠳᠠᠮᠵᠢ"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "ᠳᠡᠮᠵᠢᠬᠦ"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} ᠵᠠᠷᠯᠢᠭ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "ᠨᠠᠮᠬᠠᠳᠬᠠᠯ ᠹᠠᠢᠯ"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "ᠪᠢᠴᠢᠭᠳᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "ᠬᠠᠮᠲᠤᠪᠠᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠤᠨ ᠺᠠᠷᠲ {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠨᠣᠮᠧᠷ"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠬᠡᠪᠯᠡᠯ"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} ᠢᠨᠴ ({width} × {height} cm)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "ᠤᠭ ᠢᠯᠭᠠᠮᠵᠢ"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "ᠦᠢᠯᠡᠳᠪᠦᠷᠢᠯᠡᠭᠰᠡᠨ"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠭᠠᠵᠠᠷ"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠤᠨ ᠺᠠᠷᠲ"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "ᠭᠡᠷᠡᠯ᠎ᠦᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "ᠰᠠᠯᠭᠠᠵᠤ ᠪᠣᠯᠬᠤ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "ᠭᠦᠭᠦᠷᠭᠡ"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN ᠡᠰᠡᠪᠡᠯ ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "ᠬᠠᠶᠢᠭ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "ᠵᠠᠮ ᠴᠢᠭᠯᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "ᠳᠣᠬᠢᠶ᠎ᠠ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MAC ᠬᠠᠶᠢᠭ"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNS ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr ""
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠵᠠᠭᠠᠭ ᠭᠠᠳᠠᠷᠭᠤ"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "ᠴᠢᠫ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "ᠴᠠᠳᠠᠯ"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "USB᠎ᠶᠢᠨ ᠬᠡᠪᠯᠡᠯ"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "ᠺᠠᠷᠲ᠎ᠤᠨ ᠦᠢᠯᠡᠳᠪᠦᠷᠢᠯᠡᠭᠴᠢ"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠭᠦᠰᠭᠡᠭᠴᠢ ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "ᠵᠠᠯᠭᠠᠭᠰᠠᠨ᠂ ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "ᠴᠡᠨᠡᠭ᠎ᠢᠶᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "ᠳᠦᠭᠦᠷᠡᠩ"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ ({name})"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "ᠴᠡᠨᠡᠭ᠎ᠦᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠪᠠᠢᠳᠠᠯ"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "ᠪᠦᠷᠢᠨ ᠴᠡᠨᠡᠭᠯᠡᠭᠰᠡᠨ ᠪᠠᠭᠲᠠᠭᠠᠮᠵᠢ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠭᠰᠡᠨ ᠤᠳᠠᠭ᠎ᠠ"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr ""
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "ᠲᠧᠺᠨᠢᠺ"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "ᠮᠢᠨᠦ᠋ᠲ᠎ᠲᠦ {count} ᠡᠷᠭᠢᠯᠲᠡ"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "ᠴᠠᠳᠠᠯ {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠭᠦᠢᠳᠡᠯ {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "ᠴᠥᠮ᠎ᠡ᠎ᠶᠢᠨ ᠬᠡᠪᠯᠡᠯ"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "ᠪᠠᠭᠯᠠᠭ᠎ᠠ"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "ᠳ᠋ᠢᠰᠺ ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "ᠡᠬᠡ ᠬᠠᠪᠲᠠᠰᠤ ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+msgstr[1] "{count} byte"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "ᠳᠤᠮᠳᠠᠵᠢ ᠠᠴᠢᠶᠠᠯᠠᠯ (1᠂ 5᠂ 15 ᠮᠢᠨᠦ᠋ᠲ)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "ᠴᠥᠮ᠎ᠡ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "ᠴᠥᠮ᠎ᠡ {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ swap"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "ᠰᠠᠯᠭᠠᠵᠤ ᠪᠣᠯᠬᠤ᠂ ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠬᠤ"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "ᠰᠠᠯᠭᠠᠵᠤ ᠪᠣᠯᠬᠤ"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠬᠤ"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "ᠹᠣᠷᠮᠠᠲ᠋"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "ᠡᠯᠭᠦᠬᠦ ᠴᠡᠭ"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "ᠬᠡᠪ ᠵᠠᠭᠪᠤᠷ᠎ᠤᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "ᠬᠡᠪ ᠵᠠᠭᠪᠤᠷ᠎ᠤᠨ ᠨᠣᠮᠧᠷ"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ᠎ᠤᠨ UUID"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "ᠥᠨᠳᠥᠷ ᠴᠢᠳᠠᠮᠵᠢ"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "ᠡᠨᠧᠷᠭᠢ ᠠᠷᠪᠢᠯᠠᠬᠤ"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "ᠲᠦᠪᠰᠢᠨ {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "ᠳᠠᠪᠲᠠᠮᠵᠢ"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "{name} ᠴᠥᠮ᠎ᠡ"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 ᠵᠠᠷᠯᠢᠭ"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠤᠨ ᠺᠠᠷᠲ"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ᠂ ᠭᠣᠣᠯ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "ᠢᠯᠭᠠᠮᠵᠢ"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "ᠭᠠᠳᠠᠭᠠᠳᠤ"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "ᠰᠤᠪᠠᠭ"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "ᠳᠣᠬᠢᠶ᠎ᠠ ᠪᠠ ᠱᠤᠤᠭᠢᠶᠠᠨ"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "ᠯᠠᠨᠶᠠ᠎ᠶᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "ᠴᠢᠫ"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "ᠵᠡᠭᠦᠨ {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "ᠬᠠᠢᠷᠴᠠᠭ {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "ᠭᠠᠷᠭᠠᠯᠲᠠ ᠪᠠ ᠣᠷᠣᠭᠤᠯᠲᠠ"
+
+#. For sound, such as loudspeakers
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "ᠭᠠᠷᠭᠠᠯᠲᠠ"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "ᠣᠷᠣᠭᠤᠯᠲᠠ"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "ᠠᠶᠠᠳᠠᠯ᠎ᠢᠶᠠᠷ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠵᠦᠢᠯ"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "ᠭᠠᠷᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠰᠤᠪᠠᠭ"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "ᠣᠷᠣᠭᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠰᠤᠪᠠᠭ"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr ""
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr ""
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠤᠷᠳᠤ"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠥᠷᠭᠡᠨ"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ ᠡᠰᠡᠪᠡᠯ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "ᠬᠤᠷᠤᠭᠤ ᠡᠰᠡᠪᠡᠯ ᠪᠢᠷ"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "ᠪᠠᠢᠳᠠᠯ"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠭᠦᠰᠭᠡᠭᠴᠢ"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠪᠦᠷᠢᠨ ᠪᠦᠲᠦᠨ ᠪᠠᠢᠳᠠᠯ᠎ᠤᠨ ᠬᠠᠮᠠᠭᠠᠯᠠᠯᠲᠠ (SIP)"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state} ({time} ᠦᠯᠡᠳᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ)"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠴᠤᠭᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "ᠶᠡᠷᠦᠩᠬᠡᠢ ᠪᠠᠢᠳᠠᠯ"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "ᠯᠠᠨᠶᠠ"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "ᠮᠡᠳᠡᠷᠡᠭᠦᠷ"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} / {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ᠡᠳᠦᠷ"
+msgstr[1] "{count} ᠡᠳᠦᠷ"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ᠴᠠᠭ"
+msgstr[1] "{count} ᠴᠠᠭ"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} ᠮᠢᠨᠦ᠋ᠲ"
+msgstr[1] "{count} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "ᠨᠢᠭᠡ ᠮᠢᠨᠦ᠋ᠲ᠎ᠡᠴᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ᠂ {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "ᠬᠡᠪᠯᠡᠯ {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠬᠤ)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠭᠰᠠᠨ"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Wi-Fi ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Ethernet ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "VPN ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "{name} ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "ᠳᠣᠬᠢᠶ᠎ᠠ᠎ᠶᠢᠨ ᠬᠦᠴᠦ"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "ᠣᠳᠣᠬᠠᠨ᠎ᠤ ᠪᠠᠢᠳᠠᠯ"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "ᠳᠦᠭᠦᠷᠲᠡᠯ᠎ᠡ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠴᠠᠭ"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠴᠠᠭ"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠠᠷᠪᠢᠯᠠᠬᠤ"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "ᠲᠡᠩᠴᠡᠭᠦᠷᠲᠡᠢ"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "ᠥᠨᠳᠥᠷ ᠴᠢᠳᠠᠮᠵᠢ"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ᠎ᠤ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"

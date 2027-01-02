@@ -917,6 +917,8 @@ fn all_pages() {
          !change 1 set-desktop-wallpaper value='/a.png' !change 2 set-desktop-fit value=contain",
     );
     t.send("!change 3 set-appearance-app-icon-shape value=circle");
+    // Only a language that isn't complete has missing texts.
+    t.send("!change 4 set-region-language value=mn-Mong");
     t.send(ACCOUNT);
     t.send("+locker lock:screen ways=\"pin=none\\npattern=none\\nfingerprint=none\\nkey=none\\nface=none\" keys=\"\"");
     for &(page, row, label, _) in &pages::SETTINGS {
@@ -1838,6 +1840,16 @@ fn the_system() {
     );
     has(&out, ".set set-region-language value=ja");
     has(&out, ".set set-region-numbers value=\"1.234,5\"");
+    assert!(!out.contains("missing-texts"), "{out}");
+
+    // One that isn't complete takes the rest from another one.
+    let out = t.send("!change 6 opt-region-language value=mn-Mong");
+    has(&out, "+select missing-texts");
+    has(&out, "mn-Mong ja=日本語");
+    let out = t.send("!change 7 missing-texts value=\"mn-Mong ja\"");
+    has(&out, ".set set-region-language value=\"mn-Mong ja\"");
+    let out = t.send("!change 8 opt-region-language value=ja");
+    has(&out, "-select missing-texts");
 
     has(&t.send("!activate 2 to-printers"), "No printers found");
     let out = t.send(

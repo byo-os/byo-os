@@ -374,6 +374,14 @@ msgstr "История"
 msgid "Other Devices"
 msgstr "Другие устройства"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Монгольский (кириллица)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Монгольский (старомонгольское письмо)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
@@ -418,6 +426,14 @@ msgstr "Не удалось подключиться к «{name}»."
 #: libs/kit/src/linked.rs
 msgid "“{name}” doesn’t allow remote access."
 msgstr "Устройство «{name}» не разрешает удалённый доступ."
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "Версия {version}, на основе {base}"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "На основе {base}"
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"

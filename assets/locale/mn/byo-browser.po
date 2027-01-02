@@ -1,0 +1,422 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Хөтөч"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "{site} сайтад зориулж хадгалсан нууц үг алга"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Эхлээд хэрэглэгчийн нэр эсвэл нууц үгийн талбарыг сонгоно уу"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Вебсайт нээх"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "{engine} ашиглан хайх"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "Хөтчийн хөдөлгүүр хэд хэдэн удаа гэнэт зогслоо."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Веб хуудас ба зураг"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "“{name}” апп болж суулаа"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Хасах бол аппыг нээгээд дараахыг сонгоно уу: Файл > Аппыг хасах…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "Аппыг суулгаж чадсангүй: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "Нууц үгийн үйлчилгээг ашиглах боломжгүй байна"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Шинэ нууцлалтай цонх"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Хаяг нээх…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Файл нээх…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Хаасан табыг дахин нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Апп болгон суулгах…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Хэв маягийг тааруулж буулгах"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Нууц үг бөглөх…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Хуудсыг дахин ачаалах"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Хүчээр дахин ачаалах"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Ачаалахыг зогсоох"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Табыг хажуугийн самбарт харуулах"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Табын дууг хаах"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Хуудасны эх кодыг харуулах"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Түүх"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Бүх түүхийг харуулах"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Өмнөх удаагийн табуудыг дахин нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Түүхийг арилгах"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Хавчуурга"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Энэ хуудсыг хавчуургад нэмэх"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Өмнөх табыг харуулах"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Дараагийн табыг харуулах"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Бүх табыг харуулах"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Табыг бэхлэх"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Буцах ба урагшлах"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Хавчуургыг хасах"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Хавчуургад нэмэх"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Нууцлалтай: хайх эсвэл хаяг оруулах"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Хайх эсвэл хаяг оруулах"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Хуудаснаас хайх"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "Олдсонгүй"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "Хуудсыг харуулах боломжгүй"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Нууцлалтай"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "Түүх, күүкиг хадгалахгүй. Гэхдээ вебсайт, ажил олгогч, интернэтийн үйлчилгээ үзүүлэгч таны үзсэн зүйлийг харах боломжтой хэвээр."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Хавчуурга болон байнга зочилдог вебсайтууд энд харагдана"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Хавчуурга"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Байнга зочилдог"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Өмнөх удаагийн табыг дахин нээх"
+msgstr[1] "Өмнөх удаагийн {count} табыг дахин нээх"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "Түүх"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "Түүх олдсонгүй"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Апп болгон суулгах"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "{site} сайтыг шалгаж байна…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Энэ аппыг аль хэдийн суулгасан байна. Нэр, дүрс болон бусад мэдээллийг нь шинэчилнэ."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "Апп өөрийн цонх, дүрстэй болно."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Энэ вебсайтыг апп болгож бүтээгээгүй ч өөрийн цонх, дүрстэй болгож болно."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Апп хөтөчтэй өгөгдөл хуваалцдаггүй тул дахин нэвтрэх шаардлагатай байж магадгүй."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Холбоосыг шинэ табд нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Холбоосыг шинэ цонхонд нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Холбоосыг нууцлалтай цонхонд нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Холбоосыг хуулах"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Холбоосыг өөр нэрээр хадгалах…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Зургийг шинэ табд нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Зургийг өөр нэрээр хадгалах…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Зургийг хуулах"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Дууг нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Давтахыг зогсоох"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Давтах"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Удирдлагыг нуух"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Удирдлагыг харуулах"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Шинэ табд нээх"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "“{words}” гэж вебээс хайх"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Сонгосныг толь бичгээс хайх"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Чангаар уншиж эхлэх"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Чангаар уншихыг зогсоох"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Яриагаар бичиж эхлэх"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Шинэ таб"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Өмнөх удаагийн табууд"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Нүүр хуудас"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Ажлын талбартай тааруулах"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "Стандарт"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Хуудсыг хөдөлгөх"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Сум харуулах"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "Эхлэх үед нээх"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Табыг хажуугийн самбарт харуулах"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Шудран буцах эсвэл урагшлах"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "Таталтыг хадгалах газар"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "Татсан файлуудын хавтас"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Хайлт"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Хайлтын систем"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Хайлтын санал харуулах"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Бичсэн зүйлийг хайлтын систем рүү илгээнэ"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Вебсайт"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Гарч ирэх цонхыг блоклох"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "JavaScript-ийг идэвхжүүлэх"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Олон вебсайт үүнгүйгээр ажилладаггүй"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Товч ба текстийн талбар"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Нууцлалтай цонхноос бусад үед вебсайтад загварыг тань таних боломж олгоно"

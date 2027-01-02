@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "ᠲᠠᠯᠪᠢᠭᠤᠷ"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "ᠲᠠᠯᠪᠢᠭᠤᠷ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "ᠶᠠᠭᠤᠮ᠎ᠠ᠎ᠶᠢ ᠡᠨᠳᠡ ᠲᠠᠯᠪᠢᠭᠠᠷᠠᠢ"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠴᠢᠷᠬᠦ"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#. Something on the shelf, if nobody knows what kind of thing it is
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "ᠶᠠᠭᠤᠮ᠎ᠠ"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ"
+msgstr[1] "{count} ᠵᠦᠢᠯ"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠹᠠᠢᠯ"

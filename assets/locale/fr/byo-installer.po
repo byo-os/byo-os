@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "Saisissez un mot de passe"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "Impossible d’emporter cet élément dans le nouveau système"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "Le disque n’est plus connecté"
 
@@ -91,6 +95,40 @@ msgstr "« {name} » a changé depuis que vous l’avez choisi. Rien n’y a �
 msgid "There is no longer enough free space on the disk"
 msgstr "L’espace libre sur le disque n’est plus suffisant"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "Configuré"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "Personne"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "Compte local"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "Autres appareils"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "Ajouter un appareil…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "Famille"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "Ajouter un membre de la famille…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "Ce compte est repris dans le système installé. Vous pouvez le modifier à tout moment dans Réglages."
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "Installer {system}"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "Bienvenue dans {system}"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "Fuseau horaire"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "Votre compte"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "Vos appareils"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "Redémarrez l’ordinateur pour l’utiliser. Retirez le disque ou la cl
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "Vous pouvez aussi continuer à essayer le système. Vos modifications seront perdues au redémarrage."
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "Vous pouvez essayer {system} sans rien modifier sur cet ordinateur, ou l’installer sur un disque. Tout ce que vous faites pendant l’essai est perdu au redémarrage."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "Personne ne peut lire les fichiers sans le mot de passe, même si le disque est déplacé dans un autre ordinateur."
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "Sécurité"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "Chiffrer le disque"
 
@@ -234,6 +271,15 @@ msgstr "Vous le saisissez à chaque démarrage de l’ordinateur. Si vous l’ou
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "Répéter le mot de passe"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs détecte les fichiers endommagés et permet les instantanés. ext4 est plus simple et existe depuis plus longtemps."
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "Système de fichiers"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "Rien n’a encore été modifié sur le disque."
 msgid "Starting"
 msgstr "Démarrage"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "À votre goût"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "Choisissez un thème, des couleurs, des icônes et un fond d’écran dans Réglages. Les fenêtres peuvent aller dans un Dock ou une barre des tâches."
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "Des apps pour tous les jours"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "Mail, calendriers, photos, plans, notes et bien d’autres sont déjà installés."
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "Vos appareils travaillent ensemble"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "Copiez sur un appareil et collez sur un autre, envoyez des fichiers et partagez des dossiers avec votre famille et vos amis."
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "Privé dès le départ"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "Rien n’est envoyé à un service en ligne sans votre accord. Les autres apps demandent avant d’utiliser vos calendriers, vos contacts ou votre écran."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "Gardez vos fichiers en sécurité"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "Sauvegardes copie vos fichiers sur un disque, dans un dossier ou sur un autre appareil, et les montre tels qu’ils étaient avant."
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "Les autres apps s’intègrent"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "Les apps conçues pour GNOME et KDE ont les mêmes couleurs et commandes que le reste du bureau."
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "En savoir plus"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "Le menu Aide de chaque app explique ce qu’elle peut faire. Aide contient aussi les pages de manuel de toutes les commandes."
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "Essayez d’abord"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "Tout fonctionne à partir du disque ou de la clé USB. Les modifications que vous apportez sont perdues au redémarrage."
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "Installer {system} sur un disque"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "Utilisez un disque entier, ou seulement son espace libre à côté d’un autre système. Rien n’est modifié avant votre accord à la fin."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "Continuez à travailler pendant ce temps"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "Quelques questions, puis le système est copié pendant que vous utilisez d’autres apps."
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "Étape {step, number} sur {count, number}"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "Impossible de démarrer le programme d’installation : {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "L’installation s’est arrêtée de manière inattendue."
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "Bienvenue"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "Résumé"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "Les mots de passe ne correspondent pas"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "Installation"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "Rien n’a été installé, car votre compte d’appareils n’a pas pu être préparé pour cela."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "Effacer « {name} » et installer {system} ?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Tous les fichiers et systèmes de ce disque seront supprimés. Cette action est irréversible."
+msgid "You can’t undo this action."
+msgstr "Cette action est irréversible."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "Compte"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "Non configuré"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Démarrez l’ordinateur à partir d’un disque ou d’une clé USB pour installer le système."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Tous les fichiers et systèmes de ce disque seront supprimés. Cette action est irréversible."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "Vous pouvez essayer {system} sans rien modifier sur cet ordinateur, ou l’installer sur un disque. Tout ce que vous faites pendant l’essai est perdu au redémarrage."
+
+#~ msgid "Security"
+#~ msgstr "Sécurité"

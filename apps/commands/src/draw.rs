@@ -10,7 +10,11 @@ pub fn frame(page: &mut Page) {
     let props = [
         // In front of panels, but not of menus and input methods
         val("order", "800000"),
-        val("class", "absolute inset-0 flex-col items-center pt-24"),
+        // From top to bottom, it is at the left, with one row next to the other.
+        val(
+            "class",
+            "flow-auto absolute inset-0 flex-col items-center pt-24",
+        ),
         val("events", "pointerdown, keydown"),
         // What had the focus has it again afterwards.
         flag("focus-over"),
