@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "ᠵᠠᠢ"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
 
@@ -18,6 +30,103 @@ msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭ�
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "ᠵᠡᠭᠦᠨ ᠰᠤᠮᠤ"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠰᠤᠮᠤ"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ ᠰᠤᠮᠤ"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "ᠳᠣᠷᠣᠭᠰᠢ ᠰᠤᠮᠤ"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "ᠲᠣᠭ᠎ᠠ"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "ᠲᠡᠮᠳᠡᠭ"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠬᠦ"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

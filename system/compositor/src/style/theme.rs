@@ -814,6 +814,8 @@ pub struct AppearanceProps {
     pub overscroll: Option<String>,
     /// With `labels`, what is in toolbars has its name below it.
     pub toolbar_look: Option<String>,
+    /// What someone can't look at, such as `spiders clowns`, see `access/phobias.rs`
+    pub phobias: Option<String>,
     /// What the main screen is on, such as `phone`, or nothing if it is a desktop
     pub device: Option<String>,
 }

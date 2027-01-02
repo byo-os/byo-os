@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "เว้นวรรค"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "แป้นพิมพ์ถัดไป"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "ซ่อนแป้นพิมพ์"
 
@@ -18,6 +30,103 @@ msgstr "แสดงแป้นพิมพ์"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "แป้นพิมพ์บนหน้าจอ"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "คำสั่ง"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "ลบไปข้างหลัง"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "ลบไปข้างหน้า"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "ลูกศรซ้าย"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "ลูกศรขวา"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "ลูกศรขึ้น"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "ลูกศรลง"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "ตัวอักษร"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "ตัวเลข"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "สัญลักษณ์"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "ป้อนตามคำบอก"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "เครื่องมือการเขียน"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "อีโมจิ"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "แทร็คแพด"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

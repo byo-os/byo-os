@@ -299,6 +299,49 @@ fn enlarge(from: &Pixmap, offset: Vec2, ratio: f32, result: &mut Pixmap, to: IRe
     }
 }
 
+/// The same, but colors flow into each other. What is beyond the picture is like its edge.
+pub fn enlarge_smoothly(from: &Pixmap, offset: Vec2, ratio: f32, result: &mut Pixmap, to: IRect) {
+    let light = Light::get();
+    let to = to.intersect(&result.rect());
+    let size = from.size();
+    if to.is_empty() || size.min_element() == 0 {
+        return;
+    }
+    let place = |i: i32, offset: f32, size: u32| {
+        let most = size as f32 - 1.0;
+        let at = (offset + (i as f32 + 0.5) * ratio - 0.5).clamp(0.0, most);
+        let first = at.floor();
+        let next = (first + 1.0).min(most);
+        (first as usize, next as usize, at - first)
+    };
+    let columns: Vec<_> = (to.x0..to.x1).map(|x| place(x, offset.x, size.x)).collect();
+    // A row of the picture is needed for several of the result.
+    let mut rows: [(usize, Vec<Vec4>); 2] = [(usize::MAX, Vec::new()), (usize::MAX, Vec::new())];
+    let wide = |y: usize| -> Vec<Vec4> {
+        let row = from.row(y as u32);
+        let mix = |(a, b, part): &(usize, usize, f32)| {
+            light.decode(row[*a]).lerp(light.decode(row[*b]), *part)
+        };
+        columns.iter().map(mix).collect()
+    };
+    for y in to.y0..to.y1 {
+        let (first, next, part) = place(y, offset.y, size.y);
+        if rows[0].0 != first {
+            rows.swap(0, 1);
+            if rows[0].0 != first {
+                rows[0] = (first, wide(first));
+            }
+        }
+        if rows[1].0 != next {
+            rows[1] = (next, wide(next));
+        }
+        let row = &mut result.row_mut(y as u32)[to.x0 as usize..to.x1 as usize];
+        for (pixel, (a, b)) in row.iter_mut().zip(rows[0].1.iter().zip(&rows[1].1)) {
+            *pixel = light.encode(a.lerp(*b, part));
+        }
+    }
+}
+
 /// Where a place of something is in a blurred picture of it
 pub(crate) fn in_blurred(at: Vec2, size: Vec2, image: &Pixmap) -> Vec2 {
     at / size.max(Vec2::splat(1e-6)) * vec2(image.size().x as f32, image.size().y as f32)
@@ -315,6 +358,22 @@ mod tests {
             image.row_mut(y)[40..88].fill(0xffff_ffff);
         }
         image
+    }
+
+    #[test]
+    fn larger_pictures_have_colors_in_between() {
+        let image = Pixmap::from_pixels(UVec2::new(2, 1), vec![0xff00_0000, 0xffff_ffff]);
+        let mut large = Pixmap::new(UVec2::new(8, 2));
+        let all = large.rect();
+        enlarge_smoothly(&image, Vec2::ZERO, 0.25, &mut large, all);
+        let row = large.row(0);
+        assert_eq!((row[0], row[7]), (0xff00_0000, 0xffff_ffff));
+        assert!(row.windows(2).all(|w| w[0] <= w[1]) && row[3] != row[4]);
+        assert_eq!(row, large.row(1));
+        // A part of it is the same.
+        let mut part = Pixmap::new(large.size());
+        enlarge_smoothly(&image, Vec2::ZERO, 0.25, &mut part, IRect::new(3, 1, 6, 2));
+        assert_eq!(part.row(1)[3..6], large.row(1)[3..6]);
     }
 
     #[test]

@@ -41,6 +41,875 @@ msgstr "Editor Konfigurasi"
 msgid "More"
 msgstr "Lainnya"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "Pembaca layar"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "Membacakan apa yang ada di layar. Nyalakan atau matikan di mana saja dengan ⌘F5."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Kecepatan bicara"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "Kelengkapan ucapan"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "“Tinggi” juga memberi tahu cara menggunakan berbagai hal."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "Rendah"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "Sedang"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "Tinggi"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "Bacakan pemberitahuan"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "Tampilkan bingkai di sekeliling apa yang dibacakan"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Tampilkan takarir"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Apa yang dibacakan dan tombol terpenting. Berguna untuk mencoba cara kerja app dengan pembaca layar."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "Tanda Baca"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "Tidak Ada"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "Sebagian"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "Semua"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "Bacakan yang Berulang Sekali Saja"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "Bacakan Semua"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "Jangan Bacakan"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "Sederhanakan teks yang tidak biasa"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "Membacakan huruf hias, seperti di kiriman media sosial, sebagai huruf biasa, dan melewati hiasan."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "Persingkat teks panjang"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "Setelah 300 Karakter"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "Setelah 1.000 Karakter"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "Setelah 4.000 Karakter"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "Saat mengetik, bacakan"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "Karakter"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "Kata"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "Karakter dan Kata"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "Tidak Ada"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Navigasi"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "Tombol pembaca layar"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "Tahan tombol ini untuk perintah, seperti tombol panah untuk berpindah."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock atau Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control dan Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "Telusuri"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "Dengan grup, Anda masuk ke daftar atau bar alat untuk menjangkau isinya."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "Semua Item"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "Grup"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "Navigasi satu huruf"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "Di situs web, tekan H untuk judul, K untuk tautan, B untuk tombol, dan seterusnya."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "Gerakan sentuh"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "Seret untuk mendengar apa yang ada di bawah jari Anda, gesek untuk berpindah, dan ketuk dua kali untuk memilih."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Bacakan aplikasi Wayland dan X11"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "Nyalakan atau matikan di mana saja dengan ⌥⌘8, dan ubah dengan ⌥⌘= dan ⌥⌘-."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "Gaya zoom"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "Lensa Pembesar"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "Tetap di bawah"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "Pembesaran"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "Filter zoom"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "Tidak Ada"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "Skala Abu-Abu"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "Dibalik"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "Skala Abu-Abu Dibalik"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "Balik Cerdas"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "Ikuti fokus papan ketik"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "Menampilkan tempat Anda mengetik."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "Haluskan gambar"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "Saat Diarahkan"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "Teks Saat Diarahkan"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "Menampilkan versi besar teks di bawah penunjuk."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "Teks Saat Mengetik"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "Menampilkan versi besar dari apa yang Anda ketik."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "Warna Saat Diarahkan"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "Menampilkan nama warna di bawah penunjuk."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "Ukuran teks saat diarahkan"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "Balikkan warna"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "“Cerdas” membiarkan gambar, video, dan ikon apa adanya."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "Cerdas"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "Klasik"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "Titik putih"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "Membuat warna terang kurang intens."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "Filter Warna"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "Filter"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "Merah/Hijau (Protanopia)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "Hijau/Merah (Deuteranopia)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "Biru/Kuning (Tritanopia)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "Rona Warna"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "Intensitas"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "Warna rona"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "Merah"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "Oranye"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "Kuning"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "Hijau"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "Biru"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "Ungu"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "Tombol Lekat"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "Tekan tombol pengubah satu per satu alih-alih menahannya. Tekan dua kali untuk menguncinya."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "Tombol Lambat"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "Tombol harus ditahan sebentar sebelum diketik."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "Singkat"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "Sedang"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "Lama"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "Tombol Pantul"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "Mengabaikan tombol yang langsung ditekan lagi."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "Pengulangan Tombol"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "Ulangi tombol saat ditahan"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "Jeda hingga pengulangan"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "Sangat Lama"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "Tombol Mouse"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "Gerakkan penunjuk dengan papan angka. 5 untuk klik."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "Kecepatan Tombol Mouse"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "Klik"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "Interval klik dua kali"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "Jarak waktu maksimum di antara dua klik"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "Abaikan gerakan kecil saat mengeklik"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "Penunjuk Stabil"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "Kurangi getaran"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "Meratakan gerakan mouse."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "Tetap diam setelah klik"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "Kontrol Diam"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "Mengeklik saat penunjuk diam di satu tempat."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "Durasi diam"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "Toleransi gerakan"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "Tampilkan panel"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "Untuk klik kanan, klik dua kali, dan menyeret"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "Pelacakan Kepala dan Mata"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "Menggunakan kamera Anda. Gambar tidak pernah meninggalkan komputer ini dan tidak disimpan."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "Gerakkan penunjuk dengan"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "Kepala"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "Mata (Eksperimental)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "Kecepatan penunjuk kepala"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "Gerakan wajah"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "Tersenyum untuk mengeklik. Miringkan kepala ke kiri untuk klik dua kali, atau ke kanan untuk klik kanan."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Dibuat di komputer ini dengan model untuk dikte, yang mungkin harus diunduh dahulu. Takarir bisa salah, dan dijeda saat Anda mendikte atau menggunakan Kontrol Suara."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Takarir Langsung"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Menampilkan apa yang dikatakan orang di video, panggilan, dan app lain sebagai teks di bagian bawah layar."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "Kontrol Suara"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "Ucapkan apa yang Anda lihat, seperti “Klik Simpan”, atau “Tampilkan nomor”. Ucapkan “Apa yang bisa saya katakan” untuk semua perintah."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "Ketik apa yang bukan perintah"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "Di bidang teks"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "Selalu tampilkan"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "Tidak Ada"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "Nomor Item"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "Nama Item"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "Kontrol Sakelar"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "Gunakan komputer dengan satu atau dua tombol. Setiap item disorot bergiliran hingga Anda memilih salah satu."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "Pilih dengan"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Spasi"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Shift Kanan"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "Item berikutnya dengan"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "Tidak Ada"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "Pemindaian Otomatis"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "Pemindaian otomatis"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "Waktu pemindaian"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "Putaran"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "Satu Hal dalam Satu Waktu"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "Redupkan semuanya kecuali"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "Nyalakan atau matikan di mana saja dengan ⌃⌥⌘F."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "Jendela Aktif"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "Aplikasi Aktif"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "Peredupan"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "Mode Aplikasi Tunggal"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "Hanya aplikasi yang Anda gunakan berikutnya yang dapat digunakan. Tekan ⌃⌥Esc untuk mengakhirinya."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "Isyarat Gerakan Kendaraan"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "Titik di tepi layar bergerak bersama mobil, yang dapat membantu mengurangi mabuk perjalanan. Memerlukan sensor gerakan di perangkat ini."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "Lebih banyak titik"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "Judul"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "Tautan"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "Kontrol"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "Bidang Teks"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "Bagian"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "Teks"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "Tabel"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "Baris"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Kecepatan Bicara"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "Laba-laba"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "Serangga dan cacing"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "Ular"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "Badut"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "Tikus"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "Burung"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "Anjing"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "Hiu dan makhluk laut"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "Darah dan jarum"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "Tengkorak dan hantu"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "Kumpulan lubang"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "Ketinggian"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} md"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} dtk"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} px"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "Jenis item untuk berpindah saat Anda memutar rotor, dalam urutan ini"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "Rotor"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "Menyembunyikan emoji, dan gambar yang diketahui menampilkan hal-hal ini, seperti punggung kartu dan gambar desktop daring. Gambar di situs web dan di file Anda tidak diperiksa."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "Sembunyikan Gambar"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "Tidak ada suara yang diinstal. Dapatkan di Teks yang Diucapkan."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech tidak berjalan, jadi tidak ada yang dapat dibacakan."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "Suara"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "Sama dengan Teks yang Diucapkan"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "Perangkat ini tidak dapat dijangkau. Coba lagi nanti."
@@ -136,10 +1005,6 @@ msgstr "Ulangi Perubahan {setting}"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "Jendela dan tombol"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "Teks"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -573,12 +1438,6 @@ msgstr "Browser web"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "Kalender"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "Gambar"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1106,11 +1965,6 @@ msgstr "Menu"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "Dua Kolom"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "Layar Penuh"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1653,6 +2507,7 @@ msgstr "Hanya teks besar"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "Aksesibilitas"
 
@@ -2715,6 +3570,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "teks ukuran kontras gerakan zoom penunjuk lebih besar papan ketik keyboard dikte"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "Pembaca Layar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws narrator pembaca layar screen reader tunanetra buta bacakan suara rotor braille"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "Zoom dan Teks Saat Diarahkan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "kaca pembesar perbesar lensa lebih besar arahkan hover mengetik warna penglihatan rendah low vision"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "balik cerdas dibalik invert buta warna skala abu-abu grayscale daltonize titik putih rona"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "subtitel takarir tuli gangguan pendengaran transkrip video panggilan ucapan ke teks"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "bicara ucapkan perintah bebas tangan hands free nomor kisi"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "Tombol Lekat dan Tombol Lambat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "tombol pengubah pantul filter sticky keys slow keys mouse keys ulangi mengetik"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "Kontrol Penunjuk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "mouse klik dua kali kecepatan diam dwell kepala wajah mata pelacakan tremor getaran stabil stabilisasi kamera"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "sakelar akses switch pemindaian satu tombol adaptif"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "Gangguan dan Gerakan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "mode fokus aplikasi tunggal akses terpandu kiosk fobia laba-laba badut ular takut sembunyikan gambar emoji mobil mabuk perjalanan"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "Teks yang Diucapkan"
 
@@ -3492,6 +4412,126 @@ msgstr "tema kursor mouse"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws narrator tunanetra buta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "pembaca layar kecepatan suara"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "kaca pembesar perbesar lebih besar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "lebih besar perbesar penunjuk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "lebih besar perbesar teks"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "nama warna buta warna"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "cerdas klasik dibalik negatif invert"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "buta warna protanopia deuteranopia tritanopia skala abu-abu grayscale merah hijau"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "redup kurangi terang intensitas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "tombol pengubah shift control satu tangan sticky keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "tahan jeda tremor slow keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "filter berulang ganda dua kali tremor bounce keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "papan angka numpad penunjuk mouse keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "kecepatan mouse waktu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "tremor stabilisasi halus mouse"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "klik tanpa menekan arahkan bebas tangan hands free dwell"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "kepala wajah mata pelacakan kamera tatapan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "pembaca layar pengembang uji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "bicara ucapkan perintah bebas tangan hands free"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "sakelar akses switch pemindaian"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "mode fokus jendela gangguan adhd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "akses terpandu kiosk anak"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "mabuk perjalanan mobil titik mual"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "fobia takut laba-laba arachnophobia badut ular serangga kecoak darah jarum emoji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "bicara suara pengenalan ucapan ke teks mikrofon mengetik whisper"
 
@@ -3540,11 +4580,6 @@ msgstr "Suara untuk teks yang diucapkan"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "bacakan ucapkan teks ke ucapan"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "Kecepatan bicara"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4343,10 +5378,6 @@ msgstr "Keluar dari aplikasi untuk menerapkan perubahan ini."
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "Keluar dari Aplikasi"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "Navigasi"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6168,10 +7199,6 @@ msgid "Dictation Server"
 msgstr "Server Dikte"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "Kecepatan Bicara"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "Kontrol Ucapan"
 
@@ -6290,6 +7317,11 @@ msgstr "Penyedia"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "Upaya"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "Gambar Tersembunyi"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6513,6 +7545,10 @@ msgstr "Tinggi"
 msgctxt "effort"
 msgid "Max"
 msgstr "Maksimal"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: gambar"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

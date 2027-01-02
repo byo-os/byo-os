@@ -41,6 +41,875 @@ msgstr "कॉन्फ़िग संपादक"
 msgid "More"
 msgstr "अधिक"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "स्क्रीन रीडर"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "स्क्रीन पर जो है उसे पढ़कर सुनाता है। इसे कहीं से भी ⌘F5 से चालू या बंद करें।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "बोलने की गति"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "विवरण का स्तर"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "“ज़्यादा” होने पर यह भी बताता है कि चीज़ों का उपयोग कैसे करें।"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "कम"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "ज़्यादा"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "सूचनाएँ पढ़ें"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "जो पढ़ा जा रहा है उसके चारों ओर फ़्रेम दिखाएँ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "कैप्शन दिखाएँ"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "जो पढ़ा जाता है और सबसे ज़रूरी कुंजियाँ। यह आज़माने के लिए उपयोगी कि कोई ऐप स्क्रीन रीडर के साथ कैसे काम करता है।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "विराम चिह्न"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "कोई नहीं"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "कुछ"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "सभी"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "इमोजी"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "दोहराए गए को एक बार पढ़ें"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "सभी पढ़ें"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "न पढ़ें"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "असामान्य टेक्स्ट को सरल बनाएँ"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "सजावटी अक्षरों को, जैसे सोशल मीडिया पोस्ट में होते हैं, सामान्य अक्षरों की तरह पढ़ता है, और सजावट छोड़ देता है।"
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "लंबे टेक्स्ट को छोटा करें"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "300 वर्णों के बाद"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "1,000 वर्णों के बाद"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "4,000 वर्णों के बाद"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "टाइप करते समय पढ़ें"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "वर्ण"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "शब्द"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "वर्ण और शब्द"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "कुछ नहीं"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "नेविगेशन"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "स्क्रीन रीडर कुंजी"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "कमांड के लिए इसे दबाए रखें, जैसे आगे बढ़ने के लिए तीर कुंजियों के साथ।"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock या Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control और Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "इनसे होकर जाएँ"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "समूह होने पर, किसी सूची या टूलबार की चीज़ों तक पहुँचने के लिए आप उसके अंदर जाते हैं।"
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "सभी आइटम"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "समूह"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "एक अक्षर से नेविगेशन"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "वेबसाइटों पर शीर्षकों के लिए H, लिंक के लिए K, बटन के लिए B वग़ैरह दबाएँ।"
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "स्पर्श जेस्चर"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "उँगली के नीचे क्या है, यह सुनने के लिए ड्रैग करें, आगे बढ़ने के लिए स्वाइप करें, और चुनने के लिए डबल-टैप करें।"
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Wayland और X11 ऐप पढ़ें"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "ज़ूम करें"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "इसे कहीं से भी ⌥⌘8 से चालू या बंद करें, और ⌥⌘= और ⌥⌘- से बदलें।"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "ज़ूम की शैली"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "मैग्निफ़ाइंग लेंस"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "नीचे स्थिर"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "आवर्धन"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "ज़ूम फ़िल्टर"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "कोई नहीं"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "ग्रेस्केल"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "उलटा"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "उलटा ग्रेस्केल"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "स्मार्ट इनवर्ट"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "कीबोर्ड फ़ोकस के साथ चलें"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "दिखाता है कि आप कहाँ टाइप कर रहे हैं।"
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "इमेज स्मूद करें"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "होवर"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "होवर टेक्स्ट"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "पॉइंटर के नीचे के टेक्स्ट को बड़ा करके दिखाता है।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "होवर टाइपिंग"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "आप जो टाइप करते हैं उसे बड़ा करके दिखाता है।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "होवर रंग"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "पॉइंटर के नीचे के रंग का नाम दिखाता है।"
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "होवर टेक्स्ट का आकार"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "रंग उलटें"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "“स्मार्ट” इमेज, वीडियो और आइकन को वैसा ही रहने देता है।"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "स्मार्ट"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "क्लासिक"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "वाइट पॉइंट"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "चमकीले रंगों की तीव्रता कम करता है।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "रंग फ़िल्टर"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "फ़िल्टर"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "लाल/हरा (प्रोटानोपिया)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "हरा/लाल (ड्यूटेरानोपिया)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "नीला/पीला (ट्राइटानोपिया)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "रंग की आभा"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "तीव्रता"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "आभा का रंग"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "लाल"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "नारंगी"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "पीला"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "हरा"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "नीला"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "बैंगनी"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "स्टिकी कुंजियाँ"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "मॉडिफ़ायर कुंजियों को दबाए रखने के बजाय एक के बाद एक दबाएँ। किसी कुंजी को लॉक करने के लिए उसे दो बार दबाएँ।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "स्लो कुंजियाँ"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "टाइप होने से पहले कुंजी को थोड़ी देर दबाए रखना होता है।"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "कम"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "ज़्यादा"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "बाउंस कुंजियाँ"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "तुरंत दोबारा दबाई गई कुंजी को अनदेखा करता है।"
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "कुंजी दोहराव"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "दबाए रखने पर कुंजियाँ दोहराएँ"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "दोहराने से पहले देरी"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "बहुत ज़्यादा"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "माउस कुंजियाँ"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "नंबर पैड से पॉइंटर को चलाएँ। 5 से क्लिक होता है।"
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "माउस कुंजियों की गति"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "क्लिक"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "डबल-क्लिक का अंतराल"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "दो क्लिक के बीच कितना समय हो सकता है"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "क्लिक करते समय छोटी हरकतें अनदेखी करें"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "स्थिर पॉइंटर"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "कंपन कम करें"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "माउस की हरकतों को सहज बनाता है।"
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "क्लिक के बाद स्थिर रखें"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "ड्वेल कंट्रोल"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "पॉइंटर के एक जगह रुकने पर क्लिक करता है।"
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "ड्वेल का समय"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "हिलने की छूट"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "पैनल दिखाएँ"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "राइट-क्लिक, डबल-क्लिक और ड्रैग करने के लिए"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "सिर और आँखों की ट्रैकिंग"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "आपके कैमरे का उपयोग करता है। तस्वीरें कभी इस कंप्यूटर से बाहर नहीं जातीं और सेव नहीं की जातीं।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "पॉइंटर को इससे चलाएँ"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "सिर"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "आँखें (प्रायोगिक)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "सिर से पॉइंटर की गति"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "चेहरे के जेस्चर"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "क्लिक करने के लिए मुस्कुराएँ। डबल-क्लिक के लिए सिर बाईं ओर, या राइट-क्लिक के लिए दाईं ओर झुकाएँ।"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "ये इसी कंप्यूटर पर डिक्टेशन के मॉडल से बनते हैं, जिन्हें पहले डाउनलोड करना पड़ सकता है। कैप्शन ग़लत हो सकते हैं, और जब आप डिक्टेशन या वॉइस कंट्रोल का उपयोग करते हैं तब रुक जाते हैं।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "लाइव कैप्शन"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "वीडियो, कॉल और दूसरे ऐप में लोग जो बोलते हैं, उसे स्क्रीन के नीचे टेक्स्ट के रूप में दिखाता है।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "वॉइस कंट्रोल"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "जो दिखता है वह बोलें, जैसे “सेव पर क्लिक करें”, या “नंबर दिखाएँ”। सभी कमांड के लिए “मैं क्या बोल सकता हूँ” या “कमांड दिखाओ” बोलें।"
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "जो कमांड नहीं है उसे टाइप करें"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "टेक्स्ट फ़ील्ड में"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "हमेशा दिखाएँ"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "कुछ नहीं"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "आइटम के नंबर"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "आइटम के नाम"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "स्विच कंट्रोल"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "एक या दो कुंजियों या बटन से कंप्यूटर का उपयोग करें। हर आइटम बारी-बारी से हाइलाइट होता है, जब तक आप कोई एक न चुनें।"
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "इससे चुनें"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "स्पेस"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "दायाँ Shift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "अगला आइटम इससे"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "कोई नहीं"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "ऑटो स्कैनिंग"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "ऑटो स्कैनिंग"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "स्कैनिंग का समय"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "चक्र"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "एक समय में एक चीज़"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "इसे छोड़कर सब कुछ मंद करें"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "इसे कहीं से भी ⌃⌥⌘F से चालू या बंद करें।"
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "सक्रिय विंडो"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "सक्रिय ऐप"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "मंद करने का स्तर"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "सिंगल ऐप मोड"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "सिर्फ़ उसी ऐप का उपयोग किया जा सकता है जिसका आप इसके बाद उपयोग करते हैं। इसे समाप्त करने के लिए ⌃⌥Esc दबाएँ।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "वाहन गति संकेत"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "स्क्रीन के किनारों पर बिंदु कार के साथ हिलते हैं, जिससे सफ़र में जी मिचलाने में राहत मिल सकती है। इस डिवाइस में मोशन सेंसर होना ज़रूरी है।"
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "ज़्यादा बिंदु"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "शीर्षक"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "लिंक"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "कंट्रोल"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "टेक्स्ट फ़ील्ड"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "सेक्शन"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "तालिकाएँ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "पंक्तियाँ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "बोलने की गति"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "मकड़ियाँ"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "कीड़े-मकोड़े"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "साँप"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "जोकर"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "चूहे"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "पक्षी"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "कुत्ते"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "शार्क और समुद्री जीव"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "ख़ून और सुइयाँ"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "खोपड़ियाँ और भूत"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "छेदों के झुंड"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "ऊँचाई"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} मिलीसेकंड"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} से॰"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} पिक्सेल"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "रोटर घुमाने पर आप किस-किस के हिसाब से आगे बढ़ सकते हैं, इसी क्रम में"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "रोटर"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "इमोजी को, और जिन इमेज में ये चीज़ें होने की जानकारी है उन्हें छिपाता है, जैसे ताश के पत्तों के पिछले हिस्से और ऑनलाइन वॉलपेपर। वेबसाइटों और आपकी फ़ाइलों की तस्वीरें नहीं जाँची जातीं।"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "इनकी इमेज छिपाएँ"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "कोई आवाज़ इंस्टॉल नहीं है। “बोला गया टेक्स्ट” में कोई आवाज़ लें।"
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech नहीं चल रहा है, इसलिए कुछ भी पढ़कर नहीं सुनाया जा सकता।"
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "आवाज़"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "बोले गए टेक्स्ट जैसी"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "इस डिवाइस से संपर्क नहीं हो सका। बाद में फिर से कोशिश करें।"
@@ -136,10 +1005,6 @@ msgstr "“{setting}” का बदलाव फिर से करें"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "विंडो और बटन"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "टेक्स्ट"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -575,12 +1440,6 @@ msgstr "वेब ब्राउज़र"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "कैलेंडर"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "इमेज"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1108,11 +1967,6 @@ msgstr "मेन्यू"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "दो कॉलम"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "फ़ुल स्क्रीन"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1657,6 +2511,7 @@ msgstr "सिर्फ़ बड़ा टेक्स्ट"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "ऐक्सेसिबिलिटी"
 
@@ -2722,6 +3577,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "टेक्स्ट आकार कंट्रास्ट हलचल ज़ूम पॉइंटर बड़ा कीबोर्ड डिक्टेशन accessibility"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "स्क्रीन रीडर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws narrator दृष्टिहीन नेत्रहीन अंधा पढ़कर सुनाना आवाज़ रोटर ब्रेल screen reader"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "ज़ूम और होवर टेक्स्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "मैग्निफ़ायर आवर्धक ज़ूम लेंस बड़ा होवर टाइपिंग रंग कम दृष्टि magnifier"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "उलटा स्मार्ट इनवर्ट रंग वर्णांध वर्णांधता ग्रेस्केल daltonize वाइट पॉइंट आभा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "सबटाइटल कैप्शन बधिर कम सुनाई देना ट्रांसक्रिप्ट वीडियो कॉल बोली से टेक्स्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "बोलना कमांड हैंड्स फ़्री नंबर ग्रिड voice control"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "स्टिकी कुंजियाँ और स्लो कुंजियाँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "मॉडिफ़ायर बाउंस फ़िल्टर कुंजियाँ माउस कुंजियाँ दोहराव टाइपिंग sticky keys"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "पॉइंटर कंट्रोल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "माउस डबल-क्लिक गति ड्वेल सिर चेहरा आँख ट्रैकिंग कंपन काँपना स्थिर कैमरा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "स्विच ऐक्सेस स्कैनिंग एक बटन अडैप्टिव"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "ध्यान भटकना और हलचल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "फ़ोकस मोड सिंगल ऐप गाइडेड ऐक्सेस कियोस्क फ़ोबिया मकड़ी जोकर साँप डर इमेज छिपाएँ इमोजी कार मोशन सिकनेस मतली"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "बोला गया टेक्स्ट"
 
@@ -3499,6 +4419,126 @@ msgstr "कर्सर थीम माउस"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws narrator दृष्टिहीन नेत्रहीन अंधा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "स्क्रीन रीडर गति आवाज़"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "मैग्निफ़ायर आवर्धक ज़ूम बड़ा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "बड़ा ज़ूम पॉइंटर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "बड़ा ज़ूम टेक्स्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "रंग का नाम वर्णांध दृष्टिहीन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "स्मार्ट क्लासिक उलटा इनवर्ट नेगेटिव"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "वर्णांध वर्णांधता protanopia deuteranopia tritanopia ग्रेस्केल लाल हरा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "मंद कम चमकीला तीव्रता"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "मॉडिफ़ायर shift control एक हाथ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "दबाए रखना देरी कंपन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "फ़िल्टर दोहराव डबल कंपन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "नंबर पैड पॉइंटर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "गति माउस समय"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "कंपन स्थिर स्मूद माउस"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "बिना दबाए क्लिक होवर हैंड्स फ़्री"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "सिर चेहरा आँख ट्रैकिंग कैमरा नज़र"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "स्क्रीन रीडर डेवलपर जाँच"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "बोलना कमांड हैंड्स फ़्री"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "स्विच ऐक्सेस स्कैनिंग"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "फ़ोकस मोड विंडो ध्यान भटकना adhd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "गाइडेड ऐक्सेस कियोस्क बच्चा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "कार सफ़र मतली बिंदु जी मिचलाना"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "फ़ोबिया डर मकड़ी जोकर साँप कीड़े कॉकरोच ख़ून सुई इमोजी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "बोलना आवाज़ स्पीच पहचान टेक्स्ट में माइक्रोफ़ोन टाइपिंग whisper"
 
@@ -3547,11 +4587,6 @@ msgstr "बोले गए टेक्स्ट की आवाज़"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "पढ़कर सुनाना बोलना टेक्स्ट से बोली"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "बोलने की गति"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4354,10 +5389,6 @@ msgstr "यह बदलाव लागू करने के लिए ऐप
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "ऐप बंद करें"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "नेविगेशन"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6181,10 +7212,6 @@ msgid "Dictation Server"
 msgstr "डिक्टेशन सर्वर"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "बोलने की गति"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "बोलने के कंट्रोल"
 
@@ -6303,6 +7330,11 @@ msgstr "प्रदाता"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "प्रयास"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "छिपाई गई इमेज"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6526,6 +7558,10 @@ msgstr "ज़्यादा"
 msgctxt "effort"
 msgid "Max"
 msgstr "अधिकतम"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: इमेज"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

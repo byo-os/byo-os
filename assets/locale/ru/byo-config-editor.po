@@ -201,6 +201,10 @@ msgid "Only changed settings are shown"
 msgstr "Показаны только измененные настройки"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "Универсальный доступ"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "Агенты"
 
@@ -476,6 +480,302 @@ msgid "Writing Tools"
 msgstr "Инструменты для текста"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "Читать вслух то, что на экране."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "Скорость речи программы чтения с экрана, от 0.5 до 6."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "Голос программы чтения с экрана, например «piper:en_US-kristin». Если не указан, используется голос для озвучивания текста."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "Насколько подробно программа чтения с экрана описывает каждый объект."
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "Какие знаки препинания читаются."
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "Как читаются эмодзи. При значении «once» несколько одинаковых читаются как один."
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "Читать буквы, которые лишь выглядят необычно, как обычные и пропускать украшения."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "После скольких символов обрезается длинный текст. 0 — никогда."
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "Что читается при вводе."
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "Читать уведомления, когда они приходят."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "Клавиши, которые нужно удерживать для команд программы чтения с экрана, через пробел."
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "Перемещаться по сайтам отдельными буквами, например H для заголовков."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "Проходит ли перемещение через все объекты или пропускает содержимое группы, пока Вы в нее не войдете."
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "По чему можно перемещаться, в этом порядке, через пробел."
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "Изучать экран жестами касания, когда включена программа чтения с экрана."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "Показывать рамку вокруг того, что читается."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "Показывать внизу экрана, что говорит программа чтения с экрана, и её важнейшие клавиши."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "Показывать внизу экрана текстом то, что говорят в видео и звонках."
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "Увеличивать экран."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "Во сколько раз увеличивается экран, от 1 до 20."
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "Что увеличивается: весь экран, лупа у указателя или область, которая видна всегда."
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "Цветной фильтр для увеличенной области."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "Сглаживать увеличенное изображение."
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "При увеличении следовать за фокусом и местом ввода."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "Показывать крупно текст под указателем."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "Показывать крупно то, что вы вводите."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "Показывать название цвета под указателем."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "Размер крупного текста в пикселях."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "Фильтр для цветов всех экранов."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "Сила цветного фильтра, от 0 до 1."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "Цвет для фильтра «tint»."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "Инвертировать цвета. При значении «smart» изображения и видео не меняются."
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "Яркость белого, от 0.1 до 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "Нажимать клавиши-модификаторы по очереди, а не удерживать их."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "Сколько миллисекунд нужно удерживать клавишу, чтобы нажатие сработало. 0 — выключено."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "Сколько миллисекунд после отпускания не учитываются нажатия той же клавиши. 0 — выключено."
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "Повторять ввод, пока клавиша удерживается."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "Через сколько миллисекунд начинается повтор клавиш. 0 — по умолчанию."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "Управлять указателем с цифровой клавиатуры."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "Скорость указателя при управлении с цифровой клавиатуры, в пикселях в секунду."
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "Насколько сглаживается дрожание указателя, от 0 до 1."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "Сколько миллисекунд указатель остается на месте после нажатия."
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "Сколько времени может пройти между нажатиями двойного нажатия, в миллисекундах."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "Насколько указатель может сместиться во время нажатия, в пикселях."
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "Нажимать, удерживая указатель на месте."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "Сколько секунд указатель должен быть неподвижен."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "Насколько указатель может сместиться, чтобы считаться неподвижным, в пикселях."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "Показывать панель для выбора того, что сделает следующее нажатие."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "Управлять указателем с помощью камеры: головой или глазами."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "Скорость указателя при управлении головой, в пикселях в секунду."
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "Улыбаться для нажатия и наклонять голову для двойного нажатия или нажатия правой кнопкой."
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "Камера, которая видит лицо."
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "Сохраненные данные калибровки глаз."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "Управлять компьютером одной или несколькими кнопками."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "Клавиша, которая выбирает объект."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "Клавиша, которая переходит к следующему объекту."
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "Переходить к следующему объекту автоматически."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "Через сколько секунд происходит переход к следующему объекту."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "После скольких кругов перебор останавливается."
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "Управлять компьютером голосом."
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "Что всегда показывает управление голосом."
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "Вводить то, что не является командой, когда текстовое поле в фокусе."
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "Затемнять все, кроме активного окна или приложения."
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "Насколько затемняется все остальное, от 0.1 до 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "Использовать можно только активное окно."
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "Показывать у краев точки, которые движутся вместе с автомобилем, в котором вы едете."
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "Показывать больше таких точек."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "Запрашивать у приложений Wayland и X11 содержимое их окон."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "Клавиши, которые включают или выключают программу чтения с экрана."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "Клавиши, которые включают или выключают увеличение."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "Клавиши для увеличения масштаба."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "Клавиши для уменьшения масштаба."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "Клавиши, которые инвертируют цвета."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "Клавиши для режима концентрации."
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "Агент для новых сеансов. Если пусто, используется агент прошлого сеанса."
 
@@ -534,6 +834,10 @@ msgstr "При значении «high» линии и текст выделяю
 #: apps/config-editor/src/known.rs
 msgid "Reduce animations to a minimum."
 msgstr "Сократить анимацию до минимума."
+
+#: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "Какие изображения и эмодзи скрываются, например «spiders snakes»."
 
 #: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
@@ -2589,6 +2893,9 @@ msgstr[2] "{count} ключей"
 
 #~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
 #~ msgstr "При значении «off» буквы состоят из целых пикселей. При «subpixel» используются красные, зеленые и синие полоски ЖК-экрана, если ничего не рисуется графическим процессором. Число, например «18», — это размер в пикселях, начиная с которого буквы сглаживаются."
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "Проходит ли перемещение через все объекты или остается в группе, пока вы в нее не войдете."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Когда появляется экранная клавиатура. «auto» — на телефонах, а на других устройствах при касании текстового поля."

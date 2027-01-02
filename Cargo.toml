@@ -33,6 +33,7 @@ members = [
     "apps/about",
     "apps/color-meter",
     "apps/trackpad",
+    "services/accessibility",
     "services/pickers",
     "services/places",
     "services/share",
@@ -97,6 +98,7 @@ members = [
     "services/devices",
     "services/devices/pages",
     "services/devices/server",
+    "libs/access",
     "libs/pads",
     "libs/pointers",
     "libs/raster",
@@ -188,6 +190,7 @@ byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }
 byo-map = { path = "libs/map" }
 byo-peers = { path = "libs/peers" }
+byo-access = { path = "libs/access" }
 byo-pads = { path = "libs/pads" }
 byo-pointers = { path = "libs/pointers" }
 byo-raster = { path = "libs/raster" }

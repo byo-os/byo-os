@@ -41,6 +41,875 @@ msgstr "組態編輯器"
 msgid "More"
 msgstr "更多"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "螢幕閱讀器"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "朗讀螢幕上的內容。在任何地方按 ⌘F5 即可開啟或關閉。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "朗讀速度"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "詳細程度"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "「高」也會說明如何使用各個項目。"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "低"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "中"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "高"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "朗讀通知"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "在朗讀的內容周圍顯示外框"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "顯示字幕"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "朗讀的內容和最重要的按鍵。適合用來試用 App 與螢幕閱讀器的搭配情況。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "文字"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "標點符號"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "無"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "部分"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "全部"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "表情符號"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "重複的只讀一次"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "全部朗讀"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "不朗讀"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "簡化特殊文字"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "將花式字母（例如社群媒體貼文中的字母）當作一般字母朗讀，並略過裝飾符號。"
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "縮短長文字"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "300 個字元後"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "1,000 個字元後"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "4,000 個字元後"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "輸入時朗讀"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "字元"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "字詞"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "字元和字詞"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "不朗讀"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "導覽"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "螢幕閱讀器按鍵"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "按住此鍵以使用指令，例如用方向鍵移動。"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock 或 Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control 和 Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "移動方式"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "使用群組時，需進入列表或工具列才能瀏覽其中的內容。"
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "所有項目"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "群組"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "單一字母導覽"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "在網站上，按 H 前往標題，按 K 前往連結，按 B 前往按鈕，依此類推。"
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "觸控手勢"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "拖曳可聆聽手指下方的內容，滑動可移動，點兩下可選取。"
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "朗讀 Wayland 和 X11 App"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "縮放"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "在任何地方按 ⌥⌘8 即可開啟或關閉，按 ⌥⌘= 和 ⌥⌘- 可更改倍率。"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "縮放樣式"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "放大鏡"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "固定在底部"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "放大倍率"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "縮放濾鏡"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "無"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "灰階"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "反轉"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "反轉灰階"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "智慧型反轉"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "跟隨鍵盤焦點"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "顯示你輸入的位置。"
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "讓影像平滑"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "懸停"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "懸停文字"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "放大顯示指標下方的文字。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "懸停輸入"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "放大顯示你輸入的內容。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "懸停顏色"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "顯示指標下方顏色的名稱。"
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "懸停文字大小"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "反轉顏色"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "「智慧型」會讓影像、影片和圖示保持原樣。"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "智慧型"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "經典"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "白點"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "降低明亮顏色的強度。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "顏色濾鏡"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "濾鏡"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "紅色/綠色（紅色盲）"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "綠色/紅色（綠色盲）"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "藍色/黃色（藍色盲）"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "色調"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "強度"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "色調顏色"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "紅色"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "橙色"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "黃色"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "綠色"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "藍色"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "紫色"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "相黏鍵"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "依序按下變更鍵，而不需同時按住。連按兩次可鎖定變更鍵。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "遲緩鍵"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "按鍵需按住片刻才會輸入。"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "短"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "中等"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "長"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "彈回鍵"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "忽略立即再按一次的同一個按鍵。"
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "按鍵重複"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "按住時重複按鍵"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "重複前的延遲時間"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "非常長"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "滑鼠鍵"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "使用數字鍵盤移動指標。按 5 即可點按。"
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "滑鼠鍵速度"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "點按"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "按兩下的間隔"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "兩次點按之間允許的間隔時間"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "點按時忽略輕微移動"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "穩定指標"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "減少晃動"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "讓滑鼠的移動更平穩。"
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "點按後保持不動"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "停留控制"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "當指標停留在一處時點按。"
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "停留時間"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "移動容許範圍"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "顯示面板"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "用於按右鍵、按兩下和拖曳"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "頭部和眼球追蹤"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "使用你的相機。影像絕不會離開這部電腦，也不會儲存。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "移動指標的方式"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "頭部"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "眼睛（實驗性）"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "頭部指標速度"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "臉部手勢"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "微笑可按一下。頭向左傾斜可按兩下，向右傾斜可按右鍵。"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "使用聽寫模型在這部電腦上製作，可能需要先下載模型。字幕可能有誤，並會在你聽寫或使用語音控制時暫停。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "即時字幕"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "在螢幕底部以文字顯示影片、通話和其他 App 中所說的內容。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "語音控制"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "說出你看到的內容，例如「按一下儲存」或「顯示編號」。說「我可以說什麼」即可查看所有指令。"
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "輸入不是指令的內容"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "在文字欄位中"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "一律顯示"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "無"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "項目編號"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "項目名稱"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "切換控制"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "使用一或兩個按鍵或按鈕操作電腦。各個項目會依序反白，直到你選取其中一個。"
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "選取用的按鍵"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "空白鍵"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "右 Shift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "下一個項目用的按鍵"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "無"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "自動掃描"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "自動掃描"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "掃描時間"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "循環次數"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "一次專注一件事"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "調暗以下項目以外的所有內容"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "在任何地方按 ⌃⌥⌘F 即可開啟或關閉。"
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "使用中的視窗"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "使用中的 App"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "調暗程度"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "單一 App 模式"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "只能使用你接下來使用的 App。按 ⌃⌥Esc 即可結束。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "車輛動態提示"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "螢幕邊緣的圓點會隨車輛移動，有助於減輕動暈症。此裝置需配備動作感測器。"
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "更多圓點"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "標題"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "連結"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "控制項"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "文字欄位"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "區段"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "文字"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "列表"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "表格"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "影像"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "行"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "朗讀速度"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "蜘蛛"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "昆蟲和蠕蟲"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "蛇"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "小丑"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "老鼠"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "鳥類"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "狗"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "鯊魚和海洋生物"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "血液和針頭"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "骷髏和鬼魂"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "密集孔洞"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "高處"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count} 倍"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} 毫秒"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} 秒"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} 像素"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "轉動轉輪時可用的移動方式，依此順序排列"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "轉輪"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "隱藏表情符號，以及已知含有這些內容的影像，例如紙牌背面和線上背景圖片。不會檢查網站上和你檔案中的圖片。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "隱藏以下內容的影像"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "未安裝語音。請在「朗讀文字」中取得。"
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech 未在執行，因此無法朗讀任何內容。"
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "語音"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "與朗讀文字相同"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "無法連接此裝置。請稍後再試。"
@@ -136,10 +1005,6 @@ msgstr "重做更改{setting}"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "視窗和按鈕"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "文字"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -573,12 +1438,6 @@ msgstr "網頁瀏覽器"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "行事曆"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "影像"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1106,11 +1965,6 @@ msgstr "選單"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "兩欄"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "全螢幕"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1653,6 +2507,7 @@ msgstr "僅限大型文字"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "無障礙"
 
@@ -2715,6 +3570,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "文字大小 對比度 動態效果 縮放 指標 放大 鍵盤 聽寫"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "螢幕閱讀器"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws 導盲鼠 朗讀程式 旁白 報讀 盲人 視障 朗讀 語音 轉輪 點字"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "縮放與懸停文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "放大鏡 放大 鏡頭 更大 懸停 輸入 顏色 低視能 弱視"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "反轉 智慧型 反相 顏色 色盲 色弱 灰階 黑白 白點 色調"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "字幕 失聰 聽障 重聽 逐字稿 影片 通話 語音轉文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "說話 聲控 語音 指令 免持 編號 數字 格線 網格"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "相黏鍵與遲緩鍵"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "變更鍵 輔助鍵 彈回鍵 篩選鍵 過濾 滑鼠鍵 重複 輸入"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "指標控制"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "滑鼠 按兩下 速度 停留 頭部 臉部 眼睛 眼球 追蹤 震顫 手抖 晃動 穩定 防手震 相機 攝影機"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "切換 開關 輔助 掃描 單一按鈕 自適應"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "干擾與動態"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "專注模式 單一 app 引導使用模式 公用資訊站 恐懼症 蜘蛛 小丑 蛇 害怕 隱藏 影像 圖片 表情符號 汽車 暈車 動暈症"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "朗讀文字"
 
@@ -3492,6 +4412,126 @@ msgstr "游標 佈景主題 滑鼠"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws 導盲鼠 朗讀程式 旁白 報讀 盲人 視障"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "螢幕閱讀器 報讀 速度 語音"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "放大鏡 放大 更大"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "更大 放大 指標 游標"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "更大 放大 文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "顏色名稱 色盲 色弱"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "智慧型 經典 反轉 反相 負片"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "色盲 色弱 紅色盲 綠色盲 藍色盲 灰階 黑白 紅色 綠色"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "調暗 降低 明亮 刺眼 強度"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "變更鍵 輔助鍵 shift control 單手"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "按住 延遲 震顫 手抖"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "篩選鍵 重複 兩次 震顫 手抖"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "數字鍵盤 九宮格 指標 游標"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "速度 滑鼠 時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "震顫 手抖 穩定 防手震 平滑 滑鼠"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "不按鍵 點按 懸停 免持"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "頭部 臉部 眼睛 追蹤 相機 攝影機 視線 眼球"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "螢幕閱讀器 開發者 測試"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "說話 聲控 語音 指令 免持"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "切換 開關 輔助 掃描"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "專注模式 視窗 分心 干擾 adhd 過動症"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "引導使用模式 公用資訊站 兒童 小孩"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "暈車 圓點 噁心 旅行"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "恐懼症 害怕 蜘蛛 小丑 蛇 昆蟲 蟲 蟑螂 血 針 打針 表情符號"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "說話 語音 語音辨識 語音轉文字 語音輸入 麥克風 打字 whisper"
 
@@ -3540,11 +4580,6 @@ msgstr "朗讀文字的語音"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "朗讀 唸出 文字轉語音"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "朗讀速度"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4343,10 +5378,6 @@ msgstr "結束 App 以套用此更動。"
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "結束 App"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "導覽"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6168,10 +7199,6 @@ msgid "Dictation Server"
 msgstr "聽寫伺服器"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "朗讀速度"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "朗讀控制項目"
 
@@ -6290,6 +7317,11 @@ msgstr "供應商"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "思考程度"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "隱藏的影像"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6513,6 +7545,10 @@ msgstr "高"
 msgctxt "effort"
 msgid "Max"
 msgstr "最高"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}：影像"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

@@ -2146,6 +2146,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-access"
+version = "0.1.0"
+dependencies = [
+ "unicode-normalization",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "byo-accessibility"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-access",
+ "byo-cameras",
+ "byo-faces",
+ "byo-kit",
+ "byo-pads",
+ "futures-util",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "byo-acp"
 version = "0.1.0"
 dependencies = [
@@ -2245,6 +2271,7 @@ dependencies = [
 name = "byo-assistant"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "byo",
  "byo-acp",
  "byo-kit",
@@ -2505,6 +2532,7 @@ dependencies = [
  "bevy_window",
  "block2 0.6.2",
  "byo",
+ "byo-access",
  "byo-orchestrator",
  "byo-pointers",
  "byo-raster",
@@ -3111,6 +3139,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "byo",
+ "byo-access",
  "byo-scenes",
  "byo-symbols",
  "encoding_rs",
@@ -3628,6 +3657,7 @@ dependencies = [
  "base64 0.22.1",
  "byo",
  "byo-about",
+ "byo-access",
  "byo-devices-pages",
  "byo-kit",
  "byo-pads",

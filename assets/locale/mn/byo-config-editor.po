@@ -197,6 +197,10 @@ msgid "Only changed settings are shown"
 msgstr "Зөвхөн өөрчилсөн тохиргоог харуулж байна"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "Хүртээмж"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "Агентууд"
 
@@ -472,6 +476,302 @@ msgid "Writing Tools"
 msgstr "Бичих хэрэгсэл"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "Дэлгэц дээрх зүйлийг чангаар унших."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "Дэлгэц уншигчийн ярих хурд, 0.5-аас 6 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "Дэлгэц уншигчийн дуу хоолой, жишээлбэл “piper:en_US-kristin”. Хоосон бол уншиж өгөх текстийн дуу хоолойг ашиглана."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "Дэлгэц уншигч зүйл бүрийн талаар хэр дэлгэрэнгүй хэлэх."
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "Ямар цэг таслалыг унших."
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "Эможиг хэрхэн унших. “once” нь хэд хэдэн ижил эможиг нэг болгож уншина."
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "Зөвхөн хэлбэрээрээ онцгой үсгийг энгийн үсэг болгож уншаад, чимэглэлийг алгасах."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "Урт текстийг хэдэн тэмдэгтийн дараа таслах. 0 бол хэзээ ч таслахгүй."
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "Бичих явцад юуг унших."
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "Мэдэгдлийг ирэх үед нь унших."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "Дэлгэц уншигчид тушаал өгөхдөө дарж байх товчлуур, хооронд нь зай авч бичнэ."
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "Вебсайт дээр ганц үсгээр шилжих, жишээлбэл H үсгээр гарчиг руу."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "Бүх зүйлээр дамжин шилжих, эсвэл бүлэгт орох хүртэл доторхыг нь алгасах эсэх."
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "Юугаар шилжиж болохыг энэ дарааллаар, хооронд нь зай авч бичнэ."
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "Дэлгэц уншигч асаалттай үед дэлгэцийг мэдрэгчтэй зангаагаар судлах."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "Уншиж байгаа зүйлийн эргэн тойронд хүрээ харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "Дэлгэц уншигчийн хэлж буйг болон хамгийн чухал товчнуудыг дэлгэцийн доод хэсэгт харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "Видео, дуудлагад хүмүүсийн хэлж буйг дэлгэцийн доод хэсэгт текстээр харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "Дэлгэцийг томруулах."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "Дэлгэцийг хэд дахин томруулах, 1-ээс 20 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "Юуг томруулах: бүтэн дэлгэц, заагч дээрх линз эсвэл үргэлж харагдах хэсэг."
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "Томруулсан зүйлийн өнгөний шүүлтүүр."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "Томруулсан зүйлийг зөөлрүүлэх."
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "Томруулсан үед фокус болон бичиж байгаа газрыг дагах."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "Заагчийн доорх текстийг томоор харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "Бичиж байгаа зүйлийг томоор харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "Заагчийн доорх өнгөний нэрийг харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "Заагчийн доорх текстийг ямар хэмжээтэй харуулах, пикселээр."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "Бүх дэлгэцийн өнгөний шүүлтүүр."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "Өнгөний шүүлтүүрийн хүч, 0-ээс 1 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "“tint” шүүлтүүрийн өнгө."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "Өнгийг урвуулах. “smart” нь зураг, видеог хөндөхгүй."
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "Цагаан өнгийн тод байдал, 0.1-ээс 1 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "Хослох товчлуурыг дарж байхын оронд нэг нэгээр нь дарах."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "Товчлуурыг хэдэн миллисекунд дарж байж тооцох. 0 бол унтраалттай."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "Товчлуурыг тавьсны дараа мөн л тэр товчлуурыг хэдэн миллисекунд үл тоох. 0 бол унтраалттай."
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "Товчлуурыг дарж байх үед давтах."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "Товчлуур хэдэн миллисекундийн дараа давтагдах. 0 бол ердийнхөөрөө."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "Заагчийг тооны хэсгээр хөдөлгөх."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "Хулганы товчлуур заагчийг хөдөлгөх хурд, секундэд пикселээр."
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "Заагчийн чичиргээг хэр их арилгах, 0-ээс 1 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "Товшсоны дараа заагч хэдэн миллисекунд байрандаа байх."
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "Хоёр товшилтын хооронд байж болох хамгийн их хугацаа, миллисекундээр."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "Товших үед заагч хэр хол хөдөлж болох, пикселээр."
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "Заагчийг хөдөлгөөнгүй байлгаж товших."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "Заагч хэдэн секунд хөдөлгөөнгүй байх ёстой."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "Заагч хэр хол хөдөлсөн ч хөдөлгөөнгүйд тооцох, пикселээр."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "Дараагийн товшилт юу хийхийг сонгох самбар харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "Заагчийг камераар, толгой эсвэл нүдээрээ хөдөлгөх."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "Заагч толгойг дагаж хөдлөх хурд, секундэд пикселээр."
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "Инээмсэглэж товших, толгойгоо хазайлгаж хоёр товших эсвэл баруун товчоор товших."
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "Нүүрийг харах камер."
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "Таны нүдний талаар сурсан мэдээлэл."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "Компьютерийг нэг эсвэл цөөн товчоор ашиглах."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "Сонголт хийх товчлуур."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "Дараагийн зүйл рүү шилжих товчлуур."
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "Дараагийн зүйл рүү өөрөө шилжих."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "Хэдэн секундийн дараа дараагийн зүйл рүү шилжих."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "Хэдэн тойргийн дараа зогсох."
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "Компьютерийг яриагаар удирдах."
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "Дуут удирдлагын үргэлж харуулах зүйл."
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "Текстийн талбар фокустай үед тушаал биш зүйлийг бичих."
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "Идэвхтэй цонх эсвэл аппаас бусад бүгдийг бүдгэрүүлэх."
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "Бусад бүх зүйл хэр бараан байх, 0.1-ээс 1 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "Зөвхөн идэвхтэй цонхыг ашиглаж болно."
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "Таны явж байгаа тээврийн хэрэгсэлтэй хамт хөдлөх цэгүүдийг ирмэг дээр харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "Эдгээр цэгийг олноор харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "Wayland болон X11 аппаас цонхонд нь юу байгааг асуух."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "Дэлгэц уншигчийг асаах эсвэл унтраах товчлуур."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "Томруулалтыг асаах эсвэл унтраах товчлуур."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "Томруулах товчлуур."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "Жижигрүүлэх товчлуур."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "Өнгийг урвуулах товчлуур."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "Төвлөрөх горимын товчлуур."
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "Шинэ сессийн агент. Хоосон бол сүүлийн сессийнх."
 
@@ -530,6 +830,10 @@ msgstr "“high” бол шугам, текст илүү тод ялгарна.
 #: apps/config-editor/src/known.rs
 msgid "Reduce animations to a minimum."
 msgstr "Хөдөлгөөнт эффектийг аль болох багасгах."
+
+#: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "Ямар зураг, эможиг нуух, жишээлбэл “spiders snakes”."
 
 #: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
@@ -2583,3 +2887,6 @@ msgstr[1] "{count} түлхүүр"
 
 #~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
 #~ msgstr "“off” бол үсгийг бүтэн пикселээр зурна. “subpixel” бол GPU-ээр юу ч зураагүй үед LCD дэлгэцийн улаан, ногоон, цэнхэр зурвасыг ашиглана. “18” гэх мэт тоо бол аль хэмжээнээс (пикселээр) эхлэн үсэг гөлгөр болохыг заана."
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "Бүх зүйлээр дамжих уу, эсвэл бүлэгт орох хүртэл бүлгүүдийн түвшинд шилжих үү."

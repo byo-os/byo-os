@@ -11,7 +11,7 @@ use bevy::render::view::{ExtractedView, ViewTarget};
 
 use super::{Cut, FORMAT, Mirror};
 use crate::hdr::Limit;
-use crate::render::backdrop::{ReduceParams, ReducePipeline};
+use crate::render::backdrop::{LookParams, ReduceParams, ReducePipeline};
 use crate::tree::Retired;
 
 /// The pictures to make of what groups draw, by camera
@@ -69,6 +69,7 @@ pub(in crate::render) fn prepare(
             ratio: picture.cut.fit.ratio,
             is_straight: 1.0,
             most,
+            look: LookParams::default(),
         });
         buffer.write_buffer(&device, &queue);
         picture.uniform = buffer.buffer().cloned();

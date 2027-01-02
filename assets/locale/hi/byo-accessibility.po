@@ -1,0 +1,988 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "क्लिक करें"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "राइट-क्लिक करें"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "डबल-क्लिक करें"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "ड्रैग करें"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "ड्वेल कंट्रोल"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "सिंगल ऐप मोड समाप्त करें"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "चेहरे के मॉडल इंस्टॉल नहीं हैं।"
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "कोई कैमरा नहीं मिला।"
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "स्क्रीन के बीच में देखें और स्थिर रहें।"
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "पॉइंटर अब आपकी आँखों के साथ चलता है।"
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "आपकी आँखें ठीक से दिखाई नहीं दीं। ज़्यादा रोशनी में फिर से कोशिश करें।"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "सफ़ेद"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "काला"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "स्लेटी"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "भूरा"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "गुलाबी"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "लाल"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "नारंगी"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "पीला"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "हरा"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "फ़िरोज़ी"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "नीला"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "बैंगनी"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "गहरा {color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "हल्का {color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "स्क्रीन रीडर चालू है।"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "स्क्रीन रीडर चालू है। इसे बंद करने के लिए {keys} दबाएँ।"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "स्क्रीन रीडर चालू है"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "यह स्क्रीन पर मौजूद चीज़ें बोलकर पढ़ता है। टचस्क्रीन पर किसी चीज़ पर टैप करके सुनें कि वह क्या है, और दबाने के लिए दो बार टैप करें।"
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "इसे बंद करने के लिए {keys} दबाएँ।"
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "चालू रखें"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "{modifier} दबाए रखें: → अगला, ← पिछला, स्पेस दबाता है, / मदद। बंद करें: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "चुना गया"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "नहीं चुना गया"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "बिना विवरण की इमेज। विवरण सुनने के लिए Caps Lock के साथ V दबाएँ।"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "बिना विवरण की इमेज"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "बिना नाम"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} शीर्षक"
+msgstr[1] "{count} शीर्षक"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "और कुछ नहीं"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} प्रतिशत"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "कम"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "सामान्य"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "सब कुछ"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "कोई नहीं"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "कुछ"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "इसका विवरण नहीं दिया जा सकता।"
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "इमेज का विवरण पाने के लिए सेटिंग्ज़ के लेखन टूल में चुनें कि यह कौन करे।"
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "विवरण तैयार हो रहा है…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "जनरेट किया गया विवरण: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "{place} में"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "स्क्रीन पर ढूँढें"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "नहीं मिला"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "सब कुछ"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "शीर्षक"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "लिंक"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "कंट्रोल"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "फ़ील्ड"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "सेक्शन"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "तालिकाएँ"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "अनुच्छेद"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "पंक्तियाँ"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "शब्द"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "वर्ण"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "बोलने की गति"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "विवरण"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "विराम चिह्न"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Caps Lock या Insert दबाए रखें। बायाँ और दायाँ तीर सभी चीज़ों से होकर जाते हैं। ऊपर और नीचे तीर उसी प्रकार की अगली चीज़ पर जाते हैं, और Page Up और Page Down प्रकार चुनते हैं। स्पेस सक्रिय करता है। A आगे पढ़ता है। F ढूँढता है। Control रोकता है।"
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "लिंक"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "हैशटैग"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "वर्णों से बना चित्र"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "और भी"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "लंबा कोड"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{of} में से {at}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "बड़ा {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "ऐट"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "हैश"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "प्रतिशत"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "और"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "प्लस"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "बराबर"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "स्टार"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "स्लैश"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "बैकस्लैश"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "से कम"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "से ज़्यादा"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "अंडरस्कोर"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "खड़ी रेखा"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "टिल्ड"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "कैरेट"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "भाग"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "गुणा"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "माइनस"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "प्लस या माइनस"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "वर्गमूल"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "पाई"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "लगभग"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "बराबर नहीं"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "ज़्यादा से ज़्यादा"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "कम से कम"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "अनंत"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "डिग्री"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "कमांड"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "ऑप्शन"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "कंट्रोल"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "शिफ़्ट"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "डिलीट"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "रिटर्न"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "दायाँ तीर"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "बायाँ तीर"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "ऊपर तीर"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "नीचे तीर"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "बुलेट"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "डॉट"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "कॉमा"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "सेमीकोलन"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "कोलन"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "विस्मयादिबोधक चिह्न"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "प्रश्न चिह्न"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "बायाँ छोटा कोष्ठक"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "दायाँ छोटा कोष्ठक"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "बायाँ बड़ा कोष्ठक"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "दायाँ बड़ा कोष्ठक"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "बायाँ मझला कोष्ठक"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "दायाँ मझला कोष्ठक"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "उद्धरण चिह्न"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "अपॉस्ट्रॉफ़ी"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "डैश"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "लंबा डैश"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "बैकटिक"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "तीन बिंदु"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "स्पेस"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "नई पंक्ति"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "टैब"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "शीर्षक 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "शीर्षक 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "शीर्षक 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "शीर्षक"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "बटन"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "पॉप-अप बटन"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "चेकबॉक्स"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "रेडियो बटन"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "स्विच"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "स्लाइडर"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "प्रगति"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "टेक्स्ट फ़ील्ड"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "पासवर्ड फ़ील्ड"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "टैब"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "इमेज"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "सूची"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "तालिका"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "सेल"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "टूलबार"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "टैब"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "मेन्यू"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "डायलॉग"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "चेतावनी"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "अनुभाग"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "आंशिक रूप से चेक किया गया"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "चालू"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "बंद"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "चेक किया गया"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "चेक नहीं किया गया"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "फैलाया गया"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "समेटा गया"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "धुँधला"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "अमान्य"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "आवश्यक"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "व्यस्त"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "देखा जा चुका"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "टेक्स्ट संपादित करने के लिए इसे सक्रिय करें।"
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "मान बदलने के लिए ऊपर और नीचे तीर का उपयोग करें।"
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "यहाँ क्या है, यह पढ़ने के लिए इसके अंदर जाएँ।"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "इसका उपयोग करने के लिए इसे सक्रिय करें।"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "नीचे स्क्रोल करें"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "ऊपर स्क्रोल करें"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "कहीं भी पॉइंट करें"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "अगली बार राइट-क्लिक करें"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "वापस जाएँ"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "… पर क्लिक करें|… पर क्लिक करो|… क्लिक करें|… क्लिक करो|… दबाएँ|… दबाएं|… दबाओ|… पर टैप करें|… पर टैप करो|… चुनें|… चुनो|क्लिक …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "… पर डबल क्लिक करें|… पर डबल क्लिक करो|… डबल क्लिक करें|… पर दो बार क्लिक करें|… पर डबल टैप करें|… पर डबल टैप करो|डबल क्लिक …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "… पर राइट क्लिक करें|… पर राइट क्लिक करो|… राइट क्लिक करें|… का मेन्यू खोलें|… का मेन्यू खोलो|… का मेनू खोलें|… का मेनू खोलो|राइट क्लिक …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "नंबर दिखाएँ|नंबर दिखाएं|नंबर दिखाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "नाम दिखाएँ|नाम दिखाएं|नाम दिखाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "ग्रिड दिखाएँ|ग्रिड दिखाएं|ग्रिड दिखाओ|माउस ग्रिड"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "नंबर छिपाएँ|नंबर छिपाएं|नंबर छिपाओ|नाम छिपाएँ|नाम छिपाएं|नाम छिपाओ|ग्रिड छिपाएँ|ग्रिड छिपाएं|ग्रिड छिपाओ|रद्द करें|रद्द करो|कैंसल"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "नीचे स्क्रोल करें|नीचे स्क्रॉल करें|नीचे स्क्रोल करो|नीचे स्क्रॉल करो|पेज नीचे"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "ऊपर स्क्रोल करें|ऊपर स्क्रॉल करें|ऊपर स्क्रोल करो|ऊपर स्क्रॉल करो|पेज ऊपर"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "बाएँ स्क्रोल करें|बाएं स्क्रॉल करें|बाएँ स्क्रोल करो|बाएं स्क्रॉल करो"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "दाएँ स्क्रोल करें|दाएं स्क्रॉल करें|दाएँ स्क्रोल करो|दाएं स्क्रॉल करो"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "सबसे नीचे जाएँ|सबसे नीचे जाएं|सबसे नीचे जाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "सबसे ऊपर जाएँ|सबसे ऊपर जाएं|सबसे ऊपर जाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "… खोलें|… खोलो|… शुरू करें|… शुरू करो|खोलें …|खोलो …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "… पर जाएँ|… पर जाएं|… पर जाओ|… पर स्विच करें|… पर स्विच करो|स्विच करें …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "विंडो बंद करें|विंडो बंद करो"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "विंडो छोटी करें|विंडो छोटी करो|विंडो मिनिमाइज़ करें|विंडो मिनिमाइज करें"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "विंडो बड़ी करें|विंडो बड़ी करो|विंडो मैक्सिमाइज़ करें|विंडो मैक्सिमाइज करें"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "फ़ुल स्क्रीन|फुल स्क्रीन"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "वापस जाएँ|वापस जाएं|वापस जाओ|एस्केप"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "नई लाइन|नई पंक्ति|एंटर दबाएँ|एंटर दबाएं|एंटर दबाओ|रिटर्न दबाएँ|रिटर्न दबाएं|रिटर्न दबाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "अगला फ़ील्ड|अगला फील्ड|अगली फ़ील्ड|अगली फील्ड|टैब दबाएँ|टैब दबाएं|टैब दबाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "पिछला फ़ील्ड|पिछला फील्ड|पिछली फ़ील्ड|पिछली फील्ड"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "ऊपर जाएँ|ऊपर जाएं|ऊपर जाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "नीचे जाएँ|नीचे जाएं|नीचे जाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "बाएँ जाएँ|बाएं जाएं|बाएँ जाओ|बाएं जाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "दाएँ जाएँ|दाएं जाएं|दाएँ जाओ|दाएं जाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "इसे डिलीट करें|इसे डिलीट करो|डिलीट करें|डिलीट करो|डिलीट|इसे मिटाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "सभी चुनें|सब चुनें|सब चुनो|सभी चुनो"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "इसे कॉपी करें|इसे कॉपी करो|कॉपी करें|कॉपी करो|कॉपी"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "इसे कट करें|इसे कट करो|कट करें|कट करो|कट"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "इसे पेस्ट करें|इसे पेस्ट करो|पेस्ट करें|पेस्ट करो|पेस्ट"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "इसे पूर्ववत करें|पूर्ववत करें|इसे अनडू करो|अनडू करें|अनडू करो|अनडू"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "इसे फिर से करें|फिर से करें|फिर से करो|रीडू करें|रीडू करो|रीडू"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "… टाइप करें|… टाइप करो|… लिखें|… लिखो|टाइप करें …|टाइप करो …|लिखें …|लिखो …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "… कुंजी दबाएँ|… कुंजी दबाएं|… कुंजी दबाओ|… की दबाएँ|… की दबाएं|… की दबाओ|कुंजी दबाएँ …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "डिक्टेशन मोड"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "कमांड मोड"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "सो जाएँ|सो जाएं|सो जाओ|सुनना बंद करें|सुनना बंद करो"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "जागो|जाग जाओ|जाग जाएँ|जाग जाएं|सुनना शुरू करें|सुनना शुरू करो"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "मैं क्या बोल सकता हूँ|मैं क्या बोल सकती हूँ|मैं क्या बोल सकता हूं|मैं क्या बोल सकती हूं|मैं क्या कह सकता हूँ|मैं क्या कह सकती हूँ|कमांड दिखाएँ|कमांड दिखाएं|कमांड दिखाओ"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "वॉइस कंट्रोल सुन रहा है।"
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "कौन-सा? उसका नंबर बोलें।"
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "“{text}” नहीं मिला।"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "जब तक आप “जागो” नहीं बोलते, तब तक वॉइस कंट्रोल सोया रहता है।"

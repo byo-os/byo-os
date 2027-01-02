@@ -43,4 +43,4 @@ pub use shape::{
     Border, Corners, Fill, Glyph, Glyphs, Gradient, Mask, Mix, Picture, Ramp, RoundBox, Shadow,
     Way, letter_light,
 };
-pub use soften::{blur, blur_step, reduce};
+pub use soften::{blur, blur_step, enlarge_smoothly, reduce};

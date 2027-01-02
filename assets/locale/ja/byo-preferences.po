@@ -41,6 +41,875 @@ msgstr "設定エディター"
 msgid "More"
 msgstr "その他"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "スクリーンリーダー"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "画面の内容を読み上げます。⌘F5でいつでもオン/オフを切り替えられます。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "読み上げ速度"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "詳細度"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "「高」では使い方も読み上げます。"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "低"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "中"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "高"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "通知を読み上げる"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "読み上げている項目を枠で囲む"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "字幕を表示"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "読み上げ内容と主なキーです。アプリがスクリーンリーダーでどう動くかを試すときに便利です。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "句読点"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "なし"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "一部"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "すべて"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "絵文字"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "繰り返しは1回だけ読む"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "すべて読む"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "読まない"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "特殊な文字を簡単にする"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "SNSの投稿などで使われる装飾文字を通常の文字として読み、飾りを省きます。"
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "長いテキストを短くする"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "300文字まで"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "1,000文字まで"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "4,000文字まで"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "入力中に読み上げる内容"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "文字"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "単語"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "文字と単語"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "なし"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "スクリーンリーダーキー"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "矢印キーでの移動などのコマンドを使うときに、押したままにします。"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps LockまたはInsert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "ControlとOption"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "移動の単位"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "グループでは、リストやツールバーの中に入ってからその内容に移動します。"
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "すべての項目"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "グループ"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "1文字キーでの移動"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "ウェブサイトで、Hキーで見出し、Kキーでリンク、Bキーでボタンなどに移動します。"
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "タッチジェスチャー"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "ドラッグすると指の下の項目を読み上げ、スワイプで移動、ダブルタップで選択します。"
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "WaylandアプリとX11アプリを読み上げる"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "⌥⌘8でいつでもオン/オフを切り替え、⌥⌘=と⌥⌘-で倍率を変更できます。"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "拡大の方法"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "拡大鏡"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "下部に固定"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "倍率"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "拡大部分のフィルター"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "なし"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "グレイスケール"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "反転"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "グレイスケール反転"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "スマート反転"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "キーボードフォーカスを追う"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "入力している位置を表示します。"
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "画像を滑らかにする"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "ホバー"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "ホバーテキスト"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "ポインタの下にあるテキストを大きく表示します。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "ホバー入力"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "入力中の文字を大きく表示します。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "ホバーカラー"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "ポインタの下にある色の名前を表示します。"
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "ホバーテキストのサイズ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "色を反転"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "「スマート」では画像、ビデオ、アイコンの色はそのままです。"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "スマート"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "クラシック"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "ホワイトポイント"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "明るい色を抑えます。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "カラーフィルター"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "フィルター"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "赤/緑（1型2色覚）"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "緑/赤（2型2色覚）"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "青/黄（3型2色覚）"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "色合い"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "強さ"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "色合いの色"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "赤"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "オレンジ"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "黄"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "緑"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "青"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "紫"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "複合キー"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "修飾キーを同時に押す代わりに、1つずつ順に押します。2回押すとロックします。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "スローキー"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "キーを少しの間押し続けると入力されます。"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "短い"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "中間"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "長い"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "バウンスキー"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "同じキーがすぐにもう一度押されたときに無視します。"
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "キーの繰り返し"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "押している間キーを繰り返す"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "繰り返し開始までの時間"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "とても長い"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "マウスキー"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "テンキーでポインタを動かします。5でクリックします。"
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "マウスキーの速度"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "クリック"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "ダブルクリックの間隔"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "2回のクリックの間隔の上限"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "クリック中の小さな動きを無視"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "ポインタの安定化"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "揺れを減らす"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "マウスの動きを滑らかにします。"
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "クリック後に静止"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "滞留コントロール"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "ポインタが1か所にとどまるとクリックします。"
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "滞留時間"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "動きの許容範囲"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "パネルを表示"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "右クリック、ダブルクリック、ドラッグ用"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "ヘッドトラッキングと視線トラッキング"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "カメラを使用します。映像がこのコンピューターの外に送られたり、保存されたりすることはありません。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "ポインタを動かす方法"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "頭"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "目（試験的）"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "ヘッドポインタの速度"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "顔のジェスチャー"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "笑顔でクリックします。頭を左に傾けるとダブルクリック、右に傾けると右クリックします。"
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "音声入力のモデルを使ってこのコンピュータで作成されます。先にダウンロードが必要な場合があります。字幕は間違っていることがあり、音声入力中や音声コントロールの使用中は一時停止します。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "ライブキャプション"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "ビデオ、通話、その他のアプリで話されている内容を画面下部にテキストで表示します。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "音声コントロール"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "「保存をクリック」や「番号を表示」のように、画面に見えるものを言ってください。「何と言えばいい」と言うと、すべてのコマンドを確認できます。"
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "コマンド以外の言葉を入力"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "テキスト入力欄で"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "常に表示"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "なし"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "項目の番号"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "項目の名前"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "スイッチコントロール"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "1つまたは2つのキーやボタンでコンピューターを操作します。選択するまで、項目が順に強調表示されます。"
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "選択に使うキー"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "スペース"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "右Shift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "次の項目への移動に使うキー"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "なし"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "自動スキャン"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "自動スキャン"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "スキャンの間隔"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "繰り返し回数"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "1つのことに集中"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "暗くしない対象"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "⌃⌥⌘Fでいつでもオン/オフを切り替えられます。"
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "アクティブなウィンドウ"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "アクティブなアプリ"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "暗さ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "シングルアプリモード"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "次に使うアプリだけが使えるようになります。終了するには⌃⌥Escを押します。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "車両モーションキュー"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "画面の端のドットが車の動きに合わせて動き、乗り物酔いを軽減できることがあります。このデバイスにモーションセンサーが必要です。"
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "ドットを増やす"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "見出し"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "リンク"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "コントロール"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "テキスト入力欄"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "セクション"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "リスト"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "表"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "行"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "読み上げ速度"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "クモ"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "虫"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "ヘビ"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "ピエロ"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "ネズミ"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "鳥"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "犬"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "サメと海の生き物"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "血と注射針"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "どくろと幽霊"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "穴の集合体"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "高い場所"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}倍"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count}ミリ秒"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count}秒"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count}ピクセル"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "ローターを回したときに移動の単位にできるもの（この順）"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "ローター"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "絵文字と、これらが写っていることがわかっている画像（トランプの裏面やオンラインの壁紙など）を隠します。ウェブサイトの画像や自分のファイル内の画像は確認されません。"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "隠す画像の種類"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "声がインストールされていません。「読み上げテキスト」で入手してください。"
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speechが実行されていないため、読み上げできません。"
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "声"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "読み上げテキストと同じ"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "このデバイスに接続できません。時間をおいてもう一度試してください。"
@@ -136,10 +1005,6 @@ msgstr "「{setting}」の変更をやり直す"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "ウィンドウとボタン"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "テキスト"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -573,12 +1438,6 @@ msgstr "ウェブブラウザ"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "カレンダー"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "画像"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1106,11 +1965,6 @@ msgstr "メニュー"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "2列"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "フルスクリーン"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1653,6 +2507,7 @@ msgstr "大きい文字のみ"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "アクセシビリティ"
 
@@ -2715,6 +3570,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "テキスト 文字 サイズ コントラスト 動き ズーム ポインタ 大きく キーボード 音声入力"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "スクリーンリーダー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws pc-talker ナレーター 視覚障害 全盲 読み上げ 音声 声 ローター 点字"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "拡大とホバーテキスト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "拡大鏡 虫眼鏡 ズーム レンズ 大きく ホバー 入力 色 弱視 ロービジョン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "反転 スマート 色 色覚 色覚異常 色弱 色盲 グレースケール 白黒 ホワイトポイント 色合い"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "字幕 聴覚障害 難聴 文字起こし ビデオ 通話 音声 テキスト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "話す 声 音声操作 コマンド ハンズフリー 番号 グリッド"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "複合キーとスローキー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "修飾キー 固定キー バウンスキー フィルターキー マウスキー 繰り返し リピート 入力"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "ポインタコントロール"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "マウス ダブルクリック 速度 滞留 頭 顔 目 視線 トラッキング 震え 手ぶれ 安定 カメラ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "スイッチ アクセス スキャン 1つのボタン 補助 アダプティブ"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "集中と動き"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "集中モード フォーカス シングルアプリ アクセスガイド キオスク 恐怖症 クモ ピエロ ヘビ 怖い 隠す 画像 絵文字 車 乗り物酔い"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "読み上げテキスト"
 
@@ -3492,6 +4412,126 @@ msgstr "カーソル テーマ マウス"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws pc-talker ナレーター 視覚障害 全盲"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "スクリーンリーダー 速度 声 読み上げ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "拡大鏡 虫眼鏡 大きく 拡大"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "大きく 拡大 ポインタ カーソル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "大きく 拡大 テキスト 文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "色の名前 色覚 色覚異常 色盲"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "スマート クラシック 反転 ネガ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "色覚 色覚異常 色弱 色盲 1型 2型 3型 グレースケール 白黒 赤 緑"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "暗く 減らす 明るい まぶしい 強さ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "修飾キー 固定キー shift control 片手"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "長押し 遅延 震え"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "フィルターキー 繰り返し 二重 2回 震え"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "テンキー 数字キー ポインタ カーソル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "速度 マウス 時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "震え 手ぶれ 安定 滑らか マウス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "クリック 押さない ホバー ハンズフリー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "頭 顔 目 視線 トラッキング カメラ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "スクリーンリーダー 開発者 テスト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "話す 声 音声操作 コマンド ハンズフリー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "スイッチ アクセス スキャン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "集中モード フォーカス ウィンドウ 気が散る adhd 注意欠如"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "アクセスガイド キオスク 子供 子ども"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "車酔い 乗り物酔い ドット 吐き気 旅行"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "恐怖症 怖い クモ 蜘蛛 ピエロ ヘビ 蛇 虫 ゴキブリ 血 針 注射 絵文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "話す 声 音声認識 テキスト マイク 入力 whisper"
 
@@ -3540,11 +4580,6 @@ msgstr "読み上げテキストの声"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "読み上げ 話す 音声合成"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "読み上げ速度"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4343,10 +5378,6 @@ msgstr "この変更を適用するには、アプリを終了してください
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "アプリを終了"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "ナビゲーション"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6168,10 +7199,6 @@ msgid "Dictation Server"
 msgstr "音声入力のサーバー"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "読み上げ速度"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "読み上げコントロール"
 
@@ -6290,6 +7317,11 @@ msgstr "プロバイダー"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "思考レベル"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "非表示の画像"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6513,6 +7545,10 @@ msgstr "高"
 msgctxt "effort"
 msgid "Max"
 msgstr "最大"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: 画像"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

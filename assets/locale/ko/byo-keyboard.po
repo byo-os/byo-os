@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "스페이스"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "다음 키보드"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "키보드 가리기"
 
@@ -18,6 +30,103 @@ msgstr "키보드 보기"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "화면 키보드"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "명령"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "앞 글자 삭제"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "뒤 글자 삭제"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Esc"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "왼쪽 화살표"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "오른쪽 화살표"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "위쪽 화살표"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "아래쪽 화살표"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "글자"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "숫자"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "기호"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "받아쓰기"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "글쓰기 도구"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "이모티콘"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "트랙패드"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

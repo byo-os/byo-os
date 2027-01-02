@@ -1,0 +1,707 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr ""
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr ""
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr ""
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr ""
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr ""
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr ""
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr ""
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr ""
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr ""
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr ""
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr ""
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr ""
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr ""
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr ""
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr ""
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr ""
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr ""
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr ""
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr ""
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr ""
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr ""
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr ""
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr ""
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr ""
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
+msgid "Contacts"
+msgstr ""
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr ""
+
+#: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
+msgid "Reminders"
+msgstr ""
+
+#: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
+msgid "Mail"
+msgstr ""
+
+#: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
+msgid "Messages"
+msgstr ""
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr ""
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr ""
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr ""
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr ""
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr ""
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr ""
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr ""
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Screen recording"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr ""
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Control other apps"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr ""
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Scanning codes"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everyone in your address books."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your reminders."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Calendars"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your events."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Passwords"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can show notifications while you use other apps."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Global keyboard shortcuts"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Clipboard"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Nearby networks and devices"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can see their names, which can reveal your location."
+msgstr ""
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "When widgets are visible"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "All files"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "Internet and local network"
+msgstr ""
+
+#: libs/kit/src/permissions.rs
+msgid "It can send any data it has access to over the network."
+msgstr ""
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr ""
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr ""
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr ""
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr ""
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr ""
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr ""
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr ""
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr ""
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr ""

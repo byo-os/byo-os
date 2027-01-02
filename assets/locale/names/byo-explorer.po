@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr ""
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr ""
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr ""
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr ""
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr ""
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr ""
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr ""
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr ""
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr ""
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr ""
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr ""
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr ""
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr ""
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr ""

@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Зай"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "Дараагийн гар"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "Гарыг нуух"
 
@@ -18,6 +30,103 @@ msgstr "Гарыг харуулах"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "Дэлгэцийн гар"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "Тушаал"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "Өмнөхийг устгах"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "Дараахыг устгах"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "Зүүн сум"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "Баруун сум"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "Дээш сум"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "Доош сум"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "Үсэг"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "Тоо"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "Тэмдэг"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "Яриагаар бичих"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "Бичих хэрэгсэл"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "Эможи"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "Мэдрэгч самбар"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

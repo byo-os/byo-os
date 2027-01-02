@@ -31,6 +31,7 @@ use byo::screens::{self, Place, settle_apart};
 use byo::{FromProps, Prop};
 
 pub use edge::EdgeProps;
+pub use guests::draw_own;
 #[cfg(feature = "windows")]
 pub use monitors::has_focus;
 pub use monitors::{
@@ -40,7 +41,8 @@ pub use monitors::{
 pub use monitors::{ForMonitor, full_window};
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
-pub use remote::{Glides, RemoteHand, RemoteInput, RemoteStep};
+pub use pointer::to_plane;
+pub use remote::{Glides, RemoteHand, RemoteInput, RemoteStep, send as send_remote};
 #[cfg(feature = "gpu")]
 pub use turn::Going;
 #[cfg(all(test, feature = "gpu"))]
@@ -49,6 +51,7 @@ pub use turn::Old;
 pub use turn::way_to_content;
 pub use turn::{OrientationProps, Turned, Turns, to_content, turned_size};
 
+use crate::access::look::Looks;
 use crate::gpu::{self, RenderDevice};
 use crate::hdr::{Light, Lights};
 use crate::io::StdoutEmitter;
@@ -384,6 +387,16 @@ impl Screens {
         }
     }
 
+    /// The camera that draws what is on them
+    pub fn camera(&self) -> Option<Entity> {
+        self.camera
+    }
+
+    /// Where a finger in a window is on the plane. Nothing of that has changed yet, so this is where one sees it.
+    pub fn touched(&self, window: Entity, at: Vec2) -> Option<Vec2> {
+        self.from_window(window, at, |_| true)
+    }
+
     /// How many pixels a logical one has at a point
     pub fn scale_at(&self, point: Vec2) -> f32 {
         self.at(point).map_or(1.0, |s| s.shown)
@@ -669,7 +682,12 @@ pub fn arrange(
     insets: Query<(&ByoNode, &InsetProps)>,
     locked: Option<Res<crate::locked::Locked>>,
     mut turns: ResMut<Turns>,
-    (device, lights, ours): (Option<Res<RenderDevice>>, Res<Lights>, Ours),
+    (device, lights, ours, looks): (
+        Option<Res<RenderDevice>>,
+        Res<Lights>,
+        Ours,
+        Option<Res<Looks>>,
+    ),
     mut scale: ResMut<Scale>,
     mut screens: ResMut<Screens>,
     mut commands: Commands,
@@ -939,7 +957,9 @@ pub fn arrange(
             && settings.rendering.as_deref() == Some("composited")
             && new.iter().any(|s| crate::scale::is_between(s.shown)))
         // Drawn with fewer pixels than there are, each of which then becomes several
-        || new.iter().any(|s| s.zoom > 1.0);
+        || new.iter().any(|s| s.zoom > 1.0)
+        // Something is shown larger, or in other colors
+        || looks.is_some_and(|looks| looks.needs_picture());
     let old = screens.plane.take().filter(|_| !has_new_picture);
     if is_plane && !new.is_empty() {
         let is_composited = settings.rendering.as_deref() == Some("composited");

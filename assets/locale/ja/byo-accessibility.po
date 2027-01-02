@@ -1,0 +1,987 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "クリック"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "右クリック"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "ダブルクリック"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "ドラッグ"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "滞留コントロール"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "シングルアプリモードを終了"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "顔認識モデルがインストールされていません。"
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "カメラが見つかりませんでした。"
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "画面の中央を見て、動かないでください。"
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "ポインタが視線に合わせて動くようになりました。"
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "目を十分に認識できませんでした。もっと明るい場所でやり直してください。"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "白"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "黒"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "グレイ"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "ブラウン"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "ピンク"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "赤"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "オレンジ"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "黄色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "緑"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "ターコイズ"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "青"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "紫"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "暗い{color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "明るい{color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "スクリーンリーダーはオンです。"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "スクリーンリーダーはオンです。オフにするには{keys}を押してください。"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "スクリーンリーダーはオンです"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "画面の内容を読み上げます。タッチスクリーンでは、タップすると何かを読み上げ、ダブルタップすると押せます。"
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "オフにするには{keys}を押してください。"
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "オンのままにする"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "{modifier}を押しながら: → 次、← 前、スペースで押す、/ ヘルプ。オフ: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "選択済み"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "未選択"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "説明のない画像。説明を聞くには、Caps Lockを押しながらVを押してください。"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "説明のない画像"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "名称なし"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "見出し{count}個"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "これ以上ありません"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent}パーセント"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "少なめ"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "標準"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "すべて"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "なし"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "一部"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "これは説明できません。"
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "画像の説明を聞くには、設定の「作文ツール」で提供元を選択してください。"
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "説明を作成中…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "生成された説明: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "{place}の中"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "画面上を検索"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "見つかりません"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "すべて"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "見出し"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "リンク"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "コントロール"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "入力欄"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "セクション"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "画像"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "リスト"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "表"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "段落"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "行"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "単語"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "文字"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "読み上げ速度"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "詳細度"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "句読点"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Caps LockまたはInsertを押したまま操作します。左右の矢印キーですべての項目を順に移動します。上下の矢印キーで同じ種類の次の項目に移動し、Page UpとPage Downで種類を選びます。スペースキーで実行します。Aで続きを読み上げます。Fで検索します。Controlで停止します。"
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "リンク"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "ハッシュタグ"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "文字で描いた絵"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "ほか"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "長いコード"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{of}項目中{at}番目"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "大文字{letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "アットマーク"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "シャープ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "パーセント"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "アンド"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "プラス"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "イコール"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "アスタリスク"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "スラッシュ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "バックスラッシュ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "小なり"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "大なり"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "アンダースコア"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "縦棒"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "チルダ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "キャレット"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "割る"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "掛ける"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "マイナス"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "プラスマイナス"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "ルート"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "パイ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "ほぼ等しい"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "等しくない"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "以下"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "以上"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "無限大"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "度"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "コマンド"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "オプション"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "コントロール"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "シフト"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "デリート"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "リターン"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "右矢印"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "左矢印"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "上矢印"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "下矢印"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "黒丸"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "ドット"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "カンマ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "セミコロン"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "コロン"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "感嘆符"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "疑問符"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "左かっこ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "右かっこ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "左角かっこ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "右角かっこ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "左波かっこ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "右波かっこ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "引用符"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "アポストロフィ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "ハイフン"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "ダッシュ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "バッククォート"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "三点リーダー"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "スペース"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "改行"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "タブ"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "見出し1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "見出し2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "見出し3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "見出し"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "ボタン"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "ポップアップボタン"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "チェックボックス"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "ラジオボタン"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "スイッチ"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "スライダー"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "進行状況"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "テキスト入力欄"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "パスワード入力欄"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "タブ"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "画像"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "リスト"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "表"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "セル"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "ツールバー"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "タブグループ"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "メニュー"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "ダイアログ"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "警告"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "セクション"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "混在"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "オン"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "オフ"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "チェック済み"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "未チェック"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "展開済み"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "折りたたみ済み"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "使用不可"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "無効な値"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "必須"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "処理中"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "訪問済み"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "実行するとテキストを編集できます。"
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "上下の矢印キーで値を変更します。"
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "中に入ると内容を読めます。"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "実行すると使用できます。"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "下にスクロール"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "上にスクロール"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "任意の場所をポイント"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "次を右クリック"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "戻る"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "…をクリック|…を押す|…をタップ|…を選択|…番をクリック|…番|クリック …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "…をダブルクリック|…をダブルタップ|…番をダブルクリック|ダブルクリック …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "…を右クリック|…のメニューを開く|…番を右クリック|右クリック …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "番号を表示|番号表示"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "名前を表示|名前表示"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "グリッドを表示|グリッド表示|マウスグリッド"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "番号を隠す|番号を非表示|名前を隠す|名前を非表示|グリッドを隠す|グリッドを非表示|キャンセル"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "下にスクロール|下へスクロール|ページダウン"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "上にスクロール|上へスクロール|ページアップ"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "左にスクロール|左へスクロール"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "右にスクロール|右へスクロール"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "一番下までスクロール|一番下にスクロール|一番下へ"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "一番上までスクロール|一番上にスクロール|一番上へ"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "…を開く|…を開いて|…を起動|次を開く …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "…に切り替える|…に切り替え|…に移動|次に切り替える …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "ウィンドウを閉じる|ウィンドウを閉じて"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "ウィンドウを最小化|ウィンドウをしまう"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "ウィンドウを最大化"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "フルスクリーン|全画面|全画面表示"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "戻る|戻って|エスケープ|エスケープを押す"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "改行|エンターを押す|リターンを押す|エンターキーを押す"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "次の入力欄|次の欄|タブを押す|タブキーを押す"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "前の入力欄|前の欄"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "上に移動|上へ移動"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "下に移動|下へ移動"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "左に移動|左へ移動"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "右に移動|右へ移動"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "これを削除|削除|削除して"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "すべてを選択|すべて選択|全選択"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "これをコピー|コピー|コピーして"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "これをカット|カット|切り取り"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "これをペースト|ペースト|貼り付け"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "取り消す|取り消し|元に戻す"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "やり直す|やり直し"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "…と入力|…を入力|…と書く|次を入力 …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "…キーを押す|…のキーを押す|次のキーを押す …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "音声入力モード"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "コマンドモード"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "スリープ|聞き取りを停止|聞くのをやめて"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "起きて|スリープ解除|聞き取りを開始"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "何と言えばいい|コマンドを表示|コマンド一覧"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "音声コントロールが聞き取り中です。"
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "どれですか？番号を言ってください。"
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "「{text}」が見つかりませんでした。"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "「起きて」と言うまで音声コントロールはスリープします。"

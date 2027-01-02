@@ -41,6 +41,875 @@ msgstr "Тохиргооны файл засагч"
 msgid "More"
 msgstr "Бусад"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "Дэлгэц уншигч"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "Дэлгэц дээрх зүйлийг чангаар уншина. Хаанаас ч ⌘F5 дарж асаах эсвэл унтраана уу."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Унших хурд"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "Дэлгэрэнгүй байдал"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "“Их” нь зүйлсийг хэрхэн ашиглахыг бас хэлнэ."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "Бага"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "Дунд"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "Их"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "Мэдэгдлийг унших"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "Уншиж байгаа зүйлийн эргэн тойронд хүрээ харуулах"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Хадмал харуулах"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Уншиж буй зүйл ба хамгийн чухал товчнууд. Апп дэлгэц уншигчтай хэрхэн ажилладгийг туршихад хэрэгтэй."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "Цэг таслал"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "Байхгүй"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "Зарим"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "Бүгд"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "Эможи"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "Давтагдсаныг нэг удаа унших"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "Бүгдийг унших"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "Уншихгүй"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "Ер бусын текстийг хялбарчлах"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "Сошиал медиагийн нийтлэлд байдаг шиг гоёмсог үсгийг энгийн үсэг болгож уншаад, чимэглэлийг алгасна."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "Урт текстийг товчлох"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "300 тэмдэгтийн дараа"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "1,000 тэмдэгтийн дараа"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "4,000 тэмдэгтийн дараа"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "Бичих явцад унших зүйл"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "Тэмдэгт"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "Үг"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "Тэмдэгт ба үг"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "Юу ч уншихгүй"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Навигац"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "Дэлгэц уншигчийн товчлуур"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "Тушаал өгөхдөө дарж байна уу, жишээлбэл сумтай товчлуурын хамт дарж шилжинэ."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock эсвэл Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control ба Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "Шилжих хэлбэр"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "Бүлэгтэй үед жагсаалт эсвэл хэрэгслийн мөрийн доторх зүйлд хүрэхийн тулд дотор нь орно."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "Бүх зүйл"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "Бүлэг"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "Ганц үсгээр шилжих"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "Вебсайт дээр гарчиг руу H, холбоос руу K, товч руу B гэх мэтээр дарна уу."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "Мэдрэгчтэй зангаа"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "Хурууныхаа доорх зүйлийг сонсохын тулд чирч, шилжихийн тулд шудраад, сонгохын тулд хоёр товшино уу."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Wayland болон X11 аппыг унших"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "Томруулалт"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "Хаанаас ч ⌥⌘8 дарж асаах эсвэл унтрааж, ⌥⌘= болон ⌥⌘- дарж өөрчилнө үү."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "Томруулах хэлбэр"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "Томруулдаг шил"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "Доор бэхэлсэн"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "Томруулалтын хэмжээ"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "Томруулалтын шүүлтүүр"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "Байхгүй"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "Саарал өнгө"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "Урвуу"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "Урвуу саарал өнгө"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "Ухаалаг урвуулалт"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "Гарын фокусыг дагах"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "Бичиж байгаа газрыг харуулна."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "Зургийг зөөлрүүлэх"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "Заагчаар заах үед"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "Заасан текст"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "Заагчийн доорх текстийг томоор харуулна."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "Бичиж байгаа текст"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "Бичиж байгаа зүйлийг томоор харуулна."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "Заасан өнгө"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "Заагчийн доорх өнгөний нэрийг харуулна."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "Заасан текстийн хэмжээ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "Өнгийг урвуулах"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "“Ухаалаг” нь зураг, видео, дүрсийг хэвээр нь үлдээнэ."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "Ухаалаг"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "Сонгодог"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "Цагаан цэг"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "Тод өнгийг зөөлөн болгоно."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "Өнгөний шүүлтүүр"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "Шүүлтүүр"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "Улаан/ногоон (протанопи)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "Ногоон/улаан (дейтеранопи)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "Цэнхэр/шар (тританопи)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "Өнгөний туяа"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "Эрчим"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "Туяаны өнгө"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "Улаан"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "Улбар шар"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "Шар"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "Ногоон"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "Цэнхэр"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "Нил ягаан"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "Наалддаг товчлуур"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "Хослох товчлуурыг дарж байхын оронд нэг нэгээр нь дарна. Түгжихийн тулд хоёр удаа дарна уу."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "Удаан товчлуур"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "Товчлуурыг хэсэг дарж байж бичигдэнэ."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "Богино"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "Дунд"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "Урт"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "Давхар дарлтыг үл тоох"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "Дор нь дахин дарсан товчлуурыг үл тооно."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "Товчлуурын давталт"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "Дарж байх үед товчлуурыг давтах"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "Давтаж эхлэх хүртэлх хугацаа"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "Маш урт"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "Хулганы товчлуур"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "Заагчийг тооны хэсгээр хөдөлгөнө. 5 дарж товшино."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "Хулганы товчлуурын хурд"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "Товшилт"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "Хоёр товших завсар"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "Хоёр товшилтын хооронд байж болох хамгийн их хугацаа"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "Товших үеийн бага зэргийн хөдөлгөөнийг үл тоох"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "Тогтвортой заагч"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "Чичиргээг багасгах"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "Хулганы хөдөлгөөнийг жигд болгоно."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "Товшсоны дараа хөдөлгөхгүй байх"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "Тогтоож удирдах"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "Заагч нэг газарт тогтоход товшино."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "Тогтоох хугацаа"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "Хөдөлгөөний зөвшөөрөх хэмжээ"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "Самбарыг харуулах"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "Баруун товчоор товших, хоёр товших, чирэхэд"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "Толгой ба нүдний хөдөлгөөн дагах"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "Таны камерыг ашиглана. Зураг энэ компьютерээс хэзээ ч гарахгүй бөгөөд хадгалагдахгүй."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "Заагчийг хөдөлгөх арга"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "Толгой"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "Нүд (туршилтын)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "Толгойгоор хөдөлгөх заагчийн хурд"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "Нүүрний зангаа"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "Инээмсэглэж товшино. Толгойгоо зүүн тийш хазайлгаж хоёр товших ба баруун тийш хазайлгаж баруун товчоор товшино."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Энэ компьютер дээр яриагаар бичих загваруудаар үүсгэнэ, тэдгээрийг эхлээд татах шаардлагатай байж магадгүй. Хадмал алдаатай байж болох бөгөөд таныг яриагаар бичих эсвэл дуут удирдлага ашиглах үед түр зогсоно."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Шууд хадмал"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Видео, дуудлага болон бусад аппад хүмүүсийн хэлж буйг дэлгэцийн доод хэсэгт текстээр харуулна."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "Дуут удирдлага"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "Харж байгаа зүйлээ хэлнэ үү, жишээлбэл “Хадгалах дээр товш” эсвэл “Дугаар харуул”. Бүх тушаалыг харахын тулд “Юу хэлж болох вэ” гэж хэлнэ үү."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "Тушаал биш зүйлийг бичих"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "Текстийн талбарт"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "Үргэлж харуулах"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "Байхгүй"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "Зүйлийн дугаар"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "Зүйлийн нэр"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "Шилжүүлэгчээр удирдах"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "Компьютерийг нэг эсвэл хоёр товчлуур, товчоор ашиглах. Та нэгийг нь сонгох хүртэл зүйл бүрийг ээлжлэн тодруулна."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "Сонгох товчлуур"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Зай"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Баруун Shift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "Дараагийн зүйлд шилжих товчлуур"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "Байхгүй"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "Автоматаар гүйлгэн сонгох"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "Автоматаар гүйлгэн сонгох"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "Зүйл бүр дээр байх хугацаа"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "Давтах тоо"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "Нэг удаад нэг зүйл"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "Үүнээс бусдыг бүдгэрүүлэх"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "Хаанаас ч ⌃⌥⌘F дарж асаах эсвэл унтраана уу."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "Идэвхтэй цонх"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "Идэвхтэй апп"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "Бүдгэрүүлэлт"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "Нэг аппын горим"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "Зөвхөн таны дараа нь ашиглах аппыг ашиглаж болно. Дуусгахын тулд ⌃⌥Esc дарна уу."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "Тээврийн хэрэгслийн хөдөлгөөний дохио"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "Дэлгэцийн ирмэг дээрх цэгүүд машинтай хамт хөдөлж, машинд дотор муухайрахад тус болж магадгүй. Энэ төхөөрөмжид хөдөлгөөн мэдрэгч байх шаардлагатай."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "Илүү олон цэг"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "Гарчиг"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "Холбоос"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "Удирдлагын элементүүд"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "Текстийн талбар"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "Хэсэг"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "Текст"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "Жагсаалт"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "Хүснэгт"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "Мөр"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Унших хурд"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "Аалз"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "Шавж ба хорхой"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "Могой"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "Алиалагч"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "Хулгана ба харх"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "Шувууд"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "Нохой"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "Акул ба далайн амьтан"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "Цус ба зүү"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "Гавлын яс ба сүнс"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "Бөөгнөрсөн нүх"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "Өндөр газар"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} мс"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} сек"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} пиксел"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "Роторыг эргүүлэх үед юугаар шилжиж болох, энэ дарааллаар"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "Ротор"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "Эможи болон эдгээрийг харуулдаг нь мэдэгдэж байгаа зургийг, жишээлбэл хөзрийн ар тал, онлайн дэвсгэр зургийг нууна. Вебсайт болон таны файл доторх зургийг шалгахгүй."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "Дараахын зургийг нуух"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "Дуу хоолой суулгаагүй байна. “Уншиж өгөх текст” хэсгээс татна уу."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech ажиллаагүй тул юуг ч чангаар унших боломжгүй."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "Дуу хоолой"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "“Уншиж өгөх текст”-тэй ижил"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "Энэ төхөөрөмжид холбогдох боломжгүй. Дараа дахин оролдоно уу."
@@ -136,10 +1005,6 @@ msgstr "“{setting}” тохиргооны өөрчлөлтийг дахин �
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "Цонх ба товч"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "Текст"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -575,12 +1440,6 @@ msgstr "Веб хөтөч"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "Календарь"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "Зураг"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1108,11 +1967,6 @@ msgstr "Цэс"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "Хоёр багана"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "Бүтэн дэлгэц"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1657,6 +2511,7 @@ msgstr "Зөвхөн том текст"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "Хүртээмж"
 
@@ -2722,6 +3577,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "текстийн хэмжээ ялгарал хөдөлгөөн томруулах заагч том гар яриагаар бичих text size contrast motion zoom pointer larger keyboard dictation"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "Дэлгэц уншигч"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "дэлгэц уншигч хараагүй чангаар унших дуу хоолой ротор брайл voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "Томруулалт ба заасан текст"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "томруулдаг шил томруулах линз том заах бичих өнгө хараа муу magnifier magnify lens larger hover typing color low vision"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "урвуулах ухаалаг урвуу өнгөний сохор саарал цагаан цэг туяа invert smart inverted color blind blindness grayscale daltonize white point tint"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "хадмал сонсголгүй сонсголын бэрхшээл бичвэр видео дуудлага яриаг текст болгох"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "ярих тушаал гар ашиглахгүй дугаар тор speak commands hands free numbers grid"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "Наалддаг ба удаан товчлуур"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "хослох товчлуур давхар дарлт шүүх хулганы товчлуур давтах бичих modifier bounce filter keys mouse keys repeat typing"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "Заагчийн удирдлага"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "хулгана хоёр товших хурд тогтоох толгой нүүр нүд дагах салгалах чичрэх тогтворжуулах камер mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "шилжүүлэгч хандалт гүйлгэн сонгох нэг товч switch access scanning one button adaptive"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "Анхаарал сарниулах зүйл ба хөдөлгөөн"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "төвлөрөх горим нэг апп хүүхэд айдас аалз алиалагч могой зураг нуух эможи машин дотор муухайрах focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "Уншиж өгөх текст"
 
@@ -3499,6 +4419,126 @@ msgstr "курсорын загвар хулгана cursor theme mouse"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "хараагүй дэлгэц уншигч voiceover talkback nvda orca jaws narrator blind"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "дэлгэц уншигч хурд дуу хоолой screen reader speed voice"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "томруулдаг шил томруулах том magnifier magnify larger"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "том томруулах заагч larger magnify pointer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "том томруулах текст larger magnify text"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "өнгөний нэр өнгөний сохор name of the color blind"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "ухаалаг сонгодог урвуу негатив smart classic inverted negative"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "өнгөний сохор саарал улаан ногоон color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "бүдгэрүүлэх багасгах тод эрчим dim reduce bright intensity"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "хослох товчлуур нэг гараар modifier shift control one hand"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "дарж байх саатал салгалах hold delay tremor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "шүүх давтагдсан давхар салгалах filter repeated double tremor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "тооны хэсэг заагч number pad numpad pointer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "хурд хулгана хугацаа speed mouse time"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "салгалах тогтворжуулах жигд хулгана tremor stabilization smooth mouse"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "дарахгүйгээр товших заах гар ашиглахгүй click without pressing hover hands free"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "толгой нүүр нүд дагах камер харц head face eye tracking camera gaze"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "дэлгэц уншигч хөгжүүлэгч турших"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "ярих тушаал гар ашиглахгүй speak commands hands free"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "шилжүүлэгч хандалт гүйлгэн сонгох switch access scanning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "төвлөрөх горим цонх анхаарал сарних focus mode window distraction adhd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "хязгаарласан хандалт хүүхэд guided access kiosk child"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "машинд дотор муухайрах цэг огиулах аялал car sickness dots nausea travel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "фоби айдас аалз алиалагч могой шавж жоом цус зүү эможи phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "ярих дуу хоолой яриа таних текст болгох микрофон бичих speak voice speech recognition to text microphone typing whisper"
 
@@ -3547,11 +4587,6 @@ msgstr "Текст унших дуу хоолой"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "чангаар унших ярих текстийг яриа болгох read aloud speak text to speech"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "Унших хурд"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4354,10 +5389,6 @@ msgstr "Энэ өөрчлөлтийг хэрэгжүүлэхийн тулд ап
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "Аппаас гарах"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "Навигац"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6181,10 +7212,6 @@ msgid "Dictation Server"
 msgstr "Яриагаар бичих сервер"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "Унших хурд"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "Уншилтын удирдлага"
 
@@ -6303,6 +7330,11 @@ msgstr "Үйлчилгээ үзүүлэгч"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "Бодох түвшин"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "Нуусан зураг"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6526,6 +7558,10 @@ msgstr "Өндөр"
 msgctxt "effort"
 msgid "Max"
 msgstr "Дээд"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: зураг"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

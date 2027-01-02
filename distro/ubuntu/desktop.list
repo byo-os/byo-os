@@ -34,6 +34,8 @@ xdg-user-dirs
 slurp
 shared-mime-info
 hicolor-icon-theme
+# The screen reader reads apps with GTK and Qt with it.
+at-spi2-core
 curl
 ca-certificates
 

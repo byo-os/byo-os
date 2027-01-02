@@ -1,6 +1,7 @@
 //! The compositor: our own one with wgpu, and the [`engine`] that hosts of other platforms have in them. See
 //! `platforms/PLATFORMS.md`.
 
+mod access;
 mod buffer;
 mod capture;
 #[cfg(feature = "windows")]

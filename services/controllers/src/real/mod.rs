@@ -10,8 +10,6 @@ use byo_pads::state::State;
 pub mod database;
 #[cfg(target_os = "linux")]
 pub mod evdev;
-#[cfg(target_os = "linux")]
-pub mod iio;
 #[cfg(any(target_os = "macos", windows))]
 pub mod other;
 

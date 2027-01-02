@@ -41,6 +41,875 @@ msgstr "Trình sửa cấu hình"
 msgid "More"
 msgstr "Thêm"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "Trình đọc màn hình"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "Đọc thành tiếng nội dung trên màn hình. Bật hoặc tắt ở bất cứ đâu bằng ⌘F5."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Tốc độ đọc"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "Mức chi tiết"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "“Cao” còn cho biết cách sử dụng các mục."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "Thấp"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "Trung bình"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "Cao"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "Đọc thông báo"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "Hiển thị khung quanh nội dung được đọc"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Hiển thị phụ đề"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Nội dung được đọc và các phím quan trọng nhất. Hữu ích để thử cách một ứng dụng hoạt động với trình đọc màn hình."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "Dấu câu"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "Không có"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "Một số"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "Tất cả"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "Đọc một lần nếu lặp lại"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "Đọc tất cả"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "Không đọc"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "Đơn giản hóa văn bản khác thường"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "Đọc các chữ cái kiểu cách, chẳng hạn như trong bài đăng trên mạng xã hội, như chữ thường dùng và bỏ qua phần trang trí."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "Rút ngắn văn bản dài"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "Sau 300 ký tự"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "Sau 1.000 ký tự"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "Sau 4.000 ký tự"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "Trong khi nhập, đọc"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "Ký tự"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "Từ"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "Ký tự và từ"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "Không đọc gì"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Điều hướng"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "Phím trình đọc màn hình"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "Giữ phím này để ra lệnh, chẳng hạn cùng các phím mũi tên để di chuyển."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock hoặc Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control và Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "Di chuyển qua"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "Với nhóm, bạn đi vào danh sách hoặc thanh công cụ để đến nội dung bên trong."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "Tất cả các mục"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "Nhóm"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "Điều hướng bằng một chữ cái"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "Trên trang web, nhấn H cho tiêu đề, K cho liên kết, B cho nút, v.v."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "Cử chỉ chạm"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "Kéo để nghe nội dung dưới ngón tay, vuốt để di chuyển và chạm hai lần để chọn."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Đọc ứng dụng Wayland và X11"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "Thu phóng"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "Bật hoặc tắt ở bất cứ đâu bằng ⌥⌘8 và thay đổi bằng ⌥⌘= và ⌥⌘-."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "Kiểu thu phóng"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "Kính lúp"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "Cố định ở dưới"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "Độ phóng đại"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "Bộ lọc thu phóng"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "Không có"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "Thang xám"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "Đảo ngược"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "Thang xám đảo ngược"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "Đảo ngược thông minh"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "Đi theo tiêu điểm bàn phím"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "Hiển thị nơi bạn nhập."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "Làm mịn hình ảnh"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "Khi trỏ vào"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "Văn bản khi trỏ vào"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "Hiển thị bản lớn của văn bản bên dưới con trỏ."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "Văn bản khi nhập"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "Hiển thị bản lớn của nội dung bạn nhập."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "Màu khi trỏ vào"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "Hiển thị tên của màu bên dưới con trỏ."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "Cỡ văn bản khi trỏ vào"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "Đảo ngược màu"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "“Thông minh” giữ nguyên hình ảnh, video và biểu tượng."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "Thông minh"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "Cổ điển"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "Điểm trắng"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "Làm cho màu sáng bớt gắt."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "Bộ lọc màu"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "Bộ lọc"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "Đỏ/Xanh lá (mù màu đỏ, Protanopia)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "Xanh lá/Đỏ (mù màu xanh lá, Deuteranopia)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "Xanh dương/Vàng (mù màu xanh dương, Tritanopia)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "Phủ màu"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "Cường độ"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "Màu phủ"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "Đỏ"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "Cam"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "Vàng"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "Xanh lá"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "Tía"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "Phím dính"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "Nhấn lần lượt từng phím bổ trợ thay vì giữ chúng. Nhấn một phím hai lần để khóa phím đó."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "Phím chậm"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "Phải giữ phím một lúc thì phím mới được nhập."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "Ngắn"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "Vừa"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "Dài"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "Phím nảy"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "Bỏ qua phím được nhấn lại ngay lập tức."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "Lặp phím"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "Lặp lại phím khi giữ"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "Độ trễ trước khi lặp lại"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "Rất dài"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "Phím chuột"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "Di chuyển con trỏ bằng cụm phím số. Phím 5 để bấm."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "Tốc độ Phím chuột"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "Bấm"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "Khoảng cách giữa hai lần bấm đúp"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "Khoảng thời gian tối đa giữa hai lần bấm"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "Bỏ qua chuyển động nhỏ trong khi bấm"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "Ổn định con trỏ"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "Giảm rung"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "Làm mượt chuyển động của chuột."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "Giữ yên sau khi bấm"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "Điều khiển dừng con trỏ"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "Bấm khi con trỏ dừng ở một chỗ."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "Thời gian dừng"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "Dung sai chuyển động"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "Hiển thị bảng"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "Để bấm chuột phải, bấm đúp và kéo"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "Theo dõi đầu và mắt"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "Dùng camera của bạn. Hình ảnh không bao giờ rời khỏi máy tính này và không được lưu."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "Di chuyển con trỏ bằng"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "Đầu"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "Mắt (thử nghiệm)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "Tốc độ con trỏ theo đầu"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "Cử chỉ khuôn mặt"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "Mỉm cười để bấm. Nghiêng đầu sang trái để bấm đúp hoặc sang phải để bấm chuột phải."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Được tạo trên máy tính này bằng các mô hình đọc chính tả, có thể cần tải về trước. Phụ đề có thể sai và tạm dừng khi bạn đọc chính tả hoặc dùng Điều khiển bằng giọng nói."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Phụ đề trực tiếp"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Hiển thị lời nói trong video, cuộc gọi và ứng dụng khác dưới dạng văn bản ở cuối màn hình."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "Điều khiển bằng giọng nói"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "Nói những gì bạn thấy, chẳng hạn như “Bấm Lưu” hoặc “Hiện số”. Nói “Tôi có thể nói gì” để xem tất cả lệnh."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "Nhập những gì không phải là lệnh"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "Trong trường văn bản"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "Luôn hiển thị"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "Không có"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "Số của mục"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "Tên mục"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "Điều khiển công tắc"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "Dùng máy tính bằng một hoặc hai phím hay nút. Từng mục lần lượt được tô sáng cho đến khi bạn chọn một mục."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "Chọn bằng"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Dấu cách"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Shift phải"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "Mục tiếp theo bằng"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "Không có"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "Quét tự động"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "Quét tự động"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "Thời gian quét"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "Số vòng lặp"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "Từng việc một"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "Làm tối mọi thứ trừ"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "Bật hoặc tắt ở bất cứ đâu bằng ⌃⌥⌘F."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "Cửa sổ đang hoạt động"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "Ứng dụng đang hoạt động"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "Mức làm tối"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "Chế độ một ứng dụng"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "Chỉ có thể sử dụng ứng dụng mà bạn dùng tiếp theo. Nhấn ⌃⌥Esc để kết thúc."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "Gợi ý chuyển động của xe"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "Các chấm ở cạnh màn hình chuyển động theo xe, có thể giúp giảm say xe. Cần có cảm biến chuyển động trên thiết bị này."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "Nhiều chấm hơn"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "Tiêu đề"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "Liên kết"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "Điều khiển"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "Trường văn bản"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "Các phần"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "Danh sách"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "Bảng"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "Dòng"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Tốc độ đọc"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "Nhện"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "Côn trùng và sâu bọ"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "Rắn"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "Chú hề"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "Chuột"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "Chim"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "Chó"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "Cá mập và sinh vật biển"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "Máu và kim tiêm"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "Đầu lâu và ma"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "Cụm lỗ nhỏ"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "Độ cao"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} ms"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} giây"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} px"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "Những loại mục để di chuyển khi bạn xoay rotor, theo thứ tự này"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "Rotor"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "Ẩn emoji và những hình ảnh được biết là có nội dung này, chẳng hạn như mặt sau quân bài và hình nền trực tuyến. Hình trên trang web và trong tệp của bạn không được kiểm tra."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "Ẩn hình ảnh về"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "Chưa cài đặt giọng nào. Tải giọng trong Văn bản được đọc."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech không chạy nên không thể đọc thành tiếng."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "Giọng"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "Giống như Văn bản được đọc"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "Không thể liên lạc với thiết bị này. Hãy thử lại sau."
@@ -136,10 +1005,6 @@ msgstr "Làm lại thay đổi {setting}"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "Cửa sổ và nút"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "Văn bản"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -573,12 +1438,6 @@ msgstr "Trình duyệt web"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "Lịch"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "Hình ảnh"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1106,11 +1965,6 @@ msgstr "Menu"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "Hai cột"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "Toàn màn hình"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1653,6 +2507,7 @@ msgstr "Chỉ chữ lớn"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "Trợ năng"
 
@@ -2715,6 +3570,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "cỡ chữ độ tương phản chuyển động thu phóng con trỏ lớn hơn bàn phím đọc chính tả"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "Trình đọc màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws narrator trình đọc màn hình khiếm thị mù đọc thành tiếng giọng nói rotor chữ nổi braille"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "Thu phóng và văn bản khi trỏ vào"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "kính lúp phóng đại thấu kính lớn hơn trỏ vào hover nhập màu thị lực kém"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "đảo ngược thông minh đảo màu mù màu thang xám daltonize điểm trắng phủ màu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "phụ đề khiếm thính điếc bản chép lời video cuộc gọi lời nói thành văn bản"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "nói ra lệnh giọng nói rảnh tay số lưới"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "Phím dính và phím chậm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "phím bổ trợ nảy lọc phím chuột lặp lại nhập gõ sticky keys slow keys"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "Điều khiển con trỏ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "chuột bấm đúp tốc độ dừng dwell đầu khuôn mặt mắt theo dõi run rung ổn định camera"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "công tắc switch tiếp cận quét một nút thích ứng"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "Xao nhãng và chuyển động"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "chế độ tập trung một ứng dụng truy cập được hướng dẫn kiosk ám ảnh nhện chú hề rắn sợ ẩn hình ảnh emoji ô tô say xe"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "Văn bản được đọc"
 
@@ -3492,6 +4412,126 @@ msgstr "của con trỏ chủ đề chuột"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws narrator khiếm thị mù"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "trình đọc màn hình tốc độ giọng nói"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "kính lúp phóng đại lớn hơn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "lớn hơn phóng đại con trỏ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "lớn hơn phóng đại văn bản"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "tên màu mù màu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "thông minh cổ điển đảo ngược âm bản"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "mù màu protanopia deuteranopia tritanopia thang xám đỏ xanh lá"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "làm mờ giảm sáng chói cường độ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "phím bổ trợ shift control một tay sticky keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "giữ độ trễ run tay slow keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "lọc lặp lại nhấn đôi run tay bounce keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "cụm phím số bàn phím số numpad con trỏ mouse keys"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "tốc độ chuột thời gian"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "run tay ổn định mượt chuột"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "bấm không cần nhấn trỏ vào rảnh tay dwell"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "đầu khuôn mặt mắt theo dõi camera ánh nhìn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "trình đọc màn hình nhà phát triển thử nghiệm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "nói ra lệnh giọng nói rảnh tay"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "công tắc switch tiếp cận quét"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "chế độ tập trung cửa sổ xao nhãng adhd tăng động giảm chú ý"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "truy cập được hướng dẫn kiosk trẻ em"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "say xe ô tô chấm buồn nôn đi lại"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "ám ảnh sợ nhện arachnophobia chú hề rắn côn trùng gián máu kim tiêm emoji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "nói giọng nói nhận dạng thành văn bản micrô gõ whisper"
 
@@ -3540,11 +4580,6 @@ msgstr "Giọng cho văn bản được đọc"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "đọc thành tiếng đọc văn bản thành giọng nói"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "Tốc độ đọc"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4343,10 +5378,6 @@ msgstr "Thoát ứng dụng để áp dụng thay đổi này."
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "Thoát ứng dụng"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "Điều hướng"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6168,10 +7199,6 @@ msgid "Dictation Server"
 msgstr "Máy chủ đọc chính tả"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "Tốc độ đọc"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "Điều khiển khi đọc"
 
@@ -6290,6 +7317,11 @@ msgstr "Nhà cung cấp"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "Nỗ lực"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "Hình ảnh bị ẩn"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6513,6 +7545,10 @@ msgstr "Cao"
 msgctxt "effort"
 msgid "Max"
 msgstr "Tối đa"
+
+#: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: hình ảnh"
 
 #: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"

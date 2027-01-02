@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "مسافة"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "لوحة المفاتيح التالية"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "إخفاء لوحة المفاتيح"
 
@@ -18,6 +30,103 @@ msgstr "إظهار لوحة المفاتيح"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "لوحة المفاتيح على الشاشة"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "الأمر"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "حذف للخلف"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "حذف للأمام"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "السهم الأيسر"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "السهم الأيمن"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "السهم لأعلى"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "السهم لأسفل"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "حروف"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "الأرقام"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "الرموز"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "إملاء"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "أدوات الكتابة"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "الرموز التعبيرية"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "لوحة التعقب"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

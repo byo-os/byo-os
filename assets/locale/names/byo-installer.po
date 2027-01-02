@@ -1,0 +1,499 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr ""
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr ""
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr ""
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk."
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Time Zone"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Account"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr ""
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr ""
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "You can’t undo this action."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr ""

@@ -5,6 +5,7 @@ use std::path::PathBuf;
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
+use byo_kit::phobias::Avoided;
 use jiff::Timestamp;
 use jiff::civil::Date;
 
@@ -46,6 +47,8 @@ pub struct Browse {
     /// What was asked for last, and the number of that question
     step: Option<(u64, Step)>,
     trouble: Option<Trouble>,
+    /// Nothing with a title about these
+    pub avoided: Avoided,
 }
 
 impl Browse {
@@ -68,6 +71,7 @@ impl Browse {
             asked: 0,
             step: None,
             trouble: None,
+            avoided: Avoided::default(),
         }
     }
 
@@ -165,7 +169,12 @@ impl Browse {
         match &step {
             Step::List(from) => match self.source.read_list(self.topic, from, &reply.body) {
                 Ok(part) => {
-                    self.left.extend(part.entries);
+                    let avoided = &self.avoided;
+                    let is_wanted = |e: &Entry| {
+                        let picture = e.picture.as_ref();
+                        picture.is_none_or(|p| !avoided.is_about(&p.title))
+                    };
+                    self.left.extend(part.entries.into_iter().filter(is_wanted));
                     self.next = part.next;
                 }
                 Err(trouble) => {
@@ -177,7 +186,8 @@ impl Browse {
                 // Without anything, it isn't for us. Otherwise it comes next.
                 let id = id.clone();
                 let picture = self.source.read_details(&reply.body)?;
-                if picture.is_some() {
+                let is_wanted = |p: &Picture| !self.avoided.is_about(&p.title);
+                if picture.as_ref().is_some_and(is_wanted) {
                     self.left.push_front(Entry { id, picture });
                 }
             }

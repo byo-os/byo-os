@@ -128,6 +128,8 @@ in
     };
     services.udisks2.enable = true;
     services.upower.enable = true;
+    # The screen reader reads apps with GTK and Qt with it.
+    services.gnome.at-spi2-core.enable = true;
     services.printing.enable = lib.mkDefault true;
     services.avahi.enable = lib.mkDefault true;
     programs.xwayland.enable = true;

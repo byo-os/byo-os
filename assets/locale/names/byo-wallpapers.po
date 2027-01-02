@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr ""
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr ""
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr ""
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr ""
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr ""
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr ""
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr ""
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr ""
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr ""
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr ""

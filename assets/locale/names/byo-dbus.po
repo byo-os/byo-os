@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr ""
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr ""
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr ""
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr ""

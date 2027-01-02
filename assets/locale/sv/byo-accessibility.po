@@ -1,0 +1,988 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "Klicka"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "Högerklicka"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "Dubbelklicka"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "Dra"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "Uppehållskontroll"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "Avsluta läget för en app"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "Ansiktsmodellerna är inte installerade."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "Ingen kamera hittades."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "Titta mitt på skärmen och håll dig stilla."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "Pekaren följer nu ögonen."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "Ögonen syntes inte tillräckligt bra. Försök igen med mer ljus."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "vit"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "svart"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "grå"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "brun"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "rosa"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "röd"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "orange"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "gul"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "grön"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "turkos"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "blå"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "lila"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "mörk{color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "ljus{color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "Skärmläsaren är på."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "Skärmläsaren är på. Tryck på {keys} för att stänga av den."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "Skärmläsaren är på"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "Den läser upp det som finns på skärmen. På en pekskärm trycker du på något för att höra vad det är och dubbeltrycker för att aktivera det."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "Tryck på {keys} för att stänga av den."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "Behåll på"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "Håll {modifier}: → nästa, ← föregående, blanksteg trycker, / hjälp. Stäng av: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "markerad"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "inte markerad"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "bild utan beskrivning. Tryck på V med Caps Lock för att få den beskriven."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "bild utan beskrivning"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "namnlös"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} rubrik"
+msgstr[1] "{count} rubriker"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "Inget mer"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} procent"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "lite"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "normalt"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "allt"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "inga"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "några"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "Det här går inte att beskriva."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "Välj vem som beskriver bilder i Inställningar, Skrivverktyg."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "Beskriver…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "Genererad beskrivning: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "i {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "Sök på skärmen"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "Hittades inte"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "Allt"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "Rubriker"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "Länkar"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "Kontroller"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "Fält"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "Avsnitt"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "Listor"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "Tabeller"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "Stycken"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "Rader"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "Ord"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "Tecken"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "Talhastighet"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "Utförlighet"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "Skiljetecken"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Håll ner Caps Lock eller Insert. Med vänster och höger går du igenom allt. Med upp och ner går du till nästa av en typ, och med Page Up och Page Down väljer du typ. Mellanslag aktiverar. A läser vidare. F söker. Control stoppar."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "länk"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "hashtagg"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "teckning gjord av tecken"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "med mera"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "lång kod"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} av {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "stort {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "snabel-a"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "nummertecken"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "procent"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "och"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "plus"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "lika med"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "asterisk"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "snedstreck"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "omvänt snedstreck"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "mindre än"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "större än"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "understreck"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "lodstreck"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "tilde"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "cirkumflex"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "delat med"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "gånger"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "minus"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "plus eller minus"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "kvadratroten ur"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "pi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "ungefär"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "inte lika med"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "högst"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "minst"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "oändligheten"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "grader"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Kommando"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Alternativ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Skift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Backsteg"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Retur"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "högerpil"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "vänsterpil"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "uppåtpil"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "nedåtpil"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "punkttecken"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "punkt"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "komma"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "semikolon"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "kolon"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "utropstecken"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "frågetecken"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "vänsterparentes"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "högerparentes"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "vänster hakparentes"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "höger hakparentes"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "vänster klammerparentes"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "höger klammerparentes"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "citattecken"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "apostrof"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "tankstreck"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "långt tankstreck"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "grav accent"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "uteslutningstecken"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "mellanslag"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "ny rad"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "tabb"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "rubrik 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "rubrik 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "rubrik 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "rubrik"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "knapp"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "popupmenyknapp"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "kryssruta"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "alternativknapp"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "omkopplare"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "reglage"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "förlopp"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "textfält"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "lösenordsfält"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "flik"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "bild"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "lista"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "tabell"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "cell"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "verktygsfält"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "flikar"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "meny"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "dialogruta"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "varning"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "avsnitt"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "delvis markerad"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "på"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "av"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "ikryssad"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "inte ikryssad"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "utökad"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "komprimerad"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "inte tillgänglig"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "ogiltig"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "obligatorisk"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "upptagen"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "besökt"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "Aktivera för att redigera texten."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "Använd upp och ner för att ändra värdet."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "Gå in för att läsa det som finns där."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "Aktivera för att använda."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "Rulla nedåt"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "Rulla uppåt"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "Peka var som helst"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "Högerklicka härnäst"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "Gå bakåt"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "klicka på …|klicka …|tryck på …|välj …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "dubbelklicka på …|dubbelklicka …|dubbeltryck på …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "högerklicka på …|högerklicka …|öppna menyn för …|öppna meny för …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "visa nummer|visa siffror"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "visa namn"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "visa rutnät|visa rutnätet|musrutnät"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "göm nummer|göm namn|göm rutnät|avbryt"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "rulla nedåt|rulla ner|sida ner"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "rulla uppåt|rulla upp|sida upp"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "rulla åt vänster|rulla vänster"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "rulla åt höger|rulla höger"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "rulla längst ner|rulla till slutet"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "rulla längst upp|rulla till början"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "öppna …|starta …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "växla till …|byt till …|gå till …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "stäng fönstret|stäng fönster"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "minimera fönstret|minimera fönster"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "maximera fönstret|maximera fönster"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "helskärm"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "gå tillbaka|gå bakåt|tillbaka|escape"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "ny rad|tryck på retur|tryck på enter"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "nästa fält|tryck på tabb"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "föregående fält|förra fältet"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "flytta uppåt|flytta upp|gå uppåt"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "flytta nedåt|flytta ner|gå nedåt"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "flytta åt vänster|flytta vänster|gå åt vänster"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "flytta åt höger|flytta höger|gå åt höger"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "radera det|radera|ta bort det|ta bort"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "markera allt"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "kopiera det|kopiera"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "klipp ut det|klipp ut"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "klistra in det|klistra in"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "ångra det|ångra"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "gör om det|gör om"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "skriv …|skriv in …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "tryck på tangenten …|tryck på tangent …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "dikteringsläge"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "kommandoläge"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "gå och sov|sluta lyssna"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "vakna|börja lyssna"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "vad kan jag säga|visa kommandon"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "Röststyrning lyssnar."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "Vilket objekt? Säg numret."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "”{text}” hittades inte."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "Röststyrning sover tills du säger ”vakna”."

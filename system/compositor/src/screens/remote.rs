@@ -110,6 +110,13 @@ pub struct RemoteHand {
     moved: usize,
 }
 
+impl RemoteHand {
+    /// Whether the pointer was moved with a message in this update
+    pub fn has_moved(&self) -> bool {
+        self.moved > 0
+    }
+}
+
 /// Before [`send`]: a button of a real mouse is that of someone here, and if it moves, one sees that of the system.
 pub fn notice(
     mut buttons: MessageReader<MouseButtonInput>,

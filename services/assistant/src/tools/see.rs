@@ -211,7 +211,7 @@ fn pick(work: &Work, input: &Input) -> Result<Window, String> {
 // Pictures
 
 /// What the compositor has shared, and how many pixels there are for a logical one
-fn read(props: &[Prop]) -> Result<(Picture, f64), String> {
+pub fn read(props: &[Prop]) -> Result<(Picture, f64), String> {
     let wrong = || "the picture can't be read".to_owned();
     let side = |name| number(props, name).filter(|n| (1.0..=32_768.0).contains(n));
     let (width, height) = (

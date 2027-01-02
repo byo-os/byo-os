@@ -1,6 +1,7 @@
 //! Writing tools: changing text that someone has selected, or saying what is in it. Nothing is sent before someone
 //! has agreed to who gets it, and nothing comes back before they have accepted it. See `ASSISTANT.md`.
 
+mod describe;
 mod translate;
 
 use std::collections::BTreeMap;
@@ -21,6 +22,7 @@ use crate::panel::{Look, Panel, Shown};
 use crate::prompts::{Action, LONGEST, Prompt, clean, fit};
 use crate::provider::{Job, OLLAMA_CLOUD, Progress, Provider, Task, Who, ollama_cloud};
 use crate::web::Stop;
+use describe::Description;
 use translate::Translation;
 
 pub const TYPE: &str = "writing-tools";
@@ -99,6 +101,8 @@ pub struct Writing {
     /// Those that an app shows itself
     translations: BTreeMap<u64, Translation>,
     told_translations: u64,
+    /// What someone wants to know about a picture
+    description: Option<Description>,
     asked: BTreeMap<u64, (Asked, Stop)>,
     /// Questions from the settings: where the answers go, and what it is about
     questions: BTreeMap<u64, (u64, Who)>,
@@ -151,6 +155,7 @@ impl Writing {
             requests: BTreeMap::new(),
             translations: BTreeMap::new(),
             told_translations: 0,
+            description: None,
             asked: BTreeMap::new(),
             questions: BTreeMap::new(),
             clips: BTreeMap::new(),
@@ -252,6 +257,7 @@ impl Writing {
         match kind {
             "write" => self.write(seq, props),
             "translate" => self.translate(seq, props),
+            "describe" => self.describe(seq, props),
             "providers" => {
                 let task = Task::Providers(self.agents.clone());
                 self.ask_for(Asked::Providers(seq), task);
@@ -538,6 +544,9 @@ impl Writing {
         let Some(progress) = self.hear_translation(job, progress) else {
             return;
         };
+        let Some(progress) = self.hear_description(job, progress) else {
+            return;
+        };
         let found = self.requests.iter().find(|(_, r)| r.job == job);
         let Some(number) = found.map(|(number, _)| *number) else {
             return;
@@ -758,6 +767,9 @@ impl Writing {
         if id.starts_with("translate-") {
             return Some(kind == "press" && self.answered_translation(id, props));
         }
+        if id == "describe" {
+            return Some(kind == "press" && self.answered_pictures(props));
+        }
         let rest = id.strip_prefix('w')?;
         let (number, part) = rest.split_once('-').unwrap_or((rest, ""));
         let number: u64 = number.parse().ok()?;
@@ -828,6 +840,7 @@ impl Writing {
     pub fn end(&mut self) {
         self.requests.values().for_each(|r| r.stop.stop());
         self.end_translations();
+        self.end_description("cancelled");
         self.asked.values().for_each(|(_, stop)| stop.stop());
     }
 }

@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "スペース"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "次のキーボード"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "キーボードを非表示"
 
@@ -18,6 +30,103 @@ msgstr "キーボードを表示"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "画面キーボード"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "コマンド"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "前の文字を削除"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "後ろの文字を削除"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Esc"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "左矢印"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "右矢印"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "上矢印"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "下矢印"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "文字"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "数字"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "記号"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "音声入力"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "作文ツール"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "絵文字"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "トラックパッド"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
