@@ -189,6 +189,7 @@ std::unique_ptr<Widget> makeSegmented(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeTabs(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSelect(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSlider(NodeId id, WidgetHost *host);
+std::unique_ptr<Widget> makeDial(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeScrollBar(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeStepper(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeProgressBar(NodeId id, WidgetHost *host);
