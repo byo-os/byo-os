@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Хөдөлгөөнт эффектийг аль болох багасгах."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Төлөвийн гэрэл шиг зөвхөн өнгөөр харуулах зүйлийг дүрсээр ч харуулна."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Бүгдийг суурин компьютер эсвэл утас дээрх шиг харуулах. “auto” бол дэлгэцийн хэмжээнээс хамаарна."
 
@@ -770,6 +774,10 @@ msgstr "Хэрэгслийн мөр дэх “Буцах”, “Урагш” т
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "Тоог нэмэх, хасах товчнуудын байрлал. Хоосон бол загвар шийднэ."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "Эргүүлэгчийн эргэн тойрны хуваарь: нум эсвэл зураас. Хоосон бол загвар шийднэ."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

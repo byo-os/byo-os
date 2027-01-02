@@ -1646,6 +1646,15 @@ msgstr "Aumentar contraste"
 msgid "Reduce motion"
 msgstr "Reduzir movimento"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "Diferenciar sem cor"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "As luzes de estado têm formas diferentes."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "Os ajustes não estão disponíveis porque o byo-settings não está em execução"
@@ -2774,6 +2783,11 @@ msgstr "mais alto acessibilidade"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "menos animações acessibilidade"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "daltônico daltonismo cor formas luzes estado acessibilidade"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5629,6 +5643,10 @@ msgstr "Contraste"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "Movimento Reduzido"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "Diferenciar sem cor"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

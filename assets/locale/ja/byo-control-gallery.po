@@ -117,6 +117,119 @@ msgstr "進行状況"
 msgid "Nobody knows how long"
 msgstr "所要時間不明"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "スピナー"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "ダイヤル"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "音量"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "バランス"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "ランプ、リンク、ヘルプ"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "ステータスランプ"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "低速"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "失敗"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "リンク"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "ウェブサイト"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "表示済み"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "用語"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "ヘルプボタン"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "数値"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "通貨"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "会計"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "パーセント"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "形式付き"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "カード番号"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IPアドレス"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MACアドレス"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "シリアル番号"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "選択肢付き"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "コンボボックス"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "トークンフィールド"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "標準"

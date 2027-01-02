@@ -117,6 +117,119 @@ msgstr "Tiến độ"
 msgid "Nobody knows how long"
 msgstr "Không rõ mất bao lâu"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Vòng xoay hoạt động"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Núm xoay"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Âm lượng"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Cân bằng"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Đèn, liên kết và trợ giúp"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Đèn trạng thái"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Chậm"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Không thành công"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Liên kết"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Trang web"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Đã truy cập"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Thuật ngữ"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Nút trợ giúp"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Số"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Kế toán"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Phần trăm"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Có định dạng"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Số thẻ"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "Địa chỉ IP"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "Địa chỉ MAC"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Số sê-ri"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Có lựa chọn"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Hộp kết hợp"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Trường thẻ"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Thông thường"

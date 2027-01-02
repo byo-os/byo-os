@@ -233,7 +233,7 @@ impl App {
                 self.last = format!("{id}: {}", all.join(" "));
             }
             (_, "change" | "select") => {
-                let names = ["value", "checked", "selected"];
+                let names = ["value", "values", "checked", "selected"];
                 let Some(value) = names.into_iter().find_map(|name| get(props, name)) else {
                     return false;
                 };

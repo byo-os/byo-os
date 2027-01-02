@@ -117,6 +117,119 @@ msgstr "Ход выполнения"
 msgid "Nobody knows how long"
 msgstr "Неизвестно, сколько ждать"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Индикатор активности"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Поворотные регуляторы"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Громкость"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Баланс"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Индикаторы, ссылки и справка"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Индикаторы состояния"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Медленно"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Ошибка"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Ссылки"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Сайт"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Посещённая"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Термин"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Кнопка справки"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Число"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Валюта"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Бухгалтерский учёт"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Проценты"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "С форматом"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Номер карты"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP-адрес"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC-адрес"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Серийный номер"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "С вариантами"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Поле со списком"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Поле токенов"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Обычная"

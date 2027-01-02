@@ -117,6 +117,119 @@ msgstr "Явц"
 msgid "Nobody knows how long"
 msgstr "Хэр удахыг хэн ч мэдэхгүй"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Ажиллагааны тэмдэг"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Эргүүлэгчид"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Дууны түвшин"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Тэнцвэр"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Гэрэл, холбоос, тусламж"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Төлөвийн гэрэл"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Удаан"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Амжилтгүй"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Холбоос"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Үзсэн"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Нэр томьёо"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Тусламжийн товч"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Тоо"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Валют"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Нягтлан бодох бүртгэл"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Хувь"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Хэлбэртэй"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Картын дугаар"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP хаяг"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC хаяг"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Серийн дугаар"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Сонголттой"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Хосолсон талбар"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Токены талбар"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Энгийн"

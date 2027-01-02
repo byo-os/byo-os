@@ -6,6 +6,10 @@ msgstr ""
 "Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "विकल्प दिखाएँ"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "कोई अनुमान नहीं मिला"

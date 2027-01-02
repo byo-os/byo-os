@@ -117,6 +117,119 @@ msgstr "Fortschritt"
 msgid "Nobody knows how long"
 msgstr "Dauer unbekannt"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Aktivitätsrad"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Drehregler"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Lautstärke"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Balance"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Leuchten, Links und Hilfe"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Statusleuchten"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Langsam"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Links"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Website"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Besucht"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Begriff"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Hilfetaste"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Zahl"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Währungen"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Buchhaltung"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Prozent"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Mit Format"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Kartennummer"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP-Adresse"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC-Adresse"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Seriennummer"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Mit Auswahl"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Kombinationsfeld"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Token-Feld"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Gewöhnlich"

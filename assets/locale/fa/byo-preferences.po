@@ -1646,6 +1646,15 @@ msgstr "افزایش کنتراست"
 msgid "Reduce motion"
 msgstr "کاهش حرکت"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "تمایز بدون رنگ"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "چراغ‌های وضعیت شکل‌های متفاوتی دارند."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "تنظیمات در دسترس نیست، چون byo-settings در حال اجرا نیست"
@@ -2774,6 +2783,11 @@ msgstr "بیشتر بالا دسترس‌پذیری"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "کمتر انیمیشن پویانمایی دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "کوررنگی رنگ شکل چراغ وضعیت دسترس‌پذیری"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5629,6 +5643,10 @@ msgstr "کنتراست"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "کاهش حرکت"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "تمایز بدون رنگ"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

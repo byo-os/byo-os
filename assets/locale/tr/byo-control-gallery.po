@@ -117,6 +117,119 @@ msgstr "İlerleme"
 msgid "Nobody knows how long"
 msgstr "Ne kadar süreceği belli değil"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Etkinlik çarkı"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Döner düğmeler"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Ses yüksekliği"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Denge"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Işıklar, bağlantılar ve yardım"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Durum ışıkları"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Yavaş"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Başarısız"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Bağlantılar"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Web sitesi"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Ziyaret edildi"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Terim"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Yardım düğmesi"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Sayı"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Muhasebe"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Yüzde"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Biçimli"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Kart numarası"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP adresi"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC adresi"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Seri numarası"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Seçenekli"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Birleşik giriş kutusu"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Simge alanı"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Sıradan"

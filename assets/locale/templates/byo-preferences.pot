@@ -1644,6 +1644,15 @@ msgstr ""
 msgid "Reduce motion"
 msgstr ""
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr ""
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr ""
@@ -2771,6 +2780,11 @@ msgstr ""
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "less animations accessibility"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
 msgstr ""
 
 #: apps/preferences/src/pages.rs
@@ -5626,6 +5640,10 @@ msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
 msgstr ""
 
 #: apps/preferences/src/undo.rs

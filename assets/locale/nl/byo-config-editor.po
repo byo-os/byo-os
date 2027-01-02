@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Beperk animaties tot een minimum."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Ook met vormen tonen wat anders alleen een kleur zou tonen, zoals bij statuslampjes."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Toon alles zoals op een bureaublad of op een telefoon. Met ‘auto’ hangt dit af van de schermgrootte."
 
@@ -770,6 +774,10 @@ msgstr "De stijl van ‘Terug’ en ‘Vooruit’ in werkbalken: knoppen zoals a
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "De positie van de knoppen van steppers. Indien leeg bepaalt het thema dit."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "De schaal rond draaiknoppen: een boog of streepjes. Als dit leeg is, beslist het thema."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

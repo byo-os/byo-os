@@ -6,6 +6,10 @@ msgstr ""
 "Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "Pokaż opcje"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "Brak propozycji"

@@ -117,6 +117,119 @@ msgstr "Kemajuan"
 msgid "Nobody knows how long"
 msgstr "Lamanya tidak diketahui"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Indikator aktivitas"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Kenop"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Volume"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Keseimbangan"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Lampu, tautan, dan bantuan"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Lampu status"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Lambat"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Gagal"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Tautan"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Situs web"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Dikunjungi"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Istilah"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Tombol bantuan"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Angka"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Akuntansi"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Persen"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "Dengan format"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Nomor kartu"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "Alamat IP"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "Alamat MAC"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Nomor seri"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "Dengan pilihan"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Kotak kombo"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Bidang token"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Biasa"
