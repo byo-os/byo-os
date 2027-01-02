@@ -86,8 +86,14 @@ const NAMES: &[&str] = &[
     "view-list-tree",
 ];
 
-/// Whether a symbol is turned around where lines begin at the right
-pub fn is(name: &str) -> bool {
+/// Whether an icon is turned around where lines begin at the right. The first of its names is what is meant, and the
+/// others are for those that don't have it.
+pub fn is(names: &str) -> bool {
+    let name = names.split_whitespace().next().unwrap_or_default();
+    is_one(name) || super::others(name).iter().any(|other| is_one(other))
+}
+
+fn is_one(name: &str) -> bool {
     if let Some(name) = name.strip_prefix("sf:") {
         let plain = name.trim_end_matches(".fill").trim_end_matches(".circle");
         return SYMBOLS.contains(&plain);
@@ -107,6 +113,8 @@ mod tests {
             "sf:chevron.right.circle.fill",
             "fd:go-next-symbolic",
             "sf:paperplane.fill",
+            "sf:sidebar.left fd:sidebar-show",
+            "md:arrow_back",
         ] {
             assert!(is(name), "{name}");
         }
@@ -116,6 +124,8 @@ mod tests {
             "sf:checkmark",
             "sf:arrow.left.arrow.right",
             "app:byo-notes",
+            "md:play_arrow",
+            "",
             "fd:media-skip-forward",
             "sf:questionmark.circle",
         ] {
