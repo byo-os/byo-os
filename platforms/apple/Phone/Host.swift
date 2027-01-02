@@ -8,6 +8,7 @@ import UIKit
 @MainActor func runHost(input: Int, output: Int) -> Int32 {
   signal(SIGPIPE, SIG_IGN)
   ends = (input, output)
+  PickedFiles.begin()
   return UIApplicationMain(
     CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(PhoneApp.self))
 }

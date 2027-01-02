@@ -30,6 +30,9 @@ IPHONEOS_DEPLOYMENT_TARGET = "17.0"
 [info]
 LSRequiresIPhoneOS = true
 MinimumOSVersion = "17.0"
+# What people have made with an app is in Files, where other apps can open it, too.
+UIFileSharingEnabled = true
+LSSupportsOpeningDocumentsInPlace = true
 UIDeviceFamily = [1, 2]
 UILaunchScreen = {}
 UIApplicationSceneManifest = { UIApplicationSupportsMultipleScenes = false }

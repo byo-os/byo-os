@@ -145,7 +145,6 @@ If its text size, colors or contrast are others, all widgets are measured again 
 ## What is missing
 
 - **Menus before iOS 17.4**, where only people could open one of UIKit. We draw them there.
-- **Dialogs for files on iOS** are still drawn by us.
 - **Pictures in menus** that aren't names of symbols, such as `$img(3)`. They are left out. Before macOS 26, menus have no icons at all.
 - **Whether the system is dark**, and its accent color. `is_dark` only goes the other way.
 - **Opening a `select` with keys on iOS**, as SwiftUI can't open a menu. That only matters with a real keyboard.

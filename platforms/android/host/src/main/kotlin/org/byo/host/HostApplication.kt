@@ -19,6 +19,7 @@ import org.byo.host.playing.NowPlaying
 import org.byo.host.playing.Players
 import org.byo.host.system.Folders
 import org.byo.host.system.Given
+import org.byo.host.system.Picked
 import org.byo.host.system.Symbols
 import org.byo.host.system.isDark
 import org.byo.host.system.surroundings
@@ -43,6 +44,7 @@ internal class Host(private val context: Context) {
     private val handler = Handler(Looper.getMainLooper())
     private val folders = Folders(context)
     private val given = Given(context, folders)
+    private val picked = Picked(context, folders)
 
     /** What others have given to the app before the engine was there */
     private var early: MutableList<Intent>? = mutableListOf()
@@ -80,6 +82,7 @@ internal class Host(private val context: Context) {
         isStarted = true
         thread(name = "unpacking") {
             folders.unpack()
+            picked.begin()
             handler.post { startEngine(arguments) }
         }
     }
@@ -95,7 +98,7 @@ internal class Host(private val context: Context) {
         val session = Session(RealEngine, Symbols(folders.symbols))
         session.players = Players(session, context)
         session.nowPlaying = NowPlaying(session, context)
-        val screen = Screen(session)
+        val screen = Screen(session, picked)
         this.session = session
         this.screen = screen
         session.onFrame = { frame ->
@@ -174,6 +177,6 @@ internal class Host(private val context: Context) {
     private companion object {
         /** What works here of platforms/WIDGETS.md. All others are drawn by us. */
         const val TYPES = "window button checkbox switch radio-group segmented tabs select slider stepper " +
-            "progress-bar spinner hyperlink text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert player now-playing"
+            "progress-bar spinner hyperlink text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert file-dialog no-folder player now-playing"
     }
 }

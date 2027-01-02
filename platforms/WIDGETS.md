@@ -261,7 +261,7 @@ and so on are something else than before. It can also get a new `title` and `par
 the platform has for it, so that it is the same one as in the well.
 
 An alert with something else in it, and a file dialog that begins at a place that isn’t a folder, such as another computer, are still drawn by us. If a platform can’t have a checkbox in an alert, it has `no-check` in `types`, and we draw those, too.
-It is the same with `no-alpha` for colors, and `no-monospaced` for fonts. With `no-modal`, both are only panels that stay open, and we draw those that the window waits for. One for fonts that can show only families, without styles and sizes, is a `font-family-dialog` in `types`. With `panels=byo` in the
+It is the same with `no-alpha` for colors, and `no-monospaced` for fonts. With `no-modal`, both are only panels that stay open, and we draw those that the window waits for. One for fonts that can show only families, without styles and sizes, is a `font-family-dialog` in `types`. With `no-folder`, people can’t choose folders in those for files, so we draw that one. With `panels=byo` in the
 `appearance`, those for colors and fonts are always ours.
 
 ## Players

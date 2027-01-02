@@ -12,7 +12,7 @@ let widgetTypes: [String] = {
   ]
   #if os(iOS)
     // Alerts of UIKit have no checkboxes.
-    types += ["tab-bar", "alert", "no-check", "player", "now-playing"]
+    types += ["tab-bar", "alert", "file-dialog", "no-check", "player", "now-playing"]
     // That for fonts has neither styles nor sizes.
     types += ["color-dialog", "font-family-dialog"]
     // Before that, only people could open a menu of UIKit.

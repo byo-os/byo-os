@@ -4,61 +4,11 @@ import AppKit
 import UniformTypeIdentifiers
 
 @MainActor final class FilePanel: NSObject, NSOpenSavePanelDelegate, OpenDialog {
-  /// Names of files that can be chosen, such as `*.png`
-  private struct Filter {
-    let name: String
-    let patterns: [String]
-
-    /// As in services/files/src/dialog.rs
-    static func all(_ text: String) -> [Filter] {
-      text.split(separator: ";").compactMap { (part: Substring) -> Filter? in
-        guard let colon = part.firstIndex(of: ":") else { return nil }
-        let name: String = part[..<colon].trimmingCharacters(in: .whitespaces)
-        let patterns: [Substring] = part[part.index(after: colon)...].split {
-          $0 == " " || $0 == ","
-        }
-        return Filter(name: name, patterns: patterns.map { String($0) })
-      }
-    }
-
-    /// What is after the dot, for patterns that are only about that
-    var endings: [String] {
-      patterns.compactMap { (pattern: String) -> String? in
-        guard pattern.hasPrefix("*.") else { return nil }
-        let ending = String(pattern.dropFirst(2))
-        let isPlain: Bool = !ending.isEmpty && !ending.contains("*") && !ending.contains("?")
-        return isPlain ? ending : nil
-      }
-    }
-
-    func allows(_ name: String) -> Bool {
-      if patterns.isEmpty { return true }
-      return patterns.contains { fnmatch($0.lowercased(), name.lowercased(), 0) == 0 }
-    }
-
-    /// With the first ending if it has none of them
-    func named(_ name: String) -> String {
-      guard !allows(name), let ending = endings.first else { return name }
-      return name + "." + ending
-    }
-
-    /// What AppKit calls these, or nothing if some are about more than the ending
-    var types: [UTType] {
-      guard endings.count == patterns.count else { return [] }
-      let all: [UTType?] = endings.map { (ending: String) -> UTType? in
-        // AppKit only looks at the last part of `tar.gz`.
-        UTType(filenameExtension: ending.components(separatedBy: ".").last ?? ending)
-      }
-      let known: [UTType] = all.compactMap { $0 }
-      return known.count == all.count ? known : []
-    }
-  }
-
   private(set) weak var parent: NSWindow?
   private var state: DialogState
   private let tell: DialogTeller
   private let chooser: NSSavePanel
-  private let filters: [Filter]
+  private let filters: [FileFilter]
   private var chosen = 0
   private var popUp: NSPopUpButton?
   private var isOver = false
@@ -66,7 +16,7 @@ import UniformTypeIdentifiers
   init(_ state: DialogState, tell: @escaping DialogTeller) {
     self.state = state
     self.tell = tell
-    filters = Filter.all(state.text("filters"))
+    filters = FileFilter.all(state.text("filters"))
     let mode: String = state.text("mode")
     if mode == "save" {
       chooser = NSSavePanel()
@@ -93,7 +43,7 @@ import UniformTypeIdentifiers
   }
 
   private var isSave: Bool { state.text("mode") == "save" }
-  private var filter: Filter? { filters.indices.contains(chosen) ? filters[chosen] : nil }
+  private var filter: FileFilter? { filters.indices.contains(chosen) ? filters[chosen] : nil }
 
   private func showWords() {
     let title: String = state.text("title")
@@ -136,7 +86,7 @@ import UniformTypeIdentifiers
   }
 
   @objc private func chooseFilter(_ button: NSPopUpButton) {
-    let old: Filter? = filter
+    let old: FileFilter? = filter
     let name: String = chooser.nameFieldStringValue
     chosen = max(button.indexOfSelectedItem, 0)
     useFilter()
