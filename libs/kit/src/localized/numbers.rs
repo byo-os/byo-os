@@ -133,19 +133,10 @@ pub fn sign<'a>(language: &str, currency: &'a str) -> &'a str {
     found.map_or(currency, |(_, sign)| sign)
 }
 
-/// An amount of money, such as `R$ 1.234,50`
-pub fn money(
-    language: &str,
-    numbers: &Numbers,
-    amount: f64,
-    currency: &str,
-    digits: usize,
-) -> String {
+/// What is before and after an amount of money, such as `R$ ` and nothing. `sign` is the code of the currency, or what stands for it.
+pub fn around(language: &str, sign: &str) -> (String, String) {
     let pattern = dates::language(language).money;
     let pattern = pattern.split(';').next().unwrap_or(pattern);
-    let number = format!("{:.digits$}", amount.abs());
-    let number = numbers.write(&number).unwrap_or(number);
-    let sign = sign(language, currency);
     let start = pattern.find(['#', '0']).unwrap_or(0);
     let end = pattern.rfind(['#', '0']).map_or(0, |i| i + 1);
     let (before, after) = (&pattern[..start], &pattern[end..]);
@@ -156,12 +147,25 @@ pub fn money(
     } else {
         ""
     };
-    let minus = if amount < 0.0 { "-" } else { "" };
-    format!(
-        "{minus}{}{space}{number}{}",
-        before.replace('¤', sign),
-        after.replace('¤', sign)
+    (
+        format!("{}{space}", before.replace('¤', sign)),
+        after.replace('¤', sign),
     )
+}
+
+/// An amount of money, such as `R$ 1.234,50`
+pub fn money(
+    language: &str,
+    numbers: &Numbers,
+    amount: f64,
+    currency: &str,
+    digits: usize,
+) -> String {
+    let number = format!("{:.digits$}", amount.abs());
+    let number = numbers.write(&number).unwrap_or(number);
+    let (before, after) = around(language, sign(language, currency));
+    let minus = if amount < 0.0 { "-" } else { "" };
+    format!("{minus}{before}{number}{after}")
 }
 
 #[cfg(test)]

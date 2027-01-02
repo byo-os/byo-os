@@ -403,6 +403,15 @@ pub fn heard() -> Option<Formats> {
     HEARD.read().ok()?.1
 }
 
+/// The code of the country that they are of, such as `BR`, or nothing as long as nobody has said so
+pub fn country() -> String {
+    let heard = HEARD.read();
+    let country = heard
+        .ok()
+        .and_then(|h| get(&h.0, "country").map(str::to_owned));
+    country.unwrap_or_else(|| country_of(&system().locale))
+}
+
 pub fn now() -> Formats {
     heard().unwrap_or(PLAIN)
 }

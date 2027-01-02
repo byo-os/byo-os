@@ -446,6 +446,11 @@ the paragraph says which way is forward. What is selected is always one part of 
 
 If `events` has `selection`, `!selection 0 name from=3 to=6 caret=6` says where a seat is, in characters.
 
+### Masks
+
+`format=br.cpf`, `format=currency` or `mask="AAA-0000"` say what can be in a field. It is checked and written in the right way while someone types, and events say if something is
+wrong with it. There are also fields with a list of values (`combo-box`) and with tokens (`token-field`). See [`FIELDS.md`](../../services/text/FIELDS.md).
+
 ### Rich text
 
 ```

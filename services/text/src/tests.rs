@@ -22,9 +22,12 @@ const ROOT: &str = "app_-f-root";
 
 impl Test {
     fn new(props: &str) -> Self {
+        Self::of("text-field", props)
+    }
+    fn of(kind: &str, props: &str) -> Self {
         let output = Output::default();
         let mut test = Self(Daemon::new(output.clone(), "text".into()), output);
-        test.send(&format!("?expand 0 app:f kind=text-field {props}"));
+        test.send(&format!("?expand 0 app:f kind={kind} {props}"));
         test.send(&format!("!focus 0 {ROOT} seat=c:s"));
         test
     }
@@ -62,6 +65,297 @@ fn typing_tells_the_app() {
     // The app may do something else with it.
     has(&out, "!ack keydown 0 handled=false");
     has_not(&t.event("blur", ""), "!change");
+}
+
+/// Returns what was sent after the last character.
+fn type_in(t: &mut Test, text: &str) -> String {
+    let mut out = String::new();
+    for c in text.chars() {
+        out = t.event("textinput", &format!("text=\"{c}\""));
+    }
+    out
+}
+
+/// The region counts for the whole process, so tests that change it run again in one of their own. Returns whether this is that one.
+fn is_alone(name: &str) -> bool {
+    if std::env::var_os("TEXT_TEST_ALONE").is_some() {
+        return true;
+    }
+    let mut test = std::process::Command::new(std::env::current_exe().unwrap());
+    let test = test.args(["--exact", &format!("tests::{name}")]);
+    let output = test.env("TEXT_TEST_ALONE", "1").output().unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+    false
+}
+
+#[test]
+fn masks() {
+    let mut t = Test::new("format=br.cpf");
+    let out = type_in(&mut t, "3905x");
+    assert_eq!(t.text(), "390.5");
+    has_not(&out, "!input");
+    let out = type_in(&mut t, "3344706");
+    has(
+        &out,
+        "!input 10 app:f value=390.533.447-06 seat=c:s plain=39053344706 format=br.cpf problem=wrong",
+    );
+    // Undoing goes back to what one has seen.
+    t.event("keydown", "key=z mod-ctrl");
+    assert_eq!(t.text(), "");
+    t.event("keydown", "key=z mod-ctrl mod-shift");
+    assert_eq!(t.text(), "390.533.447-06");
+    // It only looks wrong once someone is done.
+    let out = t.event("blur", "");
+    has(&out, "skin-field-wrong");
+    has(&out, "aria-invalid=true");
+    has(
+        &out,
+        "!change 0 app:f value=390.533.447-06 seat=c:s plain=39053344706 format=br.cpf problem=wrong",
+    );
+    let out = t.send("+appearance a:b differentiate-without-color");
+    has(&out, "+icon app_-f-wrong");
+    has(&t.event("focus", ""), "-icon app_-f-wrong");
+    t.event("keydown", "key=Backspace");
+    let out = type_in(&mut t, "5");
+    has(&out, "value=390.533.447-05");
+    has_not(&out, "problem");
+    has_not(&t.event("blur", ""), "skin-field-wrong");
+}
+
+#[test]
+fn values_of_masks() {
+    let mut t = Test::new("format=mac value=00005e005301");
+    assert_eq!(t.text(), "00:00:5e:00:53:01");
+    // The app has the other form.
+    t.event("keydown", "key=Backspace");
+    t.send("?expand 1 app:f kind=text-field format=mac value=00005e00530");
+    assert_eq!(t.text(), "00:00:5e:00:53:0");
+    t.send("?expand 2 app:f kind=text-field format=mac value=ffffffffffff");
+    assert_eq!(t.text(), "ff:ff:ff:ff:ff:ff");
+    let out = Test::new("mask=\"AA-00\"").send("?expand 1 app:f kind=text-field mask=\"AA-00\"");
+    has(&out, "content=AA-00");
+    // Without any that we know, it is an ordinary one.
+    let mut t = Test::new("format=nothing");
+    type_in(&mut t, "abc");
+    assert_eq!(t.text(), "abc");
+}
+
+#[test]
+fn of_the_country() {
+    if !is_alone("of_the_country") {
+        return;
+    }
+    let mut t = Test::new("format=phone");
+    t.send("+region settings:region country=BR language=pt-BR currency=BRL");
+    let out = type_in(&mut t, "11961234567");
+    has(&out, "value=\"(11) 96123-4567\"");
+    has(&out, "plain=\"+5511961234567\" format=br.phone");
+    has(
+        &t.send("?text-context 0 app_-f-root seat=c:s"),
+        "spelling=off",
+    );
+}
+
+#[test]
+fn numbers() {
+    let mut t = Test::new("format=number value=1234.5 min=0 max=2000");
+    assert_eq!(t.text(), "1,234.5");
+    let out = t.event("keydown", "key=ArrowUp");
+    has(
+        &out,
+        "!input 0 app:f value=1235.5 seat=c:s text=\"1,235.5\"",
+    );
+    // The app sets what it was told.
+    t.send("?expand 1 app:f kind=text-field format=number value=1235.5 min=0 max=2000");
+    assert_eq!(t.text(), "1,235.5");
+    let out = t.event("keydown", "key=ArrowUp mod-shift");
+    has(&out, "value=1245.5");
+    has(&type_in(&mut t, "00"), "value=1245.5");
+    t.event("keydown", "key=a mod-ctrl");
+    let out = type_in(&mut t, "3000");
+    has(&out, "value=3000 seat=c:s text=\"3,000\" problem=too-large");
+}
+
+#[test]
+fn money() {
+    if !is_alone("money") {
+        return;
+    }
+    let mut t = Test::new("format=accounting currency=USD value=-1234.5");
+    assert_eq!(t.text(), "(1,234.50)");
+    let out =
+        t.send("?expand 1 app:f kind=text-field format=accounting currency=USD value=-1234.5");
+    has(&out, "+text app_-f-before content=$");
+    has(&out, "ms-auto");
+    t.event("keydown", "key=a mod-ctrl");
+    t.event("keydown", "key=Backspace");
+    assert_eq!(t.text(), "");
+    type_in(&mut t, "5");
+    let out = t.event("keydown", "key=Enter");
+    has(&out, "!change 0 app:f value=5 seat=c:s text=5.00 entered");
+    // The same number, as it is written elsewhere
+    let out = t.send("+region settings:region country=DE language=de currency=EUR");
+    has(&out, "content=\"5,00\"");
+    has(&out, "+text app_-f-after content=$");
+    assert_eq!(t.text(), "5,00");
+}
+
+#[test]
+fn combo_box() {
+    let options = "options=\"de=Germany\nfr=France\nfi=Finland\"";
+    let mut t = Test::of("combo-box", &format!("{options} value=de"));
+    assert_eq!(t.text(), "Germany");
+    let out = t.send("!pointerdown 0 app_-f-open button=0 seat=c:s");
+    has(
+        &out,
+        "+popup app_-f-list at=app_-f-root match-width choice passive seat=c:s current=app_-f-o0 {",
+    );
+    has(&out, "+menu-item app_-f-o0 label=Germany checked");
+    has(&out, "aria-expanded=true");
+    t.event("keydown", "key=a mod-ctrl");
+    let out = type_in(&mut t, "f");
+    has(&out, "@popup app_-f-list ~current {");
+    has(&out, "+menu-item app_-f-o0 label=France");
+    has(&out, "-menu-item app_-f-o2");
+    has(&out, "value=f");
+    has(&t.event("keydown", "key=ArrowDown"), "current=app_-f-o0");
+    let out = t.event("keydown", "key=Enter");
+    has(&out, "-popup app_-f-list");
+    has(&out, "value=fr seat=c:s text=France");
+    has(&out, "!ack keydown 0 handled=true");
+    // Something else is fine, too.
+    t.event("keydown", "key=a mod-ctrl");
+    type_in(&mut t, "Italy");
+    has(&t.event("blur", ""), "!change 1 app:f value=Italy seat=c:s");
+}
+
+#[test]
+fn only_what_is_in_the_list() {
+    let options = "options=\"de=Germany\nfr=France\" strict default-value=de";
+    let mut t = Test::of("combo-box", options);
+    t.event("keydown", "key=a mod-ctrl");
+    type_in(&mut t, "Italy");
+    t.event("blur", "");
+    assert_eq!(t.text(), "Germany");
+    t.event("focus", "");
+    t.event("keydown", "key=a mod-ctrl");
+    type_in(&mut t, "france");
+    has(&t.event("blur", ""), "value=fr");
+    assert_eq!(t.text(), "France");
+    t.event("focus", "");
+    type_in(&mut t, " ");
+    t.event("keydown", "key=Escape");
+    t.send("!pointerdown 0 app_-f-open button=0 seat=c:s");
+    let out = t.send("!activate 0 app_-f-o0 seat=c:s");
+    has(&out, "text=Germany");
+    has(&out, "!ack activate 0 handled=true");
+}
+
+#[test]
+fn tokens() {
+    let people = "options=\"ana@b.c=Ana Silva\nben@b.c=Ben\" format=email";
+    let mut t = Test::of(
+        "token-field",
+        &format!("{people} default-values=\"old@b.c\""),
+    );
+    let out = type_in(&mut t, "an");
+    has(&out, "+menu-item app_-f-o0 label=\"Ana Silva\"");
+    has(&out, "current=app_-f-o0");
+    let out = t.event("keydown", "key=Enter");
+    has(&out, "content=\"Ana Silva\"");
+    has(
+        &out,
+        "!change 0 app:f values=\"old@b.c\\nana@b.c=Ana Silva\" seat=c:s",
+    );
+    assert_eq!(t.text(), "");
+    let out = type_in(&mut t, "nobody,");
+    has(&out, "skin-token-wrong");
+    has(&out, "wrong=1");
+    // The first one only selects it.
+    let out = t.event("keydown", "key=Backspace");
+    has(&out, "skin-token-selected");
+    has_not(&out, "!change");
+    has(&t.event("keydown", "key=Backspace"), "!change 2");
+    t.event("keydown", "key=ArrowLeft");
+    let out = t.event("keydown", "key=c mod-ctrl");
+    has(&out, "+clipboard");
+    let out = type_in(&mut t, "x");
+    has(&out, "!change 3 app:f values=old@b.c seat=c:s");
+    assert_eq!(t.text(), "x");
+}
+
+#[test]
+fn several_tokens_at_once() {
+    let mut t = Test::of("token-field", "values=\"a\nb\"");
+    let out = t.event("textinput", "text=\"c\nd; c\\n\"");
+    has(&out, "values=\"a\\nb\\nc\\nd\"");
+    // What the app says counts, unless it only says what it was told.
+    t.send("?expand 1 app:f kind=token-field values=\"a\nb\nc\nd\"");
+    let out = t.send("?expand 2 app:f kind=token-field values=\"a\"");
+    has(&out, "content=a");
+    has_not(&out, "content=b");
+    // What was typed becomes one when someone goes on to the next field.
+    type_in(&mut t, "e");
+    has(&t.event("blur", ""), "values=\"a\\ne\"");
+    let out = t.send("!pointerdown 0 app_-f-x1 button=0 seat=c:s");
+    has(&out, "values=");
+}
+
+#[test]
+fn choices_come_back_after_a_crash() {
+    let mut t = Test::of("token-field", "values=a");
+    let out = type_in(&mut t, "b,");
+    has(&out, "values=\"a\\nb\"");
+    let state = out[out.rfind("state app_-f-state").unwrap()..].to_owned();
+    assert!(state.contains("said-values") || out.contains("values"));
+    let output = Output::default();
+    let mut new = Test(Daemon::new(output.clone(), "text".into()), output);
+    new.send(
+        "+state app_-f-state for=app:f text=c committed=\"\" seats=\"\" kind=token-field values=\"a\nb\" said-values=a",
+    );
+    let out = new.send("?expand 0 app:f kind=token-field values=a");
+    has(&out, "content=b");
+    has(&out, "content=c");
+}
+
+#[test]
+fn masks_in_a_browser() {
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.send("+native-widgets c:w types=text-edit");
+    let out = t.send("?expand 0 app:f kind=text-field format=number");
+    has(&out, "purpose=number");
+    t.send("!focus 0 app_-f-edit seat=c:s");
+    t.send("!input 0 app_-f-edit value=123 seat=c:s");
+    let out = t.send("!input 1 app_-f-edit value=1234 seat=c:s");
+    has(&out, "value=\"1,234\" revision=1");
+    has(&out, ".select app_-f-edit from=5 to=5");
+    has(&out, "!input 1 app:f value=1234");
+    let out = t.send("!keydown 0 app_-f-edit key=ArrowUp seat=c:s");
+    has(&out, "value=1235");
+}
+
+#[test]
+fn tokens_in_a_browser() {
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.send("+native-widgets c:w types=text-edit");
+    let out = t.send("?expand 0 app:f kind=token-field values=a");
+    has(&out, "keys-at-start=\"Backspace,ArrowLeft\"");
+    t.send("!focus 0 app_-f-edit seat=c:s");
+    let out = t.send("!input 0 app_-f-edit value=\"b,c\" seat=c:s");
+    has(&out, "values=\"a\\nb\"");
+    has(&out, "value=c revision=1");
+    t.send("!input 1 app_-f-edit value=\"\" seat=c:s");
+    let out = t.send("!keydown 0 app_-f-edit key=Backspace seat=c:s");
+    has(&out, "skin-token-selected");
+    has(&out, "!ack keydown 0 handled=true");
+    let out = t.send("!keydown 1 app_-f-edit key=Backspace seat=c:s");
+    has(&out, "!change 1 app:f values=a");
 }
 
 #[test]

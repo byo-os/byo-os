@@ -658,6 +658,17 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("field-focus", "border-accent"),
     ("field-disabled", "opacity-50"),
+    // On top of these, if what is in it isn't right
+    ("field-wrong", "border-danger ring-1 ring-danger"),
+    (
+        "token",
+        "rounded-full border border-accent/30 bg-accent/15 inside-fg-normal",
+    ),
+    ("token-selected", "bg-accent border-accent"),
+    ("token-wrong", "bg-danger/15 border-danger/40"),
+    ("token-label", "text-fg"),
+    ("token-label-selected", "text-on-accent"),
+    ("token-label-wrong", "text-danger"),
     (
         "field-inline",
         "rounded-check border-2 border-accent bg-raised inside-fg-normal",

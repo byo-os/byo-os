@@ -41,7 +41,7 @@ rules = ["allow claim alert,dialog,button,button-group,checkbox,slider,scrollbar
 name = "text"
 command = "cargo run -p byo-text"
 profile = "writing-tools"
-rules = ["allow claim text-field", "allow ask dictation?start,stop"]
+rules = ["allow claim text-field,combo-box,token-field", "allow ask dictation?start,stop"]
 
 [[process]]
 name = "windows"

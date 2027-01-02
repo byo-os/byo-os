@@ -308,6 +308,9 @@ The text daemon still draws the frame of a `text-field`, its label and its butto
 | `wrap`, `spelling` | `off` and `none` turn that off |
 | `autofocus` | It gets the focus when it appears |
 
+- In one line, Enter, Escape, ↑ and ↓ only go to the daemon, with `!keydown`, such as for the list of a `combo-box`. `keys-at-start` are those that do so as well while the
+  caret is before all text, such as `Backspace,ArrowLeft` if there are tokens.
+- `invalid` is a flag for screen readers. The frame shows it for others.
 - `!input value=` says all that is in it, with every change. `!focus`, `!blur` and `!keydown` are those of a view. Enter in a field with one line is only told to the app, as `!change`.
 - Messages for the field, such as `.focus` and `.select`, come to it.
 

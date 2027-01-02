@@ -609,6 +609,10 @@ impl Theme {
             "tool-field" if self.length("tool-field-size").is_none() => "tool",
             _ => name,
         };
+        // It is in a field, which is as high as other controls with one line of them.
+        if name == "token" {
+            return Some(self.size("control")? - 6.0);
+        }
         if let Some(height) = self.named(&HEIGHTS, name, "size") {
             let has_names = self.has_tool_names && !self.is_phone && name.starts_with("toolbar");
             return Some(height + if has_names { TOOL_NAMES } else { 0.0 });
