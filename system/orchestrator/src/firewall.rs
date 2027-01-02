@@ -1214,7 +1214,9 @@ mod tests {
             (Make, "file-view", ""),
             (Make, "buffer", ""),
             (Make, "org.x.Map", ""),
+            (Make, "catalog", ""),
             (Observe, "appearance", ""),
+            (Observe, "region", ""),
         ] {
             let says = remote.says(action, what, part, "x");
             assert_eq!(says, Says::Own(true), "{action:?} {what} {part}");
