@@ -69,8 +69,8 @@ msgid "A key is stored. Leave the field empty to keep it."
 msgstr "키가 저장되어 있습니다. 유지하려면 입력란을 비워 두세요."
 
 #: services/dictation/src/consent.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "키는 이 컴퓨터에서 사용자만 읽을 수 있는 파일에 저장됩니다."
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "키는 이 기기에서 사용자만 읽을 수 있는 파일에 저장됩니다."
 
 #: services/dictation/src/consent.rs
 msgid "Don’t Allow Anymore"

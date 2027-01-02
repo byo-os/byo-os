@@ -69,8 +69,8 @@ msgid "A key is stored. Leave the field empty to keep it."
 msgstr "Ключ сохранен. Чтобы оставить его, не заполняйте это поле."
 
 #: services/dictation/src/consent.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "Ключ хранится на этом компьютере в файле, который можете прочитать только вы."
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "Ключ хранится на этом устройстве в файле, который можете прочитать только вы."
 
 #: services/dictation/src/consent.rs
 msgid "Don’t Allow Anymore"

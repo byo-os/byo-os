@@ -36,7 +36,7 @@ const KEY_TEXT: &str = tr_later!(
     "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
 );
 const KEY_NOTE: &str =
-    tr_later!("The key is stored in a file on this computer that only you can read.");
+    tr_later!("The key is stored in a file on this device that only you can read.");
 
 fn text_about(kind: Kind) -> String {
     sources::of(kind).hears()

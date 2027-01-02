@@ -67,7 +67,7 @@ msgid "A key is stored. Leave the field empty to keep it."
 msgstr ""
 
 #: services/dictation/src/consent.rs
-msgid "The key is stored in a file on this computer that only you can read."
+msgid "The key is stored in a file on this device that only you can read."
 msgstr ""
 
 #: services/dictation/src/consent.rs

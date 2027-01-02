@@ -401,8 +401,8 @@ msgid "Alpha Vantage requires a free key for personal, non-commercial use. It al
 msgstr "Alpha Vantageには、個人的で非商用の利用のための無料キーが必要です。1日に25件のリクエストが可能です。"
 
 #: apps/stocks/src/sheets.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "キーは、このコンピューターの自分だけが読めるファイルに保存されます。"
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "キーは、このデバイスの自分だけが読めるファイルに保存されます。"
 
 #: apps/stocks/src/sheets.rs
 msgid "Get share prices online?"

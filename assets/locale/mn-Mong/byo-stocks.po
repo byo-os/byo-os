@@ -402,8 +402,8 @@ msgid "Alpha Vantage requires a free key for personal, non-commercial use. It al
 msgstr "Alpha Vantage ᠬᠤᠪᠢ᠎ᠶᠢᠨ᠂ ᠬᠤᠳᠠᠯᠳᠤᠭᠠᠨ᠎ᠤ ᠪᠤᠰᠤ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ᠎ᠳᠦ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠰᠢᠭᠠᠷᠳᠠᠳᠠᠭ᠃ ᠲᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠡᠳᠦᠷ᠎ᠲᠦ 25 ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
 
 #: apps/stocks/src/sheets.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ᠂ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ᠂ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
 
 #: apps/stocks/src/sheets.rs
 msgid "Get share prices online?"

@@ -69,8 +69,8 @@ msgid "A key is stored. Leave the field empty to keep it."
 msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠪᠣᠯ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠢ ᠬᠣᠭᠣᠰᠣᠨ ᠣᠷᠬᠢᠭᠠᠷᠠᠢ᠃"
 
 #: services/dictation/src/consent.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ᠂ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ᠂ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
 
 #: services/dictation/src/consent.rs
 msgid "Don’t Allow Anymore"

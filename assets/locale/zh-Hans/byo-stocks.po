@@ -401,8 +401,8 @@ msgid "Alpha Vantage requires a free key for personal, non-commercial use. It al
 msgstr "Alpha Vantage 需要免费密钥，仅限个人非商业用途。每天允许 25 次请求。"
 
 #: apps/stocks/src/sheets.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "密钥储存在这台电脑上只有你能读取的文件中。"
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "密钥储存在此设备上只有你能读取的文件中。"
 
 #: apps/stocks/src/sheets.rs
 msgid "Get share prices online?"

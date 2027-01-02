@@ -230,6 +230,8 @@ can also move a tab to a new window, and those of all windows into one.
 - `!select` has the paths, one per line, and `!close` means that nothing was chosen. The app
   destroys the object after either.
 - For `save`, people were asked already if they want to replace a file.
+- With the flag `photos`, phones show the library of pictures and videos instead of files. The paths are then those of copies. Elsewhere, it does
+  nothing.
 
 It has to be at the top level, not in a window.
 

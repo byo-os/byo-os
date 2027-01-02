@@ -402,8 +402,8 @@ msgid "Alpha Vantage requires a free key for personal, non-commercial use. It al
 msgstr "Alpha Vantage нь хувийн, арилжааны бус хэрэглээнд үнэгүй түлхүүр шаарддаг. Түүгээр өдөрт 25 хүсэлт илгээж болно."
 
 #: apps/stocks/src/sheets.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "Түлхүүрийг энэ компьютер дээр зөвхөн та унших боломжтой файлд хадгална."
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "Түлхүүрийг энэ төхөөрөмж дээр зөвхөн та унших боломжтой файлд хадгална."
 
 #: apps/stocks/src/sheets.rs
 msgid "Get share prices online?"

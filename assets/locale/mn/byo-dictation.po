@@ -69,8 +69,8 @@ msgid "A key is stored. Leave the field empty to keep it."
 msgstr "Түлхүүр хадгалагдсан байна. Хэвээр үлдээх бол талбарыг хоосон орхино уу."
 
 #: services/dictation/src/consent.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "Түлхүүрийг энэ компьютер дээр зөвхөн та унших боломжтой файлд хадгална."
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "Түлхүүрийг энэ төхөөрөмж дээр зөвхөн та унших боломжтой файлд хадгална."
 
 #: services/dictation/src/consent.rs
 msgid "Don’t Allow Anymore"

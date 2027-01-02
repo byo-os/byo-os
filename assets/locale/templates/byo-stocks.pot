@@ -400,7 +400,7 @@ msgid "Alpha Vantage requires a free key for personal, non-commercial use. It al
 msgstr ""
 
 #: apps/stocks/src/sheets.rs
-msgid "The key is stored in a file on this computer that only you can read."
+msgid "The key is stored in a file on this device that only you can read."
 msgstr ""
 
 #: apps/stocks/src/sheets.rs

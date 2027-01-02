@@ -69,8 +69,8 @@ msgid "A key is stored. Leave the field empty to keep it."
 msgstr "已儲存金鑰。將欄位留空即可保留。"
 
 #: services/dictation/src/consent.rs
-msgid "The key is stored in a file on this computer that only you can read."
-msgstr "金鑰儲存在這部電腦上只有你可以讀取的檔案中。"
+msgid "The key is stored in a file on this device that only you can read."
+msgstr "金鑰儲存在這部裝置上只有你可以讀取的檔案中。"
 
 #: services/dictation/src/consent.rs
 msgid "Don’t Allow Anymore"

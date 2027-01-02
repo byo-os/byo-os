@@ -204,7 +204,7 @@ impl Form {
                 let where_it_is = match self.has_key {
                     true => tr!("A key is stored. Leave the field empty to keep it."),
                     false => {
-                        tr!("The key is stored in a file on this computer that only you can read.")
+                        tr!("The key is stored in a file on this device that only you can read.")
                     }
                 };
                 page.text("online-where", where_it_is, small);
