@@ -237,7 +237,8 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           mkdir shots "$ANDROID_AVD_HOME"
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          # This one tries again if it loses the connection.
+          echo "$PWD/.github/android" >> "$GITHUB_PATH"
           tools=$ANDROID_HOME/cmdline-tools/latest/bin
           # If one of these had a license that nobody has agreed to, this would fail, and that is right.
           "$tools/sdkmanager" --install emulator "$IMAGE" < /dev/null

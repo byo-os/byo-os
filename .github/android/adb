@@ -1,0 +1,15 @@
+#!/bin/sh
+# adb, which tries once more if it has lost its connection to the phone. That happens to emulators on busy computers, and says
+# nothing about our apps. Whatever else goes wrong is passed on as it is.
+adb=$ANDROID_HOME/platform-tools/adb
+dir=$(mktemp -d); trap 'rm -rf "$dir"' EXIT
+"$adb" "$@" > "$dir/out" 2> "$dir/err"; code=$?
+if [ $code != 0 ] && grep -qE "^(adb: )?(error: )?(closed|device offline|device still connecting|no devices/emulators found|device '.*' not found|protocol fault)" "$dir/err"; then
+    echo "The connection to the phone was lost, so this is tried again: adb $*" >&2
+    cat "$dir/err" >&2
+    timeout 120 "$adb" wait-for-device || exit 1
+    "$adb" "$@" > "$dir/out" 2> "$dir/err"; code=$?
+fi
+cat "$dir/err" >&2
+cat "$dir/out"
+exit $code
