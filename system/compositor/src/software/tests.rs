@@ -1096,6 +1096,51 @@ fn dots_move_with_what_is_scrolled() {
     }
 }
 
+/// A picture of something that is shown smaller has more pixels, several of which become one.
+#[test]
+fn letters_in_smaller_pictures_have_no_strips() {
+    let mut app = drawing(Software::default());
+    send(
+        &mut app,
+        "+appearance a color-scheme=light text-smoothing=subpixel",
+    );
+    let mut colored = |class: &str, scale: f32| {
+        send(
+            &mut app,
+            &format!(
+                "+view w class=\"absolute left-0 top-0 w-full h-full bg-white\" {{
+                   +view v class=\"absolute left-10 top-10 w-80 h-20 bg-white {class}\" scale={scale} {{
+                     +text t content=\"Illuminating the hillside\" class=\"text-black text-sm\"
+                   }}
+                 }}"
+            ),
+        );
+        app.update();
+        app.update();
+        let picture = picture(&mut app);
+        let is_colored = |p: &&u32| {
+            let [b, g, r, _] = p.to_le_bytes();
+            r.abs_diff(b).max(r.abs_diff(g)) > 8
+        };
+        let is_dark = |p: &&u32| **p & 0xff < 0x80;
+        assert!(
+            picture.pixels.iter().any(|p| is_dark(&p)),
+            "{class} {scale}"
+        );
+        picture.pixels.iter().filter(is_colored).count()
+    };
+    for class in ["", "opacity-90", "overflow-clip rounded-lg"] {
+        // The size changes back and forth, as letters are kept.
+        for scale in [0.5, 1.0, 0.6, 0.72] {
+            let count = colored(class, scale);
+            match scale {
+                1.0 => assert!(count > 40, "{class}: {count}"),
+                _ => assert_eq!(count, 0, "{class} {scale}"),
+            }
+        }
+    }
+}
+
 /// What is drawn at a whole scale is made smaller for the window, also without a GPU.
 #[test]
 fn what_is_drawn_larger_is_made_smaller_again() {
