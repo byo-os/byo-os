@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Пробіл"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "Наступна клавіатура"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "Сховати клавіатуру"
 
@@ -18,6 +30,103 @@ msgstr "Показати клавіатуру"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "Екранна клавіатура"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "Команда"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "Видалити символ ліворуч"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "Видалити символ праворуч"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "Стрілка вліво"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "Стрілка вправо"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "Стрілка вгору"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "Стрілка вниз"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "Літери"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "Числа"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "Символи"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "Диктувати"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "Засоби для письма"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "Емодзі"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "Трекпад"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

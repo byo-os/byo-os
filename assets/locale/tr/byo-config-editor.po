@@ -197,6 +197,10 @@ msgid "Only changed settings are shown"
 msgstr "Yalnızca değiştirilen ayarlar gösteriliyor"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "Aracılar"
 
@@ -472,6 +476,294 @@ msgid "Writing Tools"
 msgstr "Yazma Araçları"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "Ekrandakileri sesli oku."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "Ekran okuyucunun ne kadar hızlı konuştuğu, 0.5 - 6."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "Ekran okuyucunun sesi, örneğin “piper:en_US-kristin”. Ayarlanmamışsa seslendirilen metnin sesi."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "Ekran okuyucunun her öge hakkında ne kadar bilgi verdiği."
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "Hangi noktalama işaretlerinin okunduğu."
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "Emojilerin nasıl okunduğu. “once” aynı olan birkaç emojiyi bir kez okur."
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "Yalnızca görünüşü özel olan harfleri sıradan harfler gibi oku ve süslemeleri atla."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "Uzun bir metnin kaç karakterden sonra kesildiği. 0, hiçbir zaman demektir."
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "Siz yazarken neyin okunduğu."
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "Bildirimleri geldiklerinde oku."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "Ekran okuyucu komutları için basılı tutulacak tuşlar, aralarında boşluklarla."
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "Web sitelerinde tek harflerle gezin, örneğin başlıklar için H."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "Gezinmenin her şeyden mi geçeceği, yoksa siz içine girene kadar bir grubun içindekileri mi atlayacağı."
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "Nelere göre gezinilebileceği, bu sırayla, aralarında boşluklarla."
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "Ekran okuyucu açıkken ekranı keşfetmek için dokunma hareketlerini kullan."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "Okunmakta olanın çevresinde bir çerçeve göster."
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "Ekranı büyüt."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "Ekranın ne kadar büyütüldüğü, 1 - 20."
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "Neyin büyütüldüğü: tüm ekran, imleçte bir mercek veya her zaman orada olan bir bölüm."
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "Büyütülen alan için bir renk filtresi."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "Büyütülen alanı yumuşat."
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "Büyütme sırasında odağı ve yazdığınız yeri izle."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "İmlecin altındaki metnin büyük bir sürümünü göster."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "Yazdıklarınızın büyük bir sürümünü göster."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "İmlecin altındaki rengin adını göster."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "Üzerine gelme metninin piksel cinsinden boyutu."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "Tüm ekranların renkleri için bir filtre."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "Renk filtresinin ne kadar güçlü olduğu, 0 - 1."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "“tint” filtresinin rengi."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "Renkleri ters çevir. “smart” görüntüleri ve videoları hariç tutar."
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "Beyazın ne kadar parlak olduğu, 0.1 - 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "Değiştirme tuşlarına basılı tutmak yerine art arda bas."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "Bir tuşun sayılması için kaç milisaniye basılı tutulması gerektiği. 0, kapalı demektir."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "Aynı tuşun bırakıldıktan sonra kaç milisaniye yok sayıldığı. 0, kapalı demektir."
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "Basılı tutulan tuşları yinele."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "Tuşların kaç milisaniye sonra yinelendiği. 0, her zamanki gibi demektir."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "İmleci sayısal tuş takımıyla hareket ettir."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "Fare Tuşları’nın imleci ne kadar hızlı hareket ettirdiği, saniyede piksel olarak."
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "İmleçteki titremenin ne kadarının giderildiği, 0 - 1."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "İmlecin bir tıklamadan sonra kaç milisaniye yerinde kaldığı."
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "Bir çift tıklamanın tıklamaları arasında en fazla ne kadar süre olabileceği, milisaniye olarak."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "İmlecin tıklarken en fazla ne kadar hareket edebileceği, piksel olarak."
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "İmleci hareketsiz tutarak tıkla."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "İmlecin kaç saniye hareketsiz kalması gerektiği."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "İmlecin ne kadar hareket etse de hareketsiz sayılacağı, piksel olarak."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "Sonraki tıklamanın ne yapacağını seçmek için bir panel göster."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "İmleci bir kamerayla hareket ettir: baş veya göz hareketleriyle."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "İmlecin baş hareketleriyle ne kadar hızlı hareket ettiği, saniyede piksel olarak."
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "Tıklamak için gülümseyin, çift tıklamak veya sağ tıklamak için başınızı eğin."
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "Yüzü gören kamera."
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "Gözleriniz hakkında öğrenilenler."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "Bilgisayarı bir veya birkaç düğmeyle kullan."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "Bir şeyi seçen tuş."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "Sonraki ögeye geçen tuş."
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "Sonraki ögeye kendiliğinden geç."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "Kaç saniye sonra sonraki ögeye geçtiği."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "Kaç turdan sonra durduğu."
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "Bilgisayarı konuşarak denetle."
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "Sesle Denetim’in her zaman ne gösterdiği."
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "Bir metin alanı odaktayken komut olmayan sözleri yaz."
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "Etkin pencere veya uygulama dışında her şeyi karart."
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "Diğer her şeyin ne kadar koyu olduğu, 0.1 - 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "Yalnızca etkin pencere kullanılabilir."
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "Kenarlarda, içinde bulunduğunuz taşıtla birlikte hareket eden noktalar göster."
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "Bu noktalardan daha fazla göster."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "Wayland ve X11 uygulamalarına pencerelerinde ne olduğunu sor."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "Ekran okuyucuyu açan veya kapatan tuşlar."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "Büyütmeyi açan veya kapatan tuşlar."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "Büyütme tuşları."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "Küçültme tuşları."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "Renkleri ters çeviren tuşlar."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "Odak modunun tuşları."
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "Yeni oturumların aracısı. Boşsa son oturumun aracısı."
 
@@ -530,6 +822,10 @@ msgstr "“high” ile çizgiler ve metinler daha belirgin olur."
 #: apps/config-editor/src/known.rs
 msgid "Reduce animations to a minimum."
 msgstr "Animasyonları en aza indir."
+
+#: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "Hangi görüntülerin ve emojilerin gizlendiği, örneğin “spiders snakes”."
 
 #: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
@@ -2572,6 +2868,9 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} anahtar"
 msgstr[1] "{count} anahtar"
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "Gezinirken her şeyin mi dolaşılacağı, yoksa içine girene kadar grupların dışında mı kalınacağı."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Ekran klavyesinin ne zaman görüneceği. “auto” ile telefonlarda, diğer aygıtlarda ise bir metin alanına dokunduğunuzda."

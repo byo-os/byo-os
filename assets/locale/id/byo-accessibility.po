@@ -1,0 +1,935 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "Klik"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "Klik Kanan"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "Klik Dua Kali"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "Seret"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "Kontrol Diam"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "Akhiri Aplikasi Tunggal"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "Model wajah belum diinstal."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "Kamera tidak ditemukan."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "Lihat ke tengah layar, dan jangan bergerak."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "Penunjuk kini mengikuti mata Anda."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "Mata Anda tidak terlihat cukup jelas. Coba lagi dengan cahaya yang lebih terang."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "putih"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "hitam"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "abu-abu"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "cokelat"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "merah muda"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "merah"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "oranye"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "kuning"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "hijau"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "pirus"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "biru"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "ungu"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "{color} gelap"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "{color} terang"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "Pembaca Layar menyala."
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "dipilih"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "tidak dipilih"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "tanpa nama"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} judul"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "Tidak ada lagi"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} persen"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "sedikit"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "normal"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "semuanya"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "tidak ada"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "sebagian"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "di {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "Cari di Layar"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "Tidak ditemukan"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "Semuanya"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "Judul"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "Tautan"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "Kontrol"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "Bidang"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "Bagian"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "Tabel"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "Paragraf"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "Baris"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "Kata"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "Karakter"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "Kecepatan Bicara"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "Detail"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "Tanda Baca"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Tahan Caps Lock atau Insert. Kiri dan Kanan menelusuri semuanya. Atas dan Bawah menuju item berikutnya dari satu jenis, dan Page Up serta Page Down memilih jenisnya. Spasi mengaktifkan. A terus membaca. F mencari. Control menghentikan."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "tautan"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "tagar"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "gambar dari karakter"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "dan lainnya"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "kode panjang"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} dari {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "{letter} besar"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "at"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "pagar"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "persen"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "dan"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "tambah"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "sama dengan"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "bintang"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "garis miring"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "garis miring terbalik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "kurang dari"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "lebih dari"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "garis bawah"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "garis tegak"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "tilde"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "caret"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "dibagi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "kali"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "kurang"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "plus minus"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "akar kuadrat"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "pi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "kira-kira"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "tidak sama dengan"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "paling banyak"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "paling sedikit"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "tak terhingga"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "derajat"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "panah kanan"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "panah kiri"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "panah atas"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "panah bawah"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "butir"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "titik"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "koma"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "titik koma"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "titik dua"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "tanda seru"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "tanda tanya"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "kurung buka"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "kurung tutup"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "kurung siku buka"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "kurung siku tutup"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "kurung kurawal buka"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "kurung kurawal tutup"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "tanda kutip"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "apostrof"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "tanda hubung"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "tanda pisah"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "backtick"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "elipsis"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "spasi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "baris baru"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "tab"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "judul 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "judul 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "judul 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "judul"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "tombol"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "tombol pop-up"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "kotak centang"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "tombol radio"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "sakelar"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "penggeser"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "kemajuan"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "bidang teks"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "bidang kata sandi"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "tab"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "gambar"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "daftar"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "tabel"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "sel"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "bar alat"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "deretan tab"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "menu"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "dialog"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "peringatan"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "bagian"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "campuran"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "nyala"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "mati"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "dicentang"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "tidak dicentang"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "diluaskan"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "diciutkan"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "diredupkan"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "tidak valid"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "wajib diisi"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "sibuk"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "pernah dikunjungi"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "Aktifkan untuk mengedit teks."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "Gunakan Atas dan Bawah untuk mengubah nilainya."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "Masuk ke dalamnya untuk membaca isinya."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "Aktifkan untuk menggunakannya."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "Gulir ke Bawah"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "Gulir ke Atas"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "Tunjuk di Mana Saja"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "Klik Kanan Berikutnya"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "Kembali"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "klik …|klik tombol …|tekan …|tekan tombol …|ketuk …|pilih …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "klik dua kali …|ketuk dua kali …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "klik kanan …|buka menu dari …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "tampilkan nomor"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "tampilkan nama"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "tampilkan kisi|kisi mouse"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "sembunyikan nomor|sembunyikan nama|sembunyikan kisi|batal"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "gulir ke bawah|gulir turun|halaman bawah"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "gulir ke atas|gulir naik|halaman atas"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "gulir ke kiri"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "gulir ke kanan"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "gulir ke paling bawah"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "gulir ke paling atas"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "buka …|jalankan …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "beralih ke …|pindah ke …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "tutup jendela"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "minimalkan jendela"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "maksimalkan jendela"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "layar penuh"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "kembali|escape"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "baris baru|tekan enter|tekan return"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "bidang berikutnya|tekan tab"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "bidang sebelumnya"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "pindah ke atas"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "pindah ke bawah"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "pindah ke kiri"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "pindah ke kanan"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "hapus itu|hapus"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "pilih semua"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "salin itu|salin"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "potong itu|potong"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "tempel itu|tempel"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "urungkan itu|urungkan"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "ulangi itu|ulangi"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "ketik …|tulis …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "tekan huruf …|tekan tuts …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "mode dikte"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "mode perintah"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "tidur|berhenti mendengarkan"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "bangun|mulai mendengarkan"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "apa yang bisa saya katakan|tampilkan perintah"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "Kontrol Suara mendengarkan."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "Yang mana? Sebutkan nomornya."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "“{text}” tidak ditemukan."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "Kontrol Suara tidur hingga Anda mengatakan “bangun”."

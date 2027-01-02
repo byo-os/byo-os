@@ -41,6 +41,853 @@ msgstr "구성 편집기"
 msgid "More"
 msgstr "더 보기"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "스크린 리더"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "화면에 있는 내용을 소리 내어 읽습니다. 어디서나 ⌘F5로 켜거나 끌 수 있습니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "말하기 속도"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "상세도"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "‘높음’이면 사용 방법도 알려 줍니다."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "낮음"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "중간"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "높음"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "알림 읽기"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "읽고 있는 항목에 테두리 표시"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "문장 부호"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "없음"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "일부"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "모두"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "이모티콘"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "반복되면 한 번만 읽기"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "모두 읽기"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "읽지 않기"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "특수한 텍스트 단순화"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "소셜 미디어 게시물 등에 쓰이는 장식 글자를 일반 글자로 읽고 장식은 건너뜁니다."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "긴 텍스트 줄이기"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "300자 이후"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "1,000자 이후"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "4,000자 이후"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "입력하는 동안 읽기"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "문자"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "단어"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "글자 및 단어"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "없음"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "탐색"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "스크린 리더 키"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "화살표 키로 이동하기 등의 명령을 사용할 때 누르고 있으세요."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock 또는 Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control 및 Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "이동 단위"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "그룹을 선택하면 목록이나 도구 막대 안으로 들어가야 그 안의 항목으로 이동합니다."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "모든 항목"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "그룹"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "한 글자 탐색"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "웹 사이트에서 머리말은 H, 링크는 K, 버튼은 B 등을 누르세요."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "터치 제스처"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "드래그하면 손가락 아래에 있는 항목을 읽어 주고, 쓸어 넘기면 이동하며, 두 번 탭하면 선택합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Wayland 및 X11 앱 읽기"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "어디서나 ⌥⌘8로 켜거나 끄고, ⌥⌘= 및 ⌥⌘-로 배율을 변경할 수 있습니다."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "확대/축소 스타일"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "돋보기"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "하단 고정"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "배율"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "확대/축소 필터"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "없음"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "회색 음영"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "반전"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "회색 음영 반전"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "스마트 반전"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "키보드 초점 따라가기"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "입력하는 위치를 표시합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "이미지 매끄럽게 하기"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "호버"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "호버 텍스트"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "포인터 아래에 있는 텍스트를 크게 표시합니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "호버 입력"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "입력하는 내용을 크게 표시합니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "호버 색상"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "포인터 아래에 있는 색상의 이름을 표시합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "호버 텍스트 크기"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "색상 반전"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "‘스마트’이면 이미지, 동영상 및 아이콘은 그대로 둡니다."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "스마트"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "클래식"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "화이트 포인트"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "밝은 색상의 강도를 줄입니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "색상 필터"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "필터"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "빨간색/초록색(제1색맹)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "초록색/빨간색(제2색맹)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "파란색/노란색(제3색맹)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "색조"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "강도"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "색조 색상"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "빨간색"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "주황색"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "노란색"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "초록색"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "파란색"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "보라색"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "고정 키"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "보조 키를 누르고 있는 대신 하나씩 차례로 누릅니다. 두 번 누르면 잠깁니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "느린 키"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "키를 잠시 누르고 있어야 입력됩니다."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "짧게"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "중간"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "길게"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "바운스 키"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "같은 키를 바로 다시 누르면 무시합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "키 반복"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "누르고 있는 동안 키 반복"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "반복 지연 시간"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "아주 길게"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "마우스 키"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "숫자 키패드로 포인터를 움직입니다. 5를 누르면 클릭합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "마우스 키 속도"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "클릭"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "더블 클릭 간격"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "두 클릭 사이에 허용되는 시간"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "클릭하는 동안 작은 움직임 무시"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "포인터 안정화"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "떨림 줄이기"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "마우스의 움직임을 고르게 합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "클릭 후 가만히 있기"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "머무르기 제어"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "포인터가 한곳에 머무르면 클릭합니다."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "머무르는 시간"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "움직임 허용 범위"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "패널 보기"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "오른쪽 클릭, 더블 클릭 및 드래그용"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "머리 및 시선 추적"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "카메라를 사용합니다. 영상은 이 컴퓨터 밖으로 전송되거나 저장되지 않습니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "포인터를 움직이는 방법"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "머리"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "눈(실험적)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "머리 포인터 속도"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "얼굴 제스처"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "미소를 지으면 클릭합니다. 머리를 왼쪽으로 기울이면 더블 클릭, 오른쪽으로 기울이면 오른쪽 클릭합니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "음성 명령"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "“저장 클릭”이나 “번호 표시”처럼 화면에 보이는 것을 말하세요. 모든 명령을 보려면 “명령 보기”라고 말하세요."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "명령이 아닌 말 입력"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "텍스트 입력란에서"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "항상 표시"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "없음"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "항목 번호"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "항목 이름"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "스위치 제어"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "키나 버튼 한두 개로 컴퓨터를 사용합니다. 선택할 때까지 각 항목이 차례로 강조 표시됩니다."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "선택 키"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "스페이스"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "오른쪽 Shift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "다음 항목 키"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "없음"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "자동 스캔"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "자동 스캔"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "스캔 시간"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "반복 횟수"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "한 번에 한 가지"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "어둡게 하지 않을 대상"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "어디서나 ⌃⌥⌘F로 켜거나 끌 수 있습니다."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "활성 창"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "활성 앱"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "어둡기"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "단일 앱 모드"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "다음에 사용하는 앱만 사용할 수 있습니다. 끝내려면 ⌃⌥Esc를 누르세요."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "차량 모션 큐"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "화면 가장자리의 점이 차량과 함께 움직여 멀미를 줄이는 데 도움이 될 수 있습니다. 이 기기에 모션 센서가 있어야 합니다."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "점 더 많이 표시"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "머리말"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "링크"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "컨트롤"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "텍스트 입력란"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "섹션"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "목록"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "표"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "이미지"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "행"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "말하기 속도"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "거미"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "곤충 및 벌레"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "뱀"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "광대"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "쥐"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "새"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "개"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "상어 및 바다 생물"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "피 및 주삿바늘"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "해골 및 유령"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "모여 있는 구멍"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "높은 곳"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}배"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count}밀리초"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count}초"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count}픽셀"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "로터를 돌릴 때 이동 단위로 사용할 항목(이 순서대로)"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "로터"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "이모티콘과, 이러한 것이 나온다고 알려진 이미지(예: 카드 뒷면 및 온라인 배경화면)를 가립니다. 웹 사이트와 파일에 있는 그림은 확인하지 않습니다."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "가릴 이미지"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "설치된 음성이 없습니다. 텍스트 읽어주기에서 음성을 다운로드하세요."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech가 실행되고 있지 않아 소리 내어 읽을 수 없습니다."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "음성"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "텍스트 읽어주기와 동일"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "이 기기에 연결할 수 없습니다. 나중에 다시 시도하세요."
@@ -136,10 +983,6 @@ msgstr "{setting} 변경 다시 실행"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "창 및 버튼"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "텍스트"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -573,12 +1416,6 @@ msgstr "웹 브라우저"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "캘린더"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "이미지"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1092,11 +1929,6 @@ msgstr "메뉴"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "2열"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "전체 화면"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1634,6 +2466,7 @@ msgstr "큰 텍스트만"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "접근성"
 
@@ -2686,6 +3519,66 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "텍스트 크기 대비 동작 확대 포인터 크게 키보드 받아쓰기 손쉬운 사용"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "스크린 리더"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws 센스리더 내레이터 보이스오버 톡백 시각 장애 읽어주기 화면 낭독기 음성 로터 점자"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "확대/축소 및 호버 텍스트"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "돋보기 확대 확대경 렌즈 크게 호버 입력 색상 저시력"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "반전 스마트 색상 색맹 색약 회색 흑백 화이트 포인트 색조"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "말하기 음성 제어 명령 핸즈프리 번호 격자"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "고정 키 및 느린 키"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "보조 키 고정키 바운스 필터 키 마우스 키 반복 입력"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "포인터 제어"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "마우스 더블 클릭 속도 머무르기 머리 얼굴 눈 시선 추적 떨림 흔들림 안정화 카메라"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "스위치 접근 스캔 버튼 하나 보조"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "방해 요소 및 움직임"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "집중 모드 단일 앱 사용법 유도 키오스크 공포증 거미 광대 뱀 무서움 가리기 이미지 이모티콘 자동차 멀미"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "텍스트 읽어주기"
 
@@ -3458,6 +4351,121 @@ msgstr "커서 테마 마우스"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws 센스리더 내레이터 보이스오버 톡백 시각 장애"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "스크린 리더 속도 음성"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "돋보기 확대 확대경 크게"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "크게 확대 포인터 커서"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "크게 확대 텍스트 글자"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "색상 이름 색맹 색약"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "스마트 클래식 반전 네거티브"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "색맹 색약 적색맹 녹색맹 청색맹 회색 흑백 빨간색 초록색"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "어둡게 줄이기 밝은 눈부심 강도"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "보조 키 고정키 shift control 한 손"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "누르고 있기 지연 떨림"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "필터 반복 두 번 떨림"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "숫자 키패드 넘버패드 포인터"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "속도 마우스 시간"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "떨림 손 떨림 안정화 부드럽게 마우스"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "누르지 않고 클릭 호버 핸즈프리"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "머리 얼굴 눈 추적 카메라 시선"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "말하기 음성 제어 명령 핸즈프리"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "스위치 접근 스캔"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "집중 모드 창 방해 산만 adhd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "사용법 유도 키오스크 어린이 아이"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "차멀미 멀미 점 메스꺼움 여행"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "공포증 무서움 거미 광대 뱀 벌레 곤충 바퀴벌레 피 주사 바늘 이모티콘"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "말하기 음성 음성 인식 텍스트 마이크 입력 whisper"
 
@@ -3506,11 +4514,6 @@ msgstr "텍스트 읽어주기 음성"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "소리 내어 읽기 말하기 텍스트 tts"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "말하기 속도"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4432,10 +5435,6 @@ msgstr "이 변경 사항을 적용하려면 앱을 종료하세요."
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "앱 종료"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "탐색"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6249,10 +7248,6 @@ msgid "Dictation Server"
 msgstr "받아쓰기 서버"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "말하기 속도"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "말하기 컨트롤"
 
@@ -6371,6 +7366,11 @@ msgstr "제공업체"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "추론 강도"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "가린 이미지"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6646,6 +7646,9 @@ msgstr "글쓰기 도구를 선택할 때만 텍스트가 전송됩니다"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "텍스트 수신 허용됨"
+
+#~ msgid "Insert"
+#~ msgstr "삽입"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "방향 패드나 왼쪽 스틱으로 제어 항목 사이를 이동하고 오른쪽 스틱으로 스크롤합니다"

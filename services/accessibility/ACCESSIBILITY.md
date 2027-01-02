@@ -94,6 +94,6 @@ They need an accelerometer that the kernel knows (`iio`), which laptops with a h
 
 - Braille displays. What is said is known in `say.rs`, so BRLTTY could get the same.
 - Descriptions of pictures without a name, which 60% of those asked by WebAIM would want. `byo-assistant` could make them, once someone has agreed.
-- Names of emoji are only in English.
+- Names of emoji are only in English, and so are those of keys and numbers as words for Voice Control (“press key page down”). Digits, letters and the other commands work in all languages.
 - Signals of AT-SPI, for changes as soon as they happen.
 - On a Mac and on Windows, apps on their own have no objects of AppKit or UIA for the screen readers there. This one only reads our desktop.

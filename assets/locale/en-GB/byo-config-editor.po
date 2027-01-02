@@ -19,6 +19,34 @@ msgid "Customized toolbars"
 msgstr "Customised toolbars"
 
 #: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "A colour filter for what is zoomed."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "Show the name of the colour below the pointer."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "A filter for the colours of all screens."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "How strong the colour filter is, from 0 to 1."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "The colour for the filter “tint”."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "Invert colours. “smart” leaves out images and videos."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "The keys that invert colours."
+
+#: apps/config-editor/src/known.rs
 msgid "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colors."
 msgstr "The colour of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colours."
 
@@ -145,6 +173,10 @@ msgstr "The format of colour values."
 #: apps/config-editor/src/known.rs
 msgid "The background color around the wallpaper, as #rrggbb."
 msgstr "The background colour around the wallpaper, as #rrggbb."
+
+#: apps/config-editor/src/known.rs
+msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
+msgstr "How many colours everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
 
 #: apps/config-editor/src/known.rs
 msgid "A dock, a taskbar with a button for each window, or minimized windows as icons on the desktop. With “auto”, the theme decides."

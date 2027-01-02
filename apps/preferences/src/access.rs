@@ -173,7 +173,7 @@ static CARDS: [Card; 19] = [
                 Choice(&[
                     ("CapsLock Insert", tr_later!("Caps Lock or Insert")),
                     ("CapsLock", tr_later!("Caps Lock")),
-                    ("Insert", tr_later!("Insert")),
+                    ("Insert", tr_later!("key", "Insert")),
                     ("Ctrl+Alt", tr_later!("Control and Option")),
                 ]),
             ),
@@ -224,7 +224,7 @@ static CARDS: [Card; 19] = [
                 Choice(&[
                     ("full", tr_later!("Full Screen")),
                     ("lens", tr_later!("Magnifying Lens")),
-                    ("docked", tr_later!("Docked")),
+                    ("docked", tr_later!("zoom", "Docked")),
                 ]),
             ),
             (

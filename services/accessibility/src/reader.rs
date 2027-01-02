@@ -633,9 +633,8 @@ impl Reader {
             Do::Play => hub.key("MediaPlayPause"),
             Do::Scroll(x, y) => {
                 let (x, y) = (x * 400.0, y * 400.0);
-                match self.ring {
-                    Some(ring) => hub.point(crate::hub::middle(ring)),
-                    None => {}
+                if let Some(ring) = self.ring {
+                    hub.point(crate::hub::middle(ring));
                 }
                 let by = [val("dx", x.to_string()), val("dy", y.to_string())];
                 hub.message("scroll", crate::hub::POINTER, &by);

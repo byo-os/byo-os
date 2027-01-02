@@ -21,7 +21,7 @@ fn placed(text: &str) -> Vec<(String, usize)> {
                 all.push((String::new(), at));
             }
             if let Some((word, _)) = all.last_mut() {
-                word.extend(c.to_lowercase());
+                word.extend(c.to_lowercase().flat_map(plain));
             }
             is_within = true;
         } else if !matches!(c, '\'' | '’') {
@@ -29,6 +29,24 @@ fn placed(text: &str) -> Vec<(String, usize)> {
         }
     }
     all
+}
+
+/// Without accents, and the same for what people and recognizers write in several ways, as in Turkish and Hindi
+fn plain(c: char) -> impl Iterator<Item = char> {
+    use unicode_normalization::UnicodeNormalization;
+    // Signs of Japanese and Korean would fall apart.
+    let (apart, whole) = match c < '\u{3000}' {
+        true => (Some(c), None),
+        false => (None, Some(c)),
+    };
+    let apart = apart.into_iter().nfd();
+    let apart = apart.filter(|c| !matches!(c, '\u{300}'..='\u{36f}' | '\u{93c}'));
+    let same = |c| match c {
+        'ı' => 'i',
+        '\u{901}' => '\u{902}',
+        c => c,
+    };
+    apart.map(same).chain(whole)
 }
 
 /// Chinese, Japanese, Thai, Lao, Burmese and Khmer. Their vowels and tones belong to the character before.
@@ -68,13 +86,13 @@ impl<T> Phrase<T> {
     fn matches(&self, said: &[String]) -> Option<(usize, std::ops::Range<usize>)> {
         let of = |(before, after): &(Vec<String>, Option<Vec<String>>)| {
             let Some(after) = after else {
-                return (said == before.as_slice()).then(|| (before.len(), 0..0));
+                return (said == before.as_slice()).then_some((before.len(), 0..0));
             };
             let rest = said
                 .strip_prefix(before.as_slice())?
                 .strip_suffix(after.as_slice())?;
             let rest = before.len()..before.len() + rest.len();
-            (!rest.is_empty()).then(|| (before.len() + after.len(), rest))
+            (!rest.is_empty()).then_some((before.len() + after.len(), rest))
         };
         self.forms
             .iter()
@@ -194,6 +212,16 @@ fn similar(a: &str, b: &str) -> f64 {
 /// How well a name fits what was said, from 0 to 1. Some of its words are enough, if they are the first ones, or the others
 /// are few.
 pub fn score(name: &str, said: &str) -> f64 {
+    let plain = score_of(name, said);
+    // In Korean, what one does something with ends in a particle: “저장을”.
+    let without = said.trim_end_matches(|c: char| !c.is_alphanumeric());
+    match without.strip_suffix(['을', '를']) {
+        Some(without) => plain.max(score_of(name, without)),
+        None => plain,
+    }
+}
+
+fn score_of(name: &str, said: &str) -> f64 {
     let (name, said) = (comparable(name), comparable(said));
     if name.is_empty() || said.is_empty() {
         return 0.0;
@@ -346,6 +374,8 @@ mod tests {
         assert_eq!(said("คลิกบันทึก"), Some((&Do::Click, "บันทึก".into())));
         assert_eq!(said("グリッドを表示。"), Some((&Do::Grid, String::new())));
         assert_eq!(choose(["保存", "删除"], "保存"), Found::One(0));
+        assert_eq!(words("İptal Café दबाएँ"), ["iptal", "cafe", "दबाएं"]);
+        assert_eq!(choose(["저장", "취소"], "저장을"), Found::One(0));
     }
 
     #[test]

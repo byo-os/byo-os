@@ -193,6 +193,10 @@ msgid "Only changed settings are shown"
 msgstr "僅顯示更改過的設定"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "無障礙"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "代理程式"
 
@@ -468,6 +472,294 @@ msgid "Writing Tools"
 msgstr "書寫工具"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "朗讀螢幕上的內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "螢幕閱讀器的朗讀速度，0.5 到 6。"
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "螢幕閱讀器的語音，例如「piper:en_US-kristin」。若未指定，則使用朗讀文字的語音。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "螢幕閱讀器朗讀每個項目時的詳細程度。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "要朗讀哪些標點符號。"
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "表情符號的朗讀方式。「once」表示連續多個相同的表情符號只讀一次。"
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "將只是外觀特殊的字母當作一般字母朗讀，並略過裝飾符號。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "長文字在多少個字元後截斷。0 表示永不截斷。"
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "輸入時要朗讀的內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "收到通知時朗讀。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "使用螢幕閱讀器指令時要按住的按鍵，以空格分隔。"
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "在網站上使用單一字母移動，例如 H 代表標題。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "移動時經過所有項目，還是在進入群組之前略過其中的內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "可用的移動方式，依此順序排列，以空格分隔。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "螢幕閱讀器開啟時，使用觸控手勢探索螢幕。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "在正在朗讀的內容周圍顯示外框。"
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "縮放螢幕。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "螢幕的放大倍率，1 到 20。"
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "放大的範圍：整個螢幕、指標處的放大鏡，或一直顯示的區域。"
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "用於放大內容的顏色濾鏡。"
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "讓放大的內容更平滑。"
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "縮放時跟隨焦點和輸入位置。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "放大顯示指標下方的文字。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "放大顯示你輸入的內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "顯示指標下方顏色的名稱。"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "懸停文字的大小，以像素為單位。"
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "用於所有螢幕顏色的濾鏡。"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "顏色濾鏡的強度，0 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "濾鏡「tint」的顏色。"
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "反轉顏色。「smart」表示不反轉影像和影片。"
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "白色的亮度，0.1 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "依序按下變更鍵，而不需同時按住。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "按鍵需按住多少毫秒才算輸入。0 表示關閉。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "放開按鍵後，在多少毫秒內忽略同一個按鍵。0 表示關閉。"
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "按住按鍵時重複輸入。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "按鍵在多少毫秒後開始重複。0 表示使用平常的時間。"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "使用數字鍵盤移動指標。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "滑鼠鍵移動指標的速度，以每秒像素數為單位。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "消除指標晃動的程度，0 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "按一下後指標停留在原處多少毫秒。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "按兩下時兩次點按之間允許的間隔，以毫秒為單位。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "點按時指標可以移動的距離，以像素為單位。"
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "讓指標保持不動來點按。"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "指標需保持不動多少秒。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "指標移動多遠仍算是不動，以像素為單位。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "顯示面板，用來選擇下一次點按的動作。"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "透過相機以頭部或眼睛移動指標。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "指標隨頭部移動的速度，以每秒像素數為單位。"
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "微笑可按一下，傾斜頭部可按兩下或按右鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "用來拍攝臉部的相機。"
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "從你的眼睛學習到的資料。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "使用一個或幾個按鈕操作電腦。"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "用來選擇項目的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "用來前往下一個項目的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "自動前往下一個項目。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "多少秒後前往下一個項目。"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "循環多少次後停止。"
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "透過說話控制電腦。"
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "語音控制一律顯示的內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "焦點位於文字欄位時，輸入不是指令的內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "調暗使用中視窗或 App 以外的所有內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "其他內容的調暗程度，0.1 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "只能使用目前使用中的視窗。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "在螢幕邊緣顯示隨所乘車輛移動的圓點。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "顯示更多這種圓點。"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "向 Wayland 和 X11 App 詢問其視窗中的內容。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "用來開啟或關閉螢幕閱讀器的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "用來開啟或關閉縮放的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "用來放大的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "用來縮小的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "用來反轉顏色的按鍵。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "用於專注模式的按鍵。"
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "新工作階段使用的代理程式。如果留空，則使用上一個工作階段的代理程式。"
 
@@ -526,6 +818,10 @@ msgstr "使用「high」時，線條和文字會更明顯。"
 #: apps/config-editor/src/known.rs
 msgid "Reduce animations to a minimum."
 msgstr "將動畫減到最少。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "要隱藏哪些影像和表情符號，例如「spiders snakes」。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
@@ -2566,6 +2862,9 @@ msgstr "「{text}」不是數字"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} 個鍵"
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "移動時要依序瀏覽所有內容，還是在進入群組前只在群組之間移動。"
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "螢幕鍵盤出現的時機。「auto」表示在手機上，以及在其他裝置上觸碰文字欄位時。"

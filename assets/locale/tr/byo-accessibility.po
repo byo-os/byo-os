@@ -1,0 +1,936 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "Tıkla"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "Sağ Tıkla"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "Çift Tıkla"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "Sürükle"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "Bekletme Denetimi"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "Tek Uygulama Modunu Sonlandır"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "Yüz modelleri yüklü değil."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "Kamera bulunamadı."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "Ekranın ortasına bakın ve hareketsiz kalın."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "İmleç artık gözlerinizi izliyor."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "Gözleriniz yeterince iyi görülemedi. Daha fazla ışıkla yeniden deneyin."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "beyaz"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "siyah"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "gri"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "kahverengi"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "pembe"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "kırmızı"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "turuncu"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "sarı"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "yeşil"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "turkuaz"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "mavi"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "mor"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "koyu {color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "açık {color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "Ekran Okuyucu açık."
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "seçili"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "seçili değil"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "adsız"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} başlık"
+msgstr[1] "{count} başlık"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "Başka bir şey yok"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "yüzde {percent}"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "az"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "normal"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "her şey"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "hiçbiri"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "bazıları"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "{place} içinde"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "Ekranda Bul"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "Bulunamadı"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "Her Şey"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "Başlıklar"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "Bağlantılar"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "Denetimler"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "Alanlar"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "Bölümler"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "Listeler"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "Tablolar"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "Paragraflar"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "Satırlar"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "Sözcükler"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "Karakterler"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "Konuşma Hızı"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "Ayrıntı"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "Noktalama"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Caps Lock veya Insert tuşunu basılı tutun. Sol ve Sağ her şeyi sırayla dolaşır. Yukarı ve Aşağı aynı türden bir sonrakine gider, Page Up ve Page Down türü seçer. Boşluk etkinleştirir. A okumayı sürdürür. F bulur. Control durdurur."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "bağlantı"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "konu etiketi"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "karakterlerden oluşan çizim"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "ve daha fazlası"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "uzun kod"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{of} ögeden {at}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "büyük {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "et"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "diyez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "yüzde"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "ve"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "artı"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "eşittir"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "yıldız"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "eğik çizgi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "ters eğik çizgi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "küçüktür"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "büyüktür"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "alt çizgi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "dikey çizgi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "tilde"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "şapka"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "bölü"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "çarpı"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "eksi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "artı eksi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "karekök"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "pi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "yaklaşık"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "eşit değildir"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "en fazla"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "en az"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "sonsuz"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "derece"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "sağ ok"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "sol ok"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "yukarı ok"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "aşağı ok"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "madde işareti"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "nokta"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "virgül"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "noktalı virgül"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "iki nokta"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "ünlem işareti"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "soru işareti"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "sol parantez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "sağ parantez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "sol köşeli parantez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "sağ köşeli parantez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "sol süslü parantez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "sağ süslü parantez"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "tırnak işareti"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "kesme işareti"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "tire"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "uzun tire"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "ters kesme işareti"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "üç nokta"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "boşluk"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "yeni satır"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "sekme"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "başlık 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "başlık 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "başlık 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "başlık"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "düğme"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "açılır düğme"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "onay kutusu"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "radyo düğmesi"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "anahtar"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "sürgü"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "ilerleme"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "metin alanı"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "parola alanı"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "sekme"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "görüntü"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "liste"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "tablo"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "hücre"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "araç çubuğu"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "sekmeler"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "menü"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "sorgu kutusu"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "uyarı"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "bölüm"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "kısmen işaretli"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "açık"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "kapalı"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "işaretli"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "işaretli değil"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "genişletilmiş"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "daraltılmış"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "soluk"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "geçersiz"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "gerekli"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "meşgul"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "ziyaret edilmiş"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "Metni düzenlemek için etkinleştirin."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "Değeri değiştirmek için Yukarı ve Aşağı tuşlarını kullanın."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "İçindekileri okumak için içine girin."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "Kullanmak için etkinleştirin."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "Aşağı Kaydır"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "Yukarı Kaydır"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "Herhangi Bir Yeri Göster"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "Sonrakinde Sağ Tıkla"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "Geri Dön"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "… tıkla|… düğmesine tıkla|… ögesine tıkla|… bas|… düğmesine bas|… dokun|… seç|… ögesini seç|tıkla …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "… çift tıkla|… ögesine çift tıkla|… iki kez tıkla|… çift dokun|çift tıkla …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "… sağ tıkla|… ögesine sağ tıkla|… menüsünü aç|sağ tıkla …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "numaraları göster|sayıları göster"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "adları göster|isimleri göster"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "ızgarayı göster|fare ızgarası"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "numaraları gizle|sayıları gizle|adları gizle|isimleri gizle|ızgarayı gizle|vazgeç|iptal"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "aşağı kaydır|sayfa aşağı"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "yukarı kaydır|sayfa yukarı"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "sola kaydır"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "sağa kaydır"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "en alta kaydır|en alta git|sayfanın sonuna git"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "en üste kaydır|en üste git|sayfanın başına git"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "… aç|… uygulamasını aç|… başlat|… uygulamasını başlat|aç …|başlat …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "… uygulamasına geç|… penceresine geç|… geç|… uygulamasına git|… git|geç …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "pencereyi kapat"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "pencereyi küçült|pencereyi simge durumuna küçült"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "pencereyi büyüt|pencereyi ekranı kapla|ekranı kapla"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "tam ekran|tam ekran yap"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "geri dön|geri git|geri|çıkış"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "yeni satır|enter’a bas|enter tuşuna bas|return tuşuna bas"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "sonraki alan|sonraki alana git|tab’a bas|tab tuşuna bas"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "önceki alan|önceki alana git"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "yukarı git|yukarı"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "aşağı git|aşağı"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "sola git|sola"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "sağa git|sağa"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "bunu sil|onu sil|sil"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "tümünü seç|hepsini seç"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "bunu kopyala|onu kopyala|kopyala"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "bunu kes|onu kes|kes"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "bunu yapıştır|onu yapıştır|yapıştır"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "bunu geri al|onu geri al|geri al"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "bunu yinele|onu yinele|yinele"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "… yaz|yaz …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "… tuşuna bas|tuşa bas …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "dikte modu"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "komut modu"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "uyu|uykuya geç|dinlemeyi bırak|dinlemeyi durdur"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "uyan|dinlemeye başla"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "ne söyleyebilirim|ne diyebilirim|komutları göster"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "Sesle Denetim dinliyor."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "Hangisi? Numarasını söyleyin."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "“{text}” bulunamadı."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "Sesle Denetim, siz “uyan” diyene kadar uyur."

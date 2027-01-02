@@ -1,0 +1,935 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "Bấm"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "Bấm chuột phải"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "Bấm đúp"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "Kéo"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "Điều khiển dừng con trỏ"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "Kết thúc chế độ một ứng dụng"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "Chưa cài đặt các mô hình khuôn mặt."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "Không tìm thấy camera."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "Nhìn vào giữa màn hình và giữ yên."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "Con trỏ giờ sẽ đi theo mắt bạn."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "Không nhìn thấy mắt bạn đủ rõ. Hãy thử lại ở nơi sáng hơn."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "trắng"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "đen"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "xám"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "nâu"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "hồng"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "đỏ"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "cam"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "vàng"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "xanh lá"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "ngọc lam"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "xanh dương"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "tía"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "{color} đậm"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "{color} nhạt"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "Trình đọc màn hình đang bật."
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "đã chọn"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "chưa chọn"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "không có tên"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} tiêu đề"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "Không còn gì nữa"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} phần trăm"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "ít"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "bình thường"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "tất cả"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "không có"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "một số"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "trong {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "Tìm trên màn hình"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "Không tìm thấy"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "Tất cả"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "Tiêu đề"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "Liên kết"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "Điều khiển"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "Trường"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "Các phần"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "Danh sách"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "Bảng"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "Đoạn văn"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "Dòng"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "Từ"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "Ký tự"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "Tốc độ đọc"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "Mức chi tiết"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "Dấu câu"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Giữ Caps Lock hoặc Insert. Trái và Phải đi qua mọi mục. Lên và Xuống đi đến mục kế tiếp cùng loại, còn Page Up và Page Down chọn loại. Phím cách để kích hoạt. A để đọc tiếp. F để tìm. Control để dừng."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "liên kết"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "hashtag"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "hình vẽ bằng ký tự"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "và nhiều hơn nữa"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "mã dài"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} trên {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "{letter} hoa"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "a còng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "dấu thăng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "phần trăm"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "và"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "cộng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "bằng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "dấu sao"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "gạch chéo"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "gạch chéo ngược"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "nhỏ hơn"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "lớn hơn"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "gạch dưới"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "gạch đứng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "dấu ngã"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "dấu mũ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "chia"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "nhân"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "trừ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "cộng trừ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "căn bậc hai"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "pi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "xấp xỉ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "khác"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "nhỏ hơn hoặc bằng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "lớn hơn hoặc bằng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "vô cực"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "độ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "mũi tên phải"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "mũi tên trái"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "mũi tên lên"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "mũi tên xuống"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "dấu đầu dòng"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "chấm"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "phẩy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "chấm phẩy"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "hai chấm"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "chấm than"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "chấm hỏi"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "mở ngoặc đơn"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "đóng ngoặc đơn"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "mở ngoặc vuông"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "đóng ngoặc vuông"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "mở ngoặc nhọn"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "đóng ngoặc nhọn"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "ngoặc kép"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "dấu lược"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "gạch ngang"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "gạch ngang dài"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "dấu huyền"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "ba chấm"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "dấu cách"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "dòng mới"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "tab"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "tiêu đề 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "tiêu đề 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "tiêu đề 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "tiêu đề"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "nút"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "nút bật lên"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "hộp kiểm"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "nút radio"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "công tắc"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "thanh trượt"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "tiến độ"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "trường văn bản"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "trường mật khẩu"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "tab"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "hình ảnh"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "danh sách"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "bảng"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "ô"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "thanh công cụ"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "nhóm tab"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "menu"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "hộp thoại"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "cảnh báo"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "phần"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "hỗn hợp"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "bật"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "tắt"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "đã đánh dấu"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "chưa đánh dấu"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "đã mở rộng"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "đã thu gọn"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "bị mờ"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "không hợp lệ"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "bắt buộc"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "đang bận"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "đã truy cập"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "Kích hoạt để sửa văn bản."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "Dùng Lên và Xuống để thay đổi giá trị."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "Đi vào trong để đọc nội dung."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "Kích hoạt để sử dụng."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "Cuộn xuống"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "Cuộn lên"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "Trỏ vào vị trí bất kỳ"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "Lần tới bấm chuột phải"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "Quay lại"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "bấm …|bấm nút …|bấm vào …|nhấn …|nhấn nút …|nhấn vào …|chạm …|chạm vào …|chọn …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "bấm đúp …|bấm đúp vào …|nhấn đúp …|nhấn đúp vào …|chạm hai lần …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "bấm chuột phải …|bấm chuột phải vào …|nhấn chuột phải …|nhấn chuột phải vào …|mở menu của …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "hiện số|hiển thị số"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "hiện tên|hiển thị tên"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "hiện lưới|hiển thị lưới|lưới chuột"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "ẩn số|ẩn tên|ẩn lưới|hủy"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "cuộn xuống|trang dưới"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "cuộn lên|trang trên"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "cuộn sang trái|cuộn trái"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "cuộn sang phải|cuộn phải"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "cuộn xuống cuối|cuộn xuống dưới cùng"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "cuộn lên đầu|cuộn lên trên cùng"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "mở …|khởi động …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "chuyển sang …|chuyển đến …|đi đến …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "đóng cửa sổ"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "thu nhỏ cửa sổ"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "phóng to cửa sổ"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "toàn màn hình"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "quay lại|escape|nhấn escape"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "dòng mới|xuống dòng|nhấn enter|nhấn return"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "trường tiếp theo|nhấn tab"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "trường trước"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "di chuyển lên|đi lên"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "di chuyển xuống|đi xuống"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "di chuyển sang trái|sang trái"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "di chuyển sang phải|sang phải"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "xóa nó|xóa"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "chọn tất cả"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "sao chép nó|sao chép"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "cắt nó|cắt"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "dán nó|dán"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "hoàn tác việc đó|hoàn tác"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "làm lại việc đó|làm lại"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "nhập …|gõ …|viết …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "nhấn phím …|bấm phím …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "chế độ đọc chính tả"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "chế độ lệnh"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "đi ngủ|ngừng nghe"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "thức dậy|bắt đầu nghe"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "tôi có thể nói gì|hiện các lệnh|hiển thị lệnh"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "Điều khiển bằng giọng nói đang nghe."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "Mục nào? Hãy nói số của mục đó."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "Không tìm thấy “{text}”."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "Điều khiển bằng giọng nói sẽ ngủ cho đến khi bạn nói “thức dậy”."

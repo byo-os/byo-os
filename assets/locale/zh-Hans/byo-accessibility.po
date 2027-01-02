@@ -1,0 +1,935 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "点击"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "右键点击"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "双击"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "拖动"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "停留控制"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "结束单应用模式"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "未安装面容模型。"
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "未找到相机。"
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "看着屏幕中央，保持不动。"
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "指针现在会跟随你的视线。"
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "未能看清你的眼睛。请在光线更充足的地方重试。"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "白色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "黑色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "灰色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "棕色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "粉色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "红色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "橙色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "黄色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "绿色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "青绿色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "蓝色"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "紫色"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "深{color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "浅{color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "屏幕阅读器已打开。"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "已选择"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "未选择"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "未命名"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} 个标题"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "没有更多内容"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "百分之{percent}"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "较少"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "正常"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "全部"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "无"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "部分"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "在{place}中"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "在屏幕上查找"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "未找到"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "全部"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "标题"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "链接"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "控件"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "输入框"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "部分"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "图像"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "列表"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "表格"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "段落"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "行"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "字词"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "字符"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "语速"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "详细程度"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "标点符号"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "按住 Caps Lock 或 Insert。左右箭头键可依次浏览所有内容。上下箭头键可前往同类的上一个或下一个，Page Up 和 Page Down 可选择类别。空格键可激活。A 可继续朗读。F 可查找。Control 可停止。"
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "链接"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "话题标签"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "字符画"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "等等"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "长代码"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "第 {at} 项，共 {of} 项"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "大写 {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "艾特"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "井号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "百分号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "和"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "加"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "等于"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "星号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "斜杠"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "反斜杠"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "小于"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "大于"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "下划线"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "竖线"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "波浪号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "脱字符"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "除以"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "乘以"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "减"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "正负"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "根号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "派"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "约等于"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "不等于"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "小于等于"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "大于等于"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "无穷大"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "度"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "右箭头"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "左箭头"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "上箭头"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "下箭头"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "项目符号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "点"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "逗号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "分号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "冒号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "感叹号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "问号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "左括号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "右括号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "左方括号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "右方括号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "左花括号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "右花括号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "引号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "撇号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "短横线"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "破折号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "反引号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "省略号"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "空格"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "换行"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "制表符"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "标题 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "标题 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "标题 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "标题"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "按钮"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "弹出式按钮"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "复选框"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "单选按钮"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "开关"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "滑块"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "进度"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "文本输入框"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "密码输入框"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "标签页"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "图像"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "列表"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "表格"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "单元格"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "工具栏"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "标签页列表"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "菜单"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "对话框"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "提醒"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "区域"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "部分选中"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "开"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "关"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "已勾选"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "未勾选"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "已展开"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "已折叠"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "不可用"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "无效"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "必填"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "正忙"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "已访问"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "激活后可编辑文本。"
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "使用上下箭头键更改数值。"
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "进入其中可阅读内容。"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "激活后可使用。"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "向下滚动"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "向上滚动"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "指向任意位置"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "下次右键点击"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "返回"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "点击…|点一下…|点按…|按下…|选择…"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "双击…|连按两下…|连点两下…"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "打开…的菜单|右键点击…|右击…|右键单击…"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "显示编号|显示数字"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "显示名称|显示名字"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "显示网格|鼠标网格"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "隐藏编号|隐藏数字|隐藏名称|隐藏名字|隐藏网格|取消"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "向下滚动|往下滚动|向下翻页"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "向上滚动|往上滚动|向上翻页"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "向左滚动|往左滚动"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "向右滚动|往右滚动"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "滚动到底部|滚动到最下面"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "滚动到顶部|滚动到最上面"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "打开…|启动…"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "切换到…|前往…|转到…"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "关闭窗口|关掉窗口"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "最小化窗口|窗口最小化"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "最大化窗口|窗口最大化"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "全屏|进入全屏|全屏显示"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "返回|后退|按退出键"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "换行|新的一行|按回车|按回车键|按下回车键"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "下一个输入框|按制表键|按下制表键"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "上一个输入框"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "向上移动|上移"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "向下移动|下移"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "向左移动|左移"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "向右移动|右移"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "删除这个|删除|删掉"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "全选|选择全部|全部选择"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "复制这个|复制|拷贝"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "剪切这个|剪切"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "粘贴到这里|粘贴"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "撤销操作|撤销"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "重做操作|重做"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "输入…|键入…|写下…"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "按下…键|按…键|按下按键…"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "听写模式"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "命令模式"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "进入睡眠|去睡觉|停止聆听|停止听"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "醒来|唤醒|开始聆听|开始听"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "我能说什么|我可以说什么|显示命令"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "语音控制正在聆听。"
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "哪一个？请说出编号。"
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "未找到“{text}”。"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "语音控制将进入睡眠，直到你说“醒来”。"

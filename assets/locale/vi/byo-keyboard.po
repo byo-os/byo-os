@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Dấu cách"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "Bàn phím tiếp theo"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "Ẩn bàn phím"
 
@@ -18,6 +30,103 @@ msgstr "Hiển thị bàn phím"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "Bàn phím trên màn hình"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "Lệnh"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "Xóa lùi"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "Xóa tới"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "Mũi tên trái"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "Mũi tên phải"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "Mũi tên lên"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "Mũi tên xuống"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "Chữ cái"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "Số"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "Ký hiệu"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "Đọc chính tả"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "Công cụ viết"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "Bàn di chuột"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

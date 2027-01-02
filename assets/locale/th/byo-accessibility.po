@@ -1,0 +1,935 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "คลิก"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "คลิกขวา"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "คลิกสองครั้ง"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "ลาก"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "การควบคุมด้วยการหยุดค้าง"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "สิ้นสุดแอปเดียว"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "ยังไม่ได้ติดตั้งโมเดลใบหน้า"
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "ไม่พบกล้อง"
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "มองที่กลางหน้าจอแล้วอยู่นิ่งๆ"
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "ตัวชี้เคลื่อนตามสายตาของคุณแล้ว"
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "มองเห็นดวงตาของคุณได้ไม่ชัดพอ ลองอีกครั้งในที่ที่สว่างขึ้น"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "สีขาว"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "สีดำ"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "สีเทา"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "สีน้ำตาล"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "สีชมพู"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "สีแดง"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "สีส้ม"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "สีเหลือง"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "สีเขียว"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "สีเทอร์ควอยซ์"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "สีน้ำเงิน"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "สีม่วง"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "{color}เข้ม"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "{color}อ่อน"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "โปรแกรมอ่านหน้าจอเปิดอยู่"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "เลือกอยู่"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "ไม่ได้เลือก"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "ไม่มีชื่อ"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} หัวเรื่อง"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "ไม่มีอะไรอีกแล้ว"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} เปอร์เซ็นต์"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "น้อย"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "ปกติ"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "ทั้งหมด"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "ไม่มี"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "บางส่วน"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "ใน {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "ค้นหาบนหน้าจอ"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "ไม่พบ"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "ทุกอย่าง"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "หัวเรื่อง"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "ลิงก์"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "ตัวควบคุม"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "ช่อง"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "ส่วน"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "ตาราง"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "ย่อหน้า"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "บรรทัด"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "คำ"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "อักขระ"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "อัตราการพูด"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "รายละเอียด"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "เครื่องหมายวรรคตอน"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "กด Caps Lock หรือ Insert ค้างไว้ ปุ่มซ้ายและขวาใช้ไล่ไปทุกรายการ ปุ่มขึ้นและลงใช้ไปยังรายการถัดไปของประเภทเดียวกัน ส่วน Page Up และ Page Down ใช้เลือกประเภท Space ใช้เปิดใช้งาน A ใช้อ่านต่อ F ใช้ค้นหา Control ใช้หยุด"
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "ลิงก์"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "แฮชแท็ก"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "ภาพวาดจากอักขระ"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "และอื่นๆ"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "รหัสยาว"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} จาก {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "{letter} ตัวพิมพ์ใหญ่"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "แอต"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "เครื่องหมายสี่เหลี่ยม"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "เปอร์เซ็นต์"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "และ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "บวก"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "เท่ากับ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "ดอกจัน"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "ทับ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "แบ็กสแลช"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "น้อยกว่า"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "มากกว่า"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "ขีดล่าง"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "ขีดตั้ง"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "ตัวหนอน"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "แคเรต"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "หารด้วย"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "คูณ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "ลบ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "บวกหรือลบ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "รากที่สอง"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "พาย"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "ประมาณ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "ไม่เท่ากับ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "น้อยกว่าหรือเท่ากับ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "มากกว่าหรือเท่ากับ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "อนันต์"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "องศา"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "ลูกศรขวา"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "ลูกศรซ้าย"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "ลูกศรขึ้น"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "ลูกศรลง"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "จุดนำ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "จุด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "จุลภาค"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "อัฒภาค"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "ทวิภาค"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "อัศเจรีย์"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "เครื่องหมายคำถาม"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "วงเล็บเปิด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "วงเล็บปิด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "วงเล็บเหลี่ยมเปิด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "วงเล็บเหลี่ยมปิด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "วงเล็บปีกกาเปิด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "วงเล็บปีกกาปิด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "อัญประกาศ"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "อะพอสทรอฟี"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "ขีด"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "ขีดยาว"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "แบ็กทิก"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "จุดไข่ปลา"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "เว้นวรรค"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "ขึ้นบรรทัดใหม่"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "แท็บ"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "หัวเรื่องระดับ 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "หัวเรื่องระดับ 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "หัวเรื่องระดับ 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "หัวเรื่อง"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "ปุ่ม"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "ปุ่มเมนูผุดขึ้น"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "ช่องทำเครื่องหมาย"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "ปุ่มตัวเลือก"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "สวิตช์"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "แถบเลื่อนปรับค่า"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "ความคืบหน้า"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "ช่องข้อความ"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "ช่องรหัสผ่าน"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "แท็บ"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "รูปภาพ"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "รายการ"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "ตาราง"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "เซลล์"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "แถบเครื่องมือ"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "กลุ่มแท็บ"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "เมนู"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "กล่องโต้ตอบ"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "คำเตือน"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "ส่วน"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "ผสม"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "เปิด"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "ปิด"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "ทำเครื่องหมายแล้ว"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "ไม่ได้ทำเครื่องหมาย"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "ขยายอยู่"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "ยุบอยู่"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "เป็นสีจาง"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "ไม่ถูกต้อง"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "จำเป็น"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "ไม่ว่าง"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "เข้าชมแล้ว"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "เปิดใช้งานเพื่อแก้ไขข้อความ"
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "ใช้ปุ่มขึ้นและลงเพื่อเปลี่ยนค่า"
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "เข้าไปข้างในเพื่ออ่านสิ่งที่อยู่ในนั้น"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "เปิดใช้งานเพื่อใช้"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "เลื่อนลง"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "เลื่อนขึ้น"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "ชี้ตำแหน่งใดก็ได้"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "คลิกขวาครั้งถัดไป"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "ย้อนกลับ"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "คลิก …|คลิกที่ …|กด …|กดปุ่ม …|แตะ …|แตะที่ …|เลือก …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "คลิกสองครั้ง …|คลิกสองครั้งที่ …|ดับเบิลคลิก …|แตะสองครั้ง …|แตะสองครั้งที่ …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "คลิกขวา …|คลิกขวาที่ …|เปิดเมนูของ …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "แสดงตัวเลข|แสดงหมายเลข"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "แสดงชื่อ"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "แสดงตาราง|แสดงเส้นตาราง|ตารางเมาส์"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "ซ่อนตัวเลข|ซ่อนหมายเลข|ซ่อนชื่อ|ซ่อนตาราง|ซ่อนเส้นตาราง|ยกเลิก"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "เลื่อนลง|หน้าลง"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "เลื่อนขึ้น|หน้าขึ้น"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "เลื่อนซ้าย|เลื่อนไปทางซ้าย"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "เลื่อนขวา|เลื่อนไปทางขวา"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "เลื่อนลงล่างสุด|เลื่อนไปล่างสุด"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "เลื่อนขึ้นบนสุด|เลื่อนไปบนสุด"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "เปิด …|เริ่ม …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "สลับไปที่ …|สลับไป …|ไปที่ …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "ปิดหน้าต่าง"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "ย่อหน้าต่าง"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "ขยายหน้าต่าง"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "เต็มหน้าจอ|เต็มจอ"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "ย้อนกลับ|กลับ|กดเอสเคป"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "บรรทัดใหม่|ขึ้นบรรทัดใหม่|กดเอนเทอร์|กดรีเทิร์น"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "ช่องถัดไป|กดแท็บ"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "ช่องก่อนหน้า"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "ย้ายขึ้น|ขยับขึ้น"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "ย้ายลง|ขยับลง"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "ย้ายไปทางซ้าย|ขยับซ้าย"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "ย้ายไปทางขวา|ขยับขวา"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "ลบอันนั้น|ลบ"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "เลือกทั้งหมด"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "คัดลอกอันนั้น|คัดลอก"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "ตัดอันนั้น|ตัด"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "วางอันนั้น|วาง"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "เลิกทำอันนั้น|เลิกทำ"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "ทำกลับมาใหม่|ทำอีกครั้ง"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "พิมพ์ …|เขียน …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "กดแป้น …|กดคีย์ …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "โหมดป้อนตามคำบอก"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "โหมดคำสั่ง"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "หลับไป|หยุดฟัง"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "ตื่น|เริ่มฟัง"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "ฉันพูดอะไรได้บ้าง|แสดงคำสั่ง"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "การสั่งการด้วยเสียงกำลังฟังอยู่"
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "อันไหน พูดหมายเลขได้เลย"
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "ไม่พบ “{text}”"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "การสั่งการด้วยเสียงจะหลับจนกว่าคุณจะพูดว่า “ตื่น”"

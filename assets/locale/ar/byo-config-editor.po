@@ -213,6 +213,10 @@ msgid "Only changed settings are shown"
 msgstr "تظهر الإعدادات المتغيرة فقط"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "تسهيلات الاستخدام"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "الوكلاء"
 
@@ -488,6 +492,294 @@ msgid "Writing Tools"
 msgstr "أدوات الكتابة"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "قراءة ما على الشاشة بصوت عالٍ."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "سرعة نطق قارئ الشاشة، من 0.5 إلى 6."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "صوت قارئ الشاشة، مثل \"piper:en_US-kristin\". إذا لم يُحدَّد، يُستخدم صوت المحتوى المنطوق."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "مقدار ما يقوله قارئ الشاشة عن كل عنصر."
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "علامات الترقيم التي تُقرأ."
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "كيفية قراءة الرموز التعبيرية. مع \"once\" تُقرأ الرموز المتكررة مرة واحدة."
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "قراءة الحروف ذات الشكل المميز فقط كحروف عادية، وتجاهل الزخارف."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "عدد الأحرف الذي يُقطع بعده النص الطويل. 0 يعني عدم القطع أبدًا."
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "ما يُقرأ أثناء الكتابة."
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "قراءة الإشعارات عند وصولها."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "المفاتيح التي يُضغط عليها باستمرار لأوامر قارئ الشاشة، مع مسافات بينها."
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "التنقل في مواقع الويب بحروف مفردة، مثل H للعناوين."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "ما إذا كان التنقل يمر بكل شيء، أو يتخطى ما في المجموعة حتى تدخل إليها."
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "ما يمكن التنقل وفقه، بهذا الترتيب، مع مسافات بينها."
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "استخدام إيماءات اللمس لاستكشاف الشاشة أثناء تشغيل قارئ الشاشة."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "إظهار إطار حول ما تجري قراءته."
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "تكبير الشاشة."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "مقدار تكبير الشاشة، من 1 إلى 20."
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "ما يُكبَّر: الشاشة كلها، أو عدسة عند المؤشر، أو جزء ظاهر دائمًا."
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "مرشح ألوان لما يُكبَّر."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "تنعيم ما يُكبَّر."
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "متابعة ما عليه التركيز ومكان الكتابة أثناء التكبير."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "إظهار نسخة كبيرة من النص الموجود أسفل المؤشر."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "إظهار نسخة كبيرة مما تكتبه."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "إظهار اسم اللون الموجود أسفل المؤشر."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "حجم نص التحويم، بالبكسل."
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "مرشح لألوان جميع الشاشات."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "قوة مرشح الألوان، من 0 إلى 1."
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "لون المرشح \"tint\"."
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "عكس الألوان. يستثني \"smart\" الصور ومقاطع الفيديو."
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "سطوع اللون الأبيض، من 0.1 إلى 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "الضغط على مفاتيح التعديل واحدًا تلو الآخر بدلاً من الضغط عليها باستمرار."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "المدة بالمللي ثانية التي يجب الضغط فيها على المفتاح حتى يُحتسب. 0 يعني الإيقاف."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "المدة بالمللي ثانية التي يُتجاهل فيها المفتاح نفسه بعد رفع الإصبع عنه. 0 يعني الإيقاف."
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "تكرار المفاتيح أثناء الضغط عليها باستمرار."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "المدة بالمللي ثانية التي يبدأ بعدها تكرار المفاتيح. 0 يعني المدة المعتادة."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "تحريك المؤشر باستخدام لوحة الأرقام."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "سرعة تحريك مفاتيح الماوس للمؤشر، بالبكسل في الثانية."
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "مقدار ما يُزال من اهتزاز المؤشر، من 0 إلى 1."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "المدة بالمللي ثانية التي يبقى فيها المؤشر في مكانه بعد النقر."
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "أقصى مدة بين نقرتي النقر المزدوج، بالمللي ثانية."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "أقصى مسافة قد يتحركها المؤشر أثناء النقر، بالبكسل."
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "النقر بإبقاء المؤشر ثابتًا."
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "عدد الثواني التي يجب أن يبقى فيها المؤشر ثابتًا."
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "المسافة التي قد يتحركها المؤشر ويظل معتبرًا ثابتًا، بالبكسل."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "إظهار لوحة لاختيار ما تفعله النقرة التالية."
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "تحريك المؤشر باستخدام كاميرا: بالرأس أو بالعينين."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "سرعة تحرك المؤشر بالرأس، بالبكسل في الثانية."
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "الابتسام للنقر، وإمالة الرأس للنقر المزدوج أو النقر باليمين."
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "الكاميرا التي ترى الوجه."
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "ما تم تعلمه عن عينيك."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "استخدام الكمبيوتر بزر واحد أو بضعة أزرار."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "المفتاح الذي يختار شيئًا."
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "المفتاح الذي ينتقل إلى العنصر التالي."
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "الانتقال إلى العنصر التالي تلقائيًا."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "عدد الثواني التي ينتقل بعدها إلى العنصر التالي."
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "عدد الجولات التي يتوقف بعدها."
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "التحكم في الكمبيوتر بالكلام."
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "ما يُظهره التحكم بالصوت دائمًا."
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "كتابة ما ليس أمرًا عندما يكون التركيز على حقل نص."
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "تعتيم كل شيء ما عدا النافذة النشطة أو التطبيق النشط."
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "مقدار تعتيم كل ما عدا ذلك، من 0.1 إلى 1."
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "لا يمكن استخدام سوى النافذة النشطة."
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "إظهار نقاط عند الحواف تتحرك مع المركبة التي تركبها."
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "إظهار المزيد من هذه النقاط."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "سؤال تطبيقات Wayland و X11 عما في نوافذها."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "المفاتيح التي تشغّل قارئ الشاشة أو توقفه."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "المفاتيح التي تشغّل التكبير أو توقفه."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "مفاتيح التكبير."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "مفاتيح التصغير."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "المفاتيح التي تعكس الألوان."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "مفاتيح نمط التركيز."
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "الوكيل للجلسات الجديدة. إذا كانت القيمة فارغة، يُستخدم وكيل الجلسة الأخيرة."
 
@@ -546,6 +838,10 @@ msgstr "مع \"high\" تكون الخطوط والنصوص أكثر بروزًا
 #: apps/config-editor/src/known.rs
 msgid "Reduce animations to a minimum."
 msgstr "تقليل الحركات إلى الحد الأدنى."
+
+#: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "الصور والرموز التعبيرية التي تُخفى، مثل \"spiders snakes\"."
 
 #: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
@@ -2596,6 +2892,9 @@ msgstr[2] "مفتاحان"
 msgstr[3] "{count} مفاتيح"
 msgstr[4] "{count} مفتاحًا"
 msgstr[5] "{count} مفتاح"
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "ما إذا كان التنقل يمر بكل العناصر، أو يبقى في مجموعة حتى تدخل إليها."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "متى تظهر لوحة المفاتيح على الشاشة. مع \"auto\" تظهر على الهواتف، وفي غيرها إذا لمست حقل نص."

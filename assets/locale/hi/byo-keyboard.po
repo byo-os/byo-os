@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "स्पेस"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "अगला कीबोर्ड"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "कीबोर्ड छिपाएँ"
 
@@ -18,6 +30,103 @@ msgstr "कीबोर्ड दिखाएँ"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "ऑन-स्क्रीन कीबोर्ड"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "कमांड"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "पीछे का वर्ण डिलीट करें"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "आगे का वर्ण डिलीट करें"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "बायाँ तीर"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "दायाँ तीर"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "ऊपर तीर"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "नीचे तीर"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "अक्षर"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "संख्याएँ"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "चिह्न"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "डिक्टेट करें"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "लेखन टूल"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "इमोजी"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "ट्रैकपैड"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

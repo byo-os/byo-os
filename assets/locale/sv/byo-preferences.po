@@ -41,6 +41,853 @@ msgstr "Konfigurationsredigerare"
 msgid "More"
 msgstr "Mer"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "Skärmläsare"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "Läser upp det som visas på skärmen. Slå på eller stäng av den var som helst med ⌘F5."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Talhastighet"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "Utförlighet"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "”Hög” säger också hur saker används."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "Låg"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "Medel"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "Hög"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "Läs upp notiser"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "Visa en ram runt det som läses upp"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "Skiljetecken"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "Inga"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "Några"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "Alla"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "Läs upprepade en gång"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "Läs alla"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "Läs inte"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "Förenkla ovanlig text"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "Läser utsmyckade bokstäver, till exempel i inlägg på sociala medier, som vanliga och hoppar över utsmyckningar."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "Förkorta lång text"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "Efter 300 tecken"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "Efter 1 000 tecken"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "Efter 4 000 tecken"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "Läs upp under skrivning"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "Tecken"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "Ord"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "Tecken och ord"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "Inget"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Navigering"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "Skärmläsartangent"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "Håll ner den för kommandon, till exempel med piltangenterna för att flytta."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock eller Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control och Alternativ"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "Gå igenom"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "Med grupper går du in i en lista eller ett verktygsfält för att komma åt innehållet."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "Alla objekt"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "Grupper"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "Navigering med enstaka bokstäver"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "På webbplatser trycker du på H för rubriker, K för länkar, B för knappar och så vidare."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "Pekgester"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "Dra för att höra vad som finns under fingret, svep för att flytta och dubbeltryck för att välja."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Läs Wayland- och X11-appar"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "Slå på eller stäng av det var som helst med ⌥⌘8 och ändra det med ⌥⌘= och ⌥⌘-."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "Zoomstil"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "Förstoringsglas"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "Dockad nederst"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "Förstoring"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "Zoomfilter"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "Inget"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "Gråskala"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "Inverterat"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "Inverterad gråskala"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "Smart invertering"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "Följ tangentbordsfokus"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "Visar var du skriver."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "Jämna ut bilder"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "Hovring"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "Hovringstext"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "Visar en stor version av texten under pekaren."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "Hovringsskrivning"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "Visar en stor version av det du skriver."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "Hovringsfärg"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "Visar namnet på färgen under pekaren."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "Hovringstextens storlek"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "Invertera färger"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "”Smart” lämnar bilder, videor och symboler som de är."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "Smart"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "Klassisk"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "Vitpunkt"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "Gör ljusa färger mindre intensiva."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "Färgfilter"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "Filter"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "Rött/grönt (protanopi)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "Grönt/rött (deuteranopi)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "Blått/gult (tritanopi)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "Färgton"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "Intensitet"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "Tonens färg"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "Röd"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "Orange"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "Gul"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "Grön"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "Blå"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "Lila"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "Klistriga tangenter"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "Tryck på specialtangenter en i taget i stället för att hålla ner dem. Tryck två gånger på en för att låsa den."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "Tröga tangenter"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "En tangent måste hållas ner en stund innan den skrivs."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "Kort"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "Medel"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "Lång"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "Studsande tangenter"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "Ignorerar en tangent som trycks ner igen direkt."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "Tangentrepetition"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "Upprepa tangenter som hålls ner"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "Fördröjning före repetition"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "Mycket lång"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "Mustangenter"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "Flytta pekaren med den numeriska knappsatsen. 5 klickar."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "Mustangenternas hastighet"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "Klick"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "Dubbelklicksintervall"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "Hur lång tid det får gå mellan två klick"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "Ignorera små rörelser under klick"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "Stadig pekare"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "Minska skakningar"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "Jämnar ut musens rörelser."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "Håll stilla efter klick"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "Uppehållskontroll"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "Klickar när pekaren stannar på ett ställe."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "Uppehållstid"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "Rörelsetolerans"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "Visa panel"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "För högerklick, dubbelklick och att dra"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "Huvud- och ögonspårning"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "Använder kameran. Bilder lämnar aldrig den här datorn och sparas inte."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "Flytta pekaren med"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "Huvudet"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "Ögonen (experimentellt)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "Huvudpekarens hastighet"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "Ansiktsgester"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "Le för att klicka. Luta huvudet åt vänster för att dubbelklicka eller åt höger för att högerklicka."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "Röststyrning"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "Säg det du ser, till exempel ”Klicka på Spara” eller ”Visa nummer”. Säg ”Vad kan jag säga” för alla kommandon."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "Skriv det som inte är ett kommando"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "I textfält"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "Visa alltid"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "Inget"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "Objektnummer"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "Objektnamn"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "Reglagestyrning"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "Använd datorn med en eller två tangenter eller knappar. Objekten framhävs ett i taget tills du väljer ett."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "Välj med"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Mellanslag"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Retur"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Höger skift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "Nästa objekt med"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "Ingen"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "Automatisk avsökning"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "Automatisk avsökning"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "Avsökningstid"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "Varv"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "En sak i taget"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "Tona ner allt utom"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "Slå på eller stäng av det var som helst med ⌃⌥⌘F."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "Aktivt fönster"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "Aktiv app"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "Nedtoning"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "Läge för en app"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "Bara appen som du använder härnäst kan användas. Tryck på ⌃⌥Esc för att avsluta."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "Rörelsesignaler i fordon"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "Prickar vid skärmens kanter rör sig med bilen, vilket kan hjälpa mot åksjuka. Kräver en rörelsesensor i enheten."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "Fler prickar"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "Rubriker"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "Länkar"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "Kontroller"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "Textfält"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "Avsnitt"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "Text"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "Listor"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "Tabeller"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "Rader"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Talhastighet"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "Spindlar"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "Insekter och maskar"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "Ormar"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "Clowner"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "Möss och råttor"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "Fåglar"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "Hundar"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "Hajar och havsdjur"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "Blod och nålar"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "Dödskallar och spöken"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "Samlingar av hål"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "Höjder"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} ms"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} s"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} px"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "Vad du kan flytta efter när du vrider rotorn, i den här ordningen"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "Rotor"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "Gömmer emojier och bilder som man vet visar dessa, till exempel baksidor på kort och bakgrundsbilder online. Bilder på webbplatser och i dina filer kontrolleras inte."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "Göm bilder på"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "Ingen röst är installerad. Hämta en i Uppläst text."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech körs inte, så inget kan läsas upp."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "Röst"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "Samma som uppläst text"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "Enheten kan inte nås. Försök igen senare."
@@ -136,10 +983,6 @@ msgstr "Gör om ändringen av {setting}"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "Fönster och knappar"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "Text"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -575,12 +1418,6 @@ msgstr "Webbläsare"
 #: apps/preferences/src/defaults.rs
 msgid "Calendar"
 msgstr "Kalender"
-
-#: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "Bilder"
 
 #: apps/preferences/src/defaults.rs
 msgid "PDF documents"
@@ -1094,11 +1931,6 @@ msgstr "Meny"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "Två kolumner"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "Helskärm"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1638,6 +2470,7 @@ msgstr "Endast stor text"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "Hjälpmedel"
 
@@ -2693,6 +3526,66 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "tillgänglighet text storlek kontrast rörelse zoom pekare större tangentbord diktering"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "Skärmläsare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws skärmläsaren narrator blind läsa upp röst rotor punktskrift braille"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "Zooma och hovringstext"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "förstoringsglas lupp förstora lins större hovra skriva färg synnedsättning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "invertera smart inverterad färg färgblind färgblindhet gråskala daltonisera vitpunkt färgton"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "tala kommandon handsfree nummer rutnät"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "Klistriga och tröga tangenter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "specialtangenter studsande tangenter filtertangenter mustangenter upprepa skriva"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "Pekarstyrning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "mus dubbelklick hastighet uppehåll huvud ansikte ögon spårning tremor skakningar stadig stabilisering kamera"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "reglage reglagestyrning brytare avsökning en knapp anpassad"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "Distraktioner och rörelse"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "fokusläge en app guidad åtkomst kiosk fobi spindlar clowner ormar rädsla gömma dölja bilder emoji bil åksjuka"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "Uppläst text"
 
@@ -3465,6 +4358,121 @@ msgstr "från temat för muspekare markör"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws skärmläsaren narrator blind"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "skärmläsare hastighet röst"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "förstoringsglas lupp förstora större"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "större förstora pekare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "större förstora text"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "färgens namn blind"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "smart klassisk inverterad negativ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "färgblind färgblindhet protanopi deuteranopi tritanopi gråskala röd grön"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "tona ner minska ljus intensitet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "specialtangenter skift control en hand"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "hålla ner fördröjning tremor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "filter upprepad dubbel tremor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "numerisk knappsats siffertangenter pekare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "hastighet mus tid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "tremor stabilisering utjämning mus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "klicka utan att trycka hovra handsfree"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "huvud ansikte ögon spårning kamera blick"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "tala kommandon handsfree"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "reglage reglagestyrning brytare avsökning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "fokusläge fönster distraktion adhd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "guidad åtkomst kiosk barn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "bil åksjuka prickar illamående resa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "fobi rädsla spindlar araknofobi clowner ormar insekter kackerlackor blod nålar emoji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "tala röst taligenkänning till text mikrofon skriva whisper"
 
@@ -3513,11 +4521,6 @@ msgstr "Röst för uppläst text"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "läsa upp högläsning tala text till tal"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "Talhastighet"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4443,10 +5446,6 @@ msgstr "Avsluta appen för att verkställa ändringen."
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "Avsluta appen"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "Navigering"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -6262,10 +7261,6 @@ msgid "Dictation Server"
 msgstr "Dikteringsserver"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "Talhastighet"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "Reglage för uppläsning"
 
@@ -6384,6 +7379,11 @@ msgstr "Leverantör"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "Ansträngning"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "Gömda bilder"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6659,6 +7659,9 @@ msgstr "Text skickas bara när du väljer ett skrivverktyg"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Får ta emot text"
+
+#~ msgid "Insert"
+#~ msgstr "Infoga"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Flytta mellan reglage med styrkorset eller vänster spak och rulla med höger spak"

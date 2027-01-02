@@ -1,0 +1,936 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "Товших"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "Баруун товчоор товших"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "Хоёр товших"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "Чирэх"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "Тогтоож удирдах"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "Нэг аппын горимоос гарах"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "Царай таних моделийг суулгаагүй байна."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "Камер олдсонгүй."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "Дэлгэцийн голыг хараад хөдөлгөөнгүй байна уу."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "Заагч одоо таны нүдийг дагана."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "Таны нүд хангалттай сайн харагдсангүй. Илүү гэрэлтэй газар дахин оролдоно уу."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "цагаан"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "хар"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "саарал"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "бор"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "ягаан"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "улаан"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "улбар шар"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "шар"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "ногоон"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "оюу"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "цэнхэр"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "нил ягаан"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "бараан {color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "цайвар {color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "Дэлгэц уншигч асаалттай байна."
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "сонгосон"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "сонгоогүй"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "нэргүй"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} гарчиг"
+msgstr[1] "{count} гарчиг"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "Өөр зүйл алга"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} хувь"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "бага"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "хэвийн"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "бүгд"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "байхгүй"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "зарим"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "{place} дотор"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "Дэлгэц дээрээс хайх"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "Олдсонгүй"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "Бүгд"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "Гарчиг"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "Холбоос"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "Удирдлагын элементүүд"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "Талбар"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "Хэсэг"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "Жагсаалт"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "Хүснэгт"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "Догол мөр"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "Мөр"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "Үг"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "Тэмдэгт"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "Унших хурд"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "Дэлгэрэнгүй байдал"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "Цэг таслал"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Caps Lock эсвэл Insert товчлуурыг дарж байна уу. Зүүн, баруун сум бүх зүйлээр дамжина. Дээш, доош сум тухайн төрлийн дараагийн зүйл рүү очих ба Page Up, Page Down төрлийг сонгоно. Space идэвхжүүлнэ. A үргэлжлүүлэн уншина. F хайна. Control зогсооно."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "холбоос"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "хэштег"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "тэмдэгтээр зурсан зураг"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "гэх мэт"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "урт код"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{of} зүйлээс {at}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "том {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "эт"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "дугаар"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "хувь"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "ба"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "нэмэх"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "тэнцүү"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "од"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "налуу зураас"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "урвуу налуу зураас"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "бага"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "их"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "доогуур зураас"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "босоо зураас"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "долгион"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "малгай тэмдэг"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "хуваах"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "үржих"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "хасах"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "нэмэх хасах"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "квадрат язгуур"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "пи"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "ойролцоогоор"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "тэнцүү биш"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "бага буюу тэнцүү"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "их буюу тэнцүү"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "хязгааргүй"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "градус"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "баруун сум"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "зүүн сум"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "дээш сум"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "доош сум"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "жагсаалтын цэг"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "цэг"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "таслал"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "цэгтэй таслал"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "тодорхойлох цэг"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "анхаарлын тэмдэг"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "асуултын тэмдэг"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "хаалт нээх"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "хаалт хаах"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "дөрвөлжин хаалт нээх"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "дөрвөлжин хаалт хаах"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "угалзан хаалт нээх"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "угалзан хаалт хаах"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "хашилт"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "апостроф"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "зураас"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "урт зураас"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "урвуу апостроф"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "олон цэг"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "зай"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "шинэ мөр"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "таб"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "1-р түвшний гарчиг"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "2-р түвшний гарчиг"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "3-р түвшний гарчиг"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "гарчиг"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "товч"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "гарч ирэх цэсний товч"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "чагтлах нүд"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "радио товч"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "сэлгүүр"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "гулсуулагч"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "явц"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "текстийн талбар"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "нууц үгийн талбар"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "таб"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "зураг"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "жагсаалт"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "хүснэгт"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "нүд"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "хэрэгслийн мөр"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "табууд"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "цэс"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "харилцах цонх"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "сэрэмжлүүлэг"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "хэсэг"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "холимог"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "асаалттай"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "унтраалттай"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "чагталсан"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "чагтлаагүй"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "дэлгэсэн"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "хураасан"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "бүдгэрсэн"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "буруу"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "заавал бөглөх"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "завгүй"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "зочилсон"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "Текстийг засахын тулд идэвхжүүлнэ үү."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "Утгыг өөрчлөхийн тулд дээш, доош сумыг ашиглана уу."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "Доторхыг уншихын тулд дотор нь орно уу."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "Ашиглахын тулд идэвхжүүлнэ үү."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "Доош гүйлгэх"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "Дээш гүйлгэх"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "Дурын газрыг заах"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "Дараагийнхыг баруун товчоор товших"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "Буцах"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "… товш|… дээр товш|… товчийг товш|… дар|… дээр дар|… товчийг дар|… сонго|… товчийг сонго|товш …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "… хоёр товш|… дээр хоёр товш|… хоёр дар|… дээр хоёр дар|хоёр товш …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "… баруун товчоор товш|… дээр баруун товчоор товш|… баруун товчоор дар|… дээр баруун товчоор дар|… цэсийг нээ|баруун товчоор товш …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "дугаар харуул|дугаарыг харуул"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "нэр харуул|нэрийг харуул"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "тор харуул|торыг харуул|хулганы тор"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "дугаарыг нуу|нэрийг нуу|торыг нуу|цуцал"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "доош гүйлгэ|доош хуудасла"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "дээш гүйлгэ|дээш хуудасла"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "зүүн тийш гүйлгэ"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "баруун тийш гүйлгэ"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "хамгийн доош гүйлгэ|төгсгөл рүү гүйлгэ"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "хамгийн дээш гүйлгэ|эхлэл рүү гүйлгэ"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "… нээ|… аппыг нээ|… эхлүүл|нээ …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "… руу шилж|… рүү шилж|… луу шилж|… лүү шилж|… цонх руу шилж|… руу оч|… рүү оч|… луу оч|… лүү оч|шилж …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "цонхыг хаа|цонх хаа"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "цонхыг багасга|цонх багасга"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "цонхыг томруул|цонх томруул"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "бүтэн дэлгэц"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "буц|эскэйп дар|escape"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "шинэ мөр|энтер дар|enter дар"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "дараагийн талбар|таб дар|tab дар"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "өмнөх талбар"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "дээш яв|дээшээ"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "доош яв|доошоо"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "зүүн тийш яв|зүүн тийш"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "баруун тийш яв|баруун тийш"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "үүнийг устга|устга"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "бүгдийг сонго"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "үүнийг хуул|хуул"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "үүнийг хайчил|хайчил"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "үүнийг буулга|буулга"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "үүнийг буцаа|буцаа"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "үүнийг дахин хий|дахин хий"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "… гэж бич|… бич|бич …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "… товчлуур дар|… товчлуурыг дар|товчлуур дар …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "яриагаар бичих горим"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "тушаалын горим"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "унт|сонсохоо боль"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "сэр|сонсож эхэл"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "би юу хэлж болох вэ|юу хэлж болох вэ|тушаалуудыг харуул"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "Дуут удирдлага сонсож байна."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "Аль нь вэ? Дугаарыг нь хэлнэ үү."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "“{text}” олдсонгүй."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "Таныг “сэр” гэж хэлэх хүртэл Дуут удирдлага унтана."

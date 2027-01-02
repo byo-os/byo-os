@@ -144,7 +144,7 @@ static KEYS: [Known; 545] = [
     key("accessibility", "reader-quick-keys", "true", &[],
         tr_later!("Move on websites with single letters, such as H for headings.")),
     key("accessibility", "reader-navigation", "'flat'", &["flat", "groups"],
-        tr_later!("Whether moving goes through everything, or stays in a group until you enter it.")),
+        tr_later!("Whether moving goes through everything, or skips what is in a group until you enter it.")),
     key("accessibility", "reader-rotor", "'headings links controls fields landmarks text lists tables images lines words characters rate detail punctuation'", &[],
         tr_later!("What one can move by, in this order, with spaces between them.")),
     key("accessibility", "reader-touch", "true", &[],
