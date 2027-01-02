@@ -153,6 +153,10 @@ msgid "Albums"
 msgstr "Альбоми"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "Завантаження фото…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "Відео"
 
@@ -424,10 +428,6 @@ msgstr "Папка «{folder}» недоступна."
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "На цьому пристрої немає фото"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "Завантаження фото…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."
