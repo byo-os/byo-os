@@ -281,6 +281,100 @@ msgstr "โหมด"
 msgid "Image"
 msgstr "รูปภาพ"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "ดูและใช้ {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "ดู {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "ดูและใช้เดสก์ท็อปทั้งหมด"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "ดูเดสก์ท็อปทั้งหมด"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "จัดเรียงหน้าต่าง"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "ดูว่ามีหน้าต่างใดเปิดอยู่"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "แอปที่เปิดอยู่"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "อ่านการตั้งค่า"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "เปลี่ยนการตั้งค่าใน “{domain}”"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "วาดบนหน้าจอ"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "นำ “{window}” มาไว้ด้านหน้า"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "ขยาย “{window}” ใหญ่สุด"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "กู้คืนขนาดของ “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "เรียง “{window}” ต่อกัน ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "แสดง “{window}” เต็มหน้าจอ"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "ย่อหน้าต่าง “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "ย้าย “{window}” ไปยังเดสก์ท็อปอื่น ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "ย้าย “{window}” ไปยังหน้าจออื่น ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "ปิด “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "เปิด {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "เปลี่ยนการตั้งค่า “{key}” ใน “{domain}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "เลิกทำการเปลี่ยนแปลงไม่ได้"
+
 #~ msgid "Input"
 #~ msgstr "อินพุต"
 

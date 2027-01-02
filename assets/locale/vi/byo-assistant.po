@@ -153,6 +153,30 @@ msgstr "Văn bản được gửi đến nhà cung cấp mà {name} được thi
 msgid "Text is sent to {name}."
 msgstr "Văn bản được gửi đến {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} đang sử dụng máy tính này"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} đã vẽ trên màn hình"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Xóa hình vẽ"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "Do {agent} tạo. Những gì bạn nhập ở đây sẽ được gửi cho tác nhân này."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "Tôi đã bấm “{name}” trong “{title}”."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "Tôi đã thay đổi “{name}” trong “{title}”."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "Máy chủ yêu cầu khóa, tính năng này chưa được hỗ trợ."

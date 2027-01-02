@@ -153,6 +153,30 @@ msgstr "文本会发送到 {name} 中设置的提供商。"
 msgid "Text is sent to {name}."
 msgstr "文本会发送到 {name}。"
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} 正在使用此电脑"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} 已在屏幕上绘图"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "清除绘图"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "由 {agent} 创建。你在此输入的内容会发送给它。"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "我按下了“{title}”中的“{name}”。"
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "我更改了“{title}”中的“{name}”。"
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "服务器需要密钥，目前尚不支持。"

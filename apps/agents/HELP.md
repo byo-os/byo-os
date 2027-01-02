@@ -15,6 +15,21 @@ If the agent isn’t installed yet, Agents shows the command that downloads it b
 
 An agent asks before it does something that requires your permission. Read what it wants to do, and allow only what you understand. Agents run as programs with your access to files, so use version control for folders that matter.
 
+## Let an agent use your computer
+
+An agent can ask to see an app or to click and type in it, for example to test something that it made. You decide for each app, or for the whole desktop:
+
+- **Allow This Time** ends when the agent is done.
+- **Allow for This Session** stays until you take it back.
+
+An agent can do anything in an app that you can do there. In a terminal, that is almost everything. Agents never see your passwords or questions like this one.
+
+While an agent uses the computer, a sign at the bottom of the screen says so. Choose Stop there at any time.
+
+Agents can also draw arrows and text on the screen to explain something, arrange windows, and change settings. To see what you allowed and to undo changes, choose *Session › Computer Access…*.
+
+To turn this off, or to keep apps from all agents, choose *File › Settings…*.
+
 ## Add another agent
 
 Choose *Agent › Add Agent…* for any program that supports the Agent Client Protocol, or *Add from Registry…* to choose from a list.

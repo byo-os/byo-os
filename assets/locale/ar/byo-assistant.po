@@ -153,6 +153,30 @@ msgstr "يُرسل النص إلى المزود الذي أُعد {name} لاس�
 msgid "Text is sent to {name}."
 msgstr "يُرسل النص إلى {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "يستخدم {agent} هذا الكمبيوتر"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "رسم {agent} على الشاشة"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "مسح الرسومات"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "من إنشاء {agent}. يُرسَل إليه ما تُدخله هنا."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "ضغطتُ على “{name}” في “{title}”."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "غيّرتُ “{name}” في “{title}”."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "يتطلب الخادم مفتاحًا، وهو أمر غير مدعوم بعد."

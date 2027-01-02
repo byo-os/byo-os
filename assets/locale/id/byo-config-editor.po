@@ -484,6 +484,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Tampilkan pemberitahuan saat agen selesai atau memerlukan respons dan sesinya tidak terlihat."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Izinkan agen meminta untuk melihat dan menggunakan aplikasi."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Izinkan agen meminta untuk menggambar di layar."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Izinkan agen meminta untuk mengatur jendela, membuka aplikasi, dan mengubah pengaturan."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Izinkan agen menampilkan jendela sendiri."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "ID aplikasi yang tidak pernah dilihat agen, dipisahkan dengan spasi."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Penampilan gelap atau terang."
 

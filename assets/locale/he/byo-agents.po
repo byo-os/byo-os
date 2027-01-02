@@ -51,6 +51,11 @@ msgstr "הפעלה"
 msgid "Go to Waiting Session"
 msgstr "מעבר להפעלה הממתינה"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "גישה למחשב…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "ההפעלה הבאה"
@@ -97,6 +102,10 @@ msgstr "הפעלה חדשה"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} בתיקייה {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "גישה למחשב"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -278,6 +287,38 @@ msgid "Not installed"
 msgstr "לא מותקן"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "מותר בהפעלה הזו"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "הסוכן אינו מורשה להשתמש ביישומים אחרים."
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "עד שהסוכן יסיים"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "שינויים שביצע הסוכן"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "בוטל"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} ← {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "לא ניתן לביטול"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "ניקוי ציורים"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "הקישור הזה נכתב על ידי הסוכן. הוא מוביל אל:"
 
@@ -332,6 +373,42 @@ msgstr "הודעה כשסוכן סיים או ממתין"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "רק אם ההפעלה שלו אינה גלויה"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "כלים לסוכנים"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "צפייה ביישומים ושימוש בהם"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "תחילה מוצגת שאלה לגבי כל יישום. שינויים חלים על הפעלות חדשות."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "ציור על המסך"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "סידור חלונות ושינוי הגדרות"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "לפני כל שינוי מוצגת שאלה, וניתן לבטל אותו."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "הצגת חלונות משלהם"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "יישומים שסוכנים לעולם לא רואים"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "מזהי יישומים, מופרדים ברווחים"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -526,6 +603,90 @@ msgid "Allow {name} to open a website?"
 msgstr "לאפשר ל-{name} לפתוח אתר אינטרנט?"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "לאפשר ל-{name} לשנות חלון?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "לאפשר ל-{name} לפתוח יישום?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "לאפשר ל-{name} לשנות הגדרה?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "לאפשר ל-{name} לראות את {app} ולהשתמש בו?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "לאפשר ל-{name} לראות את {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "לאפשר ל-{name} לראות את כל שולחן העבודה ולהשתמש בו?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "לאפשר ל-{name} לראות את כל שולחן העבודה?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "לאפשר ל-{name} לסדר חלונות?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "לאפשר ל-{name} לראות אילו חלונות פתוחים?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "לאפשר ל-{name} לפתוח יישומים?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "לאפשר ל-{name} לקרוא את ההגדרות שלכם?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "לאפשר ל-{name} לשנות הגדרות?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "לאפשר ל-{name} לצייר על המסך?"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "הסוכן רואה את כל החלונות של היישום הזה, ויכול ללחוץ ולהקליד בהם. הוא יכול לעשות שם כל מה שאתם יכולים, כמו לשלוח, למחוק או להפעיל משהו."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "הסוכן רואה את כל החלונות של היישום הזה ואת כל מה שיש בהם."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "הסוכן רואה את כל מה שעל המסך, ויכול ללחוץ ולהקליד בכל מקום. רק יישומים עם סיסמאות ושאלות כמו זו הם מחוץ להישג ידו."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "הסוכן רואה את כל מה שעל המסך, מלבד יישומים עם סיסמאות ושאלות כמו זו."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "הסוכן רואה את הכותרות של כל החלונות, שעשויות להכיל שמות של קבצים ואתרים."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "הסוכן רואה את ההגדרות של שולחן העבודה ושל היישומים."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "הסוכן יכול להציג חצים, טקסט וצורות מעל כל החלונות. ניתן לנקות אותם בכל עת."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "הסיבה שמסר הסוכן"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "פקודה"
 
@@ -550,6 +711,23 @@ msgstr "שורות"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "משתנה"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "מזהה היישום"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "שינוי"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "ערך נוכחי"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "ערך חדש"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -578,6 +756,27 @@ msgstr "פתיחה בדפדפן"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "לא לפתוח"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "לאפשר הפעם"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "לאפשר בהפעלה הזו"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "לאפשר את כל שינויי החלונות בהפעלה הזו"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "לאפשר פתיחת יישומים בהפעלה הזו"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "לאפשר את כל השינויים ב-“{domain}” בהפעלה הזו"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

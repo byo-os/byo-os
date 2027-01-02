@@ -281,6 +281,100 @@ msgstr "النمط"
 msgid "Image"
 msgstr "صورة"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "رؤية {app} واستخدامه"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "رؤية {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "رؤية سطح المكتب بالكامل واستخدامه"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "رؤية سطح المكتب بالكامل"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "ترتيب النوافذ"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "رؤية النوافذ المفتوحة"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "التطبيقات المفتوحة"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "قراءة الإعدادات"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "تغيير الإعدادات في “{domain}”"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "الرسم على الشاشة"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "إحضار “{window}” إلى الأمام"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "تكبير “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "استعادة حجم “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "تجانب “{window}” ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "عرض “{window}” بملء الشاشة"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "تصغير “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "نقل “{window}” إلى سطح مكتب آخر ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "نقل “{window}” إلى شاشة أخرى ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "إغلاق “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "فتح {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "تغيير الإعداد “{key}” في “{domain}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "افتراضي"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "تعذر التراجع عن التغيير"
+
 #~ msgid "Input"
 #~ msgstr "الإدخال"
 

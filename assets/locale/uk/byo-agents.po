@@ -51,6 +51,11 @@ msgstr "Сеанс"
 msgid "Go to Waiting Session"
 msgstr "Перейти до сеансу, що очікує"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "Доступ до комп’ютера…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "Наступний сеанс"
@@ -97,6 +102,10 @@ msgstr "Новий сеанс"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} у папці «{folder}»"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "Доступ до комп’ютера"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -278,6 +287,38 @@ msgid "Not installed"
 msgstr "Не встановлено"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "Дозволено в цьому сеансі"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "Агенту не дозволено використовувати інші програми."
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "Доки агент не закінчить"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "Зміни агента"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "Скасовано"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "Не можна скасувати"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "Стерти малюнки"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "Це посилання написав агент. Воно веде на:"
 
@@ -332,6 +373,42 @@ msgstr "Сповіщати, коли агент закінчив або очік
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "Лише якщо його сеанс не видно"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "Інструменти для агентів"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "Бачити й використовувати програми"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "Спершу запитується дозвіл для кожної програми. Зміни діють для нових сеансів."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "Малювати на екрані"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "Упорядковувати вікна та змінювати параметри"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "Перед кожною зміною запитується дозвіл, і її можна скасувати."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "Показувати власні вікна"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "Програми, які агенти ніколи не бачать"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "Ідентифікатори програм через пробіл"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -526,6 +603,90 @@ msgid "Allow {name} to open a website?"
 msgstr "Дозволити {name} відкрити вебсайт?"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "Дозволити {name} змінити вікно?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "Дозволити {name} відкрити програму?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "Дозволити {name} змінити параметр?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "Дозволити {name} бачити й використовувати {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "Дозволити {name} бачити {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "Дозволити {name} бачити й використовувати весь робочий стіл?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "Дозволити {name} бачити весь робочий стіл?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "Дозволити {name} упорядковувати вікна?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "Дозволити {name} бачити, які вікна відкрито?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "Дозволити {name} відкривати програми?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "Дозволити {name} читати ваші параметри?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "Дозволити {name} змінювати параметри?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "Дозволити {name} малювати на екрані?"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "Агент бачить усі вікна цієї програми та може натискати й вводити текст у них. Там він може робити все те саме, що й ви, наприклад щось надіслати, видалити або запустити."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "Агент бачить усі вікна цієї програми та весь їхній вміст."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Агент бачить усе на вашому екрані та може натискати й вводити текст будь-де. Йому недоступні лише програми з паролями та запитання на кшталт цього."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "Агент бачить усе на вашому екрані, крім програм із паролями та запитань на кшталт цього."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "Агент бачить заголовки всіх вікон, у яких можуть бути назви файлів і сайтів."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "Агент бачить параметри робочого стола та програм."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "Агент може показувати стрілки, текст і фігури поверх усіх вікон. Ви можете стерти їх будь-коли."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "Причина, яку вказав агент"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "Команда"
 
@@ -550,6 +711,23 @@ msgstr "Рядки"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Змінна"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "Ідентифікатор програми"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "Змінити"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "Поточне значення"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "Нове значення"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -578,6 +756,27 @@ msgstr "Відкрити в Браузері"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "Не відкривати"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "Дозволити цього разу"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "Дозволити в цьому сеансі"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "Дозволити всі зміни вікон у цьому сеансі"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "Дозволити відкривати програми в цьому сеансі"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "Дозволити всі зміни в «{domain}» у цьому сеансі"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

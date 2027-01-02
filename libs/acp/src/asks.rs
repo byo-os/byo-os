@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 
 use crate::rpc::Launch;
 use crate::session::{Piece, Tool};
+use crate::tools::{Access, Deed};
 use crate::words;
 use byo_kit::{tr, trc};
 
@@ -89,6 +90,16 @@ pub enum About {
         message: String,
         address: String,
     },
+    /// One of our tools wants to see or use something on this computer, and why the agent needs that.
+    Access {
+        access: Access,
+        why: String,
+    },
+    /// One of them is about to change something.
+    Change {
+        deed: Deed,
+        why: String,
+    },
 }
 
 /// Something that waits. `request` is what the answer has to have as its ID.
@@ -122,6 +133,8 @@ impl Ask {
             About::Form { message, .. } | About::Website { message, .. } => {
                 words::line(message, 120)
             }
+            About::Access { access, .. } => access.label(),
+            About::Change { deed, .. } => deed.label(),
         }
     }
 

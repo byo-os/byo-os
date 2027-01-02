@@ -42,7 +42,7 @@ const fn domain(
 /// Everything that `apps/config-editor/src/known.rs` has. A key that isn't here is only for the device.
 #[rustfmt::skip]
 static DOMAINS: [Domain; 67] = [
-    domain("agents", "thoughts notify", "", "agent folder"),
+    domain("agents", "thoughts notify", "", "agent folder computer-use drawing desktop-control custom-ui blocked-apps"),
     domain("appearance",
         "color-scheme accent app-accents icon-colors contrast reduced-motion differentiate-without-color icon-theme app-icon-shape app-icon-background \
          app-icon-shading symbol-theme pointer-color pointer-shake pointer-theme theme theme-accent colors-redmond-classic \

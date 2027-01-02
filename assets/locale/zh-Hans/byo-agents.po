@@ -51,6 +51,11 @@ msgstr "会话"
 msgid "Go to Waiting Session"
 msgstr "前往等待中的会话"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "电脑访问权限…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "下一个会话"
@@ -97,6 +102,10 @@ msgstr "新建会话"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{folder} 中的 {agent}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "电脑访问权限"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -276,6 +285,38 @@ msgid "Not installed"
 msgstr "未安装"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "此会话中已允许"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "智能体无权使用其他应用。"
+
+#: apps/agents/src/draw.rs
+msgid "Until the agent is done"
+msgstr "直到智能体完成"
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "智能体所做的更改"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "已撤销"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "无法撤销"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "清除绘图"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "此链接由智能体撰写。它指向："
 
@@ -330,6 +371,42 @@ msgstr "智能体完成或等待时通知"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "仅当其会话不可见时"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "智能体工具"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "查看和使用应用"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "使用每个应用前都会先询问你。更改适用于新会话。"
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "在屏幕上绘图"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "排列窗口和更改设置"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "每次更改前都会询问你，你也可以撤销更改。"
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "显示自己的窗口"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "智能体永远看不到的应用"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "应用 ID，以空格分隔"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -518,6 +595,90 @@ msgid "Allow {name} to open a website?"
 msgstr "允许 {name} 打开网站？"
 
 #: apps/agents/src/stage.rs
+msgid "Allow {name} to change a window?"
+msgstr "允许 {name} 更改窗口？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "允许 {name} 打开应用？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "允许 {name} 更改设置？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "允许 {name} 查看和使用 {app}？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "允许 {name} 查看 {app}？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "允许 {name} 查看和使用整个桌面？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "允许 {name} 查看整个桌面？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "允许 {name} 排列窗口？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "允许 {name} 查看哪些窗口已打开？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "允许 {name} 打开各个应用？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "允许 {name} 读取你的设置？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "允许 {name} 更改各项设置？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "允许 {name} 在屏幕上绘图？"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+msgstr "智能体可以看到此应用的所有窗口，并可在其中点击和输入。你在其中能做的事它都能做，例如发送、删除或运行内容。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees all windows of this app and everything in them."
+msgstr "智能体可以看到此应用的所有窗口及其中的全部内容。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+msgstr "智能体可以看到屏幕上的所有内容，并可在任意位置点击和输入。只有包含密码的应用和此类询问不在其范围内。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+msgstr "智能体可以看到屏幕上的所有内容，但包含密码的应用和此类询问除外。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "智能体可以看到所有窗口的标题，其中可能包含文件和网站的名称。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "智能体可以看到桌面和应用的设置。"
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "智能体可以在所有窗口上方显示箭头、文本和形状。你可以随时清除它们。"
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "智能体给出的理由"
+
+#: apps/agents/src/stage.rs
 msgid "Command"
 msgstr "命令"
 
@@ -542,6 +703,23 @@ msgstr "行"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "变量"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "应用 ID"
+
+#: apps/agents/src/stage.rs
+msgid "Change"
+msgstr "更改"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "当前值"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "新值"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -570,6 +748,27 @@ msgstr "在浏览器中打开"
 #: apps/agents/src/stage.rs
 msgid "Don’t Open"
 msgstr "不打开"
+
+#. Until the agent is done with what it does now
+#: apps/agents/src/stage.rs
+msgid "Allow This Time"
+msgstr "允许这一次"
+
+#: apps/agents/src/stage.rs
+msgid "Allow for This Session"
+msgstr "在此会话中允许"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "在此会话中允许所有窗口更改"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "在此会话中允许打开应用"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "在此会话中允许对“{domain}”的所有更改"
 
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs

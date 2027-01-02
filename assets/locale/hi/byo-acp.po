@@ -281,6 +281,100 @@ msgstr "मोड"
 msgid "Image"
 msgstr "इमेज"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "{app} को देखना और इस्तेमाल करना"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "{app} को देखना"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "पूरे डेस्कटॉप को देखना और इस्तेमाल करना"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "पूरे डेस्कटॉप को देखना"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "विंडो व्यवस्थित करना"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "खुली हुई विंडो देखना"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "खुले ऐप"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "सेटिंग्ज़ पढ़ना"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "“{domain}” की सेटिंग्ज़ बदलना"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "स्क्रीन पर ड्रॉ करना"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "“{window}” को सबसे आगे लाना"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "“{window}” को मैक्सिमाइज़ करना"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "“{window}” का आकार रीस्टोर करना"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "“{window}” को टाइल करना ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "“{window}” को फ़ुल स्क्रीन करना"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "“{window}” को मिनिमाइज़ करना"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "“{window}” को दूसरे डेस्कटॉप पर ले जाना ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "“{window}” को दूसरी स्क्रीन पर ले जाना ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "“{window}” को बंद करना"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "{app} को खोलना"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "“{domain}” में “{key}” सेटिंग बदलना"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "बदलाव को पूर्ववत नहीं किया जा सका"
+
 #~ msgid "Input"
 #~ msgstr "इनपुट"
 

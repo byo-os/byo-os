@@ -546,6 +546,66 @@ fn drafts() {
 }
 
 #[test]
+fn what_tools_may_do() {
+    use byo_acp::tools::{Access, Deed, Level, Order, Scope};
+    let mut t = Test::started("");
+    let key = t.app.current.unwrap();
+    let mail = Scope::App {
+        id: "org.x.Mail".into(),
+        name: "Mail".into(),
+    };
+    let access = Access::new(mail, Level::Control);
+    t.write("wait");
+    t.engine()
+        .ask_access(key, access, "To test\u{202e}")
+        .unwrap();
+    t.app.ask_news();
+    let out = t.drawn();
+    assert!(
+        out.contains("Allow Fake to see and use Mail?") && out.contains("only-people"),
+        "{out}"
+    );
+    assert!(
+        out.contains("org.x.Mail") && out.contains("To test"),
+        "{out}"
+    );
+    let id = t.app.asks[0].id;
+    t.send(&format!("!press 0 ans-{id}-1"));
+    assert!(t.app.chat().unwrap().has_tools());
+
+    let deed = Deed::Setting {
+        domain: "dock".into(),
+        key: "size".into(),
+        old: Some("48".into()),
+        new: Some("64".into()),
+    };
+    t.engine().ask_change(key, deed.clone(), "").unwrap();
+    t.app.ask_news();
+    let out = t.drawn();
+    assert!(
+        out.contains("change a setting?") && out.contains("48") && out.contains("64"),
+        "{out}"
+    );
+    let id = t.app.asks[0].id;
+    t.send(&format!("!press 0 ans-{id}-0"));
+    assert!(t.app.asks.is_empty());
+    t.engine().add_change(key, deed, true);
+    // The service is asked for news by itself after each call of a tool.
+    t.app.ask_news();
+    t.drawn();
+
+    let out = t.send("!activate 0 menu-access");
+    assert!(out.contains("revoke-0") && out.contains("48 → 64"), "{out}");
+    let change = t.app.chat().unwrap().changes[0].id;
+    t.send(&format!("!press 0 undo-{change}"));
+    let orders = t.engine().take_orders();
+    let is_it = |o: &Order| matches!(o, Order::Undo(k, c) if (*k, *c) == (key, change));
+    assert!(orders.iter().any(is_it));
+    t.send("!press 0 revoke-0");
+    assert!(t.app.chat().unwrap().grants.is_empty());
+}
+
+#[test]
 fn links_are_shown_first() {
     let mut t = Test::started("");
     t.send("+opener apps:opener");

@@ -57,6 +57,8 @@ pub struct ScreenshotRequest {
     /// Only this part of it, in logical pixels
     area: Option<Rect>,
     around: Option<Around>,
+    /// Views that are black in it
+    without: Vec<String>,
 }
 
 /// Only the pixels around the pointer, so that whoever shows them doesn't have to know where that is before
@@ -111,12 +113,19 @@ impl Around {
 /// Someone has sent `?screenshot`.
 pub fn ask(world: &mut World, target: String, seq: u64, props: &[byo::Prop]) {
     let has = |name: &str| props.iter().any(|p| p.key() == name);
+    let without = props.iter().find_map(|p| match p {
+        byo::Prop::Value { key, value } if key == "without" => Some(value.as_ref()),
+        _ => None,
+    });
+    let without = without.unwrap_or_default().split_whitespace();
+    let without = without.map(str::to_owned).collect();
     if has("alone") {
         let mut requests = world.resource_mut::<AloneRequests>();
         requests.0.push_back(AloneRequest {
             target,
             seq,
             is_bare: has("bare"),
+            without,
             step: Step::New,
         });
         return;
@@ -133,6 +142,7 @@ pub fn ask(world: &mut World, target: String, seq: u64, props: &[byo::Prop]) {
         since,
         area: rect_prop(props, "area"),
         around: Around::from_props(props),
+        without,
     });
 }
 
@@ -261,6 +271,7 @@ pub fn take(
         has_pointer,
         area,
         around,
+        without,
         ..
     } in due
     {
@@ -278,7 +289,9 @@ pub fn take(
         let least = plane.as_ref().map_or(Vec2::ZERO, |p| p.min.as_vec2());
         let corners = [-half, half].map(|p| transform.transform_point2(p).max(least));
         let whole = display.on_display(Rect::from_corners(corners[0], corners[1]));
-        let secrets = screen.secrets.rects(None);
+        let hidden = without.iter().filter_map(|id| screen.ids.get_entity(id));
+        let hidden: Vec<Entity> = hidden.collect();
+        let secrets = screen.secrets.rects_with(None, &hidden);
         let secrets = secrets.into_iter().map(|r| display.on_display(r));
         let spot = around.map(|a| (a.spot(spot), a));
         let part = match (spot, area) {

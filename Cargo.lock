@@ -2251,6 +2251,8 @@ dependencies = [
  "byo-acp",
  "byo-kit",
  "serde_json",
+ "tiny-skia 0.12.0",
+ "toml 0.8.23",
  "tracing",
  "tracing-subscriber",
 ]

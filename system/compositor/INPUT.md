@@ -32,8 +32,8 @@ The compositor makes these objects, and other clients can make more of them:
 | Type       | Meaning               | Props                                             |
 |------------|-----------------------|---------------------------------------------------|
 | `seat`     | A person              |                                                   |
-| `keyboard` | A keyboard            | `seat`, `disabled`                                |
-| `pointer`  | A mouse or so, see [Several people](#several-people) | `seat`, `disabled`, `name`, `color` |
+| `keyboard` | A keyboard            | `seat`, `disabled`, `within`, `without`           |
+| `pointer`  | A mouse or so, see [Several people](#several-people) | `seat`, `disabled`, `name`, `color`, `within`, `without` |
 | `ime`      | An input method       | `seat` (all seats without it), `disabled`         |
 
 ```
@@ -646,6 +646,10 @@ It takes the same messages as `compositor:pointer`, but only from its client. It
 
 An app that wants to do it right keeps what someone is doing by `pointer-id`, passes `seat` or `pointer-id` on to `+drag`, and says `pointer-id` in `.capture`. Without that,
 it is the one here that is meant, if both would fit.
+
+Both can be kept to a part of the screen: with `within`, a list of IDs separated by spaces, they only reach what is in one of those, and with `without` nothing that is in one of
+these. A pointer doesn't go through what it may not use to what is behind, and keys do nothing while the focus of the seat is somewhere else. The
+[tools for agents](../../services/assistant/ASSISTANT.md#tools-for-agents) use that.
 
 ## How it works
 

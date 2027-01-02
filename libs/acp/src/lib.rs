@@ -6,12 +6,14 @@ pub mod asks;
 pub mod compose;
 pub mod engine;
 mod link;
+pub mod mcp;
 pub mod news;
 pub mod paths;
 pub mod pty;
 pub mod rpc;
 pub mod session;
 pub mod store;
+pub mod tools;
 pub mod words;
 
 pub use link::{is_website, terminal_number};

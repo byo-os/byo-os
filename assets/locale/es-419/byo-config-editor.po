@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Muestra una notificación cuando un agente termina o necesita una respuesta y su sesión no está a la vista."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Permitir que los agentes pidan ver y usar apps."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Permitir que los agentes pidan dibujar en la pantalla."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Permitir que los agentes pidan organizar ventanas, abrir apps y cambiar la configuración."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Permitir que los agentes muestren ventanas propias."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "Los ID de las apps que los agentes nunca ven, separados por espacios."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Apariencia oscura o clara."
 

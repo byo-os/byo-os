@@ -153,6 +153,30 @@ msgstr "Tekst wordt naar de aanbieder gestuurd die in {name} is ingesteld."
 msgid "Text is sent to {name}."
 msgstr "Tekst wordt naar {name} gestuurd."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} gebruikt deze computer"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} heeft op het scherm getekend"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Wis tekeningen"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "Gemaakt door {agent}. Wat je hier invoert, wordt naar de agent gestuurd."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "Ik heb op ‘{name}’ in ‘{title}’ gedrukt."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "Ik heb ‘{name}’ in ‘{title}’ gewijzigd."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "De server vereist een sleutel. Dat wordt nog niet ondersteund."

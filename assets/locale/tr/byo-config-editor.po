@@ -488,6 +488,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Bir aracı işini bitirdiğinde veya yanıt beklediğinde, oturumu görünmüyorsa bildirim göster."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Aracıların uygulamaları görmeyi ve kullanmayı istemesine izin ver."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Aracıların ekrana çizim yapmayı istemesine izin ver."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Aracıların pencereleri düzenlemeyi, uygulama açmayı ve ayarları değiştirmeyi istemesine izin ver."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Aracıların kendi pencerelerini göstermesine izin ver."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "Aracıların hiçbir zaman görmediği uygulamaların boşluklarla ayrılmış kimlikleri."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Koyu veya açık görünüş."
 
