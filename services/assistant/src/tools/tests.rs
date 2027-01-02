@@ -283,6 +283,16 @@ fn the_whole_desktop() {
         "{}",
         t.log
     );
+    // A window could have something in it that belongs to a secret one.
+    t.log.clear();
+    let shot = json!({"window": "app-notes:w"});
+    assert!(t.call(1, "screenshot", shot, 0).is_err());
+    assert!(
+        t.log
+            .contains("windows:f1 alone bare without=\"popups:p2 windows:f2\""),
+        "{}",
+        t.log
+    );
     t.call(1, "press_keys", json!({"keys": "Ctrl+S"}), 0)
         .unwrap();
     assert!(t.log.contains("key=s code=KeyS mod-ctrl"), "{}", t.log);
@@ -294,6 +304,21 @@ fn the_whole_desktop() {
             .unwrap_err()
             .contains("End your turn")
     );
+}
+
+#[test]
+fn drawings_never_cover_questions() {
+    let mut t = Test::new("questions");
+    t.session(1);
+    let line = json!({"shape": "line", "x": 1, "y": 1, "to_x": 50, "to_y": 50});
+    t.call(1, "draw", json!({"shapes": [line]}), 0).unwrap();
+    // They stay when the agent is done, and so does knowing about questions.
+    t.engine.wish(Wish::Stop(1));
+    t.log.clear();
+    t.apply("+window-info windows:i9 window=disks:ask view=f9 only-people order=9");
+    t.run(|t| t.log.contains("@view t1-d1 hidden"));
+    t.apply("-window-info windows:i9");
+    t.run(|t| t.log.contains("@view t1-d1 ~hidden"));
 }
 
 #[test]

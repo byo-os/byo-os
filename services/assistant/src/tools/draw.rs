@@ -16,8 +16,9 @@ use tiny_skia::{LineCap, LineJoin, Paint, Path, PathBuilder, Pixmap, Stroke, Tra
 use super::see::Frame;
 use super::{Input, Work, desk, own, see};
 
-/// In front of all windows, but behind menus, and far behind what asks people for something
-const ORDER: &str = "1500000000";
+/// In front of all windows and panels (890000), but behind sheets for sharing (899000), menus (900000), and what asks
+/// people for something
+const ORDER: &str = "892000";
 /// The signs are in front of drawings, so nothing can be drawn over how to get rid of them.
 const SIGNS: &str = "1600000000";
 

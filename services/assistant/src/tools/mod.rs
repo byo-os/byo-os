@@ -452,7 +452,7 @@ impl Tools {
         for key in gone {
             self.let_go(key);
         }
-        let waits = engine.has_asks();
+        let waits = engine.has_asks() || self.desk.asks_people();
         for (key, stage) in &mut self.stages {
             let limits = hands::limits(&self.desk, &self.blocked, engine, *key);
             if let Some(hands) = &mut stage.hands {
@@ -470,7 +470,11 @@ impl Tools {
         }
         // Nobody has to know what is on the screen any more.
         if !engine.has_grants() && self.calls.is_empty() {
-            self.desk.forget(&self.out);
+            // Only whether something is asked, which drawings may not cover
+            match self.stages.values().any(|s| !s.drawings.is_empty()) {
+                true => self.desk.only(desk::WINDOWS, &self.out),
+                false => self.desk.forget(&self.out),
+            }
         }
         self.draw_signs(engine);
     }

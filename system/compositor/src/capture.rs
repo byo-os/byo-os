@@ -52,6 +52,8 @@ pub struct AloneRequest {
     pub seq: u64,
     /// Without the shadow
     pub is_bare: bool,
+    /// Views that are black in it
+    pub without: Vec<String>,
     pub step: Step,
 }
 
@@ -162,11 +164,14 @@ pub fn take_alone(
         shadow: effects.drop_shadow,
         is_bare: request.is_bare,
     };
+    let hidden: Vec<Entity> = { request.without.iter() }
+        .filter_map(|id| ids.get_entity(id))
+        .collect();
     let part = Part {
         seq: request.seq,
         area: Rect::new(0.0, 0.0, 1e6, 1e6),
         has_pointer: false,
-        secrets: secrets.rects(Some(entity)),
+        secrets: secrets.rects_with(Some(entity), &hidden),
         alone: Some(frame),
         spot: None,
     };

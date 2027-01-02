@@ -925,6 +925,7 @@ mod tests {
                 "app-byo-keyring",
                 "app-byo-agents-2",
                 "app-byo-rules",
+                "app-byo-config-editor",
                 "passwords",
                 "permissions",
                 "lock",

@@ -393,7 +393,7 @@ rules = [
   "allow ask     *?screenshot",
   "allow ask     @shown?measure,reveal",
   "allow make    seat,keyboard,pointer",
-  "deny  observe * to app-byo-keyring*,app-byo-agents*,app-byo-rules*,passwords,permissions,lock,rules,elevation,network-firewall",
+  "deny  observe * to app-byo-keyring*,app-byo-agents*,app-byo-rules*,app-byo-config-editor*,passwords,permissions,lock,rules,elevation,network-firewall",
   # Whether the app for sessions is there
   "allow observe app",
 ]

@@ -509,7 +509,7 @@ can't be observed, as this daemon draws something else in its place.
   mode=floating order=1010 active
 ```
 
-`parent` is there for dialogs, `minimized` is a flag, and those with a higher `order` are in
+`parent` is there for dialogs, `minimized` is a flag, `only-people` is one for those in which programs can’t press anything, and those with a higher `order` are in
 front of others. `view` is the ID of the view that it is drawn in, which is one of this daemon.
 `attention` is there until someone looks at a window whose app wants that. If the app isn't a program of the
 orchestrator, such as those of Wayland, the window says its process as `pid`. It can have an `icon` too, such as `$img(3)`, which docks show if

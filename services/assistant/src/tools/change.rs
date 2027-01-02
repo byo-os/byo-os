@@ -33,6 +33,22 @@ const NEVER: [&str; 13] = [
     "mail",
 ];
 
+/// The same for some keys of other domains: who gets something, and what is never kept or shown. In addition, all that end
+/// with `allowed` are what someone has agreed to.
+const NEVER_KEYS: [(&str, &[&str]); 8] = [
+    (
+        "browser",
+        &["search", "suggestions", "block-pop-ups", "scripts"],
+    ),
+    ("clipboard", &["ignore", "save", "share-with-host"]),
+    ("containers", &["engine"]),
+    ("maps", &["tiles", "search", "routes"]),
+    ("search", &["devices", "excluded", "sources-off"]),
+    ("torrents", &["open-port", "find-others", "only-encrypted"]),
+    ("wallpapers", &["source"]),
+    ("weather", &["provider", "search"]),
+];
+
 const SETTINGS: &str = "settings:all";
 
 /// How something was before
@@ -340,6 +356,19 @@ fn check(domain: &str) -> Result<(), String> {
     }
 }
 
+/// The name of a key can also be one in a table, such as `a.b`.
+fn check_key(domain: &str, key: &str) -> Result<(), String> {
+    let of_people = NEVER_KEYS.iter().find(|(d, _)| *d == domain);
+    let is_never = |part: &str| {
+        let part = part.trim_matches(['"', '\'', ' ']);
+        part.ends_with("allowed") || of_people.is_some_and(|(_, keys)| keys.contains(&part))
+    };
+    match key.split('.').any(is_never) {
+        true => Err("Only the user can change this setting.".into()),
+        false => Ok(()),
+    }
+}
+
 pub fn read_settings(work: &Work, input: &Input) -> Outcome {
     let access = Access::new(Scope::Settings, Level::See);
     work.need(access, input.why())?;
@@ -392,6 +421,7 @@ pub fn change_setting(work: &Work, input: &Input) -> Outcome {
     let key = key
         .and_then(|all| all.into_keys().next())
         .ok_or("'key' isn't one")?;
+    check_key(domain, &key)?;
     let now = read(work, domain)?;
     let shown = now.own.get(&key).or(now.base.get(&key)).cloned();
     if now.own.get(&key) == new.as_ref() {
@@ -516,6 +546,22 @@ pub fn undo_last(work: &Work, input: &Input) -> Outcome {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn what_people_decide_themselves() {
+        for (domain, key) in [
+            ("stocks", "ecb-allowed"),
+            ("podcasts", "search-allowed"),
+            ("weather", "\"search-allowed\""),
+            ("x", "allowed.ana"),
+            ("maps", "tiles"),
+            ("wallpapers", "source"),
+        ] {
+            assert!(check_key(domain, key).is_err(), "{domain} {key}");
+        }
+        assert!(check_key("stocks", "currency").is_ok());
+        assert!(check_key("files", "search").is_ok());
+    }
 
     #[test]
     fn what_makes_windows_like_before() {

@@ -344,31 +344,53 @@ fn of_screen(work: &Work, screen: &str, props: &[Prop]) -> Result<Vec<Prop>, Str
     answer
 }
 
+/// What may not be in a picture now
+fn secrets(work: &Work) -> Result<Vec<String>, String> {
+    work.with(|_, tools| Ok(secret_views(&tools.desk, &tools.blocked)))
+}
+
 pub fn screenshot(work: &Work, input: &Input) -> Outcome {
     work.observe(desk::WINDOWS)?;
     work.observe(desk::SHOWN)?;
+    for _ in 0..3 {
+        let without = secrets(work)?;
+        let (picture, frame, about) = take(work, input, &without)?;
+        // One that has opened since then could be in it.
+        work.pause(Duration::from_millis(50))?;
+        if secrets(work)?.iter().all(|id| without.contains(id)) {
+            return show(work, picture, frame, &about);
+        }
+    }
+    Err("Windows that you may not see are opening. Try again later.".into())
+}
+
+fn take(
+    work: &Work,
+    input: &Input,
+    without: &[String],
+) -> Result<(Picture, Frame, String), String> {
     let key = work.key;
     let desktop = Access::new(Scope::Desktop, Level::See);
     let sees_all = {
         let desktop = desktop.clone();
         work.with(move |engine, _| Ok(engine.has_access(key, &desktop)))?
     };
-    let (picture, frame, about) = match input.text("window") {
+    let without = (!without.is_empty()).then(|| val("without", without.join(" ")));
+    Ok(match input.text("window") {
         None if sees_all => {
             let wanted = input.text("screen").map(str::to_owned);
-            let (screen, without) = work.with_access(&desktop, move |_, tools| {
+            let screen = work.with_access(&desktop, move |_, tools| {
                 let all = tools.desk.screens();
                 let screen = match &wanted {
                     Some(id) => all.iter().find(|s| s.id == *id || s.name == *id),
                     None => all.iter().find(|s| s.is_main).or(all.first()),
                 };
-                let screen = screen.cloned().ok_or("There is no such screen")?;
-                Ok((screen, secret_views(&tools.desk, &tools.blocked)))
+                screen
+                    .cloned()
+                    .ok_or_else(|| "There is no such screen".to_owned())
             })?;
             let mut props = vec![flag("pointer")];
-            if !without.is_empty() {
-                props.push(val("without", without.join(" ")));
-            }
+            props.extend(without);
             let answer = of_screen(work, &screen.id, &props).map_err(why_no_picture)?;
             let (picture, scale) = read(&answer)?;
             let (x, y) = (screen.x, screen.y);
@@ -401,7 +423,9 @@ pub fn screenshot(work: &Work, input: &Input) -> Outcome {
                 let one = || {
                     let place = work.ask("measure", &id, Vec::new())?;
                     let place = place_of(&place).ok_or("it has no place")?;
-                    let answer = work.ask("screenshot", &id, vec![flag("alone"), flag("bare")])?;
+                    let mut props = vec![flag("alone"), flag("bare")];
+                    props.extend(without.clone());
+                    let answer = work.ask("screenshot", &id, props)?;
                     let (picture, scale) = read(&answer)?;
                     Ok::<_, String>((picture, place, scale))
                 };
@@ -418,7 +442,11 @@ pub fn screenshot(work: &Work, input: &Input) -> Outcome {
             let (picture, frame) = compose(&parts, scale).ok_or("There is no picture")?;
             (picture, frame, about)
         }
-    };
+    })
+}
+
+/// It can be smaller than it was taken.
+fn show(work: &Work, picture: Picture, frame: Frame, about: &str) -> Outcome {
     let before = picture.width.max(picture.height);
     let picture = picture.shrink(LARGEST);
     let after = picture.width.max(picture.height);

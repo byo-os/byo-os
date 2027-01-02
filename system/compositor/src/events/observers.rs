@@ -1514,7 +1514,7 @@ pub fn limit_guests(
         }
         let pointer = guest_pointer(guest.number);
         let allows = |e: Entity| limits.allow(std::iter::once(e).chain(parents.iter_ancestors(e)));
-        let is_fine = gesture::front(&hover_map, &pointer).is_some_and(&allows);
+        let is_fine = gesture::front(&hover_map, &pointer).is_some_and(allows);
         if let Some(hovered) = hover_map.get_mut(&pointer) {
             hovered.retain(|entity, _| is_fine && allows(*entity));
         }

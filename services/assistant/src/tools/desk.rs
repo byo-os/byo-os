@@ -20,13 +20,19 @@ pub const SHOWN: &[&str] = &["view", "text", "layer"];
 pub const SETTINGS: &[&str] = &["settings-domain"];
 
 /// Apps that agents never see or use, whatever someone has allowed: what has passwords, and what says what agents
-/// may do. The firewall has a rule for the same ones.
-const NEVER: [&str; 3] = ["org.byo.Passwords", "org.byo.Agents", "org.byo.Rules"];
+/// may do, or has all settings. The firewall has a rule for the same ones.
+const NEVER: [&str; 4] = [
+    "org.byo.Passwords",
+    "org.byo.Agents",
+    "org.byo.Rules",
+    "org.byo.ConfigEditor",
+];
 /// The same for programs that make windows without being an app
-const NEVER_BY: [&str; 10] = [
+const NEVER_BY: [&str; 11] = [
     "app-byo-keyring",
     "app-byo-agents",
     "app-byo-rules",
+    "app-byo-config-editor",
     "assistant",
     "passwords",
     "permissions",
@@ -146,6 +152,21 @@ impl Desk {
             out.batch(|em| em.unobserve_many(&all));
             self.tree = ObjectTree::new();
         }
+    }
+
+    /// From now on, only hear about these, as long as more was known than that.
+    pub fn only(&mut self, types: &'static [&'static str], out: &SharedOut) {
+        if self.observed.iter().any(|t| !types.contains(t)) {
+            self.forget(out);
+            self.observe(types, out);
+        }
+    }
+
+    /// Whether there is a window that only people may press something in, such as a question about what a program may do
+    pub fn asks_people(&self) -> bool {
+        let all = self.tree.objects_of_type("window-info").into_iter();
+        all.into_iter()
+            .any(|w| has(w, "only-people") && !has(w, "minimized"))
     }
 
     pub fn apply(&mut self, commands: &[Command]) {

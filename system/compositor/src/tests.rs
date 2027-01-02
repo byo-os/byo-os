@@ -6362,6 +6362,20 @@ fn a_picture_can_leave_views_out() {
     // Not what is in front of it, as anyone can see that.
     assert_eq!(rects(vec![entity]), [Rect::new(100.0, 50.0, 300.0, 250.0)]);
     assert_eq!(rects(vec![other]), [Rect::new(300.0, 0.0, 700.0, 400.0)]);
+
+    // The same in a picture of a window alone, where others aren't in front
+    let inside = find(&app, "w:inside").unwrap();
+    let alone = move |all: crate::capture::Secrets| all.rects_with(Some(entity), &[inside, other]);
+    let rects = app.world_mut().run_system_once(alone).unwrap();
+    assert_eq!(rects, [Rect::new(100.0, 50.0, 150.0, 100.0)]);
+    let props = "+x x alone bare without=\"w:inside w:gone\"";
+    let byo::protocol::Command::Upsert { props, .. } = byo::parser::parse(props).unwrap().remove(0)
+    else {
+        panic!("not an object");
+    };
+    crate::screenshot::ask(app.world_mut(), "w:a".into(), 1, &props);
+    let asked = &app.world().resource::<crate::capture::AloneRequests>().0[0];
+    assert_eq!(asked.without, ["w:inside", "w:gone"]);
 }
 
 #[test]

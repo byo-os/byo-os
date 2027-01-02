@@ -54,13 +54,19 @@ The settings are in the domain `agents`, and count for new sessions.
 - Tools only work while the agent does. What is allowed is checked again right before each step.
 - While an agent uses the computer or has drawn something, a sign on the screen says so, with Stop and Clear Drawings. Only people can press them.
 
-Agents never see or use password managers, Agents, Firewall, questions about permissions, the lock screen and apps in `blocked-apps`, whatever someone has
+Agents never see or use password managers, Agents, Firewall, the editor for all settings (Config Editor), questions about permissions, the lock screen and apps in `blocked-apps`, whatever someone has
 allowed. There are three layers:
 
 - The profile `computer-use` in [`firewall.toml`](../../system/orchestrator/src/firewall.toml) denies observing what those show, so this service doesn't even have it.
 - Input comes from a `seat` of its own with a [`keyboard` and `pointer`](../../system/compositor/INPUT.md) that only reach what is in `within`, and never what is in `without`.
   It is always `remote`, so it can't press what is `only-people`.
-- Pictures black out `without`, and fields for passwords.
+- Pictures black out `without`, and fields for passwords. If a window that is secret opens while one is taken, it is taken again.
+
+They also can't change settings that say who may do or get something: some domains and keys, and all keys that end with `allowed` (see `NEVER` and `NEVER_KEYS` in
+`tools/change.rs`). An app that stores that someone has agreed to something needs such a key. Settings (the app) can be used like any other app once it is allowed, except for its pages with
+`only-people`, such as the permissions of apps. `blocked-apps` isn't shown there.
+
+Drawings are behind menus, and hidden while there is a window with `only-people`.
 
 An agent that presses something in a window that others could cover brings that window to the front, as a person would.
 

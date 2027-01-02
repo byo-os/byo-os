@@ -113,12 +113,19 @@ impl Around {
 /// Someone has sent `?screenshot`.
 pub fn ask(world: &mut World, target: String, seq: u64, props: &[byo::Prop]) {
     let has = |name: &str| props.iter().any(|p| p.key() == name);
+    let without = props.iter().find_map(|p| match p {
+        byo::Prop::Value { key, value } if key == "without" => Some(value.as_ref()),
+        _ => None,
+    });
+    let without = without.unwrap_or_default().split_whitespace();
+    let without = without.map(str::to_owned).collect();
     if has("alone") {
         let mut requests = world.resource_mut::<AloneRequests>();
         requests.0.push_back(AloneRequest {
             target,
             seq,
             is_bare: has("bare"),
+            without,
             step: Step::New,
         });
         return;
@@ -127,12 +134,6 @@ pub fn ask(world: &mut World, target: String, seq: u64, props: &[byo::Prop]) {
         byo::Prop::Value { key, value } if key == "since" => value.parse().ok(),
         _ => None,
     });
-    let without = props.iter().find_map(|p| match p {
-        byo::Prop::Value { key, value } if key == "without" => Some(value.as_ref()),
-        _ => None,
-    });
-    let without = without.unwrap_or_default().split_whitespace();
-    let without = without.map(str::to_owned).collect();
     let mut requests = world.resource_mut::<ScreenshotRequests>();
     requests.0.push(ScreenshotRequest {
         target,
