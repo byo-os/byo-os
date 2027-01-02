@@ -15,6 +15,10 @@ own licenses.
   What begins at the right (`direction`) also scrolled to the wrong side, which is repaired in `src/layout/mod.rs`.
 - `bevy_text` also draws letters whose pixels are all or nothing if `font_smoothing` is `None`, for screens with few
   colors. See `src/hard.rs` and `src/tuned.rs`, which are only ours.
+- `bevy_text` draws letters with smooth edges for the part of a pixel that they begin at, and can use the strips of an LCD. See `src/smooth.rs`, which is
+  only ours.
+- `bevy_ui_render` 0.20.1: letters can have more contrast, and another share for red, green and blue, which needs another way to blend. See `Letters` in
+  `src/lib.rs`, `src/ui.wesl` and `src/pipeline.rs`, marked with `BYO/OS`.
 - `parley` 0.11.1: a line with several fonts was measured too short if a later one has ligatures, such as “مُشغَّلاً” after an
   Arabic word, as the letters of others were skipped. The change is in `src/layout/line_break.rs`, marked with `BYO/OS`. With
   `LayoutContext::has_whole_advances`, glyphs are as wide as a whole number of pixels, for letters without smooth edges.

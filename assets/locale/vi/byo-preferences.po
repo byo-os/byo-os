@@ -1805,6 +1805,20 @@ msgstr "4 sắc xám"
 msgid "Black and White"
 msgstr "Đen trắng"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Màu mực điện tử"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Màu mực"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Màu {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -2482,6 +2496,11 @@ msgstr "Hiệu ứng bóng của biểu tượng ứng dụng"
 msgid "Sharper on LCDs"
 msgstr "Sắc nét hơn trên màn hình LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Sắc nét hơn trên màn hình LCD (xanh lam trước)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Chỉ chữ lớn"
@@ -2524,6 +2543,19 @@ msgstr "Phân biệt không dùng màu"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Các đèn trạng thái có hình dạng khác nhau."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Độ tương phản của chữ"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Độ sắc nét của chữ"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Mẫu"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -3708,6 +3740,11 @@ msgstr "phông chữ font khử răng cưa làm mịn điểm ảnh sắc nét r
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "phông chữ mờ đậm mảnh dày độ đậm gamma nhòe điểm ảnh con"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "cao hơn nhiều hơn trợ năng"
 
@@ -4852,8 +4889,8 @@ msgstr "gpu bộ xử lý đồ họa card đồ họa phần mềm tăng tốc 
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "màn hình độ sâu màu 16 256 nghìn triệu thang xám đen trắng đơn sắc bảng màu hoài cổ"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "màn hình độ sâu màu 16 256 nghìn triệu thang độ xám đen trắng đơn sắc bảng màu cổ điển e-ink mực giấy"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -6682,6 +6719,14 @@ msgid "Text Smoothing"
 msgstr "Làm mịn chữ"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Độ tương phản của chữ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Độ sắc nét của chữ"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Biểu tượng ứng dụng và tệp"
 
@@ -7650,6 +7695,10 @@ msgstr "Được phép nhận văn bản"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "Ứng dụng này có thể gửi qua mạng mọi dữ liệu mà ứng dụng có quyền truy cập."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "màn hình độ sâu màu 16 256 nghìn triệu thang xám đen trắng đơn sắc bảng màu hoài cổ"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Di chuyển giữa các mục bằng D-pad hoặc cần trái, và cuộn bằng cần phải"
 
@@ -7674,9 +7723,6 @@ msgstr "Được phép nhận văn bản"
 
 #~ msgid "Model"
 #~ msgstr "Kiểu máy"
-
-#~ msgid "Sample"
-#~ msgstr "Mẫu"
 
 #~ msgid "Image"
 #~ msgstr "Hình ảnh"

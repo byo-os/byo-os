@@ -277,6 +277,7 @@ opt-level = 3
 [patch.crates-io]
 bevy_text = { path = "third_party/bevy_text" }
 bevy_ui = { path = "third_party/bevy_ui" }
+bevy_ui_render = { path = "third_party/bevy_ui_render" }
 parley = { path = "third_party/parley" }
 
 # Each pixel goes through this if there is no GPU.

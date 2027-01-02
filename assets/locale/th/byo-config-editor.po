@@ -880,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "หากใช้ “system” จะใช้ตัวชี้จากธีมของระบบ"
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD หากไม่มีสิ่งใดวาดด้วย GPU ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD และหากใช้ “subpixel-bgr” จะใช้แถบของ LCD ที่แถบสีน้ำเงินอยู่เป็นแถบแรก ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "ความเข้มของขอบข้อความที่เรียบเนียน ตั้งแต่ 0 ถึง 2"
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "ความคมชัดของข้อความที่ใช้แถบของ LCD ตั้งแต่ 0 ถึง 1 ยิ่งค่ามาก ยิ่งเห็นขอบที่มีสีได้ง่ายขึ้น"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2870,6 +2878,9 @@ msgstr "“{text}” ไม่ใช่ตัวเลข"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} คีย์"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD หากไม่มีสิ่งใดวาดด้วย GPU ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
 
 #~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
 #~ msgstr "ให้เลื่อนผ่านทุกรายการ หรืออยู่ในกลุ่มจนกว่าคุณจะเข้าไปในกลุ่มนั้น"

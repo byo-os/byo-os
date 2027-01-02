@@ -54,20 +54,37 @@ With `text-smoothing=off` of [`appearance`](../../services/DESKTOP.md#appearance
 what Windows and Mac OS did when they began to have smooth text. This works with and without a GPU, and only makes sense on displays that aren't sharp. Text can become a bit wider
 or narrower, as each letter is a whole number of pixels wide. Text that is scaled or turned looks rough.
 
+### Smooth edges
+
+Letters are drawn for the quarter of a pixel that they begin at, and put at a whole one, with and without a GPU. Moving their pictures by parts of a pixel would blur
+them. On displays with less than 1.5 pixels for a logical one, such as those at 100%, or with [larger pixels](SCALE.md#larger-pixels), flat strokes are also put onto
+whole rows, as “slight” hinting of FreeType does. Upright ones stay where they are, so letters keep their shape and width.
+
+Everything is mixed as light, which is right for shapes, but dark strokes on something light that are thinner than a pixel become faint, and light ones on something dark
+heavy. So what a letter covers of a pixel is changed by how light its color is, as if what is behind it were the opposite. With `text-contrast=1`, which is usual, dark text
+looks as on systems that mix sRGB, which are nearly all. Light text gets half of that. `0` is without it, and `2` the most. `letter_light` of `byo-raster` and `Letters` of
+our copy of `bevy_ui_render` are the same.
+
+Fonts that are made of pixels, which are those with `pixel-size` in `fonts.toml`, only have sizes at which each of these is one or more whole ones of the display. Text that asks
+for one by name gets the nearest of them, so it can be a bit smaller or larger than it says.
+
 ### With the strips of an LCD
 
 A pixel of most LCDs is a red, a green and a blue strip next to each other. With `text-smoothing=subpixel`, letters have another edge for each of them, which makes
 them sharper from left to right, as ClearType of Windows did. `subpixel-bgr` is for displays whose blue strip is the first. Nothing finds that out, so it is never
 on by itself. It makes sense for displays that aren't sharp and have such strips, which most OLEDs and everything that is turned on its side don't.
 
-It only works [without a GPU](SOFTWARE.md). With one, text is as usual, as Bevy gives each pixel of a letter one alpha, and another one for each color would need another
-way to blend, and groups that know it, too. Letters are as usual, too, where the strips would be at the wrong places:
+What a strip covers is spread over five of them, as one would see colors otherwise. `text-sharpness` says how much: with `0`, there are hardly any colors, `0.5` is what
+FreeType does, and with `1`, letters are as sharp as they can be, but with colored edges. What is best depends on the display and on who looks at it.
 
-- if a picture is made smaller for the display, or pixels are [larger](SCALE.md#larger-pixels), or the screen or the text is turned
-- in parts of groups with nothing opaque behind them, as there is only one alpha
+With a GPU, it has to be able to blend with two sources, which those with Metal, DirectX 12 and nearly all with Vulkan can. Letters are as usual where the strips would be at
+the wrong places:
+
+- if a picture is made smaller for the display, or pixels are [larger](SCALE.md#larger-pixels), as each of them then has whole pixels of the display, or if the screen or the
+  text is turned
+- without a GPU, in parts of groups with nothing opaque behind them, as there is only one alpha. With one, their colors are a bit different there
 - on paper and with few colors
 
-Each letter begins at a third of a pixel, so the space between them is more even. What a third covers is spread over five of them, as in FreeType, as one would see colors otherwise.
 A screenshot has the colors, too, which look wrong if it is enlarged.
 
 ## Marks

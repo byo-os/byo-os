@@ -880,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "使用「system」時，會使用系統佈景主題的指標。"
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "「off」表示文字由完整的像素構成。「subpixel」表示使用 LCD 的紅、綠、藍子像素，前提是沒有內容由 GPU 繪製。數字（例如「18」）表示從該像素大小起，文字會變得平滑。"
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "「off」表示文字由完整的像素構成。「subpixel」表示使用 LCD 的紅、綠、藍子像素，「subpixel-bgr」表示使用藍色子像素在最前的 LCD 的子像素。數字（例如「18」）表示從該像素大小起，文字會變得平滑。"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "平滑文字邊緣的強度，從 0 到 2。"
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "使用 LCD 子像素的文字的銳利度，從 0 到 1。數值越大，彩色邊緣越明顯。"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2870,6 +2878,9 @@ msgstr "「{text}」不是數字"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} 個鍵"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "「off」表示文字由完整的像素構成。「subpixel」表示使用 LCD 的紅、綠、藍子像素，前提是沒有內容由 GPU 繪製。數字（例如「18」）表示從該像素大小起，文字會變得平滑。"
 
 #~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
 #~ msgstr "移動時要依序瀏覽所有內容，還是在進入群組前只在群組之間移動。"

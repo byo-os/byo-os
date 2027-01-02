@@ -221,7 +221,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `control-sm-padding`, `control-lg-padding`, `control-xl-padding`, `toolbar-padding`, `tool-padding`, `sidebar-padding`, `side-item-padding`, `list-padding`, `tab-padding`, `card-padding`, `page-padding`, `dialog-padding`, `buttons-padding`, `status-padding`, `stack-padding`, `document-tab-padding`, `switcher-padding`, `switcher-item-padding`, `shortcut-padding`, `tool-back-padding`, `scroll-bar-padding` | How much space there is in more things, see [the classes](../../system/compositor/THEME.md#corners-and-sizes). `buttons` is between the buttons of a dialog, `tool` between what is in a toolbar, `stack` between a title and its card |
 | `font`, `monospace-font`, `font-size` | A list as in CSS. The first font that is there counts |
 | `bold-font` | for bold text, if it has another font |
-| `pixel-font` | One that is made of pixels, such as `BYO Pixel Sans`. Text has it on displays that aren't sharp (less than 1.5 pixels for each of ours), if its size is near one with whole pixels, such as 11 or 22. Otherwise, it has `font`, which should be about as wide. See `pixel-fonts` |
+| `pixel-font` | One that is made of pixels, such as `BYO Pixel Sans`. Text has it on displays that aren't sharp (less than 1.5 pixels for each of ours), if its size is near one with whole pixels, such as 11 or 22, and nothing is made smaller for the display after it was drawn. Otherwise, it has `font`, which should be about as wide. See `pixel-fonts` |
 | `corners` | `square`: nothing is round, except for what has the class `rounded-always` |
 | `effects` | `flat`: no bubbles, relief, soft shadows, or blur |
 

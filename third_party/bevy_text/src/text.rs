@@ -1632,8 +1632,8 @@ pub enum FontSmoothing {
     /// even at small font sizes and low resolutions with modern vector fonts.
     #[default]
     AntiAliased,
-    // TODO: Add subpixel antialias support
-    // SubpixelAntiAliased,
+    /// BYO/OS: smooth, with another edge for each of the strips of a pixel, see `smooth`
+    Strips,
 }
 
 #[derive(Component, Debug, Copy, Clone, Default, Reflect, PartialEq, Hash, Eq)]

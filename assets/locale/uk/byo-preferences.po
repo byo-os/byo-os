@@ -1809,6 +1809,20 @@ msgstr "4 відтінки сірого"
 msgid "Black and White"
 msgstr "Чорно-білий"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Кольори електронного чорнила"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Кольори чорнила"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Колір {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -2490,6 +2504,11 @@ msgstr "Об’єм іконок програм"
 msgid "Sharper on LCDs"
 msgstr "Чіткіше на РК-екранах"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Чіткіше на РК-екранах (спочатку синій)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Лише великий текст"
@@ -2532,6 +2551,19 @@ msgstr "Розрізняти без кольору"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Індикатори стану мають різну форму."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Контраст тексту"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Чіткість тексту"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Зразок"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -3722,6 +3754,11 @@ msgstr "шрифт згладжування антиаліасинг піксе�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "шрифт блідий жирний тонкий товстий насиченість гама розмитий субпіксель"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "більше високий доступність"
 
@@ -4866,8 +4903,8 @@ msgstr "gpu графічний процесор відеокарта прогр�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "дисплей монітор екран глибина кольору 16 256 тисячі мільйони відтінки сірого чорно-білий монохромний палітра ретро"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "екран дисплей глибина кольору 16 256 тисячі мільйони відтінки сірого чорний білий монохромний палітра ретро e-ink чорнило папір"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -6708,6 +6745,14 @@ msgid "Text Smoothing"
 msgstr "Згладжування тексту"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Контраст тексту"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Чіткість тексту"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Іконки програм і файлів"
 
@@ -7676,6 +7721,10 @@ msgstr "Дозволено отримувати текст"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "Програма зможе надсилати мережею будь-які дані, до яких має доступ."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "дисплей монітор екран глибина кольору 16 256 тисячі мільйони відтінки сірого чорно-білий монохромний палітра ретро"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Перехід між елементами хрестовиною або лівим стиком, прокручування правим стиком"
 
@@ -7700,9 +7749,6 @@ msgstr "Дозволено отримувати текст"
 
 #~ msgid "Model"
 #~ msgstr "Модель"
-
-#~ msgid "Sample"
-#~ msgstr "Зразок"
 
 #~ msgid "Image"
 #~ msgstr "Зображення"

@@ -32,16 +32,18 @@
          width: None,
 --- a/src/font_atlas.rs
 +++ b/src/font_atlas.rs
-@@ -15,6 +15,8 @@
+@@ -15,6 +15,10 @@
  pub struct GlyphCacheKey {
      /// Id used to look up the glyph
      pub glyph_id: u16,
 +    /// BYO/OS: it lies on its side, as its line is vertical
 +    pub is_turned: bool,
++    /// BYO/OS: how many parts of a pixel after one it begins, see `smooth`
++    pub place: u8,
  }
  
  /// Rasterized glyphs are cached, stored in, and retrieved from, a `FontAtlas`.
-@@ -141,17 +143,26 @@
+@@ -141,17 +145,27 @@
      scaler: &mut Scaler,
      font_smoothing: FontSmoothing,
      glyph_id: u16,
@@ -50,6 +52,7 @@
 +    let key = GlyphCacheKey {
 +        glyph_id,
 +        is_turned,
++        place: 0,
 +    };
 +    let texture = get_outlined_glyph_texture(scaler, glyph_id, font_smoothing, is_turned)?;
 +    add_texture_to_atlas(font_atlases, textures, texture, font_smoothing, key)
@@ -77,7 +80,7 @@
      };
      if !font_atlases
          .iter_mut()
-@@ -172,19 +183,50 @@
+@@ -172,19 +186,50 @@
  
          let mut new_atlas = FontAtlas::new(textures, UVec2::splat(containing), font_smoothing);
  
@@ -137,7 +140,7 @@
  }
  
  /// Get the texture of the glyph as a rendered image, and its offset
-@@ -196,13 +238,17 @@
+@@ -196,13 +241,17 @@
      scaler: &mut Scaler,
      glyph_id: u16,
      font_smoothing: FontSmoothing,
@@ -155,7 +158,34 @@
      .render(scaler, glyph_id)
      .ok_or(TextError::FailedToGetGlyphImage(glyph_id))?;
  
-@@ -294,6 +340,7 @@
+@@ -216,12 +265,14 @@
+         swash::scale::image::Content::Mask => {
+             let mut rgba = vec![0u8; px * 4];
+             match font_smoothing {
+-                FontSmoothing::AntiAliased => {
++                FontSmoothing::AntiAliased | FontSmoothing::Strips => {
+                     for i in 0..px {
+                         let a = image.data[i];
+-                        rgba[i * 4 + 0] = 255; // R
+-                        rgba[i * 4 + 1] = 255; // G
+-                        rgba[i * 4 + 2] = 255; // B
++                        // BYO/OS: here, all strips are the same.
++                        let light = if font_smoothing == FontSmoothing::Strips { a } else { 255 };
++                        rgba[i * 4 + 0] = light; // R
++                        rgba[i * 4 + 1] = light; // G
++                        rgba[i * 4 + 2] = light; // B
+                         rgba[i * 4 + 3] = a; // A from swash
+                     }
+                 }
+@@ -272,6 +323,7 @@
+                 rect: atlas.texture_atlas.textures[location.glyph_index].as_rect(),
+                 texture: atlas.texture.id(),
+                 is_alpha_mask: location.is_alpha_mask,
++                has_strips: false,
+             })
+     })
+ }
+@@ -294,6 +346,7 @@
              &mut measurement_scaler,
              glyph_id,
              FontSmoothing::AntiAliased,
@@ -163,7 +193,7 @@
          )
          .expect("glyph should rasterize");
          assert_eq!(
-@@ -312,6 +359,7 @@
+@@ -312,6 +365,7 @@
              &mut scaler,
              FontSmoothing::AntiAliased,
              glyph_id,
@@ -184,6 +214,15 @@
  }
  
  /// Information about a glyph in an atlas.
+@@ -42,6 +46,8 @@
+     pub offset: Vec2,
+     /// True if this glyph is stored as a tintable alpha mask
+     pub is_alpha_mask: bool,
++    /// BYO/OS: whether red, green and blue say how much of each strip it covers, see `smooth`
++    pub has_strips: bool,
+ }
+ 
+ /// The location of a glyph in an atlas,
 --- a/src/hard.rs
 +++ b/src/hard.rs
 @@ -0,0 +1,1049 @@
@@ -1245,7 +1284,7 @@
 +pub mod hard;
 +mod pcf;
 +mod stand_ins;
-+pub mod subpixels;
++pub mod smooth;
 +pub mod tuned;
  mod inline_box;
  mod parley_context;
@@ -1292,7 +1331,7 @@
          }
      }
  }
-@@ -168,4 +171,8 @@
+@@ -168,4 +171,10 @@
  
  /// Text scaler context
  #[derive(Resource, Default, Deref, DerefMut)]
@@ -1301,6 +1340,8 @@
 +    #[deref] pub ScaleContext,
 +    /// BYO/OS: for text without smooth edges
 +    pub crate::hard::HardCx,
++    /// BYO/OS: for text with smooth edges
++    pub crate::smooth::SmoothCx,
 +);
 --- a/src/pcf.rs
 +++ b/src/pcf.rs
@@ -1558,7 +1599,7 @@
 +}
 --- a/src/pipeline.rs
 +++ b/src/pipeline.rs
-@@ -11,17 +11,20 @@
+@@ -11,17 +11,21 @@
  use bevy_reflect::{std_traits::ReflectDefault, Reflect};
  use core::hash::BuildHasher;
  use parley::style::{OverflowWrap, TextWrapMode, WordBreak};
@@ -1569,6 +1610,7 @@
 +};
  use swash::FontRef;
  
++use crate::smooth::PLACES;
 +use crate::vertical::{self, Cell};
  use crate::{
 -    add_glyph_to_atlas,
@@ -1584,7 +1626,7 @@
  };
  use crate::{RemSize, TextBrush};
  
-@@ -84,6 +87,8 @@
+@@ -84,6 +88,8 @@
          base_rem_size: RemSize,
      ) -> Result<(), TextError> {
          computed.entities.clear();
@@ -1593,7 +1635,7 @@
          computed.needs_rerender = false;
          computed.uses_rem_sizes = false;
          computed.uses_viewport_sizes = false;
-@@ -187,101 +192,200 @@
+@@ -187,101 +193,200 @@
                  }
              }
  
@@ -1881,7 +1923,7 @@
              Ok(())
          };
  
-@@ -308,7 +412,10 @@
+@@ -308,7 +413,10 @@
          logical_viewport_size: Vec2,
          base_rem_size: RemSize,
      ) -> Result<TextMeasureInfo, TextError> {
@@ -1893,7 +1935,7 @@
  
          computed.needs_rerender = false;
  
-@@ -317,7 +424,7 @@
+@@ -317,7 +425,7 @@
              text_spans,
              layout.linebreak,
              layout.justify,
@@ -1902,7 +1944,7 @@
              scale_factor,
              computed,
              font_system,
-@@ -354,11 +461,29 @@
+@@ -354,11 +462,29 @@
          computed.needs_rerender = false;
          layout_info.clear();
  
@@ -1934,7 +1976,7 @@
              for item in line.items() {
                  match item {
                      PositionedLayoutItem::GlyphRun(glyph_run) => {
-@@ -368,6 +493,18 @@
+@@ -368,6 +494,18 @@
                          let font = run.font();
                          let font_size = run.font_size();
                          let coords = run.normalized_coords();
@@ -1953,7 +1995,7 @@
                          let variations_hash = FixedHasher.hash_one(coords);
                          let font_atlas_key = FontAtlasKey {
                              id: font.data.id() as u32,
-@@ -384,24 +521,52 @@
+@@ -384,24 +522,62 @@
                              return Err(TextError::NoSuchFont);
                          };
  
@@ -1990,12 +2032,23 @@
 +
                              let font_atlases = font_atlas_set.entry(font_atlas_key).or_default();
  
-                             let atlas_info = match get_glyph_atlas_info(
+-                            let atlas_info = match get_glyph_atlas_info(
++                            // BYO/OS: where it begins, in parts of a pixel. It is drawn for that, and then put at a
++                            // whole one, as it would be blurred otherwise.
++                            let is_smooth = font_smoothing != FontSmoothing::None;
++                            let parts = match is_smooth && !is_vertical {
++                                true => ((glyph.x + run_shift) * PLACES as f32).round() as i32,
++                                false => 0,
++                            };
++                            let place = parts.rem_euclid(PLACES) as u8;
++
++                            let mut atlas_info = match get_glyph_atlas_info(
                                  font_atlases,
 -                                crate::GlyphCacheKey { glyph_id },
 +                                crate::GlyphCacheKey {
 +                                    glyph_id,
 +                                    is_turned,
++                                    place,
 +                                },
                              ) {
                                  Some(info) => info,
@@ -2007,7 +2060,7 @@
                                              && font_smoothing == FontSmoothing::AntiAliased;
                                          maybe_scaler = Some(
                                              scale_cx
-@@ -413,23 +578,86 @@
+@@ -413,23 +589,107 @@
                                                  .build(),
                                          );
                                      }
@@ -2036,6 +2089,20 @@
 +                                    {
 +                                        texture = Ok(crate::font_atlas::hard_glyph_texture(&glyph, is_turned));
 +                                    }
++                                    if is_smooth
++                                        && !is_vertical
++                                        && matches!(texture, Ok((_, _, true)))
++                                        && let Some(smooth) = scale_cx.2.glyph(
++                                            (font.data.as_ref(), font.data.id(), font.index),
++                                            font_size,
++                                            coords,
++                                            glyph_id,
++                                            place,
++                                            font_smoothing == FontSmoothing::Strips,
++                                        )
++                                    {
++                                        texture = Ok(smooth);
++                                    }
 +                                    let added = texture.and_then(|texture| {
 +                                        crate::font_atlas::add_texture_to_atlas(
 +                                            font_atlases,
@@ -2045,6 +2112,7 @@
 +                                            crate::GlyphCacheKey {
 +                                                glyph_id,
 +                                                is_turned,
++                                                place,
 +                                            },
 +                                        )
 +                                    });
@@ -2057,6 +2125,9 @@
                              };
  
 -                            let glyph_pos = Vec2::new(glyph.x, glyph.y);
++                            atlas_info.has_strips = atlas_info.is_alpha_mask
++                                && font_smoothing == FontSmoothing::Strips;
++
 +                            let mut glyph_pos =
 +                                Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
 +                            if is_vertical {
@@ -2099,10 +2170,13 @@
 -                                        glyph_pos.floor()
 +                                        // BYO/OS: what is nearly whole is.
 +                                        (glyph_pos + 0.01).floor()
++                                    } else if !is_vertical {
++                                        // BYO/OS: the rest of it is in the picture.
++                                        Vec2::new(parts.div_euclid(PLACES) as f32, glyph_pos.y.round())
                                      } else {
                                          glyph_pos
                                      }
-@@ -437,22 +665,42 @@
+@@ -437,22 +697,42 @@
                                  atlas_info,
                                  section_index,
                                  line_index: line_index as u32,
@@ -2153,7 +2227,7 @@
                          });
                      }
                      PositionedLayoutItem::InlineBox(inline_box) => {
-@@ -470,12 +718,37 @@
+@@ -470,12 +750,37 @@
              }
          }
  
@@ -2192,7 +2266,7 @@
  /// Render information for a corresponding text block.
  ///
  /// Contains scaled glyphs and their size. Generated via [`TextPipeline::update_text_layout_info`] when an entity has
-@@ -487,6 +760,9 @@
+@@ -487,6 +792,9 @@
      pub scale_factor: f32,
      /// Scaled and positioned glyphs in screenspace
      pub glyphs: Vec<PositionedGlyph>,
@@ -2202,7 +2276,7 @@
      /// Geometry of each text run used to render text decorations like background colors, strikethrough, and underline.
      /// A run in `bevy_text` is a contiguous sequence of glyphs on a line that share the same text attributes like font,
      /// font size, and line height. A text entity that extends over multiple lines will have multiple corresponding runs.
-@@ -511,6 +787,7 @@
+@@ -511,6 +819,7 @@
      pub fn clear(&mut self) {
          self.scale_factor = 1.;
          self.glyphs.clear();
@@ -2210,7 +2284,7 @@
          self.inline_boxes.clear();
          self.run_geometry.clear();
          self.size = Vec2::ZERO;
-@@ -525,6 +802,7 @@
+@@ -525,6 +834,7 @@
          Self {
              scale_factor: 1.,
              glyphs: Default::default(),
@@ -2218,7 +2292,7 @@
              run_geometry: Default::default(),
              size: Vec2::ZERO,
              cursor: None,
-@@ -552,33 +830,47 @@
+@@ -552,33 +862,47 @@
      pub underline_y: f32,
      /// Underline stroke thickness.
      pub underline_thickness: f32,
@@ -2276,7 +2350,7 @@
      }
  }
  
-@@ -612,6 +904,39 @@
+@@ -612,6 +936,39 @@
      }
  }
  
@@ -2316,6 +2390,218 @@
  fn layout_with_bounds(layout: &mut Layout<TextBrush>, bounds: TextBounds, justify: Justify) {
      layout.break_all_lines(bounds.width);
      layout.align(justify.into(), AlignmentOptions::default());
+--- a/src/smooth.rs
++++ b/src/smooth.rs
+@@ -0,0 +1,209 @@
++//! BYO/OS: letters with smooth edges for displays that aren't sharp. They are drawn for where they begin within a pixel, as one
++//! that is moved by a part of a pixel afterwards is blurred, and their flat strokes are put onto whole rows. The pixels of most
++//! LCDs are a red, a green and a blue strip next to each other, which can be used as three pixels.
++
++use bevy_asset::RenderAssetUsages;
++use bevy_image::Image;
++use bevy_math::Vec2;
++use skrifa::instance::{LocationRef, NormalizedCoord, Size};
++use skrifa::outline::{
++    Engine, GlyphStyles, HintingInstance, HintingOptions, SmoothMode, Target,
++};
++use skrifa::raw::TableProvider;
++use skrifa::{FontRef, MetadataProvider, Tag};
++use swash::zeno::{Mask, Transform};
++use wgpu_types::{Extent3d, TextureDimension, TextureFormat};
++
++/// In how many places within a pixel a letter can begin
++pub(crate) const PLACES: i32 = 4;
++
++/// How many sizes of fonts are kept
++const KEPT: usize = 32;
++
++/// How letters are drawn. If this changes, those in `FontAtlasSet` have to go.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct Style {
++    /// Whether flat strokes are put onto whole rows
++    pub is_hinted: bool,
++    /// Whether the blue strip is the first one
++    pub is_bgr: bool,
++    /// From 0 to 1: with more, letters are sharper, but one sees more of the colors of strips.
++    pub sharpness: f32,
++}
++
++impl Default for Style {
++    fn default() -> Self {
++        Self {
++            is_hinted: false,
++            is_bgr: false,
++            sharpness: 0.5,
++        }
++    }
++}
++
++impl Style {
++    /// How much those next to a strip get of what covers it. With less, one sees the colors, as nobody's eyes are good enough to see
++    /// that they are at different places. In the middle are the ones that FreeType has.
++    fn spread(&self) -> [f32; 5] {
++        const SOFT: [f32; 5] = [1.0 / 9.0, 2.0 / 9.0, 3.0 / 9.0, 2.0 / 9.0, 1.0 / 9.0];
++        const USUAL: [f32; 5] = [0.031, 0.302, 0.334, 0.302, 0.031];
++        const SHARP: [f32; 5] = [0.0, 0.15, 0.7, 0.15, 0.0];
++        let at = self.sharpness.clamp(0.0, 1.0) * 2.0;
++        let (from, to, by) = match at < 1.0 {
++            true => (SOFT, USUAL, at),
++            false => (USUAL, SHARP, at - 1.0),
++        };
++        std::array::from_fn(|i| from[i] + (to[i] - from[i]) * by)
++    }
++}
++
++#[derive(PartialEq)]
++struct Key {
++    font: (u64, u32),
++    size: u32,
++    coords: Vec<i16>,
++}
++
++/// What was found out about fonts
++#[derive(Default)]
++pub struct SmoothCx {
++    /// How all of them are drawn
++    pub style: Style,
++    styles: Vec<((u64, u32), GlyphStyles)>,
++    sizes: Vec<(Key, Option<HintingInstance>)>,
++}
++
++impl SmoothCx {
++    /// A letter that begins so many parts of a pixel after one, and where its picture is. `id` stands for the font.
++    /// None if it has no outline.
++    pub(crate) fn glyph(
++        &mut self,
++        (data, id, index): (&[u8], u64, u32),
++        size: f32,
++        coords: &[i16],
++        glyph: u16,
++        place: u8,
++        has_strips: bool,
++    ) -> Option<(Image, Vec2, bool)> {
++        let font = FontRef::from_index(data, index).ok()?;
++        let location: Vec<_> = coords.iter().map(|c| NormalizedCoord::from_bits(*c)).collect();
++        let key = Key {
++            font: (id, index),
++            size: size.to_bits(),
++            coords: coords.to_vec(),
++        };
++        let at = match self.sizes.iter().position(|(k, _)| *k == key) {
++            _ if !self.style.is_hinted => None,
++            Some(at) => Some(at),
++            None => {
++                if self.sizes.len() >= KEPT {
++                    self.sizes.remove(0);
++                }
++                let new = self.hints(&font, key.font, size, &location);
++                self.sizes.push((key, new));
++                Some(self.sizes.len() - 1)
++            }
++        };
++        let hints = at.and_then(|at| self.sizes[at].1.as_ref());
++        let path = crate::hard::outline(&font, size, &location, hints, glyph.into())?;
++        if path.is_empty() {
++            return None;
++        }
++        let strips = if has_strips { 3.0 } else { 1.0 };
++        let by = f32::from(place) / PLACES as f32;
++        let to_pixels = Transform::new(strips, 0.0, 0.0, 1.0, by * strips, 0.0);
++        let (mask, area) = Mask::new(&path[..]).transform(Some(to_pixels)).render();
++        let (width, height) = (area.width as usize, area.height as usize);
++        if width == 0 || height == 0 {
++            return None;
++        }
++        let rows = mask.chunks_exact(width);
++        let (pixels, left, width) = if has_strips {
++            self.strips(rows, area.left, width)
++        } else {
++            let pixels = rows.flatten().flat_map(|a| [255, 255, 255, *a]).collect();
++            (pixels, area.left, width)
++        };
++        let size = Extent3d {
++            width: width as u32,
++            height: height as u32,
++            depth_or_array_layers: 1,
++        };
++        let image = Image::new(
++            size,
++            TextureDimension::D2,
++            pixels,
++            TextureFormat::Rgba8UnormSrgb,
++            RenderAssetUsages::MAIN_WORLD,
++        );
++        Some((image, Vec2::new(left as f32, area.top as f32), true))
++    }
++
++    /// How much of each strip is covered, as red, green and blue, and all three as alpha. Also, where it begins, and how wide it
++    /// is, in whole pixels.
++    fn strips<'a>(
++        &self,
++        rows: impl Iterator<Item = &'a [u8]>,
++        left: i32,
++        width: usize,
++    ) -> (Vec<u8>, i32, usize) {
++        let spread = self.style.spread();
++        // With at least two strips on each side for what they spread
++        let first = (left - 2).div_euclid(3);
++        let before = (left - first * 3) as usize;
++        let pixels = (before + width + 2).div_ceil(3);
++        let mut all = Vec::with_capacity(pixels * 4);
++        for row in rows {
++            let strip = |x: usize| -> f32 {
++                let parts = spread.iter().enumerate();
++                let shares = parts.map(|(i, share)| {
++                    let from = (x + i).checked_sub(before + 2);
++                    share * f32::from(from.and_then(|x| row.get(x)).copied().unwrap_or(0))
++                });
++                shares.sum()
++            };
++            for pixel in 0..pixels {
++                let [r, g, b] = [0, 1, 2].map(|i| strip(pixel * 3 + i).min(255.0));
++                let mean = (r + g + b) / 3.0;
++                let (r, b) = if self.style.is_bgr { (b, r) } else { (r, b) };
++                all.extend([r, g, b, mean].map(|v| v.round() as u8));
++            }
++        }
++        (all, first, pixels)
++    }
++
++    /// Only flat strokes are moved. Upright ones stay where they are, so letters keep their shape and width.
++    fn hints(
++        &mut self,
++        font: &FontRef,
++        id: (u64, u32),
++        size: f32,
++        location: &[NormalizedCoord],
++    ) -> Option<HintingInstance> {
++        let outlines = font.outline_glyphs();
++        // As in `hard`
++        let has_hints = font.data_for_tag(Tag::new(b"fpgm")).is_some();
++        let has_others = font.data_for_tag(Tag::new(b"glyf")).is_none();
++        let engine = if has_hints || has_others {
++            Engine::AutoFallback
++        } else {
++            let known = self.styles.iter().find(|(k, _)| *k == id);
++            let styles = known.map(|(_, styles)| styles.clone()).unwrap_or_else(|| {
++                if self.styles.len() >= KEPT {
++                    self.styles.remove(0);
++                }
++                let new = GlyphStyles::new(&outlines);
++                self.styles.push((id, new.clone()));
++                new
++            });
++            Engine::Auto(Some(styles))
++        };
++        let target = Target::Smooth {
++            mode: SmoothMode::Light,
++            symmetric_rendering: false,
++            preserve_linear_metrics: true,
++        };
++        let options = HintingOptions { engine, target };
++        HintingInstance::new(&outlines, Size::new(size), LocationRef::new(location), options).ok()
++    }
++}
 --- a/src/stand_ins.rs
 +++ b/src/stand_ins.rs
 @@ -0,0 +1,392 @@
@@ -2711,89 +2997,6 @@
 +        std::fs::remove_dir_all(folder).unwrap();
 +    }
 +}
---- a/src/subpixels.rs
-+++ b/src/subpixels.rs
-@@ -0,0 +1,80 @@
-+//! BYO/OS: letters for displays whose pixels are a red, a green and a blue strip next to each other, which can be used as three pixels.
-+
-+use swash::scale::{Render, ScaleContext, Source, image::Content};
-+use swash::zeno::{Format, Transform};
-+
-+use crate::GlyphFont;
-+
-+/// A letter with three parts for each pixel
-+#[derive(Clone, Debug)]
-+pub struct FineGlyph {
-+    /// From where the letter begins, in pixels
-+    pub left: i32,
-+    /// From the baseline, where less is higher
-+    pub top: i32,
-+    /// In pixels
-+    pub width: u32,
-+    /// How much of each third of a pixel is covered, row by row
-+    pub parts: Vec<u8>,
-+}
-+
-+/// How much those next to a third get of it. With less, one would see the colors, as nobody's eyes are good enough to see
-+/// that they are at different places. These are the ones that FreeType has.
-+const SPREAD: [u32; 5] = [0x08, 0x4d, 0x56, 0x4d, 0x08];
-+
-+/// Draws letters of fonts. It is faster if it is kept.
-+#[derive(Default)]
-+pub struct FineCx(ScaleContext);
-+
-+impl std::fmt::Debug for FineCx {
-+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-+        write!(f, "FineCx")
-+    }
-+}
-+
-+impl FineCx {
-+    /// None if it isn't there, or has no outline, as emoji
-+    pub fn glyph(&mut self, font: &GlyphFont, glyph: u16) -> Option<FineGlyph> {
-+        let data = font.font.data.as_ref();
-+        let file = swash::FontRef::from_index(data, font.font.index as usize)?;
-+        let mut scaler = (self.0.builder(file))
-+            .size(font.size)
-+            .hint(false)
-+            .normalized_coords(font.coords.iter())
-+            .build();
-+        let image = Render::new(&[Source::Outline])
-+            .format(Format::Alpha)
-+            .transform(Some(Transform::scale(3.0, 1.0)))
-+            .render(&mut scaler, glyph)?;
-+        if image.content != Content::Mask {
-+            return None;
-+        }
-+        let place = image.placement;
-+        let old = place.width as usize;
-+        // Whole pixels, with at least two thirds on each side for what they spread
-+        let left = (place.left - 2).div_euclid(3);
-+        let before = (place.left - left * 3) as usize;
-+        let width = (before + old + 2).div_ceil(3);
-+        let mut parts = vec![0; width * 3 * place.height as usize];
-+        if old > 0 {
-+            for (row, new) in image.data.chunks_exact(old).zip(parts.chunks_exact_mut(width * 3)) {
-+                for (x, part) in new.iter_mut().enumerate() {
-+                    let around = SPREAD.iter().enumerate();
-+                    let sum: u32 = around
-+                        .map(|(i, share)| {
-+                            let from = (x + i).checked_sub(before + 2);
-+                            share * u32::from(from.and_then(|x| row.get(x)).copied().unwrap_or(0))
-+                        })
-+                        .sum();
-+                    *part = (sum / 256).min(255) as u8;
-+                }
-+            }
-+        }
-+        Some(FineGlyph {
-+            left,
-+            top: -place.top,
-+            width: width as u32,
-+            parts,
-+        })
-+    }
-+}
 --- a/src/text.rs
 +++ b/src/text.rs
 @@ -1,10 +1,11 @@
@@ -2958,6 +3161,17 @@
      /// Create a new [`FontFeaturesBuilder`].
      pub fn builder() -> FontFeaturesBuilder {
          FontFeaturesBuilder::default()
+@@ -1531,8 +1632,8 @@
+     /// even at small font sizes and low resolutions with modern vector fonts.
+     #[default]
+     AntiAliased,
+-    // TODO: Add subpixel antialias support
+-    // SubpixelAntiAliased,
++    /// BYO/OS: smooth, with another edge for each of the strips of a pixel, see `smooth`
++    Strips,
+ }
+ 
+ #[derive(Component, Debug, Copy, Clone, Default, Reflect, PartialEq, Hash, Eq)]
 --- a/src/tuned.rs
 +++ b/src/tuned.rs
 @@ -0,0 +1,668 @@

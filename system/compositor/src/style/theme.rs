@@ -46,8 +46,12 @@ pub struct Theme {
     pub drawn: Drawn,
     /// The same as [`Self::is_hard`] for text that is smaller than this, in pixels of the display, as someone wants that.
     smooth_from: f32,
-    /// Letters use the strips that pixels consist of. With `true`, the blue one is the first.
-    pub subpixels: Option<bool>,
+    /// Whether smooth text uses the strips that the pixels of LCDs have
+    has_strips: bool,
+    /// How smooth text is drawn
+    text_style: bevy::text::smooth::Style,
+    /// How much contrast its edges get, see `letter_light` of `byo-raster`
+    pub text_contrast: f32,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
@@ -61,6 +65,8 @@ pub struct Theme {
     has_tool_names: bool,
     /// How many pixels of the display one of ours has
     pub density: f32,
+    /// Each pixel that is drawn is one of the display, or several whole ones, and nothing is made smaller or larger after that.
+    is_exact: bool,
     pixel_fonts: PixelFonts,
     /// What someone's theme says, if there is one
     look: Option<Arc<Look>>,
@@ -127,6 +133,14 @@ enum PixelFonts {
 /// blue-500
 const ACCENT: Color = Color::srgb(0.231, 0.51, 0.965);
 
+/// From how many pixels for a logical one on a display is sharp enough for letters to keep their exact shape
+const SHARP: f32 = 1.5;
+
+/// What someone has chosen, if it is a number
+fn number(value: Option<f32>, most: f32) -> Option<f32> {
+    value.filter(|v| v.is_finite()).map(|v| v.clamp(0.0, most))
+}
+
 const DEFAULT: Theme = Theme {
     is_light: false,
     accent: ACCENT,
@@ -140,13 +154,20 @@ const DEFAULT: Theme = Theme {
     is_hard: false,
     drawn: Drawn::USUAL,
     smooth_from: 0.0,
-    subpixels: None,
+    has_strips: false,
+    text_style: bevy::text::smooth::Style {
+        is_hinted: true,
+        is_bgr: false,
+        sharpness: 0.5,
+    },
+    text_contrast: 1.0,
     is_phone: false,
     is_rtl: false,
     is_vertical: false,
     language: None,
     has_tool_names: false,
     density: 1.0,
+    is_exact: true,
     pixel_fonts: PixelFonts::Auto,
     look: None,
     has_app_accents: false,
@@ -253,7 +274,8 @@ impl Theme {
         // A size that is as large as the limit is smooth, also if it was rounded on the way.
         match self.is_hard || size * self.density + 0.01 < self.smooth_from {
             true => bevy::text::FontSmoothing::None,
-            false => bevy::text::FontSmoothing::default(),
+            false if self.has_strips => bevy::text::FontSmoothing::Strips,
+            false => bevy::text::FontSmoothing::AntiAliased,
         }
     }
 
@@ -340,7 +362,10 @@ impl Theme {
             PixelFonts::Always => true,
             PixelFonts::Never => false,
         };
-        self.palette()?.pixel_font.as_deref().filter(|_| is_shown)
+        self.palette()?
+            .pixel_font
+            .as_deref()
+            .filter(|_| is_shown && self.is_exact)
     }
 
     pub fn monospace_font(&self) -> Option<&str> {
@@ -769,6 +794,10 @@ pub struct AppearanceProps {
     pub text_scale: Option<f32>,
     /// `off`, or from how many pixels on it is smooth
     pub text_smoothing: Option<String>,
+    /// How much more contrast the edges of smooth text get than light has, from 0 to 2
+    pub text_contrast: Option<f32>,
+    /// How sharp text is that uses the strips of pixels, from 0 to 1
+    pub text_sharpness: Option<f32>,
     pub reduced_motion: bool,
     /// `rtl` if the language is written from right to left
     pub direction: Option<String>,
@@ -820,11 +849,16 @@ impl Theme {
                 Some(size) => size.parse().unwrap_or(0.0),
                 None => 0.0,
             },
-            subpixels: match props.text_smoothing.as_deref() {
-                Some("subpixel") => Some(false),
-                Some("subpixel-bgr") => Some(true),
-                _ => None,
+            has_strips: matches!(
+                props.text_smoothing.as_deref(),
+                Some("subpixel" | "subpixel-bgr")
+            ),
+            text_style: bevy::text::smooth::Style {
+                is_hinted: density < SHARP,
+                is_bgr: props.text_smoothing.as_deref() == Some("subpixel-bgr"),
+                sharpness: number(props.text_sharpness, 1.0).unwrap_or(0.5),
             },
+            text_contrast: number(props.text_contrast, 2.0).unwrap_or(1.0),
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             is_rtl: props.direction.as_deref() == Some("rtl"),
             is_vertical: props.direction.as_deref() == Some("vertical"),
@@ -833,6 +867,7 @@ impl Theme {
             density,
             has_app_accents: props.app_accents,
             own_palette: None,
+            is_exact: true,
             pixel_fonts: match props.pixel_fonts.as_deref() {
                 Some("always") => PixelFonts::Always,
                 Some("never") => PixelFonts::Never,
@@ -859,7 +894,12 @@ pub fn update_theme(
     palettes: Query<(&PaletteProps, &Made)>,
     skins: Query<(&SkinProps, &Made)>,
     changed: Query<(), Or<(Changed<PaletteProps>, Changed<SkinProps>)>>,
-    (scale, screens, software): (Res<Scale>, Option<Res<Screens>>, Option<Res<Software>>),
+    (scale, screens, software, device): (
+        Res<Scale>,
+        Option<Res<Screens>>,
+        Option<Res<Software>>,
+        Option<Res<crate::gpu::RenderDevice>>,
+    ),
     mut gone: (
         RemovedComponents<PaletteProps>,
         RemovedComponents<SkinProps>,
@@ -892,6 +932,16 @@ pub fn update_theme(
     if let Some(main) = screens.as_ref().and_then(|s| s.main()) {
         theme.is_phone = main.is_phone();
     }
+    // Strips only help if each pixel that is drawn is one of a display, and that is upright.
+    let is_upright = |s: &crate::screens::Screen| s.turn == 0 && s.zoom <= 1.0;
+    let mut all = screens.iter().flat_map(|screens| screens.iter());
+    theme.is_exact = scale.drawn == scale.shown && all.all(|s| s.shown == scale.drawn);
+    theme.has_strips &= theme.is_exact
+        && (screens.iter()).all(|screens| screens.iter().all(is_upright))
+        && match &software {
+            Some(software) => software.paper.is_none(),
+            None => device.is_none_or(|device| crate::gpu::can_be_atop(&device)),
+        };
     if let Some(software) = software {
         theme.has_reduced_motion |= software.is_simple;
         theme.is_still = software.is_simple;
@@ -910,6 +960,9 @@ pub fn update_theme(
             _ => true,
         };
         theme.is_hard = is_rough;
+        if is_rough {
+            theme.text_contrast = 0.0;
+        }
         theme.drawn = Drawn::new(&software);
     }
     if theme == *shown.get_or_insert(DEFAULT) {
@@ -925,6 +978,34 @@ pub fn update_theme(
     ttys.iter_mut().for_each(|mut p| p.set_changed());
     layers.iter_mut().for_each(|mut p| p.set_changed());
     windows.iter_mut().for_each(|mut p| p.set_changed());
+}
+
+/// PostUpdate system: have letters drawn as the theme says.
+pub fn draw_letters(
+    mut scale_cx: ResMut<bevy::text::ScaleCx>,
+    mut atlases: ResMut<bevy::text::FontAtlasSet>,
+    mut texts: Query<&mut bevy::text::TextFont>,
+    #[cfg(feature = "gpu")] letters: Option<ResMut<bevy::ui_render::Letters>>,
+) {
+    let theme = current();
+    if scale_cx.2.style != theme.text_style {
+        scale_cx.2.style = theme.text_style;
+        let is_hard = bevy::text::FontSmoothing::None;
+        atlases.retain(|key, _| key.font_smoothing == is_hard);
+        // Their font is the same, so nothing else would have them made again.
+        for mut text in &mut texts {
+            if text.font_smoothing != is_hard {
+                text.set_changed();
+            }
+        }
+    }
+    #[cfg(feature = "gpu")]
+    if let Some(mut letters) = letters {
+        letters.set_if_neq(bevy::ui_render::Letters {
+            contrast: theme.text_contrast,
+            has_strips: theme.has_strips,
+        });
+    }
 }
 
 #[cfg(test)]

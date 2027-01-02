@@ -1,0 +1,271 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -43,15 +43,16 @@
+ 
+ use bevy_app::prelude::*;
+ use bevy_asset::{AssetEvent, AssetEventSystems, AssetId, Assets};
+-use bevy_color::{Alpha, ColorToComponents, LinearRgba};
++use bevy_color::{Alpha, ColorToComponents, LinearRgba, Luminance};
+ use bevy_core_pipeline::schedule::{Core2d, Core2dSystems, Core3d, Core3dSystems};
+ use bevy_core_pipeline::upscaling::upscaling;
+ use bevy_ecs::prelude::*;
+ use bevy_ecs::schedule::IntoScheduleConfigs;
+ use bevy_ecs::system::SystemParam;
+ use bevy_image::{prelude::*, TRANSPARENT_IMAGE_HANDLE};
+-use bevy_math::{proj, Affine2, FloatOrd, Rect, UVec4, Vec2};
++use bevy_math::{proj, Affine2, FloatOrd, Mat2, Rect, UVec4, Vec2};
+ use bevy_render::{
++    extract_resource::{ExtractResource, ExtractResourcePlugin},
+     render_asset::RenderAssets,
+     render_phase::{
+         sort_phase_system, AddRenderCommand, DrawFunctions, PhaseItem, PhaseItemExtraIndex,
+@@ -228,11 +229,16 @@
+                 .after(AccessibilitySystems::Update),
+         );
+ 
++        // BYO/OS
++        app.init_resource::<Letters>()
++            .add_plugins(ExtractResourcePlugin::<Letters>::default());
++
+         let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
+             return;
+         };
+ 
+         render_app
++            .init_resource::<Letters>()
+             .init_gpu_resource::<SpecializedRenderPipelines<UiPipeline>>()
+             .init_gpu_resource::<ImageNodeBindGroups>()
+             .init_gpu_resource::<UiMeta>()
+@@ -398,6 +404,36 @@
+     pub color: LinearRgba,
+     pub translation: Vec2,
+     pub rect: Rect,
++    /// BYO/OS
++    pub is_letter: bool,
++    pub has_strips: bool,
++}
++
++/// BYO/OS: how letters are drawn. Edges are mixed as light, so dark ones on something light would look thinner than they are,
++/// and light ones on something dark thicker.
++#[derive(Resource, Clone, Copy, Debug, Default, PartialEq, ExtractResource)]
++#[extract_app(RenderApp)]
++pub struct Letters {
++    /// How much that is changed, where 1 is what it would be without mixing light
++    pub contrast: f32,
++    /// Whether some can have strips. The GPU has to be able to blend with two sources.
++    pub has_strips: bool,
++}
++
++impl Letters {
++    /// For a letter of some color: how light it is for people, how light what is behind it probably is, and how much contrast it
++    /// gets. `letter_light` of `byo-raster` is the same.
++    pub fn of(&self, color: LinearRgba) -> [f32; 4] {
++        let own = color.luminance().clamp(0.0, 1.0).powf(1.0 / 2.2);
++        let t = ((own - 0.4) / 0.3).clamp(0.0, 1.0);
++        let light = t * t * (3.0 - 2.0 * t);
++        let behind = 1.0 - light;
++        // Both the same would be a division by zero.
++        if (own - behind).abs() < 0.02 {
++            return [0.0, 1.0, 0.0, 0.0];
++        }
++        [own, behind, self.contrast * (1.0 - 0.5 * light), 0.0]
++    }
+ }
+ 
+ /// The list of UI nodes, as well as the set of nodes that changed.
+@@ -1580,6 +1616,8 @@
+                 color,
+                 translation: *position,
+                 rect: atlas_info.rect,
++                is_letter: atlas_info.is_alpha_mask,
++                has_strips: atlas_info.has_strips,
+             });
+ 
+             if text_layout_info
+@@ -1683,6 +1721,8 @@
+                 color: shadow.color.into(),
+                 translation: *position,
+                 rect: atlas_info.rect,
++                is_letter: atlas_info.is_alpha_mask,
++                has_strips: atlas_info.has_strips,
+             });
+ 
+             if text_layout_info.glyphs.get(i + 1).is_none_or(|info| {
+@@ -2042,6 +2082,9 @@
+     pub const BORDER_BOTTOM: u32 = 2048;
+     pub const BORDER_ALL: u32 = BORDER_LEFT + BORDER_TOP + BORDER_RIGHT + BORDER_BOTTOM;
+     pub const INVERT: u32 = 4096;
++    /// BYO/OS
++    pub const LETTER: u32 = 8192;
++    pub const WITH_STRIPS: u32 = 16384;
+ }
+ 
+ pub fn queue_uinodes(
+@@ -2053,6 +2096,7 @@
+     camera_views: Query<&ExtractedView>,
+     pipeline_cache: Res<PipelineCache>,
+     draw_functions: Res<DrawFunctions<TransparentUi>>,
++    letters: Res<Letters>,
+ ) {
+     let draw_function = draw_functions.read().id::<DrawUi>();
+     let mut current_camera_entity = Entity::PLACEHOLDER;
+@@ -2080,6 +2124,7 @@
+                                                 ui_anti_alias,
+                                                 None | Some(UiAntiAlias::On)
+                                             ),
++                                            has_strips: letters.has_strips,
+                                         },
+                                     );
+                                     (pipeline, transparent_phase)
+@@ -2119,7 +2164,7 @@
+     render_queue: Res<RenderQueue>,
+     pipeline_cache: Res<PipelineCache>,
+     mut ui_meta: ResMut<UiMeta>,
+-    extracted_uinodes: Res<ExtractedUiNodes>,
++    (extracted_uinodes, letters): (Res<ExtractedUiNodes>, Res<Letters>),
+     view_uniforms: Res<ViewUniforms>,
+     ui_pipeline: Res<UiPipeline>,
+     mut image_bind_groups: ResMut<ImageNodeBindGroups>,
+@@ -2351,6 +2396,16 @@
+ 
+                         for glyph in glyphs {
+                             let color = glyph.color.to_f32_array();
++                            // BYO/OS: what is turned has no strips.
++                            let is_upright = extracted_uinode.transform.matrix2 == Mat2::IDENTITY;
++                            let mut flags = shader_flags::TEXTURED;
++                            if glyph.is_letter {
++                                flags |= shader_flags::LETTER;
++                            }
++                            if glyph.has_strips && is_upright {
++                                flags |= shader_flags::WITH_STRIPS;
++                            }
++                            let border = letters.of(glyph.color);
+                             let glyph_rect = glyph.rect;
+                             let rect_size = glyph_rect.size();
+ 
+@@ -2396,9 +2451,9 @@
+                                     position: vertex.0.extend(0.).into(),
+                                     uv: vertex.1.into(),
+                                     color,
+-                                    flags: shader_flags::TEXTURED,
++                                    flags,
+                                     radius: [[0.0; 4]; 2],
+-                                    border: [0.0; 4],
++                                    border,
+                                     size: rect_size.into(),
+                                     point: [0.0; 2],
+                                 });
+--- a/src/pipeline.rs
++++ b/src/pipeline.rs
+@@ -49,6 +49,8 @@
+ pub struct UiPipelineKey {
+     pub target_format: TextureFormat,
+     pub anti_alias: bool,
++    /// BYO/OS: each color has its own share of what is behind, for letters with strips
++    pub has_strips: bool,
+ }
+ 
+ impl SpecializedRenderPipeline for UiPipeline {
+@@ -78,11 +80,18 @@
+                 VertexFormat::Float32x2,
+             ],
+         );
+-        let shader_defs = if key.anti_alias {
++        let mut shader_defs = if key.anti_alias {
+             vec!["ANTI_ALIAS".into()]
+         } else {
+             Vec::new()
+         };
++        let mut blend = BlendState::ALPHA_BLENDING;
++        if key.has_strips {
++            shader_defs.push("STRIPS".into());
++            blend = BlendState::PREMULTIPLIED_ALPHA_BLENDING;
++            blend.color.dst_factor = BlendFactor::OneMinusSrc1;
++            blend.alpha.dst_factor = BlendFactor::OneMinusSrc1Alpha;
++        }
+ 
+         RenderPipelineDescriptor {
+             vertex: VertexState {
+@@ -96,7 +105,7 @@
+                 shader_defs,
+                 targets: vec![Some(ColorTargetState {
+                     format: key.target_format,
+-                    blend: Some(BlendState::ALPHA_BLENDING),
++                    blend: Some(blend),
+                     write_mask: ColorWrites::ALL,
+                 })],
+                 ..default()
+--- a/src/ui.wesl
++++ b/src/ui.wesl
+@@ -1,5 +1,8 @@
+ import bevy_render::view::View;
+ 
++@if(STRIPS)
++enable dual_source_blending;
++
+ const TEXTURED = 1u;
+ const RIGHT_VERTEX = 2u;
+ const BOTTOM_VERTEX = 4u;
+@@ -10,6 +13,9 @@
+ const BORDER_BOTTOM: u32 = 2048u;
+ const BORDER_ANY: u32 = BORDER_LEFT + BORDER_TOP + BORDER_RIGHT + BORDER_BOTTOM;
+ const INVERT: u32 = 4096u;
++// BYO/OS
++const LETTER: u32 = 8192u;
++const WITH_STRIPS: u32 = 16384u;
+ 
+ fn enabled(flags: u32, mask: u32) -> bool {
+     return (flags & mask) != 0u;
+@@ -251,10 +257,52 @@
+     return vec4(color.rgb, saturate(color.a * t));
+ }
+ 
++// BYO/OS: how much of a pixel a letter covers, for its color and how much contrast it should have, see `Letters` in `lib.rs`
++fn corrected(share: vec4<f32>, letter: vec4<f32>) -> vec4<f32> {
++    let behind = pow(letter.y, 2.2);
++    let light = pow(letter.y + (letter.x - letter.y) * share, vec4(2.2));
++    return saturate(mix(share, (light - behind) / (pow(letter.x, 2.2) - behind), letter.z));
++}
++
++// Red, green and blue of its picture aren't colors, but were taken for some.
++fn uncolored(c: vec3<f32>) -> vec3<f32> {
++    return select(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, c * 12.92, c <= vec3(0.0031308));
++}
++
++@if(STRIPS)
++struct Output {
++    @location(0) @blend_src(0) color: vec4<f32>,
++    // How much of what is behind goes away
++    @location(0) @blend_src(1) hidden: vec4<f32>,
++}
++
++@if(STRIPS)
++@fragment
++fn fragment(in: VertexOutput) -> Output {
++    let texture_color = textureSample(sprite_texture, sprite_sampler, in.uv);
++    if enabled(in.flags, LETTER) {
++        var share = vec4(texture_color.a);
++        if enabled(in.flags, WITH_STRIPS) {
++            share = vec4(uncolored(texture_color.rgb), texture_color.a);
++        }
++        let hidden = corrected(share, in.border) * in.color.a;
++        return Output(vec4(in.color.rgb, 1.0) * hidden, hidden);
++    }
++    let color = drawn(in, texture_color);
++    return Output(vec4(color.rgb * color.a, color.a), vec4(color.a));
++}
++
++@if(!STRIPS)
+ @fragment
+ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
+     let texture_color = textureSample(sprite_texture, sprite_sampler, in.uv);
++    if enabled(in.flags, LETTER) {
++        return vec4(in.color.rgb, in.color.a * corrected(vec4(texture_color.a), in.border).a);
++    }
++    return drawn(in, texture_color);
++}
+ 
++fn drawn(in: VertexOutput, texture_color: vec4<f32>) -> vec4<f32> {
+     // Only use the color sampled from the texture if the `TEXTURED` flag is enabled.
+     // This allows us to draw both textured and untextured shapes together in the same batch.
+     let color = select(in.color, in.color * texture_color, enabled(in.flags, TEXTURED));

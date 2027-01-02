@@ -190,13 +190,15 @@ pub const SEVERAL: &str = tr_later!("Settings");
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 220] = [
+const LABELS: [(&str, &str); 222] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", tr_later!("Accent Color")),
     ("appearance-accent", tr_later!("Accent Color")),
     ("appearance-color-scheme", tr_later!("Appearance")),
     ("appearance-text-scale", tr_later!("Text Size")),
     ("appearance-text-smoothing", tr_later!("Text Smoothing")),
+    ("appearance-text-contrast", tr_later!("Text Contrast")),
+    ("appearance-text-sharpness", tr_later!("Text Sharpness")),
     ("appearance-icon-theme", tr_later!("App and File Icons")),
     ("appearance-symbol-theme", tr_later!("Toolbar Icons")),
     ("appearance-app-icon-shape", tr_later!("App Icon Shape")),

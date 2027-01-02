@@ -85,6 +85,7 @@ fn main() {
     let text = |color: Vec4| {
         let places = (0..SIZE.y / 16).flat_map(|y| (0..SIZE.x / 8).map(move |x| (x, y)));
         let glyphs = places.map(|(x, y)| Glyph {
+            contrast: 1.0,
             mask: mask.clone(),
             at: vec2(x as f32 * 8.0, y as f32 * 16.0),
             color,

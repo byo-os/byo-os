@@ -1807,6 +1807,20 @@ msgstr "4 स्लेटी शेड"
 msgid "Black and White"
 msgstr "काला और सफ़ेद"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "ई-इंक के रंग"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "स्याही के रंग"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "रंग {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -2486,6 +2500,11 @@ msgstr "ऐप आइकन की शेडिंग"
 msgid "Sharper on LCDs"
 msgstr "LCD पर ज़्यादा स्पष्ट"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "LCD पर ज़्यादा स्पष्ट (पहले नीला)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "सिर्फ़ बड़ा टेक्स्ट"
@@ -2528,6 +2547,19 @@ msgstr "बिना रंग के अंतर करें"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "स्टेटस लाइट की आकृतियाँ अलग-अलग होती हैं।"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "टेक्स्ट कंट्रास्ट"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "टेक्स्ट की स्पष्टता"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "नमूना"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -3715,6 +3747,11 @@ msgstr "फ़ॉन्ट स्मूद पिक्सेल स्पष्
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "फ़ॉन्ट हल्का मोटा पतला वज़न गामा धुंधला सबपिक्सेल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "ज़्यादा हाई ऐक्सेसिबिलिटी contrast"
 
@@ -4859,8 +4896,8 @@ msgstr "gpu ग्राफ़िक्स प्रोसेसर कार्
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "डिस्प्ले स्क्रीन रंग 16 256 हज़ारों लाखों ग्रेस्केल काला सफ़ेद मोनोक्रोम पैलेट रेट्रो retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "डिस्प्ले स्क्रीन रंग गहराई 16 256 हज़ारों लाखों ग्रेस्केल काला सफ़ेद मोनोक्रोम पैलेट रेट्रो ई-इंक स्याही काग़ज़"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -6695,6 +6732,14 @@ msgid "Text Smoothing"
 msgstr "टेक्स्ट स्मूदिंग"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "टेक्स्ट कंट्रास्ट"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "टेक्स्ट की स्पष्टता"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "ऐप और फ़ाइल आइकन"
 
@@ -7663,6 +7708,10 @@ msgstr "टेक्स्ट पाने की अनुमति है"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "जिस डेटा तक इसकी पहुँच है, उसे यह नेटवर्क पर भेज सकता है।"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "डिस्प्ले स्क्रीन रंग 16 256 हज़ारों लाखों ग्रेस्केल काला सफ़ेद मोनोक्रोम पैलेट रेट्रो retro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "डी-पैड या बाईं स्टिक से कंट्रोल के बीच जाएँ, और दाईं स्टिक से स्क्रोल करें"
 
@@ -7687,9 +7736,6 @@ msgstr "टेक्स्ट पाने की अनुमति है"
 
 #~ msgid "Model"
 #~ msgstr "मॉडल"
-
-#~ msgid "Sample"
-#~ msgstr "नमूना"
 
 #~ msgid "Image"
 #~ msgstr "इमेज"

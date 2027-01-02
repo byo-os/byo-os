@@ -85,7 +85,7 @@ in a list of 1280 x 680, that is 29,000 pixels instead of 870,000 for each step.
 ## E-ink
 
 `<colors>` is `mono`, `gray4`, `gray16` (the usual one), `color` (16 steps of red, green and blue, as with a filter in front of gray e-ink)
-`color6` (black, white, red, yellow, green and blue ink), or `inks:` with those that a panel has, such as `inks:black,white,orange`. An ink is a
+`color6` (black, white, red, yellow, green and blue ink), or `inks:` with those that a panel has, such as `inks:black,white,orange`. People can choose these in Settings > Display, with “E-Ink Colors” under “Limit colors”. An ink is a
 name, `#rrggbb`, or `orange=#c8641e`, where the second one is what it really looks like, if someone has measured that. Everything in between is a pattern of dots, which stay the same as long as
 what is there does.
 
@@ -136,7 +136,8 @@ picture with what has changed in it, see [`SCREENS.md`](SCREENS.md).
 | `inks:…`                  | any up to 16 colors, as for e-ink                                                 |
 | `all`                     | no limit                                                                          |
 
-Those without enough colors for smooth edges (`cga`, `16`, `8`, `64`, `gray4`, `mono` and inks) have the lines, letters and shadows of [e-ink](#e-ink), and nothing is seen through glass.
+Those without enough colors for smooth edges (`cga`, `16`, `8`, `64`, `gray4`, `mono` and inks) have the lines, letters and shadows of [e-ink](#e-ink), and nothing is seen through glass. The dock and menus are solid then, without light on their edges, and have the same
+sharp lines and shadows as windows.
 Text and controls are only black and white with these, unless a theme says [what it is like with few colors](../../assets/themes/THEMES.md#few-colors).
 The others have soft shadows, and bubbles the thin line, too, but only a bit darker than what is there.
 

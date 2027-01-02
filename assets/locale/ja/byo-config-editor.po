@@ -880,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "「system」では、システムのテーマのポインタを使います。"
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "「off」では、文字をピクセル単位で描きます。「subpixel」では、GPUで描画していない場合に液晶の赤、緑、青の帯を使います。「18」などの数値は、文字を滑らかにし始めるサイズ（ピクセル）です。"
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "「off」では、文字をピクセル単位で描きます。「subpixel」では、液晶の赤、緑、青の帯を使います。「subpixel-bgr」では、青の帯が先頭にある液晶の帯を使います。「18」などの数値は、文字を滑らかにし始めるサイズ（ピクセル）です。"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "滑らかな文字の縁の濃さです（0～2）。"
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "液晶の帯を使う文字のくっきり度です（0～1）。大きくするほど、縁の色が目立ちます。"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2870,6 +2878,9 @@ msgstr "「{text}」は数値ではありません"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count}個のキー"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "「off」では、文字をピクセル単位で描きます。「subpixel」では、GPUで描画していない場合に液晶の赤、緑、青の帯を使います。「18」などの数値は、文字を滑らかにし始めるサイズ（ピクセル）です。"
 
 #~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
 #~ msgstr "すべての項目を順に移動するか、中に入るまでグループ単位で移動するか。"

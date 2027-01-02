@@ -75,6 +75,10 @@ msgid "The color of the pointer, as #rrggbb. If empty, it’s black."
 msgstr "The colour of the pointer, as #rrggbb. If empty, it’s black."
 
 #: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its coloured edges are easier to see."
+
+#: apps/config-editor/src/known.rs
 msgid "The accent color of the theme, such as “lake”. If empty, its first one."
 msgstr "The accent colour of the theme, such as “lake”. If empty, its first one."
 

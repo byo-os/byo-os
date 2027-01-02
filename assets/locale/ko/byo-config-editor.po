@@ -880,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "‘system’이면 시스템 테마의 포인터가 사용됩니다."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "‘off’이면 글자가 온전한 픽셀 단위로 그려집니다. ‘subpixel’이면 GPU로 그리지 않는 경우 LCD의 빨간색, 초록색 및 파란색 띠를 사용합니다. ‘18’과 같은 숫자는 글자를 매끄럽게 표시하기 시작하는 크기(픽셀)입니다."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "‘off’이면 글자가 온전한 픽셀 단위로 그려집니다. ‘subpixel’이면 LCD의 빨간색, 초록색 및 파란색 띠를 사용하고, ‘subpixel-bgr’이면 파란색 띠가 먼저 오는 LCD의 띠를 사용합니다. ‘18’과 같은 숫자는 글자를 매끄럽게 표시하기 시작하는 크기(픽셀)입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "매끄러운 텍스트의 가장자리가 얼마나 진한지 나타내며, 0에서 2까지입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "LCD의 띠를 사용하는 텍스트가 얼마나 선명한지 나타내며, 0에서 1까지입니다. 값이 클수록 가장자리의 색이 더 잘 보입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2870,6 +2878,9 @@ msgstr "‘{text}’ 값은 숫자가 아닙니다"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "키 {count}개"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "‘off’이면 글자가 온전한 픽셀 단위로 그려집니다. ‘subpixel’이면 GPU로 그리지 않는 경우 LCD의 빨간색, 초록색 및 파란색 띠를 사용합니다. ‘18’과 같은 숫자는 글자를 매끄럽게 표시하기 시작하는 크기(픽셀)입니다."
 
 #~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
 #~ msgstr "모든 항목을 차례로 이동할지, 들어가기 전까지 그룹 단위로 이동할지 지정합니다."

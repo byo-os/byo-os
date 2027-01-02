@@ -880,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Với “system”, con trỏ của chủ đề hệ thống được sử dụng."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Với “off”, chữ được tạo từ các điểm ảnh nguyên. Với “subpixel”, chữ dùng các dải đỏ, lục và lam của màn hình LCD, nếu không có gì được vẽ bằng GPU. Một số, chẳng hạn “18”, là kích cỡ tính bằng điểm ảnh mà từ đó chữ được làm mịn."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Với “off”, chữ được tạo từ các điểm ảnh nguyên. Với “subpixel”, chữ dùng các dải đỏ, lục và lam của màn hình LCD, còn với “subpixel-bgr”, chữ dùng các dải của màn hình có dải lam ở đầu tiên. Một số, chẳng hạn “18”, là kích cỡ tính bằng điểm ảnh mà từ đó chữ được làm mịn."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Độ đậm của viền chữ được làm mịn, từ 0 đến 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Độ sắc nét của chữ dùng các dải của màn hình LCD, từ 0 đến 1. Giá trị càng cao, viền màu của chữ càng dễ thấy."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2870,6 +2878,9 @@ msgstr "“{text}” không phải là số"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} khóa"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Với “off”, chữ được tạo từ các điểm ảnh nguyên. Với “subpixel”, chữ dùng các dải đỏ, lục và lam của màn hình LCD, nếu không có gì được vẽ bằng GPU. Một số, chẳng hạn “18”, là kích cỡ tính bằng điểm ảnh mà từ đó chữ được làm mịn."
 
 #~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
 #~ msgstr "Di chuyển qua mọi mục, hay ở lại trong một nhóm cho đến khi bạn vào nhóm đó."

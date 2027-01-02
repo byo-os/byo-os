@@ -17,6 +17,8 @@ pub struct GlyphCacheKey {
     pub glyph_id: u16,
     /// BYO/OS: it lies on its side, as its line is vertical
     pub is_turned: bool,
+    /// BYO/OS: how many parts of a pixel after one it begins, see `smooth`
+    pub place: u8,
 }
 
 /// Rasterized glyphs are cached, stored in, and retrieved from, a `FontAtlas`.
@@ -148,6 +150,7 @@ pub fn add_glyph_to_atlas(
     let key = GlyphCacheKey {
         glyph_id,
         is_turned,
+        place: 0,
     };
     let texture = get_outlined_glyph_texture(scaler, glyph_id, font_smoothing, is_turned)?;
     add_texture_to_atlas(font_atlases, textures, texture, font_smoothing, key)
@@ -262,12 +265,14 @@ pub fn get_outlined_glyph_texture(
         swash::scale::image::Content::Mask => {
             let mut rgba = vec![0u8; px * 4];
             match font_smoothing {
-                FontSmoothing::AntiAliased => {
+                FontSmoothing::AntiAliased | FontSmoothing::Strips => {
                     for i in 0..px {
                         let a = image.data[i];
-                        rgba[i * 4 + 0] = 255; // R
-                        rgba[i * 4 + 1] = 255; // G
-                        rgba[i * 4 + 2] = 255; // B
+                        // BYO/OS: here, all strips are the same.
+                        let light = if font_smoothing == FontSmoothing::Strips { a } else { 255 };
+                        rgba[i * 4 + 0] = light; // R
+                        rgba[i * 4 + 1] = light; // G
+                        rgba[i * 4 + 2] = light; // B
                         rgba[i * 4 + 3] = a; // A from swash
                     }
                 }
@@ -318,6 +323,7 @@ pub fn get_glyph_atlas_info(
                 rect: atlas.texture_atlas.textures[location.glyph_index].as_rect(),
                 texture: atlas.texture.id(),
                 is_alpha_mask: location.is_alpha_mask,
+                has_strips: false,
             })
     })
 }

@@ -888,8 +888,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "При значении «system» используются указатели из темы системы."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "При значении «off» буквы состоят из целых пикселей. При «subpixel» используются красные, зеленые и синие полоски ЖК-экрана, если ничего не рисуется графическим процессором. Число, например «18», — это размер в пикселях, начиная с которого буквы сглаживаются."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "При значении «off» буквы состоят из целых пикселей. При «subpixel» используются красные, зеленые и синие полоски ЖК-экрана, а при «subpixel-bgr» — полоски экрана, у которого первая полоска синяя. Число, например «18», — это размер в пикселях, начиная с которого буквы сглаживаются."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Насколько сильны края сглаженного текста: от 0 до 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Насколько четок текст, использующий полоски ЖК-экрана: от 0 до 1. Чем больше значение, тем заметнее цветные края."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2882,6 +2890,9 @@ msgid_plural "{count} keys"
 msgstr[0] "{count} ключ"
 msgstr[1] "{count} ключа"
 msgstr[2] "{count} ключей"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "При значении «off» буквы состоят из целых пикселей. При «subpixel» используются красные, зеленые и синие полоски ЖК-экрана, если ничего не рисуется графическим процессором. Число, например «18», — это размер в пикселях, начиная с которого буквы сглаживаются."
 
 #~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
 #~ msgstr "Проходит ли перемещение через все объекты или остается в группе, пока вы в нее не войдете."

@@ -1101,6 +1101,11 @@ impl App {
         if display::event(kind, id, props, &self.display.props, out) {
             return true;
         }
+        let colors = self.settings.get("display-colors").to_owned();
+        if let Some(colors) = display::changed_inks(kind, id, props, &colors) {
+            self.settings.set("display-colors", &colors, out);
+            return true;
+        }
         if let Some(size) = display::chosen(kind, id, props, &self.display.props) {
             self.settings.set("display-scale", &size, out);
             self.screens.forget_size(&mut self.settings, out);

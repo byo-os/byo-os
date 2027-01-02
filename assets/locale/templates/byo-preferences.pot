@@ -1805,6 +1805,20 @@ msgstr ""
 msgid "Black and White"
 msgstr ""
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr ""
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr ""
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -2484,6 +2498,11 @@ msgstr ""
 msgid "Sharper on LCDs"
 msgstr ""
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr ""
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr ""
@@ -2525,6 +2544,19 @@ msgstr ""
 
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
 msgstr ""
 
 #: apps/preferences/src/main.rs
@@ -3713,6 +3745,11 @@ msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr ""
 
@@ -4857,7 +4894,7 @@ msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
 msgstr ""
 
 #: apps/preferences/src/pages.rs
@@ -6690,6 +6727,14 @@ msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "Text Smoothing"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
 msgstr ""
 
 #: apps/preferences/src/undo.rs

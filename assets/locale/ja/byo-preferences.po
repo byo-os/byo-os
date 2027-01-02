@@ -1805,6 +1805,20 @@ msgstr "グレー4階調"
 msgid "Black and White"
 msgstr "白黒"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "電子ペーパーの色"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "インクの色"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "カラー{number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -2482,6 +2496,11 @@ msgstr "アプリアイコンの陰影"
 msgid "Sharper on LCDs"
 msgstr "液晶でよりくっきり"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "液晶でよりくっきり（青が先）"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "大きい文字のみ"
@@ -2524,6 +2543,19 @@ msgstr "カラー以外で区別"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "ステータスランプの形がそれぞれ異なります。"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "文字のコントラスト"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "文字のくっきり度"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "サンプル"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -3708,6 +3740,11 @@ msgstr "フォント アンチエイリアス スムージング 滑らか ピ�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "フォント 薄い 太い 細い 太さ ガンマ ぼやけ サブピクセル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "高 見やすく アクセシビリティ"
 
@@ -4852,8 +4889,8 @@ msgstr "gpu グラフィックス プロセッサ グラボ ソフトウェア �
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "ディスプレイ 画面 色深度 色数 16 256 数万色 グレースケール 白黒 モノクロ パレット レトロ"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "ディスプレイ 画面 色深度 16 256 数千 数百万 グレースケール 白黒 モノクロ パレット レトロ 電子ペーパー インク 紙"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -6682,6 +6719,14 @@ msgid "Text Smoothing"
 msgstr "文字のスムージング"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "文字のコントラスト"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "文字のくっきり度"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "アプリとファイルのアイコン"
 
@@ -7650,6 +7695,10 @@ msgstr "テキストの送信を許可済み"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "アクセスできるデータをネットワーク経由で送信できます。"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "ディスプレイ 画面 色深度 色数 16 256 数万色 グレースケール 白黒 モノクロ パレット レトロ"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "方向パッドまたは左スティックでコントロール間を移動し、右スティックでスクロールします"
 
@@ -7674,9 +7723,6 @@ msgstr "テキストの送信を許可済み"
 
 #~ msgid "Model"
 #~ msgstr "モデル"
-
-#~ msgid "Sample"
-#~ msgstr "サンプル"
 
 #~ msgid "Image"
 #~ msgstr "画像"
