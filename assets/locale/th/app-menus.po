@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "New Private Window"
+msgstr "หน้าต่างส่วนตัวใหม่"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Open File…"
+msgstr "เปิดไฟล์…"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Save Page As…"
+msgstr "บันทึกหน้าเป็น…"
+
+#. In the menu “View” of chromium
+#. In the menu “View” of firefox
+#. In the menu “View” of org.gnome.Epiphany
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.TextEditor
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Homepage"
+msgstr "หน้าแรก"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Open Location…"
+msgstr "เปิดตำแหน่ง…"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Reopen Closed Tab"
+msgstr "เปิดแท็บที่ปิดอีกครั้ง"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show History"
+msgstr "แสดงประวัติ"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Downloads"
+msgstr "แสดงดาวน์โหลด"
+
+#. In the menu bar of chromium
+#. In the menu bar of firefox
+#. In the menu bar of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Bookmarks"
+msgstr "ที่คั่นหน้า"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Add Bookmark…"
+msgstr "เพิ่มที่คั่นหน้า…"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show All Bookmarks"
+msgstr "แสดงที่คั่นหน้าทั้งหมด"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Developer Tools"
+msgstr "เครื่องมือสำหรับนักพัฒนา"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Page Source"
+msgstr "แสดงซอร์สของหน้า"
+
+#. In the menu of the app of org.gnome.Calculator
+#. In the menu of the app of org.gnome.Epiphany
+#. In the menu of the app of org.gnome.Evince
+#. In the menu of the app of org.gnome.Nautilus
+#. In the menu of the app of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.Calculator.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Keyboard Shortcuts"
+msgstr "ปุ่มลัด"
+
+#. In the menu bar of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Mode"
+msgstr "โหมด"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Basic"
+msgstr "พื้นฐาน"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Financial"
+msgstr "การเงิน"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Programming"
+msgstr "โปรแกรมเมอร์"
+
+#. In the menu “File” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Open a Copy"
+msgstr "เปิดสำเนา"
+
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Sidebar"
+msgstr "แถบด้านข้าง"
+
+#. In the menu “View” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Present"
+msgstr "นำเสนอ"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Previous Page"
+msgstr "หน้าก่อนหน้า"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Next Page"
+msgstr "หน้าถัดไป"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "First Page"
+msgstr "หน้าแรก"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Last Page"
+msgstr "หน้าสุดท้าย"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Go to Page…"
+msgstr "ไปที่หน้า…"
+
+#. In the menu “File” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Properties"
+msgstr "คุณสมบัติ"
+
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Show Hidden Files"
+msgstr "แสดงไฟล์ที่ซ่อนอยู่"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Enclosing Folder"
+msgstr "โฟลเดอร์ที่บรรจุ"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Home"
+msgstr "บ้าน"
+
+#. In the menu “Edit” of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Go to Line…"
+msgstr "ไปที่บรรทัด…"

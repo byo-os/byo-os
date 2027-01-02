@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "ขั้นตอนก่อนหน้า"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "ตำแหน่งปัจจุบัน"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "อัตโนมัติ"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "แผนที่"
 
@@ -279,11 +279,11 @@ msgstr "เซิร์ฟเวอร์ส่งคำตอบที่ไม
 msgid "Your places can’t be saved"
 msgstr "บันทึกสถานที่ของคุณไม่ได้"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "จากนั้น {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "กำลังหาตำแหน่งที่ตั้งของคุณ…"
 

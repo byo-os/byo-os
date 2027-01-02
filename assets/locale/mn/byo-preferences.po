@@ -2116,7 +2116,6 @@ msgstr "Хадгалах байршил"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Түр санах ой"
 
@@ -2214,7 +2213,6 @@ msgid "Lock before sleep"
 msgstr "Нойрсохын өмнө түгжих"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Нууц үг"
 
@@ -2620,7 +2618,6 @@ msgid "recordings videos screen capture"
 msgstr "бичлэг видео дэлгэцийн бичлэг дэлгэцийн зураг recordings videos screen capture"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Бичих хэрэгсэл"
@@ -4240,129 +4237,6 @@ msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "{count} хоногийн өмнө ашигласан"
 msgstr[1] "{count} хоногийн өмнө ашигласан"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "Дэлгэцийн бичлэг"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "Бусад аппыг удирдах"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "Код скан хийх"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "Харилцагчид"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "Шуудан"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "Мессеж"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "Сануулга"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "Календарь"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "Бүх аппад үйлчлэх гарын товчлол"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "Ойролцоох сүлжээ, төхөөрөмж"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "Виджет харагдаж байх үе"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "Бүх файл"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "Интернэт ба дотоод сүлжээ"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Энэ нь бусад аппыг оролцуулаад дэлгэц дээрх бүх зүйлийг харах боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Энэ нь таны өмнөөс бусад аппад бичиж, товших боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Энэ нь QR код уншихын тулд камерыг асаах боломжтой. Кодын текстийг авах боловч зураг авахгүй."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Энэ нь хаягийн дэвтэр дэх бүх хүний мэдээллийг уншиж, өөрчлөх боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Энэ нь бүх имэйлийг уншиж, таны нэрээр имэйл илгээх боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Энэ нь бүх мессежийг уншиж, таны нэрээр мессеж илгээх боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "Энэ нь бүх сануулгыг уншиж, өөрчлөх боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "Энэ нь бүх арга хэмжээг уншиж, өөрчлөх боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Энэ нь Тохиргоо хэсэгт сонгосон үйлчилгээ үзүүлэгчээр текстийг найруулуулах, орчуулуулах, хураангуйлуулах боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Энэ нь түгжээ нь тайлагдсан үед бүх нууц үгийг унших боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Энэ нь бусад аппыг ашиглаж байх үед мэдэгдэл харуулах боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Энэ нь бусад аппыг ашиглаж байх үед тодорхой товчлуурт хариу үйлдэл үзүүлэх боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Энэ нь таны хуулсан зүйлийг буулгаагүй байсан ч унших боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Энэ нь тэдгээрийн нэрийг харах боломжтой бөгөөд үүгээр таны байршлыг мэдэж болно."
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "Виджетүүд нь харагдмагц шинэчлэгдэж болно. Тэдгээрийг хэзээ харахыг апп мэдэх болно."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Энэ нь таны үндсэн хавтас болон бусад диск дээрх бүх зүйлийг уншиж, өөрчлөх боломжтой."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Энэ нь хандах боломжтой аливаа өгөгдлийг сүлжээгээр илгээх боломжтой."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6662,6 +6536,96 @@ msgstr "Текст хүлээн авахыг зөвшөөрсөн"
 
 #~ msgid "This provider lists no models to choose from"
 #~ msgstr "Энэ үйлчилгээ үзүүлэгч сонгох моделийн жагсаалт өгдөггүй"
+
+#~ msgid "Screen recording"
+#~ msgstr "Дэлгэцийн бичлэг"
+
+#~ msgid "Control other apps"
+#~ msgstr "Бусад аппыг удирдах"
+
+#~ msgid "Scanning codes"
+#~ msgstr "Код скан хийх"
+
+#~ msgid "Contacts"
+#~ msgstr "Харилцагчид"
+
+#~ msgid "Mail"
+#~ msgstr "Шуудан"
+
+#~ msgid "Messages"
+#~ msgstr "Мессеж"
+
+#~ msgid "Reminders"
+#~ msgstr "Сануулга"
+
+#~ msgid "Calendars"
+#~ msgstr "Календарь"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "Бүх аппад үйлчлэх гарын товчлол"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "Ойролцоох сүлжээ, төхөөрөмж"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "Виджет харагдаж байх үе"
+
+#~ msgid "All files"
+#~ msgstr "Бүх файл"
+
+#~ msgid "Internet and local network"
+#~ msgstr "Интернэт ба дотоод сүлжээ"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Энэ нь бусад аппыг оролцуулаад дэлгэц дээрх бүх зүйлийг харах боломжтой."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Энэ нь таны өмнөөс бусад аппад бичиж, товших боломжтой."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Энэ нь QR код уншихын тулд камерыг асаах боломжтой. Кодын текстийг авах боловч зураг авахгүй."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Энэ нь хаягийн дэвтэр дэх бүх хүний мэдээллийг уншиж, өөрчлөх боломжтой."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Энэ нь бүх имэйлийг уншиж, таны нэрээр имэйл илгээх боломжтой."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Энэ нь бүх мессежийг уншиж, таны нэрээр мессеж илгээх боломжтой."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Энэ нь бүх сануулгыг уншиж, өөрчлөх боломжтой."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Энэ нь бүх арга хэмжээг уншиж, өөрчлөх боломжтой."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Энэ нь Тохиргоо хэсэгт сонгосон үйлчилгээ үзүүлэгчээр текстийг найруулуулах, орчуулуулах, хураангуйлуулах боломжтой."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Энэ нь түгжээ нь тайлагдсан үед бүх нууц үгийг унших боломжтой."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Энэ нь бусад аппыг ашиглаж байх үед мэдэгдэл харуулах боломжтой."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Энэ нь бусад аппыг ашиглаж байх үед тодорхой товчлуурт хариу үйлдэл үзүүлэх боломжтой."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Энэ нь таны хуулсан зүйлийг буулгаагүй байсан ч унших боломжтой."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Энэ нь тэдгээрийн нэрийг харах боломжтой бөгөөд үүгээр таны байршлыг мэдэж болно."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "Виджетүүд нь харагдмагц шинэчлэгдэж болно. Тэдгээрийг хэзээ харахыг апп мэдэх болно."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Энэ нь таны үндсэн хавтас болон бусад диск дээрх бүх зүйлийг уншиж, өөрчлөх боломжтой."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Энэ нь хандах боломжтой аливаа өгөгдлийг сүлжээгээр илгээх боломжтой."
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Чиглэлийн товч эсвэл зүүн стикээр удирдлагуудын хооронд шилжиж, баруун стикээр гүйлгэнэ"

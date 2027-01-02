@@ -6,51 +6,51 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "เซิร์ฟเวอร์เปลี่ยนไปแล้ว ลองอีกครั้ง"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "ติดต่อเซิร์ฟเวอร์ไม่ได้"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "เซิร์ฟเวอร์ส่งคำตอบที่ไม่ถูกต้อง"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "เซิร์ฟเวอร์ปฏิเสธคำขอ"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "เซิร์ฟเวอร์ไม่ว่าง ลองอีกครั้งภายหลัง"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "เซิร์ฟเวอร์แจ้งข้อผิดพลาด"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "พิกัดไม่ถูกต้อง"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "ไม่มีสถานที่"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The place doesn’t exist."
 msgstr "ไม่มีสถานที่นี้"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "ไม่มีอะไรให้เลิกทำ"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "ไม่มีชื่อ"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "ไม่มีข้อความค้นหา"
 

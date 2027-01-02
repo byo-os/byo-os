@@ -289,11 +289,13 @@ pub fn build(all: &Workspace, platform: &Platform, app: &App, options: &Options)
     if let Some(to) = &platform.icon {
         icon::write(root, app, &place.bundle.join(to))?;
     }
+    let uses: Vec<String> = all.common.uses(app, &services).cloned().collect();
     let start = bundle::finish(&Made {
         root,
         platform,
         place: &place,
         app,
+        uses: &uses,
         look,
         words: &words,
         is_windows,

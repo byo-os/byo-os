@@ -500,7 +500,6 @@ impl Part {
         &self.id
     }
 
-    /// Put it into another one.
     /// What something is waiting for, or how that went: [`Page::busy`] or [`Page::text`].
     pub fn note(id: impl Into<String>, content: &str, class: &str, is_busy: bool) -> Self {
         match is_busy {
@@ -509,6 +508,7 @@ impl Part {
         }
     }
 
+    /// Put it into another one.
     pub fn draw(self, page: &mut Page) {
         page.commands.extend(self.commands);
         page.made.extend(self.made);

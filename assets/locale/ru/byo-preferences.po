@@ -2121,7 +2121,6 @@ msgstr "Сохранять в"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Буфер обмена"
 
@@ -2220,7 +2219,6 @@ msgid "Lock before sleep"
 msgstr "Блокировать перед режимом сна"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Пароли"
 
@@ -2627,7 +2625,6 @@ msgid "recordings videos screen capture"
 msgstr "скриншоты записи видео захват экрана"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Инструменты для текста"
@@ -4250,129 +4247,6 @@ msgid_plural "Used {count} days ago"
 msgstr[0] "Использовалось {count} день назад"
 msgstr[1] "Использовалось {count} дня назад"
 msgstr[2] "Использовалось {count} дней назад"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "Запись экрана"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "Управление другими приложениями"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "Сканирование кодов"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "Контакты"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "Почта"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "Сообщения"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "Напоминания"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "Календари"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "Глобальные сочетания клавиш"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "Сети и устройства поблизости"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "Когда видны виджеты"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "Все файлы"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "Интернет и локальная сеть"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Оно сможет видеть все на экране, включая другие приложения."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Оно сможет вводить текст и нажимать кнопки в других приложениях от вашего имени."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Оно сможет включать камеру для чтения QR-кодов. Приложение получит текст кодов, но не изображения."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Оно сможет читать и изменять все контакты в ваших адресных книгах."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Оно сможет читать всю вашу почту и отправлять письма от вашего имени."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Оно сможет читать все ваши сообщения и отправлять сообщения от вашего имени."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "Оно сможет читать и изменять все ваши напоминания."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "Оно сможет читать и изменять все ваши события."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Оно сможет переписывать, переводить и сокращать текст с помощью поставщика, выбранного в настройках."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Оно сможет читать все ваши пароли, пока они разблокированы."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Оно сможет показывать уведомления, пока вы работаете в других приложениях."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Оно сможет реагировать на некоторые клавиши, пока вы работаете в других приложениях."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Оно сможет читать скопированное, даже если вы это не вставляете."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Оно сможет видеть их имена, по которым можно определить вашу геопозицию."
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "Виджеты могут обновляться, как только вы их видите. Приложение узнает, когда вы на них смотрите."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Оно сможет читать и изменять все в вашей домашней папке и на других дисках."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Оно сможет отправлять по сети любые доступные ему данные."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6675,6 +6549,96 @@ msgstr "Разрешено получать текст"
 
 #~ msgid "This provider lists no models to choose from"
 #~ msgstr "Этот поставщик не предоставляет список моделей для выбора"
+
+#~ msgid "Screen recording"
+#~ msgstr "Запись экрана"
+
+#~ msgid "Control other apps"
+#~ msgstr "Управление другими приложениями"
+
+#~ msgid "Scanning codes"
+#~ msgstr "Сканирование кодов"
+
+#~ msgid "Contacts"
+#~ msgstr "Контакты"
+
+#~ msgid "Mail"
+#~ msgstr "Почта"
+
+#~ msgid "Messages"
+#~ msgstr "Сообщения"
+
+#~ msgid "Reminders"
+#~ msgstr "Напоминания"
+
+#~ msgid "Calendars"
+#~ msgstr "Календари"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "Глобальные сочетания клавиш"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "Сети и устройства поблизости"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "Когда видны виджеты"
+
+#~ msgid "All files"
+#~ msgstr "Все файлы"
+
+#~ msgid "Internet and local network"
+#~ msgstr "Интернет и локальная сеть"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Оно сможет видеть все на экране, включая другие приложения."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Оно сможет вводить текст и нажимать кнопки в других приложениях от вашего имени."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Оно сможет включать камеру для чтения QR-кодов. Приложение получит текст кодов, но не изображения."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Оно сможет читать и изменять все контакты в ваших адресных книгах."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Оно сможет читать всю вашу почту и отправлять письма от вашего имени."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Оно сможет читать все ваши сообщения и отправлять сообщения от вашего имени."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Оно сможет читать и изменять все ваши напоминания."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Оно сможет читать и изменять все ваши события."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Оно сможет переписывать, переводить и сокращать текст с помощью поставщика, выбранного в настройках."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Оно сможет читать все ваши пароли, пока они разблокированы."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Оно сможет показывать уведомления, пока вы работаете в других приложениях."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Оно сможет реагировать на некоторые клавиши, пока вы работаете в других приложениях."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Оно сможет читать скопированное, даже если вы это не вставляете."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Оно сможет видеть их имена, по которым можно определить вашу геопозицию."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "Виджеты могут обновляться, как только вы их видите. Приложение узнает, когда вы на них смотрите."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Оно сможет читать и изменять все в вашей домашней папке и на других дисках."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Оно сможет отправлять по сети любые доступные ему данные."
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Переход между элементами крестовиной или левым стиком, прокрутка правым стиком"

@@ -63,3 +63,6 @@ from any program that the orchestrator has started.
 
 [`menus/`](menus) has those that come with BYO/OS, for some apps of GNOME and for browsers. They
 are in `/usr/share/byo-os/menus`. One in `~/.config` counts more.
+
+Their labels are in English, and are translated when they are shown, see `app-menus` in [`STRINGS.md`](../../libs/strings/STRINGS.md). Those in
+`~/.config` are shown as someone has written them.

@@ -45,7 +45,7 @@ msgstr "העברת הסימול למטה"
 
 #. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Stocks"
 msgstr "מניות"
 
@@ -205,62 +205,62 @@ msgstr "שנה"
 msgid "5Y"
 msgstr "5 ש׳"
 
-#. Shares and funds that someone follows
-#: apps/stocks/src/lists.rs
-msgid "Watchlist"
-msgstr "רשימת מעקב"
-
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 #: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "מותר"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "לא ניתן היה להשלים את הפעולה"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Your changes couldn’t be saved to the disk."
 msgstr "לא ניתן היה לשמור בדיסק את השינויים שלכם."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Next attempt at {time}."
 msgstr "הניסיון הבא ב-{time}."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Prices are up to date."
 msgstr "המחירים מעודכנים."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "אין תוצאות עבור ״{text}״"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Enter the letters and digits of the key you received."
 msgstr "הזינו את האותיות והספרות של המפתח שקיבלתם."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Nothing was sent."
 msgstr "דבר לא נשלח."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Delete “{name}”?"
 msgstr "למחוק את ״{name}״?"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "This list has {count} symbol."
 msgid_plural "This list has {count} symbols."
 msgstr[0] "ברשימה הזו יש סימול אחד."
 msgstr[1] "ברשימה הזו יש שני סימולים."
 msgstr[2] "ברשימה הזו יש {count} סימולים."
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "New list"
 msgstr "רשימה חדשה"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Rename list"
 msgstr "שינוי שם הרשימה"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "רשימת מעקב"
 
 #: apps/stocks/src/settings.rs
 #: apps/stocks/src/sources/ecb.rs

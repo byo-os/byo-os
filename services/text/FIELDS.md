@@ -107,6 +107,8 @@ is being typed, such as to look for people. `Ana Silva <ana@example.com>` become
 Backspace at the start selects the last one, and another one removes it. The arrows go through them, with Shift to select several, which can be copied and cut. A double
 click makes one text again. The same value is never there twice.
 
+The right button, or a finger that is held on one, opens the menu to cut, copy or deselect those that are selected.
+
 ## How it works
 
 - [`amount.rs`](src/amount.rs) is for numbers, [`form.rs`](src/form.rs) for these and masks, and [`choices.rs`](src/choices.rs) for lists and tokens.

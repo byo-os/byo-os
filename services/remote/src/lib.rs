@@ -1,5 +1,6 @@
 //! Apps and files of other computers, over SSH. See `REMOTE.md`.
 
+pub mod catalogs;
 pub mod connection;
 pub mod door;
 pub mod entries;

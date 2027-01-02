@@ -6,51 +6,51 @@ msgstr ""
 "Language: it\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "Il server è cambiato. Riprova."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "Impossibile raggiungere il server."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "Il server ha inviato una risposta non valida."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "Il server ha rifiutato la richiesta."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "Il server è occupato. Riprova più tardi."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "Il server ha segnalato un errore."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "Le coordinate non sono valide."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "Non ci sono luoghi."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The place doesn’t exist."
 msgstr "Il luogo non esiste."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "Non c’è nulla da annullare."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "Manca il nome."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "Manca il testo da cercare."
 

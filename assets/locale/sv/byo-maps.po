@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Föregående steg"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Nuvarande plats"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Automatiskt"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Kartor"
 
@@ -279,11 +279,11 @@ msgstr "Servern skickade ett ogiltigt svar"
 msgid "Your places can’t be saved"
 msgstr "Dina platser kan inte sparas"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Sedan {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Hittar din plats …"
 

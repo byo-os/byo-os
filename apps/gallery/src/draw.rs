@@ -208,6 +208,7 @@ fn stage(app: &App) -> Part {
                 page.scroll("scroll", "w-full flex-1 min-h-0", inside, |page| {
                     match place {
                         Place::Controls => controls(&values, page),
+                        Place::Numbers => numbers(&values, page),
                         Place::Buttons => buttons(page),
                         Place::Fields => {
                             fields(&values, page);
@@ -235,6 +236,9 @@ fn is_on(values: &Values, id: &str, usual: bool) -> bool {
     values.get(id).map_or(usual, |value| value == "true")
 }
 
+/// Several things in one row of a form
+const IN_ROW: &str = "flex-row flex-wrap items-center gap-4";
+
 /// A `checkbox` or `switch`
 fn toggle(kind: &str, id: &str, label: &str, is_checked: bool, more: &[Prop], page: &mut Page) {
     let mut props = vec![val("label", label)];
@@ -244,10 +248,9 @@ fn toggle(kind: &str, id: &str, label: &str, is_checked: bool, more: &[Prop], pa
 }
 
 fn controls(values: &Values, page: &mut Page) {
-    let in_row = "flex-row flex-wrap items-center gap-4";
     form::card("toggles", tr!("On or off"), page, |page| {
         form::row("checks", tr!("Checkboxes"), "", page, |page| {
-            page.view("check-row", in_row, |page| {
+            page.view("check-row", IN_ROW, |page| {
                 let is_first = is_on(values, "check-1", true);
                 toggle("checkbox", "check-1", tr!("On"), is_first, &[], page);
                 let is_second = is_on(values, "check-2", false);
@@ -302,6 +305,42 @@ fn controls(values: &Values, page: &mut Page) {
             page.put("select", "fruit-none", &props);
         });
     });
+    // Translators: What only shows something, or leads somewhere else
+    form::card("signs", tr!("Lights, links and help"), page, |page| {
+        form::row("about-lights", tr!("Status lights"), "", page, |page| {
+            page.view("lights", IN_ROW, |page| {
+                for (state, label) in [
+                    ("good", tr!("Connected")),
+                    ("warning", tr!("Slow")),
+                    ("bad", tr!("Failed")),
+                    ("info", tr!("New")),
+                    ("off", tr!("Off")),
+                ] {
+                    let props = [val("state", state), val("label", label)];
+                    page.put("status-light", &format!("light-{state}"), &props);
+                }
+            });
+        });
+        form::row("about-links", tr!("Links"), "", page, |page| {
+            page.view("links", IN_ROW, |page| {
+                let url = val("url", "https://example.org");
+                let link = [val("label", tr!("Website")), url.clone()];
+                page.put("hyperlink", "link-1", &link);
+                // Translators: A link that someone has followed before
+                let visited = [val("label", tr!("Visited")), url, flag("visited")];
+                page.put("hyperlink", "link-2", &visited);
+                // Translators: A word that is explained when one presses it
+                let term = [val("label", tr!("Term")), val("variant", "term")];
+                page.put("hyperlink", "link-3", &term);
+            });
+        });
+        form::row("about-help", tr!("Help button"), "", page, |page| {
+            page.put("help-button", "help", &[]);
+        });
+    });
+}
+
+fn numbers(values: &Values, page: &mut Page) {
     form::card("numbers", tr!("Numbers"), page, |page| {
         form::row("about-slider", tr!("Slider"), "", page, |page| {
             let class = val("class", "w-48");
@@ -333,7 +372,7 @@ fn controls(values: &Values, page: &mut Page) {
         );
         // Translators: A wheel that turns while something goes on
         form::row("about-spinner", tr!("Spinner"), "", page, |page| {
-            page.view("spinners", in_row, |page| {
+            page.view("spinners", IN_ROW, |page| {
                 for size in ["sm", "md", "lg"] {
                     page.put("spinner", &format!("spinner-{size}"), &[val("size", size)]);
                 }
@@ -341,7 +380,7 @@ fn controls(values: &Values, page: &mut Page) {
         });
         // Translators: A round control that one turns, as on a stereo
         form::row("about-dial", tr!("Dials"), "", page, |page| {
-            page.view("dials", in_row, |page| {
+            page.view("dials", IN_ROW, |page| {
                 let volume = value(values, "dial-volume", "40");
                 // Translators: How loud something is
                 let label = val("label", tr!("Volume"));
@@ -357,39 +396,6 @@ fn controls(values: &Values, page: &mut Page) {
                 ];
                 page.put("dial", "dial-balance", &props);
             });
-        });
-    });
-    // Translators: What only shows something, or leads somewhere else
-    form::card("signs", tr!("Lights, links and help"), page, |page| {
-        form::row("about-lights", tr!("Status lights"), "", page, |page| {
-            page.view("lights", in_row, |page| {
-                for (state, label) in [
-                    ("good", tr!("Connected")),
-                    ("warning", tr!("Slow")),
-                    ("bad", tr!("Failed")),
-                    ("info", tr!("New")),
-                    ("off", tr!("Off")),
-                ] {
-                    let props = [val("state", state), val("label", label)];
-                    page.put("status-light", &format!("light-{state}"), &props);
-                }
-            });
-        });
-        form::row("about-links", tr!("Links"), "", page, |page| {
-            page.view("links", in_row, |page| {
-                let url = val("url", "https://example.org");
-                let link = [val("label", tr!("Website")), url.clone()];
-                page.put("hyperlink", "link-1", &link);
-                // Translators: A link that someone has followed before
-                let visited = [val("label", tr!("Visited")), url, flag("visited")];
-                page.put("hyperlink", "link-2", &visited);
-                // Translators: A word that is explained when one presses it
-                let term = [val("label", tr!("Term")), val("variant", "term")];
-                page.put("hyperlink", "link-3", &term);
-            });
-        });
-        form::row("about-help", tr!("Help button"), "", page, |page| {
-            page.put("help-button", "help", &[]);
         });
     });
 }

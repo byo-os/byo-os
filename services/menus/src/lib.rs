@@ -175,7 +175,7 @@ impl Making<'_> {
     }
 
     /// Those that someone has written
-    fn defined(&mut self, page: &mut Page, prefix: &str, items: &[Item]) {
+    fn defined(&mut self, page: &mut Page, prefix: &str, bar: &define::Bar, items: &[Item]) {
         for (i, item) in items.iter().enumerate() {
             let id = format!("{prefix}-{i}");
             if item.separator {
@@ -183,10 +183,10 @@ impl Making<'_> {
                 continue;
             }
             if !item.items.is_empty() {
-                let label = [val("label", &*item.label)];
+                let label = [val("label", bar.label(item))];
                 page.put("menu-item", &id, &label);
                 page.patch_with("menu-item", &id, |page| {
-                    self.defined(page, &id, &item.items);
+                    self.defined(page, &id, bar, &item.items);
                 });
                 continue;
             }
@@ -199,7 +199,7 @@ impl Making<'_> {
                 more.extend(is_on.then(|| flag("checked")));
             }
             let does = self.does(item);
-            self.item(page, &id, &item.label, &more, does);
+            self.item(page, &id, bar.label(item), &more, does);
         }
     }
 
@@ -638,7 +638,7 @@ impl Menus {
                 }
             }
             if let Some(bar) = bar.filter(|b| !b.app.is_empty()) {
-                making.defined(page, "app-own", &bar.app);
+                making.defined(page, "app-own", bar, &bar.app);
                 has_some = true;
             }
             if has_some {
@@ -674,7 +674,7 @@ impl Menus {
         if let Some(bar) = bar.filter(|b| !b.menu.is_empty()) {
             let priority = if bar.replace { "1" } else { "-1" };
             menu("bar", &[val("priority", priority)], &mut |page| {
-                making.defined(page, "bar", &bar.menu);
+                making.defined(page, "bar", bar, &bar.menu);
             });
         }
         let is_native = app.is_some_and(|a| is(a, "native"));

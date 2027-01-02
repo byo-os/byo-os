@@ -234,7 +234,7 @@ impl Localization {
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
         let is = |name: &str| get(props, "kind") == Some(name);
         if is("catalog") {
-            let catalog = Catalog::new(|name| get(props, name).map(str::to_owned));
+            let catalog = Catalog::new(props);
             self.catalogs.retain(|(i, _)| i != id);
             self.catalogs.push((id.to_owned(), catalog));
             self.out.batch(|em| em.expanded_with(seq, |_| Ok(())));

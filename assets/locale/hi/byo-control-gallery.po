@@ -96,7 +96,47 @@ msgstr "अभी कुछ नहीं चुना गया"
 msgid "Choose a fruit"
 msgstr "कोई फल चुनें"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "लाइट, लिंक और सहायता"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "स्टेटस लाइट"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "धीमा"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "विफल"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "लिंक"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "देखा गया"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "शब्द"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "सहायता बटन"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "संख्याएँ"
 
@@ -136,45 +176,6 @@ msgstr "वॉल्यूम"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "बैलेंस"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "लाइट, लिंक और सहायता"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "स्टेटस लाइट"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "धीमा"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "विफल"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "लिंक"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "वेबसाइट"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "देखा गया"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "शब्द"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "सहायता बटन"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

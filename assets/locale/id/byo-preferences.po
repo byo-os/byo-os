@@ -2111,7 +2111,6 @@ msgstr "Simpan ke"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Papan Klip"
 
@@ -2208,7 +2207,6 @@ msgid "Lock before sleep"
 msgstr "Kunci sebelum tidur"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Kata Sandi"
 
@@ -2613,7 +2611,6 @@ msgid "recordings videos screen capture"
 msgstr "rekaman video layar tangkap screenshot"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Alat Penulisan"
@@ -4230,129 +4227,6 @@ msgstr[0] "Digunakan {count} jam yang lalu"
 msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "Digunakan {count} hari yang lalu"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "Rekaman layar"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "Mengendalikan aplikasi lain"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "Pemindaian kode"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "Kontak"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "Email"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "Pesan"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "Pengingat"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "Kalender"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "Pintasan papan ketik global"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "Jaringan dan perangkat di sekitar"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "Saat widget terlihat"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "Semua file"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "Internet dan jaringan lokal"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Aplikasi ini dapat melihat semua yang ada di layar Anda, termasuk aplikasi lain."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Aplikasi ini dapat mengetik dan mengklik di aplikasi lain seolah-olah itu Anda."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Aplikasi ini dapat menyalakan kamera untuk membaca kode QR. Yang diterimanya hanya teks kode, bukan gambar."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Aplikasi ini dapat membaca dan mengubah semua orang di buku alamat Anda."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Aplikasi ini dapat membaca semua email Anda dan mengirim email atas nama Anda."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Aplikasi ini dapat membaca semua pesan Anda dan mengirim pesan atas nama Anda."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "Aplikasi ini dapat membaca dan mengubah semua pengingat Anda."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "Aplikasi ini dapat membaca dan mengubah semua acara Anda."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Aplikasi ini dapat meminta teks ditulis ulang, diterjemahkan, dan diringkas oleh penyedia yang Anda pilih di Pengaturan."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Aplikasi ini dapat membaca semua kata sandi Anda selama tidak terkunci."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Aplikasi ini dapat menampilkan pemberitahuan saat Anda menggunakan aplikasi lain."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Aplikasi ini dapat merespons tombol tertentu saat Anda menggunakan aplikasi lain."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Aplikasi ini dapat membaca apa yang telah Anda salin, meskipun Anda tidak menempelkannya."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Aplikasi ini dapat melihat namanya, yang dapat mengungkapkan lokasi Anda."
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "Widgetnya dapat diperbarui begitu Anda melihatnya. Aplikasi ini akan tahu kapan Anda melihatnya."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Aplikasi ini dapat membaca dan mengubah semua yang ada di folder rumah Anda dan di disk lain."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Aplikasi ini dapat mengirim data apa pun yang dapat diaksesnya melalui jaringan."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6649,6 +6523,96 @@ msgstr "Diizinkan menerima teks"
 
 #~ msgid "This provider lists no models to choose from"
 #~ msgstr "Penyedia ini tidak memiliki daftar model untuk dipilih"
+
+#~ msgid "Screen recording"
+#~ msgstr "Rekaman layar"
+
+#~ msgid "Control other apps"
+#~ msgstr "Mengendalikan aplikasi lain"
+
+#~ msgid "Scanning codes"
+#~ msgstr "Pemindaian kode"
+
+#~ msgid "Contacts"
+#~ msgstr "Kontak"
+
+#~ msgid "Mail"
+#~ msgstr "Email"
+
+#~ msgid "Messages"
+#~ msgstr "Pesan"
+
+#~ msgid "Reminders"
+#~ msgstr "Pengingat"
+
+#~ msgid "Calendars"
+#~ msgstr "Kalender"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "Pintasan papan ketik global"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "Jaringan dan perangkat di sekitar"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "Saat widget terlihat"
+
+#~ msgid "All files"
+#~ msgstr "Semua file"
+
+#~ msgid "Internet and local network"
+#~ msgstr "Internet dan jaringan lokal"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Aplikasi ini dapat melihat semua yang ada di layar Anda, termasuk aplikasi lain."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Aplikasi ini dapat mengetik dan mengklik di aplikasi lain seolah-olah itu Anda."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Aplikasi ini dapat menyalakan kamera untuk membaca kode QR. Yang diterimanya hanya teks kode, bukan gambar."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Aplikasi ini dapat membaca dan mengubah semua orang di buku alamat Anda."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Aplikasi ini dapat membaca semua email Anda dan mengirim email atas nama Anda."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Aplikasi ini dapat membaca semua pesan Anda dan mengirim pesan atas nama Anda."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Aplikasi ini dapat membaca dan mengubah semua pengingat Anda."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Aplikasi ini dapat membaca dan mengubah semua acara Anda."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Aplikasi ini dapat meminta teks ditulis ulang, diterjemahkan, dan diringkas oleh penyedia yang Anda pilih di Pengaturan."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Aplikasi ini dapat membaca semua kata sandi Anda selama tidak terkunci."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Aplikasi ini dapat menampilkan pemberitahuan saat Anda menggunakan aplikasi lain."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Aplikasi ini dapat merespons tombol tertentu saat Anda menggunakan aplikasi lain."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Aplikasi ini dapat membaca apa yang telah Anda salin, meskipun Anda tidak menempelkannya."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Aplikasi ini dapat melihat namanya, yang dapat mengungkapkan lokasi Anda."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "Widgetnya dapat diperbarui begitu Anda melihatnya. Aplikasi ini akan tahu kapan Anda melihatnya."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Aplikasi ini dapat membaca dan mengubah semua yang ada di folder rumah Anda dan di disk lain."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Aplikasi ini dapat mengirim data apa pun yang dapat diaksesnya melalui jaringan."
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Berpindah antarkontrol dengan D-pad atau stik kiri, dan gulir dengan stik kanan"

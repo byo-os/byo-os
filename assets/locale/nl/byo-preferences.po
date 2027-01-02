@@ -2116,7 +2116,6 @@ msgstr "Bewaar in"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Klembord"
 
@@ -2214,7 +2213,6 @@ msgid "Lock before sleep"
 msgstr "Vergrendel voor sluimerstand"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Wachtwoorden"
 
@@ -2620,7 +2618,6 @@ msgid "recordings videos screen capture"
 msgstr "opnamen video’s schermopname screenshot schermafdruk"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Schrijfhulp"
@@ -4240,129 +4237,6 @@ msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "{count} dag geleden gebruikt"
 msgstr[1] "{count} dagen geleden gebruikt"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "Schermopname"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "Andere apps bedienen"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "Codes scannen"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "Contacten"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "Mail"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "Berichten"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "Herinneringen"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "Agenda’s"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "Algemene toetscombinaties"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "Netwerken en apparaten in de buurt"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "Wanneer widgets zichtbaar zijn"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "Alle bestanden"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "Internet en lokaal netwerk"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "De app kan alles op je scherm zien, ook andere apps."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "De app kan typen en klikken in andere apps alsof jij het doet."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "De app kan de camera aanzetten om QR-codes te lezen. De app krijgt de tekst van de codes, maar geen beelden."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "De app kan iedereen in je adresboeken bekijken en wijzigen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "De app kan al je mail lezen en namens jou mail versturen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "De app kan al je berichten lezen en namens jou berichten versturen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "De app kan al je herinneringen bekijken en wijzigen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "De app kan al je activiteiten bekijken en wijzigen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "De app kan tekst laten herschrijven, vertalen en samenvatten door de aanbieder die je in Instellingen hebt gekozen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "De app kan al je wachtwoorden lezen zolang ze ontgrendeld zijn."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "De app kan meldingen tonen terwijl je andere apps gebruikt."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "De app kan op bepaalde toetsen reageren terwijl je andere apps gebruikt."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "De app kan lezen wat je hebt gekopieerd, ook als je het niet plakt."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "De app kan de namen ervan zien, wat je locatie kan verraden."
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "De widgets kunnen worden bijgewerkt zodra je ze ziet. De app weet wanneer je ernaar kijkt."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "De app kan alles in je thuismap en op andere schijven lezen en wijzigen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "De app kan alle toegankelijke gegevens via het netwerk versturen."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6662,6 +6536,96 @@ msgstr "Mag tekst ontvangen"
 
 #~ msgid "This provider lists no models to choose from"
 #~ msgstr "Deze aanbieder heeft geen modellen om uit te kiezen"
+
+#~ msgid "Screen recording"
+#~ msgstr "Schermopname"
+
+#~ msgid "Control other apps"
+#~ msgstr "Andere apps bedienen"
+
+#~ msgid "Scanning codes"
+#~ msgstr "Codes scannen"
+
+#~ msgid "Contacts"
+#~ msgstr "Contacten"
+
+#~ msgid "Mail"
+#~ msgstr "Mail"
+
+#~ msgid "Messages"
+#~ msgstr "Berichten"
+
+#~ msgid "Reminders"
+#~ msgstr "Herinneringen"
+
+#~ msgid "Calendars"
+#~ msgstr "Agenda’s"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "Algemene toetscombinaties"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "Netwerken en apparaten in de buurt"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "Wanneer widgets zichtbaar zijn"
+
+#~ msgid "All files"
+#~ msgstr "Alle bestanden"
+
+#~ msgid "Internet and local network"
+#~ msgstr "Internet en lokaal netwerk"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "De app kan alles op je scherm zien, ook andere apps."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "De app kan typen en klikken in andere apps alsof jij het doet."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "De app kan de camera aanzetten om QR-codes te lezen. De app krijgt de tekst van de codes, maar geen beelden."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "De app kan iedereen in je adresboeken bekijken en wijzigen."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "De app kan al je mail lezen en namens jou mail versturen."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "De app kan al je berichten lezen en namens jou berichten versturen."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "De app kan al je herinneringen bekijken en wijzigen."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "De app kan al je activiteiten bekijken en wijzigen."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "De app kan tekst laten herschrijven, vertalen en samenvatten door de aanbieder die je in Instellingen hebt gekozen."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "De app kan al je wachtwoorden lezen zolang ze ontgrendeld zijn."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "De app kan meldingen tonen terwijl je andere apps gebruikt."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "De app kan op bepaalde toetsen reageren terwijl je andere apps gebruikt."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "De app kan lezen wat je hebt gekopieerd, ook als je het niet plakt."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "De app kan de namen ervan zien, wat je locatie kan verraden."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "De widgets kunnen worden bijgewerkt zodra je ze ziet. De app weet wanneer je ernaar kijkt."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "De app kan alles in je thuismap en op andere schijven lezen en wijzigen."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "De app kan alle toegankelijke gegevens via het netwerk versturen."
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Ga met het D-pad of de linkerstick van het ene naar het andere bedieningselement en scrol met de rechterstick"

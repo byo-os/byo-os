@@ -18,12 +18,15 @@ struct TextFrameWidget: View {
   private var isBubble: Bool { widget.text("variant") == "bubble" }
   private var isInline: Bool { widget.text("variant") == "inline" }
 
+  private var isInvalid: Bool { widget.has("invalid") && !isDisabled }
+
   /// More than half of its height has both ends round.
   private static let round: CGFloat = 1000
 
   #if os(macOS)
     var body: some View {
       back.overlay {
+        if isInvalid { RedEdge(radius: radius) }
         if widget.has("focused") && !isDisabled { FocusRing(radius: radius) }
       }
     }
@@ -48,7 +51,9 @@ struct TextFrameWidget: View {
   #else
     // One only sees from the caret which one has the focus.
     var body: some View {
-      back.opacity(isDisabled ? 0.5 : 1)
+      back
+        .overlay { if isInvalid { RedEdge(radius: radius) } }
+        .opacity(isDisabled ? 0.5 : 1)
     }
 
     @ViewBuilder private var back: some View {
@@ -63,10 +68,28 @@ struct TextFrameWidget: View {
       }
     }
 
+    /// As in `back`. That of the field of UIKit is about 5.
+    private var radius: CGFloat {
+      if isInline { return 6 }
+      if isBubble && hasGlass { return TextFrameWidget.round }
+      return isSearch || isBubble ? (hasGlass ? TextFrameWidget.round : 10) : 5
+    }
+
     private func fill(_ radius: CGFloat) -> some View {
       RoundedRectangle(cornerRadius: radius).fill(Color(uiColor: .tertiarySystemFill))
     }
   #endif
+}
+
+/// What is in the field isn't right.
+private struct RedEdge: View {
+  let radius: CGFloat
+
+  var body: some View {
+    RoundedRectangle(cornerRadius: radius).strokeBorder(Color.red, lineWidth: 1)
+      .allowsHitTesting(false)
+      .accessibilityHidden(true)
+  }
 }
 
 /// In a toolbar, on systems that have glass

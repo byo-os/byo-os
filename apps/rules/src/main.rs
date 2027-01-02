@@ -1169,7 +1169,7 @@ fn outcome(props: &[Prop], error: Option<&str>) -> Outcome {
         _ => (tr!("Not allowed"), "text-danger"),
     };
     let name = match text("by") {
-        "permission" => text("permission"),
+        "permission" => byo_kit::permissions::label(text("permission")),
         _ => text("profile"),
     };
     Outcome {

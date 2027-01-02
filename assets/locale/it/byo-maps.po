@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Passo precedente"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Posizione attuale"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Automatico"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Mappe"
 
@@ -279,11 +279,11 @@ msgstr "Il server ha inviato una risposta non valida"
 msgid "Your places can’t be saved"
 msgstr "Impossibile salvare i luoghi"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Poi {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Ricerca della posizione…"
 

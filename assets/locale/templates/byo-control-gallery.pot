@@ -94,7 +94,47 @@ msgstr ""
 msgid "Choose a fruit"
 msgstr ""
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr ""
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr ""
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr ""
 
@@ -133,45 +173,6 @@ msgstr ""
 #. Whether sound comes from the left or the right
 #: apps/gallery/src/draw.rs
 msgid "Balance"
-msgstr ""
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr ""
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr ""
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr ""
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr ""
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr ""
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr ""
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr ""
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr ""
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
 msgstr ""
 
 #: apps/gallery/src/draw.rs

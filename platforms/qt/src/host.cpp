@@ -19,6 +19,8 @@ namespace {
 
 /// Once nothing has changed for so long, a picture for tests is taken.
 constexpr int CALM = 700;
+/// But it never waits longer than this, as some things always move.
+constexpr int PATIENCE = 10000;
 
 QString numbers(const QRectF &r)
 {
@@ -179,8 +181,13 @@ void Host::update()
     m_last.start();
     Frame frame = m_engine->update();
     const bool isMoving = frame.isMoving;
-    if (!frame.isEmpty() && !m_picture.isEmpty())
-        m_pictureTimer.start();
+    if (!frame.isEmpty() && !m_picture.isEmpty()) {
+        if (!m_sinceFirst.isValid())
+            m_sinceFirst.start();
+        // Some things always move.
+        if (!m_pictureTimer.isActive() || !m_sinceFirst.hasExpired(PATIENCE))
+            m_pictureTimer.start();
+    }
     apply(std::move(frame));
     m_isUpdating = false;
 
