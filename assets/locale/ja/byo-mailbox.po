@@ -45,7 +45,7 @@ msgstr "「{subject}」を送信中…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "メール"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "すべてを表示"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "メールサービスが動作していないか、「メール」に使用が許可されていません。"
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "メッセージが選択されていません"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count}件のメッセージ"
@@ -491,109 +491,109 @@ msgstr "添付中…"
 msgid "Link address"
 msgstr "リンクのアドレス"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "{count}件のメッセージを削除しました"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "{count}件のメッセージをアーカイブしました"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "{count}件のメッセージを移動しました"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "{count}件のメッセージを「迷惑メール」に移動しました"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "{count}件のメッセージを「受信」に移動しました"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "メッセージはまだここにありません"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "このデバイスの「メール」がまだ受信していないか、アカウントが設定されていません。"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "サーバーで検索できませんでした"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "この項目を開けるアプリがないか、「メール」にほかのアプリを開くことが許可されていません。"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "この項目を開けませんでした"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "長すぎます。"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "作文ツールは「設定」でオフになっています。"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "作文ツールのサービスが動作していないか、「メール」に使用が許可されていません。"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "メッセージを要約できませんでした"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "添付ファイルを開けませんでした"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "添付ファイルを保存できませんでした"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "ファイルを添付できませんでした"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "操作を完了できませんでした"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "{count, plural, =1 {このメッセージを削除しますか？} other {これら#件のメッセージを削除しますか？}}"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "このリンクは開けません"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "リンク先はウェブサイトではありません。"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "ファイルとリンクを開くサービスが動作していません。"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "ここに保存"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "サーバーに接続できません"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "このフォルダーのメッセージ{count}件をすべて削除しますか？"

@@ -188,12 +188,12 @@ msgid "Merge"
 msgstr "Об’єднати"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "Служба контактів не працює"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Контакт не вибрано"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Служба контактів не працює"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

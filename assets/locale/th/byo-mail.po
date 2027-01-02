@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "พอร์ตต้องเป็นตัวเลข"
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "เมล"
 
@@ -160,6 +160,41 @@ msgstr "เซิร์ฟเวอร์ปิดการเชื่อมต
 msgid "it doesn’t allow sign-in with a password"
 msgstr "ไม่อนุญาตให้ลงชื่อเข้าด้วยรหัสผ่าน"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(ไม่มีหัวเรื่อง)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "กำลังดาวน์โหลด “{subject}”"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "ทำการเปลี่ยนแปลงบนเซิร์ฟเวอร์ไม่ได้"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "ข้อความใหม่ {count} ข้อความ"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "เก็บถาวร"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "เก็บถาวรข้อความไม่ได้"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "กำลังส่ง “{subject}”"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "ไม่มีโฟลเดอร์นี้"
@@ -210,12 +245,6 @@ msgstr "เอาธงออก"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "สถานะต้องเป็น “seen” หรือ “flagged”"
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "เก็บถาวร"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,35 +316,6 @@ msgstr "ไม่มีข้อความนี้บนเซิร์ฟเ
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "สร้างโฟลเดอร์ “{name}” บนเซิร์ฟเวอร์ไม่ได้: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(ไม่มีหัวเรื่อง)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "กำลังดาวน์โหลด “{subject}”"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "ทำการเปลี่ยนแปลงบนเซิร์ฟเวอร์ไม่ได้"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "ข้อความใหม่ {count} ข้อความ"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "ตอบกลับ"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "เก็บถาวรข้อความไม่ได้"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "กำลังส่ง “{subject}”"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

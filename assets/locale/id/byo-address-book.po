@@ -186,12 +186,12 @@ msgid "Merge"
 msgstr "Gabungkan"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "Layanan kontak tidak berjalan"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Tidak Ada Kontak yang Dipilih"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Layanan kontak tidak berjalan"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

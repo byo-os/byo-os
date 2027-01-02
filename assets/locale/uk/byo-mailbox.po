@@ -45,7 +45,7 @@ msgstr "Надсилання «{subject}»…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "Пошта"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "Показати все"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "Поштова служба не працює, або Пошті не дозволено нею користуватися."
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "Лист не вибрано"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} лист"
@@ -495,121 +495,121 @@ msgstr "Додавання вкладення…"
 msgid "Link address"
 msgstr "Адреса посилання"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "Видалено {count} лист"
 msgstr[1] "Видалено {count} листи"
 msgstr[2] "Видалено {count} листів"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "Архівовано {count} лист"
 msgstr[1] "Архівовано {count} листи"
 msgstr[2] "Архівовано {count} листів"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "Переміщено {count} лист"
 msgstr[1] "Переміщено {count} листи"
 msgstr[2] "Переміщено {count} листів"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "Переміщено в «Спам» {count} лист"
 msgstr[1] "Переміщено в «Спам» {count} листи"
 msgstr[2] "Переміщено в «Спам» {count} листів"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "Переміщено у «Вхідні» {count} лист"
 msgstr[1] "Переміщено у «Вхідні» {count} листи"
 msgstr[2] "Переміщено у «Вхідні» {count} листів"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "Листа тут ще немає"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "Можливо, Пошта на цьому пристрої ще не отримала його або не має цього облікового запису."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "Не вдалося виконати пошук на сервері"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "Жодна програма не може відкрити цей елемент, або Пошті не дозволено відкривати інші програми."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Не вдалося відкрити цей елемент"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "Він задовгий."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "Засоби для письма вимкнено в Параметрах."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "Служба засобів для письма не працює, або Пошті не дозволено нею користуватися."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "Не вдалося стисло переказати лист"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "Не вдалося відкрити вкладення"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "Не вдалося зберегти вкладення"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "Не вдалося вкласти файл"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Не вдалося завершити дію"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "Видалити {count} лист?"
 msgstr[1] "Видалити ці {count} листи?"
 msgstr[2] "Видалити ці {count} листів?"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "Це посилання не можна відкрити"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "Воно не веде на вебсайт."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "Служба, яка відкриває файли та посилання, не працює."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "Зберегти тут"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "Не вдалося з’єднатися із сервером"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "Видалити {count} лист у цій папці?"

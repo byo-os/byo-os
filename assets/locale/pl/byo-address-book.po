@@ -188,12 +188,12 @@ msgid "Merge"
 msgstr "Scal"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "Usługa kontaktów nie jest uruchomiona"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Nie wybrano kontaktu"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Usługa kontaktów nie jest uruchomiona"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

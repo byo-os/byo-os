@@ -45,7 +45,7 @@ msgstr "Đang gửi “{subject}”…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "Mail"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "Hiển thị tất cả"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "Dịch vụ thư không chạy hoặc Mail không được phép sử dụng dịch vụ này."
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "Chưa chọn thư"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} thư"
@@ -491,109 +491,109 @@ msgstr "Đang đính kèm…"
 msgid "Link address"
 msgstr "Địa chỉ liên kết"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "Đã xóa {count} thư"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "Đã lưu trữ {count} thư"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "Đã chuyển {count} thư"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "Đã chuyển {count} thư vào Thư rác"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "Đã chuyển {count} thư vào Hộp thư đến"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "Thư chưa có ở đây"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "Mail trên thiết bị này có thể chưa nhận được thư hoặc không có tài khoản đó."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "Không thể tìm kiếm trên máy chủ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "Không có ứng dụng nào mở được mục này hoặc Mail không được phép mở các ứng dụng khác."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Không thể mở mục này"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "Thư quá dài."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "Công cụ viết đã bị tắt trong Cài đặt."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "Dịch vụ cho Công cụ viết không chạy hoặc Mail không được phép sử dụng dịch vụ này."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "Không thể tóm tắt thư"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "Không thể mở tệp đính kèm"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "Không thể lưu tệp đính kèm"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "Không thể đính kèm tệp"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Không thể hoàn tất tác vụ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "Xóa {count} thư này?"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "Không thể mở liên kết này"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "Liên kết không dẫn đến trang web."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "Dịch vụ mở tệp và liên kết không chạy."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "Lưu tại đây"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "Không thể kết nối với máy chủ"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "Xóa toàn bộ {count} thư trong thư mục này?"

@@ -45,7 +45,7 @@ msgstr "جارٍ إرسال \"{subject}\"…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "البريد"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "إظهار الكل"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "خدمة البريد لا تعمل، أو لا يُسمح لتطبيق البريد باستخدامها."
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "لم تُحدد أي رسالة"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "لا توجد رسائل"
@@ -501,7 +501,7 @@ msgstr "جارٍ الإرفاق…"
 msgid "Link address"
 msgstr "عنوان الرابط"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "لم تُحذف أي رسالة"
@@ -511,7 +511,7 @@ msgstr[3] "حُذفت {count} رسائل"
 msgstr[4] "حُذفت {count} رسالة"
 msgstr[5] "حُذفت {count} رسالة"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "لم تُؤرشف أي رسالة"
@@ -521,7 +521,7 @@ msgstr[3] "أُرشفت {count} رسائل"
 msgstr[4] "أُرشفت {count} رسالة"
 msgstr[5] "أُرشفت {count} رسالة"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "لم تُنقل أي رسالة"
@@ -531,7 +531,7 @@ msgstr[3] "نُقلت {count} رسائل"
 msgstr[4] "نُقلت {count} رسالة"
 msgstr[5] "نُقلت {count} رسالة"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "لم تُنقل أي رسالة إلى البريد غير الهام"
@@ -541,7 +541,7 @@ msgstr[3] "نُقلت {count} رسائل إلى البريد غير الهام"
 msgstr[4] "نُقلت {count} رسالة إلى البريد غير الهام"
 msgstr[5] "نُقلت {count} رسالة إلى البريد غير الهام"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "لم تُنقل أي رسالة إلى الوارد"
@@ -551,59 +551,59 @@ msgstr[3] "نُقلت {count} رسائل إلى الوارد"
 msgstr[4] "نُقلت {count} رسالة إلى الوارد"
 msgstr[5] "نُقلت {count} رسالة إلى الوارد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "لم تصل الرسالة إلى هنا بعد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "ربما لم يستلمها تطبيق البريد على هذا الجهاز، أو لا يتضمن الحساب."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "تعذر البحث على الخادم"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "لا يوجد تطبيق يمكنه فتح هذا العنصر، أو لا يُسمح لتطبيق البريد بفتح تطبيقات أخرى."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "تعذر فتح هذا العنصر"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "النص طويل جدًا."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "أدوات الكتابة متوقفة في الإعدادات."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "خدمة أدوات الكتابة لا تعمل، أو لا يُسمح لتطبيق البريد باستخدامها."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "تعذر تلخيص الرسالة"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "تعذر فتح المرفق"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "تعذر حفظ المرفق"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "تعذر إرفاق الملف"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "تعذر إكمال الإجراء"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "لا توجد رسائل للحذف"
@@ -613,27 +613,27 @@ msgstr[3] "هل تريد حذف هذه الرسائل وعددها {count}؟"
 msgstr[4] "هل تريد حذف هذه الرسائل وعددها {count}؟"
 msgstr[5] "هل تريد حذف هذه الرسائل وعددها {count}؟"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "لا يمكن فتح هذا الرابط"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "لا يؤدي إلى موقع ويب."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "الخدمة التي تفتح الملفات والروابط لا تعمل."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "حفظ هنا"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "تعذر الاتصال بالخادم"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "لا توجد رسائل في هذا المجلد"

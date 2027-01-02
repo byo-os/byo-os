@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "הפתחה חייבת להיות מספר."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "דואר"
 
@@ -160,6 +160,43 @@ msgstr "השרת סגר את החיבור."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "הוא לא מאפשר להתחבר עם סיסמה"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(ללא נושא)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "הורדת ״{subject}״"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "לא ניתן היה לבצע שינוי בשרת"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "הודעה חדשה אחת"
+msgstr[1] "שתי הודעות חדשות"
+msgstr[2] "{count} הודעות חדשות"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "העברה לארכיון"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "תשובה"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "לא ניתן היה להעביר את ההודעה לארכיון"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "שליחת ״{subject}״"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "התיקייה לא קיימת."
@@ -210,12 +247,6 @@ msgstr "הסרת הדגל"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "הדגל חייב להיות ״seen״ או ״flagged״."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "העברה לארכיון"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,37 +318,6 @@ msgstr "ההודעה הזו כבר לא נמצאת בשרת."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "לא ניתן היה ליצור בשרת את התיקייה ״{name}״: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(ללא נושא)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "הורדת ״{subject}״"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "לא ניתן היה לבצע שינוי בשרת"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "הודעה חדשה אחת"
-msgstr[1] "שתי הודעות חדשות"
-msgstr[2] "{count} הודעות חדשות"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "תשובה"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "לא ניתן היה להעביר את ההודעה לארכיון"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "שליחת ״{subject}״"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

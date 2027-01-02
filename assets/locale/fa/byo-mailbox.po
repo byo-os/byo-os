@@ -45,7 +45,7 @@ msgstr "در حال ارسال «{subject}»…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "ایمیل"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "نمایش همه"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "خدمت ایمیل در حال اجرا نیست، یا برنامهٔ ایمیل اجازهٔ استفاده از آن را ندارد."
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "پیامی انتخاب نشده است"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} پیام"
@@ -493,115 +493,115 @@ msgstr "در حال پیوست کردن…"
 msgid "Link address"
 msgstr "نشانی پیوند"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "{count} پیام حذف شد"
 msgstr[1] "{count} پیام حذف شد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "{count} پیام بایگانی شد"
 msgstr[1] "{count} پیام بایگانی شد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "{count} پیام منتقل شد"
 msgstr[1] "{count} پیام منتقل شد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "{count} پیام به هرزنامه منتقل شد"
 msgstr[1] "{count} پیام به هرزنامه منتقل شد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "{count} پیام به صندوق ورودی منتقل شد"
 msgstr[1] "{count} پیام به صندوق ورودی منتقل شد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "پیام هنوز اینجا نیست"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "شاید برنامهٔ ایمیل این دستگاه آن را دریافت نکرده باشد، یا این حساب را نداشته باشد."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "جستجو در سرور ممکن نشد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "برنامه‌ای نمی‌تواند این مورد را باز کند، یا ایمیل اجازهٔ باز کردن برنامه‌های دیگر را ندارد."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "این مورد باز نشد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "بیش از حد طولانی است."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "ابزارهای نگارش در تنظیمات خاموش هستند."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "خدمت ابزارهای نگارش در حال اجرا نیست، یا ایمیل اجازهٔ استفاده از آن را ندارد."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "پیام خلاصه نشد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "پیوست باز نشد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "پیوست ذخیره نشد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "پرونده پیوست نشد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "این کار کامل نشد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "این پیام حذف شود؟"
 msgstr[1] "این {count} پیام حذف شوند؟"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "نمی‌توان این پیوند را باز کرد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "به وبگاهی نمی‌رسد."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "خدمت باز کردن پرونده‌ها و پیوندها در حال اجرا نیست."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "ذخیره در اینجا"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "نمی‌توان به سرور متصل شد"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "پیام موجود در این پوشه حذف شود؟"

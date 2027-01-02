@@ -188,12 +188,12 @@ msgid "Merge"
 msgstr "מיזוג"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "שירות אנשי הקשר אינו פועל"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "לא נבחר איש קשר"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "שירות אנשי הקשר אינו פועל"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

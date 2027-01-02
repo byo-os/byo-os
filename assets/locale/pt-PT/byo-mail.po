@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "A porta tem de ser um número."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "Correio"
 
@@ -160,6 +160,42 @@ msgstr "O servidor fechou a ligação."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "não permite iniciar sessão com uma palavra-passe"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(Sem assunto)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "A transferir “{subject}”"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Não foi possível fazer uma alteração no servidor"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nova mensagem"
+msgstr[1] "{count} novas mensagens"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "Arquivar"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "Responder"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "Não foi possível arquivar a mensagem"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "A enviar “{subject}”"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "A pasta não existe."
@@ -210,12 +246,6 @@ msgstr "Remover sinalização"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "A marca tem de ser “seen” ou “flagged”."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "Arquivar"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,36 +317,6 @@ msgstr "Esta mensagem já não está no servidor."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "Não foi possível criar a pasta “{name}” no servidor: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(Sem assunto)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "A transferir “{subject}”"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "Não foi possível fazer uma alteração no servidor"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} nova mensagem"
-msgstr[1] "{count} novas mensagens"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "Responder"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "Não foi possível arquivar a mensagem"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "A enviar “{subject}”"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

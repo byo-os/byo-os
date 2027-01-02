@@ -186,12 +186,12 @@ msgid "Merge"
 msgstr "Hợp nhất"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "Dịch vụ danh bạ không chạy"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Chưa chọn liên hệ"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Dịch vụ danh bạ không chạy"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

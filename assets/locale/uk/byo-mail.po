@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "Порт має бути числом."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "Пошта"
 
@@ -160,6 +160,43 @@ msgstr "Сервер закрив з’єднання."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "він не дозволяє вхід із паролем"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(Без теми)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "Завантаження «{subject}»"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Не вдалося внести зміну на сервері"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} нове повідомлення"
+msgstr[1] "{count} нові повідомлення"
+msgstr[2] "{count} нових повідомлень"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "Архівувати"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "Відповісти"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "Не вдалося архівувати лист"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "Надсилання «{subject}»"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "Папки не існує."
@@ -210,12 +247,6 @@ msgstr "Зняти прапорець"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Позначка має бути «seen» або «flagged»."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "Архівувати"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,37 +318,6 @@ msgstr "Цього листа більше немає на сервері."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "Не вдалося створити папку «{name}» на сервері: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(Без теми)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "Завантаження «{subject}»"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "Не вдалося внести зміну на сервері"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} нове повідомлення"
-msgstr[1] "{count} нові повідомлення"
-msgstr[2] "{count} нових повідомлень"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "Відповісти"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "Не вдалося архівувати лист"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "Надсилання «{subject}»"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

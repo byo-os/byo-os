@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "Cổng phải là một số."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "Mail"
 
@@ -160,6 +160,41 @@ msgstr "Máy chủ đã đóng kết nối."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "máy chủ không cho phép đăng nhập bằng mật khẩu"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(Không có chủ đề)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "Đang tải về “{subject}”"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Không thể thực hiện một thay đổi trên máy chủ"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} tin nhắn mới"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "Lưu trữ"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "Trả lời"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "Không thể lưu trữ thư"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "Đang gửi “{subject}”"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "Thư mục không tồn tại."
@@ -210,12 +245,6 @@ msgstr "Gỡ bỏ cờ"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Cờ phải là “seen” hoặc “flagged”."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "Lưu trữ"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,35 +316,6 @@ msgstr "Thư này không còn trên máy chủ."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "Không thể tạo thư mục “{name}” trên máy chủ: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(Không có chủ đề)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "Đang tải về “{subject}”"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "Không thể thực hiện một thay đổi trên máy chủ"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} tin nhắn mới"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "Trả lời"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "Không thể lưu trữ thư"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "Đang gửi “{subject}”"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

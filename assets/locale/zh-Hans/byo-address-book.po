@@ -186,12 +186,12 @@ msgid "Merge"
 msgstr "合并"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "联系人服务未运行"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "未选择联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "联系人服务未运行"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

@@ -187,12 +187,12 @@ msgid "Merge"
 msgstr "मर्ज करें"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "संपर्क सेवा नहीं चल रही है"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "कोई संपर्क नहीं चुना गया"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "संपर्क सेवा नहीं चल रही है"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

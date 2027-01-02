@@ -186,12 +186,12 @@ msgid "Merge"
 msgstr "병합"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "연락처 서비스가 실행 중이 아닙니다"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "선택한 연락처 없음"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "연락처 서비스가 실행 중이 아닙니다"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "Le port doit être un nombre."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "Mail"
 
@@ -160,6 +160,42 @@ msgstr "Le serveur a fermé la connexion."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "il n’autorise pas la connexion avec un mot de passe"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(Sans objet)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "Téléchargement de « {subject} »"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Une modification n’a pas pu être effectuée sur le serveur"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nouveau message"
+msgstr[1] "{count} nouveaux messages"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "Archiver"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "Répondre"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "Impossible d’archiver le message"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "Envoi de « {subject} »"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "Le dossier n’existe pas."
@@ -210,12 +246,6 @@ msgstr "Retirer le drapeau"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Le marqueur doit être « seen » ou « flagged »."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "Archiver"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,36 +317,6 @@ msgstr "Ce message n’est plus sur le serveur."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "Impossible de créer le dossier « {name} » sur le serveur : {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(Sans objet)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "Téléchargement de « {subject} »"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "Une modification n’a pas pu être effectuée sur le serveur"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} nouveau message"
-msgstr[1] "{count} nouveaux messages"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "Répondre"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "Impossible d’archiver le message"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "Envoi de « {subject} »"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."

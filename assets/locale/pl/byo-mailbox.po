@@ -45,7 +45,7 @@ msgstr "Wysyłanie „{subject}”…"
 
 #: apps/mail/src/compose.rs
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail"
 msgstr "Poczta"
 
@@ -255,7 +255,7 @@ msgid "Show All"
 msgstr "Pokaż wszystko"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 #: apps/mail/src/setup.rs
 msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
 msgstr "Usługa poczty nie jest uruchomiona lub aplikacja Poczta nie ma pozwolenia na jej używanie."
@@ -303,7 +303,7 @@ msgid "No Message Selected"
 msgstr "Nie wybrano wiadomości"
 
 #: apps/mail/src/draw.rs
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] "{count} wiadomość"
@@ -495,121 +495,121 @@ msgstr "Załączanie…"
 msgid "Link address"
 msgstr "Adres łącza"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Deleted {count} message"
 msgid_plural "Deleted {count} messages"
 msgstr[0] "Usunięto {count} wiadomość"
 msgstr[1] "Usunięto {count} wiadomości"
 msgstr[2] "Usunięto {count} wiadomości"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Archived {count} message"
 msgid_plural "Archived {count} messages"
 msgstr[0] "Zarchiwizowano {count} wiadomość"
 msgstr[1] "Zarchiwizowano {count} wiadomości"
 msgstr[2] "Zarchiwizowano {count} wiadomości"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message"
 msgid_plural "Moved {count} messages"
 msgstr[0] "Przeniesiono {count} wiadomość"
 msgstr[1] "Przeniesiono {count} wiadomości"
 msgstr[2] "Przeniesiono {count} wiadomości"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Junk"
 msgid_plural "Moved {count} messages to Junk"
 msgstr[0] "Przeniesiono {count} wiadomość do Niechcianych"
 msgstr[1] "Przeniesiono {count} wiadomości do Niechcianych"
 msgstr[2] "Przeniesiono {count} wiadomości do Niechcianych"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Moved {count} message to Inbox"
 msgid_plural "Moved {count} messages to Inbox"
 msgstr[0] "Przeniesiono {count} wiadomość do Przychodzących"
 msgstr[1] "Przeniesiono {count} wiadomości do Przychodzących"
 msgstr[2] "Przeniesiono {count} wiadomości do Przychodzących"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message isn’t here yet"
 msgstr "Tej wiadomości jeszcze tu nie ma"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Mail on this device may not have received it, or doesn’t have the account."
 msgstr "Poczta na tym urządzeniu mogła jej jeszcze nie otrzymać lub nie ma tego konta."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Couldn’t search on the server"
 msgstr "Nie udało się wyszukać na serwerze"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "No app can open this item, or Mail isn’t allowed to open other apps."
 msgstr "Żadna aplikacja nie może otworzyć tego elementu lub Poczta nie ma pozwolenia na otwieranie innych aplikacji."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Nie udało się otworzyć tego elementu"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It’s too long."
 msgstr "Tekst jest za długi."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Writing tools are turned off in Settings."
 msgstr "Narzędzia pisania są wyłączone w Ustawieniach."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
 msgstr "Usługa narzędzi pisania nie jest uruchomiona lub aplikacja Poczta nie ma pozwolenia na jej używanie."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The message couldn’t be summarized"
 msgstr "Nie udało się streścić wiadomości"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be opened"
 msgstr "Nie udało się otworzyć załącznika"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The attachment couldn’t be saved"
 msgstr "Nie udało się zachować załącznika"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The file couldn’t be attached"
 msgstr "Nie udało się załączyć pliku"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "Nie udało się wykonać czynności"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete this message?"
 msgid_plural "Delete these {count} messages?"
 msgstr[0] "Usunąć tę wiadomość?"
 msgstr[1] "Usunąć te {count} wiadomości?"
 msgstr[2] "Usunąć tych {count} wiadomości?"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "This link can’t be opened"
 msgstr "Nie można otworzyć tego łącza"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "It doesn’t lead to a website."
 msgstr "Nie prowadzi ono do witryny."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "Usługa otwierająca pliki i łącza nie jest uruchomiona."
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Save Here"
 msgstr "Zachowaj tutaj"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Can’t connect to the server"
 msgstr "Nie można połączyć się z serwerem"
 
-#: apps/mail/src/main.rs
+#: apps/mail/src/lib.rs
 msgid "Delete the message in this folder?"
 msgid_plural "Delete all {count} messages in this folder?"
 msgstr[0] "Usunąć wiadomość z tego folderu?"

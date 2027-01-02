@@ -185,11 +185,11 @@ msgid "Merge"
 msgstr ""
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
+msgid "No Contact Selected"
 msgstr ""
 
 #: apps/contacts/src/draw.rs
-msgid "No Contact Selected"
+msgid "The contacts service isn’t running"
 msgstr ""
 
 #: apps/contacts/src/draw.rs

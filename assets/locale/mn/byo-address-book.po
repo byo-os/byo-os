@@ -187,12 +187,12 @@ msgid "Merge"
 msgstr "Нэгтгэх"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "Харилцагчийн үйлчилгээ ажиллахгүй байна"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Харилцагч сонгоогүй байна"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Харилцагчийн үйлчилгээ ажиллахгүй байна"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

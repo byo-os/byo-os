@@ -187,12 +187,12 @@ msgid "Merge"
 msgstr "Fusionar"
 
 #: apps/contacts/src/draw.rs
-msgid "The contacts service isn’t running"
-msgstr "El servicio de contactos no se está ejecutando"
-
-#: apps/contacts/src/draw.rs
 msgid "No Contact Selected"
 msgstr "Ningún contacto seleccionado"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "El servicio de contactos no se está ejecutando"
 
 #: apps/contacts/src/draw.rs
 msgid "No Contacts"

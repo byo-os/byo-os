@@ -11,7 +11,7 @@ msgid "The port must be a number."
 msgstr "De poort moet een getal zijn."
 
 #: services/mail/src/accounts.rs
-#: services/mail/src/main.rs
+#: services/mail/src/lib.rs
 msgid "Mail"
 msgstr "Mail"
 
@@ -160,6 +160,42 @@ msgstr "De server heeft de verbinding gesloten."
 msgid "it doesn’t allow sign-in with a password"
 msgstr "inloggen met een wachtwoord is niet toegestaan"
 
+#: services/mail/src/lib.rs
+msgid "(No Subject)"
+msgstr "(Geen onderwerp)"
+
+#: services/mail/src/lib.rs
+msgid "Downloading “{subject}”"
+msgstr "‘{subject}’ downloaden"
+
+#: services/mail/src/lib.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Een wijziging kon niet op de server worden aangebracht"
+
+#: services/mail/src/lib.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nieuw bericht"
+msgstr[1] "{count} nieuwe berichten"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lib.rs
+#: services/mail/src/lists.rs
+msgid "Archive"
+msgstr "Archiveer"
+
+#: services/mail/src/lib.rs
+msgid "Reply"
+msgstr "Antwoord"
+
+#: services/mail/src/lib.rs
+msgid "The message couldn’t be archived"
+msgstr "Het bericht kon niet worden gearchiveerd"
+
+#: services/mail/src/lib.rs
+msgid "Sending “{subject}”"
+msgstr "‘{subject}’ versturen"
+
 #: services/mail/src/lists.rs
 msgid "The folder doesn’t exist."
 msgstr "De map bestaat niet."
@@ -210,12 +246,6 @@ msgstr "Verwijder vlag"
 #: services/mail/src/lists.rs
 msgid "The flag must be “seen” or “flagged”."
 msgstr "De vlag moet ‘seen’ of ‘flagged’ zijn."
-
-#. The verb: moves messages to the archive
-#: services/mail/src/lists.rs
-#: services/mail/src/main.rs
-msgid "Archive"
-msgstr "Archiveer"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -287,36 +317,6 @@ msgstr "Dit bericht staat niet meer op de server."
 #: services/mail/src/live.rs
 msgid "The folder “{name}” couldn’t be created on the server: {reason}"
 msgstr "De map ‘{name}’ kon niet op de server worden aangemaakt: {reason}"
-
-#: services/mail/src/main.rs
-msgid "(No Subject)"
-msgstr "(Geen onderwerp)"
-
-#: services/mail/src/main.rs
-msgid "Downloading “{subject}”"
-msgstr "‘{subject}’ downloaden"
-
-#: services/mail/src/main.rs
-msgid "A change couldn’t be made on the server"
-msgstr "Een wijziging kon niet op de server worden aangebracht"
-
-#: services/mail/src/main.rs
-msgid "{count} new message"
-msgid_plural "{count} new messages"
-msgstr[0] "{count} nieuw bericht"
-msgstr[1] "{count} nieuwe berichten"
-
-#: services/mail/src/main.rs
-msgid "Reply"
-msgstr "Antwoord"
-
-#: services/mail/src/main.rs
-msgid "The message couldn’t be archived"
-msgstr "Het bericht kon niet worden gearchiveerd"
-
-#: services/mail/src/main.rs
-msgid "Sending “{subject}”"
-msgstr "‘{subject}’ versturen"
 
 #: services/mail/src/net.rs
 msgid "The server name isn’t valid."
