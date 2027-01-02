@@ -1,3 +1,4 @@
+use byo::Prop;
 use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
@@ -496,15 +497,17 @@ pub fn update(app: &mut App, page: &mut Page) {
             app.look.show_feature(page);
             let doing = match app.doing.as_str() {
                 "" => tr!("Starting"),
-                // The installer itself runs as another user, in English.
+                // The installer itself runs as another user. If it finds no translations there, these are in English.
                 doing => tr_now!(doing),
             };
-            let props = [
-                val("value", app.percent.to_string()),
-                val("max", "100"),
-                val("label", doing),
-                val("detail", formats::percent(f64::from(app.percent) / 100.0)),
-            ];
+            let mut props = vec![val("max", "100"), val("label", doing)];
+            props.extend(match app.percent {
+                Some(percent) => [
+                    val("value", percent.to_string()),
+                    val("detail", formats::percent(f64::from(percent) / 100.0)),
+                ],
+                None => [Prop::remove("value"), Prop::remove("detail")],
+            });
             app.sent.patch("progress-bar", "progress", &props, page);
         }
         _ => {}

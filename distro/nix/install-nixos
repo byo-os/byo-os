@@ -19,13 +19,44 @@ quoted() {
   printf '"%s"' "${text//\$/\\\$}"
 }
 
+# Not systemd-boot, as that replaces EFI/BOOT/BOOTX64.EFI, which another system may start with, and has the kernels in the partition
+# for UEFI, which is often too small for that if Windows has made it.
 if [ "$UEFI" = 1 ]; then
-  loader='boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.efi.efiSysMountPoint = "/boot/efi";'
+  # The folder would be named after the system otherwise, whose name has a slash in it.
+  loader='boot.loader.grub.efiSupport = true;
+  boot.loader.grub.mirroredBoots = [
+    { path = "/boot"; devices = [ "nodev" ]; efiSysMountPoint = "/boot/efi"; efiBootloaderId = "byo-os"; }
+  ];
+  boot.loader.efi = { canTouchEfiVariables = true; efiSysMountPoint = "/boot/efi"; };'
 else
   loader="boot.loader.grub.device = $(quoted "$DISK");"
 fi
+if [ "$WHOLE_DISK" = 1 ]; then
+  # Esc or F4 opens the menu.
+  loader+='
+  boot.loader.grub.timeoutStyle = "hidden";
+  boot.loader.timeout = 1;'
+  # Also where computers look that have forgotten the entry. Nobody else has anything on this disk.
+  [ "$UEFI" = 0 ] || loader+=$(
+    cat <<'END'
+
+  boot.loader.grub.extraInstallCommands = ''
+    for file in /boot/efi/EFI/byo-os/grub*.efi; do
+      name=''${file##*/grub}
+      name=''${name%.efi}
+      ${pkgs.coreutils}/bin/install -D "$file" "/boot/efi/EFI/BOOT/BOOT''${name^^}.EFI"
+    done
+  '';
+END
+  )
+else
+  loader+='
+  boot.loader.grub.useOSProber = true;
+  boot.loader.timeout = 8;'
+fi
+# The kernels of all versions in the menu are in /boot then, which has 1 GB.
+[ -z "$ENCRYPTED" ] || loader+='
+  boot.loader.grub.configurationLimit = 10;'
 # Its compression isn't among what nixos-generate-config finds out.
 files=
 if [ "$FILES" = btrfs ]; then

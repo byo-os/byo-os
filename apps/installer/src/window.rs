@@ -121,7 +121,7 @@ struct Search {
 pub(crate) enum Input {
     Commands(Vec<Command>),
     Step(String),
-    Percent(u8),
+    Percent(Option<u8>),
     /// The installation has ended.
     Ended(Result<(), String>),
     /// The keyboard couldn't be changed. If it could, this program ends with the session.
@@ -148,7 +148,8 @@ struct App {
     /// Who did something here last
     seat: String,
     doing: String,
-    percent: u8,
+    /// None if nobody knows
+    percent: Option<u8>,
     error: String,
     /// The number of the next request
     asked: u64,
@@ -280,7 +281,7 @@ impl App {
             actions: byo_kit::dialog::Actions::new(),
             seat: String::new(),
             doing: String::new(),
-            percent: 0,
+            percent: Some(0),
             error: String::new(),
             asked: 0,
             look,
@@ -808,7 +809,7 @@ impl App {
         let Some(target) = self.target() else { return };
         let mut plan = self.choices.plan(target);
         self.doing.clear();
-        self.percent = 0;
+        self.percent = Some(0);
         self.look.begin();
         self.step = Step::Work;
         match self.pages.model().is_ready() {
