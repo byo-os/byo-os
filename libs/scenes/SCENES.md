@@ -41,13 +41,25 @@ sheet from that, so a saver only reads the value with `ask.number("rain")`, `cho
 
 ### Cards and emoji
 
-Savers can ask for pictures that this crate doesn’t have, with `ask.piece("card:hearts-10", height)` or `"emoji:🥐"`. The kit gives them (`byo_kit::scenes::pieces()`), from the
+Savers can ask for pictures that this crate doesn’t have, with `ask.piece("card:hearts-10", height)` or `"emoji:🥐"`. The kit gives them (`byo_kit::scenes::furnish()`), from the
 same place as Solitaire and everybody else. They aren’t always there, so each saver also has something that it draws by itself. `pictures.rs` turns, bends and colors them. To
 see a saver with them, and with other settings:
 
 ```sh
 cargo run --release -p byo-kit --features scenes --example savers -- /tmp/out 1280x800 4,12 rainy-window style=lights rain=2
 ```
+
+### Text
+
+Whatever people read in a saver is marked with `tr_later!` or `trn!`, and said with `ask.speech()`: `say` gives lines in the language of the person, `count` has the right form for a
+number. Our own fonts only have Latin letters and few others. For all others, the kit gives a `Writer`, which lays out text with the fonts of the system, also from right to left
+and with letters that are joined (`libs/kit/src/writer.rs`). If there is no font for a translation, the text is in English. Look at savers with text in other languages:
+
+```sh
+LANGUAGE=ar cargo run --release -p byo-kit --features scenes --example savers -- /tmp/out 1280x800 5,10,15 crash-screens seconds=5
+```
+
+Some stays as it is: what programmers read, such as the messages of a kernel, has always been in English, and the verbs of Build Your Own all begin with the B of our name.
 
 ### Where shapes are from
 
@@ -58,7 +70,7 @@ Many of them are after famous ones, but none has pictures, sounds, names or code
 
 ## Rules for new ones
 
-- No pictures or fonts in files, and shapes only if code can't make them in a moment. Text is drawn with the letters in `text.rs`.
+- No pictures or fonts in files, and shapes only if code can't make them in a moment. Text is drawn with `text.rs`.
 - No logos, names or characters of others. “In the manner of” is fine, a copy isn’t.
 - Chance comes from the seed, so that the small picture in Settings shows what one gets.
 - The tests draw all of them, also very small and very wide, and check that no ID is there twice, and that each setting changes something.

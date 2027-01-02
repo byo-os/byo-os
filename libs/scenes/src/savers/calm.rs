@@ -6,13 +6,13 @@ use tiny_skia::{Path, PathBuilder, Pixmap};
 
 use super::options::{AMOUNT, COLOR, NATURAL_COLOR, SIZE, SPEED, Tint, choice, much, switch};
 use super::street::Street;
-use super::{About, Ask, Group, Now, Saver};
+use super::{About, Ask, Group, Now, Saver, Speech};
 use crate::draw::{
     Color, Ink, Sheet, add, curve, hex, hsv, mix, polygon, put, ramp, rows, scale, smooth,
 };
 use crate::noise::{Chance, at, rough, soft};
 use crate::pictures;
-use crate::text::{self, Font};
+use crate::text::Font;
 use crate::walls::{art, fun};
 
 const SKIES: [(&str, &str); 5] = [
@@ -54,7 +54,10 @@ pub const ALL: &[About] = &[
         themes: &["ceramic", "cupertino-classic", "cupertino-vintage"],
         lines: 1080,
         settings: &[SPEED, COLOR],
-        make: |ask| Box::new(Hello(ask.seed, ask.tint())),
+        make: |ask| {
+            let (seed, tint, speech) = (ask.seed, ask.tint(), ask.speech());
+            Box::new(Hello { seed, tint, speech })
+        },
     },
     About {
         id: "aquarium",
@@ -263,9 +266,13 @@ impl Saver for Drift {
 
 // Hello
 
-struct Hello(u64, Tint);
+struct Hello {
+    seed: u64,
+    tint: Tint,
+    speech: Speech,
+}
 
-const WORDS: [&str; 22] = [
+const WORDS: [&str; 32] = [
     "hello",
     "hola",
     "bonjour",
@@ -282,12 +289,22 @@ const WORDS: [&str; 22] = [
     "sveiki",
     "tere",
     "szia",
-    "namaste",
+    "नमस्ते",
     "xin chào",
-    "konnichiwa",
+    "こんにちは",
     "habari",
     "dia duit",
     "saluton",
+    "你好",
+    "안녕",
+    "مرحبا",
+    "שלום",
+    "สวัสดี",
+    "привіт",
+    "γεια",
+    "سلام",
+    "сайн уу",
+    "halo",
 ];
 
 impl Saver for Hello {
@@ -296,17 +313,26 @@ impl Saver for Hello {
         const LONG: f32 = 6.5;
         let number = (now.time / LONG) as usize;
         let t = now.time % LONG;
-        // Ours comes first, and then any other.
-        let mut chance = Chance::new(self.0 ^ (number as u64 / WORDS.len() as u64));
+        // That of whoever is here comes first, and then any other.
+        let mut chance = Chance::new(self.seed ^ (number as u64 / WORDS.len() as u64));
         let mut order: Vec<usize> = (0..WORDS.len()).collect();
         chance.shuffle(&mut order);
-        let word = if number == 0 {
-            WORDS[0]
-        } else {
-            WORDS[order[number % WORDS.len()]]
+        // Those that no font has are left out.
+        let mut next = (0..WORDS.len())
+            .map(|i| WORDS[order[(number + i) % WORDS.len()]])
+            .filter_map(|w| self.speech.writing.lines(w, Font::Script, None));
+        let line = match number {
+            // Translators: What one says to somebody, as a word that is written by hand. In small letters
+            0 => self
+                .speech
+                .say(tr_later!("greeting", "hello"), &[], Font::Script, None),
+            _ => next.next().unwrap_or_default(),
         };
-        let hue = at(number as i32, 1, self.0 as u32);
-        let tint = self.1;
+        let Some(line) = line.first() else {
+            return;
+        };
+        let hue = at(number as i32, 1, self.seed as u32);
+        let tint = self.tint;
         let (one, two) = (tint.hsv(hue, 0.55, 1.0), tint.hsv(hue + 0.22, 0.60, 1.0));
         let (a, b) = (
             tint.hsv(hue - 0.12, 0.72, 0.26),
@@ -321,14 +347,17 @@ impl Saver for Hello {
             )
         });
         let fade = smooth(LONG, LONG - 0.9, t);
-        if let Some(path) = text::centered(word, Font::Script, 1.0) {
+        let to_middle = tiny_skia::Transform::from_translate(-line.wide / 2.0, 0.35);
+        let path = line.shape(usize::MAX);
+        if let Some(path) = path.and_then(|p| p.transform(to_middle)) {
             let long = path.bounds().width().max(0.1);
             let size = (w * 0.70 / long).min(h * 0.62);
             let to = put(w / 2.0, h * 0.5, 0.0, size);
-            // It appears from left to right, as if someone wrote it.
+            // It appears in the direction in which one reads, as if someone wrote it.
             let half = long / 2.0 * size;
-            let pen = w / 2.0 - half * 1.3 + smooth(0.2, 3.0, t) * half * 2.6;
-            let soft = half * 0.22;
+            let way = if line.is_rtl { -1.0 } else { 1.0 };
+            let pen = w / 2.0 + way * half * (smooth(0.2, 3.0, t) * 2.6 - 1.3);
+            let soft = half * 0.22 * way;
             let (left, right) = ((w / 2.0 - half, 0.0), (w / 2.0 + half, 0.0));
             // Gradients are moved with the shape, so make the shape larger itself.
             if let Some(path) = path.transform(to) {

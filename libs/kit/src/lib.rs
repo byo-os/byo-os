@@ -90,3 +90,5 @@ pub mod weather;
 pub mod web;
 pub mod widgets;
 pub mod windows_symbols;
+#[cfg(feature = "scenes")]
+mod writer;

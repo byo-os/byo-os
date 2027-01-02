@@ -108,7 +108,7 @@ fn begin(wish: &Wish, lines: u32) -> (Ask, Sheet) {
     let mut ask = Ask::new(size, wish.seed);
     ask.text.clone_from(&wish.text);
     ask.values = Values::parse(&wish.options);
-    ask.pieces = Some(byo_kit::scenes::pieces());
+    byo_kit::scenes::furnish(&mut ask);
     let wall = wish.wall.as_ref();
     let wall = wall.and_then(|(path, fit)| wallpaper::of(path, size, *fit, [0; 3], wish.is_light));
     let wall = wall.unwrap_or_else(|| wallpaper::own(size, wish.is_light));
@@ -144,7 +144,7 @@ impl Clock {
         let minute = jiff::Timestamp::now().as_second() / 60;
         if self.minute.replace(minute) != Some(minute) {
             let time = jiff::Zoned::now();
-            let of = |format| formats::drawn_time(&time, format);
+            let of = |format| formats::time(&time, format);
             self.now.clock = of("%H:%M");
             self.now.date = of("%A, %-d %B");
         }

@@ -3,12 +3,17 @@
 //! ```sh
 //! cargo run -p byo-kit --features scenes --example savers -- <folder> 640x400 4,8 <id> [speed=2…]
 //! ```
+//!
+//! `LANGUAGE=ja` has them in Japanese.
 
 use byo_kit::icons::Picture;
 use byo_scenes::draw::Sheet;
 use byo_scenes::savers::{self, Ask, Now, Values};
 
 fn main() {
+    if let Ok(language) = std::env::var("LANGUAGE") {
+        byo_kit::localized::set(&[language]);
+    }
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [folder, size, times, id, values @ ..] = &args[..] else {
         panic!("<folder> <size> <seconds,…> <id> [name=value…]");
@@ -19,7 +24,7 @@ fn main() {
     let times: Vec<f32> = times.collect();
     let about = savers::find(id).expect("there is no such screen saver");
     let mut ask = Ask::new(size, 7);
-    ask.pieces = Some(byo_kit::scenes::pieces());
+    byo_kit::scenes::furnish(&mut ask);
     ask.values = Values::parse(&values.join("\n"));
     let (mut saver, mut sheet) = (about.make(&ask), Sheet::new(size.0, size.1));
     let frames = (times.iter().copied().fold(0.0, f32::max) * 30.0) as usize;

@@ -5,11 +5,11 @@ use std::sync::mpsc::{Receiver, channel};
 use tiny_skia::{FilterQuality, IntSize, Pixmap, PixmapPaint, Transform};
 
 use super::options::{COLOR, SIZE, SPEED, Tint, choice, count, switch};
-use super::{About, Ask, Group, Now, Pictures, Saver};
+use super::{About, Ask, Group, Now, Pictures, Saver, Speech};
 use crate::draw::{Color, Ink, Sheet, hex, mix, put, smooth};
 use crate::logo;
 use crate::noise::Chance;
-use crate::text::{self, Font};
+use crate::text::{Font, Part};
 use crate::walls;
 
 const FONTS: [(&str, &str); 4] = [
@@ -44,6 +44,7 @@ pub const ALL: &[About] = &[
                 size: ask.number("size"),
                 tint: ask.tint(),
                 has_date: ask.is("date"),
+                speech: ask.speech(),
             })
         },
     },
@@ -96,6 +97,7 @@ struct Clock {
     size: f32,
     tint: Tint,
     has_date: bool,
+    speech: Speech,
 }
 
 impl Saver for Clock {
@@ -104,7 +106,7 @@ impl Saver for Clock {
         let short = w.min(h);
         sheet.clear([0.0; 3]);
         let t = now.time + self.shift * 11.0;
-        let (_, long) = text::line(&now.clock, Font::Round);
+        let long = self.speech.writing.line(&now.clock, Font::Round).wide;
         let size = (short * 0.34 * self.size).min(0.72 * w / long.max(0.1));
         // Nothing stays in one place, which old screens would remember. All of it can be seen.
         let room = |all: f32, own: f32, much: f32| (all * 0.47 - own / 2.0).clamp(0.0, all * much);
@@ -116,7 +118,8 @@ impl Saver for Clock {
             self.tint.hsv(hue + 0.14, 0.60, 1.0),
         );
         sheet.glow(x, y, short * 0.75, mix(a, b, 0.5), 0.16);
-        if let Some(path) = text::centered(&now.clock, Font::Round, size) {
+        let writing = &mut self.speech.writing;
+        if let Some(path) = writing.centered(&now.clock, Font::Round, size) {
             let ink = Ink::linear(
                 (-size, -size * 0.4),
                 (size, size * 0.4),
@@ -127,7 +130,7 @@ impl Saver for Clock {
         if !self.has_date {
             return;
         }
-        if let Some(path) = text::centered(&now.date, Font::Round, size * 0.19) {
+        if let Some(path) = writing.centered(&now.date, Font::Round, size * 0.19) {
             let ink = Ink::plain(mix(a, [1.0; 3], 0.5), 0.75);
             sheet.place(&path, &ink, put(x, y + size * 0.58, 0.0, 1.0));
         }
@@ -135,8 +138,10 @@ impl Saver for Clock {
 }
 
 struct Message {
-    letters: Vec<(Option<tiny_skia::Path>, f32)>,
+    /// What moves together, from left to right
+    letters: Vec<Part>,
     long: f32,
+    is_rtl: bool,
     at: (f32, f32),
     way: (f32, f32),
     tint: Tint,
@@ -145,23 +150,32 @@ struct Message {
 impl Message {
     fn new(ask: &Ask) -> Self {
         let mut chance = Chance::new(ask.seed);
-        let text: String = match ask.text.trim() {
-            "" => "Back in a minute".to_owned(),
-            text => text.chars().take(120).collect(),
-        };
         let font = match &*ask.choice("font") {
             "script" => Font::Script,
             "mono" => Font::Mono,
             "pixel" => Font::Pixel,
             _ => Font::Round,
         };
-        let letters: Vec<_> = text
-            .chars()
-            .map(|c| text::line(c.encode_utf8(&mut [0; 4]), font))
-            .collect();
+        let mut speech = ask.speech();
+        let line = match ask.text.trim() {
+            // Translators: What the screen of someone says who is away for a moment
+            "" => speech
+                .say(tr_later!("Back in a minute"), &[], font, None)
+                .first()
+                .cloned(),
+            text => {
+                let text: String = text.chars().take(120).collect();
+                Some(speech.writing.line(&text, font))
+            }
+        };
+        let line = match line {
+            Some(line) if line.is_joined => line.in_words(),
+            line => line.unwrap_or_default(),
+        };
         Self {
-            long: letters.iter().map(|l| l.1).sum::<f32>().max(0.5),
-            letters,
+            long: line.wide.max(0.5),
+            is_rtl: line.is_rtl,
+            letters: line.parts,
             at: (chance.range(0.3, 0.7), chance.range(0.3, 0.7)),
             way: (0.055, 0.041),
             tint: ask.tint(),
@@ -185,25 +199,32 @@ impl Saver for Message {
         let (w, h) = sheet.size();
         sheet.clear([0.0; 3]);
         let size = (w * 0.80 / self.long).min(h * 0.24);
-        // Long ones go through from right to left.
+        // Long ones go through, so that one can read them.
         let is_long = size < h * 0.07;
         let size = size.max(h * 0.07);
         let (wide, high) = (self.long * size, size * 1.5);
         bounce(&mut self.at.0, &mut self.way.0, now.step);
         bounce(&mut self.at.1, &mut self.way.1, now.step);
         let x = match is_long {
+            true if self.is_rtl => (now.time * h * 0.16) % (wide + w) - wide,
             true => w - (now.time * h * 0.16) % (wide + w),
             // Some space at both sides, as the letters swing
             false => size * 0.15 + self.at.0 * (w - wide - size * 0.3).max(0.0),
         };
         let y = high * 0.5 + self.at.1 * (h - high).max(0.0);
-        let mut along = 0.0;
-        for (i, (path, wide)) in self.letters.iter().enumerate() {
+        for (
+            i,
+            Part {
+                x: along,
+                wide,
+                shape,
+            },
+        ) in self.letters.iter().enumerate()
+        {
             let t = now.time * 2.1 - i as f32 * 0.42;
             let here = x + (along + wide / 2.0) * size;
-            along += wide;
-            let Some(path) = path else { continue };
-            if here < -size || here > w + size {
+            let Some(path) = shape else { continue };
+            if here + wide * size < -size || here - wide * size > w + size {
                 continue;
             }
             let color = self.tint.hsv(now.time * 0.03 + i as f32 * 0.022, 0.62, 1.0);

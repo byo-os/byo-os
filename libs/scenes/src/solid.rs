@@ -591,8 +591,17 @@ impl View {
                 .iter_mut()
                 .for_each(|band| band.push(i as u32));
         }
+        // Only the rows where it is, so that little ones don't need threads
+        let is_used = |band: &Vec<u32>| !band.is_empty();
+        let Some(top) = bands.iter().position(is_used) else {
+            return;
+        };
+        let end = bands.iter().rposition(is_used).map_or(0, |b| b + 1);
+        let (top, end) = (top * BAND, (end * BAND).min(self.height));
         let eye = self.eye.at;
-        rows(&mut self.pixels, self.width, |y, row| {
+        let pixels = &mut self.pixels[top * self.width..end * self.width];
+        rows(pixels, self.width, |y, row| {
+            let y = y + top;
             let py = y as f32 + 0.5;
             // First what is in front, so that only what one sees needs a color
             let mut front: Vec<u32> = Vec::new();

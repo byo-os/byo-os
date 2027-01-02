@@ -1,4 +1,4 @@
-//! What screen savers show that isn't in `byo-scenes`: the cards of Solitaire, and emoji.
+//! What screen savers show that isn't in `byo-scenes`: the cards of Solitaire, emoji, and words in the language of people.
 
 use std::sync::{Arc, LazyLock};
 
@@ -6,6 +6,7 @@ use byo_scenes::savers;
 
 use crate::cards::{Card, art};
 use crate::icons::{self, Picture};
+use crate::localized::Domain;
 use crate::pieces::{Files, Look};
 
 /// `card:hearts-10` or `emoji:🥐`
@@ -23,8 +24,33 @@ fn draw(name: &str, height: u32) -> Option<Picture> {
     CARDS.read(card, height).or_else(own)
 }
 
+/// Gives a saver all of it.
+pub fn furnish(ask: &mut savers::Ask) {
+    ask.pieces = Some(pieces());
+    ask.words = Some(words());
+    ask.writer = Some(crate::writer::writer());
+}
+
+fn words() -> savers::Words {
+    Arc::new(|text, arguments, several| {
+        let domain = Domain("byo-scenes");
+        let (context, text) = match text.split_once('\u{4}') {
+            Some((context, text)) => (Some(context), text),
+            None => (None, text),
+        };
+        let arguments: Vec<_> = arguments
+            .iter()
+            .map(|(name, value)| (*name, value as &dyn std::fmt::Display))
+            .collect();
+        match several {
+            Some((many, n)) => domain.count(context, (text, many), f64::from(n), &arguments),
+            None => domain.say(context, text, &arguments),
+        }
+    })
+}
+
 /// For `Ask::pieces`
-pub fn pieces() -> savers::Pieces {
+fn pieces() -> savers::Pieces {
     Arc::new(|name, height| {
         let picture = draw(name, height)?;
         Some((picture.width, picture.height, picture.rgba))

@@ -5,13 +5,14 @@ use std::f32::consts::{PI, TAU};
 use tiny_skia::{Path, PathBuilder, Pixmap, Transform};
 
 use super::balloons::{Room, Tone};
+use super::crashes::Crashes;
 use super::options::{AMOUNT, COLOR, SIZE, SPEED, Tint, count, much, percent, switch};
-use super::{About, Ask, Group, Now, Saver};
+use super::{About, Ask, Group, Now, Saver, Speech};
 use crate::draw::{Color, Ink, Sheet, add, curve, hex, mix, polygon, put, rounded, scale, smooth};
 use crate::noise::{Chance, at, rough, soft};
 use crate::pictures;
 use crate::solid::{Hit, Mesh, Place, V3, View, dot, unit};
-use crate::text::{self, Font};
+use crate::text::{self, Font, Writing};
 use crate::walls::fun;
 
 pub const ALL: &[About] = &[
@@ -55,7 +56,7 @@ pub const ALL: &[About] = &[
             (5.0, 60.0),
             12.0,
         )],
-        make: |ask| Box::new(Crashes(ask.seed, ask.number("seconds"))),
+        make: |ask| Box::new(Crashes::new(ask)),
     },
     About {
         id: "sand-clock",
@@ -618,6 +619,7 @@ struct Sheep {
     chance: Chance,
     pictures: Vec<Pixmap>,
     has_number: bool,
+    speech: Speech,
 }
 
 impl Sheep {
@@ -645,6 +647,7 @@ impl Sheep {
             chance: Chance::new(ask.seed),
             pictures: all.into_iter().flatten().collect(),
             has_number: ask.is("number"),
+            speech: ask.speech(),
         }
     }
 
@@ -846,270 +849,25 @@ impl Saver for Sheep {
         // How many there were
         if self.count > 0 && self.has_number {
             let pop = 1.0 + 0.25 * smooth(0.66, 0.5, t) * smooth(0.49, 0.52, t);
-            let number = self.count.to_string();
-            if let Some(path) = text::centered(&number, Font::Round, h * 0.19) {
+            // Translators: How many someone who counts them to fall asleep has seen so far
+            let line = (self.speech).count(
+                trn!("{count} sheep", "{count} sheep"),
+                self.count,
+                Font::Round,
+            );
+            let size = (h * 0.15).min(w * 0.8 / line.wide.max(0.1));
+            let to = put(w * 0.5, h * 0.33, 0.0, pop * size);
+            if let Some(path) = line.shape(usize::MAX) {
                 let ink = Ink::plain(hex(0xfff3cf), 0.92);
-                sheet.place(&path, &ink, put(w * 0.5, h * 0.30, 0.0, pop));
+                let to = to.pre_translate(-line.wide / 2.0, 0.35);
+                sheet.place(&path, &ink, to);
             }
-            let word = match self.count % 60 {
-                0..8 => "sheep",
-                8..20 => "sheeep",
-                20..32 => "sheeeeep…",
-                32..46 => "zzsheezz",
-                _ => "zzzzzzz",
-            };
-            let word = if self.count == 1 {
-                "sheep, so far"
-            } else {
-                word
-            };
-            if let Some(path) = text::centered(word, Font::Round, h * 0.040) {
+            // Whoever counts gets tired, and starts again every minute.
+            let tired = (self.count % 60 / 8) as usize;
+            let word = "z".repeat(tired);
+            if let Some(path) = text::centered(&word, Font::Round, h * 0.045) {
                 let ink = Ink::plain(hex(0xcfcaf2), 0.9);
-                sheet.place(&path, &ink, put(w * 0.5, h * 0.425, 0.0, 1.0));
-            }
-        }
-    }
-}
-
-// Crashes
-
-/// Which order they come in, and for how long each stays
-struct Crashes(u64, f32);
-
-struct Page {
-    back: u32,
-    ink: u32,
-    font: Font,
-    /// How many lines there are from top to bottom
-    lines: f32,
-    /// In the middle, or from the upper left corner
-    is_middle: bool,
-    text: &'static str,
-}
-
-const PAGES: [Page; 9] = [
-    Page {
-        back: 0x0000a8,
-        ink: 0xffffff,
-        font: Font::Mono,
-        lines: 21.0,
-        is_middle: true,
-        text: "BYO/OS\n\nA screen saver has occurred at 0028:C0FFEE00. The current\napplication will not be terminated.\n\n*  Press any key to go back to what you were doing.\n*  Press CTRL+ALT+DEL to feel something.\n\nPress any key to continue _",
-    },
-    Page {
-        back: 0x0078d7,
-        ink: 0xffffff,
-        font: Font::Round,
-        lines: 22.0,
-        is_middle: false,
-        text: "\n\n :(\n\n Your PC ran into a problem that it couldn’t handle,\n and now it needs a hug.\n\n %% complete\n\n If you want to know more, you can search online later\n for this error: NOT_ACTUALLY_AN_ERROR",
-    },
-    Page {
-        back: 0x000000,
-        ink: 0xff2020,
-        font: Font::Mono,
-        lines: 26.0,
-        is_middle: false,
-        text: "\n#\n       Software Failure.    Press left mouse button to continue.\n\n                 Meditation #00000004.0000CAFE\n#",
-    },
-    Page {
-        back: 0x000000,
-        ink: 0xd8d8d8,
-        font: Font::Mono,
-        lines: 38.0,
-        is_middle: false,
-        text: "[    0.000000] Linux version 2.6.byo (root@localhost) #1 SMP\n[    0.131072] BUG: unable to handle kernel boredom at 0000000000000042\n[    0.131080] IP: [<ffffffff810c0de5>] look_out_of_window+0x2a/0x1f0\n[    0.131093] Oops: 0002 [#1] PREEMPT SMP\n[    0.131101] CPU: 0 PID: 1 Comm: init Not tainted, just tired\n[    0.131117] Call Trace:\n[    0.131121]  [<ffffffff8107beef>] ? count_sheep+0x80/0x80\n[    0.131126]  [<ffffffff810face0>] make_tea+0x1e/0x30\n[    0.131131]  [<ffffffff8100b1e5>] wait_for_human+0xff/0x100\n[    0.131140] Code: 48 65 6c 6c 6f 20 74 68 65 72 65 21\n[    0.131152] ---[ end trace 7e57ab1e0ff1ce ]---\n[    0.131160] Kernel panic - not syncing: Attempted to take a nap!",
-    },
-    Page {
-        back: 0x3a3a3c,
-        ink: 0xffffff,
-        font: Font::Round,
-        lines: 24.0,
-        is_middle: true,
-        text: "You need to restart your afternoon.\nHold down the power nap for several minutes,\nor press the snooze button.\n\nVeuillez redémarrer votre après-midi.\n\nSie müssen Ihren Nachmittag neu starten.\n\nDebe reiniciar la tarde.",
-    },
-    Page {
-        back: 0x000000,
-        ink: 0xc8c8c8,
-        font: Font::Mono,
-        lines: 30.0,
-        is_middle: false,
-        text: "Starting BYO-DOS...\n\nC:\\>dir *.fun\n\n Volume in drive C is COFFEE\n Directory of C:\\\n\nFile not found\n\nC:\\>work\nNot ready reading drive A\nAbort, Retry, Fail? r\n\nNot ready reading drive A\nAbort, Retry, Fail? r\n\nNot ready reading human\nAbort, Retry, Coffee? _",
-    },
-    Page {
-        back: 0x1d2b53,
-        ink: 0x9fb4ff,
-        font: Font::Mono,
-        lines: 25.0,
-        is_middle: false,
-        text: "\n     **** BYO 64 BASIC V2 ****\n\n  64K RAM SYSTEM  38911 BASIC BYTES FREE\n\n READY.\n 10 PRINT \"GO OUTSIDE \";\n 20 GOTO 10\n RUN\n GO OUTSIDE GO OUTSIDE GO OUTSIDE\n GO OUTSIDE GO OUTSIDE GO OUTSIDE\n GO OUTSIDE GO OUTSI\n BREAK IN 10\n READY.\n _",
-    },
-    Page {
-        back: 0x003c3c,
-        ink: 0x7dffb0,
-        font: Font::Mono,
-        lines: 30.0,
-        is_middle: false,
-        text: "\n PANIC: cpu 0: nobody at keyboard, and it’s quiet\n\n syncing thoughts... 12 7 3 1 done\n dumping to dev 1b, offset 1337\n dump succeeded, whatever that means\n\n >> boot -flags dream\n\n rebooting... rebooting... maybe later\n\n ok _",
-    },
-    Page {
-        back: 0xffffff,
-        ink: 0x000000,
-        font: Font::Pixel,
-        lines: 26.0,
-        is_middle: true,
-        text: "Sorry, a system smile occurred.\n\n“Finder’s Keepers”\nerror type 1 (nobody is here)\n\n[ Restart ]      [ Resume ]",
-    },
-];
-
-impl Saver for Crashes {
-    fn draw(&mut self, sheet: &mut Sheet, now: &Now) {
-        let long_each = self.1;
-        let (w, h) = sheet.size();
-        let number = (now.time / long_each) as usize;
-        let t = now.time % long_each;
-        let mut chance = Chance::new(self.0 ^ (number / PAGES.len()) as u64);
-        let mut order: Vec<_> = (0..PAGES.len()).collect();
-        chance.shuffle(&mut order);
-        let page = &PAGES[order[number % PAGES.len()]];
-        let (back, ink) = (hex(page.back), hex(page.ink));
-        sheet.clear(back);
-        if t < 0.35 {
-            return sheet.clear([0.0; 3]);
-        }
-        let is_slow = !page.is_middle && page.font == Font::Mono;
-        let percent = ((t - 0.5) * 11.0).clamp(0.0, 100.0) as u32;
-        let text = page.text.replace("%%", &format!("{percent}%"));
-        let line = (h / page.lines).min(w / 44.0);
-        // Typed a few characters after the other, where that fits
-        let count = if is_slow {
-            ((t - 0.4) * 190.0) as usize
-        } else {
-            usize::MAX
-        };
-        let all: Vec<&str> = text.lines().collect();
-        let long = all
-            .iter()
-            .map(|l| text::line(l, page.font).1)
-            .fold(0.0, f32::max);
-        let size = (line * 0.84).min(w * 0.92 / long.max(1.0));
-        let line = size / 0.84;
-        let high = all.len() as f32 * line;
-        let (left, top) = match page.is_middle {
-            true => ((w - long * size) / 2.0, (h - high) / 2.0),
-            false => (w * 0.03, h * 0.045),
-        };
-        let mut done = 0;
-        for (i, words) in all.iter().enumerate() {
-            if done >= count {
-                break;
-            }
-            let part: String = words.chars().take(count - done).collect();
-            done += words.chars().count() + 6;
-            let y = top + (i as f32 + 0.8) * line;
-            let is_face = words.trim() == ":(";
-            let (part, size) = if is_face {
-                (part, size * 4.0)
-            } else {
-                (part, size)
-            };
-            let is_blink = (now.time * 1.6).fract() < 0.5;
-            let part = if is_blink {
-                part.replace('_', " ")
-            } else {
-                part
-            };
-            let (path, wide) = text::line(&part, page.font);
-            // The name on top is in a box.
-            let is_head = i == 0 && page.back == 0x0000a8;
-            let x = if is_head {
-                (w - wide * size) / 2.0
-            } else {
-                left
-            };
-            let color = if is_head { back } else { ink };
-            if is_head {
-                sheet.rect(
-                    x - size * 0.5,
-                    y - size,
-                    wide * size + size,
-                    size * 1.3,
-                    &Ink::plain(hex(0xaaaaaa), 1.0),
-                );
-            }
-            if let Some(path) = path {
-                let lift = if is_face { size * 0.15 } else { 0.0 };
-                sheet.place(&path, &Ink::plain(color, 1.0), put(x, y + lift, 0.0, size));
-            }
-        }
-        if page.back == 0 && page.ink == 0xff2020 && (now.time * 1.1).fract() < 0.6 {
-            // The red frame
-            let thick = line * 0.35;
-            let (x, y, high) = (w * 0.02, h * 0.03, line * 7.0);
-            for (x, y, w, h) in [
-                (x, y, w * 0.96, thick),
-                (x, y + high - thick, w * 0.96, thick),
-                (x, y, thick, high),
-                (w * 0.98 - thick, y, thick, high),
-            ] {
-                sheet.rect(x, y, w, h, &Ink::plain(ink, 1.0));
-            }
-        }
-        if page.text.starts_with("\n#") {
-            // What marks where that frame is isn't for people.
-            sheet.rect(
-                w * 0.03 - 1.0,
-                h * 0.045 + line,
-                size * 0.7,
-                line,
-                &Ink::plain(back, 1.0),
-            );
-            sheet.rect(
-                w * 0.03 - 1.0,
-                h * 0.045 + line * 5.0,
-                size * 0.7,
-                line,
-                &Ink::plain(back, 1.0),
-            );
-        }
-        if page.back == 0xffffff {
-            // A box around it, and a bomb that was never lit
-            let (bw, bh) = (long * size + line * 5.0, high + line * 3.0);
-            let (x, y) = ((w - bw) / 2.0, (h - bh) / 2.0);
-            let ink = Ink::plain([0.0; 3], 1.0).sharp();
-            let thin = (h / 400.0).max(1.0).round();
-            for inset in [0.0, thin * 3.0] {
-                let much = if inset == 0.0 { thin } else { thin * 2.0 };
-                let (x, y, bw, bh) = (x + inset, y + inset, bw - inset * 2.0, bh - inset * 2.0);
-                for (x, y, w, h) in [
-                    (x, y, bw, much),
-                    (x, y + bh - much, bw, much),
-                    (x, y, much, bh),
-                    (x + bw - much, y, much, bh),
-                ] {
-                    sheet.rect(x, y, w, h, &ink);
-                }
-            }
-            let (bx, by, r) = (x + line * 1.6, y + line * 2.4, line * 0.62);
-            sheet.circle(bx, by, r, &Ink::plain([0.0; 3], 1.0));
-            sheet.circle(
-                bx - r * 0.35,
-                by - r * 0.35,
-                r * 0.18,
-                &Ink::plain([1.0; 3], 1.0),
-            );
-            sheet.line(
-                (bx + r * 0.5, by - r * 0.7),
-                (bx + r * 1.0, by - r * 1.4),
-                thin * 1.6,
-                &Ink::plain([0.0; 3], 1.0),
-            );
-            // It wears a smile.
-            let mut smile = PathBuilder::new();
-            smile.move_to(bx - r * 0.35, by + r * 0.2);
-            smile.quad_to(bx, by + r * 0.65, bx + r * 0.35, by + r * 0.2);
-            if let Some(smile) = smile.finish() {
-                sheet.stroke(&smile, &Ink::plain([1.0; 3], 1.0), thin * 1.2);
+                sheet.place(&path, &ink, put(w * 0.5, h * 0.45, 0.0, 1.0));
             }
         }
     }
@@ -1126,6 +884,7 @@ struct Sand {
     /// Where it should be for the time
     form: Vec<bool>,
     shown: String,
+    writing: Writing,
     left: f32,
     /// How long everything still falls down
     opens: f32,
@@ -1146,6 +905,7 @@ impl Sand {
             grains: vec![0; wide * high],
             form: vec![false; wide * high],
             shown: String::new(),
+            writing: ask.speech().writing,
             left: 0.0,
             opens: 0.0,
             chance: Chance::new(ask.seed),
@@ -1158,9 +918,9 @@ impl Sand {
     fn shape(&mut self, clock: &str) {
         let (w, h) = (self.wide as u32, self.high as u32);
         let mut sheet = Sheet::new(w, h);
-        let (_, long) = text::line(clock, Font::Round);
+        let long = self.writing.line(clock, Font::Round).wide;
         let size = (w as f32 * 0.86 / long.max(0.5)).min(h as f32 * 0.72);
-        if let Some(path) = text::centered(clock, Font::Round, size) {
+        if let Some(path) = self.writing.centered(clock, Font::Round, size) {
             sheet.place(
                 &path,
                 &Ink::plain([1.0; 3], 1.0),

@@ -90,7 +90,7 @@ pub const ALL: &[About] = &[
         group: Group::Classic,
         note: tr_later!("Our letters come out of the dark and fly past."),
         themes: &["redmond-vintage", "redmond-classic"],
-        lines: 1080,
+        lines: 720,
         settings: &[
             SPEED,
             AMOUNT,
@@ -395,6 +395,8 @@ struct Flying {
     view: View,
     all: Vec<Thing>,
     letters: Vec<Mesh>,
+    /// The same with fewer corners, for those far away
+    simple: Vec<Mesh>,
     look: Look,
     chance: Chance,
 }
@@ -433,6 +435,7 @@ impl Flying {
             view,
             all,
             letters: look::letters(3),
+            simple: look::letters(1),
             look: Look::of(ask),
             chance,
         }
@@ -447,6 +450,8 @@ impl Saver for Flying {
                 one.at = a_place(&mut self.chance, FAR);
             }
         }
+        // What is behind others needs no colors then.
+        self.all.sort_by(|a, b| b.at[2].total_cmp(&a.at[2]));
         self.view.clear(|x, y| {
             let far = (x - 0.5).hypot(y - 0.5);
             mix(hex(0x12142c), hex(0x020207), smooth(0.0, 0.6, far))
@@ -466,7 +471,11 @@ impl Saver for Flying {
                 .turn(2, turn[2] * 0.5);
             // They come out of the dark.
             let seen = smooth(FAR, FAR * 0.55, -at[2]);
-            for (i, letter) in self.letters.iter().enumerate() {
+            let letters = match -at[2] < FAR * 0.3 {
+                true => &self.letters,
+                false => &self.simple,
+            };
+            for (i, letter) in letters.iter().enumerate() {
                 if *what < 3 && i != *what {
                     continue;
                 }

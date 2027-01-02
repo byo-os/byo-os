@@ -20,7 +20,7 @@ Any key, click or movement ends it, and the program below doesn’t hear about t
 Most have settings of their own, such as how fast they are. `byo-scenes` says which there are, and Settings shows them. What someone has changed is a line in
 `options`, such as `pipes.speed=1.5`.
 
-Cards and emoji are the same as elsewhere: `byo_kit::scenes::pieces()` gives them to those that have some.
+Cards and emoji are the same as elsewhere: `byo_kit::scenes::furnish()` gives them to those that have some, with texts in the language of the person and the letters for them.
 
 ## With the lock screen
 

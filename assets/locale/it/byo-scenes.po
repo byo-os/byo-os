@@ -93,6 +93,11 @@ msgstr "Dritto nell’angolo"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Il nostro logo va da un bordo all’altro. Centrerà l’angolo?"
 
+#. What the screen of someone says who is away for a moment
+#: libs/scenes/src/savers/basics.rs
+msgid "Back in a minute"
+msgstr "Torno tra un minuto"
+
 #: libs/scenes/src/savers/calm.rs
 msgctxt "colors"
 msgid "Sunset"
@@ -245,6 +250,12 @@ msgstr "Muffa melmosa"
 #: libs/scenes/src/savers/calm.rs
 msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "Migliaia di esserini che si cercano e costruiscono strade."
+
+#. What one says to somebody, as a word that is written by hand. In small letters
+#: libs/scenes/src/savers/calm.rs
+msgctxt "greeting"
+msgid "hello"
+msgstr "ciao"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Letters and logos"
@@ -410,6 +421,88 @@ msgstr "Tavolo"
 #: libs/scenes/src/savers/classics.rs
 msgid "Leave trails"
 msgstr "Lascia scie"
+
+#. A joke about screens of old systems that had crashed. They said that an error has occurred
+#: libs/scenes/src/savers/crashes.rs
+msgid "A screen saver has occurred at {address}. The current application will not be terminated."
+msgstr "Si è verificato un salvaschermo all’indirizzo {address}. L’applicazione corrente non verrà terminata."
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Press any key to go back to what you were doing."
+msgstr "Premi un tasto qualsiasi per tornare a ciò che stavi facendo."
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Press Ctrl+Alt+Del to feel something."
+msgstr "Premi Ctrl+Alt+Canc per provare qualcosa."
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Press any key to continue"
+msgstr "Premi un tasto qualsiasi per continuare"
+
+#. A joke about screens of systems that have crashed
+#: libs/scenes/src/savers/crashes.rs
+msgid "Your PC ran into a problem that it couldn’t handle, and now it needs a hug."
+msgstr "Il PC ha riscontrato un problema che non è riuscito a gestire e ora ha bisogno di un abbraccio."
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "{percent}% complete"
+msgstr "{percent}% completato"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "If you want to know more, you can search online later for this error: {error}"
+msgstr "Per saperne di più, puoi cercare online più tardi questo errore: {error}"
+
+#. What an old system said when it had crashed
+#: libs/scenes/src/savers/crashes.rs
+msgid "Software failure. Press the left mouse button to continue."
+msgstr "Errore software. Premi il pulsante sinistro del mouse per continuare."
+
+#. A joke about a system that said this about the computer and its power button
+#: libs/scenes/src/savers/crashes.rs
+msgid "You need to restart your afternoon. Hold down the power nap for several minutes, or press the snooze button."
+msgstr "Devi riavviare il pomeriggio. Tieni premuto il pisolino per diversi minuti o premi il pulsante Posticipa."
+
+#. What an old system with disks said. Use the words that it had in your language, if you know them
+#: libs/scenes/src/savers/crashes.rs
+msgid "File not found"
+msgstr "File non trovato"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Not ready reading drive {drive}"
+msgstr "Unità {drive} non pronta in lettura"
+
+#. What an old system asked if a disk couldn't be read. Use the words that it had in your language
+#: libs/scenes/src/savers/crashes.rs
+msgid "Abort, Retry, Fail?"
+msgstr "Annulla, Riprova, Ignora?"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Not ready reading human"
+msgstr "Umano non pronto in lettura"
+
+#. The same question as “Abort, Retry, Fail?”, but the last thing that one can choose is a coffee
+#: libs/scenes/src/savers/crashes.rs
+msgid "Abort, Retry, Coffee?"
+msgstr "Annulla, Riprova, Caffè?"
+
+#. A joke about an old system that said the same about an error
+#: libs/scenes/src/savers/crashes.rs
+msgid "Sorry, a system smile occurred."
+msgstr "Spiacenti, si è verificato un sorriso di sistema."
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Error type {number}: nobody is here"
+msgstr "Errore di tipo {number}: qui non c’è nessuno"
+
+#: libs/scenes/src/savers/crashes.rs
+msgctxt "verb"
+msgid "Restart"
+msgstr "Riavvia"
+
+#: libs/scenes/src/savers/crashes.rs
+msgctxt "verb"
+msgid "Resume"
+msgstr "Riprendi"
 
 #: libs/scenes/src/savers/depth.rs
 msgctxt "joints of pipes"
@@ -583,6 +676,13 @@ msgstr "Schermo che si scioglie"
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "Lo sfondo ha troppo caldo."
+
+#. How many someone who counts them to fall asleep has seen so far
+#: libs/scenes/src/savers/fun.rs
+msgid "{count} sheep"
+msgid_plural "{count} sheep"
+msgstr[0] "{count} pecora"
+msgstr[1] "{count} pecore"
 
 #: libs/scenes/src/savers/options.rs
 msgid "Speed"

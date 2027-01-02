@@ -6,6 +6,7 @@ mod balloons;
 mod basics;
 mod calm;
 mod classics;
+mod crashes;
 mod depth;
 mod fun;
 mod light;
@@ -19,6 +20,7 @@ use std::sync::Arc;
 use tiny_skia::{IntSize, Pixmap};
 
 use crate::draw::Sheet;
+use crate::text::{Font, Line, Writer, Writing};
 use crate::walls;
 
 use options::{Chosen, Tint};
@@ -65,6 +67,9 @@ pub type Pictures = Arc<dyn Fn(usize, (u32, u32)) -> Option<Vec<u8>> + Send + Sy
 /// Draws things that we have elsewhere, as RGBA with how wide and high it is: `card:hearts-10` or `emoji:🥐`, about as high as asked.
 pub type Pieces = Arc<dyn Fn(&str, u32) -> Option<(u32, u32, Vec<u8>)> + Send + Sync>;
 
+/// Translates a text of this crate, with what is put in by name, and another form for other numbers than 1.
+pub type Words = Arc<dyn Fn(&str, &[(&str, String)], Option<(&str, u32)>) -> String + Send + Sync>;
+
 /// What a saver is for
 #[derive(Clone)]
 pub struct Ask {
@@ -77,6 +82,10 @@ pub struct Ask {
     pub wall: Option<Vec<u8>>,
     pub pictures: Option<Pictures>,
     pub pieces: Option<Pieces>,
+    /// Without it, texts are in English.
+    pub words: Option<Words>,
+    /// For letters that our own fonts don't have
+    pub writer: Option<Writer>,
     /// What someone has changed about it
     pub values: Values,
     chosen: Chosen,
@@ -91,6 +100,8 @@ impl Ask {
             wall: None,
             pictures: None,
             pieces: None,
+            words: None,
+            writer: None,
             values: Values::default(),
             chosen: Chosen::default(),
         }
@@ -125,6 +136,13 @@ impl Ask {
         Pixmap::from_vec(rgba, IntSize::from_wh(wide, high)?)
     }
 
+    fn speech(&self) -> Speech {
+        Speech {
+            words: self.words.clone(),
+            writing: Writing::new(self.writer.clone()),
+        }
+    }
+
     fn sheet(&self) -> Sheet {
         Sheet::new(self.size.0, self.size.1)
     }
@@ -150,6 +168,58 @@ impl Ask {
                 .data_mut()
                 .copy_from_slice(&wall.draw(self.size, true));
             sheet.map
+        })
+    }
+}
+
+/// Says things in the language of whoever watches.
+struct Speech {
+    words: Option<Words>,
+    writing: Writing,
+}
+
+fn in_english(text: &str, arguments: &[(&str, String)]) -> String {
+    let put =
+        |text: String, (name, value): &(&str, String)| text.replace(&format!("{{{name}}}"), value);
+    // The context is only for translators.
+    let text = text.split_once('\u{4}').map_or(text, |t| t.1);
+    arguments.iter().fold(text.to_owned(), put)
+}
+
+impl Speech {
+    fn text(&self, text: &str) -> String {
+        let words = self.words.as_ref();
+        words.map_or_else(|| in_english(text, &[]), |w| w(text, &[], None))
+    }
+
+    /// A text in lines that are at most so wide. It is in English if nobody can write the letters of the translation.
+    fn say(
+        &mut self,
+        text: &str,
+        arguments: &[(&str, String)],
+        font: Font,
+        width: Option<f32>,
+    ) -> Arc<Vec<Line>> {
+        let said = self.words.as_ref().map(|w| w(text, arguments, None));
+        let said = said.and_then(|t| self.writing.lines(&t, font, width));
+        let lines = said.or_else(|| {
+            let text = in_english(text, arguments);
+            self.writing.lines(&text, font, width)
+        });
+        lines.unwrap_or_default()
+    }
+
+    /// One line with a number, which is `{count}`
+    fn count(&mut self, (one, many): (&str, &str), count: u32, font: Font) -> Line {
+        let said = self
+            .words
+            .as_ref()
+            .map(|w| w(one, &[], Some((many, count))));
+        let lines = said.and_then(|t| self.writing.lines(&t, font, None));
+        lines.and_then(|l| l.first().cloned()).unwrap_or_else(|| {
+            let text = if count == 1 { one } else { many };
+            let text = in_english(text, &[("count", count.to_string())]);
+            self.writing.line(&text, font)
         })
     }
 }
@@ -381,6 +451,31 @@ mod tests {
         });
         let wrong = wrong.into_inner().unwrap();
         assert!(wrong.is_empty(), "{wrong:#?}");
+    }
+
+    #[test]
+    fn they_speak_the_language_of_people() {
+        let mut ask = Ask::new((64, 40), 1);
+        let text = |lines: &[Line]| lines.iter().map(|l| l.parts.len()).sum::<usize>();
+        let say = |ask: &Ask, width| {
+            let drive = ("drive", "A".to_owned());
+            let text = "a context\u{4}Not ready reading drive {drive}";
+            ask.speech().say(text, &[drive], Font::Mono, width)
+        };
+        // Without any, it is in English.
+        assert_eq!(text(&say(&ask, None)), "Not ready reading drive A".len());
+        assert!(say(&ask, Some(8.0)).len() > 1);
+        ask.words = Some(Arc::new(|_, arguments, several| match several {
+            Some((_, n)) => format!("{n} Schafe"),
+            None => format!("Lesefehler {}", arguments[0].1),
+        }));
+        assert_eq!(text(&say(&ask, None)), "Lesefehler A".len());
+        let sheep = ("{count} sheep", "{count} sheep");
+        let line = ask.speech().count(sheep, 12, Font::Round);
+        assert_eq!(line.parts.len(), "12 Schafe".len());
+        // Nobody can write this, so it is in English again.
+        ask.words = Some(Arc::new(|_, _, _| "قراءة".to_owned()));
+        assert_eq!(text(&say(&ask, None)), "Not ready reading drive A".len());
     }
 
     #[test]
