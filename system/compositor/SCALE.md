@@ -30,7 +30,7 @@ its own size, too.
 | `rendering` | |
 |---|---|
 | `mixed` | Everything of ours is laid out and drawn with exactly the pixels that the display has, so text and curves are as sharp as they can be. Only programs that draw by themselves are at a whole scale. This is so without a setting |
-| `composited` | Everything is laid out and drawn at the next whole scale, and then made smaller, as on a Mac. Lines and gaps that should be the same are, and fonts made of pixels stay even, but nothing is quite as sharp, and there are more pixels to draw |
+| `composited` | Everything is laid out and drawn at the next whole scale, and then made smaller, as on a Mac. Lines and gaps that should be the same are, but nothing is quite as sharp, and there are more pixels to draw |
 
 If the scale of the display is whole already, both are the same, and nothing is made smaller.
 

@@ -193,6 +193,10 @@ msgid "Only changed settings are shown"
 msgstr "แสดงเฉพาะการตั้งค่าที่เปลี่ยน"
 
 #: apps/config-editor/src/known.rs
+msgid "Accessibility"
+msgstr "การช่วยการเข้าถึง"
+
+#: apps/config-editor/src/known.rs
 msgid "Agents"
 msgstr "เอเจนต์"
 
@@ -468,6 +472,302 @@ msgid "Writing Tools"
 msgstr "เครื่องมือการเขียน"
 
 #: apps/config-editor/src/known.rs
+msgid "Read what is on the screen aloud."
+msgstr "อ่านสิ่งที่อยู่บนหน้าจอออกเสียง"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the screen reader speaks, from 0.5 to 6."
+msgstr "ความเร็วในการพูดของโปรแกรมอ่านหน้าจอ ตั้งแต่ 0.5 ถึง 6"
+
+#: apps/config-editor/src/known.rs
+msgid "The voice of the screen reader, such as “piper:en_US-kristin”. Without one, it is that for spoken text."
+msgstr "เสียงพูดของโปรแกรมอ่านหน้าจอ เช่น “piper:en_US-kristin” หากเว้นว่างไว้ จะใช้เสียงเดียวกับข้อความที่อ่านออกเสียง"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen reader says about each thing."
+msgstr "โปรแกรมอ่านหน้าจอจะพูดถึงแต่ละรายการมากน้อยเพียงใด"
+
+#: apps/config-editor/src/known.rs
+msgid "Which punctuation marks are read."
+msgstr "เครื่องหมายวรรคตอนใดบ้างที่จะอ่าน"
+
+#: apps/config-editor/src/known.rs
+msgid "How emoji are read. “once” reads several of the same as one."
+msgstr "วิธีอ่านอีโมจิ “once” จะอ่านอีโมจิเดียวกันหลายตัวเป็นตัวเดียว"
+
+#: apps/config-editor/src/known.rs
+msgid "Read letters that only look special as ordinary ones, and leave out decorations."
+msgstr "อ่านตัวอักษรที่เพียงแค่ดูพิเศษเป็นตัวอักษรธรรมดา และข้ามส่วนตกแต่ง"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many characters a long text is cut off. 0 is never."
+msgstr "จำนวนอักขระก่อนที่ข้อความยาวจะถูกตัด 0 คือไม่ตัดเลย"
+
+#: apps/config-editor/src/known.rs
+msgid "What is read while you type."
+msgstr "สิ่งที่จะอ่านขณะคุณพิมพ์"
+
+#: apps/config-editor/src/known.rs
+msgid "Read notifications when they arrive."
+msgstr "อ่านการแจ้งเตือนเมื่อมาถึง"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys to hold for commands of the screen reader, with spaces between them."
+msgstr "ปุ่มที่ต้องกดค้างไว้สำหรับคำสั่งของโปรแกรมอ่านหน้าจอ คั่นด้วยช่องว่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "Move on websites with single letters, such as H for headings."
+msgstr "เลื่อนไปมาบนเว็บไซต์ด้วยตัวอักษรเดียว เช่น H สำหรับหัวเรื่อง"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether moving goes through everything, or skips what is in a group until you enter it."
+msgstr "ให้เลื่อนผ่านทุกรายการ หรือข้ามสิ่งที่อยู่ในกลุ่มจนกว่าคุณจะเข้าไปในกลุ่มนั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "What one can move by, in this order, with spaces between them."
+msgstr "ประเภทของสิ่งที่ใช้เลื่อนไปมาได้ ตามลำดับนี้ คั่นด้วยช่องว่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "Use touch gestures to explore the screen while the screen reader is on."
+msgstr "ใช้ท่าทางสัมผัสเพื่อสำรวจหน้าจอขณะที่โปรแกรมอ่านหน้าจอเปิดอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a frame around what is being read."
+msgstr "แสดงกรอบรอบสิ่งที่กำลังอ่าน"
+
+#: apps/config-editor/src/known.rs
+msgid "Show what the screen reader says, and its most important keys, at the bottom of the screen."
+msgstr "แสดงสิ่งที่โปรแกรมอ่านหน้าจอพูดและปุ่มที่สำคัญที่สุดที่ด้านล่างของหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show what people say in videos and calls as text at the bottom of the screen."
+msgstr "แสดงสิ่งที่ผู้คนพูดในวิดีโอและสายสนทนาเป็นข้อความที่ด้านล่างของหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Zoom the screen."
+msgstr "ซูมหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the screen is zoomed, from 1 to 20."
+msgstr "ระดับการซูมหน้าจอ ตั้งแต่ 1 ถึง 20"
+
+#: apps/config-editor/src/known.rs
+msgid "What is zoomed: all of the screen, a lens at the pointer, or a part that is always there."
+msgstr "สิ่งที่จะซูม: ทั้งหน้าจอ เลนส์ที่ตัวชี้ หรือส่วนที่แสดงอยู่เสมอ"
+
+#: apps/config-editor/src/known.rs
+msgid "A color filter for what is zoomed."
+msgstr "ฟิลเตอร์สีสำหรับสิ่งที่ซูม"
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth what is zoomed."
+msgstr "ทำให้สิ่งที่ซูมเรียบเนียน"
+
+#: apps/config-editor/src/known.rs
+msgid "Follow what has the focus and where you type while zoomed."
+msgstr "ติดตามโฟกัสและตำแหน่งที่คุณพิมพ์ขณะซูม"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of the text below the pointer."
+msgstr "แสดงข้อความใต้ตัวชี้เป็นขนาดใหญ่"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a large version of what you type."
+msgstr "แสดงสิ่งที่คุณพิมพ์เป็นขนาดใหญ่"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the name of the color below the pointer."
+msgstr "แสดงชื่อสีใต้ตัวชี้"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the text for hovering is, in pixels."
+msgstr "ขนาดของข้อความเมื่อชี้ เป็นพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "A filter for the colors of all screens."
+msgstr "ฟิลเตอร์สำหรับสีของทุกหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the color filter is, from 0 to 1."
+msgstr "ความเข้มของฟิลเตอร์สี ตั้งแต่ 0 ถึง 1"
+
+#: apps/config-editor/src/known.rs
+msgid "The color for the filter “tint”."
+msgstr "สีสำหรับฟิลเตอร์ “tint”"
+
+#: apps/config-editor/src/known.rs
+msgid "Invert colors. “smart” leaves out images and videos."
+msgstr "กลับสี “smart” จะไม่กลับสีรูปภาพและวิดีโอ"
+
+#: apps/config-editor/src/known.rs
+msgid "How bright white is, from 0.1 to 1."
+msgstr "ความสว่างของสีขาว ตั้งแต่ 0.1 ถึง 1"
+
+#: apps/config-editor/src/known.rs
+msgid "Press modifier keys one after the other instead of holding them."
+msgstr "กดปุ่มเสริมทีละปุ่มแทนการกดค้างไว้"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds a key has to be held before it counts. 0 is off."
+msgstr "จำนวนมิลลิวินาทีที่ต้องกดปุ่มค้างไว้ก่อนจึงจะนับ 0 คือปิด"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the same key is ignored after it was released. 0 is off."
+msgstr "จำนวนมิลลิวินาทีที่จะไม่สนใจปุ่มเดิมหลังจากปล่อยปุ่ม 0 คือปิด"
+
+#: apps/config-editor/src/known.rs
+msgid "Repeat keys while they are held."
+msgstr "พิมพ์ปุ่มซ้ำขณะกดค้างไว้"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many milliseconds keys repeat. 0 is as usual."
+msgstr "จำนวนมิลลิวินาทีก่อนที่ปุ่มจะพิมพ์ซ้ำ 0 คือตามปกติ"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with the number pad."
+msgstr "เลื่อนตัวชี้ด้วยแป้นตัวเลข"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast Mouse Keys move the pointer, in pixels per second."
+msgstr "ความเร็วที่แป้นเมาส์เลื่อนตัวชี้ เป็นพิกเซลต่อวินาที"
+
+#: apps/config-editor/src/known.rs
+msgid "How much shaking of the pointer is removed, from 0 to 1."
+msgstr "ระดับการลดการสั่นของตัวชี้ ตั้งแต่ 0 ถึง 1"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many milliseconds the pointer stays where it is after a click."
+msgstr "จำนวนมิลลิวินาทีที่ตัวชี้จะอยู่กับที่หลังจากคลิก"
+
+#: apps/config-editor/src/known.rs
+msgid "How much time there may be between the clicks of a double-click, in milliseconds."
+msgstr "เวลาสูงสุดระหว่างการคลิกแต่ละครั้งของการคลิกสองครั้ง เป็นมิลลิวินาที"
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move while it clicks, in pixels."
+msgstr "ระยะที่ตัวชี้เลื่อนได้ขณะคลิก เป็นพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "Click by holding the pointer still."
+msgstr "คลิกโดยหยุดตัวชี้ให้นิ่ง"
+
+#: apps/config-editor/src/known.rs
+msgid "For how many seconds the pointer has to be still."
+msgstr "จำนวนวินาทีที่ตัวชี้ต้องอยู่นิ่ง"
+
+#: apps/config-editor/src/known.rs
+msgid "How far the pointer may move and still count as still, in pixels."
+msgstr "ระยะที่ตัวชี้เลื่อนได้โดยยังนับว่าอยู่นิ่ง เป็นพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a panel to choose what the next click does."
+msgstr "แสดงแผงสำหรับเลือกว่าการคลิกครั้งถัดไปจะทำอะไร"
+
+#: apps/config-editor/src/known.rs
+msgid "Move the pointer with a camera: with the head or the eyes."
+msgstr "เลื่อนตัวชี้ด้วยกล้อง โดยใช้ศีรษะหรือดวงตา"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the pointer moves with the head, in pixels per second."
+msgstr "ความเร็วที่ตัวชี้เลื่อนตามศีรษะ เป็นพิกเซลต่อวินาที"
+
+#: apps/config-editor/src/known.rs
+msgid "Smile to click, and tilt your head for a double-click or right-click."
+msgstr "ยิ้มเพื่อคลิก และเอียงศีรษะเพื่อคลิกสองครั้งหรือคลิกขวา"
+
+#: apps/config-editor/src/known.rs
+msgid "The camera that sees the face."
+msgstr "กล้องที่มองเห็นใบหน้า"
+
+#: apps/config-editor/src/known.rs
+msgid "What was learned about your eyes."
+msgstr "สิ่งที่เรียนรู้เกี่ยวกับดวงตาของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the computer with one or a few buttons."
+msgstr "ใช้คอมพิวเตอร์ด้วยปุ่มเดียวหรือไม่กี่ปุ่ม"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that chooses something."
+msgstr "ปุ่มสำหรับเลือก"
+
+#: apps/config-editor/src/known.rs
+msgid "The key that goes to the next thing."
+msgstr "ปุ่มสำหรับไปยังรายการถัดไป"
+
+#: apps/config-editor/src/known.rs
+msgid "Go to the next thing by itself."
+msgstr "ไปยังรายการถัดไปเอง"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many seconds it goes to the next thing."
+msgstr "จำนวนวินาทีก่อนไปยังรายการถัดไป"
+
+#: apps/config-editor/src/known.rs
+msgid "After how many rounds it stops."
+msgstr "จำนวนรอบก่อนหยุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Control the computer by speaking."
+msgstr "ควบคุมคอมพิวเตอร์ด้วยการพูด"
+
+#: apps/config-editor/src/known.rs
+msgid "What Voice Control always shows."
+msgstr "สิ่งที่การสั่งการด้วยเสียงแสดงอยู่เสมอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Write what isn’t a command while a text field has the focus."
+msgstr "พิมพ์สิ่งที่ไม่ใช่คำสั่งขณะที่ช่องข้อความมีโฟกัส"
+
+#: apps/config-editor/src/known.rs
+msgid "Dim everything but the active window or app."
+msgstr "หรี่ทุกอย่างยกเว้นหน้าต่างหรือแอปที่ใช้งานอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "How dark everything else is, from 0.1 to 1."
+msgstr "ความมืดของทุกอย่างที่เหลือ ตั้งแต่ 0.1 ถึง 1"
+
+#: apps/config-editor/src/known.rs
+msgid "Only the active window can be used."
+msgstr "ใช้ได้เฉพาะหน้าต่างที่ใช้งานอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "Show dots at the edges that move with the vehicle you are in."
+msgstr "แสดงจุดที่ขอบซึ่งเคลื่อนไหวไปตามยานพาหนะที่คุณโดยสาร"
+
+#: apps/config-editor/src/known.rs
+msgid "Show more of these dots."
+msgstr "แสดงจุดเหล่านี้มากขึ้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask Wayland and X11 apps what is in their windows."
+msgstr "ถามแอป Wayland และ X11 ว่ามีอะไรอยู่ในหน้าต่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn the screen reader on or off."
+msgstr "ปุ่มสำหรับเปิดหรือปิดโปรแกรมอ่านหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that turn zoom on or off."
+msgstr "ปุ่มสำหรับเปิดหรือปิดการซูม"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming in."
+msgstr "ปุ่มสำหรับขยาย"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for zooming out."
+msgstr "ปุ่มสำหรับย่อ"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that invert colors."
+msgstr "ปุ่มสำหรับกลับสี"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys for the focus mode."
+msgstr "ปุ่มสำหรับโหมดโฟกัส"
+
+#: apps/config-editor/src/known.rs
 msgid "The agent for new sessions. If empty, the one from the last session."
 msgstr "เอเจนต์สำหรับเซสชันใหม่ หากเว้นว่างไว้ จะใช้เอเจนต์จากเซสชันล่าสุด"
 
@@ -528,6 +828,10 @@ msgid "Reduce animations to a minimum."
 msgstr "ลดภาพเคลื่อนไหวให้เหลือน้อยที่สุด"
 
 #: apps/config-editor/src/known.rs
+msgid "Which images and emoji are hidden, such as “spiders snakes”."
+msgstr "รูปภาพและอีโมจิที่จะซ่อน เช่น “spiders snakes”"
+
+#: apps/config-editor/src/known.rs
 msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
 msgstr "แสดงด้วยรูปร่างด้วย สำหรับสิ่งที่ปกติแสดงด้วยสีเท่านั้น เช่น ไฟสถานะ"
 
@@ -576,8 +880,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "หากใช้ “system” จะใช้ตัวชี้จากธีมของระบบ"
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD หากไม่มีสิ่งใดวาดด้วย GPU ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD และหากใช้ “subpixel-bgr” จะใช้แถบของ LCD ที่แถบสีน้ำเงินอยู่เป็นแถบแรก ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "ความเข้มของขอบข้อความที่เรียบเนียน ตั้งแต่ 0 ถึง 2"
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "ความคมชัดของข้อความที่ใช้แถบของ LCD ตั้งแต่ 0 ถึง 1 ยิ่งค่ามาก ยิ่งเห็นขอบที่มีสีได้ง่ายขึ้น"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2566,6 +2878,12 @@ msgstr "“{text}” ไม่ใช่ตัวเลข"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} คีย์"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD หากไม่มีสิ่งใดวาดด้วย GPU ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
+
+#~ msgid "Whether moving goes through everything, or stays in a group until you enter it."
+#~ msgstr "ให้เลื่อนผ่านทุกรายการ หรืออยู่ในกลุ่มจนกว่าคุณจะเข้าไปในกลุ่มนั้น"
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "เมื่อใดที่แป้นพิมพ์บนหน้าจอจะปรากฏ “auto” คือปรากฏบนโทรศัพท์ และบนอุปกรณ์อื่นเมื่อคุณแตะช่องข้อความ"

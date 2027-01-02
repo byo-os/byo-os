@@ -359,6 +359,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
     let mut props = props.to_vec();
     props.extend(meaning.iter().map(|(name, value)| val(name, *value)));
     props.extend(is_disabled.then(|| val("aria-disabled", "true")));
+    props.extend(is_current.then(|| val("aria-current", "true")));
     page.put_with("view", id, &props, |page| {
         if has_marks {
             let mark = match (is(item, "checked"), text(item, "type")) {

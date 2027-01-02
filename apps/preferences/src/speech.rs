@@ -72,6 +72,11 @@ impl Speech {
         self.reader.is_some()
     }
 
+    /// With a `voice=name` in each line, if there is anyone who reads
+    pub fn voices(&self) -> Option<&str> {
+        self.reader.as_ref().map(|r| r.voices.as_str())
+    }
+
     pub fn can_listen(&self) -> bool {
         self.languages.is_some()
     }

@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Boşluk"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "Sonraki Klavye"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "Klavyeyi Gizle"
 
@@ -18,6 +30,103 @@ msgstr "Klavyeyi Göster"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "Ekran Klavyesi"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "Komut"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "Geriye Doğru Sil"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "İleriye Doğru Sil"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "Sol Ok"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "Sağ Ok"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "Yukarı Ok"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "Aşağı Ok"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "Harfler"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "Sayılar"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "Simgeler"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "Dikte Et"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "Yazma Araçları"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "İzleme Dörtgeni"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

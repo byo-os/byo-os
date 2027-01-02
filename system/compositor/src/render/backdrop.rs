@@ -45,6 +45,7 @@ use super::mirror::draw::{self as mirror, Mirrors};
 use super::relief::ReliefMaterial;
 use super::splash::SplashMaterial;
 use super::turn::{self, TurnPipeline};
+use crate::access::look::MOST_SPARED;
 use crate::screens::{Shows, ShowsPart};
 use crate::software::gpu::{Shown, upload};
 
@@ -441,6 +442,39 @@ pub(super) struct ReduceParams {
     pub is_straight: f32,
     /// How bright a pixel can be, as a multiple of white. 0 if there is nothing to do.
     pub most: f32,
+    pub look: LookParams,
+}
+
+/// Other colors, the same as in `reduce.wgsl` and `turn.wgsl`.
+#[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
+pub(in crate::render) struct LookParams {
+    /// Whether there are any, whether pixels flow into each other, and how many areas are spared
+    what: Vec4,
+    all: [Vec4; 3],
+    spared_are: [Vec4; 3],
+    /// In pixels of the picture
+    spared: [Vec4; MOST_SPARED],
+}
+
+impl LookParams {
+    pub fn new(part: &ShowsPart) -> Self {
+        let is_smooth = part.is_smooth && part.ratio < 1.0;
+        let what = Vec4::new(0.0, f32::from(is_smooth), 0.0, 0.0);
+        let Some(colors) = &part.colors else {
+            return Self { what, ..default() };
+        };
+        let mut spared = [Vec4::ZERO; MOST_SPARED];
+        for (to, r) in spared.iter_mut().zip(&colors.spared) {
+            *to = Vec4::new(r.min.x, r.min.y, r.max.x, r.max.y);
+        }
+        let count = colors.spared.len().min(MOST_SPARED);
+        Self {
+            what: Vec4::new(1.0, what.y, count as f32, 0.0),
+            all: colors.all.0.map(Vec4::from),
+            spared_are: colors.spared_are.0.map(Vec4::from),
+            spared,
+        }
+    }
 }
 
 #[derive(Resource)]
@@ -543,12 +577,13 @@ fn prepare_reductions(
         let Some(format) = target.out_texture_view_format() else {
             continue;
         };
-        let uniform = |offset: Vec2, ratio: f32, most: f32| {
+        let uniform = |offset: Vec2, ratio: f32, most: f32, look: LookParams| {
             let mut buffer = UniformBuffer::from(ReduceParams {
                 offset,
                 ratio,
                 is_straight: 0.0,
                 most,
+                look,
             });
             buffer.write_buffer(&device, &queue);
             buffer.buffer().expect("just written").clone()
@@ -562,7 +597,7 @@ fn prepare_reductions(
         };
         let (source, parts) = match (presents.0.get(&camera), reduction) {
             _ if let Some(page) = page => {
-                let whole = (None, uniform(Vec2::ZERO, 1.0, 0.0), None);
+                let whole = (None, uniform(Vec2::ZERO, 1.0, 0.0, default()), None);
                 (Source::Page(page.clone()), vec![whole])
             }
             (Some(shows), _) => {
@@ -577,14 +612,19 @@ fn prepare_reductions(
                         return (Some(p.at), uniform, Some(turning));
                     }
                     let offset = p.offset - p.at.min.as_vec2() * p.ratio;
-                    (Some(p.at), uniform(offset, p.ratio, p.most), None)
+                    (
+                        Some(p.at),
+                        uniform(offset, p.ratio, p.most, LookParams::new(p)),
+                        None,
+                    )
                 };
                 let parts = shows.parts.iter().map(&mut part).collect();
                 (Source::Image(shows.image.id()), parts)
             }
-            (None, Some((offset, ratio))) => {
-                (Source::Own, vec![(None, uniform(offset, ratio, 0.0), None)])
-            }
+            (None, Some((offset, ratio))) => (
+                Source::Own,
+                vec![(None, uniform(offset, ratio, 0.0, default()), None)],
+            ),
             (None, None) => continue,
         };
         let reduction = Reduction {

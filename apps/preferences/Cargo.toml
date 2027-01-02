@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
+byo-access.workspace = true
 byo-about = { path = "../about" }
 byo-devices-pages = { path = "../../services/devices/pages" }
 byo-pads.workspace = true

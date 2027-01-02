@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "Түлхүүрийг хасах боломжгүй: {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "Шууд хадмал боломжгүй байна"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "Яриагаар бичих боломжгүй"
 

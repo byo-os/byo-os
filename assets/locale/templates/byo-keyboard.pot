@@ -5,6 +5,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr ""
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr ""
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr ""
 
@@ -15,6 +27,103 @@ msgstr ""
 #: services/keyboard/src/desk.rs
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr ""
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
 msgstr ""
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short

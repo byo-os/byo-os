@@ -11,6 +11,7 @@
 //! directly without propagation.
 
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::mpsc::RecvTimeoutError;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -673,6 +674,35 @@ const DBLCLICK_TIME_THRESHOLD: Duration = Duration::from_millis(500);
 /// Maximum distance between two clicks for dblclick.
 const DBLCLICK_DISTANCE_THRESHOLD: f64 = 10.0;
 
+/// What counts as a click or a double one for someone who needs more time or room, instead of the usual
+pub struct ClickTimes;
+
+/// In milliseconds and hundredths of a pixel, or 0 for the usual
+static DOUBLE: AtomicU32 = AtomicU32::new(0);
+static DISTANCE: AtomicU32 = AtomicU32::new(0);
+
+impl ClickTimes {
+    pub fn set(double: Option<Duration>, distance: Option<f64>) {
+        let ms = double.map_or(0, |d| d.as_millis() as u32);
+        DOUBLE.store(ms, Ordering::Relaxed);
+        DISTANCE.store((distance.unwrap_or(0.0) * 100.0) as u32, Ordering::Relaxed);
+    }
+
+    fn double() -> Duration {
+        match DOUBLE.load(Ordering::Relaxed) {
+            0 => DBLCLICK_TIME_THRESHOLD,
+            ms => Duration::from_millis(ms.into()),
+        }
+    }
+
+    fn distance(usual: f64) -> f64 {
+        match DISTANCE.load(Ordering::Relaxed) {
+            0 => usual,
+            part => f64::from(part) / 100.0,
+        }
+    }
+}
+
 /// The propagation engine state.
 struct Engine {
     emitter: StdoutEmitter,
@@ -1097,7 +1127,7 @@ impl Engine {
 
         // Evict stale click_states (entries older than dblclick threshold + margin)
         self.click_states.retain(|_, cs| {
-            now.saturating_duration_since(cs.clicked_at) < DBLCLICK_TIME_THRESHOLD * 2
+            now.saturating_duration_since(cs.clicked_at) < ClickTimes::double() * 2
         });
     }
 
@@ -1233,7 +1263,12 @@ impl Engine {
             |x: f64, y: f64, max: f64| (pointer.client_x - x).hypot(pointer.client_y - y) <= max;
         let is_held = pointer.pointer_type != PointerType::Mouse
             && at.saturating_duration_since(press.pressed_at) > CLICK_TIME_THRESHOLD;
-        if !near(press.client_x, press.client_y, CLICK_DISTANCE_THRESHOLD) || is_held {
+        if !near(
+            press.client_x,
+            press.client_y,
+            ClickTimes::distance(CLICK_DISTANCE_THRESHOLD),
+        ) || is_held
+        {
             return Vec::new();
         }
 
@@ -1264,8 +1299,11 @@ impl Engine {
         let mut events = vec![click(EventKind::Click, clicks.click)];
         let key = (pointer.pointer_id, target.clone());
         let is_double = self.click_states.remove(&key).is_some_and(|last| {
-            near(last.client_x, last.client_y, DBLCLICK_DISTANCE_THRESHOLD)
-                && at.saturating_duration_since(last.clicked_at) <= DBLCLICK_TIME_THRESHOLD
+            near(
+                last.client_x,
+                last.client_y,
+                ClickTimes::distance(DBLCLICK_DISTANCE_THRESHOLD),
+            ) && at.saturating_duration_since(last.clicked_at) <= ClickTimes::double()
         });
         if is_double {
             // Reset — next click starts fresh

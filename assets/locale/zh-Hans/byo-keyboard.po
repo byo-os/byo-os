@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "空格键"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "下一个键盘"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "隐藏键盘"
 
@@ -18,6 +30,103 @@ msgstr "显示键盘"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "屏幕键盘"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "命令"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "删除前一个字符"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "删除后一个字符"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Esc"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "左箭头"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "右箭头"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "上箭头"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "下箭头"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "字母"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "数字"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "符号"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "听写"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "写作工具"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "表情符号"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "触控板"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

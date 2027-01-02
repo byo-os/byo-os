@@ -9,6 +9,8 @@ use bevy::prelude::*;
 use bevy::ui::{CalculatedClip, ComputedUiTargetCamera, UiGlobalTransform, UiStack};
 use bevy::window::{PrimaryWindow, WindowRef};
 
+use crate::access::look::Looks;
+
 use super::{FollowsMonitors, Screen, Screens, turn};
 
 /// First system: put what pointers do, and where they are, on the plane.
@@ -16,7 +18,7 @@ pub fn to_plane(
     mut screens: ResMut<Screens>,
     windows: Query<&Window>,
     primary: Query<Entity, With<PrimaryWindow>>,
-    follows: Option<Res<FollowsMonitors>>,
+    (follows, looks): (Option<Res<FollowsMonitors>>, Option<Res<Looks>>),
     mut inputs: MessageMutator<PointerInput>,
     mut pointers: Query<(&PointerId, &mut PointerLocation)>,
 ) {
@@ -36,7 +38,11 @@ pub fn to_plane(
         let scale = windows.get(window.entity()).ok()?.scale_factor();
         let at = location.position * scale;
         if !is_mouse || !is_apart {
-            return screens.from_window(window.entity(), at, |_| true);
+            let at = screens.from_window(window.entity(), at, |_| true)?;
+            // A finger is on what one sees. The mouse is, too, as `look` moves it there.
+            let seen = looks.as_ref().filter(|_| !is_mouse);
+            let seen = seen.and_then(|looks| Some(looks.through(at, screens.at(at)?)));
+            return Some(seen.unwrap_or(at));
         }
         let is_desktop = |s: &Screen| !s.is_phone();
         let new = screens.from_window(window.entity(), at, is_desktop);

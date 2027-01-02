@@ -40,6 +40,7 @@ pub use photo::{Photo, is_photo};
 pub use pixmap::Pixmap;
 pub use region::{IRect, Region};
 pub use shape::{
-    Border, Corners, Fill, Glyph, Glyphs, Gradient, Mask, Mix, Picture, Ramp, RoundBox, Shadow, Way,
+    Border, Corners, Fill, Glyph, Glyphs, Gradient, Mask, Mix, Picture, Ramp, RoundBox, Shadow,
+    Way, letter_light,
 };
-pub use soften::{blur, blur_step, reduce};
+pub use soften::{blur, blur_step, enlarge_smoothly, reduce};

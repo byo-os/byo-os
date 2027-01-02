@@ -41,6 +41,875 @@ msgstr "Yapılandırma Düzenleyici"
 msgid "More"
 msgstr "Daha Fazla"
 
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Screen reader"
+msgstr "Ekran okuyucu"
+
+#: apps/preferences/src/access.rs
+msgid "Reads what is on the screen aloud. Turn it on or off anywhere with ⌘F5."
+msgstr "Ekrandakileri sesli okur. ⌘F5 ile her yerden açıp kapatın."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Konuşma hızı"
+
+#: apps/preferences/src/access.rs
+msgid "Verbosity"
+msgstr "Ayrıntı düzeyi"
+
+#: apps/preferences/src/access.rs
+msgid "“High” also says how to use things."
+msgstr "“Yüksek”, ögelerin nasıl kullanılacağını da söyler."
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Low"
+msgstr "Düşük"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "Medium"
+msgstr "Orta"
+
+#: apps/preferences/src/access.rs
+msgctxt "verbosity"
+msgid "High"
+msgstr "Yüksek"
+
+#: apps/preferences/src/access.rs
+msgid "Read notifications"
+msgstr "Bildirimleri oku"
+
+#: apps/preferences/src/access.rs
+msgid "Show a frame around what is read"
+msgstr "Okunanın çevresinde çerçeve göster"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Show captions"
+msgstr "Altyazıları göster"
+
+#: apps/preferences/src/access.rs
+msgid "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+msgstr "Okunanlar ve en önemli tuşlar. Bir uygulamanın ekran okuyucuyla nasıl çalıştığını denemek için kullanışlıdır."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/preferences/src/access.rs
+msgid "Punctuation"
+msgstr "Noktalama"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "None"
+msgstr "Hiçbiri"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "Some"
+msgstr "Bazıları"
+
+#: apps/preferences/src/access.rs
+msgctxt "punctuation"
+msgid "All"
+msgstr "Tümü"
+
+#. How emoji are read aloud
+#: apps/preferences/src/access.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: apps/preferences/src/access.rs
+msgid "Read Repeated Once"
+msgstr "Yinelenenleri Bir Kez Oku"
+
+#: apps/preferences/src/access.rs
+msgid "Read All"
+msgstr "Tümünü Oku"
+
+#: apps/preferences/src/access.rs
+msgid "Don’t Read"
+msgstr "Okunmasın"
+
+#: apps/preferences/src/access.rs
+msgid "Simplify unusual text"
+msgstr "Alışılmadık metinleri sadeleştir"
+
+#: apps/preferences/src/access.rs
+msgid "Reads fancy letters, such as those in social media posts, as ordinary ones, and skips decorations."
+msgstr "Sosyal medya gönderilerindekiler gibi süslü harfleri sıradan harfler olarak okur ve süslemeleri atlar."
+
+#: apps/preferences/src/access.rs
+msgid "Shorten long text"
+msgstr "Uzun metni kısalt"
+
+#: apps/preferences/src/access.rs
+msgid "After 300 Characters"
+msgstr "300 Karakterden Sonra"
+
+#: apps/preferences/src/access.rs
+msgid "After 1,000 Characters"
+msgstr "1.000 Karakterden Sonra"
+
+#: apps/preferences/src/access.rs
+msgid "After 4,000 Characters"
+msgstr "4.000 Karakterden Sonra"
+
+#: apps/preferences/src/access.rs
+msgid "While typing, read"
+msgstr "Yazarken okunacaklar"
+
+#: apps/preferences/src/access.rs
+msgid "Characters"
+msgstr "Karakterler"
+
+#: apps/preferences/src/access.rs
+msgid "Words"
+msgstr "Sözcükler"
+
+#: apps/preferences/src/access.rs
+msgid "Characters and Words"
+msgstr "Karakterler ve Sözcükler"
+
+#: apps/preferences/src/access.rs
+msgid "Nothing"
+msgstr "Hiçbir Şey"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Gezinme"
+
+#: apps/preferences/src/access.rs
+msgid "Screen reader key"
+msgstr "Ekran okuyucu tuşu"
+
+#: apps/preferences/src/access.rs
+msgid "Hold it for commands, such as the arrow keys to move."
+msgstr "Komutlar için basılı tutun, örneğin gezinmek için ok tuşlarıyla."
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock or Insert"
+msgstr "Caps Lock veya Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Insert"
+msgstr "Insert"
+
+#: apps/preferences/src/access.rs
+msgid "Control and Option"
+msgstr "Control ve Option"
+
+#: apps/preferences/src/access.rs
+msgid "Move through"
+msgstr "Gezinme"
+
+#: apps/preferences/src/access.rs
+msgid "With groups, you enter a list or toolbar to get to what is in it."
+msgstr "Gruplarla, içindekilere ulaşmak için bir listeye veya araç çubuğuna girersiniz."
+
+#: apps/preferences/src/access.rs
+msgid "All Items"
+msgstr "Tüm Ögeler"
+
+#: apps/preferences/src/access.rs
+msgid "Groups"
+msgstr "Gruplar"
+
+#: apps/preferences/src/access.rs
+msgid "Single-letter navigation"
+msgstr "Tek harfle gezinme"
+
+#: apps/preferences/src/access.rs
+msgid "On websites, press H for headings, K for links, B for buttons and so on."
+msgstr "Web sitelerinde başlıklar için H, bağlantılar için K, düğmeler için B gibi tuşlara basın."
+
+#: apps/preferences/src/access.rs
+msgid "Touch gestures"
+msgstr "Dokunma hareketleri"
+
+#: apps/preferences/src/access.rs
+msgid "Drag to hear what is below your finger, swipe to move, and double-tap to select."
+msgstr "Parmağınızın altındakini duymak için sürükleyin, ilerlemek için kaydırın, seçmek için çift dokunun."
+
+#: apps/preferences/src/access.rs
+msgid "Read Wayland and X11 apps"
+msgstr "Wayland ve X11 uygulamalarını oku"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Zoom"
+msgstr "Büyüt veya küçült"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌥⌘8, and change it with ⌥⌘= and ⌥⌘-."
+msgstr "⌥⌘8 ile her yerden açıp kapatın, ⌥⌘= ve ⌥⌘- ile değiştirin."
+
+#: apps/preferences/src/access.rs
+msgid "Zoom style"
+msgstr "Büyütme stili"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/preferences/src/access.rs
+msgid "Magnifying Lens"
+msgstr "Büyüteç"
+
+#: apps/preferences/src/access.rs
+msgctxt "zoom"
+msgid "Docked"
+msgstr "Altta sabit"
+
+#: apps/preferences/src/access.rs
+msgid "Magnification"
+msgstr "Büyütme oranı"
+
+#: apps/preferences/src/access.rs
+msgid "Zoom filter"
+msgstr "Büyütme filtresi"
+
+#: apps/preferences/src/access.rs
+msgctxt "filter"
+msgid "None"
+msgstr "Yok"
+
+#: apps/preferences/src/access.rs
+msgid "Grayscale"
+msgstr "Gri Tonlama"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted"
+msgstr "Ters Çevrilmiş"
+
+#: apps/preferences/src/access.rs
+msgid "Inverted Grayscale"
+msgstr "Ters Çevrilmiş Gri Tonlama"
+
+#: apps/preferences/src/access.rs
+msgid "Smart Invert"
+msgstr "Akıllı Ters Çevirme"
+
+#: apps/preferences/src/access.rs
+msgid "Follow keyboard focus"
+msgstr "Klavye odağını izle"
+
+#: apps/preferences/src/access.rs
+msgid "Shows where you type."
+msgstr "Yazdığınız yeri gösterir."
+
+#: apps/preferences/src/access.rs
+msgid "Smooth images"
+msgstr "Görüntüleri yumuşat"
+
+#: apps/preferences/src/access.rs
+msgid "Hover"
+msgstr "Üzerine Gelme"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Text"
+msgstr "Üzerine Gelme Metni"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of the text below the pointer."
+msgstr "İmlecin altındaki metnin büyük bir sürümünü gösterir."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Typing"
+msgstr "Büyük Yazma"
+
+#: apps/preferences/src/access.rs
+msgid "Shows a large version of what you type."
+msgstr "Yazdıklarınızın büyük bir sürümünü gösterir."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hover Color"
+msgstr "Üzerine Gelme Rengi"
+
+#: apps/preferences/src/access.rs
+msgid "Shows the name of the color below the pointer."
+msgstr "İmlecin altındaki rengin adını gösterir."
+
+#: apps/preferences/src/access.rs
+msgid "Hover text size"
+msgstr "Üzerine gelme metni boyutu"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Invert colors"
+msgstr "Renkleri ters çevir"
+
+#: apps/preferences/src/access.rs
+msgid "“Smart” leaves images, videos and icons as they are."
+msgstr "“Akıllı”; görüntüleri, videoları ve simgeleri olduğu gibi bırakır."
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Smart"
+msgstr "Akıllı"
+
+#: apps/preferences/src/access.rs
+msgctxt "invert colors"
+msgid "Classic"
+msgstr "Klasik"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "White point"
+msgstr "Beyaz noktası"
+
+#: apps/preferences/src/access.rs
+msgid "Makes bright colors less intense."
+msgstr "Parlak renklerin yoğunluğunu azaltır."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Color Filters"
+msgstr "Renk Filtreleri"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Filter"
+msgstr "Filtre"
+
+#: apps/preferences/src/access.rs
+msgid "Red/Green (Protanopia)"
+msgstr "Kırmızı/Yeşil (Protanopi)"
+
+#: apps/preferences/src/access.rs
+msgid "Green/Red (Deuteranopia)"
+msgstr "Yeşil/Kırmızı (Döteranopi)"
+
+#: apps/preferences/src/access.rs
+msgid "Blue/Yellow (Tritanopia)"
+msgstr "Mavi/Sarı (Tritanopi)"
+
+#: apps/preferences/src/access.rs
+msgid "Color Tint"
+msgstr "Renk Tonu"
+
+#: apps/preferences/src/access.rs
+msgid "Intensity"
+msgstr "Yoğunluk"
+
+#: apps/preferences/src/access.rs
+msgid "Tint color"
+msgstr "Ton rengi"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Red"
+msgstr "Kırmızı"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Orange"
+msgstr "Turuncu"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Yellow"
+msgstr "Sarı"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Green"
+msgstr "Yeşil"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Blue"
+msgstr "Mavi"
+
+#: apps/preferences/src/access.rs
+msgctxt "color"
+msgid "Purple"
+msgstr "Mor"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys"
+msgstr "Yapışkan Tuşlar"
+
+#: apps/preferences/src/access.rs
+msgid "Press modifier keys one after the other instead of holding them. Press one twice to lock it."
+msgstr "Değiştirme tuşlarına basılı tutmak yerine art arda basın. Kilitlemek için bir tuşa iki kez basın."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Slow Keys"
+msgstr "Yavaş Tuşlar"
+
+#: apps/preferences/src/access.rs
+msgid "A key has to be held for a moment before it is typed."
+msgstr "Bir tuşun yazılması için kısa bir süre basılı tutulması gerekir."
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Short"
+msgstr "Kısa"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Medium"
+msgstr "Orta"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Long"
+msgstr "Uzun"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Bounce Keys"
+msgstr "Sıçrayan Tuşlar"
+
+#: apps/preferences/src/access.rs
+msgid "Ignores a key that is pressed again right away."
+msgstr "Hemen yeniden basılan bir tuşu yok sayar."
+
+#: apps/preferences/src/access.rs
+msgid "Key Repeat"
+msgstr "Tuş Yineleme"
+
+#: apps/preferences/src/access.rs
+msgid "Repeat keys while held"
+msgstr "Basılı tutulan tuşları yinele"
+
+#: apps/preferences/src/access.rs
+msgid "Delay until repeat"
+msgstr "Yineleme gecikmesi"
+
+#: apps/preferences/src/access.rs
+msgctxt "delay"
+msgid "Very Long"
+msgstr "Çok Uzun"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Mouse Keys"
+msgstr "Fare Tuşları"
+
+#: apps/preferences/src/access.rs
+msgid "Move the pointer with the number pad. 5 clicks."
+msgstr "İmleci sayısal tuş takımıyla hareket ettirin. 5 tıklar."
+
+#: apps/preferences/src/access.rs
+msgid "Mouse Keys speed"
+msgstr "Fare Tuşları hızı"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks"
+msgstr "Tıklamalar"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Double-click interval"
+msgstr "Çift tıklama aralığı"
+
+#: apps/preferences/src/access.rs
+msgid "How much time there may be between two clicks"
+msgstr "İki tıklama arasında ne kadar süre olabileceği"
+
+#: apps/preferences/src/access.rs
+msgid "Ignore small movements while clicking"
+msgstr "Tıklarken küçük hareketleri yok say"
+
+#: apps/preferences/src/access.rs
+msgid "Steady Pointer"
+msgstr "Sabit İmleç"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce shaking"
+msgstr "Titremeyi azalt"
+
+#: apps/preferences/src/access.rs
+msgid "Evens out movements of the mouse."
+msgstr "Farenin hareketlerini düzgünleştirir."
+
+#: apps/preferences/src/access.rs
+msgid "Hold still after clicks"
+msgstr "Tıklamalardan sonra sabit tut"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dwell Control"
+msgstr "Bekletme Denetimi"
+
+#: apps/preferences/src/access.rs
+msgid "Clicks when the pointer stays in one place."
+msgstr "İmleç bir yerde kaldığında tıklar."
+
+#: apps/preferences/src/access.rs
+msgid "Dwell time"
+msgstr "Bekletme süresi"
+
+#: apps/preferences/src/access.rs
+msgid "Movement tolerance"
+msgstr "Hareket toleransı"
+
+#: apps/preferences/src/access.rs
+msgid "Show panel"
+msgstr "Paneli göster"
+
+#: apps/preferences/src/access.rs
+msgid "For right-clicks, double-clicks and dragging"
+msgstr "Sağ tıklamalar, çift tıklamalar ve sürükleme için"
+
+#: apps/preferences/src/access.rs
+msgid "Head and Eye Tracking"
+msgstr "Baş ve Göz İzleme"
+
+#: apps/preferences/src/access.rs
+msgid "Uses your camera. Pictures never leave this computer and aren’t saved."
+msgstr "Kameranızı kullanır. Resimler bu bilgisayardan asla çıkmaz ve kaydedilmez."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Move the pointer with"
+msgstr "İmleci şununla hareket ettir"
+
+#: apps/preferences/src/access.rs
+msgid "Head"
+msgstr "Baş"
+
+#: apps/preferences/src/access.rs
+msgid "Eyes (Experimental)"
+msgstr "Gözler (Deneysel)"
+
+#: apps/preferences/src/access.rs
+msgid "Head pointer speed"
+msgstr "Baş ile imleç hızı"
+
+#: apps/preferences/src/access.rs
+msgid "Facial gestures"
+msgstr "Yüz hareketleri"
+
+#: apps/preferences/src/access.rs
+msgid "Smile to click. Tilt your head to the left to double-click, or to the right to right-click."
+msgstr "Tıklamak için gülümseyin. Çift tıklamak için başınızı sola, sağ tıklamak için sağa eğin."
+
+#: apps/preferences/src/access.rs
+msgid "Made on this computer with the models for dictation, which may have to be downloaded first. Captions can be wrong, and pause while you dictate or use Voice Control."
+msgstr "Bu bilgisayarda dikte modelleriyle oluşturulur, bunların önce indirilmesi gerekebilir. Altyazılar yanlış olabilir ve sen dikte ederken veya Sesle Denetim’i kullanırken duraklar."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Live Captions"
+msgstr "Canlı Altyazılar"
+
+#: apps/preferences/src/access.rs
+msgid "Shows what people say in videos, calls and other apps as text at the bottom of the screen."
+msgstr "Videolarda, aramalarda ve diğer uygulamalarda söylenenleri ekranın altında metin olarak gösterir."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Voice Control"
+msgstr "Sesle Denetim"
+
+#: apps/preferences/src/access.rs
+msgid "Say what you see, such as “Click Save”, or “Show numbers”. Say “What can I say” for all commands."
+msgstr "Gördüğünüzü söyleyin, örneğin “Kaydet düğmesine tıkla” veya “Numaraları göster”. Tüm komutlar için “Ne söyleyebilirim” deyin."
+
+#: apps/preferences/src/access.rs
+msgid "Type what isn’t a command"
+msgstr "Komut olmayanları yaz"
+
+#: apps/preferences/src/access.rs
+msgid "In text fields"
+msgstr "Metin alanlarında"
+
+#: apps/preferences/src/access.rs
+msgid "Always show"
+msgstr "Her zaman göster"
+
+#: apps/preferences/src/access.rs
+msgctxt "labels"
+msgid "Nothing"
+msgstr "Hiçbir Şey"
+
+#: apps/preferences/src/access.rs
+msgid "Item Numbers"
+msgstr "Öge Numaraları"
+
+#: apps/preferences/src/access.rs
+msgid "Item Names"
+msgstr "Öge Adları"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Switch Control"
+msgstr "Anahtar Denetimi"
+
+#: apps/preferences/src/access.rs
+msgid "Use the computer with one or two keys or buttons. Each item is highlighted in turn until you select one."
+msgstr "Bilgisayarı bir veya iki tuşla ya da düğmeyle kullanın. Siz birini seçene kadar her öge sırayla vurgulanır."
+
+#: apps/preferences/src/access.rs
+msgid "Select with"
+msgstr "Seçme tuşu"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Space"
+msgstr "Boşluk"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: apps/preferences/src/access.rs
+msgid "Right Shift"
+msgstr "Sağ Shift"
+
+#: apps/preferences/src/access.rs
+msgid "Next item with"
+msgstr "Sonraki öge tuşu"
+
+#: apps/preferences/src/access.rs
+msgctxt "switch"
+msgid "None"
+msgstr "Yok"
+
+#: apps/preferences/src/access.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/preferences/src/access.rs
+msgid "Auto Scanning"
+msgstr "Otomatik Tarama"
+
+#: apps/preferences/src/access.rs
+msgid "Auto scanning"
+msgstr "Otomatik tarama"
+
+#: apps/preferences/src/access.rs
+msgid "Scanning time"
+msgstr "Tarama süresi"
+
+#: apps/preferences/src/access.rs
+msgid "Loops"
+msgstr "Tur sayısı"
+
+#: apps/preferences/src/access.rs
+msgid "One Thing at a Time"
+msgstr "Her Seferinde Tek Şey"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Dim everything except"
+msgstr "Şunun dışında her şeyi karart"
+
+#: apps/preferences/src/access.rs
+msgid "Turn it on or off anywhere with ⌃⌥⌘F."
+msgstr "⌃⌥⌘F ile her yerden açıp kapatın."
+
+#: apps/preferences/src/access.rs
+msgid "Active Window"
+msgstr "Etkin Pencere"
+
+#: apps/preferences/src/access.rs
+msgid "Active App"
+msgstr "Etkin Uygulama"
+
+#: apps/preferences/src/access.rs
+msgid "Dimming"
+msgstr "Karartma"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Single App Mode"
+msgstr "Tek Uygulama Modu"
+
+#: apps/preferences/src/access.rs
+msgid "Only the app that you use next can be used. Press ⌃⌥Esc to end it."
+msgstr "Yalnızca bundan sonra kullandığınız uygulama kullanılabilir. Sonlandırmak için ⌃⌥Esc tuşlarına basın."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Vehicle Motion Cues"
+msgstr "Taşıt Hareket İpuçları"
+
+#: apps/preferences/src/access.rs
+msgid "Dots at the edges of the screen move with the car, which can help with motion sickness. Needs a motion sensor in this device."
+msgstr "Ekranın kenarlarındaki noktalar arabayla birlikte hareket eder, bu da araç tutmasına iyi gelebilir. Bu aygıtta bir hareket sensörü gerektirir."
+
+#: apps/preferences/src/access.rs
+msgid "More dots"
+msgstr "Daha fazla nokta"
+
+#: apps/preferences/src/access.rs
+msgid "Headings"
+msgstr "Başlıklar"
+
+#: apps/preferences/src/access.rs
+msgid "Links"
+msgstr "Bağlantılar"
+
+#: apps/preferences/src/access.rs
+msgid "Controls"
+msgstr "Denetimler"
+
+#: apps/preferences/src/access.rs
+msgid "Text Fields"
+msgstr "Metin Alanları"
+
+#: apps/preferences/src/access.rs
+msgid "Sections"
+msgstr "Bölümler"
+
+#: apps/preferences/src/access.rs
+msgctxt "rotor"
+msgid "Text"
+msgstr "Metin"
+
+#: apps/preferences/src/access.rs
+msgid "Lists"
+msgstr "Listeler"
+
+#: apps/preferences/src/access.rs
+msgid "Tables"
+msgstr "Tablolar"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: apps/preferences/src/access.rs
+msgid "Lines"
+msgstr "Satırlar"
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Konuşma Hızı"
+
+#: apps/preferences/src/access.rs
+msgid "Spiders"
+msgstr "Örümcekler"
+
+#: apps/preferences/src/access.rs
+msgid "Insects and worms"
+msgstr "Böcekler ve solucanlar"
+
+#: apps/preferences/src/access.rs
+msgid "Snakes"
+msgstr "Yılanlar"
+
+#: apps/preferences/src/access.rs
+msgid "Clowns"
+msgstr "Palyaçolar"
+
+#: apps/preferences/src/access.rs
+msgid "Mice and rats"
+msgstr "Fareler ve sıçanlar"
+
+#: apps/preferences/src/access.rs
+msgid "Birds"
+msgstr "Kuşlar"
+
+#: apps/preferences/src/access.rs
+msgid "Dogs"
+msgstr "Köpekler"
+
+#: apps/preferences/src/access.rs
+msgid "Sharks and sea creatures"
+msgstr "Köpek balıkları ve deniz canlıları"
+
+#: apps/preferences/src/access.rs
+msgid "Blood and needles"
+msgstr "Kan ve iğneler"
+
+#: apps/preferences/src/access.rs
+msgid "Skulls and ghosts"
+msgstr "Kafatasları ve hayaletler"
+
+#: apps/preferences/src/access.rs
+msgid "Clusters of holes"
+msgstr "Delik kümeleri"
+
+#: apps/preferences/src/access.rs
+msgid "Heights"
+msgstr "Yükseklik"
+
+#. How many times as fast or large, such as “2×”
+#: apps/preferences/src/access.rs
+msgid "{count}×"
+msgstr "{count}×"
+
+#. Milliseconds
+#: apps/preferences/src/access.rs
+msgid "{count} ms"
+msgstr "{count} ms"
+
+#. Seconds
+#: apps/preferences/src/access.rs
+msgid "{count} s"
+msgstr "{count} sn"
+
+#. Pixels
+#: apps/preferences/src/access.rs
+msgid "{count} px"
+msgstr "{count} piksel"
+
+#: apps/preferences/src/access.rs
+msgid "What you can move by when you turn the rotor, in this order"
+msgstr "Rotoru çevirdiğinizde nelere göre gezinebileceğiniz, bu sırayla"
+
+#. What one chooses kinds of things to move by with, as in VoiceOver
+#: apps/preferences/src/access.rs
+msgid "Rotor"
+msgstr "Rotor"
+
+#: apps/preferences/src/access.rs
+msgid "Hides emoji, and images that are known to show these, such as card backs and online wallpapers. Pictures on websites and in your files aren’t checked."
+msgstr "Emojileri ve kart arkaları ve çevrimiçi duvar kâğıtları gibi bunları gösterdiği bilinen görüntüleri gizler. Web sitelerindeki ve dosyalarınızdaki resimler denetlenmez."
+
+#: apps/preferences/src/access.rs
+#: apps/preferences/src/pages.rs
+msgid "Hide Images Of"
+msgstr "Şunların Görüntülerini Gizle"
+
+#: apps/preferences/src/access.rs
+msgid "No voice is installed. Get one in Spoken Text."
+msgstr "Yüklü ses yok. Seslendirilen Metin bölümünden bir ses edinin."
+
+#: apps/preferences/src/access.rs
+msgid "byo-speech isn’t running, so nothing can be read aloud."
+msgstr "byo-speech çalışmıyor, bu yüzden hiçbir şey sesli okunamaz."
+
+#: apps/preferences/src/access.rs
+msgctxt "speech"
+msgid "Voice"
+msgstr "Ses"
+
+#: apps/preferences/src/access.rs
+msgid "Same as Spoken Text"
+msgstr "Seslendirilen Metin ile Aynı"
+
 #: apps/preferences/src/account.rs
 msgid "This device can’t be reached. Try again later."
 msgstr "Bu aygıta ulaşılamıyor. Daha sonra yeniden deneyin."
@@ -136,10 +1005,6 @@ msgstr "{setting} Değişikliğini Yinele"
 #: apps/preferences/src/colors.rs
 msgid "Windows and buttons"
 msgstr "Pencereler ve düğmeler"
-
-#: apps/preferences/src/colors.rs
-msgid "Text"
-msgstr "Metin"
 
 #: apps/preferences/src/colors.rs
 msgid "Fields and lists"
@@ -577,12 +1442,6 @@ msgid "Calendar"
 msgstr "Takvim"
 
 #: apps/preferences/src/defaults.rs
-#: apps/preferences/src/desktop.rs
-#: apps/preferences/src/system.rs
-msgid "Images"
-msgstr "Görüntüler"
-
-#: apps/preferences/src/defaults.rs
 msgid "PDF documents"
 msgstr "PDF belgeleri"
 
@@ -948,6 +1807,20 @@ msgstr "4 Gri Tonu"
 msgid "Black and White"
 msgstr "Siyah Beyaz"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "E-Mürekkep Renkleri"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Mürekkep renkleri"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Renk {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1094,11 +1967,6 @@ msgstr "Menü"
 #: apps/preferences/src/dock.rs
 msgid "Two Columns"
 msgstr "İki Sütun"
-
-#: apps/preferences/src/dock.rs
-#: apps/preferences/src/looks.rs
-msgid "Full Screen"
-msgstr "Tam Ekran"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/mini.rs
@@ -1632,12 +2500,18 @@ msgstr "Uygulama simgesi gölgelendirmesi"
 msgid "Sharper on LCDs"
 msgstr "LCD’lerde daha keskin"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "LCD’lerde daha keskin (önce mavi)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Yalnızca büyük metin"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
 msgid "Accessibility"
 msgstr "Erişilebilirlik"
 
@@ -1673,6 +2547,19 @@ msgstr "Renksiz ayırt et"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Durum ışıklarının şekilleri farklıdır."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Metin kontrastı"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Metin keskinliği"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Örnek"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2690,6 +3577,71 @@ msgid "text size contrast motion zoom pointer larger keyboard dictation"
 msgstr "metin boyutu kontrast hareket büyütme imleç daha büyük klavye dikte"
 
 #: apps/preferences/src/pages.rs
+msgid "Screen Reader"
+msgstr "Ekran Okuyucu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille"
+msgstr "voiceover talkback nvda orca jaws narrator ekran okuyucusu kör görme engelli sesli oku ses rotor braille"
+
+#: apps/preferences/src/pages.rs
+msgid "Zoom and Hover Text"
+msgstr "Büyütme ve Üzerine Gelme Metni"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify lens larger hover typing color low vision"
+msgstr "büyüteç büyüt yakınlaştır mercek daha büyük üzerine gelme yazma renk az gören"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "invert smart inverted color blind blindness grayscale daltonize white point tint"
+msgstr "ters çevir akıllı ters renk körü renk körlüğü gri tonlama daltonize beyaz noktası ton"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "subtitles deaf hard of hearing transcript video calls speech to text"
+msgstr "altyazı sağır işitme engelli döküm video arama konuşmadan metne"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free numbers grid"
+msgstr "konuş komutlar eller serbest numaralar ızgara"
+
+#: apps/preferences/src/pages.rs
+msgid "Sticky Keys and Slow Keys"
+msgstr "Yapışkan Tuşlar ve Yavaş Tuşlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier bounce filter keys mouse keys repeat typing"
+msgstr "değiştirme sıçrayan filtre tuşları fare tuşları yineleme yazma"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer Control"
+msgstr "İmleç Denetimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera"
+msgstr "fare çift tıklama hız bekletme baş yüz göz izleme titreme sallanma sabit sabitleme kamera"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning one button adaptive"
+msgstr "anahtar erişimi tarama tek düğme uyarlanabilir"
+
+#: apps/preferences/src/pages.rs
+msgid "Distractions and Motion"
+msgstr "Dikkat Dağıtıcılar ve Hareket"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness"
+msgstr "odak modu tek uygulama denetimli erişim güdümlü erişim kiosk fobi örümcek palyaço yılan korku görüntüleri gizle emoji araba araç tutması"
+
+#: apps/preferences/src/pages.rs
 msgid "Spoken Text"
 msgstr "Seslendirilen Metin"
 
@@ -2792,6 +3744,11 @@ msgstr "font yazı tipi daha büyük daha küçük ölçek büyütme"
 msgctxt "search"
 msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
 msgstr "font yazı tipi kenar yumuşatma antialiasing yumuşatma pikseller keskin net cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "yazı tipi soluk kalın ince ağırlık gama bulanık alt piksel"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3462,6 +4419,126 @@ msgstr "imleç teması fare"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "voiceover talkback nvda orca jaws narrator blind"
+msgstr "voiceover talkback nvda orca jaws narrator kör görme engelli"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader speed voice"
+msgstr "ekran okuyucu hız ses"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "magnifier magnify larger"
+msgstr "büyüteç büyüt yakınlaştır daha büyük"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify pointer"
+msgstr "daha büyük büyüt imleç"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "larger magnify text"
+msgstr "daha büyük büyüt metin"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "name of the color blind"
+msgstr "rengin adı renk körü kör"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "smart classic inverted negative"
+msgstr "akıllı klasik ters negatif"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness protanopia deuteranopia tritanopia grayscale red green"
+msgstr "renk körü renk körlüğü protanopia deuteranopia tritanopia protanopi döteranopi tritanopi gri tonlama kırmızı yeşil"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dim reduce bright intensity"
+msgstr "karart azalt parlak yoğunluk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "modifier shift control one hand"
+msgstr "değiştirme shift control tek el"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hold delay tremor"
+msgstr "basılı tut gecikme titreme"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "filter repeated double tremor"
+msgstr "filtre yinelenen çift titreme"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "number pad numpad pointer"
+msgstr "sayısal tuş takımı numpad imleç"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed mouse time"
+msgstr "hız fare süre"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tremor stabilization smooth mouse"
+msgstr "titreme sabitleme yumuşatma fare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "click without pressing hover hands free"
+msgstr "basmadan tıklama üzerine gelme eller serbest"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "head face eye tracking camera gaze"
+msgstr "baş yüz göz izleme kamera bakış"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen reader developer test"
+msgstr "ekran okuyucu geliştirici deneme"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak commands hands free"
+msgstr "konuş komutlar eller serbest"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "switch access scanning"
+msgstr "anahtar erişimi tarama"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "focus mode window distraction adhd"
+msgstr "odak modu pencere dikkat dağınıklığı dehb adhd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "guided access kiosk child"
+msgstr "denetimli erişim güdümlü erişim kiosk çocuk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "car sickness dots nausea travel"
+msgstr "araba tutması araç tutması noktalar bulantı yolculuk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji"
+msgstr "fobi korku örümcek araknofobi palyaço yılan böcek hamam böceği kan iğne emoji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "speak voice speech recognition to text microphone typing whisper"
 msgstr "konuş ses konuşma tanıma metne mikrofon yazma whisper"
 
@@ -3510,11 +4587,6 @@ msgstr "Seslendirilen metnin sesi"
 msgctxt "search"
 msgid "read aloud speak text to speech"
 msgstr "sesli oku konuş metni konuşmaya çevirme"
-
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/speech.rs
-msgid "Speaking rate"
-msgstr "Konuşma hızı"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3824,8 +4896,8 @@ msgstr "gpu grafik işlemcisi ekran kartı yazılım donanım hızlandırma birl
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "ekran monitör renk derinliği 16 256 binlerce milyonlarca gri tonlama siyah beyaz tek renk palet retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "ekran renk derinliği 16 256 binlerce milyonlarca gri tonlama siyah beyaz tek renkli palet retro e-ink mürekkep kâğıt"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4317,10 +5389,6 @@ msgstr "Bu değişikliği uygulamak için uygulamadan çıkın."
 #: apps/preferences/src/privacy.rs
 msgid "Quit App"
 msgstr "Uygulamadan Çık"
-
-#: apps/preferences/src/programs.rs
-msgid "Navigation"
-msgstr "Gezinme"
 
 #: apps/preferences/src/programs.rs
 msgid "Where apps show their sections"
@@ -5664,6 +6732,14 @@ msgid "Text Smoothing"
 msgstr "Metin Yumuşatma"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Metin Kontrastı"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Metin Keskinliği"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Uygulama ve Dosya Simgeleri"
 
@@ -6136,10 +7212,6 @@ msgid "Dictation Server"
 msgstr "Dikte Sunucusu"
 
 #: apps/preferences/src/undo.rs
-msgid "Speaking Rate"
-msgstr "Konuşma Hızı"
-
-#: apps/preferences/src/undo.rs
 msgid "Speech Controls"
 msgstr "Seslendirme Denetimleri"
 
@@ -6258,6 +7330,11 @@ msgstr "Sağlayıcı"
 #: apps/preferences/src/writing.rs
 msgid "Effort"
 msgstr "Çaba"
+
+#. In “Undo Change of Hidden Images”: images that someone doesn’t want to see
+#: apps/preferences/src/undo.rs
+msgid "Hidden Images"
+msgstr "Gizlenen Görüntüler"
 
 #: apps/preferences/src/unlock.rs
 msgid "PIN"
@@ -6483,6 +7560,10 @@ msgid "Max"
 msgstr "En Çok"
 
 #: apps/preferences/src/writing.rs
+msgid "{name}: images"
+msgstr "{name}: görüntüler"
+
+#: apps/preferences/src/writing.rs
 msgid "Ollama Cloud"
 msgstr "Ollama Cloud"
 
@@ -6627,6 +7708,10 @@ msgstr "Metin almasına izin verildi"
 #~ msgid "It can send any data it has access to over the network."
 #~ msgstr "Erişebildiği tüm verileri ağ üzerinden gönderebilir."
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "ekran monitör renk derinliği 16 256 binlerce milyonlarca gri tonlama siyah beyaz tek renk palet retro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Yön tuşlarıyla veya sol çubukla denetimler arasında gezinin, sağ çubukla kaydırın"
 
@@ -6651,9 +7736,6 @@ msgstr "Metin almasına izin verildi"
 
 #~ msgid "Model"
 #~ msgstr "Model"
-
-#~ msgid "Sample"
-#~ msgstr "Örnek"
 
 #~ msgid "Image"
 #~ msgstr "Görüntü"

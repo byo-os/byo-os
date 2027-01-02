@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Space"
+msgstr "רווח"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
+msgid "Next Keyboard"
+msgstr "המקלדת הבאה"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/draw.rs
 msgid "Hide Keyboard"
 msgstr "הסתרת המקלדת"
 
@@ -18,6 +30,103 @@ msgstr "הצגת המקלדת"
 #: services/keyboard/src/service.rs
 msgid "On-Screen Keyboard"
 msgstr "מקלדת על המסך"
+
+#: services/keyboard/src/draw.rs
+msgid "Shift"
+msgstr "Shift"
+
+#: services/keyboard/src/draw.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/keyboard/src/draw.rs
+msgid "Control"
+msgstr "Control"
+
+#: services/keyboard/src/draw.rs
+msgid "Option"
+msgstr "Option"
+
+#: services/keyboard/src/draw.rs
+msgid "Command"
+msgstr "פקודה"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Backward"
+msgstr "מחיקה לאחור"
+
+#: services/keyboard/src/draw.rs
+msgid "Delete Forward"
+msgstr "מחיקה קדימה"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Return"
+msgstr "Return"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Escape"
+msgstr "Escape"
+
+#: services/keyboard/src/draw.rs
+msgid "Left Arrow"
+msgstr "חץ שמאלה"
+
+#: services/keyboard/src/draw.rs
+msgid "Right Arrow"
+msgstr "חץ ימינה"
+
+#: services/keyboard/src/draw.rs
+msgid "Up Arrow"
+msgstr "חץ למעלה"
+
+#: services/keyboard/src/draw.rs
+msgid "Down Arrow"
+msgstr "חץ למטה"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Home"
+msgstr "Home"
+
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "End"
+msgstr "End"
+
+#: services/keyboard/src/draw.rs
+msgid "Letters"
+msgstr "אותיות"
+
+#: services/keyboard/src/draw.rs
+msgid "Numbers"
+msgstr "מספרים"
+
+#: services/keyboard/src/draw.rs
+msgid "Symbols"
+msgstr "סמלים"
+
+#: services/keyboard/src/draw.rs
+msgid "Dictate"
+msgstr "הכתבה"
+
+#: services/keyboard/src/draw.rs
+msgid "Writing Tools"
+msgstr "כלי הכתיבה"
+
+#: services/keyboard/src/draw.rs
+msgid "Emoji"
+msgstr "אמוג׳י"
+
+#: services/keyboard/src/draw.rs
+msgid "Trackpad"
+msgstr "משטח מגע"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs

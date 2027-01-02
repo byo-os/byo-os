@@ -416,12 +416,12 @@ fn bevy_button(b: PointerButton) -> Button {
 
 /// Read current modifier key state.
 fn read_modifiers(keys: &ButtonInput<KeyCode>) -> Modifiers {
-    Modifiers {
+    crate::access::keys::with_stuck(Modifiers {
         shift: keys.any_pressed([KeyCode::ShiftLeft, KeyCode::ShiftRight]),
         ctrl: keys.any_pressed([KeyCode::ControlLeft, KeyCode::ControlRight]),
         alt: keys.any_pressed([KeyCode::AltLeft, KeyCode::AltRight]),
         meta: keys.any_pressed([KeyCode::SuperLeft, KeyCode::SuperRight]),
-    }
+    })
 }
 
 /// All pointers that others have made

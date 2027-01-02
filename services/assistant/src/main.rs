@@ -134,6 +134,9 @@ impl Assistant {
             Command::Response {
                 kind, seq, props, ..
             } if kind.as_str() == "measure" => self.writing.measured(seq, &props),
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "screenshot" => self.writing.picture_came(seq, &props),
             Command::Message {
                 kind,
                 target,
@@ -141,6 +144,7 @@ impl Assistant {
                 ..
             } if local(&target) == writing::OBJECT && kind.as_str() == "stop" => {
                 match get(&props, "for") {
+                    Some("describe") => self.writing.end_description("cancelled"),
                     Some(to) => self.writing.stop_translation(to),
                     None => self.writing.stop(get(&props, "seat").unwrap_or_default()),
                 }

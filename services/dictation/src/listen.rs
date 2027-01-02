@@ -29,6 +29,13 @@ const LONGEST: usize = frames(27_000);
 /// Nothing below this is someone who talks, however quiet it is otherwise.
 const QUIET: f32 = 0.004;
 
+/// The same for what the computer plays. That has no noise of a room, and music isn’t noise either, as people talk or sing with it.
+const FAINT: f32 = 0.0015;
+
+/// Captions have to come while it is being said.
+const LONGEST_CAPTION: usize = frames(8_000);
+const PAUSE_IN_VIDEO: usize = frames(420);
+
 /// So much louder than the noise around it is someone who talks.
 const ABOVE: f32 = 3.0;
 
@@ -45,6 +52,8 @@ pub enum Heard {
 }
 
 pub struct Listener {
+    /// It is what the computer plays, and not a microphone.
+    is_computer: bool,
     channels: usize,
     resampler: Resampler,
     waiting: Vec<f32>,
@@ -76,6 +85,7 @@ fn loudness(samples: &[f32]) -> f32 {
 impl Listener {
     pub fn new(rate: u32, channels: u16) -> Self {
         Self {
+            is_computer: false,
             channels: usize::from(channels.max(1)),
             resampler: Resampler::new(rate, RATE),
             waiting: Vec::new(),
@@ -87,6 +97,14 @@ impl Listener {
             loud: 0,
             quiet: 0,
             has_sound: false,
+        }
+    }
+
+    /// For what the computer plays
+    pub fn of_computer(rate: u32, channels: u16) -> Self {
+        Self {
+            is_computer: true,
+            ..Self::new(rate, channels)
         }
     }
 
@@ -117,7 +135,10 @@ impl Listener {
     fn frame(&mut self, frame: &[f32], heard: &mut Vec<Heard>) {
         let loudness = loudness(frame);
         heard.push(Heard::Level(level(loudness)));
-        let is_loud = loudness > (self.noise * ABOVE).max(QUIET);
+        let is_loud = match self.is_computer {
+            true => loudness > FAINT,
+            false => loudness > (self.noise * ABOVE).max(QUIET),
+        };
         // It follows silence at once, and noise only slowly, so that talking doesn't count as noise.
         self.noise = match loudness < self.noise {
             true => loudness,
@@ -152,12 +173,16 @@ impl Listener {
             self.told = self.said.len();
         }
         // After a while, a shorter pause will do.
-        let pause = if self.count > LONGEST / 2 {
-            PAUSE / 2
-        } else {
-            PAUSE
+        let (pause, longest) = match self.is_computer {
+            true => (PAUSE_IN_VIDEO, LONGEST_CAPTION),
+            false => (PAUSE, LONGEST),
         };
-        if self.quiet >= pause || self.count >= LONGEST {
+        let pause = if self.count > longest / 2 {
+            pause / 2
+        } else {
+            pause
+        };
+        if self.quiet >= pause || self.count >= longest {
             heard.extend(self.end().map(Heard::Said));
         }
     }
@@ -219,6 +244,16 @@ mod tests {
         let all = said(&mut listener, &tone(35_000, 0.3));
         assert_eq!(all.len(), 1);
         assert!(listener.end().is_some_and(|s| s.len() > 16_000));
+    }
+
+    #[test]
+    fn captions_come_while_it_plays() {
+        let mut listener = Listener::of_computer(48_000, 2);
+        // Music all the time, which would be noise in a room
+        let all = said(&mut listener, &tone(20_000, 0.02));
+        assert_eq!(all, [7980, 7980]);
+        assert!(said(&mut listener, &tone(2000, 0.0)).len() == 1);
+        assert!(said(&mut listener, &tone(2000, 0.0)).is_empty());
     }
 
     #[test]

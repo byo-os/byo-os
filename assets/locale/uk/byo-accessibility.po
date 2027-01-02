@@ -1,0 +1,989 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "Клацання"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "Клацання правою кнопкою"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "Подвійне клацання"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "Перетягування"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "Керування затримкою"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "Завершити режим однієї програми"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "Моделі для розпізнавання облич не встановлено."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "Камери не знайдено."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "Дивіться в центр екрана й не рухайтеся."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "Тепер вказівник рухається за вашими очима."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "Не вдалося достатньо добре розгледіти очі. Спробуйте ще раз за кращого освітлення."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "білий"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "чорний"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "сірий"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "коричневий"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "рожевий"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "червоний"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "оранжевий"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "жовтий"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "зелений"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "бірюзовий"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "синій"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "фіолетовий"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "темно-{color}"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "світло-{color}"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "Читач екрана ввімкнено."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "Читач екрана ввімкнено. Щоб вимкнути його, натисніть {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "Читач екрана ввімкнено"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "Він читає вголос те, що на екрані. На сенсорному екрані торкніться елемента, щоб почути, що це, і торкніться двічі, щоб натиснути."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "Щоб вимкнути його, натисніть {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "Залишити ввімкненим"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "Утримуйте {modifier}: → далі, ← назад, пробіл — натиснути, / — довідка. Вимкнути: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "вибрано"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "не вибрано"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "зображення без опису. Щоб отримати опис, натисніть V з Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "зображення без опису"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "без назви"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "{count} заголовок"
+msgstr[1] "{count} заголовки"
+msgstr[2] "{count} заголовків"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "Більше нічого немає"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} відсотків"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "стисло"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "звичайно"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "усе"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "нічого"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "частково"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "Це не можна описати."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "Щоб отримувати описи зображень, виберіть, хто їх складає, у Параметрах, «Засоби для письма»."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "Складається опис…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "Створений опис: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "усередині: {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "Знайти на екрані"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "Не знайдено"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "Усе"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "Заголовки"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "Посилання"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "Елементи керування"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "Поля"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "Розділи"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "Зображення"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "Таблиці"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "Абзаци"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "Рядки"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "Слова"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "Символи"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "Швидкість читання"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "Докладність"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "Пунктуація"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "Утримуйте Caps Lock або Insert. Стрілки вліво та вправо проходять по всіх елементах. Стрілки вгору та вниз переходять до сусіднього елемента вибраного типу, а Page Up і Page Down вибирають тип. Пробіл активує. A читає далі. F шукає. Control зупиняє."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "посилання"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "хештег"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "малюнок із символів"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "і так далі"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "довгий код"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} з {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "велика {letter}"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "равлик"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "решітка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "відсоток"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "амперсанд"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "плюс"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "дорівнює"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "зірочка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "скісна риска"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "зворотна скісна риска"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "менше"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "більше"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "підкреслення"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "вертикальна риска"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "тильда"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "циркумфлекс"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "поділити на"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "помножити на"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "мінус"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "плюс-мінус"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "квадратний корінь"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "пі"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "приблизно"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "не дорівнює"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "менше або дорівнює"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "більше або дорівнює"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "нескінченність"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "градусів"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "Command"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "Option"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "Control"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "Shift"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "Delete"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "Return"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "стрілка вправо"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "стрілка вліво"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "стрілка вгору"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "стрілка вниз"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "маркер списку"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "крапка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "кома"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "крапка з комою"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "двокрапка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "знак оклику"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "знак питання"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "ліва дужка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "права дужка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "ліва квадратна дужка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "права квадратна дужка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "ліва фігурна дужка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "права фігурна дужка"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "лапки"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "апостроф"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "дефіс"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "тире"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "зворотний апостроф"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "три крапки"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "пробіл"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "новий рядок"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "табуляція"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "заголовок 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "заголовок 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "заголовок 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "заголовок"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "кнопка"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "кнопка з меню"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "прапорець"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "перемикач варіанта"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "перемикач"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "повзунок"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "перебіг"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "текстове поле"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "поле пароля"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "вкладка"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "зображення"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "список"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "таблиця"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "клітинка"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "панель інструментів"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "вкладки"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "меню"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "діалогове вікно"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "попередження"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "розділ"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "позначено частково"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "увімкнено"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "вимкнено"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "позначено"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "не позначено"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "розгорнуто"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "згорнуто"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "недоступно"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "хибне значення"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "обов’язково"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "зайнято"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "відвідано"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "Активуйте, щоб редагувати текст."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "Змінюйте значення стрілками вгору та вниз."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "Увійдіть, щоб прочитати вміст."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "Активуйте, щоб скористатися."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "Прокрутити вниз"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "Прокрутити вгору"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "Указати будь-де"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "Далі клацнути правою кнопкою"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "Повернутися"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "клацнути …|клацни …|клацніть …|натиснути …|натисни …|натисніть …|торкнутися …|торкніться …|вибрати …|вибери …|виберіть …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "двічі клацнути …|двічі клацни …|двічі клацніть …|двічі натиснути …|двічі торкнутися …|подвійне клацання …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "клацнути правою кнопкою …|клацни правою кнопкою …|клацніть правою кнопкою …|відкрити контекстне меню …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "показати номери|покажи номери|покажіть номери"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "показати назви|показати імена|покажи назви|покажи імена"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "показати сітку|покажи сітку|покажіть сітку|сітка миші"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "сховати номери|сховати назви|сховати імена|сховати сітку|сховай номери|сховай назви|сховай сітку|скасувати"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "прокрутити вниз|прокрути вниз|гортати вниз|сторінка вниз"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "прокрутити вгору|прокрути вгору|гортати вгору|сторінка вгору"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "прокрутити вліво|прокрути вліво|прокрутити ліворуч"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "прокрутити вправо|прокрути вправо|прокрутити праворуч"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "прокрутити в кінець|прокрутити до кінця|прокрути до кінця|у самий низ"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "прокрутити на початок|прокрутити до початку|прокрути до початку|у самий верх"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "відкрити …|відкрий …|відкрийте …|запустити …|запусти …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "перейти до …|перейти в …|перейти на …|перейди до …|перемкнутися на …|перемкнися на …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "закрити вікно|закрий вікно|закрийте вікно"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "згорнути вікно|згорни вікно|згорніть вікно"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "розгорнути вікно|розгорни вікно|розгорніть вікно"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "повний екран|на весь екран"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "назад|повернутися|ескейп"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "новий рядок|з нового рядка|натиснути ввід|натиснути ентер|натиснути enter"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "наступне поле|натиснути таб|натиснути tab"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "попереднє поле"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "перемістити вгору|пересунути вгору|вгору"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "перемістити вниз|пересунути вниз|вниз"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "перемістити вліво|пересунути вліво|вліво|ліворуч"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "перемістити вправо|пересунути вправо|вправо|праворуч"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "видалити це|видали це|видалити"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "вибрати все|виділити все|вибери все"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "копіювати це|скопіюй це|скопіювати це|копіювати|скопіювати"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "вирізати це|виріж це|вирізати"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "вставити це|встав це|вставити"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "відмінити це|відміни це|відмінити"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "повторити це|повтори це|повторити"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "надрукувати …|надрукуй …|написати …|напиши …|ввести …|введи …|введіть …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "натиснути клавішу …|натисни клавішу …|натисніть клавішу …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "режим диктування"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "режим команд|командний режим"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "засни|не слухати|перестань слухати|досить слухати"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "прокинься|прокинутися|почати слухати|почни слухати"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "що я можу сказати|що можна сказати|показати команди|покажи команди"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "Голосове керування слухає вас."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "Який саме? Назвіть номер."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "Не вдалося знайти «{text}»."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "Голосове керування спить, доки ви не скажете «прокинься»."

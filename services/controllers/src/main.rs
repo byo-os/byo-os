@@ -26,7 +26,7 @@ pub enum Input {
     Real(real::News),
     /// How this device itself is turned
     #[cfg(target_os = "linux")]
-    Motion(real::iio::Motion),
+    Motion(byo_pads::sensors::Motion),
     End,
 }
 

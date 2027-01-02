@@ -151,6 +151,10 @@ msgid "The key can’t be removed: {error}"
 msgstr "Impossible de retirer la clé : {error}"
 
 #: services/dictation/src/service.rs
+msgid "Live Captions aren’t available"
+msgstr "Les sous-titres en direct ne sont pas disponibles"
+
+#: services/dictation/src/service.rs
 msgid "Dictation isn’t available"
 msgstr "La dictée n’est pas disponible"
 

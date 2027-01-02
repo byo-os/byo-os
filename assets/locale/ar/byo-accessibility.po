@@ -1,0 +1,992 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/accessibility/src/dwell.rs
+msgid "Click"
+msgstr "نقر"
+
+#: services/accessibility/src/dwell.rs
+msgid "Right Click"
+msgstr "نقر باليمين"
+
+#: services/accessibility/src/dwell.rs
+msgid "Double Click"
+msgstr "نقر مزدوج"
+
+#: services/accessibility/src/dwell.rs
+msgid "Drag"
+msgstr "سحب"
+
+#: services/accessibility/src/dwell.rs
+msgid "Dwell Control"
+msgstr "التحكم بالثبات"
+
+#: services/accessibility/src/focus.rs
+msgid "End Single App"
+msgstr "إنهاء نمط التطبيق الواحد"
+
+#: services/accessibility/src/head.rs
+msgid "The face models aren’t installed."
+msgstr "نماذج التعرف على الوجه غير مثبتة."
+
+#: services/accessibility/src/head.rs
+msgid "No camera was found."
+msgstr "لم يُعثر على كاميرا."
+
+#: services/accessibility/src/head.rs
+msgid "Look at the middle of the screen, and hold still."
+msgstr "انظر إلى منتصف الشاشة، وابقَ ثابتًا."
+
+#: services/accessibility/src/head.rs
+msgid "The pointer follows your eyes now."
+msgstr "المؤشر يتبع عينيك الآن."
+
+#: services/accessibility/src/head.rs
+msgid "Your eyes couldn’t be seen well enough. Try again with more light."
+msgstr "تعذرت رؤية عينيك بوضوح كافٍ. حاول مرة أخرى مع إضاءة أكثر."
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "white"
+msgstr "أبيض"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "black"
+msgstr "أسود"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "gray"
+msgstr "رمادي"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "brown"
+msgstr "بني"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "pink"
+msgstr "وردي"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "red"
+msgstr "أحمر"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "orange"
+msgstr "برتقالي"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "yellow"
+msgstr "أصفر"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "green"
+msgstr "أخضر"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "turquoise"
+msgstr "فيروزي"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "blue"
+msgstr "أزرق"
+
+#: services/accessibility/src/hover.rs
+msgctxt "color"
+msgid "purple"
+msgstr "أرجواني"
+
+#: services/accessibility/src/hover.rs
+msgid "dark {color}"
+msgstr "{color} داكن"
+
+#: services/accessibility/src/hover.rs
+msgid "light {color}"
+msgstr "{color} فاتح"
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on."
+msgstr "قارئ الشاشة قيد التشغيل."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader is on. To turn it off, press {keys}."
+msgstr "قارئ الشاشة قيد التشغيل. لإيقافه، اضغط {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Screen Reader Is On"
+msgstr "قارئ الشاشة قيد التشغيل"
+
+#: services/accessibility/src/reader.rs
+msgid "It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it."
+msgstr "يقرأ ما على الشاشة بصوت عالٍ. على شاشة اللمس، اضغط على شيء لسماع ما هو، واضغط مرتين لتفعيله."
+
+#: services/accessibility/src/reader.rs
+msgid "To turn it off, press {keys}."
+msgstr "لإيقافه، اضغط {keys}."
+
+#: services/accessibility/src/reader.rs
+msgid "Keep On"
+msgstr "إبقاؤه قيد التشغيل"
+
+#: services/accessibility/src/reader.rs
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}"
+msgstr "استمر في الضغط على {modifier}: → التالي، ← السابق، المسافة للضغط، / المساعدة. إيقاف: {keys}"
+
+#: services/accessibility/src/reader.rs
+#: services/accessibility/src/say.rs
+msgid "selected"
+msgstr "محدد"
+
+#: services/accessibility/src/reader.rs
+msgid "not selected"
+msgstr "غير محدد"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "صورة بلا وصف. للحصول على وصف، اضغط V مع Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "صورة بلا وصف"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "بدون اسم"
+
+#: services/accessibility/src/reader.rs
+msgid "{count} heading"
+msgid_plural "{count} headings"
+msgstr[0] "لا توجد عناوين"
+msgstr[1] "عنوان واحد"
+msgstr[2] "عنوانان"
+msgstr[3] "{count} عناوين"
+msgstr[4] "{count} عنوانًا"
+msgstr[5] "{count} عنوان"
+
+#: services/accessibility/src/reader.rs
+msgid "Nothing more"
+msgstr "لا يوجد المزيد"
+
+#: services/accessibility/src/reader.rs
+msgid "{percent} percent"
+msgstr "{percent} بالمئة"
+
+#: services/accessibility/src/reader.rs
+msgid "little"
+msgstr "قليل"
+
+#: services/accessibility/src/reader.rs
+msgid "normal"
+msgstr "عادي"
+
+#: services/accessibility/src/reader.rs
+msgid "everything"
+msgstr "كل شيء"
+
+#: services/accessibility/src/reader.rs
+msgid "none"
+msgstr "بلا"
+
+#: services/accessibility/src/reader.rs
+msgid "some"
+msgstr "بعضها"
+
+#: services/accessibility/src/reader.rs
+msgid "This can’t be described."
+msgstr "لا يمكن وصف هذا."
+
+#: services/accessibility/src/reader.rs
+msgid "To have images described, choose who does it in Settings, Writing Tools."
+msgstr "لوصف الصور، اختر من يقوم بذلك في الإعدادات، أدوات الكتابة."
+
+#: services/accessibility/src/reader.rs
+msgid "Describing…"
+msgstr "جارٍ الوصف…"
+
+#: services/accessibility/src/reader.rs
+msgid "Generated description: {text}"
+msgstr "وصف مُنشأ: {text}"
+
+#: services/accessibility/src/reader.rs
+msgid "in {place}"
+msgstr "في {place}"
+
+#: services/accessibility/src/reader.rs
+msgid "Find on Screen"
+msgstr "بحث على الشاشة"
+
+#: services/accessibility/src/reader.rs
+msgid "Not found"
+msgstr "غير موجود"
+
+#: services/accessibility/src/reader.rs
+msgid "Everything"
+msgstr "كل شيء"
+
+#: services/accessibility/src/reader.rs
+msgid "Headings"
+msgstr "العناوين"
+
+#: services/accessibility/src/reader.rs
+msgid "Links"
+msgstr "الروابط"
+
+#: services/accessibility/src/reader.rs
+msgid "Controls"
+msgstr "عناصر التحكم"
+
+#: services/accessibility/src/reader.rs
+msgid "Fields"
+msgstr "الحقول"
+
+#: services/accessibility/src/reader.rs
+msgid "Sections"
+msgstr "الأقسام"
+
+#: services/accessibility/src/reader.rs
+msgid "Images"
+msgstr "الصور"
+
+#: services/accessibility/src/reader.rs
+msgid "Lists"
+msgstr "القوائم"
+
+#: services/accessibility/src/reader.rs
+msgid "Tables"
+msgstr "الجداول"
+
+#: services/accessibility/src/reader.rs
+msgid "Paragraphs"
+msgstr "الفقرات"
+
+#: services/accessibility/src/reader.rs
+msgid "Lines"
+msgstr "الأسطر"
+
+#: services/accessibility/src/reader.rs
+msgid "Words"
+msgstr "الكلمات"
+
+#: services/accessibility/src/reader.rs
+msgid "Characters"
+msgstr "الحروف"
+
+#: services/accessibility/src/reader.rs
+msgid "Speaking Rate"
+msgstr "سرعة النطق"
+
+#: services/accessibility/src/reader.rs
+msgid "Detail"
+msgstr "التفاصيل"
+
+#: services/accessibility/src/reader.rs
+msgid "Punctuation"
+msgstr "علامات الترقيم"
+
+#: services/accessibility/src/reader.rs
+msgid "Hold Caps Lock or Insert. Left and Right go through everything. Up and Down go to the next of a kind, and Page Up and Page Down choose the kind. Space activates. A reads on. F finds. Control stops."
+msgstr "اضغط باستمرار على Caps Lock أو Insert. السهمان الأيسر والأيمن للتنقل بين كل العناصر. السهمان لأعلى ولأسفل للانتقال إلى التالي من النوع نفسه، و Page Up و Page Down لاختيار النوع. مفتاح المسافة للتفعيل. A لمتابعة القراءة. F للبحث. Control للإيقاف."
+
+#: services/accessibility/src/say.rs
+msgid "link"
+msgstr "رابط"
+
+#: services/accessibility/src/say.rs
+msgid "hashtag"
+msgstr "هاشتاق"
+
+#: services/accessibility/src/say.rs
+msgid "drawing made of characters"
+msgstr "رسم مكون من حروف"
+
+#: services/accessibility/src/say.rs
+msgid "and more"
+msgstr "والمزيد"
+
+#: services/accessibility/src/say.rs
+msgid "long code"
+msgstr "كود طويل"
+
+#: services/accessibility/src/say.rs
+msgid "{at} of {of}"
+msgstr "{at} من {of}"
+
+#: services/accessibility/src/say.rs
+msgctxt "letter"
+msgid "capital {letter}"
+msgstr "حرف {letter} كبير"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at"
+msgstr "آت"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "number"
+msgstr "علامة رقم"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "percent"
+msgstr "بالمئة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "and"
+msgstr "و"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus"
+msgstr "زائد"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "equals"
+msgstr "يساوي"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "star"
+msgstr "نجمة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "slash"
+msgstr "شرطة مائلة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backslash"
+msgstr "شرطة مائلة عكسية"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "less than"
+msgstr "أصغر من"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "greater than"
+msgstr "أكبر من"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "underscore"
+msgstr "شرطة سفلية"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bar"
+msgstr "خط عمودي"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tilde"
+msgstr "تيلدا"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "caret"
+msgstr "علامة إقحام"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "divided by"
+msgstr "مقسوم على"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "times"
+msgstr "ضرب"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "minus"
+msgstr "ناقص"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "plus or minus"
+msgstr "زائد أو ناقص"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "square root"
+msgstr "الجذر التربيعي"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "pi"
+msgstr "باي"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "about"
+msgstr "تقريبًا"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "not equal to"
+msgstr "لا يساوي"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at most"
+msgstr "على الأكثر"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "at least"
+msgstr "على الأقل"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "infinity"
+msgstr "ما لا نهاية"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "degrees"
+msgstr "درجة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Command"
+msgstr "كوماند"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Option"
+msgstr "أوبشن"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Control"
+msgstr "كونترول"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Shift"
+msgstr "شيفت"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Delete"
+msgstr "ديليت"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "Return"
+msgstr "ريترن"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right arrow"
+msgstr "سهم لليمين"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left arrow"
+msgstr "سهم لليسار"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "up arrow"
+msgstr "سهم لأعلى"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "down arrow"
+msgstr "سهم لأسفل"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "bullet"
+msgstr "تعداد نقطي"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dot"
+msgstr "نقطة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "comma"
+msgstr "فاصلة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "semicolon"
+msgstr "فاصلة منقوطة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "colon"
+msgstr "نقطتان"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "exclamation mark"
+msgstr "علامة تعجب"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "question mark"
+msgstr "علامة استفهام"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left paren"
+msgstr "فتح قوس"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right paren"
+msgstr "إغلاق قوس"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left bracket"
+msgstr "فتح قوس مربع"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right bracket"
+msgstr "إغلاق قوس مربع"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "left brace"
+msgstr "فتح قوس معقوص"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "right brace"
+msgstr "إغلاق قوس معقوص"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "quote"
+msgstr "علامة اقتباس"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "apostrophe"
+msgstr "فاصلة عليا"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "dash"
+msgstr "شرطة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "long dash"
+msgstr "شرطة طويلة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "backtick"
+msgstr "علامة اقتباس مائلة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "ellipsis"
+msgstr "نقاط حذف"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "space"
+msgstr "مسافة"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "new line"
+msgstr "سطر جديد"
+
+#: services/accessibility/src/say.rs
+msgctxt "sign"
+msgid "tab"
+msgstr "علامة جدولة"
+
+#: services/accessibility/src/say.rs
+msgid "heading 1"
+msgstr "عنوان مستوى 1"
+
+#: services/accessibility/src/say.rs
+msgid "heading 2"
+msgstr "عنوان مستوى 2"
+
+#: services/accessibility/src/say.rs
+msgid "heading 3"
+msgstr "عنوان مستوى 3"
+
+#: services/accessibility/src/say.rs
+msgid "heading"
+msgstr "عنوان"
+
+#: services/accessibility/src/say.rs
+msgid "button"
+msgstr "زر"
+
+#: services/accessibility/src/say.rs
+msgid "pop-up button"
+msgstr "زر قائمة منبثقة"
+
+#: services/accessibility/src/say.rs
+msgid "checkbox"
+msgstr "خانة اختيار"
+
+#: services/accessibility/src/say.rs
+msgid "radio button"
+msgstr "زر اختيار"
+
+#: services/accessibility/src/say.rs
+msgid "switch"
+msgstr "مفتاح تبديل"
+
+#: services/accessibility/src/say.rs
+msgid "slider"
+msgstr "شريط تمرير القيمة"
+
+#: services/accessibility/src/say.rs
+msgid "progress"
+msgstr "التقدم"
+
+#: services/accessibility/src/say.rs
+msgid "text field"
+msgstr "حقل نص"
+
+#: services/accessibility/src/say.rs
+msgid "password field"
+msgstr "حقل كلمة السر"
+
+#: services/accessibility/src/say.rs
+msgid "tab"
+msgstr "علامة تبويب"
+
+#: services/accessibility/src/say.rs
+msgid "image"
+msgstr "صورة"
+
+#: services/accessibility/src/say.rs
+msgid "list"
+msgstr "قائمة"
+
+#: services/accessibility/src/say.rs
+msgid "table"
+msgstr "جدول"
+
+#: services/accessibility/src/say.rs
+msgid "cell"
+msgstr "خلية"
+
+#: services/accessibility/src/say.rs
+msgid "toolbar"
+msgstr "شريط أدوات"
+
+#: services/accessibility/src/say.rs
+msgid "tabs"
+msgstr "علامات تبويب"
+
+#: services/accessibility/src/say.rs
+msgid "menu"
+msgstr "قائمة أوامر"
+
+#: services/accessibility/src/say.rs
+msgid "dialog"
+msgstr "مربع حوار"
+
+#: services/accessibility/src/say.rs
+msgid "alert"
+msgstr "تنبيه"
+
+#: services/accessibility/src/say.rs
+msgid "section"
+msgstr "قسم"
+
+#: services/accessibility/src/say.rs
+msgid "mixed"
+msgstr "مختلطة"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "on"
+msgstr "مشغَّل"
+
+#: services/accessibility/src/say.rs
+msgctxt "state"
+msgid "off"
+msgstr "متوقف"
+
+#: services/accessibility/src/say.rs
+msgid "checked"
+msgstr "محددة"
+
+#: services/accessibility/src/say.rs
+msgid "not checked"
+msgstr "غير محددة"
+
+#: services/accessibility/src/say.rs
+msgid "expanded"
+msgstr "موسَّع"
+
+#: services/accessibility/src/say.rs
+msgid "collapsed"
+msgstr "مطوي"
+
+#: services/accessibility/src/say.rs
+msgid "dimmed"
+msgstr "معتم"
+
+#: services/accessibility/src/say.rs
+msgid "invalid"
+msgstr "غير صالح"
+
+#: services/accessibility/src/say.rs
+msgid "required"
+msgstr "مطلوب"
+
+#: services/accessibility/src/say.rs
+msgid "busy"
+msgstr "مشغول"
+
+#: services/accessibility/src/say.rs
+msgid "visited"
+msgstr "تمت زيارته"
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to edit the text."
+msgstr "فعّله لتحرير النص."
+
+#: services/accessibility/src/say.rs
+msgid "Use Up and Down to change the value."
+msgstr "استخدم السهمين لأعلى ولأسفل لتغيير القيمة."
+
+#: services/accessibility/src/say.rs
+msgid "Go into it to read what is there."
+msgstr "ادخل إليه لقراءة ما فيه."
+
+#: services/accessibility/src/say.rs
+msgid "Activate it to use it."
+msgstr "فعّله لاستخدامه."
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Down"
+msgstr "تمرير لأسفل"
+
+#: services/accessibility/src/scanning.rs
+msgid "Scroll Up"
+msgstr "تمرير لأعلى"
+
+#: services/accessibility/src/scanning.rs
+msgid "Point Anywhere"
+msgstr "الإشارة إلى أي مكان"
+
+#: services/accessibility/src/scanning.rs
+msgid "Right Click Next"
+msgstr "النقرة التالية باليمين"
+
+#: services/accessibility/src/scanning.rs
+msgid "Go Back"
+msgstr "رجوع"
+
+#: services/accessibility/src/voice.rs
+msgid "click …|press …|tap …|choose …"
+msgstr "انقر على …|انقر فوق …|انقر …|اضغط على …|اضغط …|المس …|اختر …"
+
+#: services/accessibility/src/voice.rs
+msgid "double click …|double tap …"
+msgstr "انقر مرتين على …|انقر مرتين فوق …|انقر مرتين …|نقر مزدوج على …"
+
+#: services/accessibility/src/voice.rs
+msgid "right click …|open menu of …"
+msgstr "انقر باليمين على …|انقر بالزر الأيمن على …|نقر باليمين على …|افتح قائمة …"
+
+#: services/accessibility/src/voice.rs
+msgid "show numbers"
+msgstr "أظهر الأرقام|إظهار الأرقام|اعرض الأرقام"
+
+#: services/accessibility/src/voice.rs
+msgid "show names"
+msgstr "أظهر الأسماء|إظهار الأسماء|اعرض الأسماء"
+
+#: services/accessibility/src/voice.rs
+msgid "show grid|mouse grid"
+msgstr "أظهر الشبكة|إظهار الشبكة|اعرض الشبكة"
+
+#: services/accessibility/src/voice.rs
+msgid "hide numbers|hide names|hide grid|cancel"
+msgstr "أخف الأرقام|إخفاء الأرقام|أخف الأسماء|إخفاء الأسماء|أخف الشبكة|إخفاء الشبكة|إلغاء"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll down|page down"
+msgstr "مرر لأسفل|مرر إلى الأسفل|انزل|صفحة لأسفل"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll up|page up"
+msgstr "مرر لأعلى|مرر إلى الأعلى|اصعد|صفحة لأعلى"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll left"
+msgstr "مرر لليسار|مرر إلى اليسار"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll right"
+msgstr "مرر لليمين|مرر إلى اليمين"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to bottom"
+msgstr "مرر إلى النهاية|اذهب إلى النهاية"
+
+#: services/accessibility/src/voice.rs
+msgid "scroll to top"
+msgstr "مرر إلى البداية|اذهب إلى البداية"
+
+#: services/accessibility/src/voice.rs
+msgid "open …|start …"
+msgstr "افتح …|شغل …"
+
+#: services/accessibility/src/voice.rs
+msgid "switch to …|go to …"
+msgstr "انتقل إلى …|اذهب إلى …|بدل إلى …"
+
+#: services/accessibility/src/voice.rs
+msgid "close window"
+msgstr "أغلق النافذة|إغلاق النافذة"
+
+#: services/accessibility/src/voice.rs
+msgid "minimize window"
+msgstr "صغر النافذة|تصغير النافذة"
+
+#: services/accessibility/src/voice.rs
+msgid "maximize window"
+msgstr "كبر النافذة|تكبير النافذة"
+
+#: services/accessibility/src/voice.rs
+msgid "full screen"
+msgstr "ملء الشاشة|شاشة كاملة"
+
+#: services/accessibility/src/voice.rs
+msgid "go back|escape"
+msgstr "ارجع|رجوع|اخرج"
+
+#: services/accessibility/src/voice.rs
+msgid "new line|press enter|press return"
+msgstr "سطر جديد|اضغط على Enter|اضغط Enter|اضغط على إنتر|اضغط إنتر"
+
+#: services/accessibility/src/voice.rs
+msgid "next field|press tab"
+msgstr "الحقل التالي|اضغط على Tab|اضغط Tab|اضغط على تاب"
+
+#: services/accessibility/src/voice.rs
+msgid "previous field"
+msgstr "الحقل السابق"
+
+#: services/accessibility/src/voice.rs
+msgid "move up"
+msgstr "تحرك لأعلى|إلى الأعلى"
+
+#: services/accessibility/src/voice.rs
+msgid "move down"
+msgstr "تحرك لأسفل|إلى الأسفل"
+
+#: services/accessibility/src/voice.rs
+msgid "move left"
+msgstr "تحرك لليسار|إلى اليسار"
+
+#: services/accessibility/src/voice.rs
+msgid "move right"
+msgstr "تحرك لليمين|إلى اليمين"
+
+#: services/accessibility/src/voice.rs
+msgid "delete that|delete"
+msgstr "احذف ذلك|احذف هذا|احذف|حذف"
+
+#: services/accessibility/src/voice.rs
+msgid "select all"
+msgstr "حدد الكل|تحديد الكل"
+
+#: services/accessibility/src/voice.rs
+msgid "copy that|copy"
+msgstr "انسخ ذلك|انسخ هذا|انسخ|نسخ"
+
+#: services/accessibility/src/voice.rs
+msgid "cut that|cut"
+msgstr "قص ذلك|قص هذا|قص"
+
+#: services/accessibility/src/voice.rs
+msgid "paste that|paste"
+msgstr "الصق ذلك|الصق هذا|الصق|لصق"
+
+#: services/accessibility/src/voice.rs
+msgid "undo that|undo"
+msgstr "تراجع عن ذلك|تراجع"
+
+#: services/accessibility/src/voice.rs
+msgid "redo that|redo"
+msgstr "أعد ذلك|كرر ذلك|إعادة"
+
+#: services/accessibility/src/voice.rs
+msgid "type …|write …"
+msgstr "اكتب …"
+
+#: services/accessibility/src/voice.rs
+msgid "press key …"
+msgstr "اضغط على مفتاح …|اضغط على المفتاح …|اضغط مفتاح …"
+
+#: services/accessibility/src/voice.rs
+msgid "dictation mode"
+msgstr "نمط الإملاء|وضع الإملاء"
+
+#: services/accessibility/src/voice.rs
+msgid "command mode"
+msgstr "نمط الأوامر|وضع الأوامر"
+
+#: services/accessibility/src/voice.rs
+msgid "go to sleep|stop listening"
+msgstr "اذهب إلى النوم|نم|توقف عن الاستماع"
+
+#: services/accessibility/src/voice.rs
+msgid "wake up|start listening"
+msgstr "استيقظ|ابدأ الاستماع"
+
+#: services/accessibility/src/voice.rs
+msgid "what can I say|show commands"
+msgstr "ماذا يمكنني أن أقول|ماذا أقول|أظهر الأوامر|إظهار الأوامر"
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control is listening."
+msgstr "التحكم بالصوت يستمع."
+
+#: services/accessibility/src/voice.rs
+msgid "Which one? Say its number."
+msgstr "أي واحد؟ قل رقمه."
+
+#: services/accessibility/src/voice.rs
+msgid "“{text}” wasn’t found."
+msgstr "لم يُعثر على \"{text}\"."
+
+#: services/accessibility/src/voice.rs
+msgid "Voice Control sleeps until you say “wake up”."
+msgstr "التحكم بالصوت متوقف حتى تقول \"استيقظ\"."

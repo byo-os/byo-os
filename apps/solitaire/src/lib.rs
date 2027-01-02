@@ -28,6 +28,7 @@ use byo_kit::cards::art;
 use byo_kit::icons::Picture;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
+use byo_kit::phobias::Avoided;
 use byo_kit::pieces::{Files, Look, Pieces};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, OWN, Settings};
@@ -136,6 +137,8 @@ struct App {
     hints: usize,
     note: Option<String>,
     sheet: Option<Sheet>,
+    /// All that there are, and those that someone wants to see
+    all_backs: Vec<Back>,
     backs: Vec<Back>,
     /// The backs that the grid wants
     range: (usize, usize),
@@ -222,6 +225,7 @@ impl App {
             hints: 0,
             note: None,
             sheet: None,
+            all_backs: backs.clone(),
             backs,
             range: (0, 0),
             is_second: false,
@@ -345,6 +349,20 @@ impl App {
         match self.backs.iter().any(|b| b.name == name) {
             true => self.options.back.clone(),
             false => self.backs.first().map_or(String::new(), |b| b.name.clone()),
+        }
+    }
+
+    /// Without the pictures of what someone can't bear to see. There is always one left.
+    fn avoid(&mut self, avoided: &Avoided) {
+        let all = self.all_backs.iter().cloned();
+        let mut backs: Vec<_> = all.filter(|b| !avoided.is_about(&b.name)).collect();
+        if backs.is_empty() {
+            backs = backs::all(art::BACKS);
+        }
+        if backs != self.backs {
+            self.backs = backs;
+            self.draw(false);
+            self.draw_backs();
         }
     }
 
@@ -910,6 +928,9 @@ impl App {
     /// Returns whether to go on.
     fn update(&mut self, command: Command, now: Instant) -> bool {
         self.now = now;
+        if let Some(avoided) = byo_kit::phobias::of(&command) {
+            self.avoid(&avoided);
+        }
         match command {
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.has_motion = !has(&props, "reduced-motion");

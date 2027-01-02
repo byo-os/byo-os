@@ -13,7 +13,7 @@ const PACE: Duration = Duration::from_millis(16);
 
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Motion {
-    /// As in [`byo_pads::state::State`], for a device that is held upright
+    /// As in [`crate::state::State`], for a device that is held upright
     pub gyro: Option<[f32; 3]>,
     pub accelerometer: Option<[f32; 3]>,
 }

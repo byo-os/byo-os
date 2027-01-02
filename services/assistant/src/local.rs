@@ -1,5 +1,7 @@
 //! Models behind an HTTP address: which there are, and having one write something.
 
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_kit::address::Address;
 use byo_kit::formats;
 use byo_kit::tr;
@@ -21,6 +23,8 @@ pub struct Model {
     pub is_loaded: bool,
     /// How much it can think: `low` and so on. Empty if nobody knows.
     pub efforts: Vec<String>,
+    /// Whether it can see pictures, if that is known
+    pub sees: Option<bool>,
 }
 
 /// A server that answers
@@ -91,6 +95,11 @@ fn read_open(value: &Value, owner: Option<&str>) -> Option<Vec<Model>> {
             .to_owned();
         is_right.then(|| Model {
             is_loaded: v["state"] == "loaded",
+            sees: match v["type"].as_str() {
+                Some("vlm") => Some(true),
+                Some("llm") => Some(false),
+                _ => None,
+            },
             id,
             name,
             ..Model::default()
@@ -144,6 +153,23 @@ pub fn choose<'a>(models: &'a [Model], wanted: &str) -> Option<&'a Model> {
     loaded.or(models.iter().find(is_here))
 }
 
+/// Whether a model can see pictures, if anyone knows that
+pub fn can_see(server: &Server, model: &Model, web: &dyn Web, stop: &Stop) -> Option<bool> {
+    if server.engine.is_none_or(|e| e.kind != Kind::Ollama) {
+        return model.sees;
+    }
+    let body = json!({ "model": model.id }).to_string();
+    let about = web
+        .get(&server.address.url("/api/show"), &body, stop)
+        .ok()?;
+    Some(
+        about["capabilities"]
+            .as_array()?
+            .iter()
+            .any(|c| c == "vision"),
+    )
+}
+
 /// What Ollama knows about how much a model can think: `false`, `true`, or names
 fn thinking(server: &Server, model: &str, web: &dyn Web, stop: &Stop) -> Vec<Value> {
     let body = json!({ "model": model }).to_string();
@@ -174,10 +200,24 @@ pub fn efforts(server: &Server, model: &str, web: &dyn Web, stop: &Stop) -> Vec<
 }
 
 fn body(server: &Server, model: &str, effort: &str, thinks: &[Value], prompt: &Prompt) -> Value {
-    let messages = json!([
+    let mut messages = json!([
         {"role": "system", "content": prompt.system},
         {"role": "user", "content": prompt.text},
     ]);
+    let kind = server.engine.map_or(Kind::OpenAi, |e| e.kind);
+    if !prompt.picture.is_empty() {
+        let data = BASE64.encode(&prompt.picture);
+        match kind {
+            Kind::Ollama => messages[1]["images"] = json!([data]),
+            Kind::OpenAi => {
+                let url = format!("data:image/png;base64,{data}");
+                messages[1]["content"] = json!([
+                    {"type": "text", "text": prompt.text},
+                    {"type": "image_url", "image_url": {"url": url}},
+                ]);
+            }
+        }
+    }
     let mut body = json!({"model": model, "messages": messages, "stream": true});
     let id = server.engine.map_or("", |e| e.id);
     if id == "ollama" {
@@ -344,6 +384,7 @@ mod tests {
         Prompt {
             system: "Do it".into(),
             text: "#\nabc\n#".into(),
+            picture: Vec::new(),
         }
     }
 

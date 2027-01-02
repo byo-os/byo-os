@@ -399,6 +399,7 @@ pub fn update_editable_text_layout(
                                         glyph_id: glyph.id as u16,
                                         // BYO/OS
                                         is_turned: false,
+                                        place: 0,
                                     },
                                 )
                                 .map(Ok)

@@ -5,14 +5,14 @@
 //! kept is how much larger everything is than that, so it stays right if the display is another one.
 
 use byo::Prop;
-use byo_kit::out::{SharedOut, options, val};
+use byo_kit::out::{SharedOut, flag, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 use byo_kit::tr;
 use byo_kit::tr_later;
 
 use crate::looks::percent;
-use crate::parts::{card, row, select, slider_with_mark, wide_row};
+use crate::parts::{button, card, row, select, slider_with_mark, wide_row};
 use crate::screens::Displays;
 use crate::settings::Settings;
 
@@ -196,7 +196,7 @@ const RENDERERS: [(&str, &str); 5] = [
     ("direct", tr_later!("Software, without Compositing")),
     ("simple", tr_later!("Software, Simplified")),
 ];
-const COLORS: [(&str, &str); 9] = [
+const COLORS: [(&str, &str); 10] = [
     ("auto", tr_later!("Automatic")),
     // Translators: How many colors there are
     ("all", tr_later!("Millions")),
@@ -207,7 +207,103 @@ const COLORS: [(&str, &str); 9] = [
     ("gray16", tr_later!("16 Grays")),
     ("gray4", tr_later!("4 Grays")),
     ("mono", tr_later!("Black and White")),
+    // Translators: The colors of the inks that colored electronic paper has
+    (INKS, tr_later!("E-Ink Colors")),
 ];
+/// Only some colors, which people can choose. Each can be a name that the compositor knows, see `SOFTWARE.md`.
+const INKS: &str = "inks";
+/// What these stand for. The first six are there without a list.
+const KNOWN_INKS: [(&str, &str); 12] = [
+    ("black", "#000000"),
+    ("white", "#ffffff"),
+    ("red", "#ff0000"),
+    ("yellow", "#ffff00"),
+    ("green", "#00ff00"),
+    ("blue", "#0000ff"),
+    ("orange", "#ff8000"),
+    ("cyan", "#00ffff"),
+    ("magenta", "#ff00ff"),
+    ("brown", "#804000"),
+    ("gray", "#808080"),
+    ("pink", "#ff80c0"),
+];
+/// The compositor can't have more, and nothing can be read with less.
+const COUNT_OF_INKS: std::ops::RangeInclusive<usize> = 2..=16;
+
+/// The inks of a value of `display-colors`, as they are there, or `None` if it is about something else
+fn inks(value: &str) -> Option<Vec<String>> {
+    if value == INKS {
+        return Some(KNOWN_INKS[..6].iter().map(|k| k.0.to_owned()).collect());
+    }
+    let list = value.strip_prefix(INKS)?.strip_prefix(':')?;
+    Some(list.split(',').map(|ink| ink.trim().to_owned()).collect())
+}
+
+/// The color that the display is told for one. What it looks like can come after a `=`.
+fn color_of(ink: &str) -> &str {
+    let name = ink.split('=').next().unwrap_or_default().trim();
+    let known = KNOWN_INKS.iter().find(|(known, _)| *known == name);
+    known.map_or(name, |(_, color)| color)
+}
+
+fn draw_inks(inks: &[String], page: &mut Page) {
+    wide_row("display-inks-r", tr!("Ink colors"), "", page, |page| {
+        page.view(
+            "inks",
+            "flex-row flex-wrap items-center justify-end gap-2",
+            |page| {
+                for (i, ink) in inks.iter().enumerate() {
+                    let props = [
+                        // Translators: One of several colors
+                        val("label", tr!("Color {number}", number = i + 1)),
+                        val("value", color_of(ink)),
+                        val("size", "sm"),
+                        flag("popover"),
+                    ];
+                    page.put("color-well", &format!("ink-{i}"), &props);
+                }
+                if inks.len() > *COUNT_OF_INKS.start() {
+                    button("ink-remove", tr!("Remove"), "secondary", page);
+                }
+                if inks.len() < *COUNT_OF_INKS.end() {
+                    button("ink-add", tr!("Add"), "secondary", page);
+                }
+            },
+        );
+    });
+}
+
+/// What `display-colors` is after someone has changed an ink
+pub fn changed_inks(kind: &str, id: &str, props: &[Prop], now: &str) -> Option<String> {
+    let id = id.strip_prefix("ink-")?;
+    let mut all = inks(now)?;
+    let has = |all: &[String], color: &str| {
+        all.iter()
+            .any(|ink| color_of(ink).eq_ignore_ascii_case(color))
+    };
+    match (kind, id) {
+        ("press", "add") if all.len() < *COUNT_OF_INKS.end() => {
+            let free = KNOWN_INKS.iter().find(|(_, color)| !has(&all, color));
+            // All that have names are there. This is one that nobody would have chosen.
+            let new = free.map_or_else(|| format!("#0000{:02x}", all.len()), |k| k.0.to_owned());
+            all.push(new);
+        }
+        ("press", "remove") if all.len() > *COUNT_OF_INKS.start() => {
+            all.pop();
+        }
+        ("change", i) => {
+            let i: usize = i.parse().ok().filter(|i| *i < all.len())?;
+            let color = get(props, "value").filter(|v| v.len() == 7 && v.starts_with('#'))?;
+            // The compositor takes no list with one of them twice.
+            if has(&all, color) {
+                return None;
+            }
+            color.clone_into(&mut all[i]);
+        }
+        _ => return None,
+    }
+    Some(format!("{INKS}:{}", all.join(",")))
+}
 
 const SIZES_OF_PIXELS: [(&str, &str); 4] = [
     // Translators: The size of pixels
@@ -246,7 +342,11 @@ fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
     row("display-renderer-r", tr!("Rendering"), "", page, |page| {
         select("opt-display-renderer", &list(&all), &now, page);
     });
-    let now = chosen("display-colors", &COLORS);
+    let own = inks(settings.get("display-colors"));
+    let now = match own {
+        Some(_) => INKS.to_owned(),
+        None => chosen("display-colors", &COLORS),
+    };
     let about = tr!("Show everything with fewer colors");
     row(
         "display-colors-r",
@@ -257,6 +357,9 @@ fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
             select("opt-display-colors", &list(&COLORS), &now, page);
         },
     );
+    if let Some(own) = own {
+        draw_inks(&own, page);
+    }
     let now = chosen("display-pixel-size", &SIZES_OF_PIXELS);
     let about = tr!("Draw fewer, larger pixels, as on old displays");
     row(
@@ -301,6 +404,39 @@ pub fn chosen(kind: &str, id: &str, props: &[Prop], display: &[Prop]) -> Option<
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn inks_can_be_chosen() {
+        let change = |id: &str, color: &str, now: &str| {
+            let kind = if color.is_empty() { "press" } else { "change" };
+            changed_inks(kind, id, &[val("value", color)], now)
+        };
+        let six = "inks:black,white,red,yellow,green,blue";
+        let eighth = change("ink-add", "", INKS).unwrap();
+        assert_eq!(eighth, format!("{six},orange"));
+        assert_eq!(change("ink-remove", "", &eighth).unwrap(), six);
+        // What someone has measured for the others stays.
+        let own = "inks:black,white,orange=#c8641e";
+        let new = change("ink-1", "#eeeeee", own).unwrap();
+        assert_eq!(new, "inks:black,#eeeeee,orange=#c8641e");
+        for (id, color, now) in [
+            ("ink-remove", "", "inks:black,white"),
+            ("ink-1", "#FF8000", own),
+            ("ink-3", "#123456", own),
+            ("ink-1", "red", own),
+            ("ink-add", "", "256"),
+        ] {
+            assert_eq!(change(id, color, now), None, "{id} {color} {now}");
+        }
+        let mut all = INKS.to_owned();
+        for count in 7..=16 {
+            all = change("ink-add", "", &all).unwrap();
+            let inks = inks(&all).unwrap();
+            let colors: std::collections::HashSet<_> = inks.iter().map(|i| color_of(i)).collect();
+            assert_eq!(colors.len(), count, "{all}");
+        }
+        assert_eq!(change("ink-add", "", &all), None);
+    }
 
     fn display(width: u32, height: u32, ratio: f64) -> Vec<Prop> {
         vec![
