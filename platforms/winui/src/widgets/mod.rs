@@ -70,6 +70,8 @@ pub struct Env {
     pub pictures: Rc<Pictures>,
     pub is_dark: bool,
     pub accent: [u8; 3],
+    /// Whether lines begin at the right in the language of the app
+    pub is_rtl: bool,
     /// What screen readers call the arrows of a `stepper`, once Windows has said it
     pub arrows: Rc<OnceCell<[String; 2]>>,
 }
@@ -79,6 +81,14 @@ pub struct Env {
 pub struct Boxes {
     pub start: Option<[f32; 4]>,
     pub label: Option<[f32; 4]>,
+}
+
+/// Where things begin
+pub fn flow(is_rtl: bool) -> FlowDirection {
+    match is_rtl {
+        true => FlowDirection::RightToLeft,
+        false => FlowDirection::LeftToRight,
+    }
 }
 
 /// Says how large a text is.
@@ -235,10 +245,9 @@ impl Native {
         self.kind.place(boxes);
         AutomationProperties::SetName(&self.kind.named()?, props.name())?;
         let element = self.element()?;
-        element.framework()?.SetFlowDirection(match props.has("rtl") {
-            true => FlowDirection::RightToLeft,
-            false => FlowDirection::LeftToRight,
-        })?;
+        element
+            .framework()?
+            .SetFlowDirection(flow(props.has("rtl")))?;
         // Nobody sees the name of one with only a symbol.
         let is_unnamed =
             button::is_tool(props) && props.get("icon").is_some() && !props.has("caption");

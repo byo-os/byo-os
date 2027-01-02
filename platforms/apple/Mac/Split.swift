@@ -217,8 +217,9 @@ private struct SplitPanes: NSViewControllerRepresentable {
     let all: CGFloat = splitView.bounds.width
     guard isNewWidth, !isClosed, !sideItem.isCollapsed, all > width else { return }
     isNewWidth = false
-    let place: CGFloat = isRight ? all - width - splitView.dividerThickness : width
-    splitView.setPosition(place, ofDividerAt: 0)
+    // The first one of them is at the right if lines begin there.
+    let other: CGFloat = all - width - splitView.dividerThickness
+    splitView.setPosition(isRight != isTurned ? other : width, ofDividerAt: 0)
   }
 
   override func viewDidLayout() {
@@ -244,6 +245,8 @@ private struct SplitPanes: NSViewControllerRepresentable {
     Act(item: item).change("collapsed", isNow ? "true" : "false")
   }
 
+  private var isTurned: Bool { NSApp.userInterfaceLayoutDirection == .rightToLeft }
+
   /// Where the line between both is in the window, if there is one
   var edge: CGFloat? {
     guard !isClosed, !sideItem.isCollapsed, item.shownPage == "both" else { return nil }
@@ -251,7 +254,7 @@ private struct SplitPanes: NSViewControllerRepresentable {
     // It can be in a sidebar that is closed.
     guard !first.isHiddenOrHasHiddenAncestor else { return nil }
     guard let place = first.stageAround?.place(of: first), place.width > 0 else { return nil }
-    return place.maxX
+    return isTurned ? place.minX : place.maxX
   }
 
   func tell() {

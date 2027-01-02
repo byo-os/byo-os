@@ -460,7 +460,9 @@ impl View {
 /// Where our layout has space in a widget for what it shows
 fn boxes(scene: &Scene, id: NodeId) -> Boxes {
     let around = scene.get(id);
-    let is_rtl = scene.widget(id).is_some_and(|w| w.props.contains_key("rtl"));
+    let is_rtl = scene
+        .widget(id)
+        .is_some_and(|w| w.props.contains_key("rtl"));
     let width = around.filter(|_| is_rtl).map(|e| e.rect[2]);
     // The app can have something of its own there instead.
     let free = |name: &str| {

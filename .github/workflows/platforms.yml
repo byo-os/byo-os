@@ -381,16 +381,14 @@ jobs:
             taskkill //F //IM byo-orchestrator.exe || true
             [ -s shots/$name.png ]
           done
-          # From right to left
-          powershell -Command "Set-WinUserLanguageList ar-EG,en-US -Force; Set-Culture ar-EG" || true
+          # From right to left. Windows only says that it is in Arabic once that is installed and someone has signed in again.
           for app in gallery reminders; do
             export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/arabic-$app.png"
-            (cd target/native/win32/$app && cmd //c $app.cmd)
+            (cd target/native/win32/$app && LC_ALL=ar_EG.UTF-8 cmd //c $app.cmd)
             for i in $(seq 60); do [ -s shots/arabic-$app.png ] && break; sleep 1; done
             sleep 2; screen arabic-$app-screen
             taskkill //F //IM byo-orchestrator.exe || true
           done
-          powershell -Command "Set-WinUserLanguageList en-US -Force; Set-Culture en-US" || true
           # In the dark
           reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 0 //f
           unset BYO_HOST_SHOT

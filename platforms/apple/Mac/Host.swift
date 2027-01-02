@@ -4,11 +4,29 @@ import AppKit
 
 @MainActor private var running: MacHost?
 
+/// Toolbars, panes and the buttons of windows are where the language wants them, and AppKit only asks for that before it starts. By
+/// itself, it goes by the files with translations in an app, which ours are not.
+private func turnAround() {
+  let variables = ProcessInfo.processInfo.environment
+  let wanted: [String] = ["LC_ALL", "LC_MESSAGES"].compactMap { variables[$0] }.filter { !$0.isEmpty }
+  guard let language = wanted.first ?? Locale.preferredLanguages.first else { return }
+  let code = String(language.prefix { $0 != "." && $0 != "@" })
+  guard Locale.Language(identifier: code).characterDirection == .rightToLeft else { return }
+  UserDefaults.standard.register(defaults: [
+    "AppleTextDirection": true, "NSForceRightToLeftWritingDirection": true,
+  ])
+}
+
 @MainActor func runHost(input: Int, output: Int) -> Int32 {
   signal(SIGPIPE, SIG_IGN)
   // Keys repeat while they are held. The list of accents would have to change what is in the text already.
   UserDefaults.standard.register(defaults: ["ApplePressAndHoldEnabled": false])
+  turnAround()
   let app = NSApplication.shared
+  // For a while, to see what it goes by
+  let own: [String] = Bundle.main.preferredLocalizations
+  FileHandle.standardError.write(
+    Data("direction \(app.userInterfaceLayoutDirection.rawValue) \(own) \(Locale.preferredLanguages)\n".utf8))
   let host = MacHost()
   guard let engine = Engine(input: input, output: output, types: widgetTypes + ["sheet"], assets: nil) else {
     return 1
