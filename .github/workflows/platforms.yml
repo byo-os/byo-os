@@ -431,15 +431,7 @@ jobs:
   winui:
     needs: winui-build
     if: ${{ needs.winui-build.result == 'success' || (always() && inputs.built) }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: first, system: windows-latest }
-          - { name: second, system: windows-latest }
-          - { name: idle, system: windows-latest }
-          - { name: older, system: windows-2022 }
-    runs-on: ${{ matrix.system }}
+    runs-on: windows-latest
     # It takes less than ten. If GitHub loses the computer, others would wait for it for most of an hour.
     timeout-minutes: 25
     defaults:
@@ -459,119 +451,26 @@ jobs:
       - name: Get the Windows App Runtime
         run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
       - run: bash .github/winui.sh prepare
-      - run: powershell -Command "Get-ComputerInfo | Format-List OsName, OsVersion, OsBuildNumber, OsTotalVisibleMemorySize, OsHotFixes; Get-CimInstance Win32_VideoController | Format-List *; Get-AppxPackage *WindowsAppRuntime* | Format-List Name, Version; \$env:ImageVersion" | tee shots/computer.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: winui-${{ matrix.name }}-computer
-          path: shots
-      - name: Try gallery
+      - name: Use the apps
         if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps gallery' }}; bash .github/winui.sh state gallery
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-gallery
-          path: shots
-      - name: Try calculator
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps calculator' }}; bash .github/winui.sh state calculator
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-calculator
-          path: shots
-      - name: Try reminders
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps reminders' }}; bash .github/winui.sh state reminders
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-reminders
-          path: shots
-      - name: Try notes
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps notes' }}; bash .github/winui.sh state notes
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-notes
-          path: shots
-      - name: Try gallery-buttons
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps gallery/buttons' }}; bash .github/winui.sh state gallery-buttons
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-gallery-buttons
-          path: shots
-      - name: Try gallery-fields
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps gallery/fields' }}; bash .github/winui.sh state gallery-fields
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-gallery-fields
-          path: shots
-      - name: Try gallery-lists
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps gallery/lists' }}; bash .github/winui.sh state gallery-lists
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-gallery-lists
-          path: shots
-      - name: Try gallery-dialogs
-        if: ${{ !cancelled() }}
-        timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 25' || 'bash .github/winui.sh apps gallery/dialogs' }}; bash .github/winui.sh state gallery-dialogs
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-gallery-dialogs
-          path: shots
+        timeout-minutes: 8
+        run: bash .github/winui.sh apps $SHOWN
       - name: Start them in Arabic
         if: ${{ !cancelled() }}
         timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 40' || 'bash .github/winui.sh arabic' }}; bash .github/winui.sh state arabic
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-arabic
-          path: shots
+        run: bash .github/winui.sh arabic
       - name: Let one take a picture itself
         if: ${{ !cancelled() }}
         timeout-minutes: 2
-        run: ${{ matrix.name == 'idle' && 'sleep 40' || 'bash .github/winui.sh own' }}; bash .github/winui.sh state own
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-own
-          path: shots
+        run: bash .github/winui.sh own
       - name: Start one in the dark
         if: ${{ !cancelled() }}
         timeout-minutes: 3
-        run: ${{ matrix.name == 'idle' && 'sleep 40' || 'bash .github/winui.sh dark' }}; bash .github/winui.sh state dark
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-dark
-          path: shots
+        run: bash .github/winui.sh dark
       - name: Make everything larger
         if: ${{ !cancelled() }}
         timeout-minutes: 4
-        run: ${{ matrix.name == 'idle' && 'sleep 40' || 'bash .github/winui.sh large' }}; bash .github/winui.sh state large
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: winui-${{ matrix.name }}-to-large
-          path: shots
+        run: bash .github/winui.sh large
       - name: See whether one has crashed
         if: ${{ !cancelled() }}
         timeout-minutes: 20
@@ -579,7 +478,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: winui-${{ matrix.name }}-end
+          name: winui
           path: shots
 
   web:
