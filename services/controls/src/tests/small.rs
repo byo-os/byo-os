@@ -207,6 +207,9 @@ fn those_of_a_platform() {
     let out = t.send("@appearance settings:look look=byo");
     has(&out, "+view app_-d-root");
     has(&out, "+timer app_-s-turn");
+    // Hosts can't draw the arc around a dial.
+    has_not(&out, "conic-gradient");
+    has(&out, "skin-dial-tick");
     let out = t.send("@appearance settings:look ~look");
     has(&out, "+native app_-d-root");
     has(&out, "-timer app_-s-turn");

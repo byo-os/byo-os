@@ -41,7 +41,7 @@ impl Native {
         if !is_look && &**kind != TYPE {
             return false;
         }
-        let old = self.types();
+        let old = (self.types(), self.is_there());
         match command {
             Command::Upsert { props, .. } if is_look => {
                 self.is_off = get(props, LOOK) == Some(OURS);
@@ -67,13 +67,18 @@ impl Native {
             }
             _ => {}
         }
-        self.types() != old
+        (self.types(), self.is_there()) != old
     }
 
     fn set(&mut self, id: &str, props: &[Prop]) {
         let types = get(props, "types").unwrap_or_default();
         let types = types.split_whitespace().map(str::to_owned).collect();
         self.backends.insert(id.to_owned(), types);
+    }
+
+    /// Whether another platform draws everything, also with our look. It can't do all that our compositor can, see `ENGINE.md`.
+    pub fn is_there(&self) -> bool {
+        !self.backends.is_empty()
     }
 
     /// Whether to make a `native` object with this `widget` instead of drawing it

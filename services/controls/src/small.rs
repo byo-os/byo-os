@@ -39,6 +39,8 @@ const FADE: u64 = 1000;
 pub struct Looks {
     /// Dials have lines around them instead of an arc.
     pub has_ticks: bool,
+    /// Another platform draws them, and can't draw arcs, as these are gradients around a point.
+    pub has_no_arcs: bool,
     /// Nothing should move.
     pub is_calm: bool,
     /// Lights also differ by their shape.
@@ -523,7 +525,7 @@ impl Smalls {
         self.redraw(out, |small| {
             small.looks = looks;
             let is_new = match small.kind.as_str() {
-                "dial" => old.has_ticks != looks.has_ticks,
+                "dial" => (old.has_ticks, old.has_no_arcs) != (looks.has_ticks, looks.has_no_arcs),
                 "spinner" => old.is_calm != looks.is_calm,
                 "status-light" => old.has_shapes != looks.has_shapes,
                 _ => false,
@@ -534,6 +536,11 @@ impl Smalls {
 
     /// There are other widgets now, or people want another look.
     pub fn set_native(&mut self, out: Out, native: &Native) -> io::Result<()> {
+        let looks = Looks {
+            has_no_arcs: native.is_there(),
+            ..self.looks
+        };
+        self.set_looks(out, looks)?;
         self.native = native.clone();
         self.redraw(out, |small| {
             let widget = small.widget(native);

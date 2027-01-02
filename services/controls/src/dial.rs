@@ -126,7 +126,7 @@ impl Small {
     }
 
     fn ticks(&self) -> usize {
-        let usual = match self.looks.has_ticks {
+        let usual = match self.looks.has_ticks || self.looks.has_no_arcs {
             // Those of the steps, if one can tell them apart
             true => match self.range() / self.step() {
                 steps if steps <= 20.0 => steps.round() as usize + 1,
