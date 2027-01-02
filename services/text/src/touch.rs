@@ -927,7 +927,7 @@ impl Daemon {
             return Ok(());
         };
         let touch = field.touch.as_ref();
-        let (writing, seen) = touch.map_or_default(|t| (t.writing, t.seen));
+        let (writing, seen) = touch.map(|t| (t.writing, t.seen)).unwrap_or_default();
         let Some(finger) = field.finger(pointer).filter(|f| f.is_moving()) else {
             return Ok(());
         };
