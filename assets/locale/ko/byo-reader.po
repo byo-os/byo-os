@@ -6,6 +6,34 @@ msgstr ""
 "Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "뉴스"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "과학"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "기술"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "예술 및 문화"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "여가"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "만화"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "이 웹 사이트에 새 기사가 있는지 정기적으로 확인하며, 웹 사이트에서 IP 주소를 볼 수 있습니다."
@@ -29,10 +57,6 @@ msgstr "웹 사이트 또는 피드의 주소를 입력하세요."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "피드 찾는 중…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "제안"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "텍스트 작게"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "페이지"
+msgid "Single Page"
+msgstr "한 페이지"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "두 페이지"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "연속 스크롤"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "파일을 쓸 수 없습니다."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "이 섹션의 {count}페이지 중 {page}–{last}페이지 · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "이 섹션의 {count}페이지 중 {page}페이지 · {share}"
 
@@ -208,6 +241,38 @@ msgstr "하이라이트 없음"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "검색하려면 Enter 키를 누르세요."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name}에 요청이 너무 많습니다. 나중에 다시 시도하세요."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name}에 이 책의 EPUB 파일이 없습니다."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name}에서 응답할 수 없습니다(오류 {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} 응답 시간이 초과되었습니다."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name}에 연결할 수 없습니다."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "책이 너무 큽니다."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "{name}의 응답을 읽을 수 없습니다."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "책을 디스크에 저장할 수 없습니다."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "읽음"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "기사"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "저장됨"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "책"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "모든 책"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "읽고 있는 책"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "완료됨"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "무료 책"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "선택한 기사 없음"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "책 없음"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "책 찾는 중…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "EPUB 책을 추가하거나 책 폴더에 넣으세요."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "책 없음"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "보호됨"
 msgid "Can’t Be Read"
 msgstr "읽을 수 없음"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "완료됨"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "책을 열 수 없습니다"
@@ -433,6 +518,55 @@ msgstr "복사 방지(DRM)가 적용된 책은 구입한 스토어의 앱에서�
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "이 파일에는 페이지가 없습니다."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "제목 또는 저자"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "결과"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "인기 있는 책"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "기타 웹 사이트"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "다운로드 중…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "{name}에서 검색하시겠습니까?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "동의하면 검색어 ‘{text}’ 및 IP 주소를 {name}({hosts})에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "검색"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "{name}에서 다운로드하시겠습니까?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "동의하면 ‘{title}’에 대한 요청 및 IP 주소를 {name}({hosts})에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "동의하면 이후의 검색어와 다운로드하는 책도 이 웹 사이트로 전송됩니다. 요청에는 이 앱의 이름이 포함됩니다. 입력하는 동안에는 아무것도 전송되지 않으며, 읽는 내용도 전송되지 않습니다. 이 웹 사이트의 책은 미국에서 저작권이 만료되었습니다. 다른 국가에서는 저작권이 더 오래 지속될 수 있습니다."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -553,6 +687,33 @@ msgstr "저장한 기사를 포함하여 이 피드의 기사도 제거됩니다
 msgid "Image not loaded"
 msgstr "이미지가 로드되지 않음"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "문고본"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "페이퍼백"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "양장본"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US 레터"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "시스템과 동일"
@@ -560,6 +721,11 @@ msgstr "시스템과 동일"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "세피아"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "회색"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -584,6 +750,10 @@ msgstr "매일"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "수동으로"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "검색어와 다운로드하는 책을 이 웹 사이트로 보냅니다"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -622,8 +792,8 @@ msgid "Text direction"
 msgstr "텍스트 방향"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "‘자동’을 선택하면 텍스트를 출판된 그대로 표시합니다"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "‘자동’은 텍스트를 출판된 대로 표시하고, 일본어와 전통 몽골 문자는 세로로 표시합니다"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -646,8 +816,16 @@ msgid "Show books as"
 msgstr "책 표시 방식"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "연속 스크롤"
+msgid "Page size"
+msgstr "페이지 크기"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "‘자동’은 텍스트를 윈도우에 맞춥니다. 다른 크기에서는 페이지가 그대로 유지되며 확대하거나 축소할 수 있습니다"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "페이지 넘기기"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -670,12 +848,49 @@ msgid "Speak from Here"
 msgstr "여기부터 읽어주기"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "시스템 글꼴"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "기타 글꼴…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "페이지 크기"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "페이지 넘기기"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "텍스트 모양"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "리더에서 책을 여세요"
+
+#~ msgid "Page Curl"
+#~ msgstr "페이지 말기"
+
+#~ msgid "Slide"
+#~ msgstr "밀기"
+
+#~ msgid "Fade"
+#~ msgstr "페이드"
+
+#~ msgid "Suggestions"
+#~ msgstr "제안"
+
+#~ msgid "Pages"
+#~ msgstr "페이지"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "‘자동’을 선택하면 텍스트를 출판된 그대로 표시합니다"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "연속 스크롤"
 
 #~ msgid "Note"
 #~ msgstr "메모"

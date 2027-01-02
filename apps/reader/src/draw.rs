@@ -104,6 +104,9 @@ pub struct Drawn {
 /// A row at the side
 struct Place {
     choice: Option<Choice>,
+    /// Of a heading: what it is called among the folders that are closed, and a button at its end
+    section: &'static str,
+    button: Option<(&'static str, &'static str)>,
     label: String,
     icon: &'static str,
     count: usize,
@@ -198,19 +201,36 @@ fn inner(page: &mut Page) {
 
 // -- The sidebar ----------------------------------------------------------------------
 
+/// Sections are closed like folders. No folder has such a name, as these can't contain a `/`.
+const ARTICLES: &str = "/articles";
+const BOOKS: &str = "/books";
+const FEEDS: &str = "/feeds";
+
 fn places(app: &App) -> Vec<Place> {
     let today = words::today(app.now, &app.zone);
+    let heading = |section, label: &str, button| Place {
+        choice: None,
+        section,
+        button,
+        label: label.into(),
+        icon: "",
+        count: 0,
+        level: 0,
+    };
     let fixed = |choice: Choice, label: &str, icon| Place {
         count: match choice {
-            Choice::Saved | Choice::Books => 0,
-            _ => app.store.count(&choice, &today),
+            Choice::Today | Choice::Unread => app.store.count(&choice, &today),
+            _ => 0,
         },
         choice: Some(choice),
+        section: "",
+        button: None,
         label: label.into(),
         icon,
         level: 0,
     };
     let mut all = vec![
+        heading(ARTICLES, tr!("Articles"), None),
         fixed(
             Choice::Today,
             tr!("Today"),
@@ -224,22 +244,34 @@ fn places(app: &App) -> Vec<Place> {
             trc!("articles", "Saved"),
             "sf:bookmark fd:user-bookmarks",
         ),
-        fixed(Choice::Books, tr!("Books"), BOOK),
+        heading(BOOKS, tr!("Books"), Some(("add-book", tr!("Add Books…")))),
+        // Translators: The list of all books that someone has
+        fixed(Choice::Books, tr!("All Books"), BOOK),
+        // Translators: The books that someone has begun to read
+        fixed(
+            Choice::Reading,
+            tr!("Reading Now"),
+            "sf:book fd:accessories-dictionary",
+        ),
+        // Translators: The books that someone has read
+        fixed(
+            Choice::Finished,
+            tr!("Finished"),
+            "sf:checkmark.circle fd:emblem-default",
+        ),
+        fixed(
+            Choice::Free,
+            tr!("Free Books"),
+            "sf:globe fd:applications-internet",
+        ),
+        heading(FEEDS, tr!("Feeds"), Some(("add", tr!("Add Feed…")))),
     ];
-    if app.store.subs().is_empty() {
-        return all;
-    }
-    all.push(Place {
-        choice: None,
-        label: tr!("Feeds").into(),
-        icon: "",
-        count: 0,
-        level: 0,
-    });
     let feeds = |folder: &str, level: usize| {
         let subs = app.store.in_folder(folder);
         let one = |s: &crate::feeds::Sub| Place {
             choice: Some(Choice::Feed(s.id.clone())),
+            section: "",
+            button: None,
             label: s.name().to_owned(),
             icon: FEED,
             count: app.store.unread(&s.id),
@@ -251,6 +283,8 @@ fn places(app: &App) -> Vec<Place> {
         let inside = feeds(&folder, 1);
         all.push(Place {
             label: folder.clone(),
+            section: "",
+            button: None,
             icon: FOLDER,
             count: inside.iter().map(|p| p.count).sum(),
             level: 0,
@@ -261,7 +295,22 @@ fn places(app: &App) -> Vec<Place> {
         }
     }
     all.extend(feeds("", 0));
+    // What is closed isn't there.
+    let mut is_closed = false;
+    all.retain(|place| {
+        if place.choice.is_none() {
+            is_closed = app.is_folded(place.section);
+            return true;
+        }
+        !is_closed
+    });
     all
+}
+
+/// The section that a heading is of
+pub fn section_at(app: &App, at: usize) -> Option<&'static str> {
+    let place = places(app).into_iter().nth(at)?;
+    (!place.section.is_empty()).then_some(place.section)
 }
 
 pub fn choice_at(app: &App, at: usize) -> Option<Choice> {
@@ -284,11 +333,26 @@ fn place(app: &mut App, i: usize, place: &Place) -> Part {
         Some(Choice::Folder(folder)) => Some(!app.is_folded(folder)),
         _ => None,
     };
+    let is_closed = app.is_folded(place.section);
     Part::new("source-item", format!("side-{i}"), |id, page| {
         let mut props = vec![val("index", i.to_string()), val("label", &*place.label)];
         if place.choice.is_none() {
-            props.push(flag("heading"));
-            return page.put("source-item", id, &props);
+            props.extend([flag("heading"), flag("collapsible")]);
+            flag_if(&mut props, "collapsed", is_closed);
+            return page.put_with("source-item", id, &props, |page| {
+                if let Some((name, label)) = place.button {
+                    page.slot("end", |page| {
+                        let props = [
+                            val("icon", ADD),
+                            val("aria-label", label),
+                            val("variant", "ghost"),
+                            val("size", "sm"),
+                            val("class", "shrink-0 ml-auto"),
+                        ];
+                        page.put("button", &format!("head-{name}"), &props);
+                    });
+                }
+            });
         }
         props.push(val("icon", place.icon));
         props.extend((place.count > 0).then(|| val("count", place.count.to_string())));
@@ -397,7 +461,10 @@ fn title(app: &App) -> String {
         Choice::Today => tr!("Today").into(),
         Choice::Unread => tr!("Unread").into(),
         Choice::Saved => trc!("articles", "Saved").into(),
-        Choice::Books => tr!("Books").into(),
+        Choice::Books => tr!("All Books").into(),
+        Choice::Reading => tr!("Reading Now").into(),
+        Choice::Finished => tr!("Finished").into(),
+        Choice::Free => tr!("Free Books").into(),
         Choice::Folder(name) => name.clone(),
         Choice::Feed(id) => app
             .store
@@ -409,7 +476,7 @@ fn title(app: &App) -> String {
 impl Drawn {
     pub fn update(&mut self, app: &mut App, page: &mut Page) {
         let title = title(app);
-        let is_books = app.choice == Choice::Books;
+        let is_books = app.choice.is_about_books();
         let mut nav = navigation(
             APP,
             (tr!("Reader"), title.as_str()),
@@ -526,6 +593,16 @@ impl Drawn {
     }
 
     fn shelf(&mut self, app: &mut App, page: &mut Page) {
+        if app.choice == Choice::Free {
+            return self.shelf.update("books", vec![app.free.draw()], page);
+        }
+        let all = app.on_shelf();
+        if all.is_empty() && !app.shelf.is_empty() {
+            let nothing = Empty::new(tr!("No Books"));
+            return self
+                .shelf
+                .update("books", vec![nothing.part("no-such-books")], page);
+        }
         if app.shelf.is_empty() {
             let nothing = if app.is_scanning {
                 Empty::line(tr!("Looking for books…"))
@@ -533,14 +610,16 @@ impl Drawn {
                 let note = tr!("Add EPUB books, or put them into the folder for books.");
                 Empty::new(tr!("No Books")).note(note)
             };
-            let nothing = nothing.button("now-add-book", tr!("Add Books…"), "primary");
+            let nothing = nothing
+                .button("now-add-book", tr!("Add Books…"), "primary")
+                .button("now-free", tr!("Free Books"), "");
             return self
                 .shelf
                 .update("books", vec![nothing.part("no-books")], page);
         }
-        let count = app.shelf.len();
+        let count = all.len();
         let range = app.shelf_range.0.min(count)..app.shelf_range.1.min(count);
-        let books: Vec<_> = range.map(|i| book(app, i)).collect();
+        let books: Vec<_> = range.map(|i| book(app, i, all[i])).collect();
         let grid = Part::new("grid-view", "shelf", |id, page| {
             let props = [
                 val("class", "w-full flex-1 min-h-0 px-4 pt-3"),
@@ -592,7 +671,7 @@ fn toolbar(app: &App) -> Vec<Part> {
     if !is_narrow {
         all.push(split::toggle("nav"));
     }
-    if app.choice == Choice::Books && !(is_narrow && app.step == Step::Side) {
+    if app.choice.is_about_books() && !(is_narrow && app.step == Step::Side) {
         all.push(button("add-book", ADD, false));
         return all;
     }
@@ -833,8 +912,9 @@ fn head(app: &App, has_blocked: bool) -> Part {
 
 // -- Books ------------------------------------------------------------------------------------
 
-fn book(app: &mut App, i: usize) -> Part {
-    let entry = app.shelf[i].clone();
+/// The book at a place of the grid, which is `at` in all of them
+fn book(app: &mut App, i: usize, at: usize) -> Part {
+    let entry = app.shelf[at].clone();
     let cover = entry
         .has_cover
         .then(|| app.pictures.get(&format!("cover:{}", entry.key)));

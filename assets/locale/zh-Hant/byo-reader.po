@@ -6,6 +6,34 @@ msgstr ""
 "Language: zh_Hant\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "新聞"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "科學"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "技術"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "藝術與文化"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "休閒"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "漫畫"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "會定期向該網站查詢新文章，網站會看到你的 IP 位址。"
@@ -29,10 +57,6 @@ msgstr "請輸入網站或訂閱來源的位址。"
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "正在尋找訂閱來源…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "建議"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "縮小文字"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "頁面"
+msgid "Single Page"
+msgstr "單頁"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "雙頁"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "連續捲動"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "無法寫入檔案。"
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "本節第 {page}–{last} 頁，共 {count} 頁 · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "此章節第 {page} 頁，共 {count} 頁 · {share}"
 
@@ -208,6 +241,38 @@ msgstr "沒有螢光標記"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "按 Enter 搜尋。"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} 收到過多要求。請稍後再試一次。"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} 沒有這本書的 EPUB 檔案。"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} 無法回應（錯誤 {number}）。"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} 回應時間過長。"
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "無法連接 {name}。"
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "書籍太大。"
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "無法讀取 {name} 的回應。"
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "無法將書籍儲存到磁碟。"
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "已讀"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "文章"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "已儲存"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "書籍"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "所有書籍"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "正在閱讀"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "已完成"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "免費書籍"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "未選取文章"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "沒有書籍"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "正在尋找書籍…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "加入 EPUB 書籍，或將其放入書籍資料夾。"
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "沒有書籍"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "受保護"
 msgid "Can’t Be Read"
 msgstr "無法讀取"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "已完成"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "無法打開書籍"
@@ -433,6 +518,55 @@ msgstr "有防拷保護（DRM）的書籍只能在其書店的 App 中閱讀。"
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "此檔案中沒有頁面。"
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "書名或作者"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "網站"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "結果"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "熱門書籍"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "更多網站"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "正在下載…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "要搜尋 {name} 嗎？"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "你的搜尋文字「{text}」和 IP 位址會傳送到 {name}（{hosts}）。在你同意之前，不會傳送任何內容。"
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "搜尋"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "要從 {name} 下載嗎？"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "對「{title}」的要求和你的 IP 位址會傳送到 {name}（{hosts}）。在你同意之前，不會傳送任何內容。"
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "如果你同意，此網站也會收到你之後的搜尋以及你下載的書籍資訊。要求中包含此 App 的名稱。輸入時不會傳送任何內容，也不會傳送你閱讀的內容。這些書籍在美國屬於公有領域。在其他國家或地區，著作權期限可能更長。"
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -553,6 +687,33 @@ msgstr "其文章也會移除，包括你儲存的文章。"
 msgid "Image not loaded"
 msgstr "未載入影像"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "口袋書"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "平裝書"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "精裝書"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "與系統相同"
@@ -560,6 +721,11 @@ msgstr "與系統相同"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "懷舊"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "灰色"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -584,6 +750,10 @@ msgstr "每天"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "手動"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "將你的搜尋和下載的書籍資訊傳送到此網站"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -622,8 +792,8 @@ msgid "Text direction"
 msgstr "文字方向"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "「自動」會依出版時的方向顯示文字"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "「自動」會依出版時的樣式顯示文字，並直排顯示日文和傳統蒙古文"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -646,8 +816,16 @@ msgid "Show books as"
 msgstr "書籍顯示方式"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "連續捲動"
+msgid "Page size"
+msgstr "頁面大小"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "「自動」會讓文字符合視窗。使用其他大小時，頁面維持不變，並且可以縮放"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "翻頁"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -670,12 +848,49 @@ msgid "Speak from Here"
 msgstr "從這裡開始朗讀"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "系統字型"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "其他字型…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "頁面大小"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "翻頁"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "文字外觀"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "在「閱讀器」中打開書籍"
+
+#~ msgid "Page Curl"
+#~ msgstr "捲頁"
+
+#~ msgid "Slide"
+#~ msgstr "滑動"
+
+#~ msgid "Fade"
+#~ msgstr "褪色"
+
+#~ msgid "Suggestions"
+#~ msgstr "建議"
+
+#~ msgid "Pages"
+#~ msgstr "頁面"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "「自動」會依出版時的方向顯示文字"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "連續捲動"
 
 #~ msgid "Note"
 #~ msgstr "附註"

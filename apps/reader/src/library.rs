@@ -168,9 +168,14 @@ pub fn make_cover(book: &mut Book, cache: &Path) -> Option<()> {
 
 /// Copy a book into the folder, unless it is there already. Returns where it is.
 pub fn add(path: &Path, folder: &Path) -> io::Result<PathBuf> {
-    if path.starts_with(folder) {
-        return Ok(path.to_owned());
+    match path.starts_with(folder) {
+        true => Ok(path.to_owned()),
+        false => add_new(path, folder),
     }
+}
+
+/// The same for one that isn't among them yet, wherever it is
+pub fn add_new(path: &Path, folder: &Path) -> io::Result<PathBuf> {
     fs::create_dir_all(folder)?;
     let name = path.file_name().ok_or(io::ErrorKind::InvalidInput)?;
     let mut to = folder.join(name);

@@ -6,6 +6,34 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "Tin tức"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "Khoa học"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "Công nghệ"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "Nghệ thuật và văn hóa"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "Giải trí"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "Truyện tranh"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "Trang web sẽ thường xuyên nhận yêu cầu về bài viết mới và thấy địa chỉ IP của bạn."
@@ -29,10 +57,6 @@ msgstr "Nhập địa chỉ của trang web hoặc nguồn tin."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "Đang tìm nguồn tin…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "Gợi ý"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "Văn bản nhỏ hơn"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "Trang"
+msgid "Single Page"
+msgstr "Một trang"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "Hai trang"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "Cuộn liên tục"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "Không thể ghi tệp."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "Trang {page}–{last} trong số {count} của phần này · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "Trang {page}/{count} trong phần này · {share}"
 
@@ -208,6 +241,38 @@ msgstr "Không có đoạn tô sáng"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "Nhấn Enter để tìm kiếm."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} đã nhận quá nhiều yêu cầu. Hãy thử lại sau."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} không có sách này dưới dạng tệp EPUB."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} không thể phản hồi (lỗi {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} mất quá nhiều thời gian để phản hồi."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "Không thể liên lạc với {name}."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "Sách quá lớn."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "Không thể đọc phản hồi của {name}."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "Không thể lưu sách vào ổ đĩa."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "Đã đọc"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "Bài viết"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "Đã lưu"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "Sách"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "Tất cả sách"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "Đang đọc"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "Đã hoàn tất"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "Sách miễn phí"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "Chưa chọn bài viết"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "Không có sách"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "Đang tìm sách…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "Thêm sách EPUB hoặc đặt sách vào thư mục sách."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "Không có sách"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "Được bảo vệ"
 msgid "Can’t Be Read"
 msgstr "Không thể đọc"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "Đã hoàn tất"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "Không thể mở sách"
@@ -433,6 +518,55 @@ msgstr "Sách có bảo vệ bản quyền (DRM) chỉ có thể đọc trong �
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "Không có trang nào trong tệp này."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "Tên sách hoặc tác giả"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "Trang web"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "Kết quả"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "Sách phổ biến"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "Trang web khác"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "Đang tải về…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "Tìm kiếm trên {name}?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "Nội dung tìm kiếm “{text}” và địa chỉ IP của bạn được gửi đến {name} ({hosts}). Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "Tải về từ {name}?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "Yêu cầu tải “{title}” và địa chỉ IP của bạn được gửi đến {name} ({hosts}). Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "Nếu bạn đồng ý, trang web này cũng nhận các tìm kiếm sau này của bạn và biết bạn tải về sách nào. Yêu cầu có kèm tên của ứng dụng này. Không có gì được gửi trong khi bạn nhập, và nội dung bạn đọc không được gửi. Sách ở đó thuộc phạm vi công cộng tại Hoa Kỳ. Ở các quốc gia khác, bản quyền có thể kéo dài hơn."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -553,6 +687,33 @@ msgstr "Các bài viết của nguồn tin này cũng bị gỡ bỏ, kể cả 
 msgid "Image not loaded"
 msgstr "Hình ảnh chưa được tải"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "Sách bỏ túi"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "Bìa mềm"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "Bìa cứng"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "Giống hệ thống"
@@ -560,6 +721,11 @@ msgstr "Giống hệ thống"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "Nâu đỏ"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "Xám"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -584,6 +750,10 @@ msgstr "Hằng ngày"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "Thủ công"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "Gửi các tìm kiếm của bạn và sách bạn tải về đến trang web này"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -622,8 +792,8 @@ msgid "Text direction"
 msgstr "Hướng văn bản"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "Tự động hiển thị văn bản như khi được xuất bản"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "“Tự động” hiển thị văn bản như khi xuất bản, còn tiếng Nhật và tiếng Mông Cổ truyền thống theo chiều dọc"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -646,8 +816,16 @@ msgid "Show books as"
 msgstr "Hiển thị sách dưới dạng"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "Cuộn liên tục"
+msgid "Page size"
+msgstr "Kích cỡ trang"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "“Tự động” điều chỉnh văn bản vừa với cửa sổ. Với mọi kích cỡ khác, các trang giữ nguyên và có thể thu phóng"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "Lật trang"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -670,12 +848,49 @@ msgid "Speak from Here"
 msgstr "Đọc từ đây"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "Phông chữ hệ thống"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "Phông chữ khác…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "Kích cỡ trang"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "Lật trang"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Giao diện văn bản"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Mở một cuốn sách trong Trình đọc"
+
+#~ msgid "Page Curl"
+#~ msgstr "Cuộn góc trang"
+
+#~ msgid "Slide"
+#~ msgstr "Trượt"
+
+#~ msgid "Fade"
+#~ msgstr "Phai màu"
+
+#~ msgid "Suggestions"
+#~ msgstr "Gợi ý"
+
+#~ msgid "Pages"
+#~ msgstr "Trang"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "Tự động hiển thị văn bản như khi được xuất bản"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "Cuộn liên tục"
 
 #~ msgid "Note"
 #~ msgstr "Ghi chú"

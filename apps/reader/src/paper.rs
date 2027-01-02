@@ -40,6 +40,8 @@ impl Spot {
 pub struct Colors {
     /// Classes of what is behind the text, which are empty for that of the window
     pub back: &'static str,
+    /// The same for a page that lies on others
+    pub paper: &'static str,
     pub text: &'static str,
     pub faint: &'static str,
     pub link: &'static str,
@@ -54,6 +56,7 @@ impl Colors {
         match name {
             "light" => Self {
                 back: "bg-[#ffffff]",
+                paper: "bg-[#ffffff]",
                 text: "text-[#1d1d1f]",
                 faint: "text-[#6e6e73]",
                 link: "text-[#0a5fc2]",
@@ -63,6 +66,7 @@ impl Colors {
             },
             "sepia" => Self {
                 back: "bg-[#f7eedd]",
+                paper: "bg-[#f7eedd]",
                 text: "text-[#43372a]",
                 faint: "text-[#806f59]",
                 link: "text-[#8f4f12]",
@@ -70,8 +74,19 @@ impl Colors {
                 line: "[#dfd0b5]",
                 card: "bg-[#efe3cc]",
             },
+            "gray" => Self {
+                back: "bg-[#4a4a4d]",
+                paper: "bg-[#4a4a4d]",
+                text: "text-[#ececee]",
+                faint: "text-[#bcbcc2]",
+                link: "text-[#a9cdfa]",
+                selected: "bg-[#5d7ba6]",
+                line: "[#6a6a6e]",
+                card: "bg-[#57575b]",
+            },
             "dark" => Self {
                 back: "bg-[#1b1b1d]",
+                paper: "bg-[#1b1b1d]",
                 text: "text-[#d6d6da]",
                 faint: "text-[#98989f]",
                 link: "text-[#7fb2f5]",
@@ -81,6 +96,7 @@ impl Colors {
             },
             _ => Self {
                 back: "",
+                paper: "bg-surface",
                 text: "text-fg",
                 faint: "text-fg-muted",
                 link: "text-accent",
@@ -134,10 +150,21 @@ struct Atom {
 pub struct Layout {
     atoms: Vec<Atom>,
     counts: Vec<usize>,
+    /// Where each block begins, with the space above it
+    starts: Vec<f64>,
     pub height: f64,
 }
 
 impl Layout {
+    /// The blocks that one sees between two places, and where the first one begins
+    pub fn blocks_in(&self, (top, bottom): (f64, f64)) -> (Range<usize>, f64) {
+        let before = |y: f64| self.starts.partition_point(|s| *s <= y);
+        let first = before(top + 0.5).saturating_sub(1);
+        let end = before(bottom - 0.5).max(first);
+        let start = self.starts.get(first).copied().unwrap_or(0.0);
+        (first..end, start)
+    }
+
     fn index_of(&self, spot: Spot) -> Option<usize> {
         let start = self.atoms.partition_point(|a| a.block < spot.block);
         let atom = self.atoms.get(start)?;
@@ -303,14 +330,60 @@ impl Paper {
         format!("{}-lines-{}", self.id, self.number)
     }
 
-    /// The block of an ID such as `b1-text-3-12`, unless it is of a text that isn't shown any more
+    /// The block of an ID such as `b1-text-3-12`, unless it is of a text that isn't shown any more. On a page, it is
+    /// `b1-p7text-3-12`.
     pub fn block_of(&self, id: &str, what: &str) -> Option<usize> {
         let id = id.rsplit(':').next()?;
         let rest = id.strip_prefix(&*self.id)?.strip_prefix('-')?;
+        let on_page = rest
+            .strip_prefix('p')
+            .map(|r| r.trim_start_matches(|c: char| c.is_ascii_digit()));
+        // Only the column says how high they are.
+        let rest = on_page
+            .filter(|r| what != "in" && r.starts_with(what))
+            .unwrap_or(rest);
         let mut parts = rest.strip_prefix(what)?.strip_prefix('-')?.split('-');
         let number: u64 = parts.next()?.parse().ok()?;
         let block = parts.next()?.parse().ok()?;
         (number == self.number && block < self.blocks.len()).then_some(block)
+    }
+
+    /// The key of the picture if there is nothing else, as on the cover of a book
+    pub fn cover(&self) -> Option<&str> {
+        match &self.blocks[..] {
+            [
+                Block {
+                    kind: Kind::Picture { key, .. },
+                    ..
+                },
+            ] => Some(key),
+            _ => None,
+        }
+    }
+
+    /// That picture, as large as the page. Until it is there, or if there is none, one sees what is said about it.
+    pub fn draw_cover(&self, key: &str, space: (f64, f64), pictures: &mut Pictures) -> Part {
+        let id = format!("{}-cover-{}", self.id, self.number);
+        let alt = self.blocks.first().map(Block::text).unwrap_or_default();
+        Part::new("view", id, |id, page| {
+            let State::Ready { prop, size } = pictures.get(key) else {
+                let class = "absolute inset-0 items-center justify-center p-6";
+                return page.view(id, class, |page| {
+                    page.text(&format!("{id}-alt"), &alt, "text-sm text-center opacity-60");
+                });
+            };
+            let (left, top, width, height) = filling(size, space);
+            let mut props = vec![
+                val("class", "absolute"),
+                val("left", format!("{left:.2}")),
+                val("top", format!("{top:.2}")),
+                val("width", format!("{width:.2}")),
+                val("height", format!("{height:.2}")),
+            ];
+            props.extend((!alt.is_empty()).then(|| val("aria-label", &*alt)));
+            props.push(prop);
+            page.put("view", id, &props);
+        })
     }
 
     // -- Where everything is ---------------------------------------------------------
@@ -350,10 +423,12 @@ impl Paper {
 
     fn compute(&self, style: &Style) -> Layout {
         let mut atoms = Vec::new();
+        let mut starts = Vec::new();
         let mut y = 0.0;
         for (i, block) in self.blocks.iter().enumerate() {
             let before = i.checked_sub(1).map(|b| &self.blocks[b]);
             let (above, below) = frame(&block.kind);
+            starts.push(y);
             y += space(before, block, style) as f64;
             let height = self.heights[i].unwrap_or(0.0);
             let is_text = !matches!(
@@ -389,6 +464,7 @@ impl Paper {
         Layout {
             atoms,
             counts: self.blocks.iter().map(Block::count).collect(),
+            starts,
             height: y,
         }
     }
@@ -488,6 +564,28 @@ impl Paper {
 
     /// All blocks, for the view that they are in
     pub fn draw(&self, style: &Style, marks: &[Mark], pictures: &mut Pictures) -> Vec<Part> {
+        self.draw_some(0..self.blocks.len(), "", style, marks, pictures)
+    }
+
+    /// The same without what is selected or marked, to find out how high all of it is
+    pub fn column(&self, style: &Style, pictures: &mut Pictures) -> Vec<Part> {
+        let blocks = self.blocks.iter().enumerate().map(|(i, block)| {
+            let before = i.checked_sub(1).map(|b| &self.blocks[b]);
+            let above = space(before, block, style);
+            self.block((i, ""), block, above, style, String::new(), pictures)
+        });
+        blocks.collect()
+    }
+
+    /// Some of them once more, such as those of a page. `on` is in their IDs, such as `p7`.
+    pub fn draw_some(
+        &self,
+        range: Range<usize>,
+        on: &str,
+        style: &Style,
+        marks: &[Mark],
+        pictures: &mut Pictures,
+    ) -> Vec<Part> {
         let mut all = marks.to_vec();
         all.extend(self.selected().map(|(from, to)| Mark {
             from,
@@ -495,11 +593,12 @@ impl Paper {
             class: style.colors.selected.to_owned(),
         }));
         let blocks = self.blocks.iter().enumerate();
+        let blocks = blocks.take(range.end).skip(range.start);
         let blocks = blocks.map(|(i, block)| {
             let before = i.checked_sub(1).map(|b| &self.blocks[b]);
             let above = space(before, block, style);
             let marks = self.marks(i, &all);
-            self.block(i, block, above, style, marks, pictures)
+            self.block((i, on), block, above, style, marks, pictures)
         });
         blocks.collect()
     }
@@ -515,7 +614,7 @@ impl Paper {
 
     fn block(
         &self,
-        i: usize,
+        (i, on): (usize, &str),
         block: &Block,
         above: usize,
         style: &Style,
@@ -523,7 +622,7 @@ impl Paper {
         pictures: &mut Pictures,
     ) -> Part {
         let colors = &style.colors;
-        let name = |what: &str| format!("{}-{what}-{}-{i}", self.id, self.number);
+        let name = |what: &str| format!("{}-{on}{what}-{}-{i}", self.id, self.number);
         let left = usize::from(block.level) * LEVEL;
         let (size, leading) = size_of(&block.kind, style);
         let align = match (block.align, style.is_justified) {
@@ -561,10 +660,9 @@ impl Paper {
         };
         // What is measured
         let inner = |class: &str| {
-            [
-                val("class", format!("flex-1 min-inline-0 {class}")),
-                val("events", "resize"),
-            ]
+            let mut props = vec![val("class", format!("flex-1 min-inline-0 {class}"))];
+            props.extend(on.is_empty().then(|| val("events", "resize")));
+            props
         };
         Part::new("view", name("block"), |id, page| {
             let class = format!("inline-full flex-row shrink-0 pbs-[{above}px] ps-[{left}px]");
@@ -768,6 +866,25 @@ fn picture(
     page.put("view", id, &props);
 }
 
+/// Where a cover is on its page: all of that, if it has nearly the same shape. Titles often go up to the edge, so only a bit is cut off,
+/// and the rest of the difference is stretched, which nobody notices. With another shape, one sees the cover as it is.
+fn filling((width, height): (u32, u32), space: (f64, f64)) -> (f64, f64, f64, f64) {
+    /// How different both may be, and how much of that is cut off
+    const MOST: f64 = 0.14;
+    const CUT: f64 = 0.04;
+    let (w, h) = (f64::from(width.max(1)), f64::from(height.max(1)));
+    let (x, y) = (space.0 / w, space.1 / h);
+    let times = x.min(y);
+    let (w, h) = match times / x.max(y) >= 1.0 - MOST {
+        true => {
+            let larger = x.max(y).min(times / (1.0 - CUT));
+            ((w * larger).max(space.0), (h * larger).max(space.1))
+        }
+        false => (w * times, h * times),
+    };
+    ((space.0 - w) / 2.0, (space.1 - h) / 2.0, w, h)
+}
+
 /// How large a picture is shown: never larger than it is, than the column or than a page
 fn fit((width, height): (u32, u32), style: &Style) -> (u32, u32) {
     let (w, h) = (f64::from(width.max(1)), f64::from(height.max(1)));
@@ -803,6 +920,22 @@ mod tests {
         }
         assert!(paper.settle(&style()) && !paper.settle(&style()));
         paper
+    }
+
+    #[test]
+    fn covers_fill_their_page() {
+        // A bit is cut off at the sides, and the rest is stretched.
+        let (left, top, width, height) = filling((300, 400), (200.0, 300.0));
+        assert!((width - 208.33).abs() < 0.01 && (left + 4.17).abs() < 0.01);
+        assert_eq!((top, height), (0.0, 300.0));
+        // Nothing is stretched if that is enough.
+        let (_, top, width, height) = filling((200, 308), (200.0, 300.0));
+        assert!((width, height) == (200.0, 308.0) && top == -4.0);
+        // That would be too much here.
+        assert_eq!(
+            filling((400, 400), (200.0, 300.0)),
+            (0.0, 50.0, 200.0, 200.0)
+        );
     }
 
     #[test]

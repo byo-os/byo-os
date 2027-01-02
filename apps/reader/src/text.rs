@@ -4,10 +4,12 @@
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::desk::Zoom;
 use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if, shorten};
 use byo_kit::props::{get, number};
+use byo_kit::turning::Look;
 use byo_kit::{tr, tr_now};
 
 use super::{App, Win};
@@ -16,6 +18,7 @@ use crate::reading::{Reading, Wish};
 use crate::settings;
 
 const POPUP: &str = "popup";
+const FONTS: &str = "fonts";
 /// The word that is read aloud
 const SPOKEN: &str = "bg-accent/25";
 /// So much is read aloud at once, in characters.
@@ -197,6 +200,9 @@ impl App {
             }
             return Some(true);
         }
+        if id == FONTS {
+            return Some(self.font_event(kind, props));
+        }
         if let Some(name) = id.strip_prefix("pop-") {
             let win = self.popup.as_ref()?.win;
             return Some(match (kind, win) {
@@ -219,10 +225,14 @@ impl App {
                 self.went(win);
             }
             ("page", "scroll") => {
-                let by = self.with_text(win, |reading, _| reading.wheel(props, Instant::now()))?;
-                if by != 0 {
-                    self.turn(win, by);
-                }
+                let wish =
+                    self.with_text(win, |reading, _| reading.wheel(props, Instant::now()))?;
+                self.wish(win, wish);
+            }
+            ("page", "pinch") => {
+                let is_ours = self.with_text(win, |reading, _| reading.pinch(props))?;
+                self.zoomed(win);
+                return Some(is_ours);
             }
             ("page", _) => {
                 let is_finger = device::is_finger(&Self::window(win), props);
@@ -284,6 +294,7 @@ impl App {
                 let rows = self.text_menu(win);
                 self.open_popup(win, rows, &event);
             }
+            (Wish::Turn(by), _) => self.turn(win, by),
             (Wish::Beyond(by), Win::Main) => {
                 self.step_article(by);
             }
@@ -379,8 +390,63 @@ impl App {
         rows
     }
 
+    /// A few fonts that are good for reading, the one that was chosen, and all others
+    fn fonts(&self) -> Vec<Row> {
+        let now = self.settings.get("font");
+        let row = |name: &str, label: &str, is_on| {
+            Row::check(&format!("font-{name}"), label, "radio", is_on)
+        };
+        let mut rows = vec![row("", tr!("System Font"), now.is_empty())];
+        let fonts = settings::FONTS.iter().enumerate();
+        rows.extend(fonts.map(|(i, (label, family))| row(&i.to_string(), label, now == *family)));
+        if !now.is_empty() && settings::FONTS.iter().all(|(_, family)| *family != now) {
+            rows.push(row("own", now, true));
+        }
+        rows.extend([Row::Line, Row::new("fonts", tr!("Other Fonts…"))]);
+        rows
+    }
+
+    /// The panel with all fonts, which is about all texts
+    fn open_fonts(&mut self, win: Win) {
+        let parent = match win {
+            Win::Main => "w".to_owned(),
+            Win::Book(number) => format!("b{number}"),
+        };
+        let props = [
+            val("title", tr!("Font")),
+            val("parent", parent),
+            val("parts", "search preview size"),
+            val("family", self.settings.get("font").to_owned()),
+            val("size", settings::style(&self.settings).size.to_string()),
+        ];
+        self.page(|page| {
+            page.remove("font-dialog", FONTS);
+            page.put("font-dialog", FONTS, &props);
+        });
+    }
+
+    /// Someone has chosen a font there.
+    fn font_event(&mut self, kind: &str, props: &[Prop]) -> bool {
+        match kind {
+            "change" => {
+                for (key, name) in [("font", "family"), ("font-size", "size")] {
+                    let Some(new) = get(props, name) else {
+                        continue;
+                    };
+                    if self.settings.get(key) != new {
+                        self.settings.set(key, new, &self.out);
+                        self.setting_changed(key);
+                    }
+                }
+            }
+            "close" => self.page(|page| page.remove("font-dialog", FONTS)),
+            _ => {}
+        }
+        true
+    }
+
     /// The menu for what texts look like
-    fn look_menu(&self, is_book: bool) -> Vec<Row> {
+    fn look_menu(&self, win: Win) -> Vec<Row> {
         let can = |is_larger| settings::resized(&self.settings, is_larger).is_some();
         let theme = self.settings.get("theme");
         let mut rows = vec![
@@ -397,6 +463,8 @@ impl App {
                 theme == *name,
             )
         }));
+        rows.push(Row::Line);
+        rows.push(Row::Menu(tr!("Font"), self.fonts()));
         let writing = self.settings.get("writing");
         rows.push(Row::Line);
         rows.extend(byo_kit::mirror::CHOICES.iter().map(|(name, label)| {
@@ -407,19 +475,54 @@ impl App {
                 writing == *name,
             )
         }));
-        if is_book {
-            let is_paged = self.is_paged();
+        if win != Win::Main {
+            let choices = |key: &str, all: &[(&str, &str)]| {
+                let now = self.settings.get(key);
+                let row = |(name, label): &(&str, &str)| {
+                    Row::check(
+                        &format!("{key}-{name}"),
+                        tr_now!(label),
+                        "radio",
+                        now == *name,
+                    )
+                };
+                all.iter().map(row).collect::<Vec<_>>()
+            };
             rows.push(Row::Line);
-            rows.push(Row::check("layout-pages", tr!("Pages"), "radio", is_paged));
-            rows.push(Row::check(
-                "layout-scroll",
-                tr!("Continuous Scroll"),
-                "radio",
-                !is_paged,
+            rows.extend(choices("layout", &settings::LAYOUTS));
+            rows.push(Row::Line);
+            rows.push(Row::Menu(
+                tr!("Page Size"),
+                choices("page-size", &settings::SIZES),
             ));
+            if self.reading(win).is_some_and(Reading::is_fixed) {
+                let zoom = self.reading(win).map(|r| r.desk.zoom);
+                let all = [
+                    ("zoom-fit", tr!("Zoom to Fit"), Zoom::Fit),
+                    ("zoom-actual", tr!("Actual Size"), Zoom::Times(1.0)),
+                ];
+                rows.extend(all.map(|(name, label, of)| {
+                    Row::check(name, label, "checkbox", zoom == Some(of))
+                }));
+            }
+            if self.is_paged() {
+                rows.push(Row::Menu(
+                    tr!("Page Turning"),
+                    choices("turn", &byo_kit::turning::CHOICES),
+                ));
+            }
         }
         rows.extend([Row::Line, Row::new("settings", tr!("Settings…"))]);
         rows
+    }
+
+    /// Two pages next to each other, if there is space for them
+    pub fn wants_two(&self) -> bool {
+        self.settings.get("layout") == "spread"
+    }
+
+    pub fn turning(&self) -> Look {
+        Look::named(self.settings.get("turn"))
     }
 
     pub fn is_paged(&self) -> bool {
@@ -453,7 +556,7 @@ impl App {
                 self.setting_changed("font-size");
             }
             "look" => {
-                let rows = self.look_menu(win != Win::Main);
+                let rows = self.look_menu(win);
                 let id = match win {
                     Win::Main => "do-look".to_owned(),
                     Win::Book(number) => format!("b{number}-do-look"),
@@ -462,12 +565,44 @@ impl App {
                 self.open_popup(win, rows, &at);
             }
             "settings" => self.settings.show(&seat, &self.out),
+            "fonts" => self.open_fonts(win),
+            "font-own" => {}
+            "zoom-in" | "zoom-out" | "zoom-actual" | "zoom-fit" => {
+                let reading = self.reading(win).filter(|r| r.is_fixed())?;
+                let zoom = match name {
+                    "zoom-actual" => Zoom::Times(1.0),
+                    "zoom-fit" => Zoom::Fit,
+                    _ => Zoom::Times(reading.desk.next(name == "zoom-in")?),
+                };
+                self.with_text(win, |reading, _| reading.zoom(zoom));
+                self.zoomed(win);
+            }
             _ => {
                 let (key, value) = name.split_once('-')?;
+                if key == "font" {
+                    let family = match value {
+                        "" => "",
+                        at => settings::FONTS.get(at.parse::<usize>().ok()?)?.1,
+                    };
+                    self.settings.set("font", family, &self.out);
+                    self.setting_changed("font");
+                    return Some(true);
+                }
                 let key = match key {
                     "theme" => "theme",
                     "layout" => "layout",
+                    "turn" => "turn",
                     "writing" => "writing",
+                    "page" => {
+                        let value = value.strip_prefix("size-")?;
+                        self.settings.set("page-size", value, &self.out);
+                        // Without pages, there is no size of them.
+                        if value != "auto" && !self.is_paged() {
+                            self.settings.set("layout", "pages", &self.out);
+                        }
+                        self.setting_changed("page-size");
+                        return Some(true);
+                    }
                     _ => return None,
                 };
                 self.settings.set(key, value, &self.out);
@@ -477,14 +612,25 @@ impl App {
         Some(true)
     }
 
+    /// Pages have another size now, which the next book begins with, too.
+    fn zoomed(&mut self, win: Win) {
+        let zoom = self
+            .reading(win)
+            .filter(|r| r.is_fixed() && !r.desk.is_held());
+        if let Some(name) = zoom.map(|r| r.desk.zoom.name())
+            && self.settings.get("zoom") != name
+        {
+            self.settings.set("zoom", &name, &self.out);
+        }
+        self.is_dirty = true;
+    }
+
     fn look_up(&mut self, win: Win, seat: &str) -> Option<()> {
-        let paper = &self.reading(win)?.paper;
+        let reading = self.reading(win)?;
+        let paper = &reading.paper;
         let (from, _) = paper.selected()?;
         let text = paper.selected_text();
-        let at = format!(
-            "{}:{}-text-{}-{}",
-            self.client, paper.id, paper.number, from.block
-        );
+        let at = format!("{}:{}", self.client, reading.text_of(from));
         let props = [
             val("text", text.trim()),
             val("at", at),

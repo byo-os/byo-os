@@ -1,13 +1,15 @@
 //! What takes a while, such as asking servers and reading pictures, on a few threads of its own. What comes out of it is told to
 //! the main loop.
 
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex, mpsc};
 
 use byo_feeds::{Answer, Found, Problem};
 use byo_kit::icons::{self, Picture};
 
 use crate::book::Hit;
-use crate::epub::{self, Book};
+use crate::catalog;
+use crate::epub;
 use crate::library::Entry;
 
 const THREADS: usize = 4;
@@ -29,7 +31,11 @@ pub enum Done {
     /// All books in the folder
     Books(Vec<Entry>),
     /// A file that someone has opened
-    Book(u64, Result<Box<Book>, epub::Trouble>),
+    Book(u64, Result<crate::book::Opened, epub::Trouble>),
+    /// What a website with free books has found, by the number of the search
+    FreeBooks(u64, Result<Vec<catalog::Hit>, catalog::Problem>),
+    /// One of these, and where it is now
+    FreeBook(catalog::Hit, Result<PathBuf, catalog::Problem>),
     /// Where a text is in a book, by the number of the search
     Search(u64, Vec<Hit>),
 }
