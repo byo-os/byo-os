@@ -6,20 +6,17 @@ use std::any::Any;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
+use byo_kit::panels::{PANEL, beside};
 use byo_kit::props::{get, has, number};
 
 use crate::chooser::{Chooser, WIDTH};
 use crate::cx::{Answer, Cx, Frame, Item, Owner, Step, Told};
-use crate::windows;
 
 /// Space around the chooser
 pub const AROUND: f64 = 12.0;
 
 /// The tabs are between the button to close it and its corner.
 const BAR: f64 = 36.0;
-
-/// How close to the window of the app and to the edges of the screen
-const GAP: f64 = 10.0;
 
 pub struct Panel {
     number: u64,
@@ -36,19 +33,6 @@ pub struct Panel {
     is_over: bool,
 }
 
-/// To the right of a window, or else to its left, or at the edge of the screen
-fn beside([x, y, w, _]: [f64; 4], size: (f64, f64), screen: (f64, f64)) -> (f64, f64) {
-    let right = x + w + GAP;
-    let left = x - GAP - size.0;
-    let last = (screen.0 - GAP - size.0).max(0.0);
-    let x = match (right <= last, left >= GAP) {
-        (true, _) => right,
-        (_, true) => left,
-        _ => last,
-    };
-    (x, y.min(screen.1 - GAP - size.1).max(GAP))
-}
-
 impl Panel {
     pub fn new(number: u64, client: String) -> Self {
         Self {
@@ -57,7 +41,7 @@ impl Panel {
             owner: None,
             // Another one is made with what people had last, as soon as it is needed.
             chooser: Chooser::new(number),
-            frame: Frame::new("app-window", format!("p{number}{}", windows::PANEL)),
+            frame: Frame::new("app-window", format!("p{number}{}", PANEL)),
             at: None,
             moved: None,
             height: None,
@@ -163,7 +147,7 @@ impl Panel {
         self.save(cx);
         self.chooser.end(cx);
         if self.at.take().is_some() {
-            let id = self.id(&windows::PANEL[1..]);
+            let id = self.id(&PANEL[1..]);
             cx.page(|page| page.remove("app-window", &id));
         }
         cx.have_panels.remove(&self.client);

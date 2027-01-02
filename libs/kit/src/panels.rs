@@ -1,13 +1,19 @@
-//! Which windows there are, so that the panel with colors can be next to the right one.
+//! Panels of a service with which people choose something for the app that they use, such as a color, a font or a place. There is one
+//! for each app, next to its window.
 
 use std::collections::HashMap;
 
+use crate::page::{Page, Part, Parts};
+use crate::props::{get, has};
 use byo::Prop;
-use byo_kit::props::{get, has};
 
-/// How the window of our panel is called at the end. It isn't what people work in.
+/// How the window of such a panel is called at the end. It isn't what people work in.
 pub const PANEL: &str = "-board";
 
+/// How close to the window of the app and to the edges of the screen
+const GAP: f64 = 10.0;
+
+/// Which windows there are, so that a panel can be next to the right one
 #[derive(Default)]
 pub struct Windows {
     /// By the ID of their `window-info`
@@ -68,10 +74,65 @@ impl Windows {
     }
 }
 
+/// To the right of a window, or else to its left, or at the edge of the screen
+pub fn beside([x, y, w, _]: [f64; 4], size: (f64, f64), screen: (f64, f64)) -> (f64, f64) {
+    let right = x + w + GAP;
+    let left = x - GAP - size.0;
+    let last = (screen.0 - GAP - size.0).max(0.0);
+    let x = match (right <= last, left >= GAP) {
+        (true, _) => right,
+        (_, true) => left,
+        _ => last,
+    };
+    (x, y.min(screen.1 - GAP - size.1).max(GAP))
+}
+
+/// An object with parts, of which only those are sent that have changed.
+pub struct Frame {
+    pub kind: &'static str,
+    pub id: String,
+    /// What was sent last
+    pub props: Vec<Prop>,
+    parts: Parts,
+}
+
+impl Frame {
+    pub fn new(kind: &'static str, id: String) -> Self {
+        Self {
+            kind,
+            id,
+            props: Vec::new(),
+            parts: Parts::default(),
+        }
+    }
+
+    /// All of it, for those who haven't seen anything of it
+    pub fn whole(&mut self, props: Vec<Prop>, parts: Vec<Part>) -> Vec<u8> {
+        self.parts.clear();
+        // Remember what was sent.
+        self.parts
+            .update_in(self.kind, &self.id, parts.clone(), &mut Page::new(()));
+        let mut page = Page::new(());
+        page.put_with(self.kind, &self.id, &props, |page| {
+            parts.into_iter().for_each(|part| part.draw(page));
+        });
+        self.props = props;
+        page.commands
+    }
+
+    pub fn update(&mut self, props: Vec<Prop>, parts: Vec<Part>, page: &mut Page) {
+        if props != self.props {
+            page.put(self.kind, &self.id, &props);
+            self.props = props;
+        }
+        self.parts.update_in(self.kind, &self.id, parts, page);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use byo_kit::out::{flag, val};
+    use crate::out::{flag, val};
 
     #[test]
     fn the_last_one_of_an_app() {
