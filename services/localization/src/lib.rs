@@ -11,9 +11,9 @@ use std::sync::mpsc;
 use byo::pipes::Io;
 use byo::tree::props_to_patch;
 use byo::{Command, Prop};
-use byo_kit::language::{self, main_part};
+use byo_kit::language::{self, is_rtl, main_part};
 use byo_kit::objects::owner;
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 
 use byo_kit::formats;
@@ -27,11 +27,20 @@ use catalog::Catalog;
 /// Only this one counts, as anyone can make objects.
 const REGION: &str = "settings:region";
 
+/// How many languages one request can name
+const MOST_LANGUAGES: usize = 20;
+
 /// A `t`
 struct Text {
     props: Vec<Prop>,
     /// What we have said that it is
     shown: String,
+}
+
+/// What a program gets, and the language that it is in, which may be that of the source
+struct Said {
+    text: String,
+    language: String,
 }
 
 pub struct Localization {
@@ -49,6 +58,13 @@ fn safe(id: &str) -> String {
     id.replace('_', "__").replace(':', "_-")
 }
 
+/// Those in a list such as `pt-BR en`
+fn codes(list: &str) -> impl Iterator<Item = String> {
+    let is_fine = |c: char| c.is_ascii_alphanumeric() || c == '-';
+    let all = list.split([' ', ',', '\n']).map(language::plain);
+    all.filter(move |c| !c.is_empty() && c != "auto" && c.chars().all(is_fine))
+}
+
 /// Where the texts of a program come from in one language
 struct Source {
     language: String,
@@ -62,7 +78,8 @@ fn choose(languages: &[String], catalogs: &mut [(String, Catalog)], client: &str
     let mut all = Vec::new();
     let mut own: Vec<&mut Catalog> = Vec::new();
     for (id, catalog) in catalogs.iter_mut() {
-        if owner(id) == client {
+        // One without translations is only there to be asked.
+        if owner(id) == client && !catalog.is_empty() {
             own.push(catalog);
         }
     }
@@ -110,12 +127,26 @@ impl Localization {
         self.out.batch(|em| {
             em.claim_many(&["catalog", "t"])?;
             em.observe("region")?;
-            em.handle("t?text")
+            em.handle_many(&["t?text", "catalog?text"])
         });
     }
 
+    /// The text of a `t`
     fn say(&mut self, id: &str, props: &[Prop]) -> String {
-        let sources = choose(&self.languages, &mut self.catalogs, owner(id));
+        let languages = self.languages.clone();
+        self.say_in(&languages, true, owner(id), props).text
+    }
+
+    /// A text of a program in the first of these languages that has it. Numbers are as people have chosen only if it `is_usual`, which means
+    /// that it is in their language.
+    fn say_in(
+        &mut self,
+        languages: &[String],
+        is_usual: bool,
+        client: &str,
+        props: &[Prop],
+    ) -> Said {
+        let sources = choose(languages, &mut self.catalogs, client);
         let message = get(props, "message").unwrap_or_default();
         let context = get(props, "context");
         let argument = |name: &str| get(props, &format!("arg-{name}"));
@@ -138,7 +169,7 @@ impl Localization {
             Some(plural) if count != Some(1.0) => plural,
             _ => message,
         };
-        let heard = formats::heard();
+        let heard = formats::heard().filter(|_| is_usual);
         let fill = |message: &str, language: &str| {
             let arguments = &argument;
             let numbers = heard.map_or_else(|| Numbers::of(language), |f| f.numbers);
@@ -153,13 +184,51 @@ impl Localization {
         };
         if let Some((translation, language)) = translation {
             if let Some(text) = fill(translation, language) {
-                return text;
+                return Said {
+                    text,
+                    language: language.to_owned(),
+                };
             }
             tracing::warn!(
-                "{id}: there is a mistake in the translation for {language}: {translation}"
+                "{client}: there is a mistake in the translation for {language}: {translation}"
             );
         }
-        fill(source, "en").unwrap_or_else(|| source.to_owned())
+        let mut own = self.catalogs.iter().filter(|(id, _)| owner(id) == client);
+        let language = own.next().map_or("en", |(_, c)| &*c.source).to_owned();
+        let text = fill(source, &language).unwrap_or_else(|| source.to_owned());
+        Said { text, language }
+    }
+
+    /// The answer to `?text`: of a `t`, or of a message that comes with the request, with the catalogs of the program whose `catalog` it is for.
+    /// Requests don't say who asks, but programs can only ask their own objects that.
+    fn answer(&mut self, target: &str, asked: &[Prop]) -> Vec<Prop> {
+        let mut props = asked.to_vec();
+        if let Some(text) = self.texts.get(target) {
+            // The first one counts, so the request can have other arguments.
+            props.extend(text.props.iter().cloned());
+        } else if !self.catalogs.iter().any(|(id, _)| id == target) {
+            return vec![val("error", "unknown")];
+        }
+        if get(&props, "message").is_none() {
+            return vec![val("error", "no-message")];
+        }
+
+        let mut languages: Vec<String> = Vec::new();
+        let chosen = codes(get(asked, "language").unwrap_or_default());
+        languages.extend(chosen.take(MOST_LANGUAGES));
+        if languages.is_empty() {
+            languages.clone_from(&self.languages);
+        }
+        let usual = self.languages.first().map(|l| main_part(l));
+        let is_usual = languages.first().map(|l| main_part(l)) == usual;
+        let fallback = codes(get(asked, "fallback").unwrap_or_default());
+        languages.extend(fallback.take(MOST_LANGUAGES));
+
+        let said = self.say_in(&languages, is_usual, owner(target), &props);
+        let mut answer = vec![val("text", said.text)];
+        answer.extend(is_rtl(&said.language).then(|| val("direction", "rtl")));
+        answer.push(val("language", said.language));
+        answer
     }
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
@@ -243,13 +312,9 @@ impl Localization {
                         self.expand(seq, target, &props);
                         continue;
                     }
-                    let found = self.texts.get(&**target);
-                    let answer = match found {
-                        Some(text) => val("text", &*text.shown),
-                        None => flag("error"),
-                    };
+                    let answer = self.answer(target, &props);
                     self.out
-                        .batch(|em| em.response(kind.as_str(), seq, &[answer]));
+                        .batch(|em| em.response(kind.as_str(), seq, &answer));
                 }
                 _ => {}
             }
