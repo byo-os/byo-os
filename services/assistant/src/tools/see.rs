@@ -9,6 +9,7 @@ use byo_acp::mcp::{Content, Outcome, text as said};
 use byo_acp::tools::{Access, Level, Scope};
 use byo_kit::icons::Picture;
 use byo_kit::out::{flag, val};
+use byo_kit::page::Page;
 use byo_kit::plain;
 use byo_kit::props::{get, has as is_set, number};
 
@@ -307,6 +308,42 @@ fn why_no_picture(error: String) -> String {
     }
 }
 
+/// A picture of all of a screen. The compositor makes those of views, so there is one that fills it, which nobody sees.
+fn of_screen(work: &Work, screen: &str, props: &[Prop]) -> Result<Vec<Prop>, String> {
+    let eye = super::own(work.key, "eye");
+    let view = [
+        val(
+            "class",
+            "absolute left-0 top-0 w-full h-full pointer-events-none",
+        ),
+        val("screen", screen),
+        val("order", "-2000"),
+    ];
+    let id = eye.clone();
+    work.with(move |_, tools| {
+        let mut page = Page::new(());
+        page.put("view", &id, &view);
+        page.send(&tools.out);
+        Ok(())
+    })?;
+    let mut answer = work.ask("screenshot", &eye, props.to_vec());
+    for _ in 0..10 {
+        // It may not have a place yet.
+        if !answer.as_ref().is_err_and(|e| e == "not-found") {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(50));
+        answer = work.ask("screenshot", &eye, props.to_vec());
+    }
+    work.with(move |_, tools| {
+        let mut page = Page::new(());
+        page.remove("view", &eye);
+        page.send(&tools.out);
+        Ok(())
+    })?;
+    answer
+}
+
 pub fn screenshot(work: &Work, input: &Input) -> Outcome {
     work.observe(desk::WINDOWS)?;
     work.observe(desk::SHOWN)?;
@@ -332,9 +369,7 @@ pub fn screenshot(work: &Work, input: &Input) -> Outcome {
             if !without.is_empty() {
                 props.push(val("without", without.join(" ")));
             }
-            let answer = work
-                .ask("screenshot", &screen.id, props)
-                .map_err(why_no_picture)?;
+            let answer = of_screen(work, &screen.id, &props).map_err(why_no_picture)?;
             let (picture, scale) = read(&answer)?;
             let (x, y) = (screen.x, screen.y);
             let about = format!(
@@ -591,7 +626,7 @@ pub fn read_ui(work: &Work, input: &Input) -> Outcome {
 /// Where something from [`read_ui`] is, after scrolling to it if that is needed
 pub fn find(work: &Work, name: &str, level: Level) -> Result<Place, String> {
     let (key, name) = (work.key, name.to_owned());
-    let id = work.with(move |engine, tools| {
+    let (id, is_covered) = work.with(move |engine, tools| {
         let stage = tools.stages.entry(key).or_default();
         let id = stage
             .refs
@@ -610,11 +645,22 @@ pub fn find(work: &Work, name: &str, level: Level) -> Result<Place, String> {
                 .collect();
             desk.popups_of(&fine).iter().any(|p| is_in(desk, id, p))
         };
-        match all.iter().any(is_fine) || is_in_menu() {
-            true => Ok(id.to_owned()),
-            false => Err("The user hasn't allowed this. Call request_access first.".into()),
+        let window = all.iter().find(|w| is_fine(w));
+        if window.is_none() && !is_in_menu() {
+            return Err("The user hasn't allowed this. Call request_access first.".into());
         }
+        // Pressing something brings its window to the front, but only if nothing covers it.
+        let covered = window.filter(|w| level == Level::Control && desk.is_behind(w, &all));
+        if let Some(window) = covered {
+            tools
+                .out
+                .batch(|em| em.message("activate", &window.id, &[] as &[Prop]));
+        }
+        Ok((id.to_owned(), covered.is_some()))
     })?;
+    if is_covered {
+        work.pause(Duration::from_millis(250))?;
+    }
     for _ in 0..3 {
         let answer = work.ask("measure", &id, Vec::new())?;
         if let Some(place) = place_of(&answer).filter(|_| !is_set(&answer, "hidden")) {

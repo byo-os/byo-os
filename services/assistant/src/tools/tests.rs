@@ -15,9 +15,9 @@ use super::*;
 const SCREEN: &str = "+screen c:one name=One x=0 y=0 width=1000 height=800 scale=2 main \
     +application apps:notes name=Notes app-id=org.x.Notes running \
     +application apps:keys name=Passwords app-id=org.byo.Passwords running \
-    +window-info windows:i1 window=app-notes:w view=windows:f1 title=Shopping app-id=org.x.Notes order=2 mode=floating space=1 \
-    +window-info windows:i2 window=app-byo-keyring:w view=windows:f2 title=Secret app-id=org.byo.Passwords order=3 mode=floating \
-    +window-info windows:i3 window=files:d view=windows:f3 title=Save parent=app-notes:w order=4";
+    +window-info windows:i1 window=app-notes:w view=f1 title=Shopping app-id=org.x.Notes order=2 mode=floating space=1 \
+    +window-info windows:i2 window=app-byo-keyring:w view=f2 title=Secret app-id=org.byo.Passwords order=3 mode=floating space=1 \
+    +window-info windows:i3 window=files:d view=f3 title=Save parent=app-notes:w order=4";
 const SHOWN: &str = "+view windows:f1 { +view app-notes:root { \
     +view controls:b role=button events=\"pointerdown,click\" { +text controls:bt content=\"Save\u{202e} now\" } \
     +view controls:s role=switch aria-label=Wi-Fi aria-checked=true \
@@ -239,6 +239,8 @@ fn only_what_is_allowed() {
     );
     assert!(log.contains("without=\"popups:p2 windows:f2\""), "{log}");
     assert!(log.contains(".point t1-pointer x=60.00 y=60.00"), "{log}");
+    // The one with passwords was in front of it.
+    assert!(log.contains(".activate app-notes:w"), "{log}");
     let order = [
         "key=Shift",
         ".press t1-pointer button=left",
@@ -277,7 +279,7 @@ fn the_whole_desktop() {
     assert!(
         t.log.contains("?screenshot")
             && t.log
-                .contains("c:one pointer without=\"popups:p2 windows:f2\""),
+                .contains("t1-eye pointer without=\"popups:p2 windows:f2\""),
         "{}",
         t.log
     );

@@ -17,6 +17,8 @@ const SOON: Duration = Duration::from_millis(60);
 /// How long something has to change after it was used
 const SETTLE: Duration = Duration::from_millis(300);
 const LONGEST_WAIT: f64 = 10.0;
+/// Longer text comes at once instead of a key for each letter.
+const SHORT_TEXT: usize = 200;
 const LONGEST_TEXT: usize = 20_000;
 
 /// What they can do something in, as the compositor wants it
@@ -333,7 +335,17 @@ pub fn type_text(work: &Work, input: &Input) -> Outcome {
         };
         let words = words.to_owned();
         with(work, move |hands, out| {
-            if !words.is_empty() {
+            if words.len() <= SHORT_TEXT && words.is_ascii() {
+                // Those that don't take text, such as a calculator, count on keys.
+                for c in words.chars() {
+                    hands.down(
+                        plain_key(c, c.is_ascii_uppercase()),
+                        Some(&c.to_string()),
+                        out,
+                    );
+                    hands.up(out);
+                }
+            } else {
                 let any = Key {
                     key: "Unidentified".into(),
                     code: String::new(),

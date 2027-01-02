@@ -108,7 +108,9 @@ pub fn owner(id: &str) -> &str {
 
 /// Whether that is what someone calls an app
 pub fn is_named(app: &App, name: &str) -> bool {
-    app.id == name || app.name.to_lowercase() == name.to_lowercase()
+    let is_it = |word: &str| word.to_lowercase() == name.to_lowercase();
+    // Without an `application` object, its ID is all that there is.
+    is_it(&app.id) || is_it(&app.name) || app.id.rsplit('.').next().is_some_and(is_it)
 }
 
 /// Whether agents may never see or use it. Programs that are started more than once have a number at the end.
@@ -200,7 +202,13 @@ impl Desk {
             let app = of(top);
             let found = apps.iter().find(|a| a.id == app);
             Window {
-                view: text(info, "view").to_owned(),
+                view: match text(info, "view") {
+                    // It is one of whoever says so.
+                    view if !view.is_empty() && !view.contains(':') => {
+                        format!("{}:{view}", owner(&info.id))
+                    }
+                    view => view.to_owned(),
+                },
                 title: text(info, "title").to_owned(),
                 app_name: found.map_or_else(|| app.clone(), |a| a.name.clone()),
                 app,
@@ -217,6 +225,21 @@ impl Desk {
         let mut all: Vec<Window> = infos.iter().map(window).collect();
         all.sort_by(|a, b| b.order.total_cmp(&a.order));
         all
+    }
+
+    /// Whether another window could be in front of one that is on the screen now
+    pub fn is_behind(&self, window: &Window, all: &[Window]) -> bool {
+        let spaces = self.tree.objects_of_type("space");
+        // With one screen, only `current` says so.
+        let is_there = |s: &&Object| has(s, "shown") || has(s, "current");
+        let mut shown = spaces.iter().filter(|s| is_there(s));
+        let is_shown = spaces.is_empty() || shown.any(|s| text(s, "number") == window.space);
+        let is_above = |w: &Window| {
+            !w.is_minimized
+                && w.order > window.order
+                && (&w.space, &w.screen) == (&window.space, &window.screen)
+        };
+        is_shown && !window.is_minimized && all.iter().any(is_above)
     }
 
     /// Those that are installed

@@ -62,6 +62,8 @@ allowed. There are three layers:
   It is always `remote`, so it can't press what is `only-people`.
 - Pictures black out `without`, and fields for passwords.
 
+An agent that presses something in a window that others could cover brings that window to the front, as a person would.
+
 This doesn't make an agent harmless: whoever allows one to use a terminal allows it everything that one can do there. What apps show could also have been written by someone who wants
 to mislead the agent, so it is told that this is only data.
 
