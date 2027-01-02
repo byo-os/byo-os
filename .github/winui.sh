@@ -114,4 +114,9 @@ crashes() {
   $is_good
 }
 
+# For a while, to see what stops the computer
+state() {
+  powershell -Command "Get-Date; (Get-CimInstance Win32_OperatingSystem) | Format-List FreePhysicalMemory, FreeVirtualMemory, NumberOfProcesses, LastBootUpTime; Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 15 Name, Id, HandleCount, WorkingSet64, CPU | Format-Table; Get-WinEvent -FilterHashtable @{LogName='System','Application'; Level=1,2,3; StartTime=(Get-Date).AddMinutes(-12)} -ErrorAction SilentlyContinue | Select-Object -First 40 | Format-Table -Wrap TimeCreated, ProviderName, Id, Message" > shots/state-$1.txt 2>&1 || true
+}
+
 "$@"
