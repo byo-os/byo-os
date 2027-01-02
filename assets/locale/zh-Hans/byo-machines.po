@@ -648,10 +648,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "这台电脑的每个端口只能使用一次。"
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "“{text}”无效。请按“2222:22”或“5353:53/udp”的格式输入端口。"
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "无法显示文件夹：{error}"
 
@@ -728,6 +724,9 @@ msgstr "你没有权限使用 KVM。请将你的账户添加到“kvm”组，�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM 不可用。硬件虚拟化可能已在这台电脑的固件设置中关闭。"
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "“{text}”无效。请按“2222:22”或“5353:53/udp”的格式输入端口。"
 
 #~ msgid "Restart"
 #~ msgstr "重新启动"

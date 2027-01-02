@@ -648,10 +648,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "このコンピューターの各ポートは1回しか使えません。"
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "「{text}」は正しくありません。ポートは「2222:22」や「5353:53/udp」のように入力してください。"
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "フォルダーを表示できませんでした：{error}"
 
@@ -728,6 +724,9 @@ msgstr "KVMを使用する権限がありません。アカウントを「kvm」
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVMを利用できません。このコンピューターのファームウェア設定でハードウェア仮想化がオフになっている可能性があります。"
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "「{text}」は正しくありません。ポートは「2222:22」や「5353:53/udp」のように入力してください。"
 
 #~ msgid "Restart"
 #~ msgstr "再起動"

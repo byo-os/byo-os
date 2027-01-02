@@ -648,10 +648,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "แต่ละพอร์ตของคอมพิวเตอร์เครื่องนี้ใช้ได้เพียงครั้งเดียว"
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "“{text}” ไม่ถูกต้อง ป้อนพอร์ตในรูปแบบ “2222:22” หรือ “5353:53/udp”"
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "แสดงโฟลเดอร์ไม่ได้: {error}"
 
@@ -728,6 +724,9 @@ msgstr "คุณไม่มีสิทธิ์ใช้ KVM เพิ่ม�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM ไม่พร้อมใช้งาน การจำลองเสมือนด้วยฮาร์ดแวร์อาจปิดอยู่ในการตั้งค่าเฟิร์มแวร์ของคอมพิวเตอร์เครื่องนี้"
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "“{text}” ไม่ถูกต้อง ป้อนพอร์ตในรูปแบบ “2222:22” หรือ “5353:53/udp”"
 
 #~ msgid "Restart"
 #~ msgstr "เริ่มการทำงานใหม่"

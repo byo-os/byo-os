@@ -649,10 +649,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "इस कंप्यूटर के हर पोर्ट का उपयोग सिर्फ़ एक बार किया जा सकता है।"
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "“{text}” मान्य नहीं है। पोर्ट ऐसे डालें: “2222:22” या “5353:53/udp”।"
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "फ़ोल्डर नहीं दिखाया जा सका: {error}"
 
@@ -729,6 +725,9 @@ msgstr "आपको KVM का उपयोग करने की अनुम
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM उपलब्ध नहीं है। हो सकता है कि इस कंप्यूटर की फ़र्मवेयर सेटिंग्ज़ में हार्डवेयर वर्चुअलाइज़ेशन बंद हो।"
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "“{text}” मान्य नहीं है। पोर्ट ऐसे डालें: “2222:22” या “5353:53/udp”।"
 
 #~ msgid "Restart"
 #~ msgstr "रीस्टार्ट करें"
