@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "แสดง…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "แผนที่"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "แผน"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "คงที่"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "ปิดเสียงอยู่"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "อาคาร 3 มิติ"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "สถานที่"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "อาหารกลางวัน"
 
@@ -395,6 +421,10 @@ msgstr "ปุ่ม"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "รายการ"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "แผนที่"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

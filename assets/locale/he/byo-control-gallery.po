@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "הצגה…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "מפה"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "תוכנית"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "קבועה"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "מושתק"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "מבנים בתלת־ממד"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "מיקום"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "ארוחת צהריים"
 
@@ -395,6 +421,10 @@ msgstr "כפתורים"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "רשימות"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "מפות"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

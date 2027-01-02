@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "보기…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "지도"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "계획"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "고정"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "음소거됨"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3D 건물"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "위치"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "점심 식사"
 
@@ -395,6 +421,10 @@ msgstr "버튼"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "목록"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "지도"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

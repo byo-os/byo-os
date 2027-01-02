@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Chưa đặt máy chủ nào cho việc này trong cài đặt"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Không có gì được gửi"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "Máy chủ đã gửi phản hồi không hợp lệ"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "Vị trí hiện tại"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "Tìm kiếm địa điểm hoặc địa chỉ"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "Địa điểm"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "Bấm vào bản đồ để thả ghim"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "Tìm địa chỉ"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "Bán kính"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "Vị trí"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "Chọn một vị trí"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "Chọn"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "Bản đồ"

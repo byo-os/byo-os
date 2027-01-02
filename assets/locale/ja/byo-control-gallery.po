@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "表示…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "地図"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "計画"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "固定"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "ミュート中"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "建物を3Dで表示"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "場所"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "昼食"
 
@@ -395,6 +421,10 @@ msgstr "ボタン"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "リスト"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "地図"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

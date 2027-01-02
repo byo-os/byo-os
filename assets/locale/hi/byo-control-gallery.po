@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "दिखाएँ…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "मानचित्र"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "योजना"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "स्थिर"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "म्यूट किया गया"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3D इमारतें"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "स्थान"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "दोपहर का खाना"
 
@@ -395,6 +421,10 @@ msgstr "बटन"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "सूचियाँ"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "मानचित्र"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

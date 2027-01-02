@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "Hiển thị…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Bản đồ"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Kế hoạch"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Cố định"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Đã tắt tiếng"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "Tòa nhà 3D"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Vị trí"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Bữa trưa"
 
@@ -395,6 +421,10 @@ msgstr "Nút"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Danh sách"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Bản đồ"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

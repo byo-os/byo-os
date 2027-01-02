@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "Mostra…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Mappa"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Piano"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Fissa"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Audio disattivato"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "Edifici in 3D"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Luogo"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Pranzo"
 
@@ -395,6 +421,10 @@ msgstr "Pulsanti"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Elenchi"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Mappe"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "Tampilkan…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Peta"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Rencana"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Tetap"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Dibisukan"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "Bangunan 3D"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Lokasi"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Makan Siang"
 
@@ -395,6 +421,10 @@ msgstr "Tombol"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Daftar"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Peta"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

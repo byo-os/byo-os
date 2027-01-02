@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "Харуулах…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Газрын зураг"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Төлөвлөгөө"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Тогтмол"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Дууг хаасан"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3D барилга"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Байршил"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Үдийн хоол"
 
@@ -395,6 +421,10 @@ msgstr "Товч"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Жагсаалт"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Газрын зураг"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

@@ -213,6 +213,7 @@ fn stage(app: &App) -> Part {
                             fields(&values, page);
                             formats(page);
                         }
+                        Place::Maps => maps(&values, page),
                         Place::Dialogs => dialogs(page),
                         Place::Lists => {}
                     }
@@ -696,6 +697,91 @@ fn dialogs(page: &mut Page) {
                 page.put("button", &format!("open-{name}"), &props);
             });
         }
+    });
+}
+
+/// What is said about a place
+pub const SPOT: [&str; 4] = ["name", "address", "latitude", "longitude"];
+
+fn maps(values: &Values, page: &mut Page) {
+    let is_still = is_on(values, "map-still", false);
+    let spot = |id: &str, usual: [&str; 4]| -> Vec<Prop> {
+        let all = SPOT.into_iter().zip(usual);
+        let of = |(name, usual): (&str, &str)| {
+            let value = values.get(&format!("{id}-{name}"));
+            val(name, value.map_or(usual, |v| v))
+        };
+        all.map(of).collect()
+    };
+    form::card("map-card", tr!("Map"), page, |page| {
+        let mut map = vec![
+            val("default-latitude", "38.7115"),
+            val("default-longitude", "-9.1365"),
+            val("default-zoom", "14"),
+            val("class", "w-full h-80"),
+            val("events", "click"),
+        ];
+        match is_still {
+            true => map.extend(
+                ["scroll", "zoom", "rotate", "tilt"].map(|n| val(&format!("can-{n}"), "false")),
+            ),
+            false => map.push(val("controls", "zoom compass tilt locate scale")),
+        }
+        if is_on(values, "map-quiet", false) {
+            map.extend([val("look", "quiet"), val("points", "none")]);
+        }
+        if is_on(values, "map-houses", false) {
+            map.push(val("buildings", "3d"));
+        }
+        page.put_with("map-view", "map", &map, |page| {
+            let mut pin = spot("pin", ["", "", "38.7139", "-9.1335"]);
+            pin.extend([
+                val("label", tr!("Plan")),
+                val("color", "red"),
+                flag("draggable"),
+            ]);
+            page.put("map-pin", "pin", &pin);
+            let way = [
+                val("points", "38.7077,-9.1365 38.7100,-9.1390 38.7139,-9.1335"),
+                flag("dashed"),
+            ];
+            page.put("map-line", "way", &way);
+            let zone = [
+                val("latitude", "38.7150"),
+                val("longitude", "-9.1420"),
+                val("radius", "250"),
+                val("color", "orange"),
+            ];
+            page.put("map-area", "zone", &zone);
+        });
+        for (id, label, is_on) in [
+            // Translators: The map can’t be moved, zoomed or turned.
+            ("map-still", tr!("Fixed"), is_still),
+            // Translators: A look of a map with fewer colors
+            ("map-quiet", tr!("Muted"), is_on(values, "map-quiet", false)),
+            (
+                "map-houses",
+                tr!("3D buildings"),
+                is_on(values, "map-houses", false),
+            ),
+        ] {
+            form::row(&format!("about-{id}"), label, "", page, |page| {
+                toggle("switch", id, "", is_on, &[], page)
+            });
+        }
+    });
+    form::card("places-card", tr!("Location"), page, |page| {
+        form::row("about-location", tr!("Location"), "", page, |page| {
+            let mut props = spot(
+                "location",
+                ["Praça do Comércio", "", "38.70775", "-9.13659"],
+            );
+            props.extend([val("label", tr!("Location")), val("class", "w-56")]);
+            page.put("location-well", "location", &props);
+        });
+        form::row("about-where", tr!("A sheet"), "", page, |page| {
+            page.put("button", "open-where", &[val("label", tr!("Show…"))]);
+        });
     });
 }
 

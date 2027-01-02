@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Ayarlarda bunun için belirlenmiş sunucu yok"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Hiçbir şey gönderilmedi"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "Sunucu geçersiz bir yanıt gönderdi"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "Şu Anki Konum"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "Yer veya adres arayın"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "Yerler"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "İğne bırakmak için haritayı tıklayın"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "Adresi Bul"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "Yarıçap"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "Konum"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "Bir konum seçin"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "Seç"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "Harita"

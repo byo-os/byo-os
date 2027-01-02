@@ -24,15 +24,17 @@ enum Place {
     Buttons,
     Fields,
     Lists,
+    Maps,
     Dialogs,
 }
 
 impl Place {
-    const ALL: [Self; 5] = [
+    const ALL: [Self; 6] = [
         Self::Controls,
         Self::Buttons,
         Self::Fields,
         Self::Lists,
+        Self::Maps,
         Self::Dialogs,
     ];
 
@@ -43,6 +45,7 @@ impl Place {
             Self::Buttons => tr!("Buttons"),
             Self::Fields => tr!("Fields"),
             Self::Lists => tr!("Lists"),
+            Self::Maps => tr!("Maps"),
             Self::Dialogs => tr!("Dialogs"),
         }
     }
@@ -53,6 +56,7 @@ impl Place {
             Self::Buttons => "sf:hand.tap fd:input-mouse",
             Self::Fields => "sf:character.cursor.ibeam fd:insert-text",
             Self::Lists => "sf:list.bullet fd:view-list",
+            Self::Maps => "sf:map fd:map",
             Self::Dialogs => "sf:bubble.left fd:dialog-information",
         }
     }
@@ -63,6 +67,7 @@ impl Place {
             Self::Buttons => "buttons",
             Self::Fields => "fields",
             Self::Lists => "lists",
+            Self::Maps => "maps",
             Self::Dialogs => "dialogs",
         };
         format!("/{name}")
@@ -222,6 +227,18 @@ impl App {
                 }
                 self.page(|page| page.remove("alert", "ask"));
             }
+            ("where", "select" | "close") => {
+                self.page(|page| page.remove("location-dialog", "where"));
+                self.last = place(id, kind, props);
+            }
+            ("location" | "pin", "change") => {
+                self.last = place(id, kind, props);
+                for name in draw::SPOT {
+                    let value = get(props, name).unwrap_or_default();
+                    self.values.insert(format!("{id}-{name}"), value.to_owned());
+                }
+            }
+            ("map" | "pin", "click" | "select") => self.last = place(id, kind, props),
             (_, "press" | "activate") => self.press(id),
             ("font", "change") => {
                 let (family, size) = (get(props, "family"), get(props, "size"));
@@ -260,6 +277,10 @@ impl App {
                 let is_on = self.values.get(id).is_none_or(|v| v == "true");
                 self.values.insert(id.to_owned(), (!is_on).to_string());
             }
+            "open-where" => self.page(|page| {
+                let props = [val("parent", "w"), flag("modal")];
+                page.put("location-dialog", "where", &props);
+            }),
             "open-sheet" => self.page(sheet),
             "sheet-cancel" | "sheet-ok" | "sheet-delete" => {
                 self.page(|page| page.remove("app-window", "sheet"));
@@ -271,6 +292,15 @@ impl App {
             }
         }
     }
+}
+
+/// What has been said about a place
+fn place(id: &str, kind: &str, props: &[Prop]) -> String {
+    let all = draw::SPOT.iter().filter_map(|name| get(props, name));
+    let all: Vec<&str> = all.filter(|v| !v.is_empty()).collect();
+    format!("{id}: {kind} {}", all.join(" "))
+        .trim_end()
+        .to_owned()
 }
 
 fn alert(id: &str) -> Option<Alert> {

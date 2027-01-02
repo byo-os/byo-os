@@ -376,6 +376,32 @@ msgid "Show…"
 msgstr "Göster…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "Harita"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "Plan"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr "Sabit"
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "Sesi kapalı"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr "3B binalar"
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "Konum"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "Öğle yemeği"
 
@@ -395,6 +421,10 @@ msgstr "Düğmeler"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "Listeler"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "Haritalar"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

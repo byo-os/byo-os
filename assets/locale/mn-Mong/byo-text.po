@@ -6,6 +6,10 @@ msgstr ""
 "Language: mn_Mong\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr ""
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠯ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
