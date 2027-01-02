@@ -213,7 +213,7 @@ profile = "screen"
 [[process]]
 name = "localization"
 command = "cargo run -p byo-localization"
-rules = ["allow claim t,catalog", "allow handle t?text"]
+rules = ["allow claim t,catalog", "allow handle t,catalog?text"]
 
 # Emoji, symbols and all other characters, also where someone types
 [[process]]
