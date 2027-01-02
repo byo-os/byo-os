@@ -50,6 +50,7 @@ apps() {
         again 24 'wait 700'
         spoken notes-spoken -Watch 3 ;;
       gallery/buttons) hands 'keys {TAB}{TAB}{TAB}' 'picture buttons-1' 'press 840 15' 'picture buttons-2' ;;
+      gallery/numbers | gallery/maps) hands 'wait 4000' "picture ${page#/}-1" ;;
       gallery/lists) hands 'press 400 300' 'keys {DOWN}{DOWN}' 'picture lists-1' 'down 400 15' 'move 380 30' 'move 360 60' 'up 340 80' 'picture lists-2' ;;
       calculator) hands 'keys 12{+}3' 'keys {ENTER}' 'picture calculator-1' ;;
     esac
