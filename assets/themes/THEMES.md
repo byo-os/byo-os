@@ -320,7 +320,7 @@ in any `class`. It replaces ours completely, so say all that it needs.
 - Some text has skins of its own, with `-label` or `-text` in their names. All other text, such as what apps have in lists, gets
   its color from `inside-fg-white`, `inside-fg-on-accent` and so on in the skin of what it is in: `list-selected = "bg-accent inside-fg-white"`.
 - `inside-fg-normal` ends that. What has a background of its own needs it, as it can be in a selected row, too: `button`, `bubble`,
-  `group`, `select`, `segmented`, `tab-bar`, `stepper`, `field`, `field-inline`, `field-bubble`, `well`, `font-well` and `card`. Ours have
+  `group`, `select`, `segmented`, `tab-bar`, `stepper`, `field`, `field-inline`, `field-bubble`, `well`, `font-well`, `location-well` and `card`. Ours have
   it, but a skin replaces them. `inside-fg-inherit` takes it back, for `button-ghost`, which comes after `button`.
 - `window-frame` is on top of the window, and wider at each side by `window-frame-width`, which its border is as wide as. So it has to be
   hollow: `border-4 border-surface edge-raised`.
@@ -442,7 +442,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | A page with its title right below the toolbar | `page-top`, for more space where the toolbar has a color or an edge of its own |
 | Back and Forward, with `navigation-look=round` | `navigation` (around both) `navigation-button` `navigation-button-hover` `navigation-button-pressed` `navigation-button-disabled` `navigation-arrow` (around the arrow, for a shadow) `navigation-sign` (its lines) `navigation-sign-disabled` |
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` `field-search` `field-search-focus` (on top of these, for searching) |
-| Where one drops a color or a font | `well` `well-active` `well-disabled` `well-bubble-active` `font-well` `font-well-hover` `font-well-active` `font-well-disabled` |
+| Where one drops a color or a font, and where one chooses a place | `well` `well-active` `well-disabled` `well-bubble-active` `font-well` `font-well-hover` `font-well-active` `font-well-disabled` `location-well` `location-well-hover` `location-well-active` `location-well-disabled` |
 | All controls | `focus-ring` `control-label` `control-label-disabled` `control-disabled` |
 | Check boxes | `checkbox` `checkbox-hover` `checkbox-on` `checkbox-on-hover` `checkbox-disabled` `checkbox-sign` `checkbox-mixed` (the line if only some of what it stands for is on) |
 | Radio buttons | `radio` `radio-hover` `radio-on` `radio-on-hover` `radio-sign` |

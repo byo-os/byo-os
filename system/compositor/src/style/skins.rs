@@ -652,6 +652,20 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("font-well-disabled", "opacity-50 relief-0 shadow-none"),
     (
+        "location-well",
+        "rounded-control border border-control-line bg-control relief-[0.1] shadow-sm \
+         inside-fg-normal",
+    ),
+    (
+        "location-well-hover",
+        "border-control-hover-line bg-control-hover",
+    ),
+    (
+        "location-well-active",
+        "border-accent bg-control-pressed ring-2 ring-accent relief-0 shadow-none",
+    ),
+    ("location-well-disabled", "opacity-50 relief-0 shadow-none"),
+    (
         "floating",
         "rounded-menu bg-raised border border-line shadow-lg",
     ),

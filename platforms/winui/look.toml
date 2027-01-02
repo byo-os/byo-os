@@ -156,6 +156,7 @@ select-disabled = "opacity-50"
 select-label = "text-fg"
 select-bubble = "rounded-control border border-fg/10 bg-control"
 font-well = "rounded-control border border-fg/10 bg-control inside-fg-normal"
+location-well = "rounded-control border border-fg/10 bg-control inside-fg-normal"
 
 segmented = "rounded-control bg-fg/5 inside-fg-normal"
 segmented-item = "rounded-control"

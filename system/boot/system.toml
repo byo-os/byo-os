@@ -177,6 +177,12 @@ name = "pickers"
 command = "byo-pickers"
 rules = ["allow claim color-*,image-picker,annotation-view,print-dialog,code-scanner", "allow ask capture-tool?color", "allow observe shared-printer", "allow ask together?print"]
 
+# Maps in the windows of apps, and choosing a place. It asks nobody before a map can be seen.
+[[process]]
+name = "places"
+command = "byo-places"
+rules = ["allow claim map-view,map-pin,map-line,map-area,map-item,location-well,location-dialog"]
+
 # Gets, keeps and sends mail. The passwords for that are with the others.
 [[process]]
 name = "mail"

@@ -153,6 +153,7 @@ select-disabled = "opacity-50"
 select-label = "text-fg"
 select-bubble = "border border-control-line bg-control"
 font-well = "border border-control-line bg-control inside-fg-normal"
+location-well = "border border-control-line bg-control inside-fg-normal"
 
 tab-page = "p-[12px] border border-line bg-raised"
 segmented = "border border-control-line bg-control inside-fg-normal"
