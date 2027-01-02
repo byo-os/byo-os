@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "Сервер повідомив про помилку."
 
 #: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Координати неприпустимі."
+
+#: services/weather/src/main.rs
 msgid "There are no places."
 msgstr "Немає місць."
 
@@ -41,10 +45,6 @@ msgstr "Такого місця немає."
 #: services/weather/src/main.rs
 msgid "There’s nothing to undo."
 msgstr "Немає чого відміняти."
-
-#: services/weather/src/main.rs
-msgid "The coordinates aren’t valid."
-msgstr "Координати неприпустимі."
 
 #: services/weather/src/main.rs
 msgid "The name is missing."

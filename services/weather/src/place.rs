@@ -3,6 +3,8 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
+use byo::Prop;
+use byo_kit::props::number;
 use serde_json::{Value, json};
 
 /// Where something is, in hundredths of a degree, which is about a kilometer. More than that is
@@ -22,6 +24,12 @@ impl At {
             lat: cut(lat),
             lon: cut(lon),
         })
+    }
+
+    /// From `lat` and `lon`
+    pub fn read(props: &[Prop]) -> Option<Self> {
+        let of = |name| number(props, name);
+        Self::new(of("lat")?, of("lon")?)
     }
 
     pub fn degrees(self) -> (f64, f64) {

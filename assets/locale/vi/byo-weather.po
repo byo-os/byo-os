@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "Máy chủ báo lỗi."
 
 #: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Tọa độ không hợp lệ."
+
+#: services/weather/src/main.rs
 msgid "There are no places."
 msgstr "Không có địa điểm nào."
 
@@ -41,10 +45,6 @@ msgstr "Địa điểm không tồn tại."
 #: services/weather/src/main.rs
 msgid "There’s nothing to undo."
 msgstr "Không có gì để hoàn tác."
-
-#: services/weather/src/main.rs
-msgid "The coordinates aren’t valid."
-msgstr "Tọa độ không hợp lệ."
 
 #: services/weather/src/main.rs
 msgid "The name is missing."

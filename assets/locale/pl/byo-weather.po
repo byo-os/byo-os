@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "Serwer zgłosił błąd."
 
 #: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Współrzędne są nieprawidłowe."
+
+#: services/weather/src/main.rs
 msgid "There are no places."
 msgstr "Nie ma żadnych miejsc."
 
@@ -41,10 +45,6 @@ msgstr "Miejsce nie istnieje."
 #: services/weather/src/main.rs
 msgid "There’s nothing to undo."
 msgstr "Nie ma nic do cofnięcia."
-
-#: services/weather/src/main.rs
-msgid "The coordinates aren’t valid."
-msgstr "Współrzędne są nieprawidłowe."
 
 #: services/weather/src/main.rs
 msgid "The name is missing."

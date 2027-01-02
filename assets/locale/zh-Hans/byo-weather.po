@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "服务器报告了错误。"
 
 #: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "坐标无效。"
+
+#: services/weather/src/main.rs
 msgid "There are no places."
 msgstr "没有地点。"
 
@@ -41,10 +45,6 @@ msgstr "该地点不存在。"
 #: services/weather/src/main.rs
 msgid "There’s nothing to undo."
 msgstr "没有可撤销的操作。"
-
-#: services/weather/src/main.rs
-msgid "The coordinates aren’t valid."
-msgstr "坐标无效。"
 
 #: services/weather/src/main.rs
 msgid "The name is missing."

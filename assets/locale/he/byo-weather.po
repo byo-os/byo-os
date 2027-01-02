@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "השרת דיווח על שגיאה."
 
 #: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "הקואורדינטות אינן תקינות."
+
+#: services/weather/src/main.rs
 msgid "There are no places."
 msgstr "אין מקומות."
 
@@ -41,10 +45,6 @@ msgstr "המקום לא קיים."
 #: services/weather/src/main.rs
 msgid "There’s nothing to undo."
 msgstr "אין פעולה לבטל."
-
-#: services/weather/src/main.rs
-msgid "The coordinates aren’t valid."
-msgstr "הקואורדינטות אינן תקינות."
 
 #: services/weather/src/main.rs
 msgid "The name is missing."

@@ -20,7 +20,7 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
     match name {
         "clock" => widgets::run(io, name, clock::Clock),
         "calendar" => widgets::run(io, name, calendar::Calendar),
-        "weather" => widgets::run(io, name, weather::Forecast),
+        "weather" => widgets::run(io, name, weather::Forecast::default()),
         "battery" => widgets::run(io, name, hardware::Batteries),
         "controls" => widgets::run(io, name, controls::Controls::default()),
         "system" => widgets::run(io, name, system::System::default()),

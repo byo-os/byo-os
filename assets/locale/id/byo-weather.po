@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "Server melaporkan kesalahan."
 
 #: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Koordinat tidak valid."
+
+#: services/weather/src/main.rs
 msgid "There are no places."
 msgstr "Tidak ada tempat."
 
@@ -41,10 +45,6 @@ msgstr "Tempat tidak ada."
 #: services/weather/src/main.rs
 msgid "There’s nothing to undo."
 msgstr "Tidak ada yang dapat diurungkan."
-
-#: services/weather/src/main.rs
-msgid "The coordinates aren’t valid."
-msgstr "Koordinat tidak valid."
 
 #: services/weather/src/main.rs
 msgid "The name is missing."

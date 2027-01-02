@@ -29,6 +29,10 @@ msgid "The server reported an error."
 msgstr ""
 
 #: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr ""
+
+#: services/weather/src/main.rs
 msgid "There are no places."
 msgstr ""
 
@@ -38,10 +42,6 @@ msgstr ""
 
 #: services/weather/src/main.rs
 msgid "There’s nothing to undo."
-msgstr ""
-
-#: services/weather/src/main.rs
-msgid "The coordinates aren’t valid."
 msgstr ""
 
 #: services/weather/src/main.rs

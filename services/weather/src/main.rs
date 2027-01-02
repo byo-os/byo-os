@@ -79,6 +79,17 @@ struct Search {
     url: String,
 }
 
+/// What a `weather-viewer` shows
+enum Viewed {
+    /// One that someone has added, by its ID, or the one that is chosen if that is empty
+    Added(String),
+    /// Any other one, such as that of a widget
+    Other(Place),
+}
+
+/// For how long the forecast of a place is kept that nobody has added and nobody asks for any more
+const KEPT: i64 = 2 * 24 * 3600;
+
 struct Weather<W: Web> {
     out: SharedOut,
     web: W,
@@ -94,7 +105,9 @@ struct Weather<W: Web> {
     settings: BTreeMap<&'static str, String>,
     country: String,
     /// Those who show the weather now, and of which place
-    viewers: BTreeMap<String, String>,
+    viewers: BTreeMap<String, Viewed>,
+    /// Places that aren't among `places`, with their time zone, and when somebody has asked for them
+    others: BTreeMap<At, (String, Timestamp)>,
     /// The `lock` objects
     locks: BTreeSet<String>,
     /// The forecast that was asked for, and hasn't come yet
@@ -146,6 +159,7 @@ impl<W: Web> Weather<W> {
             settings: BTreeMap::from(default),
             country: units::country(),
             viewers: BTreeMap::new(),
+            others: BTreeMap::new(),
             locks: BTreeSet::new(),
             waits_for: None,
             searches: BTreeMap::new(),
@@ -252,10 +266,11 @@ impl<W: Web> Weather<W> {
             return Vec::new();
         }
         let mut wanted: Vec<&Place> = Vec::new();
-        for id in self.viewers.values() {
-            let place = match id.as_str() {
-                "" => self.places.chosen(),
-                id => self.places.find(id),
+        for viewed in self.viewers.values() {
+            let place = match viewed {
+                Viewed::Added(id) if id.is_empty() => self.places.chosen(),
+                Viewed::Added(id) => self.places.find(id),
+                Viewed::Other(place) => Some(place),
             };
             if let Some(place) = place.filter(|p| !wanted.contains(p)) {
                 wanted.push(place);
@@ -307,6 +322,15 @@ impl<W: Web> Weather<W> {
         let provider = self.provider();
         let mut used: BTreeSet<_> = self.places.all.iter().map(|p| self.key(p)).collect();
         used.extend(self.waits_for.clone());
+        let viewers = self.viewers.values().filter_map(|v| match v {
+            Viewed::Added(_) => None,
+            Viewed::Other(place) => Some(place.at),
+        });
+        let seen: BTreeSet<_> = viewers.collect();
+        self.others.retain(|at, (_, asked)| {
+            seen.contains(at) || now.duration_since(*asked).as_secs() < KEPT
+        });
+        used.extend(self.others.keys().map(|at| cache::name(provider, *at)));
         for key in &used {
             self.cache.load(key, provider, now);
         }
@@ -320,9 +344,15 @@ impl<W: Web> Weather<W> {
                 let provider = self.provider();
                 // Someone may have chosen another provider in the meantime.
                 if key.starts_with(provider.name()) {
-                    let place = self.places.all.iter().find(|p| self.key(p) == key);
+                    let mut all = self
+                        .places
+                        .all
+                        .iter()
+                        .map(|p| &p.at)
+                        .chain(self.others.keys());
+                    let at = all.find(|at| cache::name(provider, **at) == key);
                     // If it was removed, it still counts that it was asked for.
-                    let least = place.map_or(3 * 3600, |p| provider.least(p.at));
+                    let least = at.map_or(3 * 3600, |at| provider.least(*at));
                     let kept = self.cache.load(&key, provider, now);
                     kept.learn(reply, provider, least, (self.chance)(), now);
                     self.cache.save(&key);
@@ -469,9 +499,34 @@ impl<W: Web> Weather<W> {
         self.told = new;
     }
 
+    /// A place that nobody has added, if it is about one: with `lat`, `lon` and a `label`
+    fn other(&mut self, props: &[Prop], now: Timestamp) -> Result<Option<Place>, String> {
+        if get(props, "lat").is_none() && get(props, "lon").is_none() {
+            return Ok(None);
+        }
+        let at = At::read(props).ok_or(tr!("The coordinates aren’t valid."))?;
+        let zone = match self.others.get(&at) {
+            Some((zone, _)) => zone.clone(),
+            None => {
+                let zones = self.zones.get_or_insert_with(zones::list);
+                zones::find_anywhere(zones, at, now)
+            }
+        };
+        self.others.insert(at, (zone.clone(), now));
+        Ok(Some(Place {
+            id: String::new(),
+            label: plain::line(get(props, "label").unwrap_or_default(), 200),
+            detail: String::new(),
+            at,
+            zone,
+        }))
+    }
+
     /// All about a place, for `?forecast`
-    fn describe(&self, props: &[Prop], now: Timestamp) -> Result<Vec<Prop>, String> {
+    fn describe(&mut self, props: &[Prop], now: Timestamp) -> Result<Vec<Prop>, String> {
+        let other = self.other(props, now)?;
         let place = match get(props, "place").map(local) {
+            _ if other.is_some() => other.as_ref().expect("it is there"),
             None | Some("") => self.places.chosen().ok_or(tr!("There are no places."))?,
             Some(id) => self
                 .places
@@ -562,10 +617,7 @@ impl<W: Web> Weather<W> {
     }
 
     fn add(&mut self, props: &[Prop], now: Timestamp) -> Result<Vec<Prop>, String> {
-        let number = |name| byo_kit::props::number(props, name);
-        let at = number("lat").zip(number("lon"));
-        let at = at.and_then(|(lat, lon)| At::new(lat, lon));
-        let at = at.ok_or(tr!("The coordinates aren’t valid."))?;
+        let at = At::read(props).ok_or(tr!("The coordinates aren’t valid."))?;
         let text = |name| plain::line(get(props, name).unwrap_or_default(), 200);
         let (label, detail) = (text("label"), text("detail"));
         if label.is_empty() {
@@ -720,13 +772,23 @@ impl<W: Web> Weather<W> {
             }
             Command::Upsert { kind, id, props } if kind == "weather-viewer" => {
                 let place = get(&props, "place").map(local).unwrap_or_default();
-                self.viewers.insert(id.to_string(), place.to_owned());
+                // Without coordinates that make sense, there is nothing to see.
+                let viewed = match self.other(&props, now) {
+                    Ok(Some(place)) => Viewed::Other(place),
+                    Ok(None) => Viewed::Added(place.to_owned()),
+                    Err(_) => {
+                        self.viewers.remove(&id.to_string());
+                        return;
+                    }
+                };
+                self.viewers.insert(id.to_string(), viewed);
                 self.hurry(now);
                 self.tell(now);
             }
             Command::Patch { kind, id, props } if kind == "weather-viewer" => {
                 if let Some(place) = get(&props, "place").map(local) {
-                    self.viewers.insert(id.to_string(), place.to_owned());
+                    let viewed = Viewed::Added(place.to_owned());
+                    self.viewers.insert(id.to_string(), viewed);
                     self.hurry(now);
                     self.tell(now);
                 }
