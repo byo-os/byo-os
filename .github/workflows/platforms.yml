@@ -451,10 +451,83 @@ jobs:
       - name: Get the Windows App Runtime
         run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
       - run: bash .github/winui.sh prepare
-      - name: Use the apps
+      - run: powershell -Command "Get-ComputerInfo | Format-List OsName, OsVersion, OsBuildNumber, OsTotalVisibleMemorySize, OsHotFixes; Get-CimInstance Win32_VideoController | Format-List *; Get-AppxPackage *WindowsAppRuntime* | Format-List Name, Version; \$env:ImageVersion" | tee shots/computer.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winui-computer
+          path: shots
+      - name: Try gallery
         if: ${{ !cancelled() }}
-        timeout-minutes: 8
-        run: bash .github/winui.sh apps $SHOWN
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps gallery
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-gallery
+          path: shots
+      - name: Try calculator
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps calculator
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-calculator
+          path: shots
+      - name: Try reminders
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps reminders
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-reminders
+          path: shots
+      - name: Try notes
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps notes
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-notes
+          path: shots
+      - name: Try gallery-buttons
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps gallery/buttons
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-gallery-buttons
+          path: shots
+      - name: Try gallery-fields
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps gallery/fields
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-gallery-fields
+          path: shots
+      - name: Try gallery-lists
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps gallery/lists
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-gallery-lists
+          path: shots
+      - name: Try gallery-dialogs
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bash .github/winui.sh apps gallery/dialogs
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: winui-to-gallery-dialogs
+          path: shots
       - name: Start them in Arabic
         if: ${{ !cancelled() }}
         timeout-minutes: 3
