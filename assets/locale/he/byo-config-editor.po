@@ -1048,6 +1048,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "היכן נמצא הבקר שעל המסך. ״auto״ פירושו מה שהמשחק רוצה."
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "המיקום של הבקר הצף, למשל ”120 400“."
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "גודל הבקר שעל המסך, מ-0.6 עד 1.6."
 
@@ -1072,12 +1076,20 @@ msgid "Use controllers outside of games."
 msgstr "שימוש בבקרים מחוץ למשחקים."
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "מה הסטיק השמאלי עושה מחוץ למשחקים: מזיז את המצביע, או את המיקוד כמו כפתורי הכיוונים. ”auto“ הוא המצביע, חוץ מאשר בטלפונים."
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "עוצמת הרטט של הבקרים, מ-0 עד 1."
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "מהירות הגלילה בסטיק הימני."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "המהירות שבה הסטיק השמאלי מזיז את המצביע."
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

@@ -310,6 +310,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr ""
 
@@ -417,7 +418,7 @@ msgid "Use"
 msgstr ""
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
 msgstr ""
 
 #: apps/preferences/src/controllers.rs
@@ -432,6 +433,18 @@ msgstr ""
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr ""
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
 msgstr ""
 
 #: apps/preferences/src/controllers.rs
@@ -500,6 +513,12 @@ msgstr ""
 
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
+msgstr ""
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
 msgstr ""
 
 #: apps/preferences/src/controllers.rs
@@ -3314,6 +3333,11 @@ msgid "controller buttons a b cross circle"
 msgstr ""
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr ""
 
@@ -3351,7 +3375,7 @@ msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
+msgid "docked split overlay floating"
 msgstr ""
 
 #: apps/preferences/src/pages.rs
@@ -4428,11 +4452,6 @@ msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
-msgstr ""
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
 msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
@@ -5872,6 +5891,14 @@ msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "Scrolling Speed"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
 msgstr ""
 
 #: apps/preferences/src/undo.rs

@@ -73,7 +73,7 @@ static DOMAINS: [Domain; 67] = [
     domain("dictionary", "", "", "order off"),
     domain("disk-usage", "size other-volumes view", "", ""),
     domain("display", "", "", "scale rendering renderer colors pixel-size hdr screens"),
-    domain("controllers", "labels swap-confirm speed changes", "", "show place size opacity rest navigate rumble others"),
+    domain("controllers", "labels swap-confirm left-stick speed pointer-speed changes", "", "show place moved size opacity rest navigate rumble others"),
     domain("dock", "",
         "style position autohide minimize-into-app background previews taskbar-pinned taskbar-group apps", ""),
     domain("editor", "wrap font-family open-in-tabs", "font-size", "recent"),

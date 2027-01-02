@@ -1040,6 +1040,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "Vị trí của tay cầm trên màn hình. “auto” là theo ý của trò chơi."
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "Vị trí của tay cầm nổi, chẳng hạn như “120 400”."
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "Kích cỡ của tay cầm trên màn hình, từ 0.6 đến 1.6."
 
@@ -1064,12 +1068,20 @@ msgid "Use controllers outside of games."
 msgstr "Dùng tay cầm bên ngoài trò chơi."
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "Chức năng của cần trái ngoài trò chơi: di chuyển con trỏ, hoặc di chuyển tiêu điểm như D-pad. “auto” là con trỏ, trừ trên điện thoại."
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "Mức độ rung của tay cầm, từ 0 đến 1."
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "Tốc độ cuộn của cần phải."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "Tốc độ cần trái di chuyển con trỏ."
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

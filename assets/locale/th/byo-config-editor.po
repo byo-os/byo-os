@@ -1040,6 +1040,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "ตำแหน่งของอุปกรณ์ควบคุมบนหน้าจอ หากใช้ “auto” จะเป็นไปตามที่เกมต้องการ"
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "ตำแหน่งของอุปกรณ์ควบคุมแบบลอย เช่น “120 400”"
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "ขนาดของอุปกรณ์ควบคุมบนหน้าจอ ตั้งแต่ 0.6 ถึง 1.6"
 
@@ -1064,12 +1068,20 @@ msgid "Use controllers outside of games."
 msgstr "ใช้อุปกรณ์ควบคุมนอกเกม"
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "สิ่งที่ก้านควบคุมซ้ายทำเมื่ออยู่นอกเกม: ย้ายตัวชี้ หรือย้ายโฟกัสเหมือนปุ่มทิศทาง “auto” คือตัวชี้ ยกเว้นบนโทรศัพท์"
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "ความแรงในการสั่นของอุปกรณ์ควบคุม ตั้งแต่ 0 ถึง 1"
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "ความเร็วในการเลื่อนด้วยก้านควบคุมขวา"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "ความเร็วที่ก้านควบคุมซ้ายย้ายตัวชี้"
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

@@ -193,6 +193,8 @@ pub fn draw(
             && props.class != class
         {
             props.class = class;
+            // Layout only sees it in the next one.
+            redraw.write(RequestRedraw);
         }
     }
     for (seat, id, place) in wanted {
@@ -207,6 +209,7 @@ pub fn draw(
         props.class = Some(ring.class());
         let mut made = commands.spawn(view_parts());
         made.insert((props, BELOW, Pickable::IGNORE, ring));
+        redraw.write(RequestRedraw);
     }
 }
 

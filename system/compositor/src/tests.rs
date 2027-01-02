@@ -6315,6 +6315,49 @@ fn a_controller_goes_past_what_has_arrows_of_its_own() {
 }
 
 #[test]
+fn a_controller_begins_at_the_current_row_of_a_window() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +keyboard pads:cross seat=compositor:seat directional
+         +view a:body class=\"flex-row w-[400px] h-[300px]\" focusable events=\"keydown\" {
+             +view a:side class=\"flex-col w-[100px]\" {
+                 +view a:find width=100 height=40 focusable=controls events=\"click\"
+                 +view a:list class=\"flex-col w-[100px] h-[200px]\" focusable events=\"keydown\" {
+                     +view a:first width=100 height=40
+                     +view a:second width=100 height=40 focus-mark
+                 }
+             }
+             +view a:page class=\"flex-col w-[200px]\" {
+                 +view a:over width=100 height=40 focusable=controls events=\"click\"
+                 +view a:off width=100 height=40 focusable=controls events=\"click\"
+                 +view a:beside width=100 height=40 focusable=controls events=\"click\"
+             }
+         }
+         .focus a:body seat=compositor:seat",
+    );
+    app.update();
+    app.update();
+    output.take_now();
+    send(
+        &mut app,
+        ".keydown pads:cross key=ArrowRight code=ArrowRight",
+    );
+    for _ in 0..3 {
+        app.update();
+    }
+    // The list hears it, and not the window.
+    let out = output.take_now();
+    assert!(out.contains("!keydown 0 a:list"), "{out}");
+    assert!(!out.contains(" a:body key"), "{out}");
+    send(&mut app, "!ack keydown 0 handled=false");
+    app.update();
+    app.update();
+    let seats = app.world().resource::<crate::events::seat::Seats>();
+    assert_eq!(seats.focus_of("compositor:seat"), Some("a:beside"));
+}
+
+#[test]
 fn a_controller_goes_to_what_is_next_to_something() {
     let (mut app, output) = app_with_output();
     send(

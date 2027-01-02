@@ -312,6 +312,7 @@ msgstr[0] "{count} disponibile"
 msgstr[1] "{count} disponibili"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "Levetta sinistra"
 
@@ -419,8 +420,8 @@ msgid "Use"
 msgstr "Utilizzo"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "Spostati tra i controlli con la croce direzionale o la levetta sinistra e scorri con la levetta destra"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "Spostati tra i controlli con la croce direzionale e scorri con la levetta destra"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -435,6 +436,18 @@ msgstr "Conferma con il pulsante che di solito torna indietro"
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "Scambia conferma e indietro"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "Sposta il puntatore"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "Come la croce direzionale"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "Velocità del puntatore"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -503,6 +516,12 @@ msgstr "Divisa"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "Sopra il gioco"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Fluttuante"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3316,6 +3335,11 @@ msgid "controller buttons a b cross circle"
 msgstr "controller pulsanti tasti a b croce x cerchio"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "controller mouse puntatore cursore focus"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "Vibrazione dei controller"
 
@@ -3353,8 +3377,8 @@ msgstr "Posizione del controller su schermo"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "ancorato diviso sovrapposto overlay"
+msgid "docked split overlay floating"
+msgstr "ancorato diviso sovrapposto overlay fluttuante"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4431,11 +4455,6 @@ msgstr "Mano sinistra"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Mano destra"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "Fluttuante"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5877,6 +5896,14 @@ msgid "Scrolling Speed"
 msgstr "Velocità di scorrimento"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "Levetta sinistra"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "Velocità del puntatore"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "Controller in altre app"
 
@@ -6440,6 +6467,13 @@ msgstr "Il testo viene inviato solo quando scegli uno strumento di scrittura"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Può ricevere testo"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "Spostati tra i controlli con la croce direzionale o la levetta sinistra e scorri con la levetta destra"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "ancorato diviso sovrapposto overlay"
 
 #~ msgid "Power"
 #~ msgstr "Alimentazione"

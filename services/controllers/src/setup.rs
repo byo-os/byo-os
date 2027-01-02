@@ -41,9 +41,10 @@ names! {
 }
 
 /// What the domain `controllers` has, and what it is without anyone saying so
-pub const SETTINGS: [(&str, &str); 13] = [
+pub const SETTINGS: [(&str, &str); 15] = [
     ("show", "auto"),
     ("place", "auto"),
+    ("moved", ""),
     ("size", "1"),
     ("opacity", "1"),
     ("labels", "auto"),
@@ -53,6 +54,7 @@ pub const SETTINGS: [(&str, &str); 13] = [
     ("left-stick", "auto"),
     ("rumble", "1"),
     ("speed", "1"),
+    ("pointer-speed", "1"),
     ("others", "auto"),
     ("changes", ""),
 ];
@@ -62,6 +64,8 @@ pub struct Options {
     pub show: Show,
     /// `None` is what a game wants.
     pub place: Option<Place>,
+    /// Where the floating one is
+    pub moved: Option<(f64, f64)>,
     pub size: f64,
     pub opacity: f64,
     /// What is written on buttons. `None` is what the controller that someone has says.
@@ -77,6 +81,8 @@ pub struct Options {
     pub rumble: f32,
     /// How fast sticks scroll
     pub speed: f64,
+    /// How fast the left one moves the pointer
+    pub pointer_speed: f64,
     pub others: Others,
     pub changes: Vec<Changes>,
 }
@@ -86,6 +92,7 @@ impl Default for Options {
         let mut options = Self {
             show: Show::Auto,
             place: None,
+            moved: None,
             size: 1.0,
             opacity: 1.0,
             labels: None,
@@ -95,6 +102,7 @@ impl Default for Options {
             stick: StickUse::Auto,
             rumble: 1.0,
             speed: 1.0,
+            pointer_speed: 1.0,
             others: Others::Auto,
             changes: Vec::new(),
         };
@@ -116,6 +124,13 @@ impl Options {
         match key {
             "show" => self.show = Show::parse(value).unwrap_or(Show::Auto),
             "place" => self.place = Place::parse(value),
+            "moved" => {
+                let all: Vec<f64> = value.split(' ').filter_map(|v| v.parse().ok()).collect();
+                self.moved = match all[..] {
+                    [x, y] if x.is_finite() && y.is_finite() => Some((x, y)),
+                    _ => None,
+                };
+            }
             "size" => self.size = number(0.6, 1.6, 1.0),
             "opacity" => self.opacity = number(0.2, 1.0, 1.0),
             "labels" => self.labels = Lettering::parse(value),
@@ -125,6 +140,7 @@ impl Options {
             "left-stick" => self.stick = StickUse::parse(value).unwrap_or(StickUse::Auto),
             "rumble" => self.rumble = number(0.0, 1.0, 1.0) as f32,
             "speed" => self.speed = number(0.2, 3.0, 1.0),
+            "pointer-speed" => self.pointer_speed = number(0.2, 3.0, 1.0),
             "others" => self.others = Others::parse(value).unwrap_or(Others::Auto),
             "changes" => self.changes = value.lines().filter_map(Changes::parse).collect(),
             _ => {}

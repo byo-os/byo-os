@@ -321,7 +321,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 190] = [
+pub static SETTINGS: [Setting; 191] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -409,11 +409,12 @@ pub static SETTINGS: [Setting; 190] = [
     (SCREEN_KEYS, "screen-function-keys-r", tr_later!("Function keys"), trc_later!("search", "f1 f12 escape on-screen keyboard panel")),
     (controllers::NAME, "pads-navigate-r", tr_later!("Navigate with controllers"), trc_later!("search", "gamepad d-pad stick console")),
     (controllers::NAME, "pads-swap-confirm-r", tr_later!("Swap confirm and back"), trc_later!("search", "controller buttons a b cross circle")),
+    (controllers::NAME, "pads-left-stick-r", tr_later!("Left stick"), trc_later!("search", "controller mouse pointer cursor focus")),
     (controllers::NAME, "pads-rumble-r", tr_later!("Controller vibration"), trc_later!("search", "rumble haptics")),
     (controllers::NAME, "pads-rest-r", tr_later!("Stick dead zone"), trc_later!("search", "controller drift")),
     (controllers::NAME, "pads-labels-r", tr_later!("Controller button labels"), trc_later!("search", "xbox playstation nintendo")),
     (controllers::NAME, "pads-show-r", tr_later!("On-screen controller"), trc_later!("search", "virtual gamepad joystick touch games")),
-    (controllers::NAME, "pads-place-r", tr_later!("On-screen controller position"), trc_later!("search", "docked split overlay")),
+    (controllers::NAME, "pads-place-r", tr_later!("On-screen controller position"), trc_later!("search", "docked split overlay floating")),
     (controllers::NAME, "pads-others-r", tr_later!("Controllers in other apps"), trc_later!("search", "wayland x11 wine keyboard mouse")),
     (INPUT, "source-add-r", tr_later!("Input languages"), trc_later!("search", "for typing input method layout japanese chinese korean")),
     (INPUT, "typing-learn-r", tr_later!("Learn from your choices"), trc_later!("search", "remember what is chosen japanese chinese input")),

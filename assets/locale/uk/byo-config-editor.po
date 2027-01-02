@@ -1048,6 +1048,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "Де розташований екранний контролер. «auto» — там, де хоче гра."
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "Де розташований рухомий контролер, наприклад «120 400»."
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "Розмір екранного контролера, від 0.6 до 1.6."
 
@@ -1072,12 +1076,20 @@ msgid "Use controllers outside of games."
 msgstr "Використовувати контролери поза іграми."
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "Що робить лівий стик поза іграми: переміщує вказівник або фокус, як хрестовина. «auto» — це вказівник, крім телефонів."
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "Сила вібрації контролерів, від 0 до 1."
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "Швидкість прокручування правим стиком."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "Швидкість, з якою лівий стик переміщує вказівник."
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

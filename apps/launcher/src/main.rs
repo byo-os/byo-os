@@ -334,7 +334,7 @@ impl Launcher {
             for (name, props) in Start::settings() {
                 em.upsert("setting", name, &props)?;
             }
-            em.upsert("shortcut", "pad-key", &[val("keys", "GamepadStart")])?;
+            em.upsert("shortcut", "controller", &[val("keys", "GamepadStart")])?;
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });
         formats::observe(&self.out);
@@ -1114,7 +1114,7 @@ impl Launcher {
             ("click", "foot", _) if view == "foot-power" => {
                 self.open_system_menu(view, seat);
             }
-            ("activate", "key" | "pad-key", _) => self.open(!self.is_open, seat),
+            ("activate", "key" | "controller", _) => self.open(!self.is_open, seat),
             ("click", "all", _) if button == "0" => self.open(!self.is_open, seat),
             ("pointerenter" | "pointerleave", "all", _) => {
                 self.is_all_hovered = kind == "pointerenter";

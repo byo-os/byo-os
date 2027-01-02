@@ -299,8 +299,8 @@ impl Navigation {
         all.flatten().min()
     }
 
-    /// What goes on while something is held
-    pub fn wait(&mut self, speed: f64, now: Instant) -> Vec<Do> {
+    /// What goes on while something is held, and how fast it scrolls and the pointer moves
+    pub fn wait(&mut self, (scrolls, moves): (f64, f64), now: Instant) -> Vec<Do> {
         let mut all = Vec::new();
         if let Some((way, at, count)) = &mut self.way
             && *at <= now
@@ -328,7 +328,7 @@ impl Navigation {
             let time = (now - last).as_secs_f64().min(0.1);
             let [x, y] = self.moves.map(f64::from);
             // A bit of it is for small things, and all of it gets across the screen.
-            let far = x.hypot(y).powf(1.4) * MOVES * time;
+            let far = x.hypot(y).powf(1.4) * MOVES * moves * time;
             all.push(Do::Move(x * far, -y * far));
             self.moved_at = Some(now);
         }
@@ -338,7 +338,7 @@ impl Navigation {
             let time = (now - last).as_secs_f64().min(0.1);
             // Slower in the middle, so one can also read while it scrolls.
             let [x, y] = self.scrolls.map(f64::from);
-            let far = x.hypot(y) * SCROLLS * speed * time;
+            let far = x.hypot(y) * SCROLLS * scrolls * time;
             all.push(Do::Scroll(x * far, -y * far));
             self.scrolled_at = Some(now);
         }
@@ -372,8 +372,8 @@ mod tests {
         let down = nav.update(&held(&[Button::DPadDown]), lettering, now);
         assert_eq!(down, [Do::Down(key("ArrowDown"), false)]);
         assert_eq!(nav.next(), Some(now + FIRST));
-        assert!(nav.wait(1.0, now).is_empty());
-        let more = nav.wait(1.0, now + FIRST);
+        assert!(nav.wait((1.0, 1.0), now).is_empty());
+        let more = nav.wait((1.0, 1.0), now + FIRST);
         assert_eq!(more, [Do::Down(key("ArrowDown"), true)]);
         let up = nav.update(&State::default(), lettering, now + FIRST);
         assert_eq!(up, [Do::Up(key("ArrowDown"))]);
@@ -422,7 +422,7 @@ mod tests {
             ..State::default()
         };
         nav.update(&state, around(Lettering::Generic), now);
-        let all = nav.wait(1.0, now + Duration::from_millis(20));
+        let all = nav.wait((1.0, 1.0), now + Duration::from_millis(20));
         assert!(matches!(all[..], [Do::Scroll(x, y)] if x == 0.0 && (y - 32.0).abs() < 0.1));
     }
 
@@ -452,7 +452,7 @@ mod tests {
             ..State::default()
         };
         assert!(nav.update(&moved, has_pointer, now).is_empty());
-        let all = nav.wait(1.0, now + Duration::from_millis(20));
+        let all = nav.wait((1.0, 1.0), now + Duration::from_millis(20));
         assert!(matches!(all[..], [Do::Move(x, _)] if (x - 30.0).abs() < 0.1));
         let all = nav.update(&State::default(), has_pointer, now);
         assert_eq!(all, [Do::Snap]);
@@ -476,7 +476,7 @@ mod tests {
         };
         let all = nav.update(&held(&[Button::West]), types, now);
         assert_eq!(all, [Do::Down(key("GamepadWest"), false)]);
-        let all = nav.wait(1.0, now + FIRST);
+        let all = nav.wait((1.0, 1.0), now + FIRST);
         assert_eq!(all, [Do::Down(key("GamepadWest"), true)]);
         let moved = State {
             left: [1.0, 0.0],
@@ -493,7 +493,7 @@ mod tests {
         let all = nav.update(&held(&[Button::RightTrigger2]), usual, now);
         assert_eq!(all, [Do::Switch(true)]);
         nav.update(&State::default(), usual, now);
-        assert_eq!(nav.wait(1.0, now + CHOOSES), [Do::Switched]);
+        assert_eq!(nav.wait((1.0, 1.0), now + CHOOSES), [Do::Switched]);
         nav.update(&held(&[Button::LeftTrigger2]), usual, now);
         let all = nav.update(&held(&[Button::South]), usual, now);
         assert_eq!(all, [Do::Switched]);

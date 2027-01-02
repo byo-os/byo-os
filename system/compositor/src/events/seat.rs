@@ -992,14 +992,39 @@ impl Run<'_> {
         if !screens.iter().any(fills) {
             return false;
         }
+        self.marked_in(entity).is_none()
+    }
+
+    /// What shows where one is in something, such as the current row of a list
+    fn marked_in(&self, entity: Entity) -> Option<Entity> {
         let mut stack = vec![entity];
         while let Some(next) = stack.pop() {
             if self.view(next).is_some_and(|v| v.focus_mark && !v.hidden) {
-                return false;
+                return Some(next);
             }
-            stack.extend(self.node(next).into_iter().flat_map(|n| &n.children));
+            let children = self.node(next).into_iter().flat_map(|n| &n.children);
+            stack.extend(children.rev());
         }
-        true
+        None
+    }
+
+    /// If a whole window has the focus, the list in it that already has a ring around its current row gets it. Otherwise, the app would
+    /// have to move that row, and one couldn't leave it.
+    fn focus_marked(&mut self, seat: &str) {
+        let Some(whole) = self.focused(seat).filter(|e| self.is_visible(*e)) else {
+            return;
+        };
+        let Some(mark) = self.marked_in(whole) else {
+            return;
+        };
+        let all = self.directed_to(Some(whole));
+        if all.contains(&whole) {
+            return;
+        }
+        let list = { self.path(mark).take_while(|e| *e != whole) }.find(|e| all.contains(e));
+        if let Some(id) = list.and_then(|e| self.id(e)).map(str::to_owned) {
+            self.focus(seat, &id);
+        }
     }
 
     /// Go to what is closest in a direction, or see more of what is there.
@@ -1027,7 +1052,10 @@ impl Run<'_> {
                 return self.go_to(seat, first);
             }
         }
-        let Some((focused, from)) = focused.and_then(|e| Some((e, self.bounds(e)?))) else {
+        let Some((focused, from)) = focused.and_then(|e| {
+            let at = self.marked_in(e).unwrap_or(e);
+            Some((e, self.bounds(at)?))
+        }) else {
             // The first that one sees in it. Panels can wait.
             let is_first = |e: &&Entity| Some(root(**e)) == front && self.is_seen(**e);
             let first = all.iter().find(is_first);
@@ -2023,6 +2051,10 @@ impl Run<'_> {
                 self.finish_accent(seat);
             }
             return;
+        }
+        let is_going = Way::of_key(&key.key).is_some() || key.key == "Enter";
+        if key.is_directional && key.down && is_going {
+            self.focus_marked(seat);
         }
         let Some(target) = self.state(seat).focus.last().map(|f| f.target.clone()) else {
             self.default_action(seat, &key);

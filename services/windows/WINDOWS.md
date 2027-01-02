@@ -360,6 +360,9 @@ and `.close`.
 shows what it will fill. Close to the middle of the top edge, there is a picker with layouts to drop
 it on.
 
+`.switch-next`, `.switch-previous`, `.switch-done` and `.switch-cancel` to `windows:manager` are the window switcher for those without a key to hold, such as
+[controllers](../controllers/CONTROLLERS.md#without-a-game).
+
 `.move` and `.resize` follow the pointer until its button is released, so they are for apps
 that draw their own title bar: send them when it is pressed.
 

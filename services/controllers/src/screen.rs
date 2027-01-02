@@ -9,12 +9,16 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
 use byo_pads::draw::{self, Look};
 use byo_pads::hands::Hands;
-use byo_pads::layout::{Edges, Layout, Place, Space, lay_out};
+use byo_pads::layout::{Edges, Grip, Layout, Panel, Place, Space, float, lay_out};
 use byo_pads::state::State;
 use byo_pads::wants::Wants;
 
 /// Below the keyboard, and above panels and windows
 const ORDER: &str = "894000";
+/// The smallest and the largest one that the settings have
+const SIZES: (f64, f64) = (0.6, 1.6);
+/// All of it
+const FRAME: &str = "on-screen";
 const INSET: &str = "inset";
 const SPACE: &str = "space";
 /// Phones have a line at the lower edge that one swipes from.
@@ -28,6 +32,49 @@ pub struct Wish {
     pub size: f64,
     pub opacity: f64,
     pub look: Look,
+    /// Where someone has moved the floating one
+    pub moved: Option<(f64, f64)>,
+}
+
+/// What someone did to the floating one
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Done {
+    Moved(f64, f64),
+    Resized(f64),
+    Closed,
+}
+
+/// A finger on its bar or corner
+#[derive(Debug, Clone)]
+struct Carry {
+    id: String,
+    grip: Grip,
+    /// Where the finger was, and where the panel and how large
+    from: (f64, f64),
+    start: Panel,
+    at: (f64, f64),
+}
+
+impl Carry {
+    fn by(&self) -> (f64, f64) {
+        (self.at.0 - self.from.0, self.at.1 - self.from.1)
+    }
+
+    /// Where the panel is now, and its size
+    fn now(&self) -> ((f64, f64), f64) {
+        let (x, y) = self.by();
+        let Panel { at, scale } = self.start;
+        match self.grip {
+            Grip::Move => ((at.x + x, at.y + y), scale),
+            Grip::Resize => {
+                let (w, h) = (at.w + x, at.h + y);
+                // The corner stays as close to the finger as the shape of the panel lets it.
+                let factor = (w * at.w + h * at.h) / (at.w * at.w + at.h * at.h);
+                ((at.x, at.y), (scale * factor).clamp(SIZES.0, SIZES.1))
+            }
+            Grip::Close => ((at.x, at.y), scale),
+        }
+    }
 }
 
 #[derive(Default)]
@@ -44,6 +91,7 @@ pub struct OnScreen {
     controls: Parts,
     reserved: Option<Vec<Prop>>,
     inset: Option<Vec<Prop>>,
+    carry: Option<Carry>,
 }
 
 /// Where one can touch something on a screen
@@ -114,11 +162,76 @@ impl OnScreen {
             self.hands.lift_all();
         }
         let old = std::mem::take(&mut self.layout);
-        if let (Some(wish), Some(space)) = (&wish, &space) {
-            self.layout = lay_out(&wish.wants, wish.place, space, wish.size);
-        }
         (self.wish, self.space, self.origin) = (wish, space, origin);
+        self.place();
         old != self.layout || !is_same
+    }
+
+    fn place(&mut self) {
+        let (Some(wish), Some(space)) = (&self.wish, &self.space) else {
+            return;
+        };
+        self.layout = match wish.place {
+            Place::Floating => {
+                let (moved, size) = match &self.carry {
+                    Some(carry) => {
+                        let (at, size) = carry.now();
+                        (Some(at), size)
+                    }
+                    None => (wish.moved, wish.size),
+                };
+                float(&wish.wants, space, size, moved)
+            }
+            place => lay_out(&wish.wants, place, space, wish.size),
+        };
+    }
+
+    /// A finger on the bar of the floating one and so on. `None` if it is about the controls.
+    pub fn carry(&mut self, kind: &str, props: &[Prop]) -> Option<Vec<Done>> {
+        let of = |name| number(props, name).unwrap_or(0.0);
+        let at = (
+            of("client-x") - self.origin.0,
+            of("client-y") - self.origin.1,
+        );
+        let id = get(props, "pointer-id").unwrap_or("1");
+        if kind == "pointerdown" {
+            let start = self.layout.panel?;
+            let grip = start.grip(at)?;
+            self.carry = Some(Carry {
+                id: id.to_owned(),
+                grip,
+                from: at,
+                start,
+                at,
+            });
+            return Some(Vec::new());
+        }
+        let carry = self.carry.as_mut().filter(|c| c.id == id)?;
+        match kind {
+            "pointermove" | "pointerup" => carry.at = at,
+            "pointercancel" | "lostpointercapture" => {}
+            // Others, such as `gotpointercapture`, don't end it.
+            _ => return Some(Vec::new()),
+        }
+        self.place();
+        if kind == "pointermove" {
+            return Some(Vec::new());
+        }
+        let carry = self.carry.take()?;
+        let panel = self.layout.panel?;
+        Some(match carry.grip {
+            Grip::Close if kind == "pointerup" && panel.close().distance(at) <= 8.0 => {
+                vec![Done::Closed]
+            }
+            Grip::Close => Vec::new(),
+            _ if carry.by() == (0.0, 0.0) => Vec::new(),
+            Grip::Move => vec![Done::Moved(panel.at.x, panel.at.y)],
+            // It would be in the middle again, if nobody has moved it.
+            Grip::Resize => vec![
+                Done::Moved(panel.at.x, panel.at.y),
+                Done::Resized(carry.now().1),
+            ],
+        })
     }
 
     /// A finger on it. Whether it is one of ours, and what is pressed now may be different.
@@ -179,7 +292,7 @@ impl OnScreen {
         self.take_space(out);
         let Some(wish) = &self.wish else {
             if std::mem::take(&mut self.has_frame) {
-                out.batch(|em| em.destroy("view", "all"));
+                out.batch(|em| em.destroy("view", FRAME));
                 self.panes.clear();
                 self.controls.clear();
             }
@@ -194,13 +307,13 @@ impl OnScreen {
             val("opacity", format!("{}", wish.opacity)),
         ];
         if !self.has_frame {
-            page.put_with("view", "all", &props, |page| {
+            page.put_with("view", FRAME, &props, |page| {
                 let class = "absolute inset-0 pointer-events-none";
                 page.view("panes", class, |_| ());
                 page.view("controls", class, |_| ());
             });
         } else if wish.opacity != self.opacity {
-            page.patch("view", "all", &props[2..]);
+            page.patch("view", FRAME, &props[2..]);
         }
         (self.has_frame, self.opacity) = (true, wish.opacity);
         let panes = draw::panes(&self.layout);

@@ -1040,6 +1040,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "Letak pengontrol di layar. Dengan “auto”, sesuai keinginan game."
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "Letak pengontrol mengambang, misalnya “120 400”."
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "Ukuran pengontrol di layar, dari 0.6 hingga 1.6."
 
@@ -1064,12 +1068,20 @@ msgid "Use controllers outside of games."
 msgstr "Gunakan pengontrol di luar game."
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "Fungsi stik kiri di luar game: menggerakkan penunjuk, atau fokus seperti D-pad. “auto” adalah penunjuk, kecuali di ponsel."
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "Seberapa kuat pengontrol bergetar, dari 0 hingga 1."
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "Seberapa cepat stik kanan menggulir."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "Seberapa cepat stik kiri menggerakkan penunjuk."
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
