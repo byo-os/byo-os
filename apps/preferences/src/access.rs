@@ -2,7 +2,7 @@
 
 use byo::Prop;
 use byo_access::phobias::ALL as PHOBIAS;
-use byo_kit::out::{SharedOut, options, val};
+use byo_kit::out::{SharedOut, options};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 use byo_kit::{formats, tr, tr_later, tr_now, trc};
@@ -922,6 +922,8 @@ pub fn event(
 
 #[cfg(test)]
 mod tests {
+    use byo_kit::out::val;
+
     use super::*;
     use byo_kit::out::test_out;
 
