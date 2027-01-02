@@ -59,7 +59,7 @@ impl KeyStyle {
         let symbols = ["⌃", "⌥", "⇧", "⌘"].iter().zip(mods);
         let symbols = symbols.filter(|(_, is_there)| *is_there).map(|(s, _)| *s);
         let all: String = symbols.chain([symbol]).collect();
-        match crate::localized::is_mirrored() {
+        match crate::language::is_rtl(&crate::localized::code()) {
             // The signs would be after the letter otherwise.
             true => format!("{LEFT_TO_RIGHT}{all}{LEFT_TO_RIGHT}"),
             false => all,

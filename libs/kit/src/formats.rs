@@ -20,6 +20,7 @@ use crate::dates::first_day_in;
 use crate::language::chosen;
 use crate::localized::numbers::{self, Digits, Numbers};
 use crate::localized::{self, dates};
+use crate::mirror::Writing;
 use crate::out::{SharedOut, val};
 use crate::props::get;
 use crate::{tr, trn};
@@ -335,6 +336,8 @@ pub fn hear(commands: &[Command]) -> bool {
         if let Some(languages) = get(&heard.0, "language") {
             has_changed |= localized::set(&crate::language::wanted(languages));
         }
+        let writing = get(&heard.0, "writing").map_or_default(Writing::named);
+        has_changed |= localized::set_columns(writing);
         heard.1 = new;
     }
     has_changed
@@ -353,6 +356,7 @@ pub fn is_new(commands: &[Command]) -> bool {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Since {
     language: String,
+    is_mirrored: bool,
     formats: Formats,
 }
 
@@ -360,6 +364,7 @@ impl Since {
     pub fn now() -> Self {
         Self {
             language: localized::code(),
+            is_mirrored: localized::is_mirrored(),
             formats: now(),
         }
     }

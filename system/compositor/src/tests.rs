@@ -3117,9 +3117,10 @@ fn an_interface_from_right_to_left() {
             }
             +view two class=\"w-full h-[200px] shrink-0\"
          }
-         +view side class=\"absolute left-[400px] top-0 w-[100px] h-[50px] flex-col vertical-ui:flex-row\" {
+         +view side class=\"absolute left-[400px] top-0 w-[100px] h-[50px] flex-col dir-auto vertical-ui:flex-row\" {
             +view head class=\"w-[10px] h-full\"
             +view rest class=\"w-[20px] h-full\"
+            +view item class=\"absolute start-[30px] top-0 w-[10px] h-[10px] flow-auto\"
          }",
     );
     app.update();
@@ -3135,7 +3136,8 @@ fn an_interface_from_right_to_left() {
     assert_eq!(place(&app, "two"), of(-100.0, 0.0, 200.0, 200.0));
     assert_eq!(place(&app, "first"), of(290.0, 0.0, 10.0, 20.0));
     assert_eq!(place(&app, "second"), of(290.0, 28.0, 10.0, 20.0));
-    // Not turned itself, but what was above is at the right of what was below.
+    // Not turned itself, but it begins at the right, also for what is turned in it.
+    assert_eq!(place(&app, "item"), of(460.0, 0.0, 10.0, 10.0));
     assert_eq!(place(&app, "head"), of(490.0, 0.0, 10.0, 50.0));
     assert_eq!(place(&app, "rest"), of(470.0, 0.0, 20.0, 50.0));
 

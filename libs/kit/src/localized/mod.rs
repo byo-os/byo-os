@@ -28,11 +28,13 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::fmt::Display;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::{Arc, LazyLock, RwLock};
 
 use crate::alphabet::Alphabet;
 use crate::formats;
 use crate::language::{is_rtl, main_part, with_instead};
+use crate::mirror::Writing;
 use message::{Filling, fill};
 use numbers::Numbers;
 use po::Po;
@@ -288,9 +290,28 @@ pub fn alphabet() -> Arc<Alphabet> {
     alphabet
 }
 
-/// Whether the language is written from right to left
+/// Whether windows and so on begin at the right: if the language is written from right to left, or from top to bottom with the first
+/// column at the right
 pub fn is_mirrored() -> bool {
-    is_rtl(&current().code)
+    match COLUMNS.load(Ordering::Relaxed) {
+        0 => is_rtl(&current().code),
+        columns => columns == FROM_RIGHT,
+    }
+}
+
+/// Where the first column is if interfaces go from top to bottom, and 0 if they don't
+static COLUMNS: AtomicU8 = AtomicU8::new(0);
+const FROM_LEFT: u8 = 1;
+const FROM_RIGHT: u8 = 2;
+
+/// Interfaces are written like that from now on. Returns whether it is something else.
+pub(crate) fn set_columns(writing: Writing) -> bool {
+    let new = match writing {
+        Writing::Horizontal => 0,
+        Writing::VerticalLr => FROM_LEFT,
+        Writing::VerticalRl => FROM_RIGHT,
+    };
+    COLUMNS.swap(new, Ordering::Relaxed) != new
 }
 
 /// Use the best of these languages from now on. Returns whether it is another one.

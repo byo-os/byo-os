@@ -88,7 +88,7 @@ fn sided(class: &str, around: Around) -> Cow<'_, str> {
     }
     if let Some(rest) = plain.strip_prefix("translate-start-") {
         // That is how far from the start, so it goes the other way if it is at the right.
-        let sign = if sign.is_empty() == around.is_rtl() {
+        let sign = if sign.is_empty() == around.is_rtl_outside() {
             "-"
         } else {
             ""
@@ -102,7 +102,11 @@ fn sided(class: &str, around: Around) -> Cow<'_, str> {
         if let Some(rest) = plain.strip_prefix(name)
             && (rest.is_empty() || rest.starts_with('-'))
         {
-            let side = if around.is_rtl() { rtl } else { ltr };
+            let is_rtl = match name {
+                "ps" | "pe" => around.is_rtl(),
+                _ => around.is_rtl_outside(),
+            };
+            let side = if is_rtl { rtl } else { ltr };
             return format!("{sign}{side}{rest}").into();
         }
     }
@@ -224,14 +228,6 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
         };
         if !applies {
             return None;
-        }
-        // Columns next to each other, in something that isn't turned itself: a list and what it is called
-        let is_row = matches!(rest, "flex-row" | "flex-row-reverse");
-        if variant == "vertical-ui" && is_row && theme.is_rl && !around.is_turned() {
-            return Some(match rest {
-                "flex-row" => "flex-row-reverse",
-                _ => "flex-row",
-            });
         }
         class = rest;
     }

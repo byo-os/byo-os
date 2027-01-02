@@ -167,7 +167,7 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
     );
     // Everything is turned afterwards, other than with `writing-mode` alone.
     let is_written = !is_turned && props.around.writing().is_vertical();
-    let (start, end) = match props.around.is_rtl() {
+    let (start, end) = match props.around.is_rtl_outside() {
         _ if is_written => (&mut r.top, &mut r.bottom),
         true => (&mut r.right, &mut r.left),
         false => (&mut r.left, &mut r.right),
@@ -178,7 +178,11 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
         }
     }
     if let Some(ByoVal(far)) = props.translate_start {
-        let sign = if props.around.is_rtl() { -1.0 } else { 1.0 };
+        let sign = if props.around.is_rtl_outside() {
+            -1.0
+        } else {
+            1.0
+        };
         let shift = Some(ByoVal(tailwind::negate_val(far, sign)));
         *if is_written {
             &mut r.translate_y
@@ -647,7 +651,7 @@ fn style_node(
         r.tw_transition_duration,
         r.tw_transition_easing,
         r.tw_transition_delay,
-        r.around.is_rtl(),
+        r.around.is_rtl_outside(),
     );
     if let Some(part) = r.around.turned() {
         vertical::turn_transitions(&mut config, part, r.around.is_rl());

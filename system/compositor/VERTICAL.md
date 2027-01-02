@@ -133,8 +133,8 @@ Japanese and Chinese are written from left to right in every interface today, an
 `region vertical=vertical-rl`, `appearance` and `!configure` say `writing=vertical-rl` next to `direction=vertical`, and all of the above applies, with these differences:
 
 - What is turned is also mirrored: the first row is at the right, and a list begins at its right edge and goes on to the left. `pt-4` is at the right, and `border-b` at the left.
-- The structure of a window stays: its buttons, the toolbar and the sidebar are where they always are. Bands in a sidebar begin at the right, and so does what was above a list
-  (`vertical-ui:flex-row` begins at the right by itself).
+- Windows begin at the right as well, as in Arabic: whatever has `dir-auto` is mirrored, so the sidebar and the buttons of the window are at the right, and Back points to the
+  right, where the page before is in a Japanese book. `byo_kit::localized::is_mirrored()` is true. Bands in a sidebar begin at the right, too.
 - Menus open to the left of a click or of a turned button.
 - Short numbers, short words in capital letters and the keys of shortcuts stand upright. Longer words lie on their side.
 - A wheel that is turned down goes on to the left. `.scroll-to` and `scroll-y` still count from where something begins.

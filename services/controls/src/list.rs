@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::byo_write;
 use byo::emitter::Emitter;
-use byo_kit::mirror::{self, Writing};
+use byo_kit::mirror;
 use byo_kit::native::Native;
 use byo_kit::opening;
 
@@ -270,7 +270,7 @@ struct List {
     /// The platform draws what is behind its rows.
     is_native: bool,
     /// The language is written from top to bottom.
-    writing: Writing,
+    is_vertical: bool,
     /// Then items can be in bands that are below each other, each from top to bottom.
     has_bands: bool,
     /// What is around it isn't turned, although lines go from top to bottom elsewhere. So it stays as it is, too.
@@ -306,7 +306,7 @@ pub struct Lists {
     swipes: swipe::Swipes,
     /// Whether the platform draws what is behind items
     has_native: bool,
-    writing: Writing,
+    is_vertical: bool,
 }
 
 /// What the platform calls that
@@ -525,7 +525,7 @@ impl List {
     /// with a few pictures to choose from, so it isn't at the side of something.
     fn wants_bands(&self, size: (f64, f64)) -> bool {
         let is_whole = self.is_grid() && self.props.contains_key("height");
-        self.writing.is_vertical()
+        self.is_vertical
             && !self.is_kept
             && !is_whole
             && self.columns.is_empty()
@@ -576,10 +576,7 @@ impl List {
 
     /// Bands scroll down, and everything else goes to the side if lines go from top to bottom.
     fn flow(&self) -> &'static str {
-        if self.has_bands && self.writing == Writing::VerticalRl {
-            // The first line of a band is at the right.
-            "flow-normal dir-rtl"
-        } else if self.has_bands {
+        if self.has_bands {
             "flow-normal"
         } else {
             "flow-auto"
@@ -1008,13 +1005,13 @@ impl Lists {
             is_late: false,
             letters: letters::Letters::default(),
             is_native: false,
-            writing: Writing::Horizontal,
+            is_vertical: false,
             has_bands: false,
             is_kept: false,
             pressed: None,
             touched: None,
         });
-        list.writing = self.writing;
+        list.is_vertical = self.is_vertical;
         list.kind = kind;
         list.is_native = self.has_native && !list.is_grid();
         list.update(props, space);
@@ -1252,14 +1249,14 @@ impl Lists {
     }
 
     /// The language is written from top to bottom now, or isn't any more.
-    pub fn set_writing(&mut self, out: Out, writing: Writing) -> io::Result<()> {
-        if self.writing == writing {
+    pub fn set_vertical(&mut self, out: Out, is_vertical: bool) -> io::Result<()> {
+        if self.is_vertical == is_vertical {
             return Ok(());
         }
-        self.writing = writing;
+        self.is_vertical = is_vertical;
         let mut all = Vec::new();
         for (id, list) in &mut self.lists {
-            list.writing = writing;
+            list.is_vertical = is_vertical;
             list.has_bands = false;
             all.push(id.clone());
         }
@@ -1305,9 +1302,9 @@ impl Lists {
         let was_folded = list.is_folded();
         // On the screen: it says it along its lines if it is turned.
         if size.is_some() && !list.has_bands {
-            list.is_kept = list.writing.is_vertical() && !is_turned;
+            list.is_kept = list.is_vertical && !is_turned;
         }
-        let is_turned = list.writing.is_vertical() && !list.has_bands && !list.is_kept;
+        let is_turned = list.is_vertical && !list.has_bands && !list.is_kept;
         let on_screen = size.map(|s| if is_turned { (s.1, s.0) } else { s });
         if on_screen.is_some_and(|s| list.wants_bands(s) != list.has_bands) {
             list.has_bands = !list.has_bands;

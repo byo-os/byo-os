@@ -338,6 +338,9 @@ impl Settings {
                     props = chosen.props(&country);
                     props.extend(own.into_iter().flatten());
                     props.push(val("language", languages.join(" ")));
+                    // At which side windows begin, for those who compute places
+                    let writing = self.writing(languages.first().map_or("", |l| l));
+                    props.extend(writing.map(|w| val("writing", w)));
                 }
                 _ => {}
             }
@@ -443,17 +446,7 @@ impl Settings {
         let is_rtl = languages.first().is_some_and(|l| language::is_rtl(l));
         // The last one is still a beta, so people can try it with any language, or go without it.
         let first = languages.first().map_or("", |l| l);
-        let of_language = match language::is_from_right_in_columns(first) {
-            true => "vertical-rl",
-            false => "vertical-lr",
-        };
-        let writing = match self.store.get("region", "vertical").map(|s| s.value) {
-            Some(chosen) if chosen == "always" => Some(of_language),
-            Some(chosen) if chosen == "vertical-rl" => Some("vertical-rl"),
-            Some(chosen) if chosen == "vertical-lr" => Some("vertical-lr"),
-            Some(chosen) if chosen == "never" => None,
-            _ => language::is_vertical(first).then_some(of_language),
-        };
+        let writing = self.writing(first);
         let direction = match (writing.is_some(), is_rtl) {
             (true, _) => Some("vertical"),
             (_, true) => Some("rtl"),
@@ -465,6 +458,21 @@ impl Settings {
         // Otherwise, it is that of the system, which everyone knows.
         let first = languages.into_iter().next().filter(|_| is_chosen);
         props.extend(first.map(|l| val("language", l)));
+    }
+
+    /// Where the next line is if interfaces in this language go from top to bottom, unless they don't
+    fn writing(&self, language: &str) -> Option<&'static str> {
+        let of_language = match language::is_from_right_in_columns(language) {
+            true => "vertical-rl",
+            false => "vertical-lr",
+        };
+        match self.store.get("region", "vertical").map(|s| s.value) {
+            Some(chosen) if chosen == "always" => Some(of_language),
+            Some(chosen) if chosen == "vertical-rl" => Some("vertical-rl"),
+            Some(chosen) if chosen == "vertical-lr" => Some("vertical-lr"),
+            Some(chosen) if chosen == "never" => None,
+            _ => language::is_vertical(language).then_some(of_language),
+        }
     }
 
     /// In another system, everything is as dark as there, and on e-ink it is light, unless someone has chosen something else.
@@ -992,6 +1000,7 @@ mod tests {
         assert!(out.contains("direction=vertical"), "{out}");
         assert!(out.contains("writing=vertical-lr"), "{out}");
         let out = send(".set settings:region vertical=vertical-rl");
+        assert_eq!(out.matches("writing=vertical-rl").count(), 2, "{out}");
         assert!(out.contains("writing=vertical-rl"), "{out}");
         // Nobody gets it because of Japanese alone, but it is in its order if someone wants it.
         let out = send(".set settings:region language=ja vertical=auto");

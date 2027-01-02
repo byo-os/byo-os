@@ -926,8 +926,9 @@ impl StdinHandler {
             match prop.key() {
                 "direction" | "writing" => {
                     let writing = mirror::interface().changed(props);
-                    self.lists.set_writing(&mut self.stdout, writing)?;
-                    self.sources.set_writing(writing);
+                    self.lists
+                        .set_vertical(&mut self.stdout, writing.is_vertical())?;
+                    self.sources.set_vertical(writing.is_vertical());
                     self.alerts.set_vertical(writing.is_vertical());
                     if mirror::set_interface(writing) {
                         self.bars.turned(&mut self.stdout)?;

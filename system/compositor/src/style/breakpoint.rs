@@ -250,6 +250,19 @@ impl Around {
         }
     }
 
+    /// The same for what the view itself is in, as its own place, margins and borders are about that
+    pub fn is_rtl_outside(self) -> bool {
+        match (self.is_turned(), self.is_edge) {
+            (true, true) => Self {
+                flow: Flow::Usual,
+                ..self
+            }
+            .is_rtl(),
+            (false, true) => false,
+            _ => self.is_rtl(),
+        }
+    }
+
     /// Whether something like `md`, `max-md` or `@md` applies. `None` if it isn't about this.
     pub fn applies(self, variant: &str) -> Option<bool> {
         let (name, is_max) = match variant.split_once("max-") {

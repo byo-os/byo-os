@@ -802,6 +802,8 @@ impl Theme {
     fn new(props: &AppearanceProps, density: f32, look: Option<Arc<Look>>) -> Self {
         let is_light = props.color_scheme.as_deref() == Some("light");
         let only = look.as_ref().and_then(|look| look.is_light);
+        // Windows begin at the right then, too.
+        let is_rl = props.writing.as_deref() == Some("vertical-rl");
         Self {
             is_light: only.unwrap_or(is_light),
             accent: props
@@ -829,9 +831,9 @@ impl Theme {
                 _ => None,
             },
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
-            is_rtl: props.direction.as_deref() == Some("rtl"),
+            is_rtl: props.direction.as_deref() == Some("rtl") || is_rl,
             is_vertical: props.direction.as_deref() == Some("vertical"),
-            is_rl: props.writing.as_deref() == Some("vertical-rl"),
+            is_rl,
             language: props.language.as_deref().map(Into::into),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,
