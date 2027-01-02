@@ -63,6 +63,9 @@ pub struct Document {
     pub pieces: Vec<Piece>,
 }
 
+/// Elsewhere, the service isn't there, so nobody would say that there is no engine. See `without` in `platforms`.
+const HAS_WEB_VIEW: bool = cfg!(any(target_os = "linux", target_os = "macos"));
+
 pub enum Stage {
     Page(Document),
     List(Vec<Row>),
@@ -155,7 +158,7 @@ pub struct App {
     asked: HashMap<u64, Asked>,
     seq: u64,
     copied: String,
-    /// Whether pages are shown by the engine of the browser, as long as nothing says that there is none
+    /// Whether pages are shown by the engine of the browser, as long as nothing says that there is none, see [`HAS_WEB_VIEW`]
     pub has_engine: bool,
     /// The page as it is shown there, which one that is, and whether it was scrolled when it was written again
     pub html: String,
@@ -205,7 +208,7 @@ impl App {
             asked: HashMap::new(),
             seq: 0,
             copied: String::new(),
-            has_engine: true,
+            has_engine: HAS_WEB_VIEW,
             html: String::new(),
             html_of: 0,
             goes_back: false,

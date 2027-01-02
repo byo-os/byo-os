@@ -14,6 +14,8 @@ bundle = "apk"
 programs = "threads"
 looks = ["native", "byo"]
 provides = ["own-files", "network"]
+# The engine of the browser only runs on Linux and macOS.
+without = ["webview"]
 
 [lacks]
 web = "Websites are asked with the program curl, which Android doesn’t have."

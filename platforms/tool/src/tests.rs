@@ -40,6 +40,24 @@ fn there_are_no_mistakes() {
     assert!(mistakes.is_empty(), "{}", mistakes.join("\n"));
 }
 
+/// It can't be a thread of another program, nor does the engine run there.
+#[test]
+fn only_linux_and_macos_show_websites() {
+    let all = all();
+    for (platform, is_there) in [
+        ("gtk", true),
+        ("macos", true),
+        ("ios", false),
+        ("android", false),
+        ("web", false),
+        ("win32", false),
+        ("winui", false),
+    ] {
+        let found = process(&session(&all, platform, "help"), "webview").is_some();
+        assert_eq!(found, is_there, "{platform}");
+    }
+}
+
 #[test]
 fn an_app_is_only_where_it_can_work() {
     let all = all();

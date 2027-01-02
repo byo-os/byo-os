@@ -9,8 +9,8 @@ icon = "app.ico"
 programs = "threads"
 looks = ["byo", "native"]
 provides = ["own-files"]
-# The page draws icons. There are no other apps that a service could start.
-without = ["apps", "icons"]
+# The page draws icons. There are no other apps that a service could start, and the engine of the browser only runs on Linux and macOS.
+without = ["apps", "icons", "webview"]
 
 [env]
 CARGO_TARGET_WASM32_WASMER_WASI_RUSTFLAGS = '--cfg getrandom_backend="custom"'

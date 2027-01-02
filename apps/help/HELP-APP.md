@@ -67,7 +67,7 @@ page for it offers to [install it](../../services/COMPONENTS.md).
 anything. All text is escaped, as manual pages come from others. Links are only followed if they are [addresses](#addresses) that Help knows.
 
 Without the engine, which is a download, Help draws the same page with ordinary views. That happens as soon as the `web-view` says `error`, and until Help is
-started again. There, text can't be selected, and only the first 120 pieces are there at first, and more come as one scrolls, as some manual pages have thousands.
+started again. On Windows, iOS, Android and the web, there is no `web-view` at all, so it is always that way. There, text can't be selected, and only the first 120 pieces are there at first, and more come as one scrolls, as some manual pages have thousands.
 
 ## Files
 
