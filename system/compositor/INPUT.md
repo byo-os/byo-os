@@ -473,6 +473,11 @@ Every event with `pointer-type=touch` counts, on any device. Apps do nothing for
 A first `pointerdown` isn't captured, as the finger may still scroll. The field sends `.capture` once it knows better. How it works is in
 [`touch.rs`](../../services/text/src/touch.rs).
 
+### Masks
+
+`format=br.cpf`, `format=currency` or `mask="AAA-0000"` say what can be in a field. It is checked and written in the right way while someone types, and events say if something is
+wrong with it. There are also fields with a list of values (`combo-box`) and with tokens (`token-field`). See [`FIELDS.md`](../../services/text/FIELDS.md).
+
 ### Rich text
 
 ```

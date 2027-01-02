@@ -6,6 +6,10 @@ msgstr ""
 "Language: zh_Hant\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "顯示選項"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "找不到建議的拼字"

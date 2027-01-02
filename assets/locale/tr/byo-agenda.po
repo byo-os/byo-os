@@ -110,8 +110,13 @@ msgid "All"
 msgstr "Tümü"
 
 #: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
 msgid "Location"
 msgstr "Konum"
+
+#: apps/agenda/src/draw.rs
+msgid "Choose on Map"
+msgstr "Haritada Seç"
 
 #: apps/agenda/src/draw.rs
 msgid "All day"

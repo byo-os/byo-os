@@ -110,8 +110,13 @@ msgid "All"
 msgstr "全部"
 
 #: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
 msgid "Location"
 msgstr "位置"
+
+#: apps/agenda/src/draw.rs
+msgid "Choose on Map"
+msgstr "在地图上选取"
 
 #: apps/agenda/src/draw.rs
 msgid "All day"

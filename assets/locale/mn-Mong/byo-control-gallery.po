@@ -117,6 +117,119 @@ msgstr "ᠠᠬᠢᠴᠠ"
 msgid "Nobody knows how long"
 msgstr "ᠬᠡᠳᠦᠢ ᠤᠳᠠᠬᠤ᠎ᠶᠢ ᠬᠡᠨ ᠴᠤ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr ""
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr ""
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr ""
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "ᠢᠯᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr ""
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "ᠲᠣᠭ᠎ᠠ"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "ᠵᠣᠭᠣᠰᠤᠨ ᠲᠡᠮᠳᠡᠭᠲᠦ"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "ᠵᠠᠭᠤᠨ᠎ᠤ ᠬᠤᠪᠢ"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr ""
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP ᠬᠠᠶᠢᠭ"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC ᠬᠠᠶᠢᠭ"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "ᠴᠤᠪᠤᠷᠢᠯ᠎ᠤᠨ ᠨᠣᠮᠧᠷ"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr ""
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr ""
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr ""
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "ᠡᠩ᠎ᠦᠨ"
@@ -263,6 +376,32 @@ msgid "Show…"
 msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ…"
 
 #: apps/gallery/src/draw.rs
+msgid "Map"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/gallery/src/draw.rs
+msgid "Plan"
+msgstr "ᠲᠥᠯᠥᠪᠯᠡᠭᠡ"
+
+#. The map can’t be moved, zoomed or turned.
+#: apps/gallery/src/draw.rs
+msgid "Fixed"
+msgstr ""
+
+#. A look of a map with fewer colors
+#: apps/gallery/src/draw.rs
+msgid "Muted"
+msgstr "ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠭᠰᠠᠨ"
+
+#: apps/gallery/src/draw.rs
+msgid "3D buildings"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "Location"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: apps/gallery/src/draw.rs
 msgid "Lunch"
 msgstr "ᠦᠳᠡ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠯᠠ"
 
@@ -282,6 +421,10 @@ msgstr "ᠳᠠᠷᠤᠭᠤᠯ"
 #: apps/gallery/src/lib.rs
 msgid "Lists"
 msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/gallery/src/lib.rs
+msgid "Maps"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
 
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"

@@ -6,6 +6,10 @@ msgstr ""
 "Language: zh_Hans\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "显示选项"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "未找到拼写建议"

@@ -396,6 +396,7 @@ impl StdinHandler {
     /// There are other widgets now, or people want another look. Draw what isn't as it should be any more.
     pub fn redraw_native(&mut self) -> io::Result<()> {
         self.forms.set_native(&mut self.stdout, &self.native)?;
+        self.smalls.set_native(&mut self.stdout, &self.native)?;
         self.selects.set_native(&mut self.stdout, &self.native)?;
         self.alerts.set_native(&self.native);
         let are_asked = self.redraw_containers()?;

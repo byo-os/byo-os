@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/places/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "В настройках для этого не задан сервер"
+
+#: services/places/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Ничего не отправлено"
+
+#: services/places/src/asking.rs
+msgid "The server sent an invalid response"
+msgstr "Сервер прислал недопустимый ответ"
+
+#: services/places/src/chooser.rs
+#: services/places/src/view.rs
+msgid "Current Location"
+msgstr "Текущее место"
+
+#: services/places/src/chooser.rs
+msgid "Search for a place or address"
+msgstr "Найдите место или адрес"
+
+#: services/places/src/chooser.rs
+msgid "Places"
+msgstr "Места"
+
+#: services/places/src/chooser.rs
+msgid "Click the map to drop a pin"
+msgstr "Нажмите на карту, чтобы поставить булавку"
+
+#: services/places/src/chooser.rs
+msgid "Find Address"
+msgstr "Найти адрес"
+
+#. How far around a place something counts
+#: services/places/src/chooser.rs
+msgctxt "map"
+msgid "Radius"
+msgstr "Радиус"
+
+#: services/places/src/pickers.rs
+msgid "Location"
+msgstr "Место"
+
+#: services/places/src/pickers.rs
+msgid "Choose a location"
+msgstr "Выберите место"
+
+#: services/places/src/pickers.rs
+msgid "Choose"
+msgstr "Выбрать"
+
+#: services/places/src/view.rs
+msgid "Map"
+msgstr "Карта"

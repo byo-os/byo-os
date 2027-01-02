@@ -6,6 +6,10 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "แสดงตัวเลือก"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "ไม่พบคำที่ใกล้เคียง"

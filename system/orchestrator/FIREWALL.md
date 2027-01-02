@@ -343,7 +343,7 @@ in rules of `system.toml` are found at the start, and nothing starts then.
 ## Passwords
 
 What is typed into something with `input-purpose=password` (or `purpose=password` for a
-`text-field`), or something in it, isn't tapped by anyone, whatever the rules say. The compositor
+`text-field` or `combo-box`), or something in it, isn't tapped by anyone, whatever the rules say. The compositor
 doesn't give it to input methods either. Terminals do this while a program asks for a password.
 
 ## What this doesn't do

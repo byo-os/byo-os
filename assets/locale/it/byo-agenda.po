@@ -110,8 +110,13 @@ msgid "All"
 msgstr "Tutti"
 
 #: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
 msgid "Location"
 msgstr "Luogo"
+
+#: apps/agenda/src/draw.rs
+msgid "Choose on Map"
+msgstr "Scegli sulla mappa"
 
 #: apps/agenda/src/draw.rs
 msgid "All day"

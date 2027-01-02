@@ -508,6 +508,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Giảm hoạt ảnh đến mức tối thiểu."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Hiển thị cả bằng hình dạng những gì vốn chỉ được hiển thị bằng màu, như trong đèn trạng thái."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Hiển thị mọi thứ như trên máy tính hoặc trên điện thoại. Với “auto”, tùy theo kích cỡ màn hình."
 
@@ -766,6 +770,10 @@ msgstr "Kiểu của nút Quay lại và Tiến trong thanh công cụ: giống 
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "Vị trí của các nút tăng giảm. Nếu để trống, chủ đề quyết định."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "Thang đo quanh núm xoay: cung tròn hoặc vạch. Nếu để trống, chủ đề sẽ quyết định."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."

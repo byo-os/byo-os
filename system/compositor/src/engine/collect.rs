@@ -850,7 +850,7 @@ fn gradient(gradient: &bevy::ui::Gradient, node: &ComputedNode, scale: f32) -> O
                 repeats: false,
             })
         }
-        // Nothing of ours has one, and not every platform.
+        // Not every platform has one. Dials look different without them, see `has_no_arcs` of the controls.
         bevy::ui::Gradient::Conic(_) => None,
     }
 }

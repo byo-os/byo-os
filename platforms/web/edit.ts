@@ -14,7 +14,7 @@ interface EditHost {
 }
 
 /** Which keys there are on a phone. Other types than `text` and `password` have no selection, and change what is in them. */
-const editModes: Record<string, string> = { number: "decimal", email: "email", url: "url", search: "search", phone: "tel" };
+const editModes: Record<string, string> = { number: "decimal", digits: "numeric", email: "email", url: "url", search: "search", phone: "tel" };
 
 function textEdit(item: Item, host: EditHost): Edit {
     const isMultiline = flag(item.props.multiline);
@@ -23,6 +23,8 @@ function textEdit(item: Item, host: EditHost): Edit {
     el.autocomplete = "off";
     let revision: Prop, isComposing = false, waits: Props | undefined;
     const tell = () => host.tell("input", item.id, { value: el.value, seat: "seat" });
+
+    let atStart: string[] = [];
 
     function update(props: Props) {
         // It isn't changed while an input method is at work.
@@ -35,6 +37,9 @@ function textEdit(item: Item, host: EditHost): Edit {
             const value = String(props.value ?? "");
             if (el.value !== value) el.value = value;
         }
+        atStart = String(props["keys-at-start"] ?? "").split(",");
+        if (flag(props.invalid)) el.setAttribute("aria-invalid", "true");
+        else el.removeAttribute("aria-invalid");
         el.placeholder = String(props.placeholder ?? "");
         el.disabled = flag(props.disabled);
         el.readOnly = flag(props["read-only"]);
@@ -73,7 +78,8 @@ function textEdit(item: Item, host: EditHost): Edit {
         key(e) {
             const isShortcut = e.ctrlKey || e.metaKey;
             // The app decides about these. All others are typing.
-            const isForApp = e.key === "Escape" || (!isMultiline && ["Enter", "ArrowUp", "ArrowDown"].includes(e.key));
+            const isAtStart = el.selectionStart === 0 && el.selectionEnd === 0 && atStart.includes(e.key);
+            const isForApp = isAtStart || e.key === "Escape" || (!isMultiline && ["Enter", "ArrowUp", "ArrowDown"].includes(e.key));
             if (e.key === "Tab" && !isShortcut && !e.altKey) {
                 e.preventDefault();
                 host.move(e.shiftKey);

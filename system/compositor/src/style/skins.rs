@@ -515,6 +515,52 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("stepper-arrow-disabled", "opacity-50"),
     (
+        "dial-knob",
+        "rounded-full rounded-always border bg-raised border-control-line relief-[0.25] shadow-sm",
+    ),
+    ("dial-knob-hover", "border-control-hover-line"),
+    ("dial-knob-pressed", "border-control-hover-line"),
+    ("dial-mark", "rounded-full bg-fg"),
+    ("dial-tick", "rounded-full bg-line-strong"),
+    ("dial-tick-on", "bg-accent"),
+    ("dial-value", "text-fg-muted"),
+    ("spinner-spoke", "rounded-full bg-fg"),
+    ("status-light", "rounded-full rounded-always"),
+    ("status-light-good", "bg-success"),
+    ("status-light-warning", "bg-warning"),
+    ("status-light-bad", "bg-danger"),
+    ("status-light-info", "bg-accent"),
+    ("status-light-off", "border-[1.5px] border-fg-faint"),
+    (
+        "help-button",
+        "rounded-full rounded-always border bg-control border-control-line relief-[0.1] shadow-sm \
+         transition-colors duration-150 inside-fg-normal",
+    ),
+    (
+        "help-button-hover",
+        "bg-control-hover border-control-hover-line",
+    ),
+    (
+        "help-button-pressed",
+        "bg-control-pressed border-control-pressed relief-0 shadow-none",
+    ),
+    (
+        "help-button-disabled",
+        "bg-control border-control relief-0 shadow-none opacity-50",
+    ),
+    ("help-button-label", "font-medium text-fg"),
+    ("help-button-label-disabled", "text-fg/40"),
+    ("link", "text-accent underline"),
+    ("link-visited", "light:text-purple-700 dark:text-purple-400"),
+    ("link-hover", "text-accent-hover"),
+    ("link-pressed", "text-accent-pressed"),
+    ("link-disabled", "text-fg/40 no-underline"),
+    ("link-term", "text-fg underline"),
+    ("link-term-visited", ""),
+    ("link-term-hover", "text-accent"),
+    ("link-term-pressed", "text-accent-pressed"),
+    ("link-term-disabled", "text-fg/40 no-underline"),
+    (
         "progress-track",
         "rounded-full bg-control few-colors:bg-fg/50",
     ),
@@ -632,6 +678,17 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("field-focus", "border-accent"),
     ("field-disabled", "opacity-50"),
+    // On top of these, if what is in it isn't right
+    ("field-wrong", "border-danger ring-1 ring-danger"),
+    (
+        "token",
+        "rounded-full border border-accent/30 bg-accent/15 inside-fg-normal",
+    ),
+    ("token-selected", "bg-accent border-accent"),
+    ("token-wrong", "bg-danger/15 border-danger/40"),
+    ("token-label", "text-fg"),
+    ("token-label-selected", "text-on-accent"),
+    ("token-label-wrong", "text-danger"),
     (
         "field-inline",
         "rounded-check border-2 border-accent bg-raised inside-fg-normal",
@@ -671,6 +728,20 @@ const WIDGETS: &[(&str, &str)] = &[
         "border-accent bg-control-pressed ring-2 ring-accent relief-0 shadow-none",
     ),
     ("font-well-disabled", "opacity-50 relief-0 shadow-none"),
+    (
+        "location-well",
+        "rounded-control border border-control-line bg-control relief-[0.1] shadow-sm \
+         inside-fg-normal",
+    ),
+    (
+        "location-well-hover",
+        "border-control-hover-line bg-control-hover",
+    ),
+    (
+        "location-well-active",
+        "border-accent bg-control-pressed ring-2 ring-accent relief-0 shadow-none",
+    ),
+    ("location-well-disabled", "opacity-50 relief-0 shadow-none"),
     (
         "floating",
         "rounded-menu bg-raised border border-line shadow-lg",

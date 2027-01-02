@@ -72,6 +72,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
 .byo-native-line > input { flex-shrink: 0; margin: 0; }
 .byo-native-line:has(> :disabled) { opacity: .5; }
 .byo-native-line > span:empty { display: none; }
+.byo-native-link { color: light-dark(#0000ee, #9e9eff); text-decoration: underline; cursor: pointer; }
+.byo-native-link[data-visited] { color: light-dark(#551a8b, #d0adf0); }
+.byo-native-link[data-variant=term] { text-decoration-style: dotted; }
+.byo-native-link[aria-disabled] { opacity: .5; cursor: default; }
 /* A switch in browsers without one */
 .byo-native-line > [data-drawn] {
     appearance: none; position: relative; width: 34px; height: 20px; border-radius: 10px; background: #8888; transition: background .15s;

@@ -9,7 +9,8 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::native::{self, Native};
 use byo_kit::objects::{local, owner};
 use byo_kit::out::{SharedOut, flag, val};
-use byo_kit::page::{Page, Part, Parts};
+use byo_kit::page::{Page, Part};
+use byo_kit::panels::{Frame, PANEL, Windows, beside};
 use byo_kit::props::{get, has, number};
 use byo_kit::tr;
 
@@ -17,7 +18,6 @@ use crate::choice::{Choice, Limits, label, put_family};
 use crate::chooser::{Chooser, Known, Told};
 use crate::library::Library;
 use crate::saved::Saved;
-use crate::windows::{PANEL, Windows, beside};
 
 pub const TYPES: [&str; 3] = ["font-well", "font-dialog", "font-view"];
 
@@ -79,48 +79,7 @@ struct Panel {
     height: Option<f64>,
 }
 
-/// An object with parts, of which only those are sent that have changed
-struct Frame {
-    kind: &'static str,
-    id: String,
-    props: Vec<Prop>,
-    parts: Parts,
-}
-
 type Look = (Vec<Prop>, Vec<Part>);
-
-impl Frame {
-    fn new(kind: &'static str, id: String) -> Self {
-        Self {
-            kind,
-            id,
-            props: Vec::new(),
-            parts: Parts::default(),
-        }
-    }
-
-    /// All of it, for those who haven't seen anything of it
-    fn whole(&mut self, (props, parts): Look) -> Vec<u8> {
-        self.parts.clear();
-        // Remember what was sent.
-        self.parts
-            .update_in(self.kind, &self.id, parts.clone(), &mut Page::new(()));
-        let mut page = Page::new(());
-        page.put_with(self.kind, &self.id, &props, |page| {
-            parts.into_iter().for_each(|part| part.draw(page));
-        });
-        self.props = props;
-        page.commands
-    }
-
-    fn update(&mut self, (props, parts): Look, page: &mut Page) {
-        if props != self.props {
-            page.put(self.kind, &self.id, &props);
-            self.props = props;
-        }
-        self.parts.update_in(self.kind, &self.id, parts, page);
-    }
-}
 
 /// An ID that an app has written in a prop of an object. Without a client, it is one of its own.
 fn whole(id: &str, object: &str) -> String {
@@ -468,7 +427,7 @@ impl Pickers {
         }
         let look = this.draw(&self.known, is_active);
         let mut page = Page::new(());
-        this.frame.update(look, &mut page);
+        this.frame.update(look.0, look.1, &mut page);
         this.chooser.reveal(&self.known, &mut page);
         page.send(&self.out);
     }
@@ -488,7 +447,7 @@ impl Pickers {
         let window = parent.or_else(|| self.windows.of(&panel.owner).map(str::to_owned));
         let look = panel.draw(&owner.title(), window.as_deref(), at, &self.known);
         let mut page = Page::new(());
-        panel.frame.update(look, &mut page);
+        panel.frame.update(look.0, look.1, &mut page);
         panel.chooser.reveal(&self.known, &mut page);
         page.send(&self.out);
     }
@@ -909,7 +868,7 @@ impl Pickers {
             Kind::Dialog => Vec::new(),
             _ => {
                 let look = this.draw(&self.known, is_active);
-                this.frame.whole(look)
+                this.frame.whole(look.0, look.1)
             }
         };
         self.out

@@ -22,62 +22,6 @@ msgstr "経路を取得中…"
 msgid "Nothing was sent"
 msgstr "何も送信されませんでした"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}（OpenStreetMap Foundationが運営するサーバー）"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}（ドイツのOpenStreetMap団体FOSSGISが運営するサーバー）。リクエストは記録されます"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "オンラインで検索しますか？"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "経路をオンラインで取得しますか？"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "「{text}」が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "「{text}」と、表示中の地図のおおよその範囲が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "この正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "正確な出発地と目的地が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "{count}か所の正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "同意すると、今後の検索と、「この場所について」で調べる正確な位置もこのサーバーに送信されます。各リクエストには、使用言語、地図の範囲（1度単位）、このアプリの名前、コンピューターのIPアドレスが含まれます。入力中は何も送信されません。"
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "同意すると、今後調べる経路の地点もこのサーバーに送信されます。各リクエストには、移動手段、このアプリの名前、コンピューターのIPアドレスが含まれます。地点の名前は送信されません。"
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "検索"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "経路を調べる"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "お気に入りに追加"
@@ -132,6 +76,10 @@ msgstr "建物"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "ラベル"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "経路を調べる"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -295,10 +243,6 @@ msgid "End Navigation"
 msgstr "ナビを終了"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "コンパス"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "この場所について"
 
@@ -334,66 +278,6 @@ msgstr "サーバーから正しくない応答がありました"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "場所を保存できません"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length}フィート"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} m"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length}マイル"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} km"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes}分"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours}時間"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours}時間{minutes}分"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "地図サーバーに接続できません"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "地図サーバーが混み合っています"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "地図サーバーがこのアプリのアクセスを拒否しました"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "このシステムでは、このアプリで位置情報を利用できません"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "現在地を特定できません"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "このアプリには位置情報の使用が許可されていません"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "現在地の検出にはGeoClueが必要ですが、インストールされていないか、動作していません"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "標準の地図を利用できないため、クラシックの地図を表示しています"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -496,171 +380,6 @@ msgstr "オンラインの経路"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "正確な位置をサーバーに送信します"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "空港"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "飛行場"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "駅"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "バスターミナル"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "フェリー"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "病院"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "博物館"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "城"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "記念碑"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "観光名所"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "展望スポット"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "スタジアム"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "劇場"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "山"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "バス停"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "路面電車の停留所"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "図書館"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "官公庁"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "宗教施設"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "学校"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "警察署"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "消防署"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "薬局"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "医院"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "映画館"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "ギャラリー"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "ホテル"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "レストラン"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "カフェ"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "バー"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "食料品店"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "店舗"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "郵便局"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "銀行"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "ガソリンスタンド"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "駐車場"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "スポーツ"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "プール"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "遊び場"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -935,29 +654,227 @@ msgstr "経路が見つかりません"
 msgid "The route is too long for the server"
 msgstr "経路が長すぎるため、サーバーが対応していません"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "サーバーのアドレスが暗号化に対応していません"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}（OpenStreetMap Foundationが運営するサーバー）"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "サーバーに接続できません"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}（ドイツのOpenStreetMap団体FOSSGISが運営するサーバー）。リクエストは記録されます"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "サーバーはこのアドレスから移動しました"
+#~ msgid "Search online?"
+#~ msgstr "オンラインで検索しますか？"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "サーバーがこのアプリのアクセスを拒否しました"
+#~ msgid "Get directions online?"
+#~ msgstr "経路をオンラインで取得しますか？"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "サーバーが混み合っています。後でもう一度試してください。"
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "「{text}」が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "サーバーがエラーを報告しました（{status}）"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "「{text}」と、表示中の地図のおおよその範囲が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "この正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "正確な出発地と目的地が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "{count}か所の正確な位置が次のサーバーに送信されます：{server}。同意するまで何も送信されません。"
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "同意すると、今後の検索と、「この場所について」で調べる正確な位置もこのサーバーに送信されます。各リクエストには、使用言語、地図の範囲（1度単位）、このアプリの名前、コンピューターのIPアドレスが含まれます。入力中は何も送信されません。"
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "同意すると、今後調べる経路の地点もこのサーバーに送信されます。各リクエストには、移動手段、このアプリの名前、コンピューターのIPアドレスが含まれます。地点の名前は送信されません。"
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "検索"
+
+#~ msgid "Compass"
+#~ msgstr "コンパス"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length}フィート"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} m"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length}マイル"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} km"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes}分"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours}時間"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours}時間{minutes}分"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "地図サーバーに接続できません"
+
+#~ msgid "The map server is busy"
+#~ msgstr "地図サーバーが混み合っています"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "地図サーバーがこのアプリのアクセスを拒否しました"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "このシステムでは、このアプリで位置情報を利用できません"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "現在地を特定できません"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "このアプリには位置情報の使用が許可されていません"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "現在地の検出にはGeoClueが必要ですが、インストールされていないか、動作していません"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "標準の地図を利用できないため、クラシックの地図を表示しています"
+
+#~ msgid "Airport"
+#~ msgstr "空港"
+
+#~ msgid "Airfield"
+#~ msgstr "飛行場"
+
+#~ msgid "Station"
+#~ msgstr "駅"
+
+#~ msgid "Bus station"
+#~ msgstr "バスターミナル"
+
+#~ msgid "Ferry"
+#~ msgstr "フェリー"
+
+#~ msgid "Hospital"
+#~ msgstr "病院"
+
+#~ msgid "Museum"
+#~ msgstr "博物館"
+
+#~ msgid "Castle"
+#~ msgstr "城"
+
+#~ msgid "Monument"
+#~ msgstr "記念碑"
+
+#~ msgid "Attraction"
+#~ msgstr "観光名所"
+
+#~ msgid "Viewpoint"
+#~ msgstr "展望スポット"
+
+#~ msgid "Stadium"
+#~ msgstr "スタジアム"
+
+#~ msgid "Theater"
+#~ msgstr "劇場"
+
+#~ msgid "Mountain"
+#~ msgstr "山"
+
+#~ msgid "Bus stop"
+#~ msgstr "バス停"
+
+#~ msgid "Tram stop"
+#~ msgstr "路面電車の停留所"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "図書館"
+
+#~ msgid "Government building"
+#~ msgstr "官公庁"
+
+#~ msgid "Place of worship"
+#~ msgstr "宗教施設"
+
+#~ msgid "School"
+#~ msgstr "学校"
+
+#~ msgid "Police"
+#~ msgstr "警察署"
+
+#~ msgid "Fire station"
+#~ msgstr "消防署"
+
+#~ msgid "Pharmacy"
+#~ msgstr "薬局"
+
+#~ msgid "Doctor"
+#~ msgstr "医院"
+
+#~ msgid "Movie theater"
+#~ msgstr "映画館"
+
+#~ msgid "Art gallery"
+#~ msgstr "ギャラリー"
+
+#~ msgid "Hotel"
+#~ msgstr "ホテル"
+
+#~ msgid "Restaurant"
+#~ msgstr "レストラン"
+
+#~ msgid "Café"
+#~ msgstr "カフェ"
+
+#~ msgid "Bar"
+#~ msgstr "バー"
+
+#~ msgid "Groceries"
+#~ msgstr "食料品店"
+
+#~ msgid "Shop"
+#~ msgstr "店舗"
+
+#~ msgid "Post office"
+#~ msgstr "郵便局"
+
+#~ msgid "Bank"
+#~ msgstr "銀行"
+
+#~ msgid "Gas station"
+#~ msgstr "ガソリンスタンド"
+
+#~ msgid "Parking"
+#~ msgstr "駐車場"
+
+#~ msgid "Sports"
+#~ msgstr "スポーツ"
+
+#~ msgid "Swimming"
+#~ msgstr "プール"
+
+#~ msgid "Playground"
+#~ msgstr "遊び場"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "サーバーのアドレスが暗号化に対応していません"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "サーバーに接続できません"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "サーバーはこのアドレスから移動しました"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "サーバーがこのアプリのアクセスを拒否しました"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "サーバーが混み合っています。後でもう一度試してください。"
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "サーバーがエラーを報告しました（{status}）"
 
 #~ msgid "Standard"
 #~ msgstr "標準"

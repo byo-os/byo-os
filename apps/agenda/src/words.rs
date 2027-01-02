@@ -1,6 +1,8 @@
 //! Dates, times and rules as people write them.
 
-use byo_kit::tr_later;
+use byo::Prop;
+use byo_kit::props::get;
+use byo_kit::{plain, tr_later};
 use jiff::civil::{Date, DateTime, Time};
 
 const MONTHS: [&str; 12] = [
@@ -172,6 +174,21 @@ pub fn with_end(every: &str, end: &str, near: Date) -> Option<String> {
     let end = end.to_zoned(jiff::tz::TimeZone::system()).ok()?;
     let end = end.with_time_zone(jiff::tz::TimeZone::UTC);
     Some(format!("{every};UNTIL={}", end.strftime("%Y%m%dT%H%M%SZ")))
+}
+
+/// The text for a place that someone has chosen on a map: its name and address, or else the coordinates
+pub fn place(props: &[Prop]) -> String {
+    let of = |name| get(props, name).unwrap_or_default();
+    let parts = [of("name"), of("address")].map(|t| plain::line(t, 300));
+    let parts: Vec<&str> = parts
+        .iter()
+        .map(|p| &**p)
+        .filter(|p| !p.is_empty())
+        .collect();
+    match parts.is_empty() {
+        true => format!("{}, {}", of("latitude"), of("longitude")),
+        false => parts.join(", "),
+    }
 }
 
 #[cfg(test)]

@@ -1669,6 +1669,15 @@ msgstr "הגברת הניגודיות"
 msgid "Reduce motion"
 msgstr "הפחתת תנועה"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "הבחנה ללא צבע"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "לנורות מצב יש צורות שונות."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "ההגדרות לא זמינות כי byo-settings אינו פועל"
@@ -2800,6 +2809,11 @@ msgstr "יותר גבוהה נגישות"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "פחות הנפשות אנימציות נגישות"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "עיוור צבעים עיוורון צבע צורות נורות מצב נגישות"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5697,6 +5711,10 @@ msgstr "ניגודיות"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "תנועה מופחתת"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "הבחנה ללא צבע"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

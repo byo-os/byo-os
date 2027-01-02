@@ -5,8 +5,11 @@
 //! selection and history, even in the same field. See `INPUT.md`.
 
 mod actions;
+mod amount;
+mod choices;
 mod edit;
 mod field;
+mod form;
 mod html;
 mod menu;
 mod native;
@@ -31,12 +34,13 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, Response
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 use byo_kit::device;
-use byo_kit::mirror;
 use byo_kit::native::Native;
 use byo_kit::spelling::Spelling;
 use byo_kit::text_tools::{OBSERVED, TextTools};
+use byo_kit::{formats, mirror};
 
 use crate::actions::Actions;
+use crate::choices::Kind;
 use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, SearchSign, Unsaved, id_prefix};
 use crate::menu::Menu;
@@ -160,6 +164,8 @@ struct Daemon {
     fields: HashMap<String, Field>,
     /// What the `appearance` objects say about search fields. There is one, usually.
     looks: BTreeMap<String, Look>,
+    /// What numbers look like, and where someone is
+    region: (formats::Since, String),
     /// Fields by the start of the IDs of their expansion.
     prefixes: HashMap<String, String>,
     /// Fields from before a crash that nobody has asked for yet.
@@ -245,6 +251,9 @@ impl Handler for Daemon {
         match commands {
             Ok(commands) => {
                 byo_kit::formats::hear(&commands);
+                if let Err(e) = self.follow_region() {
+                    tracing::warn!("can't write: {e}");
+                }
                 for command in commands {
                     if let Err(e) = self.command(command) {
                         tracing::warn!("can't write: {e}");
@@ -264,6 +273,8 @@ impl Handler for Daemon {
 struct Look {
     sign: Option<SearchSign>,
     is_vertical: bool,
+    /// Shapes next to colors, for those who can't see all of them
+    has_shapes: bool,
 }
 
 impl Look {
@@ -275,6 +286,9 @@ impl Look {
         if is_about("direction") {
             self.is_vertical = prop(props, "direction") == Some("vertical");
         }
+        if is_about("differentiate-without-color") {
+            self.has_shapes = flag(props, "differentiate-without-color");
+        }
     }
 }
 
@@ -284,7 +298,33 @@ impl Daemon {
         self.looks.values().next().and_then(|l| l.sign)
     }
 
+    fn has_shapes(&self) -> bool {
+        self.looks.values().next().is_some_and(|l| l.has_shapes)
+    }
+
+    /// Numbers are written in another way now, or someone is in another country.
+    fn follow_region(&mut self) -> io::Result<()> {
+        let country = formats::country();
+        let is_same = self.region.1 == country;
+        if !self.region.0.has_changed() && is_same {
+            return Ok(());
+        }
+        self.region.1 = country;
+        for field in self.fields.values_mut().filter(|f| f.wants_form()) {
+            field.follow_region();
+            Emitter::new(&mut self.out).frame(|em| field.expand(em))?;
+        }
+        Ok(())
+    }
+
     fn use_look(&mut self) -> io::Result<()> {
+        let has_shapes = self.has_shapes();
+        for field in self.fields.values_mut() {
+            if field.has_shapes != has_shapes {
+                field.has_shapes = has_shapes;
+                Emitter::new(&mut self.out).frame(|em| field.update(em))?;
+            }
+        }
         if mirror::set_vertical(self.looks.values().next().is_some_and(|l| l.is_vertical)) {
             for field in self.fields.values_mut() {
                 Emitter::new(&mut self.out).frame(|em| field.turn(em))?;
@@ -307,6 +347,7 @@ impl Daemon {
             client,
             fields: HashMap::new(),
             looks: BTreeMap::new(),
+            region: (formats::Since::now(), formats::country()),
             prefixes: HashMap::new(),
             saved: HashMap::new(),
             hits: HashMap::new(),
@@ -466,6 +507,9 @@ impl Daemon {
                 }
                 if kind.as_str() == "activate-action" {
                     let handled = self.choose_action(&id, &props)?.into();
+                    return self.acknowledge(&kind, seq, handled);
+                }
+                if let Some(handled) = self.part_event(&kind, &id, &props)? {
                     return self.acknowledge(&kind, seq, handled);
                 }
                 if kind == EventKind::Fire && self.timer_event(&id)? {
@@ -648,6 +692,7 @@ impl Daemon {
                 };
                 self.prefixes.remove(&id_prefix(&id));
                 self.stop_tools(&id)?;
+                self.forget_list(&id, &field)?;
                 Emitter::new(&mut self.out).frame(|em| em.destroy("state", &field.state_id()))
             }
             _ => Ok(()),
@@ -715,6 +760,7 @@ impl Daemon {
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
         self.prefixes.insert(id_prefix(id), id.to_owned());
         let sign = self.search_sign();
+        let has_shapes = self.has_shapes();
         let field =
             self.fields
                 .entry(id.to_owned())
@@ -724,6 +770,7 @@ impl Daemon {
                 });
         field.spelling = self.spelling.clone();
         field.search = sign;
+        field.has_shapes = has_shapes;
         if self.platform.has(native::PART) && field.native.is_none() {
             field.native = Some(Default::default());
         }
@@ -731,6 +778,7 @@ impl Daemon {
         field.set_props(props);
         field.set_keys(self.keys);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))?;
+        self.suggest_again(id)?;
         self.show_touch(id)?;
         self.save(id)
     }
@@ -769,6 +817,9 @@ impl Daemon {
         for name in ["enter", "capitals", "spelling"] {
             answer.extend(field.said(name).map(|v| Prop::val(name, v)));
         }
+        if field.form.is_some() && field.said("spelling").is_none() {
+            answer.push(Prop::val("spelling", "off"));
+        }
         // What the app calls it, which has made `typing-hints` for it
         answer.push(Prop::val("for", id.unwrap_or_default()));
         em.frame(|em| em.response("text-context", seq, &answer))
@@ -804,10 +855,14 @@ impl Daemon {
                 field.person(seat).is_over = flag(props, "over");
             }
             EventKind::Blur => {
+                field.settle(seat);
                 field.blur(seat);
+                self.close_list(id)?;
+                self.leave_tokens(id);
                 commit = true;
             }
             EventKind::TextInput => {
+                field.replace_picked();
                 let text = prop(props, "text").unwrap_or_default();
                 let around = |name| number(props, name).unwrap_or(0);
                 let (before, after) = (around("delete-before"), around("delete-after"));
@@ -852,6 +907,14 @@ impl Daemon {
                 }
                 handled = result == Handled::Yes;
                 commit = !handled && prop(props, "key") == Some("Enter");
+                if commit {
+                    let field = self.fields.get_mut(id).expect("it was looked up");
+                    let typed = field.editor.text().to_owned();
+                    field.settle(seat);
+                    if field.editor.text() != typed {
+                        self.update(id, seat, false)?;
+                    }
+                }
             }
             EventKind::PointerDown => {
                 field.pressed.remove(seat);
@@ -942,6 +1005,11 @@ impl Daemon {
         if handled {
             self.update(id, seat, kind == &EventKind::Blur)?;
         }
+        let is_typed = matches!(kind, EventKind::TextInput | EventKind::KeyDown) && !commit;
+        let now = self.fields.get(id).map(|f| f.editor.snapshot());
+        if is_typed && now.is_some_and(|n| n != old) {
+            self.suggest(id, seat)?;
+        }
         self.report(id, seat, old, commit)?;
         Ok(handled.into())
     }
@@ -1019,13 +1087,34 @@ impl Daemon {
         };
         let old = field.editor.snapshot();
         let mut commit = false;
+        let mut caret = None;
+        let mut is_handled = Handled::Yes;
         match kind {
             EventKind::Focus => field.focus(seat),
             EventKind::Blur => {
+                field.settle(seat);
                 field.blur(seat);
+                self.close_list(id)?;
+                self.leave_tokens(id);
                 commit = true;
             }
-            EventKind::Input => field.typed(prop(props, "value").unwrap_or_default()),
+            EventKind::Input => {
+                field.replace_picked();
+                caret = field.typed(prop(props, "value").unwrap_or_default());
+            }
+            EventKind::KeyDown if field.has_form() => {
+                let handled = self.choice_key(id, seat, props)?;
+                let field = self.fields.get_mut(id).expect("it was looked up");
+                let handled = handled.unwrap_or(Handled::No);
+                commit = handled == Handled::No && prop(props, "key") == Some("Enter");
+                if handled == Handled::No && !commit {
+                    return Ok(handled);
+                }
+                if commit {
+                    field.settle(seat);
+                }
+                is_handled = handled;
+            }
             EventKind::KeyDown => {
                 // The app may do something else with it.
                 let is_enter = prop(props, "key") == Some("Enter") && !field.editor.is_multiline;
@@ -1040,10 +1129,25 @@ impl Daemon {
             }
             _ => return Ok(Handled::No),
         }
-        Emitter::new(&mut self.out).frame(|em| field.update(em))?;
+        let Some(field) = self.fields.get_mut(id) else {
+            return Ok(Handled::No);
+        };
+        field.take_tokens(seat, false);
+        Emitter::new(&mut self.out).frame(|em| {
+            field.update(em)?;
+            let Some(caret) = caret.map(|c: usize| c.to_string()) else {
+                return Ok(());
+            };
+            let part = field.focus_part();
+            let to = [Prop::val("from", caret.as_str()), Prop::val("to", caret)];
+            em.message("select", &part, &to)
+        })?;
         self.save(id)?;
+        if kind == &EventKind::Input {
+            self.suggest(id, seat)?;
+        }
         self.report(id, seat, old, commit)?;
-        Ok(Handled::Yes)
+        Ok(is_handled)
     }
 
     /// A verb that someone has sent for a field, or for the part that has the focus.
@@ -1088,6 +1192,9 @@ impl Daemon {
         let is_vertical = mirror::Writing::of(props).is_vertical();
         let along = is_vertical.then(|| mirror::event(props));
         let props = along.as_deref().unwrap_or(props);
+        if let Some(handled) = self.choice_key(id, seat, props)? {
+            return Ok(handled);
+        }
         let field = self.fields.get_mut(id).expect("it was looked up");
         let is_multiline = field.editor.is_multiline;
         if field.has_vim() {
@@ -1590,6 +1697,7 @@ impl Daemon {
         let Some(field) = self.fields.get_mut(id) else {
             return Ok(());
         };
+        field.take_tokens(seat, false);
         Emitter::new(&mut self.out).frame(|em| {
             field.update(em)?;
             match field.in_sight(seat).filter(|_| !has_left) {
@@ -1675,26 +1783,42 @@ impl Daemon {
         let input = (text != old && field.wants(&EventKind::Input)).then_some("input");
         let is_here = field.has(seat);
         let change = commit && text != field.committed && field.wants(&EventKind::Change);
+        let said = match field.has_form() {
+            true => field.said_for(field.editor.text()),
+            false => text.clone(),
+        };
         if input.is_some() {
-            field.expect_echo(&text);
+            field.expect_echo(&said);
         }
         if commit {
             field.committed.clone_from(&text);
         }
+        let mut more = Vec::new();
+        if field.has_form() {
+            let shown = field.editor.text();
+            match &field.form {
+                Some(form) => more = form.details(shown),
+                None if said != shown => more.push(Prop::val("text", shown)),
+                None => {}
+            }
+        }
+        more.extend(field.problem().map(|p| Prop::val("problem", p)));
         for kind in input.into_iter().chain(change.then_some("change")) {
             let next = self.sequences.entry(kind).or_default();
             let seq = *next;
             *next += 1;
-            let mut parts = text.split('\0');
+            let mut parts = said.split('\0');
             let value = parts.next().unwrap_or_default();
             let mut props = vec![Prop::val("value", value), Prop::val("seat", seat)];
             for (name, value) in ["spans", "paragraphs"].into_iter().zip(parts) {
                 props.push(Prop::val(name, value));
             }
+            props.extend(more.iter().cloned());
             // It has lost the focus already otherwise.
             props.extend((kind == "change" && is_here).then(|| Prop::flag("entered")));
             Emitter::new(&mut self.out).frame(|em| em.event(kind, seq, id, &props))?;
         }
+        self.report_tokens(id, seat)?;
         self.save(id)
     }
 
@@ -1791,14 +1915,15 @@ pub fn run(mut io: Io, args: Vec<String>) -> i32 {
     Emitter::new(&mut daemon.out)
         .frame(|em| {
             byo_write!(em,
-                #claim text-field
+                #claim text-field,combo-box,token-field
                 +setting spelling domain=text key=spelling default=auto
                 +setting learned domain=text key=learned default=""
                 #observe appearance,screen,clipboard,key-bindings,writing-tools,dictionary,speech,dictation,native-widgets,region
-                #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
-            for name in verb::NAMES {
-                em.handle(&format!("text-field?{name}"))?;
+            for kind in Kind::ALL {
+                for name in ["focus", "blur", "text", "compose"].iter().chain(&verb::NAMES) {
+                    em.handle(&format!("{kind}?{name}"))?;
+                }
             }
             Ok(())
         })

@@ -1665,6 +1665,15 @@ msgstr "कंट्रास्ट बढ़ाएँ"
 msgid "Reduce motion"
 msgstr "हलचल कम करें"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "बिना रंग के अंतर करें"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "स्टेटस लाइट की आकृतियाँ अलग-अलग होती हैं।"
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "सेटिंग्ज़ उपलब्ध नहीं हैं, क्योंकि byo-settings नहीं चल रहा है"
@@ -2793,6 +2802,11 @@ msgstr "ज़्यादा हाई ऐक्सेसिबिलिटी 
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "कम ऐनिमेशन ऐक्सेसिबिलिटी motion"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "वर्णांध वर्णांधता रंग आकृतियाँ स्टेटस लाइट ऐक्सेसिबिलिटी"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5684,6 +5698,10 @@ msgstr "कंट्रास्ट"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "कम हलचल"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "बिना रंग के अंतर करें"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

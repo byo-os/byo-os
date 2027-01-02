@@ -54,6 +54,19 @@ msgstr "區段索引"
 msgid "Reorder {name}"
 msgstr "重新排列{name}"
 
+#: services/controls/src/small.rs
+msgid "In progress"
+msgstr "進行中"
+
+#: services/controls/src/small.rs
+msgid "Information"
+msgstr "資訊"
+
+#. What a gray light stands for, such as that of a server that isn’t used
+#: services/controls/src/small.rs
+msgid "Inactive"
+msgstr "非使用中"
+
 #: services/controls/src/tabs/drawing.rs
 msgid "Search tabs"
 msgstr "搜尋分頁"

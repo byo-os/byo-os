@@ -1661,6 +1661,15 @@ msgstr "增强对比度"
 msgid "Reduce motion"
 msgstr "减弱动态效果"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "不使用颜色区分"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "状态指示灯有不同的形状。"
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "设置不可用，因为 byo-settings 未运行"
@@ -2786,6 +2795,11 @@ msgstr "更高 辅助功能"
 msgctxt "search"
 msgid "less animations accessibility"
 msgstr "减少 动画 动效 辅助功能"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "色盲 色弱 颜色 形状 状态 指示灯 辅助功能"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5671,6 +5685,10 @@ msgstr "对比度"
 #: apps/preferences/src/undo.rs
 msgid "Reduced Motion"
 msgstr "减弱动态效果"
+
+#: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "不使用颜色区分"
 
 #: apps/preferences/src/undo.rs
 msgid "Pointer Size"

@@ -6,6 +6,10 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "Hiển thị lựa chọn"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "Không tìm thấy gợi ý"
