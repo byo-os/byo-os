@@ -108,6 +108,7 @@ fn main() {
             clips_corners: false,
             emerge: 1.0,
             is_emerge_flat: false,
+            curl: None,
             backdrop: None,
             shadow: None,
             outer: (Vec4::ZERO, 0.0),

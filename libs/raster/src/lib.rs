@@ -7,6 +7,7 @@
 mod behind;
 mod change;
 mod color;
+mod curl;
 mod effect;
 mod group;
 mod ink;
@@ -27,6 +28,7 @@ mod tidy;
 
 pub use change::{Change, changes};
 pub use color::{decode, encode, from_srgb, over, to_srgb};
+pub use curl::Curl;
 pub use effect::{Edges, MOST_LINES, Relief, Splash};
 pub use group::{Backdrop, DropShadow, Glass, Group, Mirroring, Opaque};
 pub use ink::{Ink, Inks};

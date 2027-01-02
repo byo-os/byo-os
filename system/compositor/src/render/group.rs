@@ -125,6 +125,10 @@ pub struct Effects {
     pub emerge: f32,
     /// It isn't bent on the way, and keeps its width.
     pub emerge_flat: bool,
+    /// How far the page that it is has been turned, up to 1. Its halves are the two sides of it.
+    pub curl: Option<f32>,
+    /// The page was on the left side.
+    pub curl_from_left: bool,
     /// Everything in it is cut off where its round corners are.
     pub clip_corners: bool,
     /// The shadow of what is drawn, whatever shape it has.
@@ -150,6 +154,9 @@ pub struct Pane {
 
 /// How much further down than up the shadow of a pane goes, as a part of how far it goes. As in the shader
 const PANE_SHADOW_BELOW: f32 = 0.25;
+
+/// How far a page that is turned reaches beyond where it lies, as a part of the width of both sides
+const CURL_AROUND: f32 = 0.15;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DropShadow {
@@ -210,6 +217,8 @@ impl Default for Effects {
             glass: None,
             emerge: 1.0,
             emerge_flat: false,
+            curl: None,
+            curl_from_left: false,
             clip_corners: false,
             drop_shadow: None,
             is_matte: false,
@@ -250,7 +259,11 @@ impl Effects {
 
     /// Whether it has to be drawn on its own even if what is behind doesn't matter.
     fn is_one(&self) -> bool {
-        self.opacity < 1.0 || self.emerge < 1.0 || self.clip_corners || self.drop_shadow.is_some()
+        self.opacity < 1.0
+            || self.emerge < 1.0
+            || self.curl.is_some()
+            || self.clip_corners
+            || self.drop_shadow.is_some()
     }
 
     /// What has to be known of what is behind, at this scale
@@ -291,6 +304,11 @@ impl Effects {
 
     /// What is drawn for something, with its shadow and outline.
     fn drawn_rect(&self, of: Rect, scale: f32) -> Rect {
+        // A page that is lifted casts a shadow around it.
+        let of = match self.curl {
+            Some(curl) if curl > 0.0 && curl < 1.0 => of.inflate(of.width() * CURL_AROUND),
+            _ => of,
+        };
         let around = self.glass.map_or(0.0, |g| g.shadow * scale);
         let of = match around > 0.0 && !of.is_empty() {
             true => of.inflate(around * (1.0 + PANE_SHADOW_BELOW)),
@@ -473,6 +491,10 @@ impl GroupMaterial {
             clips_corners: p.clip_corners > 0.0,
             emerge: p.emerge,
             is_emerge_flat: p.emerge_flat > 0.0,
+            curl: (p.curl >= 0.0).then_some(byo_raster::Curl {
+                amount: p.curl,
+                is_from_left: p.curl_side < 0.0,
+            }),
             backdrop,
             shadow: self.shadow.as_ref().map(|image| byo_raster::DropShadow {
                 image: id(image),
@@ -550,6 +572,9 @@ struct GroupParams {
     /// Something is drawn in it. Otherwise, its texture has nothing in it.
     has_content: f32,
     cross: f32,
+    /// How far a page has been turned, or below 0 if it isn't one, and 1 or -1 for where it comes from
+    curl: f32,
+    curl_side: f32,
     /// How strong the light of glass is, that of its lines, and how far its shadow goes. The last one
     /// isn't used.
     glass: Vec4,
@@ -1364,6 +1389,8 @@ pub fn arrange_groups(
             emerge_flat: f32::from(u8::from(effects.emerge_flat)),
             has_content: f32::from(u8::from(has_content)),
             cross: effects.cross,
+            curl: effects.curl.map_or(-1.0, |c| c.clamp(0.0, 1.0)),
+            curl_side: if effects.curl_from_left { -1.0 } else { 1.0 },
             invert: f32::from(u8::from(effects.backdrop_invert)),
             glass: effects.glass.map_or(Vec4::ZERO, |g| {
                 Vec4::new(g.strength, g.lines, g.shadow * scale, 0.0)

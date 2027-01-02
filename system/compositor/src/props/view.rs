@@ -110,6 +110,10 @@ pub struct ViewFields {
     pub emerge: Option<f32>,
     // Whether it isn't bent on the way
     pub emerge_flat: Option<bool>,
+    // How far the page that it is has been turned, up to 1. Its halves are the two sides of it.
+    pub curl: Option<f32>,
+    // Where the page comes from: `right` or `left`
+    pub curl_from: Option<String>,
     // Whether its round corners cut off what is in it, too
     pub clip_corners: Option<bool>,
     // Whether what is in it belongs to the frame (`chrome`) or is what one looks at (`content`)

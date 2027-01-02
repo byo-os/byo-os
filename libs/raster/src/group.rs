@@ -3,6 +3,7 @@
 
 use glam::{Affine2, Mat2, Mat3, Vec2, Vec3, Vec3Swizzles, Vec4, Vec4Swizzles, vec2};
 
+use crate::curl::{Curl, Side};
 use crate::paint::Surfaces;
 use crate::pixmap::Pixmap;
 use crate::shape::{RoundBox, bilinear, multiplied, nearest, smoothstep};
@@ -31,6 +32,8 @@ pub struct Group {
     /// How much of it has come out of a slot, and whether it isn't bent on the way
     pub emerge: f32,
     pub is_emerge_flat: bool,
+    /// It is a page that is turned.
+    pub curl: Option<Curl>,
     pub backdrop: Option<Backdrop>,
     pub shadow: Option<DropShadow>,
     /// The color of lines around and in it, and how wide they are
@@ -160,6 +163,7 @@ impl Group {
         self.backdrop.is_none()
             && self.shadow.is_none()
             && self.emerge >= 1.0
+            && self.curl.is_none()
             && self.outer.0.w <= 0.0
             && self.inner.0.w <= 0.0
     }
@@ -269,6 +273,29 @@ impl Drawn<'_> {
             true => crate::color::decode(nearest(image, at)),
             false => bilinear(image, in_blurred(at, size, image)),
         }
+    }
+
+    /// A page that is turned
+    fn curled(&self, curl: &Curl, p: Vec2) -> Vec4 {
+        let half = self.group.node.size() * 0.5;
+        let back = self.group.to_node.inverse();
+        let at = self.group.to_node.transform_point2(p);
+        let seen = curl.at(at, half, self.scale);
+        let color = |side: &Side| match side.covered > 0.0 {
+            true => {
+                let color = self.content(back.transform_point2(side.place)) * side.covered;
+                (color.truncate() * seen.light).extend(color.w)
+            }
+            false => Vec4::ZERO,
+        };
+        let top = color(&seen.back);
+        if top.w >= 1.0 {
+            return top;
+        }
+        let below = color(&seen.front);
+        let alpha = below.w + seen.shadow * (1.0 - below.w);
+        let below = (below.truncate() * (1.0 - seen.shadow)).extend(alpha);
+        top + below * (1.0 - top.w)
     }
 
     /// The least and the most alpha at a distance
@@ -505,7 +532,9 @@ impl Drawn<'_> {
             return Vec4::ZERO;
         }
         let mut color;
-        if group.emerge < 1.0 {
+        if let Some(curl) = &group.curl {
+            color = self.curled(curl, p);
+        } else if group.emerge < 1.0 {
             let Some((place, lean)) = group.emerging(p) else {
                 return Vec4::ZERO;
             };

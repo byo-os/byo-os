@@ -173,12 +173,14 @@
      }
 --- a/src/glyph.rs
 +++ b/src/glyph.rs
-@@ -21,6 +21,10 @@
+@@ -21,6 +21,12 @@
      pub section_index: u32,
      /// The index of the glyph's line.
      pub line_index: u32,
 +    /// BYO/OS: which one of the font it is, for those who draw it themselves
 +    pub glyph: u16,
++    /// BYO/OS: it lies on its side, as its line is vertical
++    pub is_turned: bool,
 +    /// BYO/OS: the index in `TextLayoutInfo::fonts`
 +    pub font_index: u32,
  }
@@ -1238,19 +1240,20 @@
 +}
 --- a/src/lib.rs
 +++ b/src/lib.rs
-@@ -40,6 +40,11 @@
+@@ -40,6 +40,12 @@
  mod font_atlas_set;
  mod font_loader;
  mod glyph;
 +pub mod hard;
 +mod pcf;
 +mod stand_ins;
++mod sharp;
 +pub mod subpixels;
 +pub mod tuned;
  mod inline_box;
  mod parley_context;
  mod pipeline;
-@@ -47,6 +52,7 @@
+@@ -47,6 +53,7 @@
  mod text;
  mod text_access;
  mod text_edit;
@@ -1258,7 +1261,11 @@
  
  pub use bounds::*;
  pub use cursor::*;
-@@ -64,6 +70,7 @@
+@@ -61,9 +68,11 @@
+ pub use parley_context::*;
+ pub use pipeline::*;
+ pub use scroll::*;
++pub use sharp::sharp_glyphs;
  pub use text::*;
  pub use text_access::*;
  pub use text_edit::*;
@@ -2102,11 +2109,12 @@
                                      } else {
                                          glyph_pos
                                      }
-@@ -437,22 +665,42 @@
+@@ -437,22 +665,43 @@
                                  atlas_info,
                                  section_index,
                                  line_index: line_index as u32,
 +                                glyph: glyph_id,
++                                is_turned,
 +                                font_index,
                              });
                          }
@@ -2153,7 +2161,7 @@
                          });
                      }
                      PositionedLayoutItem::InlineBox(inline_box) => {
-@@ -470,12 +718,37 @@
+@@ -470,12 +719,37 @@
              }
          }
  
@@ -2192,7 +2200,7 @@
  /// Render information for a corresponding text block.
  ///
  /// Contains scaled glyphs and their size. Generated via [`TextPipeline::update_text_layout_info`] when an entity has
-@@ -487,6 +760,9 @@
+@@ -487,6 +761,9 @@
      pub scale_factor: f32,
      /// Scaled and positioned glyphs in screenspace
      pub glyphs: Vec<PositionedGlyph>,
@@ -2202,7 +2210,7 @@
      /// Geometry of each text run used to render text decorations like background colors, strikethrough, and underline.
      /// A run in `bevy_text` is a contiguous sequence of glyphs on a line that share the same text attributes like font,
      /// font size, and line height. A text entity that extends over multiple lines will have multiple corresponding runs.
-@@ -511,6 +787,7 @@
+@@ -511,6 +788,7 @@
      pub fn clear(&mut self) {
          self.scale_factor = 1.;
          self.glyphs.clear();
@@ -2210,7 +2218,7 @@
          self.inline_boxes.clear();
          self.run_geometry.clear();
          self.size = Vec2::ZERO;
-@@ -525,6 +802,7 @@
+@@ -525,6 +803,7 @@
          Self {
              scale_factor: 1.,
              glyphs: Default::default(),
@@ -2218,7 +2226,7 @@
              run_geometry: Default::default(),
              size: Vec2::ZERO,
              cursor: None,
-@@ -552,33 +830,47 @@
+@@ -552,33 +831,47 @@
      pub underline_y: f32,
      /// Underline stroke thickness.
      pub underline_thickness: f32,
@@ -2276,7 +2284,7 @@
      }
  }
  
-@@ -612,6 +904,39 @@
+@@ -612,6 +905,39 @@
      }
  }
  
@@ -2316,6 +2324,81 @@
  fn layout_with_bounds(layout: &mut Layout<TextBrush>, bounds: TextBounds, justify: Justify) {
      layout.break_all_lines(bounds.width);
      layout.align(justify.into(), AlignmentOptions::default());
+--- a/src/sharp.rs
++++ b/src/sharp.rs
+@@ -0,0 +1,72 @@
++//! BYO/OS: the letters of a text that is shown larger than it was laid out, in the size that they are seen in. Where they are
++//! stays as it is, so lines are the same.
++
++use core::hash::BuildHasher;
++
++use bevy_asset::Assets;
++use bevy_image::Image;
++use bevy_math::Vec2;
++use bevy_platform::hash::FixedHasher;
++use swash::FontRef;
++
++use crate::{
++    add_glyph_to_atlas, get_glyph_atlas_info, FontAtlasKey, FontAtlasSet, FontHinting,
++    FontSmoothing, GlyphCacheKey, PositionedGlyph, ScaleCx, TextLayoutInfo,
++};
++
++/// All letters with pictures that are so many times as large. Their places are, too, so whoever draws them has to make all of it
++/// smaller by as much. Without smooth edges, letters are made of whole pixels, and should stay so.
++pub fn sharp_glyphs(
++    info: &TextLayoutInfo,
++    times: f32,
++    atlases: &mut FontAtlasSet,
++    textures: &mut Assets<Image>,
++    scale_cx: &mut ScaleCx,
++) -> Vec<PositionedGlyph> {
++    let mut all = Vec::with_capacity(info.glyphs.len());
++    for (index, font) in info.fonts.iter().enumerate() {
++        let data = &font.font;
++        let Some(font_ref) = FontRef::from_index(data.data.as_ref(), data.index as usize) else {
++            continue;
++        };
++        let size = font.size * times;
++        let key = FontAtlasKey {
++            id: data.data.id() as u32,
++            index: data.index,
++            font_size_bits: size.to_bits(),
++            variations_hash: FixedHasher.hash_one(&font.coords[..]),
++            hinting: FontHinting::Disabled,
++            font_smoothing: FontSmoothing::AntiAliased,
++        };
++        let atlases = atlases.entry(key).or_default();
++        let mut scaler = (scale_cx.0)
++            .builder_with_id(font_ref, [data.data.id(), data.index.into()])
++            .size(size)
++            .hint(false)
++            .normalized_coords(font.coords.iter())
++            .build();
++        for glyph in info.glyphs.iter().filter(|g| g.font_index as usize == index) {
++            let cache_key = GlyphCacheKey {
++                glyph_id: glyph.glyph,
++                is_turned: glyph.is_turned,
++            };
++            let atlas_info = get_glyph_atlas_info(atlases, cache_key).or_else(|| {
++                let (id, is_turned) = (glyph.glyph, glyph.is_turned);
++                let smoothing = FontSmoothing::AntiAliased;
++                add_glyph_to_atlas(atlases, textures, &mut scaler, smoothing, id, is_turned).ok()
++            });
++            let Some(atlas_info) = atlas_info else {
++                continue;
++            };
++            // Where it begins, on the line that letters stand on
++            let old = &glyph.atlas_info;
++            let start: Vec2 = glyph.position - old.rect.size() / 2.0 - old.offset;
++            all.push(PositionedGlyph {
++                position: start * times + atlas_info.offset + atlas_info.rect.size() / 2.0,
++                atlas_info,
++                ..glyph.clone()
++            });
++        }
++    }
++    all
++}
 --- a/src/stand_ins.rs
 +++ b/src/stand_ins.rs
 @@ -0,0 +1,392 @@

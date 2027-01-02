@@ -666,6 +666,7 @@ impl TextPipeline {
                                 section_index,
                                 line_index: line_index as u32,
                                 glyph: glyph_id,
+                                is_turned,
                                 font_index,
                             });
                         }

@@ -40,6 +40,9 @@ struct GroupParams {
     has_content: f32,
     // How wide the arms are if it is a cross, as a part of all of it
     cross: f32,
+    // How far a page has been turned, or below 0 if it isn't one, and 1 or -1 for where it comes from
+    curl: f32,
+    curl_side: f32,
     // How strong its light and its lines are, and how far its shadow goes
     glass: vec4<f32>,
     glass_tint: vec4<f32>,
@@ -258,6 +261,61 @@ fn emerging(window: vec2<f32>) -> vec3<f32> {
     return vec3<f32>(window + back * moved / select(size, 1.0, abs(size) < 0.000001), lean);
 }
 
+// How much of a page is at a place of it, whose spine is at 0, and how far it is to it.
+fn in_page(at: vec2<f32>, scale: f32) -> vec2<f32> {
+    let half = params.half_size;
+    let out = vec2<f32>(max(-at.x, at.x - half.x), abs(at.y) - half.y);
+    let distance = min(max(out.x, out.y), 0.0) + length(max(out, vec2<f32>(0.0)));
+    return vec2<f32>(clamp(0.5 - distance / scale, 0.0, 1.0), max(distance, 0.0));
+}
+
+// What is on one of the two sides of a page, as if it lay flat. `at` is a place on the page.
+fn on_page(at: vec2<f32>, side: f32) -> vec4<f32> {
+    let half = params.half_size;
+    let inside = clamp(at, vec2<f32>(0.5, 0.5 - half.y), half - 0.5);
+    let node = vec2<f32>(inside.x * side * params.curl_side, inside.y);
+    let to_node = mat2x2<f32>(params.to_node.xy, params.to_node.zw);
+    let size = determinant(to_node);
+    let back = mat2x2<f32>(to_node[1].y, -to_node[0].y, -to_node[1].x, to_node[0].x);
+    return content_at(back * (node - params.to_node_offset) / select(size, 1.0, abs(size) < 0.000001));
+}
+
+// A page that is turned: it lies flat up to a line, is bent around a cylinder there, and lies upside down after that. The
+// line goes from the corner to the spine, and is a bit at an angle in the beginning. The same as in `libs/raster/src/curl.rs`.
+fn curled(window: vec2<f32>) -> vec4<f32> {
+    let to_node = mat2x2<f32>(params.to_node.xy, params.to_node.zw);
+    let scale = max(length(to_node[0]), 0.0001);
+    let half = params.half_size;
+    var at = to_node * window + params.to_node_offset;
+    at.x *= params.curl_side;
+    let left = 1.0 - params.curl;
+    let angle = min(0.35, half.x / max(2.0 * half.y, 1.0)) * left * left;
+    let along = vec2<f32>(cos(angle), sin(angle));
+    let fold = left * dot(half, along);
+    let radius = max(0.18 * half.x * (1.0 - params.curl * params.curl * params.curl), 0.001);
+    let beyond = dot(at, along) - fold;
+    let bent = asin(clamp(beyond / radius, 0.0, 1.0));
+    let light = 1.0 - 0.34 * pow(clamp(beyond / radius, 0.0, 1.0), 2.0);
+
+    // What is on top: the other side, where it has been turned already
+    let turned = radius * 3.14159265 - select(radius * bent, beyond, beyond <= 0.0);
+    let place = at + along * (turned - beyond);
+    let back = in_page(place, scale);
+    let edge = clamp((radius - beyond) / scale + 0.5, 0.0, 1.0);
+    var color = on_page(place, -1.0) * back.x * edge;
+    color = vec4<f32>(color.rgb * light, color.a);
+
+    // Below that, the side that is still there, and the shadow
+    let flat_place = at + along * (select(radius * bent, beyond, beyond <= 0.0) - beyond);
+    let front = in_page(flat_place, scale);
+    var below = on_page(flat_place, 1.0) * front.x * edge;
+    below = vec4<f32>(below.rgb * light, below.a);
+    let away = length(vec2<f32>(back.y, max(beyond - radius, 0.0))) / (1.4 * radius);
+    let shadow = 0.38 * pow(max(1.0 - away, 0.0), 2.0);
+    below = vec4<f32>(below.rgb * (1.0 - shadow), below.a + shadow * (1.0 - below.a));
+    return color + below * (1.0 - color.a);
+}
+
 // What a shadow does to what is behind.
 fn shadow_at(window: vec2<f32>) -> f32 {
     let uv = (window - params.shadow.xy) / params.shadow.zw;
@@ -293,7 +351,9 @@ fn drawn(in: VertexOutput) -> vec4<f32> {
         return vec4<f32>(0.0);
     }
     var color: vec4<f32>;
-    if params.emerge < 1.0 {
+    if params.curl >= 0.0 {
+        color = curled(window);
+    } else if params.emerge < 1.0 {
         let origin = emerging(window);
         if origin.z < 0.0 {
             return vec4<f32>(0.0);
