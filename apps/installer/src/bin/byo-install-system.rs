@@ -195,6 +195,8 @@ fn read_plan() -> Result<Plan, String> {
 fn install() -> Result<(), String> {
     let flavor = flavor::find()?;
     let plan = read_plan()?;
+    // `pkexec` doesn't pass on in which language the window is.
+    byo_kit::localized::set(&byo_kit::language::wanted(&plan.language));
     let mut here = Here::new().map_err(|e| format!("{LOG} can’t be written: {e}"))?;
     let mut say = |say: Say| match say {
         Say::Step(name) => println!("==> {name}"),

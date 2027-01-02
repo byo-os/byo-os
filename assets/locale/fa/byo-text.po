@@ -14,6 +14,10 @@ msgstr "پیشنهادی یافت نشد"
 msgid "Learn Spelling"
 msgstr "یادگیری املا"
 
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "بیشتر"
+
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"

@@ -85,6 +85,11 @@ impl Photo {
         }
     }
 
+    /// It is the other one, `by` away from there.
+    pub(crate) fn is_like(&self, old: &Self, by: IVec2) -> bool {
+        Arc::ptr_eq(&self.shown, &old.shown) && self.rect == old.rect.shifted(by)
+    }
+
     pub fn rect(&self) -> IRect {
         self.rect
     }
@@ -280,6 +285,7 @@ mod tests {
         let areas = [Area {
             rect: whole.rect(),
             dither: Dither::Noise,
+            by: IVec2::ZERO,
             photo: Some(photo),
         }];
         let mut before = Pixmap::new(whole.size());

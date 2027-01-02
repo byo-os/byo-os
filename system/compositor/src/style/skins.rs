@@ -93,7 +93,10 @@ const WIDGETS: &[(&str, &str)] = &[
          -translate-y-px",
     ),
     // As high as the knob, with the space around it
-    ("slider-track", "h-1 my-1.5 rounded-full bg-control"),
+    (
+        "slider-track",
+        "h-1 my-1.5 rounded-full bg-control few-colors:bg-fg/50",
+    ),
     ("slider-fill", "rounded-full bg-accent"),
     ("slider-fill-hover", "bg-accent-hover"),
     // With `from`, and what is before the knob and after it, for themes with a gap next to it
@@ -249,7 +252,10 @@ const WIDGETS: &[(&str, &str)] = &[
         "rounded-xl bg-raised border border-line shadow-lg inside-fg-normal",
     ),
     // What a notification offers
-    ("card-button", "rounded bg-control inside-fg-normal"),
+    (
+        "card-button",
+        "rounded bg-control inside-fg-normal few-colors:ring-1 few-colors:ring-line-strong",
+    ),
     ("card-button-label", "text-fg"),
     // Control Center: what one presses there, what is on, and what is on top of it while it is pressed, round buttons, boxes
     // around sliders, those around rows in the window of a desktop, and the lines between these
@@ -434,7 +440,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("radio-sign", "w-1.5 h-1.5 rounded-full bg-on-accent"),
     (
         "segmented",
-        "p-[2px] rounded-control bg-control inside-fg-normal",
+        "p-[2px] rounded-control bg-control inside-fg-normal few-colors:ring-1 few-colors:ring-line-strong",
     ),
     (
         "segmented-item",
@@ -457,7 +463,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("segmented-label-selected", "text-fg"),
     (
         "tab-bar",
-        "p-[2px] rounded-control bg-control inside-fg-normal",
+        "p-[2px] rounded-control bg-control inside-fg-normal few-colors:ring-1 few-colors:ring-line-strong",
     ),
     (
         "tab",
@@ -508,7 +514,10 @@ const WIDGETS: &[(&str, &str)] = &[
         "bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]",
     ),
     ("stepper-arrow-disabled", "opacity-50"),
-    ("progress-track", "rounded-full bg-control"),
+    (
+        "progress-track",
+        "rounded-full bg-control few-colors:bg-fg/50",
+    ),
     ("progress-fill", "rounded-full bg-accent"),
     ("progress-fill-error", "bg-danger"),
     ("progress-rest", "hidden"),
@@ -532,7 +541,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ("document-tab-bar-side", "border-r border-line"),
     ("document-tab", "rounded-lg"),
     ("document-tab-hover", "bg-hover"),
-    ("document-tab-selected", "bg-control"),
+    (
+        "document-tab-selected",
+        "bg-control few-colors:ring-1 few-colors:ring-line-strong",
+    ),
     ("document-tab-button", "rounded-lg"),
     ("document-tab-button-hover", "bg-hover"),
     ("document-tab-sign", "rounded-md"),
@@ -579,6 +591,12 @@ const WIDGETS: &[(&str, &str)] = &[
         "p-menu rounded-menu bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
          backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
          dark:film-40 ripple shadow-xl",
+    ),
+    // What fingers move the caret and the ends of a selection with, and what shows the text below them
+    ("text-grip", "bg-accent shadow-sm"),
+    (
+        "text-loupe",
+        "rounded-2xl bg-surface border border-line shadow-lg",
     ),
     ("menu-plain", "backdrop-blur-[0px] bubble-0 ripple-0"),
     ("menu-item", "rounded-concentric-item"),
@@ -842,7 +860,11 @@ const WINDOWS: &[(&str, &str)] = &[
         "snap-picker",
         "rounded-card bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised bubble shadow-xl",
     ),
-    ("snap-tile", "rounded-check bg-control"),
+    // With few colors, they are as white or black as what they are on.
+    (
+        "snap-tile",
+        "rounded-check bg-control few-colors:border few-colors:border-line-strong",
+    ),
     ("snap-tile-other", "bg-accent/25"),
     ("snap-tile-chosen", "bg-accent scale-105"),
     (
@@ -859,7 +881,10 @@ const WINDOWS: &[(&str, &str)] = &[
         "bg-raised border-accent ring-2 ring-accent/50",
     ),
     ("shelf-glow", "bg-radial from-accent/30 to-transparent"),
-    ("shelf-slot", "rounded-lg bg-fg/5"),
+    (
+        "shelf-slot",
+        "rounded-lg bg-fg/5 few-colors:ring-1 few-colors:ring-line-strong",
+    ),
     ("window-frame", "border-4 border-control edge-raised"),
     ("window-button", "bg-control edge-raised"),
     ("window-button-pressed", "edge-pressed"),
@@ -932,7 +957,14 @@ mod tests {
     use crate::props::view::ViewFields;
     use crate::style::tailwind::{apply_classes, apply_text_classes};
 
-    const VARIANTS: [&str; 5] = ["light", "dark", "multicolor", "contrast-more", "rtl"];
+    const VARIANTS: [&str; 6] = [
+        "light",
+        "dark",
+        "multicolor",
+        "contrast-more",
+        "few-colors",
+        "rtl",
+    ];
 
     /// Whether a view or a text looks different with a class
     fn does_something(class: &str) -> bool {

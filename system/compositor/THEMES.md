@@ -47,6 +47,10 @@ whatever `appearance` says.
 | `effects=flat` | No `bubble`, `relief`, `mirror`, `ripple` and `backdrop-blur`, and no shadows that are blurred |
 | `font-size` | that of `text-sm`, which controls have. Other sizes that have a name go with it |
 
+Colors that begin with `few-colors-` or `no-grays-`, such as `few-colors-surface`, are what these are on [screens with few
+colors](SOFTWARE.md#few-colors), with a gray and without. A palette with any of the first kind has all its colors there as they are, and else `surface`, `control`, `fg`
+and so on are black and white.
+
 The `theme` objects say the result, so whoever draws by itself has it as well.
 
 ## Edges

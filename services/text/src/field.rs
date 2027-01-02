@@ -19,6 +19,7 @@ use byo_kit::spelling::Spelling;
 use crate::edit::{Editor, SpanKind};
 use crate::native::Shown;
 use crate::rich::{BOLD, Block, CODE, ITALIC, Look, STRIKE, UNDERLINE};
+use crate::touch::Touch;
 use crate::verb::{Habit, Keys, Side};
 use crate::vim::Vim;
 use crate::{flag, prop};
@@ -159,6 +160,10 @@ pub struct Field {
     echoes: VecDeque<String>,
     /// Seats in the order they came, which decides on colors.
     seats: Vec<String>,
+    /// What fingers do with it
+    pub touch: Option<Touch>,
+    /// The focus has only come now, so what someone taps isn't about the caret that was there before.
+    pub is_entered: bool,
     /// What is shown
     paragraphs: Vec<Paragraph>,
     next: u64,
@@ -214,6 +219,8 @@ impl Field {
             saved: Vec::new(),
             echoes: VecDeque::new(),
             seats: Vec::new(),
+            touch: None,
+            is_entered: false,
             paragraphs: Vec::new(),
             next: 0,
             has_status: false,
@@ -411,7 +418,7 @@ impl Field {
     }
 
     /// Lines go on to the right, instead of wrapping.
-    fn is_unwrapped(&self) -> bool {
+    pub fn is_unwrapped(&self) -> bool {
         self.editor.is_multiline && prop(&self.props, "wrap") == Some("off")
     }
 
@@ -444,7 +451,7 @@ impl Field {
 
     /// The pointer or a message has moved the caret of a seat.
     /// Whether the caret of someone is at the character before it
-    fn is_upstream(&self, seat: &str, at: usize) -> bool {
+    pub fn is_upstream(&self, seat: &str, at: usize) -> bool {
         self.people
             .get(seat)
             .is_some_and(|p| p.upstream == Some(at))
@@ -778,10 +785,48 @@ impl Field {
         all
     }
 
+    /// What the `text` of a paragraph is like
+    fn text_props(&self, paragraph: &Paragraph, lang: &str) -> Vec<Prop> {
+        let shape = match self.editor.is_multiline {
+            true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
+            // Arabic and Hebrew begin at the right, whatever the language of everything else is.
+            true => "break-words inline-full text-auto",
+            false => "whitespace-nowrap shrink-0",
+        };
+        let more = prop(&self.props, "text-class").unwrap_or_default();
+        let class = format!("{shape} {TEXT} {more} {}", paragraph.class);
+        let mut props = vec![
+            Prop::val("content", paragraph.content.as_str()),
+            Prop::val("class", class),
+        ];
+        // Code stays in the font for that.
+        let is_code = paragraph.class.contains("font-mono");
+        let family = prop(&self.props, "font-family").filter(|_| !is_code);
+        let family = family.unwrap_or_default();
+        let more = [
+            ("font-family", family),
+            ("lang", lang),
+            ("marks", paragraph.marks.as_str()),
+            ("spans", paragraph.spans.as_str()),
+        ];
+        let more = more.into_iter().filter(|(_, v)| !v.is_empty());
+        props.extend(more.map(|(k, v)| Prop::val(k, v)));
+        // Screen readers say it as the name of the field, not as what someone has written.
+        if paragraph.class == PLACEHOLDER {
+            props.push(Prop::val("aria-hidden", "true"));
+        }
+        props
+    }
+
+    /// The same for a copy of it
+    pub fn copy_of(&self, id: &str) -> Option<Vec<Prop>> {
+        let mut all = self.paragraphs.iter();
+        let paragraph = all.find(|p| self.text_id(p.number) == id)?;
+        Some(self.text_props(paragraph, &self.lang()))
+    }
+
     /// Show the paragraphs, those that are new, or have changed. With `is_new`, that is all of them.
     fn lines<W: Write>(&mut self, em: &mut Emitter<W>, is_new: bool) -> io::Result<()> {
-        // Parts don't know what is around them, which can tell the language.
-        let lang = self.lang();
         let mut wanted = self.wanted();
         let old = std::mem::take(&mut self.paragraphs);
         // What is the same at the start and at the end stays what it is.
@@ -818,12 +863,8 @@ impl Field {
                 em.destroy(kind, &outer(paragraph.number))?;
             }
         }
-        let shape = match self.editor.is_multiline {
-            true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
-            // Arabic and Hebrew begin at the right, whatever the language of everything else is.
-            true => "break-words inline-full text-auto",
-            false => "whitespace-nowrap shrink-0",
-        };
+        // Parts don't know what is around them, which can tell the language.
+        let lang = self.lang();
         for (i, paragraph) in wanted.iter().enumerate() {
             let id = self.text_id(paragraph.number);
             let known = by_number.get(&paragraph.number).copied();
@@ -837,28 +878,7 @@ impl Field {
                 }
                 continue;
             }
-            let more = prop(&self.props, "text-class").unwrap_or_default();
-            let class = format!("{shape} {TEXT} {more} {}", paragraph.class);
-            let mut props = vec![
-                Prop::val("content", paragraph.content.as_str()),
-                Prop::val("class", class),
-            ];
-            // Code stays in the font for that.
-            let is_code = paragraph.class.contains("font-mono");
-            let family = prop(&self.props, "font-family").filter(|_| !is_code);
-            let family = family.unwrap_or_default().to_owned();
-            let more = [
-                ("font-family", &family),
-                ("lang", &lang),
-                ("marks", &paragraph.marks),
-                ("spans", &paragraph.spans),
-            ];
-            let more = more.into_iter().filter(|(_, v)| !v.is_empty());
-            props.extend(more.map(|(k, v)| Prop::val(k, v.as_str())));
-            // Screen readers say it as the name of the field, not as what someone has written.
-            if paragraph.class == PLACEHOLDER {
-                props.push(Prop::val("aria-hidden", "true"));
-            }
+            let props = self.text_props(paragraph, &lang);
             if !is_rich {
                 em.upsert("text", &id, &props)?;
                 continue;
@@ -1108,8 +1128,9 @@ impl Field {
                 self.autofocus().filter(|_| !is_native),
                 (enabled && is_native).then(|| Prop::val("events", self.native_events())),
                 (enabled && !is_native).then(|| {
-                    let events = "focus,blur,keydown,textinput,composition,pointerdown,\
-                                  pointermove,pointerup,lostpointercapture,dblclick,dragover";
+                    let events = "focus,blur,keydown,textinput,composition,\
+                                  pointerdown verbose,pointermove verbose,pointerup verbose,\
+                                  pointercancel verbose,lostpointercapture verbose,dblclick,dragover";
                     let click = if self.waits_for_click() { ",click" } else { "" };
                     Prop::val("events", format!("{events}{click}"))
                 }),

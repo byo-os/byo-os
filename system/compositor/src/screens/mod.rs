@@ -11,6 +11,7 @@
 //! What is on a screen can be turned inside of it, see [`turn`].
 
 mod edge;
+mod follow;
 pub mod guests;
 pub mod magnet;
 mod monitors;
@@ -317,6 +318,19 @@ impl Screens {
             && self.all.iter().find(is_in).is_some_and(Screen::is_phone)
     }
 
+    /// The same for a point of the plane. A `virtual-screen` only stands for a phone, too, as whoever looks at it has a computer.
+    pub fn is_simulated_at(&self, point: Vec2, windows: &Query<&Window>) -> bool {
+        let Some(screen) = self.at(point).filter(|s| s.is_phone()) else {
+            return false;
+        };
+        match screen.source {
+            Source::Window(window, _) => windows
+                .get(window)
+                .is_ok_and(|w| self.is_simulated_phone(window, w)),
+            Source::Virtual(_) => true,
+        }
+    }
+
     /// Whether a mouse has to stay away from phones: there is something else for it.
     fn is_mouse_apart(&self) -> bool {
         self.is_apart() && !self.all.iter().all(Screen::is_phone)
@@ -529,9 +543,20 @@ pub fn build(app: &mut App) {
         )
         .add_systems(
             PostUpdate,
-            plane::unshift
+            (follow::unfollow, plane::unshift)
+                .chain()
                 .after(UiSystems::Content)
                 .before(UiSystems::Layout),
+        )
+        .init_resource::<follow::Followed>()
+        .add_systems(
+            PostUpdate,
+            follow::follow
+                // It knows then where the letters are, and what one sees of them.
+                .after(bevy::ui::widget::text_system)
+                .after(bevy::ui::update::update_clipping_system)
+                .before(plane::clip_apart)
+                .in_set(UiSystems::PostLayout),
         )
         .add_systems(
             PostUpdate,
@@ -718,7 +743,7 @@ pub fn arrange(
             vec![(monitor.or_else(only).unwrap_or_default(), all)]
         });
         let zoom = settings.zoom();
-        let base = (window.resolution.base_scale_factor() / zoom).max(1.0);
+        let own = window.resolution.base_scale_factor();
         let own_name = of.map(|of| of.screen.clone());
         let mut shown_first = None;
         for (i, (plug, part)) in parts.into_iter().enumerate() {
@@ -736,13 +761,14 @@ pub fn arrange(
                 .find(|id| !is_taken(id))
                 .expect("there are enough numbers");
             let wish = wish(&id);
-            let own = DisplaySettingsProps {
+            let size = DisplaySettingsProps {
                 scale: wish.and_then(|w| w.scale).or(settings.scale),
                 rendering: settings.rendering.clone(),
                 ..default()
             };
             let pixels = (part.size().as_vec2() / zoom).ceil().as_uvec2();
-            let shown = Scale::new(base, pixels, &own).shown;
+            let base = crate::scale::base(own, zoom, pixels);
+            let shown = Scale::new(base, pixels, &size).shown;
             shown_first.get_or_insert(shown);
             let hdr = wish.and_then(|w| w.hdr.as_deref());
             let hdr = hdr.or(settings.hdr.as_deref());
@@ -771,7 +797,7 @@ pub fn arrange(
             });
         }
         // Bevy divides the places of pointers and fingers by it.
-        let shown = shown_first.unwrap_or(base) * zoom;
+        let shown = shown_first.unwrap_or((own / zoom).max(1.0)) * zoom;
         let instead = (shown != window.resolution.base_scale_factor()).then_some(shown);
         if window.resolution.scale_factor_override() != instead {
             window.resolution.set_scale_factor_override(instead);

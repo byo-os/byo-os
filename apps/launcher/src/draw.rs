@@ -586,7 +586,7 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
                 let props = [val("name", icon), val("size", "20")];
                 page.put("icon", &format!("{id}-icon"), &props);
             };
-            row(id, name, look, icon, page);
+            row_in(id, name, look, BAND, icon, page);
         })
     };
     let mut parts = Vec::new();
@@ -600,6 +600,12 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
         ));
     }
     for (i, (name, icon, _)) in KINDS.iter().enumerate() {
+        if is_menu && i == 1 && has_kinds(launcher) {
+            parts.push(Part::new("view", "side-kinds", |id, page| {
+                let class = "hidden vertical-ui:flex w-full h-px shrink-0 bg-line-faint";
+                page.view(id, class, |_| ());
+            }));
+        }
         if !is_menu || i > 0 && launcher.of_kind(i).is_empty() {
             continue;
         }
@@ -607,7 +613,7 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
         let look = look(&id, launcher.start.is_all && launcher.kind == i);
         parts.push(named(id, tr_now!(name), icon, look));
     }
-    if is_menu {
+    if is_menu && !launcher.places.is_empty() {
         parts.push(side_line());
     }
     for (i, path) in launcher.places.iter().enumerate() {
@@ -619,7 +625,7 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
                 let props = [val("path", path.to_string_lossy()), val("size", "20")];
                 page.put("file-icon", &format!("{id}-icon"), &props);
             };
-            row(id, &name, look, icon, page);
+            row_in(id, &name, look, BAND, icon, page);
         }));
     }
     if !is_menu && launcher.system().is_some() {
@@ -631,9 +637,18 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
     parts
 }
 
+/// Whether there is more than all apps to choose from
+pub fn has_kinds(launcher: &Launcher) -> bool {
+    (1..KINDS.len()).any(|i| !launcher.of_kind(i).is_empty())
+}
+
 fn side_line() -> Part {
     Part::new("view", "side-line", |id, page| {
-        page.view(id, "w-full h-px my-1.5 shrink-0 bg-line-faint", |_| ());
+        page.view(
+            id,
+            "w-full h-px horizontal-ui:my-1.5 shrink-0 bg-line-faint",
+            |_| (),
+        );
     })
 }
 
@@ -656,14 +671,33 @@ pub struct Row {
     pub longest: usize,
 }
 
+/// The rows at the side if lines go from top to bottom: in bands that are below each other, as in a `source-list`
+pub const BANDS: &str =
+    "vertical-ui:flex-row vertical-ui:flex-wrap vertical-ui:content-start vertical-ui:gap-y-2";
+/// How wide a row is there, with the space next to it
+pub const IN_BAND: f64 = 34.0;
+const BAND: &str = "flow-auto vertical-ui:w-8 vertical-ui:h-auto vertical-ui:max-h-44";
+
 pub fn row(id: &str, name: &str, how: Row, icon: impl FnOnce(&mut Page), page: &mut Page) {
+    row_in(id, name, how, "", icon, page);
+}
+
+fn row_in(
+    id: &str,
+    name: &str,
+    how: Row,
+    band: &str,
+    icon: impl FnOnce(&mut Page),
+    page: &mut Page,
+) {
     let look = if how.is_chosen {
         "skin-launcher-item-selected"
     } else {
         "hover:bg-hover"
     };
-    let class =
-        format!("w-full shrink-0 flex-row items-center gap-2 px-2 skin-launcher-item {look}");
+    let class = format!(
+        "w-full shrink-0 flex-row items-center gap-2 px-2 skin-launcher-item {look} {band}"
+    );
     let props = [val("class", class), val("events", "click")];
     page.put_with("view", id, &props, |page| {
         icon(page);

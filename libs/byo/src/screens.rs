@@ -281,6 +281,8 @@ pub struct Screen {
     pub base: f64,
     /// How many pixels it has in each direction
     pub pixels: (f64, f64),
+    /// How many pixels of the display are one of these in each direction, if that is more than 1, or else 0
+    pub pixel_size: f64,
     pub is_main: bool,
     /// Nobody sees it here: the `virtual-screen` that it is for
     pub of: Option<String>,
@@ -454,6 +456,7 @@ impl Screen {
                     let sides = sides.and_then(|(w, h)| Some((w.parse().ok()?, h.parse().ok()?)));
                     self.pixels = sides.unwrap_or_default();
                 }
+                "pixel-size" => self.pixel_size = number().unwrap_or(0.0),
                 "main" => self.is_main = is_set,
                 "window" => self.is_window = is_set,
                 "paper" => self.is_paper = is_set,

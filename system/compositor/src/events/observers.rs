@@ -561,6 +561,8 @@ pub struct Dispatcher<'w, 's> {
     node_query: Query<'w, 's, &'static ComputedNode>,
     ui_transforms: Places<'w, 's>,
     guests: Guests<'w, 's>,
+    screens: Option<Res<'w, crate::screens::Screens>>,
+    windows: Query<'w, 's, &'static Window>,
 }
 
 impl Dispatcher<'_, '_> {
@@ -880,6 +882,11 @@ impl Dispatcher<'_, '_> {
             height,
         );
 
+        // In a window that stands for a phone, the mouse is a finger.
+        let is_finger = |s: &crate::screens::Screens| s.is_simulated_at(position, &self.windows);
+        if *pointer_id == PointerId::Mouse && self.screens.as_deref().is_some_and(is_finger) {
+            pointer.pointer_type = PointerType::Touch;
+        }
         pointer.movement = movement.map(|m| (m.x as f64, m.y as f64));
         let is_remote = self.hand.as_ref().is_some_and(|h| h.is_last);
         // Pointers that others have made are never those of someone here.

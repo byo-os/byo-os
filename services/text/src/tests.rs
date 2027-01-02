@@ -1251,3 +1251,404 @@ fn a_controller_gets_out_of_a_field() {
     assert!(!go("ArrowRight"));
     assert!(!go("ArrowDown") && !go("ArrowUp"));
 }
+
+// -- fingers --------------------------------------------------------------------
+
+/// The sequence number of the last request of a kind, such as `?text-hit`
+#[track_caller]
+fn asked(out: &str, kind: &str) -> u64 {
+    let Some((_, rest)) = out.rsplit_once(&format!("?{kind} ")) else {
+        panic!("no ?{kind} in {out}");
+    };
+    rest.split(' ').next().unwrap().parse().unwrap()
+}
+
+impl Test {
+    /// Something that a finger does in the text
+    fn finger(&mut self, kind: &str, pointer: u8, x: f64, y: f64) -> String {
+        self.event(
+            kind,
+            &format!("button=0 pointer-type=touch pointer-id={pointer} client-x={x} client-y={y}"),
+        )
+    }
+    /// It was held, as the compositor says it.
+    fn hold(&mut self, pointer: u8, x: f64, y: f64) -> String {
+        let props =
+            format!("button=2 pointer-type=touch pointer-id={pointer} client-x={x} client-y={y}");
+        let out = self.event("pointerdown", &props);
+        self.event("pointerup", &props);
+        out
+    }
+    fn grip(&mut self, kind: &str, which: &str, pointer: u8, x: f64, y: f64) -> String {
+        self.send(&format!(
+            "!{kind} 0 app_-f-grip-{which} seat=c:s button=0 pointer-type=touch pointer-id={pointer} \
+             client-x={x} client-y={y}"
+        ))
+    }
+    /// Say what is at the point that was asked for last in `out`.
+    fn hit(&mut self, out: &str, index: usize) -> String {
+        let seq = asked(out, "text-hit");
+        self.send(&format!(
+            ".text-hit {seq} target=text:app_-f-t0 index={index} caret=\"{}.0 100.0 0.0 20.0\" \
+             text=\"0.0 100.0 300.0 20.0\"",
+            index * 10
+        ))
+    }
+    /// A tap, and what is there
+    fn tap(&mut self, index: usize) -> String {
+        let x = index as f64 * 10.0;
+        let down = self.finger("pointerdown", 2, x, 110.0);
+        if down.contains("?text-hit") {
+            self.hit(&down, index);
+            return self.finger("pointerup", 2, x, 110.0);
+        }
+        let out = self.finger("pointerup", 2, x, 110.0);
+        self.hit(&out, index)
+    }
+    /// Tell where all is that was asked for in `out`, in the order of the questions.
+    fn measured(&mut self, out: &str, rects: &[(f64, f64, f64, f64)]) -> String {
+        let all = out.split("?measure ").skip(1);
+        let mut last = String::new();
+        for (ask, (x, y, w, h)) in all.zip(rects) {
+            let seq = ask.split(' ').next().unwrap();
+            last += &self.send(&format!(".measure {seq} x={x} y={y} width={w} height={h}"));
+        }
+        last
+    }
+    fn selected(&self) -> (usize, usize) {
+        let seat = &self.0.fields["app:f"].editor.seats["c:s"];
+        (seat.anchor, seat.head)
+    }
+    /// The next tap is for itself.
+    fn rest(&mut self) {
+        let touch = self.0.fields.get_mut("app:f").unwrap().touch.as_mut();
+        touch.unwrap().forget_taps();
+    }
+}
+
+const SEEN: (f64, f64, f64, f64) = (0.0, 90.0, 300.0, 40.0);
+
+#[test]
+fn a_tap_puts_the_caret_there() {
+    let mut t = Test::new("default-value=\"one two\"");
+    let out = t.finger("pointerdown", 2, 30.0, 110.0);
+    // It may still scroll.
+    has(&out, "handled=true");
+    has_not(&out, "capture");
+    has_not(&out, "?text-hit");
+    let out = t.finger("pointerup", 2, 30.0, 110.0);
+    let out = t.hit(&out, 3);
+    assert_eq!(t.selected(), (3, 3));
+    has(&out, "+view app_-f-grip-head");
+    has(&out, "at-text=app_-f-t0 at-index=3");
+    has_not(&out, "grip-anchor");
+    has_not(&out, "-bar");
+    t.rest();
+    // Where it is already, it shows what one can do there.
+    let out = t.tap(3);
+    has(&out, "+view app_-f-bar");
+    has(&out, "opacity-0");
+    let out = t.measured(
+        &out,
+        &[
+            SEEN,
+            (30.0, 100.0, 0.0, 20.0),
+            (30.0, 100.0, 0.0, 20.0),
+            (0.0, 0.0, 120.0, 40.0),
+        ],
+    );
+    // Above the caret, in the middle of it
+    has(&out, "top=-70.0");
+    has(&out, "left=-60.0");
+    has(&out, "at-index=3");
+    t.rest();
+    has(&t.tap(3), "-view app_-f-bar");
+    // Typing makes all of it go.
+    has(&t.event("textinput", "text=x"), "-view app_-f-grip-head");
+    assert_eq!(t.text(), "onex two");
+}
+
+#[test]
+fn the_first_tap_in_a_field_shows_no_bar() {
+    let mut t = Test::new("");
+    has_not(&t.tap(0), "-bar");
+    t.rest();
+    has(&t.tap(0), "-bar");
+}
+
+#[test]
+fn each_tap_selects_more() {
+    let mut t = Test::new("multiline default-value=\"One two. Three four.\nFive\"");
+    t.tap(5);
+    let mut steps = Vec::new();
+    for _ in 0..5 {
+        t.tap(5);
+        steps.push(t.selected());
+    }
+    assert_eq!(steps, [(4, 7), (0, 8), (0, 20), (0, 25), (0, 25)]);
+    // The bar waits for more of them.
+    let out = t.send("!fire 0 text:app_-f-timer-bar");
+    has(&out, "+view app_-f-bar");
+    // Nothing of a password can be seen.
+    let mut t = Test::new("default-value=\"one two\" purpose=password");
+    t.tap(5);
+    t.tap(5);
+    assert_eq!(t.selected(), (0, 7));
+}
+
+#[test]
+fn a_second_tap_can_go_on_as_a_drag() {
+    let mut t = Test::new("default-value=\"one two three four\"");
+    t.tap(5);
+    let out = t.finger("pointerdown", 2, 50.0, 110.0);
+    has(&out, "capture=true");
+    let out = t.hit(&out, 5);
+    t.measured(&out, &[SEEN]);
+    assert_eq!(t.selected(), (4, 7));
+    let out = t.finger("pointermove", 2, 100.0, 110.0);
+    let out = t.hit(&out, 10);
+    assert_eq!(t.selected(), (4, 13));
+    has(&out, "+view app_-f-loupe");
+    let out = t.finger("pointermove", 2, 10.0, 110.0);
+    t.hit(&out, 1);
+    assert_eq!(t.selected(), (7, 0));
+    let out = t.finger("pointerup", 2, 10.0, 110.0);
+    has(&out, "-view app_-f-loupe");
+    has(&out, "+view app_-f-bar");
+}
+
+#[test]
+fn holding_selects_a_word_or_takes_the_caret() {
+    let mut t = Test::new("default-value=\"one two \"");
+    t.finger("pointerdown", 2, 50.0, 110.0);
+    let out = t.hold(2, 50.0, 110.0);
+    has(&out, "capture=true");
+    let out = t.hit(&out, 5);
+    assert_eq!(t.selected(), (4, 7));
+    has(&out, "+view app_-f-grip-anchor");
+    has(&out, "+view app_-f-grip-head");
+    has(&out, "+view app_-f-loupe");
+    has_not(&out, "+view app_-f-bar");
+    has(&t.finger("pointerup", 2, 50.0, 110.0), "+view app_-f-bar");
+    // At the end, there is no word.
+    t.finger("pointerdown", 2, 90.0, 110.0);
+    let out = t.hold(2, 90.0, 110.0);
+    t.hit(&out, 8);
+    assert_eq!(t.selected(), (8, 8));
+    let out = t.finger("pointermove", 2, 20.0, 110.0);
+    t.hit(&out, 2);
+    assert_eq!(t.selected(), (2, 2));
+    // An app that has a menu of its own shows that.
+    let mut t = Test::new("default-value=one menu=none");
+    t.finger("pointerdown", 2, 10.0, 110.0);
+    has(&t.hold(2, 10.0, 110.0), "handled=false");
+}
+
+#[test]
+fn a_finger_moves_the_caret_from_afar() {
+    let mut t = Test::new("default-value=\"one two three\"");
+    t.tap(5);
+    t.rest();
+    t.finger("pointerdown", 2, 200.0, 110.0);
+    let out = t.finger("pointermove", 2, 190.0, 110.0);
+    has(&out, ".capture app_-f-root pointer-id=2");
+    // The caret stays as far away as it is.
+    t.measured(&out, &[SEEN, (50.0, 100.0, 0.0, 20.0)]);
+    let out = t.finger("pointermove", 2, 170.0, 112.0);
+    has(&out, "client-x=30.0 client-y=112.0");
+    t.hit(&out, 3);
+    assert_eq!(t.selected(), (3, 3));
+    // While it does that, a tap with another one begins to select.
+    has(&t.finger("pointerdown", 3, 60.0, 110.0), "capture=true");
+    t.finger("pointerup", 3, 60.0, 110.0);
+    let out = t.finger("pointermove", 2, 200.0, 110.0);
+    t.hit(&out, 6);
+    assert_eq!(t.selected(), (3, 6));
+    // The next one stops that.
+    t.finger("pointerdown", 3, 60.0, 110.0);
+    t.finger("pointerup", 3, 60.0, 110.0);
+    assert_eq!(t.selected(), (6, 6));
+    let out = t.finger("pointermove", 2, 210.0, 110.0);
+    t.hit(&out, 7);
+    assert_eq!(t.selected(), (7, 7));
+    t.finger("pointerdown", 3, 60.0, 110.0);
+    // If it is moved, it takes the other end.
+    let out = t.finger("pointermove", 3, 40.0, 110.0);
+    t.measured(&out, &[SEEN, (70.0, 100.0, 0.0, 20.0)]);
+    let out = t.finger("pointermove", 3, 20.0, 110.0);
+    has(&out, "client-x=50.0");
+    t.hit(&out, 5);
+    assert_eq!(t.selected(), (5, 7));
+    let out = t.finger("pointermove", 2, 240.0, 110.0);
+    t.hit(&out, 10);
+    assert_eq!(t.selected(), (5, 10));
+}
+
+#[test]
+fn both_ends_move_at_once() {
+    let mut t = Test::new("default-value=\"one two three\"");
+    t.tap(5);
+    t.tap(5);
+    assert_eq!(t.selected(), (4, 7));
+    let out = t.grip("pointerdown", "anchor", 2, 35.0, 130.0);
+    has(&out, ".capture app_-f-grip-anchor pointer-id=2");
+    t.measured(&out, &[SEEN, (40.0, 100.0, 0.0, 20.0)]);
+    let out = t.grip("pointerdown", "head", 3, 75.0, 130.0);
+    t.measured(&out, &[SEEN, (70.0, 100.0, 0.0, 20.0)]);
+    let out = t.grip("pointermove", "anchor", 2, 31.0, 130.0);
+    has(&out, "client-x=40.0 client-y=110.0");
+    let out = t.grip("pointermove", "anchor", 2, 11.0, 130.0);
+    has_not(&out, "?text-hit");
+    // The next question only follows the answer.
+    let out = {
+        let seq = t.0.next_hit - 1;
+        t.send(&format!(".text-hit {seq} target=text:app_-f-t0 index=3"))
+    };
+    has(&out, "client-x=20.0");
+    t.hit(&out, 2);
+    let out = t.grip("pointermove", "head", 3, 95.0, 130.0);
+    t.hit(&out, 9);
+    assert_eq!(t.selected(), (2, 9));
+    // They can go past each other, but never meet.
+    let out = t.grip("pointermove", "anchor", 2, 90.0, 130.0);
+    t.hit(&out, 9);
+    assert_eq!(t.selected(), (2, 9));
+    let out = t.grip("pointermove", "anchor", 2, 110.0, 130.0);
+    t.hit(&out, 11);
+    assert_eq!(t.selected(), (11, 9));
+    has_not(&t.grip("pointerup", "anchor", 2, 110.0, 130.0), "-bar");
+    has(
+        &t.grip("pointerup", "head", 3, 95.0, 130.0),
+        "+view app_-f-bar",
+    );
+}
+
+#[test]
+fn grips_are_where_the_letters_are_read_to() {
+    let corner = |out: &str, which: &str| {
+        let (_, rest) = out.split_once(&format!("grip-{which}-knob")).unwrap();
+        let (_, rest) = rest.split_once("rounded-full").unwrap();
+        rest.split('"').next().unwrap().to_owned()
+    };
+    for (text, writing, start, end) in [
+        ("one", "", "tr", "tl"),
+        ("שלום", "", "tl", "tr"),
+        ("one", "writing=vertical-rl", "br", "tr"),
+        ("one", "writing=vertical-lr", "bl", "tl"),
+    ] {
+        let mut t = Test::new(&format!("default-value=\"{text}\""));
+        let props = format!("pointer-type=touch pointer-id=2 {writing}");
+        t.event("pointerdown", &format!("button=0 {props}"));
+        let out = t.event("pointerdown", &format!("button=2 {props}"));
+        let out = t.hit(&out, 1);
+        let [anchor, head] = ["anchor", "head"].map(|which| corner(&out, which));
+        has(&anchor, &format!("rounded-{start}-none"));
+        has(&head, &format!("rounded-{end}-none"));
+    }
+}
+
+#[test]
+fn a_finger_at_the_edge_scrolls() {
+    let mut t = Test::new("multiline default-value=\"one two\"");
+    t.finger("pointerdown", 2, 50.0, 110.0);
+    let out = t.hold(2, 50.0, 110.0);
+    let out = t.hit(&out, 5);
+    t.measured(&out, &[(0.0, 50.0, 300.0, 200.0)]);
+    let out = t.finger("pointermove", 2, 60.0, 240.0);
+    // It asks for what is below that.
+    has(&out, "client-x=60.0 client-y=260.0");
+    has(&out, "+timer app_-f-timer-scroll delay=70");
+    t.hit(&out, 6);
+    let out = t.send("!fire 0 text:app_-f-timer-scroll");
+    has(&out, "client-y=260.0");
+    has(&out, "+timer app_-f-timer-scroll");
+    t.hit(&out, 6);
+    has(
+        &t.finger("pointerup", 2, 60.0, 240.0),
+        "-timer app_-f-timer-scroll",
+    );
+    has_not(&t.send("!fire 1 text:app_-f-timer-scroll"), "?text-hit");
+}
+
+#[test]
+fn a_finger_that_scrolls_leaves_the_caret() {
+    let mut t = Test::new("multiline default-value=\"one two\"");
+    t.finger("pointerdown", 2, 50.0, 110.0);
+    t.finger("pointercancel", 2, 50.0, 125.0);
+    let out = t.finger("pointerup", 2, 50.0, 140.0);
+    has_not(&out, "?text-hit");
+    assert_eq!(t.selected(), (7, 7));
+}
+
+#[test]
+fn a_second_tap_can_be_on_the_grip_of_the_first() {
+    let mut t = Test::new("default-value=\"one two\"");
+    t.tap(5);
+    let out = t.grip("pointerdown", "head", 2, 50.0, 121.0);
+    t.hit(&out, 5);
+    assert_eq!(t.selected(), (4, 7));
+    t.grip("pointerup", "head", 2, 50.0, 121.0);
+    t.rest();
+    // Later, it is for the grip.
+    has(&t.grip("pointerdown", "head", 2, 50.0, 121.0), ".capture");
+}
+
+#[test]
+fn a_finger_scrolls_nothing_before_it_is_clear() {
+    let mut t = Test::new("multiline default-value=\"one two\"");
+    t.event("blur", "");
+    let out = t.finger("pointerdown", 2, 50.0, 110.0) + &t.event("focus", "");
+    has_not(&out, ".reveal");
+    let out = t.finger("pointerup", 2, 50.0, 110.0);
+    has(&t.hit(&out, 5), ".reveal");
+}
+
+#[test]
+fn what_the_bar_does() {
+    let mut t = Test::new("default-value=\"one two\"");
+    t.tap(5);
+    t.tap(5);
+    let out = t.send("!fire 0 text:app_-f-timer-bar");
+    for (name, label) in [("cut", "Cut"), ("copy", "Copy"), ("all", "Select All")] {
+        has(&out, &format!("+view app_-f-bar-{name} "));
+        has(
+            &out,
+            &format!(
+                "aria-label={}",
+                if label.contains(' ') {
+                    format!("\"{label}\"")
+                } else {
+                    label.into()
+                }
+            ),
+        );
+    }
+    // There is nothing to paste yet.
+    has_not(&out, "-bar-paste");
+    let out = t.send("!click 0 text:app_-f-bar-copy seat=c:s");
+    has(&out, "+clipboard");
+    has(&out, "-view app_-f-bar");
+    assert_eq!(t.selected(), (4, 7));
+    let out = t.send("!click 0 text:app_-f-bar-more seat=c:s client-x=5 client-y=6");
+    has(&out, "+popup app_-f-menu x=5.0 y=6.0");
+    t.send("!close 0 text:app_-f-menu");
+    // A mouse needs none of this.
+    let out = t.event("pointerdown", "button=0 client-x=1 client-y=1");
+    has(&out, "-view app_-f-grip-anchor");
+    has(&out, "-view app_-f-grip-head");
+    // What was made for a field goes with it.
+    t.tap(1);
+    has(&t.send("-text-field app:f"), "-view app_-f-grip-head");
+}
+
+#[test]
+fn taps_in_a_toolbar_wait_for_a_click() {
+    let mut t = Test::new("default-value=\"one two\" variant=bubble");
+    t.event("blur", "");
+    has(&t.finger("pointerdown", 2, 10.0, 110.0), "handled=false");
+    t.finger("pointerup", 2, 10.0, 110.0);
+    let out = t.finger("click", 2, 10.0, 110.0);
+    has(&out, ".focus app_-f-root seat=c:s");
+    t.hit(&out, 1);
+    assert_eq!(t.selected(), (1, 1));
+}
