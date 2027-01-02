@@ -63,15 +63,15 @@ fn what_github_builds_for_phones_is_ready() {
     }
 }
 
-/// It can't be a thread of another program, nor does the engine run there.
+/// The engine only runs on Linux and macOS, and phones have one of their own.
 #[test]
-fn only_linux_and_macos_show_websites() {
+fn websites_need_an_engine() {
     let all = all();
     for (platform, is_there) in [
         ("gtk", true),
         ("macos", true),
-        ("ios", false),
-        ("android", false),
+        ("ios", true),
+        ("android", true),
         ("web", false),
         ("win32", false),
         ("winui", false),

@@ -52,7 +52,7 @@ An app needs a service if it makes objects of its types, observes its objects, o
 that a daemon claims. It can't find what helpers of the kit make, such as `byo_kit::share` or `byo_kit::spelling`, or requests, so think of those yourself. If a service is missing, nothing
 crashes: what it would have drawn isn't there, and requests get `error=unhandled`.
 
-A platform can be `without` some of them, such as `webview` outside Linux and macOS. An app has to work without the answer of those, as Help does.
+A platform can be `without` some of them, such as `webview` on Windows. An app has to work without the answer of those, as Help does.
 
 `clipboard` isn't one that every app has. Copying works without it. It only keeps what was copied, and would write to the same history as the desktop.
 

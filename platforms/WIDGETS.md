@@ -302,6 +302,32 @@ There is one event, `playing`, several times each second while something plays, 
 With `now-playing` in the types, the platform shows what plays on its lock screen and so on, as the app says in its [`media-player`](../services/DESKTOP.md#media-players) object, and sends the same events to it as others do, such as
 `!pause`. These come in `Frame::playing` and `Frame::playing_gone`, with the same props. An app goes on without being seen only with `background-sound` in the `needs` of its `app.toml`.
 
+## Websites
+
+Nobody may bring an engine of their own to phones, so there the platform shows websites and documents: WebKit on iOS, and WebView on Android. [`byo-webview`](../services/webview/WEBVIEW.md) makes such a widget for each `web-view`. Documents of others, such as
+mails, are cleaned by it before, as for Ladybird.
+
+```
++native w1-page widget=web class="absolute inset-0" opened=1 html="<!DOCTYPE html>…" private
+!page 0 w1-page opened=1 title="Our summer party"
+!link 0 w1-page opened=1 url="byo-link:https%3A%2F%2Fexample.org" reason=document
+```
+
+| Prop | |
+|---|---|
+| `url`, or `html` | What it shows. Links in `html` are never followed, only told |
+| `opened` | Another number for each time that something is opened. Everything that is said has it |
+| `do` | What it has to do with the page: how many times there was something, and `reload`, `stop`, `back` or `forward` |
+| `scripts`, `network`, `private` | Flags: scripts run, something may come from the network, and nothing is kept. They don’t change while it is there. Without `network`, a backend that can’t keep a page from it shows none |
+| `scope` | Pages that don’t begin with it aren’t opened here. The same goes for everything but websites, such as files and other apps |
+
+| Event | |
+|---|---|
+| `!page` | All that is known, whenever something is different: `url`, `title`, `error`, and the flags `loading`, `back` and `forward` |
+| `!link` | A `url` that isn’t opened here. `reason` is `document`, `scope` or `window`, if it wants one of its own |
+
+Fingers on it are for the platform, which also has the menus for text in it. One can’t type into pages on Android yet, as the app has the keyboard there.
+
 ## Containers
 
 Each direct child of one of the following is an *island*, with `slot=<name>` that says where it belongs, and is placed by the backend. Several with the same `slot` are next to each other, in their order. An island with a `slot` that isn't known is left out, and logged.

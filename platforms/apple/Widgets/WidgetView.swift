@@ -62,6 +62,7 @@ struct WidgetBody: View {
     case "hyperlink": LinkWidget(widget: widget, act: act)
     #if os(iOS)
       case "video": VideoWidget(widget: widget)
+      case "web": WebWidget(widget: widget, act: act)
     #endif
     #if os(macOS)
       case "help-button": HelpWidget(widget: widget, act: act)

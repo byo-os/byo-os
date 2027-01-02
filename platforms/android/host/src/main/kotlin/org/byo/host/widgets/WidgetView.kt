@@ -62,6 +62,7 @@ internal fun WidgetBody(widget: Widget, chosen: String?, act: Act) {
             "spinner" -> SpinnerWidget(widget)
             "hyperlink" -> LinkWidget(widget, act)
             "video" -> VideoWidget(widget, act.item?.session?.players)
+            "web" -> WebWidget(widget, act.item)
             "text-frame" -> TextFrameWidget(widget)
             "toolbar" -> act.item?.let { ToolbarWidget(widget, it) }
             "tab-bar" -> act.item?.let { TabBarWidget(widget, it) }

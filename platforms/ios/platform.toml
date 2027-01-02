@@ -9,8 +9,6 @@ bundle = "app-bundle"
 programs = "threads"
 looks = ["native", "byo"]
 provides = ["own-files", "camera", "microphone", "network", "web", "background-sound"]
-# The engine of the browser only runs on Linux and macOS.
-without = ["webview"]
 
 [lacks]
 other-programs = "iOS doesn’t let apps start or see others."

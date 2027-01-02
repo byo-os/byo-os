@@ -6,6 +6,7 @@ use byo_kit::out::test_out;
 
 use super::*;
 use crate::wire::{Schema, Writer};
+use crate::{extension, html};
 
 type Sent = Arc<Mutex<VecDeque<(String, Value)>>>;
 type Starts = Arc<Mutex<Vec<(u64, Place, Role)>>>;
