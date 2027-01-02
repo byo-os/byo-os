@@ -322,6 +322,18 @@ fn drawings_never_cover_questions() {
 }
 
 #[test]
+fn black_is_explained() {
+    let picture = |black: usize| byo_kit::icons::Picture {
+        width: 10,
+        height: 10,
+        rgba: [[0, 0, 0, 255].repeat(black), [9; 4].repeat(100 - black)].concat(),
+    };
+    assert!(super::see::hint(&picture(60), true).contains("may not see"));
+    assert_eq!(super::see::hint(&picture(60), false), "");
+    assert_eq!(super::see::hint(&picture(0), true), "");
+}
+
+#[test]
 fn settings_go_back() {
     let mut t = Test::new("settings");
     t.session(1);

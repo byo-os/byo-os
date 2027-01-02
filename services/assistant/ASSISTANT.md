@@ -60,7 +60,8 @@ allowed. There are three layers:
 - The profile `computer-use` in [`firewall.toml`](../../system/orchestrator/src/firewall.toml) denies observing what those show, so this service doesn't even have it.
 - Input comes from a `seat` of its own with a [`keyboard` and `pointer`](../../system/compositor/INPUT.md) that only reach what is in `within`, and never what is in `without`.
   It is always `remote`, so it can't press what is `only-people`.
-- Pictures black out `without`, and fields for passwords. If a window that is secret opens while one is taken, it is taken again.
+- Pictures black out `without`, and fields for passwords. If a window that is secret opens while one is taken, it is taken again. The window of Agents is one of them, so a picture of the
+  whole screen is mostly black while that fills it. The agent is told why, and can take one of a window alone.
 
 They also can't change settings that say who may do or get something: some domains and keys, and all keys that end with `allowed` (see `NEVER` and `NEVER_KEYS` in
 `tools/change.rs`). An app that stores that someone has agreed to something needs such a key. Settings (the app) can be used like any other app once it is allowed, except for its pages with
