@@ -200,6 +200,10 @@ msgid "About {name}"
 msgstr "{name}에 관하여"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "소스 코드"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "오픈 소스 저작자 표시"
 

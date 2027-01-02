@@ -154,6 +154,9 @@ fn about(url: &str) -> Option<&str> {
     (id.contains('.') && id.len() < 200 && id.chars().all(is_fine)).then_some(id)
 }
 
+/// Where our programs are from
+const HOME: &str = "https://github.com/byo-os/byo-os";
+
 /// The last part of the name of an app, as words: `Task Manager` for `org.byo.TaskManager`
 fn words(app_id: &str) -> String {
     let mut words = String::new();
@@ -573,10 +576,15 @@ impl App {
         let link = self.package().map(|p| p.homepage.clone());
         // It comes from packages, so it could be anything.
         let link = link.filter(|l| l.starts_with("https://") || l.starts_with("http://"));
-        match (link, self.opener.clone()) {
-            (Some(link), Some(opener)) => self.request("open", &opener, &[val("url", link)]),
-            (Some(link), None) => self.note(tr!("No app can open this website"), &link),
-            _ => {}
+        if let Some(link) = link {
+            self.open_link(&link);
+        }
+    }
+
+    fn open_link(&mut self, link: &str) {
+        match self.opener.clone() {
+            Some(opener) => self.request("open", &opener, &[val("url", link)]),
+            None => self.note(tr!("No app can open this website"), link),
         }
     }
 
@@ -849,6 +857,7 @@ impl App {
                 self.close_about();
             }
             ("about-close", "press") => self.close_about(),
+            ("about-source", "press") => self.open_link(HOME),
             ("about-credits", "press") => {
                 if let Some(app) = self.about.clone() {
                     self.show_credits(&app, seat);
@@ -1039,7 +1048,10 @@ impl App {
                 return !is_quit && (self.is_open || self.about.is_some());
             }
             Command::Upsert { kind, id, props } => match &*kind {
-                "opener" => self.opener = Some(id.to_string()),
+                "opener" => {
+                    self.opener = Some(id.to_string());
+                    self.draw();
+                }
                 "application" => self.learn(&id, &props),
                 "clipboard" => {
                     let is_other = |c: &Copied| {
@@ -1057,7 +1069,10 @@ impl App {
             Command::Patch { kind, id, props } if kind == "application" => {
                 self.learn(&id, &props);
             }
-            Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Destroy { kind, .. } if kind == "opener" => {
+                self.opener = None;
+                self.draw();
+            }
             Command::Destroy { kind, id } if kind == "application" => {
                 self.apps.remove(&*id);
             }

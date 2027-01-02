@@ -200,6 +200,10 @@ msgid "About {name}"
 msgstr "Giới thiệu về {name}"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "Mã nguồn"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "Ghi công mã nguồn mở"
 
