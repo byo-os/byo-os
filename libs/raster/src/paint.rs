@@ -297,9 +297,9 @@ fn draw_item(
         };
         let only = |is_dot: bool, color: Vec4| if is_dot { color } else { Vec4::ZERO };
         // On the same pixels as the dots of `Paper`, or both together would be stripes
-        let place = item.place;
+        let (place, by) = (item.place, item.by());
         let is_on_dot = |p: Vec2| {
-            let p = place.transform_point2(p).floor().as_ivec2();
+            let p = place.transform_point2(p).floor().as_ivec2() - by;
             (p.x + p.y) % 2 != 0
         };
         match &item.look {

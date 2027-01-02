@@ -75,6 +75,15 @@ impl Clip {
     }
 }
 
+/// What scrolls with something, so that the dots of few colors stay where they are in it
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Scrolled {
+    /// The part in which one sees what is scrolled
+    pub part: IRect,
+    /// How far all in it has moved
+    pub by: IVec2,
+}
+
 /// Something to draw. Later ones are on top of earlier ones.
 #[derive(Clone, Debug)]
 pub struct Item {
@@ -88,6 +97,8 @@ pub struct Item {
     pub news: Vec<IRect>,
     /// Only every other pixel of it is there, in cells of this size, which begin at its corner. See [`Paper::tidy`](crate::Paper::tidy).
     pub dots: Option<f32>,
+    /// If it is in something that is scrolled. It looks the same with all colors, so this only makes a difference for `dots`.
+    pub scrolled: Option<Scrolled>,
     bounds: IRect,
 }
 
@@ -98,6 +109,7 @@ impl PartialEq for Item {
             && self.clip == other.clip
             && self.look == other.look
             && self.dots == other.dots
+            && (self.dots.is_none() || self.by() == other.by())
     }
 }
 
@@ -115,6 +127,7 @@ impl Item {
             look,
             news: Vec::new(),
             dots: None,
+            scrolled: None,
             bounds: IRect::EMPTY,
         };
         let (min, max) = new.area();
@@ -135,6 +148,11 @@ impl Item {
         };
         new.bounds = drawn.intersect(&new.clip.rect);
         new
+    }
+
+    /// How far it is scrolled, with all that it is in
+    pub fn by(&self) -> IVec2 {
+        self.scrolled.map_or(IVec2::ZERO, |s| s.by)
     }
 
     /// The pixels that it may draw
@@ -190,6 +208,7 @@ impl Item {
             look: Look::Capture(capture),
             news: Vec::new(),
             dots: None,
+            scrolled: None,
             bounds: part,
         }
     }
@@ -268,9 +287,8 @@ impl Item {
 
     /// How far it has moved, if that is a number of whole pixels and nothing else about it is new
     pub(crate) fn moved(&self, old: &Self) -> Option<IVec2> {
-        // What is seen through glass stays where it is, and so does light on it, and dots that are at pixels of the screen.
-        let sees = self.dots.is_some()
-            || matches!(&self.look, Look::Capture(_))
+        // What is seen through glass stays where it is, and so does light on it.
+        let sees = matches!(&self.look, Look::Capture(_))
             || matches!(&self.look, Look::Group(g) if g.backdrop.is_some());
         let by = self.place.translation - old.place.translation;
         let whole = by.round();
@@ -278,7 +296,9 @@ impl Item {
             && (by - whole).abs().max_element() < 1e-3
             && self.place.matrix2 == old.place.matrix2
             && self.look == old.look
-            && self.dots == old.dots;
+            && self.dots == old.dots
+            // Dots stay at the same pixels of what is scrolled, or of the screen.
+            && (self.dots.is_none() || self.by() - old.by() == whole.as_ivec2());
         is_same.then(|| whole.as_ivec2())
     }
 }

@@ -276,9 +276,9 @@ impl Paper {
     }
 
     /// Give everything in `items` that has only one color one that looks good on this screen. `clear` is what is behind all
-    /// of them. What is translucent on top of only one color becomes opaque. Returns the colors that they had, and how many
+    /// of them. If that is nothing, as they are drawn on their own first, letters are probably on `surface`. What is translucent on top of only one color becomes opaque. Returns the colors that they had, and how many
     /// pixels these have about, for [`Palette::retire`](crate::Palette::retire).
-    pub fn tidy(&self, items: &mut [Item], clear: Vec4) -> Vec<(u32, i64)> {
+    pub fn tidy(&self, items: &mut [Item], clear: Vec4, surface: Vec4) -> Vec<(u32, i64)> {
         let mut all = Vec::new();
         let mut add = |color: Vec4, area: i64| {
             if self.screen == Screen::Indexed && color.w >= 1.0 && area > 0 {
@@ -299,6 +299,10 @@ impl Paper {
             }
             // Light on something, and lines around it, hardly change the color of what is there.
             let is_letters = matches!(item.look, Look::Glyphs(_));
+            let nothing = match clear.w >= 1.0 {
+                true => Some(clear),
+                false => is_letters.then_some(surface),
+            };
             let below = || {
                 let first = before.iter().zip(&solids).rev().find(|(other, _)| {
                     let can = match other.look {
@@ -317,9 +321,20 @@ impl Paper {
                     let can = can && !is_line;
                     can && other.bounds().touches(&bounds) && !other.hollow().contains(&bounds)
                 });
+                let contains = |other: &Item| other.bounds().contains(&bounds);
                 match first {
-                    Some((other, color)) => color.filter(|_| other.bounds().contains(&bounds)),
-                    None => (clear.w >= 1.0).then_some(clear),
+                    // Symbols can be a bit larger than their buttons, and touch those of the next row in a list.
+                    Some((other, color)) if is_letters && !contains(other) => {
+                        let both = other.bounds().intersect(&bounds).area();
+                        let mostly = color.filter(|_| both * 2 >= bounds.area());
+                        mostly.or_else(|| {
+                            let mut all = before.iter().zip(&solids).rev();
+                            let whole = all.find_map(|(o, color)| color.filter(|_| contains(o)));
+                            whole.or(nothing)
+                        })
+                    }
+                    Some((other, color)) => color.filter(|_| contains(other)),
+                    None => nothing,
                 }
             };
             // Something translucent, on top of that
@@ -441,7 +456,7 @@ mod tests {
 
     fn shown(screen: Screen, mut items: Vec<Item>) -> Pixmap {
         let paper = Paper::new(screen);
-        paper.tidy(&mut items, Vec4::ONE);
+        paper.tidy(&mut items, Vec4::ONE, Vec4::ONE);
         let mut drawn = Pixmap::new(SIZE);
         let options = Options {
             clear: u32::MAX,
@@ -701,7 +716,7 @@ mod tests {
             let place = Affine2::IDENTITY;
             let look = Look::Glyphs(Arc::new(Glyphs(vec![glyph])));
             let mut items = vec![Item::new((1, 0), place, Clip::all(), look)];
-            Paper::new(Screen::Mono).tidy(&mut items, Vec4::ONE);
+            Paper::new(Screen::Mono).tidy(&mut items, Vec4::ONE, Vec4::ONE);
             let mut to = Pixmap::from_pixels(UVec2::splat(24), vec![0xffff_ffff; 24 * 24]);
             let mut all = Region::default();
             all.add(to.rect());
@@ -729,7 +744,7 @@ mod tests {
         dots.dots = Some(1.0);
         let button = fill(2, vec2(4.0, 4.0), Vec2::splat(20.0), 0xff_ffff, 0.5);
         let mut items = vec![dots, button];
-        Paper::new(Screen::Mono).tidy(&mut items, Vec4::ONE);
+        Paper::new(Screen::Mono).tidy(&mut items, Vec4::ONE, Vec4::ONE);
         let Look::Fill(button) = &items[1].look else {
             unreachable!()
         };
@@ -764,5 +779,37 @@ mod tests {
                 "{name}: {first:08x} and {last:08x}"
             );
         }
+    }
+
+    /// Something gray that can't be used now is still there with black and white, wherever it is.
+    #[test]
+    fn gray_letters_never_vanish() {
+        let dots = Arc::new(Mask::Alpha {
+            width: 8,
+            alpha: vec![255; 64],
+        });
+        let letter = |at: Vec2| {
+            let glyph = Glyph {
+                mask: dots.clone(),
+                at: Vec2::ZERO,
+                color: light(0x90_9090),
+            };
+            let look = Look::Glyphs(Arc::new(Glyphs(vec![glyph])));
+            Item::new((9, 0), Affine2::from_translation(at), Clip::all(), look)
+        };
+        let paper = Paper::new(Screen::Mono);
+        let color = |before: Vec<Item>, clear: Vec4| {
+            let mut items = before;
+            items.push(letter(vec2(10.0, 10.0)));
+            paper.tidy(&mut items, clear, Vec4::ONE);
+            let Some(Look::Glyphs(l)) = items.last().map(|i| &i.look) else {
+                unreachable!()
+            };
+            encode(l.0[0].color)
+        };
+        let button = || fill(1, vec2(11.0, 10.0), Vec2::splat(7.0), 0xff_ffff, 1.0);
+        assert_eq!(color(vec![], Vec4::ONE), 0xff00_0000);
+        assert_eq!(color(vec![button()], Vec4::ONE), 0xff00_0000);
+        assert_eq!(color(vec![], Vec4::ZERO), 0xff00_0000);
     }
 }
