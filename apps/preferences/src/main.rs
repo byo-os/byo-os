@@ -151,6 +151,7 @@ struct App {
     screens: Displays,
     neighbors: Neighbors,
     controllers: Controllers,
+    saver: saver::Options,
     devices: Devices,
     /// The pointer was pressed on something that is dragged.
     is_dragged: bool,
@@ -204,6 +205,8 @@ struct App {
     /// What is on the page of the sidebar, and on the one inside it
     parts: Parts,
     inner: Parts,
+    /// What is above the page inside one, and doesn't scroll with it
+    pinned: Parts,
     side: Parts,
     menu: Parts,
     /// The items of the menu Edit
@@ -257,6 +260,7 @@ impl App {
             screens: Displays::default(),
             neighbors: Neighbors::default(),
             controllers: Controllers::default(),
+            saver: saver::Options::default(),
             devices: Devices::default(),
             is_dragged: false,
             settings,
@@ -293,6 +297,7 @@ impl App {
             is_handled: false,
             parts: Parts::default(),
             inner: Parts::default(),
+            pinned: Parts::default(),
             side: Parts::default(),
             menu: Parts::default(),
             edit: Parts::default(),
@@ -573,6 +578,7 @@ impl App {
             page.focus(&field, &seat);
         }
         self.controllers.draw_sheet(&self.settings, &mut page);
+        self.saver.draw(&self.settings, &mut page);
         page.send(&self.out);
         if has_themes {
             self.themes.clean(&self.out);
@@ -596,6 +602,7 @@ impl App {
             self.root = root.name;
             self.parts.clear();
             self.inner.clear();
+            self.pinned.clear();
             self.programs.forget();
             page.patch_with("view", "steps", |page| {
                 let props = [
@@ -611,7 +618,19 @@ impl App {
                     page.slot("sidebar", |page| {
                         page.scroll(&content, "w-full h-full", CONTENT, |_| ());
                     });
-                    page.scroll(&inner, "w-full h-full", CONTENT, |_| ());
+                    page.view(
+                        &format!("{inner}-column"),
+                        "w-full h-full flex flex-col",
+                        |page| {
+                            // What stays while the rest scrolls
+                            page.view(
+                                &format!("{inner}-top"),
+                                "w-full shrink-0 flex flex-col",
+                                |_| (),
+                            );
+                            page.scroll(&inner, "w-full flex-1 min-h-0", CONTENT, |_| ());
+                        },
+                    );
                 });
             });
         } else {
@@ -635,6 +654,13 @@ impl App {
         if is_inside {
             let part = self.part_of(place);
             self.inner.update(&inner, vec![part], page);
+            let pinned = (place.page == saver::NAME && self.look.id.is_some()).then(|| {
+                Part::new("view", "saver-top".to_owned(), |id, page| {
+                    saver::draw_top(id, &self.settings, page);
+                })
+            });
+            self.pinned
+                .update(&format!("{inner}-top"), pinned.into_iter().collect(), page);
             page.patch("navigation-view", &steps, &[val("title", title)]);
         }
         split::show_in(page, &steps, Panes::of(!is_inside, is_inside));
@@ -1095,6 +1121,7 @@ impl App {
             || self.screens.event(kind, id, props, &mut self.settings, out)
             || home::event(kind, id, props, &mut self.settings, out)
             || self.gallery.event(kind, id)
+            || (self.saver).event(kind, id, props, &mut self.settings, out)
             || saver::event(kind, id, props, &mut self.settings, out)
             || (self.controllers).event(kind, id, props, &mut self.settings, out)
             || screen_keys::event(kind, id, props, &mut self.settings, out)
@@ -1334,6 +1361,7 @@ impl App {
         self.colors.forget();
         self.hardware.leave(&self.out);
         self.controllers.close(&self.out);
+        self.saver.close(&self.out);
         self.wallpapers.leave(&self.out);
         self.gallery.forget(&self.out);
         self.out.batch(|em| {

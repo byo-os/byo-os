@@ -8,17 +8,30 @@ use byo::Prop;
 use byo_acp::agents::Agent;
 use byo_acp::engine::{Engine, Happening, Tell};
 use byo_acp::news::{OBJECT, TYPE, Wish};
+use byo_acp::tools::Servers;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
+
+use crate::tools::list;
 
 const APP: &str = "org.byo.Agents";
 
 /// The setting that says whether there are notifications
 const NOTIFY: &str = "agents-notify";
 
+/// The one with apps that agents may never see
+const BLOCKED: &str = "agents-blocked";
+/// What those begin with that turn servers for agents off, before the key
+const TOOLS: &str = "agents-tools-";
+
 pub struct Sessions {
     out: SharedOut,
-    engine: Engine,
+    pub engine: Engine,
+    /// What agents can get, and which of these people have turned off
+    servers: Option<Servers>,
+    off: BTreeSet<String>,
+    /// If that has changed
+    blocked: Option<String>,
     /// Someone waits for something new: where the answer goes, and what they know already.
     waiting: Option<(u64, u64)>,
     /// The `app` objects of the app
@@ -30,6 +43,9 @@ impl Sessions {
         Self {
             engine: Engine::new(out.clone(), tell, folder, false),
             out,
+            servers: None,
+            off: BTreeSet::new(),
+            blocked: None,
             waiting: None,
             apps: BTreeSet::new(),
         }
@@ -45,8 +61,47 @@ impl Sessions {
         self.out.batch(|em| {
             em.observe_many(&["app", "clipboard"])?;
             em.upsert(TYPE, OBJECT, &[] as &[Prop])?;
-            em.upsert("setting", NOTIFY, &notify)
+            em.upsert("setting", NOTIFY, &notify)?;
+            let blocked = [
+                val("domain", "agents"),
+                val("key", "blocked-apps"),
+                val("default", ""),
+            ];
+            em.upsert("setting", BLOCKED, &blocked)?;
+            list::ALL.iter().try_for_each(|(_, key)| {
+                let on = [
+                    val("domain", "agents"),
+                    val("key", *key),
+                    val("default", "true"),
+                ];
+                em.upsert("setting", &format!("{TOOLS}{key}"), &on)
+            })
         });
+    }
+
+    pub fn set_servers(&mut self, servers: Option<Servers>) {
+        self.servers = servers;
+        self.offer_servers();
+    }
+
+    /// Agents get those that nobody has turned off.
+    fn offer_servers(&mut self) {
+        let mut servers = self.servers.clone();
+        if let Some(servers) = &mut servers {
+            let is_on = |name: &&str| {
+                let key = list::ALL
+                    .iter()
+                    .find(|(n, _)| n == name)
+                    .map(|(_, key)| *key);
+                key.is_some_and(|key| !self.off.contains(key))
+            };
+            servers.names.retain(is_on);
+        }
+        self.engine.set_servers(servers);
+    }
+
+    pub fn take_blocked(&mut self) -> Option<String> {
+        self.blocked.take()
     }
 
     pub fn agents(&self) -> &[Agent] {
@@ -105,6 +160,22 @@ impl Sessions {
             if kind == "change" {
                 self.engine
                     .set_notifies(get(props, "value") != Some("false"));
+            }
+            return Some(true);
+        }
+        if id == BLOCKED {
+            if kind == "change" {
+                self.blocked = Some(get(props, "value").unwrap_or_default().to_owned());
+            }
+            return Some(true);
+        }
+        if let Some(key) = id.strip_prefix(TOOLS) {
+            if kind == "change" {
+                match get(props, "value") {
+                    Some("false") => self.off.insert(key.to_owned()),
+                    _ => self.off.remove(key),
+                };
+                self.offer_servers();
             }
             return Some(true);
         }

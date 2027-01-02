@@ -4553,6 +4553,10 @@ msgstr "매번 바뀝니다."
 msgid "Start Now"
 msgstr "지금 시작"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "옵션…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6320,6 +6324,10 @@ msgstr "화면 보호기 메시지"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "화면 보호기 폴더"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "화면 보호기 옵션"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

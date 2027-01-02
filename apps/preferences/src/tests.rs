@@ -669,6 +669,17 @@ fn drawn_wallpapers_and_screen_savers() {
     let out = t.send("!pointerdown 2 saver-pick-classic-pipes !press 0 saver-start");
     has(&out, ".set set-screensaver-saver value=pipes");
     has(&out, ".start screensaver:all");
+    // What can be changed about it
+    let out = t.send("!press 1 saver-options");
+    has(&out, "+app-window saver-sheet title=Plumbing");
+    has(&out, "+slider saver-opt-speed min=0.25");
+    let out = t.send("!change 0 saver-opt-speed value=2 !change 1 saver-opt-color value=blue");
+    let changed = "value=\"pipes.speed=2\\npipes.color=blue\" type=list";
+    has(&out, &format!(".set set-screensaver-options {changed}"));
+    has(&out, "options=\"speed=2\\ncolor=blue\"");
+    let out = t.send("!press 2 saver-usual !press 3 saver-done");
+    has(&out, ".set set-screensaver-options value=\"\" type=list");
+    has(&out, "-app-window saver-sheet");
     let out = t.send("!pointerdown 3 saver-pick-basic-message");
     has(&out, "+text-field opt-screensaver-text");
     // They are also there without a battery.

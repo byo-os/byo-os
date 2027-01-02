@@ -10,6 +10,7 @@ use crate::asks::{Ask, Entered};
 use crate::compose::Message;
 use crate::pty::Exit;
 use crate::session::{Item, Knob, Offer, Plan, Setting, Usage};
+use crate::tools::{Access, Change, Grant};
 
 /// The object that has them, and its type
 pub const TYPE: &str = "agent-sessions";
@@ -79,6 +80,12 @@ pub struct Head {
     pub offers: Vec<Offer>,
     pub knobs: Vec<Knob>,
     pub usage: Option<Usage>,
+    /// What our tools may do for it on this computer
+    pub grants: Vec<Grant>,
+    /// What they have changed
+    pub changes: Vec<Change>,
+    /// Something is drawn on the screen.
+    pub has_drawings: bool,
 }
 
 #[derive(Debug, Default, Serialize, Deserialize)]
@@ -195,6 +202,12 @@ pub enum Wish {
     SignOut(u64),
     /// Those that someone has added
     Agents(Vec<Agent>),
+    /// Our tools may not do that for a session any more.
+    Revoke(u64, Access),
+    /// Undo one of its changes.
+    Undo(u64, u64),
+    /// Clear what it has drawn on the screen.
+    ClearDrawings(u64),
 }
 
 /// Paths that aren't text can't be told completely.

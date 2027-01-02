@@ -55,6 +55,10 @@ impl Catalog {
             .map(String::as_str)
     }
 
+    pub fn is_empty(&self) -> bool {
+        self.languages().next().is_none()
+    }
+
     pub fn po(&mut self, language: &str) -> Option<Rc<Po>> {
         if let Some(known) = self.read.get(language) {
             return known.clone();

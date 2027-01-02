@@ -53,8 +53,9 @@ To find photos and paintings online, open [Online Wallpapers](byo-settings:onlin
 ## Screen saver and sleep
 
 1. Open [Screen Saver](byo-settings:screensaver) in Settings.
-2. Choose one. The large picture shows how it moves. To see it on the whole screen, press Start Now, and move the pointer to come back.
-3. Next to “Start”, choose how long the computer has to be idle before it starts.
+2. Choose one. The large picture at the top shows how it moves. To see it on the whole screen, press Start Now, and move the pointer to come back.
+3. To change its speed, colors and so on, press Options…. Restore Defaults brings back what it was like before.
+4. Next to “Start”, choose how long the computer has to be idle before it starts.
 
 To change when the display turns off or the computer sleeps, open [Power](byo-settings:power). Videos keep it awake. To be asked for your password afterward, turn on locking in [Lock Screen](byo-settings:lock).
 

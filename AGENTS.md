@@ -710,7 +710,7 @@ people goes through one of them, and dates, numbers and money through `byo_kit::
 [`apps/translations/TRANSLATIONS.md`](apps/translations/TRANSLATIONS.md).
 
 For other programs, `byo-localization` translates what they say. An app ships `.po` files (`+catalog main path=…`), makes a `t` for each text, such as `+t left message="{count} note" plural="{count} notes" arg-count=3`, and shows it with
-`content=$t(left)` (`Prop::refer` in Rust). If the language changes, so do all texts, without the app. Words such as “Cancel” are translated already. Never put sentences together from parts, and give what people have
+`content=$t(left)` (`Prop::refer` in Rust). What isn't shown, such as the name of a file, is asked for with `?text 0 main message=Untitled`, also in another `language`. If the language changes, so do all texts, without the app. Words such as “Cancel” are translated already. Never put sentences together from parts, and give what people have
 written as an argument. Arabic and Hebrew go from right to left: views with `dir-auto` are turned around, if they use `ps-4`, `me-2`, `start-0` and `border-s` instead of `pl-4` and so on. Places that are computed are `start=` and `translate-start=`, with events from `byo_kit::mirror::event`; what must stay gets `dir-ltr`. See
 [`services/localization/LOCALIZATION.md`](services/localization/LOCALIZATION.md).
 
@@ -1096,7 +1096,8 @@ or logs. See [`services/backup/BACKUP.md`](services/backup/BACKUP.md).
 
 `byo-agents` shows sessions with coding agents, which `byo-assistant` starts as programs and talks to over the Agent Client Protocol (`libs/acp`), also without
 the window. What they write is only data, and what they ask for is only done if someone allows it. See
-[`apps/agents/AGENTS-APP.md`](apps/agents/AGENTS-APP.md).
+[`apps/agents/AGENTS-APP.md`](apps/agents/AGENTS-APP.md). They get MCP servers of ours to see and use apps, draw on the screen, arrange windows, change settings and show windows. An app
+that shows secrets or decides who may do what must be denied in the profile `computer-use` of `firewall.toml`, see [`ASSISTANT.md`](services/assistant/ASSISTANT.md#tools-for-agents).
 
 ### Writing tools
 

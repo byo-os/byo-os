@@ -3,7 +3,7 @@
 //! All that is done goes through [`System`], so tests see it without a disk. Nothing is a shell command, so no name or password can
 //! be taken for one.
 
-use byo_kit::tr;
+use byo_kit::{formats, tr};
 use std::path::{Path, PathBuf};
 
 use crate::disks::{BIOS_BOOT, ESP, GIB, MIB};
@@ -49,6 +49,8 @@ pub trait System {
 pub enum Say {
     Step(&'static str),
     Percent(u8),
+    /// Something goes on, but nobody knows for how long.
+    Unknown,
 }
 
 /// The partitions of the new system
@@ -135,6 +137,8 @@ pub struct Engine<'a> {
 /// The subvolumes of btrfs, with where they are in the system. Each can be put back to how it was without the others. These names
 /// are what other tools for snapshots expect, too.
 const VOLUMES: [(&str, &str); 3] = [("@", ""), ("@home", "home"), ("@swap", "swap")];
+/// What has to be free in a partition for UEFI that others use, too. The signed ones of Ubuntu take about 6 MB.
+const FOR_BOOT_LOADER: u64 = 10 * MIB;
 /// How they are mounted, apart from `subvol`
 const HOW: &str = "compress=zstd:1,noatime";
 
@@ -165,6 +169,7 @@ impl<'a> Engine<'a> {
 
     fn do_all(&mut self) -> Done {
         self.step(tr!("Preparing the disk"), 0);
+        self.look_for_room()?;
         self.look_for_server()?;
         let parts = self.partition()?;
         self.format_and_mount(&parts)?;
@@ -173,6 +178,7 @@ impl<'a> Engine<'a> {
         variables.push(("SWAP", swap.clone().unwrap_or_default()));
         if let Some(install) = self.flavor.install.clone() {
             self.step(tr!("Installing the system"), 5);
+            (self.say)(Say::Unknown);
             let login = format!("{}:{}\n", self.plan.user, self.plan.password);
             let install = install.to_string_lossy().into_owned();
             self.system.run_with(&variables, &install, &[], &login)?;
@@ -189,6 +195,40 @@ impl<'a> Engine<'a> {
         self.step(tr!("Making the disk start up"), 88);
         self.finish(&variables)?;
         self.take_along()
+    }
+
+    /// The partition of other systems that ours puts its boot loader into can be full, as Windows only makes it 100 MB large. That
+    /// would only be known in the end.
+    fn look_for_room(&mut self) -> Done {
+        let others = self.plan.disk.esp();
+        let has_to_fit = self.plan.place != Place::Whole && self.system.has_uefi();
+        let Some(esp) = others.filter(|_| has_to_fit) else {
+            return Ok(());
+        };
+        let (path, is_open) = (esp.path.clone(), esp.is_open);
+        if !is_open {
+            let target = self.target.clone();
+            self.system.make_folder(&target)?;
+            let place = target.to_string_lossy();
+            self.run("mount", &["-t", "vfat", "-o", "ro", &path, &place])?;
+        }
+        let said = self.run("df", &["--block-size=1", "--output=avail", &path]);
+        if !is_open {
+            let place = self.target.to_string_lossy().into_owned();
+            self.run("umount", &[&place])?;
+        }
+        let free = said?.lines().last().and_then(|l| l.trim().parse().ok());
+        let free: u64 = free.ok_or_else(|| format!("df doesn’t say how full {path} is"))?;
+        if free >= FOR_BOOT_LOADER {
+            return Ok(());
+        }
+        let (free, needed) = (formats::bytes(free), formats::bytes(FOR_BOOT_LOADER));
+        Err(tr!(
+            "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk.",
+            path,
+            free,
+            needed
+        ))
     }
 
     /// Without the internet, it would only fail after the disk has been changed.
@@ -683,6 +723,8 @@ mod tests {
         after: String,
         /// What fails
         bad: &'static str,
+        /// Almost nothing is free in the partition for UEFI.
+        is_full: bool,
     }
 
     impl System for Invented {
@@ -703,6 +745,8 @@ mod tests {
             self.log.push(format!("{command}{input}"));
             Ok(match (program, arguments) {
                 ("sfdisk", ["--json", _]) => self.after.clone(),
+                ("df", _) if self.is_full => "Avail\n 2097152\n".into(),
+                ("df", _) => "   Avail\n52428800\n".into(),
                 ("blkid", [.., device]) => format!("uuid-of-{}\n", &device[5..]),
                 _ => String::new(),
             })
@@ -873,6 +917,22 @@ mod tests {
         assert!(why.unwrap_err().contains("“packages.example”"));
         let log = system.log.join("\n");
         assert!(!log.contains("sfdisk") && !log.contains("wipefs"), "{log}");
+    }
+
+    #[test]
+    fn nothing_changes_if_the_boot_loader_has_no_room() {
+        let mut plan = plan();
+        plan.place = Place::Free(plan.disk.gap().unwrap());
+        let mut system = Invented {
+            has_uefi: true,
+            is_full: true,
+            ..Invented::default()
+        };
+        let why = install(&plan, &mut system).unwrap_err();
+        assert!(why.contains("/dev/nvme0n1p1"), "{why}");
+        let log = system.log.join("\n");
+        assert!(log.contains("mount -t vfat -o ro /dev/nvme0n1p1"), "{log}");
+        assert!(!log.contains("sfdisk") && !log.contains("mkfs"), "{log}");
     }
 
     #[test]

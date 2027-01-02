@@ -281,6 +281,100 @@ msgstr "Modus"
 msgid "Image"
 msgstr "Afbeelding"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "{app} zien en gebruiken"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "{app} zien"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Het hele bureaublad zien en gebruiken"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Het hele bureaublad zien"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Vensters schikken"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Zien welke vensters open zijn"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Geopende apps"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Instellingen lezen"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "De instellingen in ‘{domain}’ wijzigen"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Op het scherm tekenen"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "‘{window}’ op de voorgrond plaatsen"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "‘{window}’ maximaliseren"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "De grootte van ‘{window}’ herstellen"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "‘{window}’ naast andere vensters plaatsen ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "‘{window}’ schermvullend weergeven"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "‘{window}’ minimaliseren"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "‘{window}’ naar een ander bureaublad verplaatsen ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "‘{window}’ naar een ander scherm verplaatsen ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "‘{window}’ sluiten"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "{app} openen"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "De instelling ‘{key}’ in ‘{domain}’ wijzigen"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Standaard"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "De wijziging kan niet ongedaan worden gemaakt"
+
 #~ msgid "Input"
 #~ msgstr "Invoer"
 

@@ -484,6 +484,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "セッションが表示されていないときに、エージェントが完了した場合や応答が必要な場合に通知を表示します。"
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "アプリの表示と使用の許可をエージェントが求められるようにします。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "画面への描画の許可をエージェントが求められるようにします。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "ウィンドウの配置、アプリを開くこと、設定の変更の許可をエージェントが求められるようにします。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "エージェントが独自のウィンドウを表示できるようにします。"
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "エージェントに決して見せないアプリのID（スペース区切り）。"
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "ダークまたはライトの外観。"
 
@@ -1906,6 +1926,10 @@ msgstr "スクリーンセーバー「メッセージ」に表示する文。"
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "スクリーンセーバー「ピクチャ」に使う画像のフォルダー。空の場合はピクチャフォルダー。"
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "スクリーンセーバーについて変更した内容（“pipes.speed=1.5”など）。"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

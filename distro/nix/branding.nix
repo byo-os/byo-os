@@ -46,6 +46,8 @@ runCommand "${brand.ID}-branding"
     HOME=$PWD sh top/distro/lib/brand.sh "$PWD/root" os-release
     mkdir $out
     mv root/usr/share $out/share
+    # It shows the name of the layout, which is a path in the store here.
+    rm $out/share/plymouth/themes/*/keyboard.png $out/share/plymouth/themes/*/keymap-render.png
     sed -i "s|/usr/share/plymouth|$out/share/plymouth|" $out/share/plymouth/themes/*/*.plymouth
     # The menu on computers without UEFI
     magick -size 800x600 "xc:$COLOR" $out/share/grub/themes/$ID/logo.png -gravity north -geometry +0+40 -composite $out/menu.png

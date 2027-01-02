@@ -4565,6 +4565,10 @@ msgstr "Удаа бүр өөр дэлгэц амраагч гарна."
 msgid "Start Now"
 msgstr "Одоо эхлүүлэх"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Сонголт…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6333,6 +6337,10 @@ msgstr "Дэлгэц амраагчийн мессеж"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Дэлгэц амраагчийн хавтас"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Дэлгэц амраагчийн сонголт"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

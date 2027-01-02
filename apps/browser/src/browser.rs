@@ -23,6 +23,7 @@ use byo_kit::share;
 use byo_kit::tr;
 use byo_web_app::fetch::Found;
 use byo_web_app::store::Store;
+use byo_webview::contents;
 use byo_webview::url::Url;
 use byo_webview::words::{Do, Here, Words};
 
@@ -2059,7 +2060,13 @@ impl Browser {
                 false
             }
             ("address", "input") => {
+                let shown = self.front(n).and_then(|t| self.tabs.get(&t));
+                let shown = shown.map(draw::shown_address).unwrap_or_default();
                 if let Some(window) = self.window(n) {
+                    // The field takes another value for a new text, and would lose what was typed.
+                    if window.typed.is_none() {
+                        window.address = shown;
+                    }
                     window.typed = Some(value.to_owned());
                     window.is_addressing = true;
                 }
@@ -2586,6 +2593,9 @@ impl Browser {
                 if let ("text-context", Some(("page", t))) = (kind.as_str(), split(&target)) {
                     return self.text_context(t, seq, get(&props, "seat").unwrap_or_default());
                 }
+                if let ("page-contents", Some(("page", t))) = (kind.as_str(), split(&target)) {
+                    return self.page_contents(t, seq, &props);
+                }
                 let answer = match (kind.as_str(), split(&target)) {
                     ("paste", _) => match self.copies.iter().find(|c| c.id == target) {
                         Some(copy) => exchange::paste(&copy.items, &props),
@@ -2616,6 +2626,21 @@ impl Browser {
                 _ => {}
             },
             _ => {}
+        }
+    }
+
+    /// What is written on a page, for those that can't see it. The engine answers, see `contents.rs` of `byo-webview`.
+    fn page_contents(&mut self, t: u64, seq: u64, props: &[Prop]) {
+        let node = get(props, "node").and_then(|n| n.parse().ok());
+        let Some(tab) = self.tabs.get_mut(&t).filter(|t| t.view.is_some()) else {
+            let error = [val("error", "unhandled")];
+            return self
+                .out
+                .batch(|em| em.response("page-contents", seq, &error));
+        };
+        tab.readers.push((seq, node));
+        for (name, values) in contents::questions(node, has(props, "reveal")) {
+            self.view(t, name, values);
         }
     }
 

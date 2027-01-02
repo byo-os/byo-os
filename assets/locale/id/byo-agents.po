@@ -51,6 +51,11 @@ msgstr "Sesi"
 msgid "Go to Waiting Session"
 msgstr "Buka Sesi yang Menunggu"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "Akses Komputer…"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "Sesi Berikutnya"
@@ -97,6 +102,10 @@ msgstr "Sesi Baru"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} di {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "Akses Komputer"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -276,6 +285,34 @@ msgid "Not installed"
 msgstr "Belum diinstal"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "Diizinkan untuk sesi ini"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "Agen tidak diizinkan menggunakan aplikasi lain."
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "Perubahan oleh agen"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "Diurungkan"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "Tidak dapat diurungkan"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "Hapus Gambar"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "Tautan ini ditulis oleh agen. Tautan ini mengarah ke:"
 
@@ -330,6 +367,42 @@ msgstr "Beri tahu saat agen selesai atau menunggu"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "Hanya jika sesinya tidak terlihat"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "Alat untuk agen"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "Melihat dan menggunakan aplikasi"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "Anda ditanya dahulu untuk setiap aplikasi. Perubahan berlaku untuk sesi baru."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "Menggambar di layar"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "Mengatur jendela dan mengubah pengaturan"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "Anda ditanya sebelum setiap perubahan dan dapat mengurungkannya."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "Menampilkan jendela sendiri"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "Aplikasi yang tidak pernah dilihat agen"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "ID aplikasi, dipisahkan dengan spasi"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -433,10 +506,6 @@ msgid "Stopping {name}…"
 msgstr "Menghentikan {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} menunggu jawaban Anda"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} sedang bekerja…"
 
@@ -518,8 +587,88 @@ msgid "Allow {name} to open a website?"
 msgstr "Izinkan {name} membuka situs web?"
 
 #: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "Perintah"
+msgid "Allow {name} to change a window?"
+msgstr "Izinkan {name} mengubah jendela?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "Izinkan {name} membuka aplikasi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "Izinkan {name} mengubah pengaturan?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "Izinkan {name} melihat dan menggunakan {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "Izinkan {name} melihat {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "Izinkan {name} melihat dan menggunakan seluruh desktop?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "Izinkan {name} melihat seluruh desktop?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "Izinkan {name} mengatur jendela?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "Izinkan {name} melihat jendela yang terbuka?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "Izinkan {name} membuka aplikasi apa pun?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "Izinkan {name} membaca pengaturan Anda?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "Izinkan {name} mengubah pengaturan apa pun?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "Izinkan {name} menggambar di layar?"
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "Sampai sesi berakhir, agen dapat melakukan apa pun yang dapat Anda lakukan di sana, seperti mengirim atau menghapus sesuatu."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "Agen melihat semua isi jendela aplikasi ini sampai sesi berakhir."
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Sampai sesi berakhir, agen dapat mengeklik dan mengetik di mana saja, mengatur jendela, dan membuka aplikasi. Hanya aplikasi berisi kata sandi dan pertanyaan seperti ini yang tidak dapat dijangkaunya."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "Agen melihat semua yang ada di layar Anda sampai sesi berakhir, kecuali aplikasi berisi kata sandi dan pertanyaan seperti ini."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "Agen melihat judul semua jendela, yang dapat memuat nama file dan situs web."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "Agen melihat pengaturan desktop dan aplikasi."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "Agen dapat menampilkan panah, teks, dan bentuk di atas semua jendela. Anda dapat menghapusnya kapan saja."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "Alasan yang diberikan agen"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -542,6 +691,19 @@ msgstr "Baris"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Variabel"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "ID aplikasi"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "Nilai saat ini"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "Nilai baru"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -571,11 +733,57 @@ msgstr "Buka di Browser"
 msgid "Don’t Open"
 msgstr "Jangan Buka"
 
+#: apps/agents/src/stage.rs
+msgid "Allow Whole Desktop"
+msgstr "Izinkan Seluruh Desktop"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "Izinkan Semua Perubahan Jendela untuk Sesi Ini"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "Izinkan Membuka Aplikasi untuk Sesi Ini"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "Izinkan Semua Perubahan di “{domain}” untuk Sesi Ini"
+
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} lainnya"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "Hingga agen selesai"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} menunggu jawaban Anda"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "Agen melihat semua jendela aplikasi ini serta dapat mengeklik dan mengetik di dalamnya. Agen dapat melakukan apa pun yang dapat Anda lakukan di sana, seperti mengirim, menghapus, atau menjalankan sesuatu."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "Agen melihat semua jendela aplikasi ini dan semua isinya."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "Agen melihat semua yang ada di layar Anda serta dapat mengeklik dan mengetik di mana saja. Hanya aplikasi berisi kata sandi dan pertanyaan seperti ini yang tidak dapat dijangkaunya."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "Agen melihat semua yang ada di layar Anda, kecuali aplikasi berisi kata sandi dan pertanyaan seperti ini."
+
+#~ msgid "Command"
+#~ msgstr "Perintah"
+
+#~ msgid "Change"
+#~ msgstr "Ubah"
+
+#~ msgid "Allow This Time"
+#~ msgstr "Izinkan Kali Ini"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "Izinkan untuk Sesi Ini"
 
 #~ msgid "Queue"
 #~ msgstr "Antrean"

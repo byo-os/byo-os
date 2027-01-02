@@ -51,6 +51,11 @@ msgstr "Session"
 msgid "Go to Waiting Session"
 msgstr "Gå till väntande session"
 
+#. What the agent is allowed to do on this computer
+#: apps/agents/src/draw.rs
+msgid "Computer Access…"
+msgstr "Datoråtkomst …"
+
 #: apps/agents/src/draw.rs
 msgid "Next Session"
 msgstr "Nästa session"
@@ -97,6 +102,10 @@ msgstr "Ny session"
 #: apps/agents/src/draw.rs
 msgid "{agent} in {folder}"
 msgstr "{agent} i {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Computer Access"
+msgstr "Datoråtkomst"
 
 #: apps/agents/src/draw.rs
 msgid "Earlier Sessions"
@@ -277,6 +286,34 @@ msgid "Not installed"
 msgstr "Inte installerad"
 
 #: apps/agents/src/draw.rs
+msgid "Allowed for this session"
+msgstr "Tillåtet för den här sessionen"
+
+#: apps/agents/src/draw.rs
+msgid "The agent isn’t allowed to use other apps."
+msgstr "Agenten får inte använda andra appar."
+
+#: apps/agents/src/draw.rs
+msgid "Changes by the agent"
+msgstr "Ändringar av agenten"
+
+#: apps/agents/src/draw.rs
+msgid "Undone"
+msgstr "Ångrad"
+
+#: apps/agents/src/draw.rs
+msgid "{old} → {new}"
+msgstr "{old} → {new}"
+
+#: apps/agents/src/draw.rs
+msgid "Can’t be undone"
+msgstr "Kan inte ångras"
+
+#: apps/agents/src/draw.rs
+msgid "Clear Drawings"
+msgstr "Rensa ritningar"
+
+#: apps/agents/src/draw.rs
 msgid "This link was written by the agent. It leads to:"
 msgstr "Länken är skriven av agenten. Den leder till:"
 
@@ -331,6 +368,42 @@ msgstr "Meddela när en agent är klar eller väntar"
 #: apps/agents/src/settings.rs
 msgid "Only if its session isn’t visible"
 msgstr "Endast om dess session inte är synlig"
+
+#: apps/agents/src/settings.rs
+msgid "Tools for agents"
+msgstr "Verktyg för agenter"
+
+#: apps/agents/src/settings.rs
+msgid "See and use apps"
+msgstr "Se och använda appar"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked about each app first. Changes apply to new sessions."
+msgstr "Du tillfrågas först om varje app. Ändringar gäller nya sessioner."
+
+#: apps/agents/src/settings.rs
+msgid "Draw on the screen"
+msgstr "Rita på skärmen"
+
+#: apps/agents/src/settings.rs
+msgid "Arrange windows and change settings"
+msgstr "Ordna fönster och ändra inställningar"
+
+#: apps/agents/src/settings.rs
+msgid "You’re asked before each change, and can undo it."
+msgstr "Du tillfrågas före varje ändring och kan ångra den."
+
+#: apps/agents/src/settings.rs
+msgid "Show windows of their own"
+msgstr "Visa egna fönster"
+
+#: apps/agents/src/settings.rs
+msgid "Apps that agents never see"
+msgstr "Appar som agenter aldrig ser"
+
+#: apps/agents/src/settings.rs
+msgid "App IDs, separated by spaces"
+msgstr "App-ID:n, åtskilda med mellanslag"
 
 #: apps/agents/src/stage.rs
 msgid "{count} more line"
@@ -437,10 +510,6 @@ msgid "Stopping {name}…"
 msgstr "Stoppar {name} …"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} väntar på ditt svar"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} arbetar …"
 
@@ -522,8 +591,88 @@ msgid "Allow {name} to open a website?"
 msgstr "Vill du tillåta att {name} öppnar en webbplats?"
 
 #: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "Kommando"
+msgid "Allow {name} to change a window?"
+msgstr "Vill du tillåta att {name} ändrar ett fönster?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open an app?"
+msgstr "Vill du tillåta att {name} öppnar en app?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a setting?"
+msgstr "Vill du tillåta att {name} ändrar en inställning?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use {app}?"
+msgstr "Vill du tillåta att {name} ser och använder {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see {app}?"
+msgstr "Vill du tillåta att {name} ser {app}?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see and use the whole desktop?"
+msgstr "Vill du tillåta att {name} ser och använder hela skrivbordet?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see the whole desktop?"
+msgstr "Vill du tillåta att {name} ser hela skrivbordet?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to arrange windows?"
+msgstr "Vill du tillåta att {name} ordnar fönster?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to see which windows are open?"
+msgstr "Vill du tillåta att {name} ser vilka fönster som är öppna?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open apps?"
+msgstr "Vill du tillåta att {name} öppnar appar?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read your settings?"
+msgstr "Vill du tillåta att {name} läser dina inställningar?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change settings?"
+msgstr "Vill du tillåta att {name} ändrar inställningar?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to draw on the screen?"
+msgstr "Vill du tillåta att {name} ritar på skärmen?"
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "Tills sessionen är slut kan den göra allt där som du kan, till exempel skicka eller radera något."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "Den ser allt i den här appens fönster tills sessionen är slut."
+
+#: apps/agents/src/stage.rs
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Tills sessionen är slut kan den klicka och skriva var som helst, ordna fönster och öppna appar. Bara appar med lösenord och frågor som den här är utom räckhåll."
+
+#: apps/agents/src/stage.rs
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "Den ser allt på din skärm tills sessionen är slut, utom appar med lösenord och frågor som den här."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the titles of all windows, which can contain names of files and websites."
+msgstr "Agenten ser titlarna på alla fönster, som kan innehålla namn på filer och webbplatser."
+
+#: apps/agents/src/stage.rs
+msgid "The agent sees the settings of the desktop and apps."
+msgstr "Agenten ser inställningarna för skrivbordet och appar."
+
+#: apps/agents/src/stage.rs
+msgid "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+msgstr "Agenten kan visa pilar, text och former ovanpå alla fönster. Du kan rensa dem när som helst."
+
+#: apps/agents/src/stage.rs
+msgid "Reason given by the agent"
+msgstr "Agentens motivering"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -546,6 +695,19 @@ msgstr "Rader"
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Variabel"
+
+#: apps/agents/src/stage.rs
+msgid "App ID"
+msgstr "App-ID"
+
+#. The value of a setting that is there now
+#: apps/agents/src/stage.rs
+msgid "Current value"
+msgstr "Nuvarande värde"
+
+#: apps/agents/src/stage.rs
+msgid "New value"
+msgstr "Nytt värde"
 
 #: apps/agents/src/stage.rs
 msgid "{name} (optional)"
@@ -575,12 +737,58 @@ msgstr "Öppna i webbläsare"
 msgid "Don’t Open"
 msgstr "Öppna inte"
 
+#: apps/agents/src/stage.rs
+msgid "Allow Whole Desktop"
+msgstr "Tillåt hela skrivbordet"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Window Changes for This Session"
+msgstr "Tillåt alla fönsterändringar för den här sessionen"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Opening Apps for This Session"
+msgstr "Tillåt att appar öppnas för den här sessionen"
+
+#: apps/agents/src/stage.rs
+msgid "Allow All Changes in “{domain}” for This Session"
+msgstr "Tillåt alla ändringar i ”{domain}” för den här sessionen"
+
 #. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} till"
 msgstr[1] "{count} till"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "Tills agenten är klar"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} väntar på ditt svar"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "Agenten ser alla fönster i den här appen och kan klicka och skriva i dem. Den kan göra allt där som du kan, till exempel skicka, radera eller köra något."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "Agenten ser alla fönster i den här appen och allt som finns i dem."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "Agenten ser allt på din skärm och kan klicka och skriva var som helst. Bara appar med lösenord och frågor som den här är utom räckhåll."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "Agenten ser allt på din skärm, utom appar med lösenord och frågor som den här."
+
+#~ msgid "Command"
+#~ msgstr "Kommando"
+
+#~ msgid "Change"
+#~ msgstr "Ändra"
+
+#~ msgid "Allow This Time"
+#~ msgstr "Tillåt den här gången"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "Tillåt för den här sessionen"
 
 #~ msgid "Queue"
 #~ msgstr "Köa"

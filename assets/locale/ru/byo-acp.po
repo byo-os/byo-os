@@ -281,6 +281,100 @@ msgstr "Режим"
 msgid "Image"
 msgstr "Изображение"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "Видеть и использовать {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "Видеть {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Видеть и использовать весь рабочий стол"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Видеть весь рабочий стол"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Упорядочивать окна"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Видеть, какие окна открыты"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Открытые приложения"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Читать настройки"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "Изменять настройки в «{domain}»"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Рисовать на экране"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "Переместить «{window}» на передний план"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "Развернуть «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "Восстановить размер «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "Разместить «{window}» рядом с другими окнами ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "Показать «{window}» во весь экран"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "Свернуть «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "Переместить «{window}» на другой рабочий стол ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "Переместить «{window}» на другой экран ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "Закрыть «{window}»"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "Открыть {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "Изменить настройку «{key}» в «{domain}»"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "По умолчанию"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Не удалось отменить изменение"
+
 #~ msgid "Input"
 #~ msgstr "Ввод"
 

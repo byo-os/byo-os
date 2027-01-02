@@ -6,10 +6,12 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt::Write;
+use std::sync::OnceLock;
 
 use byo::protocol::{Command, Prop, RequestKind};
 use byo::tree::arrange_children;
 use byo_orchestrator::channel::TrackedUnboundedReceiver;
+use byo_orchestrator::firewall::{Access, Firewall, Profiles};
 use byo_orchestrator::process::WriteMsg;
 use byo_orchestrator::router::{Router, RouterMsg};
 
@@ -136,8 +138,25 @@ impl Screen {
     }
 }
 
-const OBSERVED: [&str; 4] = ["view,text", "view", "text", "view,text,panel,button,dialog"];
+/// The last one doesn't see what is of one of the apps.
+const OBSERVED: [&str; 5] = [
+    "view,text",
+    "view",
+    "text",
+    "view,text,panel,button,dialog",
+    "view,text without other",
+];
 const APPS: [u32; 2] = [11, 12];
+
+fn without_others() -> Access {
+    static ACCESS: OnceLock<Access> = OnceLock::new();
+    let make = || {
+        let rules = ["allow all".to_owned(), "deny observe * to other".to_owned()];
+        let firewall = Firewall::built_in();
+        firewall.access("screen", &rules, &Profiles::None).unwrap()
+    };
+    ACCESS.get_or_init(make).clone()
+}
 
 struct World {
     router: Router,
@@ -172,9 +191,13 @@ impl World {
     }
 
     async fn join(&mut self, id: u32, types: &'static str) {
-        let (process, rx) = mock_process(id, &format!("screen{id}"));
+        let (mut process, rx) = mock_process(id, &format!("screen{id}"));
+        let (observed, without) = types.split_once(" without ").unwrap_or((types, ""));
+        if !without.is_empty() {
+            process.access = without_others();
+        }
         self.router.add_process(process);
-        send_byo(&mut self.router, pid(id), &format!("#observe {types}")).await;
+        send_byo(&mut self.router, pid(id), &format!("#observe {observed}")).await;
         self.screens.push((id, types, Screen::default(), rx));
     }
 

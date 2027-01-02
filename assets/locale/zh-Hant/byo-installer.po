@@ -46,6 +46,10 @@ msgid "Making the disk start up"
 msgstr "正在將磁碟設為可開機"
 
 #: apps/installer/src/engine.rs
+msgid "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk."
+msgstr "此電腦啟動所用的分割區「{path}」幾乎已滿。該分割區需要 {needed}，但只有 {free} 可用。請從另一個系統釋放空間，然後再試一次。磁碟未作任何更改。"
+
+#: apps/installer/src/engine.rs
 msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
 msgstr "系統需從「{server}」下載，但該伺服器沒有回應。請連接網際網路，然後再試一次。磁碟未作任何更改。"
 

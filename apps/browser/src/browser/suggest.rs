@@ -170,7 +170,6 @@ impl Browser {
             if let Some(window) = self.window(n) {
                 window.parts.bar.clear();
                 window.parts.foot.clear();
-                window.address = "\u{0}".into();
             }
         }
         self.draw(n);

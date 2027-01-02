@@ -96,7 +96,47 @@ msgstr "아직 선택하지 않음"
 msgid "Choose a fruit"
 msgstr "과일 선택"
 
+#. What only shows something, or leads somewhere else
 #: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "표시등, 링크 및 도움말"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "상태 표시등"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "느림"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "실패"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "링크"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "방문함"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "용어"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "도움말 버튼"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
 msgid "Numbers"
 msgstr "숫자"
 
@@ -136,45 +176,6 @@ msgstr "음량"
 #: apps/gallery/src/draw.rs
 msgid "Balance"
 msgstr "밸런스"
-
-#. What only shows something, or leads somewhere else
-#: apps/gallery/src/draw.rs
-msgid "Lights, links and help"
-msgstr "표시등, 링크 및 도움말"
-
-#: apps/gallery/src/draw.rs
-msgid "Status lights"
-msgstr "상태 표시등"
-
-#: apps/gallery/src/draw.rs
-msgid "Slow"
-msgstr "느림"
-
-#: apps/gallery/src/draw.rs
-msgid "Failed"
-msgstr "실패"
-
-#: apps/gallery/src/draw.rs
-msgid "Links"
-msgstr "링크"
-
-#: apps/gallery/src/draw.rs
-msgid "Website"
-msgstr "웹 사이트"
-
-#. A link that someone has followed before
-#: apps/gallery/src/draw.rs
-msgid "Visited"
-msgstr "방문함"
-
-#. A word that is explained when one presses it
-#: apps/gallery/src/draw.rs
-msgid "Term"
-msgstr "용어"
-
-#: apps/gallery/src/draw.rs
-msgid "Help button"
-msgstr "도움말 버튼"
 
 #: apps/gallery/src/draw.rs
 msgid "Number"

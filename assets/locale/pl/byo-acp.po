@@ -281,6 +281,100 @@ msgstr "Tryb"
 msgid "Image"
 msgstr "Obraz"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "Widzieć i używać {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "Widzieć {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Widzieć całe Biurko i go używać"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Widzieć całe Biurko"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Rozmieszczać okna"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Widzieć, które okna są otwarte"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Otwarte aplikacje"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Odczytywać ustawienia"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "Zmieniać ustawienia w „{domain}”"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Rysować na ekranie"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "Przenieś „{window}” na wierzch"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "Zmaksymalizuj „{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "Przywróć rozmiar „{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "Umieść „{window}” obok innych okien ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "Pokaż „{window}” na pełnym ekranie"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "Zminimalizuj „{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "Przenieś „{window}” na inne biurko ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "Przenieś „{window}” na inny ekran ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "Zamknij „{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "Otwórz {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "Zmień ustawienie „{key}” w „{domain}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Domyślne"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Nie udało się cofnąć zmiany"
+
 #~ msgid "Input"
 #~ msgstr "Wejście"
 

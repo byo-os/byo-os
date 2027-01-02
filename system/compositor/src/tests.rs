@@ -2156,6 +2156,22 @@ fn input_methods_are_clients_like_others() {
 }
 
 #[test]
+fn a_seat_can_do_without_input_methods() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "+ime i:m +seat t:s no-ime +keyboard t:k seat=s .focus a:one seat=t:s",
+    );
+    press(&mut app, "t:k", "x", "x");
+    // It is only answered after that.
+    send(&mut app, "?typed 5 t:k");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(sent.contains(&"textinput a:one x".into()), "{sent:?}");
+    assert!(!sent.iter().any(|s| s.contains("i:m")), "{sent:?}");
+}
+
+#[test]
 fn keyboards_on_the_screen_know_about_all_fields() {
     let (mut app, output) = app_with_output();
     send(&mut app, FIELDS);
@@ -6185,6 +6201,90 @@ fn pointers_of_others() {
     assert!(run(&mut app, ".point b:p x=50 y=250").is_empty());
 }
 
+/// An agent may only use one window, or all but some.
+#[test]
+fn guests_that_may_not_use_everything() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +keyboard compositor:keyboard seat=seat
+         +shortcut c:s keys=\"Ctrl+k\"
+         +view a:w class=\"absolute left-0 top-0 flex flex-col\" width=100 height=100 {
+             +view a:in width=100 height=50 focusable events=\"click,textinput,pointerdown\"
+         }
+         +view b:w class=\"absolute left-0 top-[100px] flex flex-col\" width=100 height=100 {
+             +view b:in width=100 height=50 focusable events=\"click,textinput,pointerdown\"
+             +view b:own width=100 height=50 events=\"click,pointerdown\"
+         }
+         +view a:over order=5 class=\"absolute left-0 top-0\" width=20 height=200 events=\"click,pointerdown\"",
+    );
+    send(
+        &mut app,
+        "+seat g:seat +keyboard g:k seat=seat remote within=\"b:w\" +pointer g:p seat=seat within=\"b:w\"",
+    );
+    let click = |app: &mut App, x: u32, y: u32| -> Vec<String> {
+        for step in [
+            format!(".point g:p x={x} y={y}"),
+            ".press g:p".to_owned(),
+            ".release g:p".to_owned(),
+        ] {
+            queue(app, &step);
+        }
+        let sent = deliver(app, &output, unhandled);
+        let sent = sent.into_iter().filter(|e| e.starts_with("click"));
+        sent.map(|e| e.split_whitespace().nth(1).unwrap().to_owned())
+            .collect()
+    };
+    let typed = |app: &mut App, key: &str| -> Vec<String> {
+        press(app, "g:k", key, key);
+        let sent = deliver(app, &output, unhandled);
+        sent.into_iter()
+            .filter(|e| e.starts_with("textinput"))
+            .collect()
+    };
+    let none: [&str; 0] = [];
+    assert_eq!(click(&mut app, 50, 25), none);
+    assert_eq!(typed(&mut app, "x"), none, "nothing has the focus");
+    assert_eq!(click(&mut app, 50, 125), ["b:in"]);
+    assert_eq!(typed(&mut app, "x"), ["textinput b:in x"]);
+    // What is in front of it isn't clicked through.
+    assert_eq!(click(&mut app, 10, 125), none);
+
+    // Something else gives it the focus, and shortcuts are for elsewhere.
+    send(&mut app, ".focus a:in seat=g:seat");
+    assert_eq!(typed(&mut app, "x"), none);
+    send(&mut app, ".focus b:in seat=g:seat");
+    queue(
+        &mut app,
+        ".keydown g:k key=k code=KeyK mod-ctrl .keyup g:k key=k code=KeyK",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(!sent.iter().any(|e| e.starts_with("activate")), "{sent:?}");
+
+    send(
+        &mut app,
+        "@pointer g:p ~within without=\"b:own c:gone\" @keyboard g:k ~within without=\"a:w\"",
+    );
+    assert_eq!(click(&mut app, 50, 175), none);
+    assert_eq!(click(&mut app, 50, 125), ["b:in"]);
+    assert_eq!(typed(&mut app, "x"), ["textinput b:in x"]);
+    assert_eq!(click(&mut app, 50, 25), ["a:in"]);
+    assert_eq!(typed(&mut app, "x"), none);
+    queue(
+        &mut app,
+        ".focus b:in seat=g:seat .keydown g:k key=k code=KeyK mod-ctrl",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(
+        sent.iter().any(|e| e.starts_with("activate c:s")),
+        "{sent:?}"
+    );
+
+    // What is gone leaves nothing.
+    send(&mut app, "@pointer g:p within=\"c:gone\" ~without");
+    assert_eq!(click(&mut app, 50, 125), none);
+}
+
 #[test]
 fn nobody_gets_a_pointer_with_the_seat_of_another() {
     let mut app = app();
@@ -6277,6 +6377,42 @@ fn several_people_can_drag() {
         "{sent}"
     );
     assert!(!sent.contains("!drop"), "{sent}");
+}
+
+#[test]
+fn a_picture_can_leave_views_out() {
+    use bevy::ecs::system::RunSystemOnce;
+    let (mut app, _) = app_with_output();
+    send(
+        &mut app,
+        "+view w:a class=\"absolute left-[100px] top-[50px]\" width=400 height=200 {
+             +view w:inside class=\"bg-red-500\" width=50 height=50
+         }
+         +view w:over order=5 class=\"absolute left-[300px] top-0 bg-red-500\" width=400 height=400",
+    );
+    let (entity, other) = (find(&app, "w:a").unwrap(), find(&app, "w:over").unwrap());
+    let mut rects = |hidden: Vec<Entity>| {
+        let find = move |all: crate::capture::Secrets| all.rects_with(None, &hidden);
+        app.world_mut().run_system_once(find).unwrap()
+    };
+    assert!(rects(vec![]).is_empty());
+    // Not what is in front of it, as anyone can see that.
+    assert_eq!(rects(vec![entity]), [Rect::new(100.0, 50.0, 300.0, 250.0)]);
+    assert_eq!(rects(vec![other]), [Rect::new(300.0, 0.0, 700.0, 400.0)]);
+
+    // The same in a picture of a window alone, where others aren't in front
+    let inside = find(&app, "w:inside").unwrap();
+    let alone = move |all: crate::capture::Secrets| all.rects_with(Some(entity), &[inside, other]);
+    let rects = app.world_mut().run_system_once(alone).unwrap();
+    assert_eq!(rects, [Rect::new(100.0, 50.0, 150.0, 100.0)]);
+    let props = "+x x alone bare without=\"w:inside w:gone\"";
+    let byo::protocol::Command::Upsert { props, .. } = byo::parser::parse(props).unwrap().remove(0)
+    else {
+        panic!("not an object");
+    };
+    crate::screenshot::ask(app.world_mut(), "w:a".into(), 1, &props);
+    let asked = &app.world().resource::<crate::capture::AloneRequests>().0[0];
+    assert_eq!(asked.without, ["w:inside", "w:gone"]);
 }
 
 #[test]

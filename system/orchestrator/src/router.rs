@@ -578,7 +578,11 @@ impl Router {
                         continue;
                     }
                     tracing::info!("{client} observes type '{name}'");
+                    let access = self.processes.get(&from).map(|p| p.access.clone());
                     let view = self.views.entry(from).or_default();
+                    if let Some(access) = access {
+                        view.set_access(&access);
+                    }
                     let is_new = !view.types().contains(name.as_ref());
                     view.observe(name);
                     if is_new && name == "G" {
@@ -851,6 +855,7 @@ impl Router {
         }
         tracing::info!("other rules for '{}'", known.name);
         known.access = access;
+        let access = known.access.clone();
         let client = known.name.clone();
         let claims = self.claims.iter().filter(|(_, pid)| **pid == process);
         let claims = claims.filter(|(t, _)| self.has_lost(process, None, Action::Claim, t, ""));
@@ -859,6 +864,15 @@ impl Router {
             self.handle_unclaim(process, &client, &name);
         }
         self.review_views(process, None);
+        // Objects of others may not be there for it any more, or may be there again.
+        if let Some(view) = self.views.get_mut(&process)
+            && view.set_access(&access)
+        {
+            let types: Vec<String> = view.types().iter().cloned().collect();
+            let gone = view.forget(&types);
+            self.send_commands(process, gone);
+            self.resync(process);
+        }
         self.review_objects(process, None);
         self.tell_news();
     }

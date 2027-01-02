@@ -139,6 +139,12 @@ impl Small {
                 }
                 props.extend(self.is("visited").then(|| Prop::flag("visited")));
             }
+            "spinner" => {
+                props.extend(self.is("paused").then(|| Prop::flag("paused")));
+                let is_unnamed = self.name().is_none();
+                let name = || Prop::val("aria-label", tr!("In progress"));
+                props.extend(is_unnamed.then(name));
+            }
             "status-light" => {
                 props.push(Prop::val("state", self.state()));
                 props.retain(|p| p.key() != "aria-label");

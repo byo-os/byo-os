@@ -92,6 +92,7 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
             ];
             props.extend(sides.map(|(name, v)| val(name, format!("{v}"))));
         }
+        props.push(popup.whose());
         page.put("view", id, &props);
     });
     let object = popups.tree.get(&popup.id);
@@ -192,6 +193,7 @@ fn draw_level(
         val("events", events),
         val("role", role),
     ];
+    props.push(open.whose());
     props.extend(popups.device_of(open));
     props.extend(popups.accent_of(open));
     page.put_with("view", &level_id(number, index), &props, |page| {
