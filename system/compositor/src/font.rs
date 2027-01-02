@@ -330,7 +330,7 @@ impl FontStore {
         let new = (size * density / unit).round().max(1.0) * unit / density;
         // Small headings are only bold, as they were with such fonts, instead of in another one.
         let is_heading = new < size && size <= new * 1.4;
-        (is_heading || (new - size).abs() <= size * 0.15).then_some(new)
+        (is_heading || (new - size).abs() <= size * 0.17).then_some(new)
     }
 
     /// The language that a text is in, as far as that says what its characters look like: what its `lang` says, or what its

@@ -4,7 +4,7 @@
 name = "Text Mode"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "split"
 window-title = "center"
@@ -19,7 +19,7 @@ menu-bar = "window"
 titlebar-height = 20
 window-button-width = 24
 window-button-height = 16
-window-frame-width = 4
+window-frame-width = 8
 window-animation = "none"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -32,11 +32,14 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
+window-frame-top = 2
+window-frame-bottom = 16
 window-drag = "outline"
 pixel-fonts = "always"
 menu-signs = "always"
 icon-theme = "NudgeFlat"
 symbol-theme = "NudgeMonochrome"
+desktop-picture = "drawn:character-cells"
 
 [palette.light]
 backdrop = "#7f7faa"
@@ -114,6 +117,7 @@ font-size = 16
 font = "BYO Pixel Mono, Liberation Mono"
 bold-font = "BYO Pixel Mono, Liberation Mono"
 monospace-font = "BYO Pixel Mono, Liberation Mono"
+pixel-font = "BYO Pixel Mono"
 
 [accents]
 green = { name = "Green" }
@@ -199,7 +203,7 @@ toolbar-label = "bg-transparent"
 field = "bg-field inside-fg-on-field"
 document = "bg-field inside-fg-on-field"
 field-focus = "edge-[white]"
-field-disabled = "bg-[#aaaaaa] shadow-none"
+field-disabled = "bg-[#888888] shadow-none inside-fg-black"
 token = "bg-[#00aa00] shadow-[6px_6px_0px_black] inside-fg-normal"
 token-selected = "bg-accent"
 token-wrong = "bg-control"
@@ -286,10 +290,10 @@ help-button-pressed = "bg-[#00aa00] shadow-none inside-fg-white"
 help-button-disabled = "bg-[#aaaaaa] shadow-none"
 help-button-label = "font-bold text-fg"
 help-button-label-disabled = "text-fg-faint"
-dial-knob = "rounded-full border border-line bg-linear-to-br from-edge-light via-control to-edge-dark"
+dial-knob = "rounded-full rounded-always bg-[#0000aa]"
 dial-knob-hover = ""
 dial-knob-pressed = ""
-dial-mark = "rounded-none bg-fg"
+dial-mark = "rounded-none bg-[#ffff55]"
 dial-tick = "rounded-none bg-edge-dark"
 dial-tick-on = "bg-accent"
 dial-value = "text-fg"
@@ -372,7 +376,7 @@ sheet = "bg-surface edge-[surface,surface,black,surface] shadow-[8px_8px_0px_bla
 
 # Menus
 menu = "p-menu bg-surface edge-[surface,surface,black,surface] shadow-[8px_8px_0px_black]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "bg-accent inside-fg-on-accent"
 menu-item-plain = "bg-accent inside-fg-on-accent"
@@ -409,13 +413,13 @@ launcher-item = "py-0.5 rounded-none"
 launcher-item-selected = "bg-accent inside-fg-on-accent"
 
 # Windows
-window = "bg-surface shadow-[8px_8px_0px_black]"
+window = "bg-surface shadow-[16px_32px_0px_black]"
 window-active = ""
 window-content = "bg-surface"
-window-frame = "border-4 border-[#0000aa] edge-[#aaaaaa,#0000aa,#0000aa,#aaaaaa]"
-window-frame-active = "border-[#0000aa] edge-[white,#0000aa,#0000aa,white]"
-titlebar = "bg-titlebar-inactive"
-titlebar-active = "bg-titlebar"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
+titlebar = "bg-[linear-gradient(to_bottom,#0000aa_0px,#0000aa_8px,#aaaaaa_8px,#aaaaaa_9px,#0000aa_9px)]"
+titlebar-active = "bg-[linear-gradient(to_bottom,#0000aa_0px,#0000aa_7px,white_7px,white_8px,#0000aa_8px,#0000aa_10px,white_10px,white_11px,#0000aa_11px)]"
 titlebar-text = "text-sm text-on-titlebar-inactive"
 titlebar-text-active = "text-on-titlebar"
 window-button = "bg-[#0000aa]"
@@ -485,5 +489,12 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-[#0000aa] inside-fg-white"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
+titlebar-title = "px-[8px] bg-[#0000aa]"
 select-label = "text-on-field"
+list-detail-label-selected = "text-black"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "24 10 18 10" }
+window-frame-active = { slice = "24 10 18 10" }

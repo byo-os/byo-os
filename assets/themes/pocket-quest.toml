@@ -3,7 +3,7 @@
 name = "Pocket Quest"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "left"
@@ -18,7 +18,7 @@ menu-bar = "window"
 titlebar-height = 26
 window-button-width = 20
 window-button-height = 20
-window-frame-width = 4
+window-frame-width = 12
 window-animation = "none"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -31,12 +31,15 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
+window-frame-top = 12
+window-frame-bottom = 12
 window-button-gap = 2
 window-drag = "outline"
 pixel-fonts = "always"
 icon-theme = "NudgeFlat"
 symbol-theme = "NudgeMonochrome"
 app-icon-shading = "off"
+desktop-picture = "drawn:overworld"
 
 [palette.light]
 backdrop = "#98bc8c"
@@ -105,7 +108,7 @@ check-radius = 2
 item-radius = 0
 menu-radius = 8
 card-radius = 6
-window-radius = 6
+window-radius = 0
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -149,7 +152,7 @@ button-ghost-disabled = "matter-[steps_x2,#dcecc0_#dcecc0,#98bc8c]"
 button-label = "text-fg"
 button-label-pressed = "translate-x-px translate-y-px"
 button-label-disabled = "text-fg-faint"
-button-primary-label = "font-bold text-on-accent"
+button-primary-label = "text-on-accent"
 button-primary-label-disabled = "text-on-accent/60"
 button-danger-label = "text-on-danger"
 button-danger-label-disabled = "text-on-danger/60"
@@ -286,7 +289,7 @@ help-button-pressed = "rounded-control matter-[steps_x2,#98bc8c_#98bc8c,#14282c,
 help-button-disabled = "matter-[steps_x2,#dcecc0_#dcecc0,#98bc8c]"
 help-button-label = "font-bold text-fg"
 help-button-label-disabled = "text-fg-faint"
-dial-knob = "rounded-full border border-line bg-linear-to-br from-edge-light via-control to-edge-dark"
+dial-knob = "rounded-full rounded-always border-2 border-fg bg-surface"
 dial-knob-hover = ""
 dial-knob-pressed = ""
 dial-mark = "rounded-none bg-fg"
@@ -372,7 +375,7 @@ sheet = "rounded-menu matter-[steps_x2,#dcecc0_#dcecc0,#14282c,#3c6c64,#dcecc0,#
 
 # Menus
 menu = "p-menu rounded-menu matter-[steps_x2,#dcecc0_#dcecc0,#14282c,#3c6c64,#dcecc0,#14282c]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "bg-[#14282c] inside-fg-[#dcecc0]"
 menu-item-plain = "bg-[#14282c] inside-fg-[#dcecc0]"
@@ -485,4 +488,9 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-[#98bc8c]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "14" }
+window-frame-active = { slice = "14" }

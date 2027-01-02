@@ -3,7 +3,7 @@
 name = "Phosphor"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "left"
@@ -18,7 +18,7 @@ menu-bar = "window"
 titlebar-height = 24
 window-button-width = 20
 window-button-height = 18
-window-frame-width = 4
+window-frame-width = 22
 window-animation = "none"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -31,6 +31,10 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
+desktop-picture = "drawn:wire-planet"
+window-labels = "frame"
+window-frame-top = 20
+window-frame-bottom = 38
 pixel-fonts = "always"
 icon-theme = "NudgeFlat"
 symbol-theme = "NudgeMonochrome"
@@ -101,7 +105,7 @@ check-radius = 0
 item-radius = 0
 menu-radius = 6
 card-radius = 6
-window-radius = 8
+window-radius = 9
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -111,6 +115,7 @@ progress-block = 8
 font = "BYO Pixel Mono, Liberation Mono"
 bold-font = "BYO Pixel Mono, Liberation Mono"
 monospace-font = "BYO Pixel Mono, Liberation Mono"
+pixel-font = "BYO Pixel Mono"
 
 [accents]
 green = { name = "Green" }
@@ -283,7 +288,7 @@ help-button-pressed = "rounded-control border border-accent bg-accent inside-fg-
 help-button-disabled = "opacity-50"
 help-button-label = "font-bold text-fg"
 help-button-label-disabled = "text-fg-faint"
-dial-knob = "rounded-full border border-line bg-linear-to-br from-edge-light via-control to-edge-dark"
+dial-knob = "rounded-full border-2 border-accent bg-field"
 dial-knob-hover = ""
 dial-knob-pressed = ""
 dial-mark = "rounded-none bg-fg"
@@ -369,7 +374,7 @@ sheet = "rounded-menu border-2 border-accent bg-[repeating-linear-gradient(to_bo
 
 # Menus
 menu = "p-menu rounded-menu border-2 border-accent bg-[repeating-linear-gradient(to_bottom,#04140a_0px_1px,#071d10_1px_3px)] shadow-[0px_0px_18px_#4ce48c50]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "bg-accent inside-fg-on-accent"
 menu-item-plain = "bg-accent inside-fg-on-accent"
@@ -409,8 +414,8 @@ launcher-item-selected = "bg-accent inside-fg-on-accent"
 window = "bg-[repeating-linear-gradient(to_bottom,#04140a_0px_1px,#071d10_1px_3px)] bg-surface rounded-window"
 window-active = "shadow-[0px_0px_24px_#4ce48c60]"
 window-content = "bg-[repeating-linear-gradient(to_bottom,#04140a_0px_1px,#071d10_1px_3px)]"
-window-frame = "border-2 border-line rounded-window"
-window-frame-active = "border-accent"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "bg-titlebar-inactive"
 titlebar-active = "bg-accent"
 titlebar-text = "text-sm font-bold text-on-titlebar-inactive"
@@ -482,4 +487,12 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-[repeating-linear-gradient(to_bottom,#04140a_0px_1px,#071d10_1px_3px)]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
+window-label = "text-[#8c948a] text-xs"
+window-label-active = "text-[#c8d0c4]"
+list-detail-label-selected = "text-on-accent"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "76", repeat = "tile" }
+window-frame-active = { slice = "76", repeat = "tile" }

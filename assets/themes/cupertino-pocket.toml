@@ -4,7 +4,7 @@
 name = "Cupertino Pocket"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "left"
 window-title = "center"
@@ -19,7 +19,7 @@ menu-bar = "global"
 titlebar-height = 32
 window-button-width = 26
 window-button-height = 20
-window-frame-width = 4
+window-frame-width = 10
 window-animation = "zoom"
 window-zoom = "fill"
 scroll-bars = "overlay"
@@ -32,6 +32,9 @@ tab-look = "wide"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
+desktop-picture = "drawn:droplets"
+window-frame-top = 10
+window-frame-bottom = 10
 symbol-theme = "NudgeMonochrome"
 dialog-buttons = "bar"
 app-icon-shape = "rounded"
@@ -104,7 +107,7 @@ check-radius = 4
 item-radius = 0
 menu-radius = 10
 card-radius = 10
-window-radius = 8
+window-radius = 13
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -241,7 +244,7 @@ select-list-item = "h-[16px] px-[3px]"
 select = "rounded-control border border-[#a9abae] bg-white shadow-[0px_1px_0px_#ffffffa0] inside-fg-normal"
 select-hover = "bg-[#f4f6fa]"
 select-disabled = "opacity-50"
-select-bubble = "rounded-control bg-field border border-[#8c949e] inset-shadow-sm inside-fg-normal"
+select-bubble = "inside-fg-white"
 select-bubble-hover = "bg-[#f4f6fa]"
 select-button = "w-[14px] bg-transparent"
 select-sign = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
@@ -284,7 +287,7 @@ help-button-pressed = "rounded-control border border-accent-pressed bg-[linear-g
 help-button-disabled = "opacity-50"
 help-button-label = "font-bold text-fg"
 help-button-label-disabled = "text-fg-faint"
-dial-knob = "rounded-full border border-line bg-linear-to-br from-edge-light via-control to-edge-dark"
+dial-knob = "rounded-full border border-[#8c949e] bg-[linear-gradient(to_bottom,#ffffff_0%,#c8ccd2_100%)] shadow-md"
 dial-knob-hover = ""
 dial-knob-pressed = ""
 dial-mark = "rounded-none bg-fg"
@@ -370,7 +373,7 @@ sheet = "rounded-menu bg-[#f2f3f5] border border-[#5c6876] shadow-lg"
 
 # Menus
 menu = "p-menu rounded-menu bg-[#1c2430]/90 border border-[#ffffff60] shadow-lg inside-fg-white"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-none bg-[linear-gradient(to_bottom,#058cf5_0%,#015de6_100%)] inside-fg-white"
 menu-item-plain = "rounded-none bg-[linear-gradient(to_bottom,#058cf5_0%,#015de6_100%)] inside-fg-white"
@@ -410,8 +413,8 @@ launcher-item-selected = "rounded-none bg-[linear-gradient(to_bottom,#058cf5_0%,
 window = "rounded-window bg-surface"
 window-active = ""
 window-content = "bg-[repeating-linear-gradient(to_right,#c5ccd4_0px_5px,#cbd2da_5px_7px)]"
-window-frame = "border border-[#2c3c50] rounded-window"
-window-frame-active = "border-[#141c28]"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "bg-[linear-gradient(to_bottom,#d8dde4_0%,#b4bcc6_100%)] rounded-t-window"
 titlebar-active = "rounded-t-window bg-[linear-gradient(to_bottom,#ccd6e0_0%,#b0bccc_5%,#8b9db5_49%,#8195ae_50%,#6e85a4_100%)]"
 titlebar-text = "text-base font-bold text-on-titlebar-inactive text-shadow-[0px_1px_0_#ffffff90]"
@@ -483,9 +486,14 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-[#dce0e6] border-e border-[#a4abb4]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
 segmented-first = "rounded-s-control"
 segmented-last = "rounded-e-control"
 tab-first = "rounded-s-control"
 tab-last = "rounded-e-control"
 bottom-bar = "bg-[linear-gradient(to_bottom,#434343_0%,#282828_49%,#000000_50%,#000000_100%)] inside-fg-white"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "56" }
+window-frame-active = { slice = "56" }

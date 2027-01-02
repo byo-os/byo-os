@@ -3,7 +3,7 @@
 name = "Sketchbook"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "left"
@@ -18,7 +18,7 @@ menu-bar = "window"
 titlebar-height = 30
 window-button-width = 20
 window-button-height = 20
-window-frame-width = 4
+window-frame-width = 10
 window-animation = "zoom"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -31,6 +31,10 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
+symbol-theme = "NudgeMonochrome"
+desktop-picture = "drawn:paper-planes"
+window-frame-top = 23
+window-frame-bottom = 10
 window-button-gap = 3
 icon-theme = "NudgeFlat"
 
@@ -100,7 +104,7 @@ check-radius = 4
 item-radius = 6
 menu-radius = 10
 card-radius = 10
-window-radius = 6
+window-radius = 3
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -367,7 +371,7 @@ sheet = "rounded-menu matter-[parchment_rough_25%_x2,#fdfbf4,#2c3440]"
 
 # Menus
 menu = "p-menu rounded-menu matter-[parchment_rough_25%_x2,#fdfbf4,#2c3440]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item matter-[parchment_rough_25%_,accent] inside-fg-white"
 menu-item-plain = "rounded-item matter-[parchment_rough_25%_,accent] inside-fg-white"
@@ -407,8 +411,8 @@ launcher-item-selected = "rounded-item matter-[parchment_rough_25%_,accent] insi
 window = "rounded-window bg-surface"
 window-active = ""
 window-content = "bg-surface"
-window-frame = "border-4 border-[#f4efe0] rounded-window edge-[#2c3440,#f4efe0,#2c344060]"
-window-frame-active = "border-[#fff4cc]"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "bg-titlebar-inactive border-b border-[#4c5460]"
 titlebar-active = "bg-[repeating-linear-gradient(105deg,#ffd868_0px_5px,#ffe594_5px_8px)] border-b border-[#2c3440]"
 titlebar-text = "text-base text-on-titlebar-inactive"
@@ -480,5 +484,10 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-[#eef5f8] border-e border-[#4c5460]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
 window-button-close = "matter-[parchment_rough_25%_,#ff9480,#2c3440]"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "40 28 36 28", repeat = "tile" }
+window-frame-active = { slice = "40 28 36 28", repeat = "tile" }

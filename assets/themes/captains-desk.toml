@@ -19,7 +19,7 @@ menu-bar = "window"
 titlebar-height = 30
 window-button-width = 20
 window-button-height = 20
-window-frame-width = 4
+window-frame-width = 15
 window-animation = "fade"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -32,7 +32,10 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
-desktop-picture = "drawn:cat-stars"
+symbol-theme = "NudgeMonochrome"
+desktop-picture = "drawn:plaid"
+window-frame-top = 15
+window-frame-bottom = 15
 window-button-gap = 3
 icon-theme = "Nudge"
 
@@ -102,7 +105,7 @@ check-radius = 4
 item-radius = 4
 menu-radius = 8
 card-radius = 6
-window-radius = 0
+window-radius = 2
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -146,7 +149,7 @@ button-ghost-disabled = "opacity-50"
 button-label = "text-fg text-shadow-[0px_-1px_0_#2c1408]"
 button-label-pressed = "translate-x-px translate-y-px"
 button-label-disabled = "text-fg-faint"
-button-primary-label = "font-bold text-[#3c2408] text-shadow-[0px_1px_0_#fff4c4]"
+button-primary-label = "font-bold text-[#1c0f02] text-shadow-[0px_1px_0_#fff4c4]"
 button-primary-label-disabled = "text-on-accent/60"
 button-danger-label = "text-on-danger"
 button-danger-label-disabled = "text-on-danger/60"
@@ -232,7 +235,7 @@ radio-on-hover = ""
 radio-sign = "w-[7px] h-[7px] rounded-full bg-on-field"
 switch = "rounded-full matter-[wood_-3px,#3c1e0e_#54301a]"
 switch-hover = ""
-switch-on = "matter-[leather_-2px,#1a4c3a_#2c7058]"
+switch-on = "matter-[metal_-2px,#c8983c_#8c6420]"
 switch-on-hover = ""
 switch-knob = "rounded-full matter-[metal_3px_60%,#fce8a4_#b07c28,#3c2408]"
 select-list = "bg-field edge-none border border-edge-darker p-0"
@@ -240,7 +243,7 @@ select-list-item = "h-[16px] px-[3px]"
 select = "rounded-control matter-[wood_3px,#a86438_#7c4424,#2c1408] inside-fg-normal"
 select-hover = "matter-[wood_3px,#bc7646_#90542e,#2c1408]"
 select-disabled = "opacity-50"
-select-bubble = "rounded-control matter-[parchment_-2px_60%,#efe2c0,#5c3a1c] inside-fg-on-field"
+select-bubble = "rounded-control matter-[wood_3px,#a86438_#7c4424,#2c1408] inside-fg-normal"
 select-bubble-hover = "matter-[wood_3px,#bc7646_#90542e,#2c1408]"
 select-button = "w-[14px] bg-transparent"
 select-sign = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
@@ -258,7 +261,7 @@ stepper-sign = "bg-fg"
 stepper-sign-disabled = "bg-edge-dark"
 stepper-value = "rounded-control matter-[parchment_-2px_60%,#efe2c0,#5c3a1c] inside-fg-on-field"
 slider-track = "my-[7px] h-[6px] rounded-full matter-[wood_-2px,#3c1e0e_#4c2814]"
-slider-fill = "rounded-full bg-accent"
+slider-fill = "rounded-full matter-[metal_1px,#fce8a4_#b07c28]"
 slider-fill-hover = ""
 slider-knob = "w-[18px] h-[18px] -ms-[9px] -mt-[6px] rounded-full matter-[metal_3px_60%,#fce8a4_#b07c28,#3c2408]"
 slider-face = "bg-transparent"
@@ -369,7 +372,7 @@ sheet = "rounded-menu matter-[wood_3px,#8c5230_#6c3c20,#1c0c04,#f8e09c_#7c5818,#
 
 # Menus
 menu = "p-menu rounded-menu matter-[wood_3px,#8c5230_#6c3c20,#1c0c04,#f8e09c_#7c5818,#f8e09c_#7c5818]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item matter-[leather_1px,#2c7058_#1a4c3a,#f8e09c_#7c5818] inside-fg-on-accent"
 menu-item-plain = "rounded-item matter-[leather_1px,#2c7058_#1a4c3a,#f8e09c_#7c5818] inside-fg-on-accent"
@@ -409,8 +412,8 @@ launcher-item-selected = "rounded-item matter-[leather_1px,#2c7058_#1a4c3a,#f8e0
 window = "rounded-window bg-surface"
 window-active = ""
 window-content = "matter-[wood_,#82492a_#724022]"
-window-frame = "border-4 border-[#5c3018] edge-[#f8e09c_#7c5818,#3c1e0e,#3c1e0e,#d8b050_#5c3c10]"
-window-frame-active = "border-[#743c1e]"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "matter-[wood_1px,#68402a_#4c2c1a]"
 titlebar-active = "matter-[leather_1px,#28604c_#16392d]"
 titlebar-text = "text-base font-bold text-on-titlebar-inactive text-shadow-[0px_1px_0_#100804]"
@@ -482,4 +485,9 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "matter-[wood_,#54301a_#48281a]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "matter-[wood,#6c3a20_#5e3218]"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "60", repeat = "tile" }
+window-frame-active = { slice = "60", repeat = "tile" }

@@ -1115,8 +1115,13 @@ fn text_style(
     let mut size = size;
     // There are no slanted ones of these.
     let is_upright = query.style == FontStyleRequest::Normal;
+    let of_bold = theme.bold_font().filter(|name| {
+        let first = font_store.families(Some(name), usual).swap_remove(0);
+        is_bold && font_store.pixel_size(&first, size, theme.density).is_some()
+    });
     if let Some(name) = theme
         .pixel_font()
+        .map(|name| of_bold.unwrap_or(name))
         .filter(|_| family.is_none() && is_upright)
     {
         let first = font_store.families(Some(name), usual).swap_remove(0);

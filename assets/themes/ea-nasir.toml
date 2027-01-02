@@ -4,7 +4,7 @@
 name = "Ea-nāṣir"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "center"
@@ -35,6 +35,7 @@ dial-look = "ticks"
 window-box-width = 32
 window-button-gap = 3
 symbol-theme = "NudgeMonochrome"
+desktop-picture = "drawn:ziggurat"
 
 [palette.light]
 backdrop = "#6e5238"
@@ -371,7 +372,7 @@ sheet = "rounded-menu shadow-lg matter-[clay_slab_9px,#cda476_#bd9366]"
 
 # Menus
 menu = "p-menu rounded-menu shadow-lg matter-[clay_slab_9px,#cda476_#bd9366]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item matter-[clay_slab_-5px,accent-hover_accent] inside-fg-on-accent"
 menu-item-plain = "rounded-item matter-[clay_slab_-5px,accent-hover_accent] inside-fg-on-accent"

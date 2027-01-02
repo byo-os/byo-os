@@ -4,7 +4,7 @@
 name = "Illuminated"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "center"
@@ -19,7 +19,7 @@ menu-bar = "window"
 titlebar-height = 30
 window-button-width = 20
 window-button-height = 20
-window-frame-width = 4
+window-frame-width = 16
 window-animation = "fade"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -32,6 +32,10 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
+symbol-theme = "NudgeMonochrome"
+desktop-picture = "drawn:marbled"
+window-frame-top = 16
+window-frame-bottom = 16
 icon-theme = "Nudge"
 
 [palette.light]
@@ -100,7 +104,7 @@ check-radius = 0
 item-radius = 3
 menu-radius = 6
 card-radius = 6
-window-radius = 6
+window-radius = 5
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -371,7 +375,7 @@ sheet = "bg-surface p-3"
 
 # Menus
 menu = "p-menu rounded-menu matter-[parchment_rough_1px,#f0e0b4_#e4d0a0]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item matter-[leather_1px,accent-hover_accent-pressed,#f0d080_#8c6420] inside-fg-on-accent"
 menu-item-plain = "rounded-item matter-[leather_1px,accent-hover_accent-pressed,#f0d080_#8c6420] inside-fg-on-accent"
@@ -410,9 +414,9 @@ launcher-item-selected = "rounded-item matter-[leather_1px,accent-hover_accent-p
 # Windows
 window = "rounded-window bg-surface"
 window-active = ""
-window-content = "matter-[parchment_60%,#efe0b8_#eadab0]"
-window-frame = "border-4 border-[#5c3c1c] edge-[#d8b060_#6c4818,#3c2410,#3c2410,#d8b060_#6c4818] rounded-window"
-window-frame-active = "border-[#64201c]"
+window-content = "matter-[parchment_38%,#f0e2bc_#eadab0]"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "matter-[leather,#80644a_#5c4630]"
 titlebar-active = "matter-[leather,#88281f_#581814]"
 titlebar-text = "text-lg font-bold text-on-titlebar-inactive"
@@ -484,10 +488,12 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "matter-[parchment_60%,#e6d4a4_#dcc894]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-[#e6d4a4]"
 
 # Our own drawings, made by draw.py there
 [images]
+window-frame = { slice = "64", repeat = "tile" }
+window-frame-active = { slice = "64", repeat = "tile" }
 menu = { slice = 16, repeat = "tile" }
 sheet = { slice = 22, repeat = "tile" }
 alert = { slice = 22, repeat = "tile" }

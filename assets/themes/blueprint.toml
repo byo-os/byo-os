@@ -3,7 +3,7 @@
 name = "Blueprint"
 
 [appearance]
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "left"
@@ -18,7 +18,7 @@ menu-bar = "window"
 titlebar-height = 26
 window-button-width = 16
 window-button-height = 16
-window-frame-width = 4
+window-frame-width = 16
 window-animation = "outlines"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -31,6 +31,10 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
+desktop-picture = "drawn:logo-blueprint"
+window-labels = "frame"
+window-frame-top = 16
+window-frame-bottom = 24
 window-button-gap = 4
 window-drag = "outline"
 icon-theme = "NudgeFlat"
@@ -284,10 +288,10 @@ help-button-pressed = "bg-[repeating-linear-gradient(135deg,#f0f6ff70_0px_1px,#1
 help-button-disabled = "opacity-50"
 help-button-label = "font-bold text-fg"
 help-button-label-disabled = "text-fg-faint"
-dial-knob = "rounded-full border border-line bg-linear-to-br from-edge-light via-control to-edge-dark"
+dial-knob = "rounded-full border border-white bg-surface"
 dial-knob-hover = ""
 dial-knob-pressed = ""
-dial-mark = "rounded-none bg-fg"
+dial-mark = "rounded-none bg-white"
 dial-tick = "rounded-none bg-edge-dark"
 dial-tick-on = "bg-accent"
 dial-value = "text-fg"
@@ -370,7 +374,7 @@ sheet = "bg-surface border border-fg edge-[#00000000,#00000000,line]"
 
 # Menus
 menu = "p-menu bg-surface border border-fg edge-[#00000000,#00000000,line]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "bg-white inside-fg-on-accent"
 menu-item-plain = "bg-white inside-fg-on-accent"
@@ -410,8 +414,8 @@ launcher-item-selected = "bg-white inside-fg-on-accent"
 window = "rounded-window bg-surface"
 window-active = ""
 window-content = "bg-surface bg-[repeating-linear-gradient(to_right,#8cb4e02c_0px_1px,#00000000_1px_16px)]"
-window-frame = "border-4 border-surface edge-[line,surface,surface,line]"
-window-frame-active = "edge-[white,surface,surface,white]"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "bg-titlebar-inactive"
 titlebar-active = "bg-[repeating-linear-gradient(135deg,#f0f6ff60_0px_1px,#1a4c84_1px_7px)]"
 titlebar-text = "text-base text-on-titlebar-inactive"
@@ -483,5 +487,12 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-surface"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
 titlebar-title = "px-2 bg-surface"
+window-label = "text-[#84a4cc] text-xs"
+window-label-active = "text-[#e8f2ff]"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "52", repeat = "tile" }
+window-frame-active = { slice = "52", repeat = "tile" }

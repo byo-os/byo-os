@@ -19,7 +19,7 @@ menu-bar = "window"
 titlebar-height = 28
 window-button-width = 16
 window-button-height = 16
-window-frame-width = 4
+window-frame-width = 14
 window-animation = "zoom"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -32,8 +32,11 @@ tab-look = "pill"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
-desktop-picture = "drawn:glaze"
+symbol-theme = "NudgeMonochrome"
+window-frame-top = 14
+window-frame-bottom = 14
 window-button-gap = 4
+desktop-picture = "drawn:glaze"
 
 [palette.light]
 backdrop = "#5cb8c0"
@@ -101,7 +104,7 @@ check-radius = 5
 item-radius = 8
 menu-radius = 10
 card-radius = 10
-window-radius = 10
+window-radius = 6
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -368,7 +371,7 @@ sheet = "rounded-menu bg-[#f8fcfcf4] border-2 border-accent/60 shadow-lg"
 
 # Menus
 menu = "p-menu rounded-menu bg-[#f8fcfcf4] border-2 border-accent/60 shadow-lg"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item bg-[linear-gradient(to_bottom,#ffffffc8_0%,#ffffff50_45%,#ffffff00_48%,#ffffff40_100%),linear-gradient(to_bottom,accent_0%,accent-hover_100%)] inside-fg-white"
 menu-item-plain = "rounded-item bg-[linear-gradient(to_bottom,#ffffffc8_0%,#ffffff50_45%,#ffffff00_48%,#ffffff40_100%),linear-gradient(to_bottom,accent_0%,accent-hover_100%)] inside-fg-white"
@@ -408,8 +411,8 @@ launcher-item-selected = "rounded-item bg-[linear-gradient(to_bottom,#ffffffc8_0
 window = "rounded-window bg-surface"
 window-active = ""
 window-content = "bg-surface bg-[repeating-linear-gradient(to_bottom,#f6fafa_0px_2px,#eaf1f1_2px_4px)]"
-window-frame = "border-4 border-titlebar-inactive rounded-window edge-[#ffffff_#a0b4b4]"
-window-frame-active = "border-accent edge-[accent-light_accent-pressed]"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "bg-[linear-gradient(to_bottom,#ffffffc8_0%,#ffffff50_45%,#ffffff00_48%,#ffffff40_100%),linear-gradient(to_bottom,#d4e0e0_0%,#eef4f4_100%)]"
 titlebar-active = "bg-[linear-gradient(to_bottom,#ffffffc8_0%,#ffffff50_45%,#ffffff00_48%,#ffffff40_100%),linear-gradient(to_bottom,accent-pressed_0%,accent-hover_100%)]"
 titlebar-text = "text-base font-bold text-on-titlebar-inactive"
@@ -481,5 +484,10 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-[repeating-linear-gradient(to_bottom,#e2efef_0px_2px,#d6e8e8_2px_4px)]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
 window-button-close = "bg-[linear-gradient(to_bottom,#ffffffc8_0%,#ffffff50_45%,#ffffff00_48%,#ffffff40_100%),linear-gradient(to_bottom,#e03c68_0%,#ff9cb4_100%)]"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "60", repeat = "tile" }
+window-frame-active = { slice = "60", repeat = "tile" }

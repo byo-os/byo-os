@@ -7,6 +7,7 @@ pub(crate) mod art;
 pub(crate) mod fun;
 mod neon;
 mod tiles;
+mod worlds;
 
 use crate::draw::{Color, Sheet, hex};
 
@@ -100,7 +101,7 @@ impl Wall {
 /// All of them, in the order that they are shown in
 pub fn all() -> impl Iterator<Item = &'static Wall> {
     let all = art::LOGOS.iter().chain(art::ABSTRACT).chain(art::SCENES);
-    let all = all.chain(alarm::ALL);
+    let all = all.chain(alarm::ALL).chain(worlds::ALL);
     all.chain(fun::ALL).chain(tiles::ALL)
 }
 

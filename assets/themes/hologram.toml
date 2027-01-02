@@ -19,7 +19,7 @@ menu-bar = "window"
 titlebar-height = 28
 window-button-width = 24
 window-button-height = 18
-window-frame-width = 1
+window-frame-width = 14
 window-animation = "glass"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -32,7 +32,9 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
-desktop-picture = "drawn:contours"
+desktop-picture = "drawn:planet"
+window-frame-top = 14
+window-frame-bottom = 14
 icon-theme = "NudgeFlat"
 symbol-theme = "NudgeMonochrome"
 
@@ -368,7 +370,7 @@ sheet = "rounded-menu matter-[cut_x2,#1c4260f0_#10243af0,#9cd4ff]"
 
 # Menus
 menu = "p-menu rounded-menu matter-[cut_x2,#1c4260f0_#10243af0,#9cd4ff]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item matter-[cut,#ffb454] inside-fg-on-accent"
 menu-item-plain = "rounded-item matter-[cut,#ffb454] inside-fg-on-accent"
@@ -408,8 +410,8 @@ launcher-item-selected = "rounded-item matter-[cut,#ffb454] inside-fg-on-accent"
 window = "bg-[#12283ce8] backdrop-blur-md"
 window-active = ""
 window-content = "bg-[repeating-linear-gradient(to_bottom,#9cd4ff14_0px_1px,#00000000_1px_3px)]"
-window-frame = "border border-line"
-window-frame-active = "border-edge-light"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "bg-titlebar-inactive border-b border-line"
 titlebar-active = "bg-[linear-gradient(to_right,#2c6c98_0%,#1c4260_40%,#14304a_100%)] border-b border-edge-light"
 titlebar-text = "text-base font-bold text-on-titlebar-inactive"
@@ -481,5 +483,10 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-[#0c1c2c90] border-e border-line"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
 window-button-close = "matter-[cut,#7c2c24,#ff9c90]"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "60", repeat = "tile" }
+window-frame-active = { slice = "60", repeat = "tile" }

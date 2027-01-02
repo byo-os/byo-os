@@ -18,7 +18,7 @@ menu-bar = "window"
 titlebar-height = 28
 window-button-width = 18
 window-button-height = 18
-window-frame-width = 4
+window-frame-width = 12
 window-animation = "glass"
 window-zoom = "fill"
 scroll-bars = "always"
@@ -31,7 +31,9 @@ tab-look = "folder"
 select-look = "menu"
 stepper-look = "stacked"
 dial-look = "ticks"
-desktop-picture = "drawn:circuits"
+desktop-picture = "drawn:sunset-drive"
+window-frame-top = 12
+window-frame-bottom = 12
 icon-theme = "NudgeFlat"
 symbol-theme = "NudgeMonochrome"
 
@@ -101,7 +103,7 @@ check-radius = 8
 item-radius = 5
 menu-radius = 10
 card-radius = 10
-window-radius = 12
+window-radius = 8
 caret-size = 2
 list-header-size = 22
 document-bar-size = 30
@@ -281,10 +283,10 @@ help-button-pressed = "rounded-control border border-white bg-accent/40 shadow-[
 help-button-disabled = "opacity-50"
 help-button-label = "font-bold text-fg"
 help-button-label-disabled = "text-fg-faint"
-dial-knob = "rounded-full border border-line bg-linear-to-br from-edge-light via-control to-edge-dark"
+dial-knob = "rounded-full border-2 border-accent bg-surface shadow-[0px_0px_8px_#28d8e8]"
 dial-knob-hover = ""
 dial-knob-pressed = ""
-dial-mark = "rounded-none bg-fg"
+dial-mark = "rounded-full bg-accent-light"
 dial-tick = "rounded-none bg-edge-dark"
 dial-tick-on = "bg-accent"
 dial-value = "text-fg"
@@ -367,7 +369,7 @@ sheet = "rounded-menu border border-accent bg-surface shadow-[0px_0px_20px_#28d8
 
 # Menus
 menu = "p-menu rounded-menu border border-accent bg-surface shadow-[0px_0px_20px_#28d8e870]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item bg-accent inside-fg-on-accent"
 menu-item-plain = "rounded-item bg-accent inside-fg-on-accent"
@@ -407,8 +409,8 @@ launcher-item-selected = "rounded-item bg-accent inside-fg-on-accent"
 window = "rounded-window bg-surface"
 window-active = "shadow-[0px_0px_30px_#28d8e890]"
 window-content = "bg-surface bg-[repeating-linear-gradient(to_right,#28d8e818_0px_1px,#00000000_1px_24px)]"
-window-frame = "border-2 border-line rounded-window"
-window-frame-active = "border-accent"
+window-frame = "border-transparent"
+window-frame-active = "border-transparent"
 titlebar = "border-b border-line"
 titlebar-active = "border-b-2 border-accent bg-[linear-gradient(to_bottom,#28d8e800_0%,#28d8e850_100%)]"
 titlebar-text = "text-base font-light text-on-titlebar-inactive"
@@ -480,4 +482,10 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-surface"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-surface"
+list-detail-label-selected = "text-fg"
+
+# Our own drawings, made by draw.py there
+[images]
+window-frame = { slice = "64", repeat = "tile" }
+window-frame-active = { slice = "64", repeat = "tile" }

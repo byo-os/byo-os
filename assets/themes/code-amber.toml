@@ -379,7 +379,7 @@ sheet = "rounded-menu bloom-[5px_9%] matter-[round_x2_lit-130%,#060403,#2e7a5c,#
 
 # Menus
 menu = "p-menu rounded-menu bloom-[5px_9%] matter-[round_x2_lit-130%,#060403,#2e7a5c,#060403,#184234]"
-menu-plain = "bg-transparent"
+menu-plain = "bubble-0"
 menu-item = "bg-transparent"
 menu-item-active = "rounded-item bg-accent inside-fg-on-accent"
 menu-item-plain = "rounded-item bg-accent inside-fg-on-accent"
@@ -395,7 +395,7 @@ popover = "rounded-menu bloom-[5px_9%] matter-[round_x2_lit-130%,#060403,#2e7a5c
 floating = "rounded-menu bloom-[5px_9%] matter-[round_x2_lit-130%,#060403,#2e7a5c,#060403,#184234]"
 floating-list = "rounded-menu bloom-[5px_9%] matter-[round_x2_lit-130%,#060403,#2e7a5c,#060403,#184234]"
 prompt = "rounded-menu bloom-[5px_9%] matter-[round_x2_lit-130%,#060403,#2e7a5c,#060403,#184234]"
-menu-bar = "bg-surface"
+menu-bar = "bg-surface inside-fg-[#ff8c1a]"
 menu-bar-item = "bg-transparent"
 menu-bar-item-active = "rounded-item bg-accent inside-fg-on-accent"
 desktop-name = "text-white text-shadow-[1px_1px_0_black]"
@@ -492,7 +492,7 @@ controller-focus = "border-2 border-accent"
 
 # What most themes leave as it is
 sidebar = "bg-surface border-e-2 border-[#b02824]"
-window-menu-bar = "bg-transparent"
+window-menu-bar = "bg-transparent inside-fg-[#ff8c1a]"
 form-group-head = "px-2 py-[2px] mb-1 rounded-[5px] bg-surface border-2 border-[#ff8c1a]"
 second-label = "font-serif font-semibold text-[#3f9a76]"
 second-title = "text-[#ff8c1a]"
@@ -508,7 +508,7 @@ titlebar-title-active = "my-[3px] px-2 rounded-[5px] bg-titlebar border-2 border
 window-button-close = "bg-danger border-danger"
 window-button-close-inactive = "bg-titlebar border-[#8a2420]"
 switch-knob-on = "bg-accent"
-menu-bar-label = "font-bold text-[#ff8c1a]"
+menu-bar-label = "font-bold text-fg"
 
 # Our own drawings, made by draw.py there
 [images]
