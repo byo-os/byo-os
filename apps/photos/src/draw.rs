@@ -1073,6 +1073,12 @@ pub fn dragged(app: &App, id: &str, photo: &Photo, count: usize, seat: &str, pag
 
 // -- Settings -------------------------------------------------------------------
 
+/// What can be imported, as `filters` of a dialog
+pub fn filters() -> String {
+    let all = "*.jpg *.jpeg *.png *.gif *.webp *.heic *.heif *.avif *.mp4 *.mov *.m4v *.webm";
+    format!("{}:{all}", tr!("Photos and videos"))
+}
+
 /// How high the list of folders is there
 pub const FOLDERS_HEIGHT: u32 = 200;
 

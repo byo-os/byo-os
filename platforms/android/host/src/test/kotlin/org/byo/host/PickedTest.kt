@@ -6,6 +6,7 @@ import org.byo.host.engine.DialogState
 import org.byo.host.system.Folders
 import org.byo.host.system.Picked
 import org.byo.host.widgets.fileIntent
+import org.byo.host.widgets.photoIntent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -46,6 +47,17 @@ class PickedTest {
         val file = picked.take(address, isNew = true)!!
         assertFalse(file.exists())
         assertTrue(file.parentFile!!.isDirectory)
+    }
+
+    @Test
+    fun photosAreOnlyCopied() {
+        resolver.registerInputStream(address, "pixels".byteInputStream())
+        val file = picked.photo(address)!!
+        assertEquals("pixels", file.readText())
+        assertTrue(file.startsWith(folders.given))
+        val state = DialogState(1L, null, "files", mapOf("photos" to "", "filters" to "Pictures:*.png"), emptyList())
+        val type = photoIntent(context, state).type
+        assertTrue("$type", type == "image/*")
     }
 
     @Test

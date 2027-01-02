@@ -1,13 +1,16 @@
 package org.byo.host.widgets
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.webkit.MimeTypeMap
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -86,7 +90,10 @@ internal class Dialogs(private val session: Session, private val picked: Picked?
         if (files.isEmpty()) return answer(state, null, emptyList())
         waiting.removeAll { it.id == state.id }
         thread(name = "chosen") {
-            val paths = files.mapNotNull { picked?.take(it, state.text("mode") == "save")?.path }
+            val paths = files.mapNotNull {
+                val file = if (state.has("photos")) picked?.photo(it) else picked?.take(it, state.text("mode") == "save")
+                file?.path
+            }
             val props = listOfNotNull("paths" to paths.joinToString("\n"), FileFilter.of(state)?.let { "filter" to it.name })
             val input = if (paths.isEmpty()) Input.widget(state.id, "close") else Input.widget(state.id, "select", props)
             Handler(Looper.getMainLooper()).post { session.send(input) }
@@ -118,6 +125,18 @@ internal class FileFilter(val name: String, private val patterns: List<String>) 
     }
 }
 
+/** What opens the picker for photos. Older versions have one from Google Play, or only that for files. */
+internal fun photoIntent(context: Context, state: DialogState): Intent {
+    val isOnlyImages = FileFilter.of(state)?.types.orEmpty().let { all -> all.isNotEmpty() && all.all { it.startsWith("image/") } }
+    val kind = if (isOnlyImages) PickVisualMedia.ImageOnly else PickVisualMedia.ImageAndVideo
+    val request = PickVisualMediaRequest.Builder().setMediaType(kind).build()
+    return if (state.has("multiple")) {
+        ActivityResultContracts.PickMultipleVisualMedia().createIntent(context, request)
+    } else {
+        PickVisualMedia().createIntent(context, request)
+    }
+}
+
 /** What opens the dialog of Android for it */
 internal fun fileIntent(state: DialogState): Intent {
     val isSave = state.text("mode") == "save"
@@ -142,13 +161,14 @@ internal fun filesIn(answer: Intent?): List<Uri> {
 @Composable
 private fun Files(state: DialogState, done: (List<Uri>) -> Unit) {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { done(filesIn(it.data)) }
+    val context = LocalContext.current
     // The activity can be made again while it is open.
     var isOpen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         if (isOpen) return@LaunchedEffect
         isOpen = true
         try {
-            launcher.launch(fileIntent(state))
+            launcher.launch(if (state.has("photos")) photoIntent(context, state) else fileIntent(state))
         } catch (_: ActivityNotFoundException) {
             done(emptyList())
         }

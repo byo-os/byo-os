@@ -90,7 +90,7 @@ internal class Host(private val context: Context) {
 
     private fun startEngine(arguments: List<String>) {
         folders.setVariables(Native.look())
-        val types = if (isNative) TYPES else "window player now-playing"
+        val types = if (isNative) TYPES else "window file-dialog no-folder photo-picker player now-playing"
         Native.attach(context.applicationContext)
         val isThere = Native.start(
             types.encodeToByteArray(), "system-ui".encodeToByteArray(),
@@ -180,6 +180,6 @@ internal class Host(private val context: Context) {
     private companion object {
         /** What works here of platforms/WIDGETS.md. All others are drawn by us. */
         const val TYPES = "window button checkbox switch radio-group segmented tabs select slider stepper " +
-            "progress-bar spinner hyperlink text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert file-dialog no-folder player now-playing"
+            "progress-bar spinner hyperlink text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert file-dialog no-folder photo-picker player now-playing"
     }
 }

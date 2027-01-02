@@ -201,6 +201,10 @@ msgid "Location"
 msgstr "Lokasi"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "Foto dan video"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "Folder"
@@ -296,12 +300,16 @@ msgid "No Photos on This Device"
 msgstr "Tidak Ada Foto di Perangkat Ini"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Tambahkan folder yang berisi foto, atau impor dari kamera."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "Tidak Ada Foto"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "Impor foto dan video dari ponsel Anda."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Tambahkan folder yang berisi foto, atau impor dari kamera."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -391,6 +399,14 @@ msgstr "Pilih Sumber Impor"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "Pilih"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "Impor Foto"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "Impor"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

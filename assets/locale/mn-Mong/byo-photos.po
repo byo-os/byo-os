@@ -202,6 +202,10 @@ msgid "Location"
 msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr ""
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ"
@@ -298,12 +302,16 @@ msgid "No Photos on This Device"
 msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠺᠠᠮᠧᠷ᠎ᠡᠴᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃"
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr ""
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠺᠠᠮᠧᠷ᠎ᠡᠴᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠤᠭᠠᠷᠠᠢ᠃"
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -394,6 +402,14 @@ msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ ᠡᠬᠢ᠎ᠶᠢ ᠰᠣᠩᠭᠣ
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr ""
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

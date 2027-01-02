@@ -201,6 +201,10 @@ msgid "Location"
 msgstr "位置"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "照片和影片"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "資料夾"
@@ -296,12 +300,16 @@ msgid "No Photos on This Device"
 msgstr "這部裝置上沒有照片"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "加入包含照片的資料夾，或從相機匯入照片。"
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "沒有照片"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "從手機匯入照片和影片。"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "加入包含照片的資料夾，或從相機匯入照片。"
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -391,6 +399,14 @@ msgstr "選擇匯入來源"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "選擇"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "匯入照片"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "匯入"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

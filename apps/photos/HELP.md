@@ -7,6 +7,8 @@ See your photos and videos by date, place and album, and edit them. The original
 
 Photos shows what is in your Pictures folder. To add another folder, choose *File › Add Folder…*. To remove a folder from Photos, hold ⌘ and press the button next to its name. The folder itself stays.
 
+On a phone, Photos has pictures of its own. To add some of yours, choose *Import…* and select them. Photos makes copies, so the ones on your phone stay as they are.
+
 ## Import from a camera or card
 
 1. Connect the camera or memory card. It appears under Devices in the sidebar.

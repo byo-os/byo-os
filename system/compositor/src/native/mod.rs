@@ -28,10 +28,13 @@ pub struct Types(pub Vec<String>);
 
 impl Types {
     /// What is left of it if someone wants to see our look: only windows, as there is no desktop that could have others, and what plays
-    /// videos, which has no look.
+    /// videos, which has no look. Where programs only see the files that people choose for them, the dialog for that has to be there, too.
     pub fn for_look(mut self, look: Option<&str>) -> Self {
         if look == Some("byo") {
-            self.0.retain(|name| !has_look(name));
+            let only_sees_chosen = self.0.iter().any(|name| name == PHOTOS);
+            let is_dialog =
+                |name: &str| only_sees_chosen && matches!(name, "file-dialog" | "no-folder");
+            self.0.retain(|name| !has_look(name) || is_dialog(name));
         }
         self
     }
@@ -43,8 +46,11 @@ impl Types {
 }
 
 fn has_look(name: &str) -> bool {
-    !matches!(name, "window" | "player" | "now-playing")
+    !matches!(name, "window" | "player" | "now-playing" | PHOTOS)
 }
+
+/// The platform has a picker for the photos on it, and gives programs only what someone has chosen. See “Dialogs” in `platforms/WIDGETS.md`.
+const PHOTOS: &str = "photo-picker";
 
 /// What people have chosen in the system around us. Whoever has the settings takes it, unless they have chosen something else here.
 #[derive(Resource, Clone, Debug, Default, PartialEq)]

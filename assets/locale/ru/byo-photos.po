@@ -203,6 +203,10 @@ msgid "Location"
 msgstr "Место"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "Фото и видео"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "Папки"
@@ -300,12 +304,16 @@ msgid "No Photos on This Device"
 msgstr "На этом устройстве нет фото"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Добавьте папку с фотографиями или импортируйте их с камеры."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "Нет фото"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "Импортируйте фото и видео с телефона."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Добавьте папку с фотографиями или импортируйте их с камеры."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -397,6 +405,14 @@ msgstr "Выберите, откуда импортировать"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "Выбрать"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "Импорт фото"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "Импортировать"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

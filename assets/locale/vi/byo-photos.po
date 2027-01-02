@@ -201,6 +201,10 @@ msgid "Location"
 msgstr "Vị trí"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "Ảnh và video"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "Thư mục"
@@ -296,12 +300,16 @@ msgid "No Photos on This Device"
 msgstr "Không có ảnh trên thiết bị này"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Thêm thư mục chứa ảnh hoặc nhập ảnh từ camera."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "Không có ảnh"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "Nhập ảnh và video từ điện thoại của bạn."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Thêm thư mục chứa ảnh hoặc nhập ảnh từ camera."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -391,6 +399,14 @@ msgstr "Chọn nơi để nhập"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "Chọn"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "Nhập ảnh"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "Nhập"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

@@ -45,6 +45,9 @@ internal class Picked(private val context: Context, private val folders: Folders
         }
     }
 
+    /** A copy of a photo, which only stays until the app ends, as the program makes its own of it. */
+    fun photo(from: Uri): File? = Given(context, folders).photo(from)
+
     /** Not on the main thread, as others may have to get it first. A new one isn't there yet, as the program has to write it. */
     fun take(from: Uri, isNew: Boolean): File? {
         val rights = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION

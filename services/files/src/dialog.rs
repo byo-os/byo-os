@@ -149,6 +149,7 @@ impl Dialog {
             all.push(val("name", &*self.name));
         } else {
             flag_if(&mut all, "multiple", has(props, "multiple"));
+            flag_if(&mut all, "photos", has(props, "photos"));
         }
         all.extend(self.parent.as_deref().map(|p| val("parent", p)));
         flag_if(&mut all, "modeless", self.is_modeless);

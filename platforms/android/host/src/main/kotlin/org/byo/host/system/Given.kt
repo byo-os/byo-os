@@ -49,6 +49,9 @@ internal class Given(private val context: Context, private val folders: Folders)
         )
     }
 
+    /** Photos that someone has chosen. Not on the main thread either */
+    fun photo(from: Uri): File? = copy(from, folders.given)
+
     private fun copy(from: Uri, folder: File): File? {
         folder.mkdirs()
         val to = free(folder, nameOf(context.contentResolver, from))

@@ -202,6 +202,10 @@ msgid "Location"
 msgstr "Konum"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "Fotoğraflar ve videolar"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "Klasörler"
@@ -298,12 +302,16 @@ msgid "No Photos on This Device"
 msgstr "Bu Aygıtta Fotoğraf Yok"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Fotoğraf içeren bir klasör ekleyin veya bir kameradan içe aktarın."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "Fotoğraf Yok"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "Telefonunuzdan fotoğraf ve video içe aktarın."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Fotoğraf içeren bir klasör ekleyin veya bir kameradan içe aktarın."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -394,6 +402,14 @@ msgstr "İçe Aktarılacak Yeri Seçin"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "Seç"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "Fotoğrafları İçe Aktar"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "İçe Aktar"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

@@ -202,6 +202,10 @@ msgid "Location"
 msgstr "مکان"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "عکس‌ها و ویدیوها"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "پوشه‌ها"
@@ -298,12 +302,16 @@ msgid "No Photos on This Device"
 msgstr "عکسی روی این دستگاه نیست"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "پوشه‌ای را که عکس دارد اضافه کنید، یا عکس‌ها را از دوربین درون‌برد کنید."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "عکسی نیست"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "عکس‌ها و ویدیوها را از تلفن خود درون‌برد کنید."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "پوشه‌ای را که عکس دارد اضافه کنید، یا عکس‌ها را از دوربین درون‌برد کنید."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -394,6 +402,14 @@ msgstr "انتخاب مبدأ درون‌برد"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "انتخاب"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "درون‌برد عکس‌ها"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "درون‌برد"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

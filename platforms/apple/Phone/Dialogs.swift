@@ -150,7 +150,9 @@ import UIKit
     switch state.kind {
     case "color": return ColorSheet(state, tell: tell)
     case "font": return FontSheet(state, tell: tell)
-    case "files": return FilePicker(state, tell: tell)
+    case "files":
+      return state.has("photos")
+        ? PhotoPicker(state, tell: tell) : FilePicker(state, tell: tell)
     default: return OpenAlert(state, typed: typed, tell: tell)
     }
   }

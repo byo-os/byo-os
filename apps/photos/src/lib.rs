@@ -33,6 +33,7 @@ use byo_kit::alert::{Alert, Answer};
 use byo_kit::device;
 use byo_kit::drags::Drags;
 use byo_kit::folders;
+use byo_kit::native::{self, Native};
 use byo_kit::objects::local;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -114,9 +115,12 @@ struct Card {
 }
 
 /// What a dialog for files is for
+#[derive(Clone, Copy, PartialEq)]
 enum Asked {
     Folder,
     Source,
+    /// Pictures of the phone to import
+    Pictures,
     Export,
 }
 
@@ -157,6 +161,8 @@ struct App {
     library: Library,
     settings: Settings,
     folder_rows: Parts,
+    /// What the platform around us has
+    native: Native,
     index: Option<PathBuf>,
     /// What there was before the folders are read
     before: Option<Vec<Photo>>,
@@ -250,7 +256,7 @@ impl App {
         settings.start(&out);
         byo_kit::formats::observe(&out);
         out.batch(|em| {
-            em.observe_many(&["opener", "appearance"])?;
+            em.observe_many(&["opener", "appearance", native::TYPE])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let tell = sender.clone();
@@ -270,6 +276,7 @@ impl App {
             library,
             settings,
             folder_rows: Parts::default(),
+            native: Native::default(),
             index,
             before: None,
             scans: 0,
@@ -737,6 +744,13 @@ impl App {
     fn nothing(&self) -> Nothing {
         let (title, text): (_, &'static str) = match &self.place {
             Place::Card(_) => (tr!("No Photos on This Device"), ""),
+            _ if self.library.photos.is_empty() && !self.sees_folders() => {
+                return Nothing {
+                    title: tr!("No Photos"),
+                    text: tr!("Import photos and videos from your phone."),
+                    buttons: &[("import", tr_later!("Import…"))],
+                };
+            }
             _ if self.library.photos.is_empty() => {
                 let text = tr!("Add a folder that contains photos, or import them from a camera.");
                 return Nothing {
@@ -846,6 +860,8 @@ impl App {
             "favorite" | "add-to" => is_ours,
             "delete" => is_ours && has_photos(),
             "take-out" => is_ours && matches!(self.place, Place::Album(_)),
+            // Nobody would find them in the folders of the app.
+            "export" if self.native.can("no-folder") => false,
             "export" | "share" => !chosen.is_empty(),
             "folder" => chosen.len() == 1 && self.opener.is_some(),
             "map" => self.spot().is_some() && self.opener.is_some(),
@@ -857,6 +873,7 @@ impl App {
             "previous" => self.one.as_ref().is_some_and(|o| o.at > 0),
             "next" => self.one.as_ref().is_some_and(|o| o.at + 1 < self.count()),
             "import" | "import-selected" | "import-new" if self.importing.is_some() => false,
+            "add-folder" => self.sees_folders(),
             "import-selected" => self.is_card() && !chosen.is_empty(),
             "import-new" => self.is_card() && !self.new_on_card.is_empty(),
             "rename-album" | "delete-album" => matches!(self.place, Place::Album(_)),
@@ -865,6 +882,11 @@ impl App {
     }
 
     // -- Folders ----------------------------------------------------------------
+
+    /// On a phone, we only have our own, and what someone chooses from the others.
+    fn sees_folders(&self) -> bool {
+        !self.native.can("photo-picker")
+    }
 
     fn library_folders(&self) -> Vec<PathBuf> {
         let lines = self.settings.get("folders").lines().map(str::trim);
@@ -888,6 +910,10 @@ impl App {
     fn draw_folders(&mut self) {
         if !self.settings.is_open() {
             return self.folder_rows.clear();
+        }
+        if !self.sees_folders() {
+            // There is only one, which nobody can change.
+            return;
         }
         let folders = self.library_folders();
         let part = byo_kit::page::Part::new("form-group", "folders", |_, page| {
@@ -1547,6 +1573,7 @@ impl App {
         let (title, accept) = match asked {
             Asked::Folder => (tr!("Add a Folder to Photos"), tr!("Add")),
             Asked::Source => (tr!("Choose Where to Import From"), tr!("Choose")),
+            Asked::Pictures => (tr!("Import Photos"), tr!("Import")),
             Asked::Export => (tr!("Export To"), tr!("Export")),
         };
         let parent = match self.settings.is_open() && matches!(asked, Asked::Folder) {
@@ -1554,18 +1581,32 @@ impl App {
             false => "w",
         };
         self.asked = Some(asked);
-        let props = [
-            val("mode", "folder"),
+        let mut props = vec![
             val("title", title),
             val("accept", accept),
             val("parent", parent),
         ];
+        match asked {
+            Asked::Pictures => props.extend([
+                val("mode", "open"),
+                flag("multiple"),
+                flag("photos"),
+                val("filters", draw::filters()),
+            ]),
+            _ => props.push(val("mode", "folder")),
+        }
         self.page(|page| page.put("file-dialog", "ask", &props));
     }
 
-    fn answered(&mut self, path: Option<PathBuf>) {
+    fn answered(&mut self, paths: Vec<PathBuf>) {
         self.page(|page| page.remove("file-dialog", "ask"));
-        let (Some(asked), Some(path)) = (self.asked.take(), path) else {
+        let Some(asked) = self.asked.take() else {
+            return;
+        };
+        if asked == Asked::Pictures {
+            return self.import(scan::of_files(&paths));
+        }
+        let Some(path) = paths.into_iter().next() else {
             return;
         };
         match asked {
@@ -1582,6 +1623,7 @@ impl App {
                 self.go(Place::Card(path));
             }
             Asked::Export => self.export(path),
+            Asked::Pictures => {}
         }
     }
 
@@ -1736,7 +1778,8 @@ impl App {
             "add-folder" => self.ask_files(Asked::Folder),
             "import" => match self.cards.iter().find(|c| !c.is_chosen) {
                 Some(card) => self.go(Place::Card(card.path.clone())),
-                None => self.ask_files(Asked::Source),
+                None if self.sees_folders() => self.ask_files(Asked::Source),
+                None => self.ask_files(Asked::Pictures),
             },
             "import-selected" => {
                 let photos = self.chosen().into_iter().cloned().collect();
@@ -1958,8 +2001,8 @@ impl App {
                 }
             }
             ("ask", "select" | "close") => {
-                let path = get(props, "paths").and_then(|p| p.lines().next());
-                self.answered(path.map(PathBuf::from));
+                let paths = get(props, "paths").unwrap_or_default().lines();
+                self.answered(paths.map(PathBuf::from).collect());
             }
             ("discard", "press") => self.discarded(props, seat),
             ("place-name", "press") => self.named(props),
@@ -2135,6 +2178,9 @@ impl App {
     }
 
     fn command(&mut self, command: Command) {
+        if self.native.learn(&command) {
+            self.draw();
+        }
         match command {
             Command::Upsert { kind, id, .. } if kind == "opener" => {
                 self.opener = Some(id.to_string());

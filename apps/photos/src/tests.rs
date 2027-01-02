@@ -331,3 +331,27 @@ fn on_a_phone() {
     let out = t.send(&format!("!pointerup 2 {}", at(310, 450)));
     assert!(t.app.one.is_none() && out.contains("-view one"), "{out}");
 }
+
+#[test]
+fn photos_of_a_phone() {
+    let mut t = Test::new("phone-photos");
+    t.app
+        .hear(Input::Scan(1, scan::News::Done(Vec::new(), Vec::new())));
+    let out = t.send("+native-widgets c:w types=\"file-dialog no-folder photo-picker\"");
+    assert!(
+        !out.contains("do-add-folder") || out.contains("-button do-add-folder"),
+        "{out}"
+    );
+    assert!(!t.app.can("add-folder") && !t.app.can("export"));
+    let out = t.send("!press 0 do-import");
+    assert!(
+        out.contains("+file-dialog ask") && out.contains(" photos") && out.contains("mode=open"),
+        "{out}"
+    );
+    let (one, other) = (t.folder.0.join("new.jpg"), t.folder.0.join("new.txt"));
+    std::fs::write(&one, "pixels").unwrap();
+    std::fs::write(&other, "words").unwrap();
+    let found = scan::of_files(&[one, other, "/not/there.jpg".into()]);
+    assert_eq!(found.len(), 1);
+    assert!(!found[0].is_video && found[0].size == 6);
+}

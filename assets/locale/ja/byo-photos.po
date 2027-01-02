@@ -201,6 +201,10 @@ msgid "Location"
 msgstr "場所"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "写真とビデオ"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "フォルダー"
@@ -296,12 +300,16 @@ msgid "No Photos on This Device"
 msgstr "このデバイスには写真がありません"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "写真の入ったフォルダーを追加するか、カメラから読み込んでください。"
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "写真なし"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "スマートフォンから写真とビデオを読み込んでください。"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "写真の入ったフォルダーを追加するか、カメラから読み込んでください。"
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -391,6 +399,14 @@ msgstr "読み込み元を選択"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "選択"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "写真を読み込む"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "読み込む"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

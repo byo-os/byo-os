@@ -202,6 +202,10 @@ msgid "Location"
 msgstr "Plats"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "Foton och videor"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "Mappar"
@@ -298,12 +302,16 @@ msgid "No Photos on This Device"
 msgstr "Inga foton på den här enheten"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Lägg till en mapp som innehåller foton eller importera dem från en kamera."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "Inga foton"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "Importera foton och videor från telefonen."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Lägg till en mapp som innehåller foton eller importera dem från en kamera."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -394,6 +402,14 @@ msgstr "Välj var du vill importera från"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "Välj"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "Importera foton"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "Importera"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

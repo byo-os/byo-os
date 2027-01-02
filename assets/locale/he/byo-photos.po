@@ -203,6 +203,10 @@ msgid "Location"
 msgstr "מיקום"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "תמונות וסרטונים"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "תיקיות"
@@ -300,12 +304,16 @@ msgid "No Photos on This Device"
 msgstr "אין תמונות במכשיר הזה"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "הוסיפו תיקייה שמכילה תמונות, או ייבאו אותן ממצלמה."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "אין תמונות"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "ייבאו תמונות וסרטונים מהטלפון שלכם."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "הוסיפו תיקייה שמכילה תמונות, או ייבאו אותן ממצלמה."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -397,6 +405,14 @@ msgstr "בחירת מקור לייבוא"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "בחירה"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "ייבוא תמונות"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "ייבוא"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

@@ -122,6 +122,31 @@ struct Found {
     is_in_cloud: bool,
 }
 
+impl Found {
+    fn new(path: PathBuf, info: &std::fs::Metadata, is_video: bool) -> Self {
+        let modified = info.modified().ok();
+        let modified = modified.and_then(|m| m.duration_since(UNIX_EPOCH).ok());
+        Self {
+            path,
+            size: info.len(),
+            modified: modified.map_or(0, |m| m.as_secs() as i64),
+            is_video,
+            is_in_cloud: is_in_cloud(info),
+        }
+    }
+}
+
+/// Those that someone has chosen one by one. What isn't a picture is left out.
+pub fn of_files(paths: &[PathBuf]) -> Vec<Photo> {
+    let zone = TimeZone::system();
+    let found = paths.iter().filter_map(|path| {
+        let is_video = is_video(&name_of(path))?;
+        let info = path.metadata().ok().filter(|info| info.is_file())?;
+        Some(Found::new(path.clone(), &info, is_video))
+    });
+    found.map(|found| read(&found, &zone)).collect()
+}
+
 /// All pictures in a folder and those in it. Links aren't followed, as they could lead anywhere.
 fn walk(
     folder: &Path,
@@ -161,15 +186,7 @@ fn walk(
             continue;
         };
         let Ok(info) = entry.metadata() else { continue };
-        let modified = info.modified().ok();
-        let modified = modified.and_then(|m| m.duration_since(UNIX_EPOCH).ok());
-        all.push(Found {
-            path,
-            size: info.len(),
-            modified: modified.map_or(0, |m| m.as_secs() as i64),
-            is_video,
-            is_in_cloud: is_in_cloud(&info),
-        });
+        all.push(Found::new(path, &info, is_video));
     }
     for folder in folders {
         // Those that can't be read are as if they weren't there.

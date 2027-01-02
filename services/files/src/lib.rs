@@ -552,7 +552,12 @@ impl Files {
                     .add_places(&page.icons.sources, &page.icons.devices);
                 // Some platforms only give files to apps.
                 let is_folder = get(props, "mode") == Some("folder");
-                if self.native.has("file-dialog") && !(is_folder && self.native.has("no-folder")) {
+                let is_there = match self.native.can("photo-picker") {
+                    // It is the only way to files of others, whatever all looks like.
+                    true => self.native.can("file-dialog"),
+                    false => self.native.has("file-dialog"),
+                };
+                if is_there && !(is_folder && self.native.can("no-folder")) {
                     dialog.use_platform(props);
                 }
                 self.objects

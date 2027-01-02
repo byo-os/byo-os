@@ -357,6 +357,16 @@ fn dialogs_of_the_platform() {
     assert!(out.contains("+app-window"), "{out}");
     let out = t.send("?expand 3 app:g kind=file-dialog mode=save");
     assert!(out.contains("+native-dialog"), "{out}");
+    // On a phone, it is also there with our look.
+    t.send("+appearance settings:look look=byo");
+    let out = t.send("?expand 4 app:h kind=file-dialog mode=open photos");
+    assert!(out.contains("+app-window"), "{out}");
+    t.send("+native-widgets c:w types=\"file-dialog no-folder photo-picker\"");
+    let out = t.send("?expand 5 app:i kind=file-dialog mode=open photos");
+    assert!(
+        out.contains("+native-dialog") && out.contains(" photos"),
+        "{out}"
+    );
 }
 
 #[test]

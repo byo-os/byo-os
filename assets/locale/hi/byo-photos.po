@@ -202,6 +202,10 @@ msgid "Location"
 msgstr "स्थान"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "तस्वीरें और वीडियो"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "फ़ोल्डर"
@@ -298,12 +302,16 @@ msgid "No Photos on This Device"
 msgstr "इस डिवाइस पर कोई तस्वीर नहीं"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "तस्वीरों वाला कोई फ़ोल्डर जोड़ें, या उन्हें कैमरे से इंपोर्ट करें।"
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "कोई तस्वीर नहीं"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "अपने फ़ोन से तस्वीरें और वीडियो इंपोर्ट करें।"
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "तस्वीरों वाला कोई फ़ोल्डर जोड़ें, या उन्हें कैमरे से इंपोर्ट करें।"
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -394,6 +402,14 @@ msgstr "चुनें कि कहाँ से इंपोर्ट कर�
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "चुनें"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "तस्वीरें इंपोर्ट करें"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "इंपोर्ट करें"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"

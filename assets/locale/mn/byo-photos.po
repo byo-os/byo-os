@@ -202,6 +202,10 @@ msgid "Location"
 msgstr "Байршил"
 
 #: apps/photos/src/draw.rs
+msgid "Photos and videos"
+msgstr "Зураг ба видео"
+
+#: apps/photos/src/draw.rs
 #: apps/photos/src/settings.rs
 msgid "Folders"
 msgstr "Хавтас"
@@ -298,12 +302,16 @@ msgid "No Photos on This Device"
 msgstr "Энэ төхөөрөмж дээр зураг алга"
 
 #: apps/photos/src/lib.rs
-msgid "Add a folder that contains photos, or import them from a camera."
-msgstr "Зурагтай хавтас нэмэх эсвэл камераас зураг импортолно уу."
-
-#: apps/photos/src/lib.rs
 msgid "No Photos"
 msgstr "Зураг алга"
+
+#: apps/photos/src/lib.rs
+msgid "Import photos and videos from your phone."
+msgstr "Утаснаасаа зураг, видео импортолно уу."
+
+#: apps/photos/src/lib.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Зурагтай хавтас нэмэх эсвэл камераас зураг импортолно уу."
 
 #: apps/photos/src/lib.rs
 msgid "No Favorites"
@@ -394,6 +402,14 @@ msgstr "Импортлох газрыг сонгох"
 #: apps/photos/src/lib.rs
 msgid "Choose"
 msgstr "Сонгох"
+
+#: apps/photos/src/lib.rs
+msgid "Import Photos"
+msgstr "Зураг импортлох"
+
+#: apps/photos/src/lib.rs
+msgid "Import"
+msgstr "Импортлох"
 
 #: apps/photos/src/lib.rs
 msgid "Export To"
