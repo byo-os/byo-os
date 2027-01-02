@@ -778,6 +778,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("floating-panel-close-pressed", "bg-highlight"),
     ("floating-panel-sign", "bg-fg-muted"),
     ("menu-bar", "bg-surface"),
+    // What is in the bar of the panel, which its background isn't around
+    ("menu-bar-content", ""),
     ("menu-bar-item", "rounded"),
     ("menu-bar-item-active", "bg-control"),
     // The titles of menus in windows, on top of the ones before, and what is after each. Without a theme, there is nothing.

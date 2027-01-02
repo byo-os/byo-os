@@ -559,6 +559,7 @@ msgid "Sticks"
 msgstr "搖桿"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "按鈕"
 
@@ -864,6 +865,7 @@ msgid "More space"
 msgstr "更多空間"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "放大"
 
@@ -1823,6 +1825,7 @@ msgid "Desktop and Dock"
 msgstr "桌面與 Dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "選單"
 
@@ -3624,6 +3627,16 @@ msgstr "語言 翻譯 不完整 未翻譯 替代"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "直向佈局（測試版）"
 
@@ -4442,6 +4455,7 @@ msgid "Where apps show their sections"
 msgstr "App 顯示區段的位置"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "側邊欄"
 
@@ -5467,6 +5481,35 @@ msgid "{language} (Beta)"
 msgstr "{language}（測試版）"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr ""
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "自動（{language}）"
 
@@ -5530,6 +5573,10 @@ msgstr "與系統相同（{language}）"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "翻譯尚未完成，也沒有經過使用者檢查。其餘內容以此語言顯示"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr ""
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"

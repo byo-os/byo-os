@@ -7,6 +7,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Terminate"
+msgstr ""
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Maximize"
+msgstr ""
+
+#: services/windows/src/controls.rs
 #: services/windows/src/manager.rs
 msgid "Minimize"
 msgstr "Minimaliseer"
@@ -104,6 +114,14 @@ msgstr "Verplaats naar {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Werkruimte {number}"
+
+#: services/windows/src/window.rs
+msgid "Active"
+msgstr "Actief"
+
+#: services/windows/src/window.rs
+msgid "Inactive"
+msgstr "Inactief"
 
 #~ msgid "Edited"
 #~ msgstr "Gewijzigd"

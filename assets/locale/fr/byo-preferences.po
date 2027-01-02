@@ -561,6 +561,7 @@ msgid "Sticks"
 msgstr "Joysticks"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "Boutons"
 
@@ -866,6 +867,7 @@ msgid "More space"
 msgstr "Plus d’espace"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "Agrandir"
 
@@ -1827,6 +1829,7 @@ msgid "Desktop and Dock"
 msgstr "Bureau et Dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "Menus"
 
@@ -3631,6 +3634,16 @@ msgstr "langue traduction incomplète remplacement"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "Disposition verticale (bêta)"
 
@@ -4453,6 +4466,7 @@ msgid "Where apps show their sections"
 msgstr "Emplacement des sections des apps"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "Barres latérales"
 
@@ -5480,6 +5494,35 @@ msgid "{language} (Beta)"
 msgstr "{language} (bêta)"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr ""
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "Automatique ({language})"
 
@@ -5543,6 +5586,10 @@ msgstr "Comme le système ({language})"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "La traduction est incomplète et n’a pas été vérifiée par des personnes qui lisent cette langue. Tout le reste s’affiche dans cette langue"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr ""
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"

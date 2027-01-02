@@ -776,6 +776,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "설정 그룹의 스타일로, 카드 위의 행 또는 윤곽선이 있는 더 간결한 그룹입니다. 비어 있으면 테마에 따라 결정됩니다."
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "창과 대화상자에 있는 탭의 스타일입니다. 비어 있으면 테마에 따라 결정됩니다."
 

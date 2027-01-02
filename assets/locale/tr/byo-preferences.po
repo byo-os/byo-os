@@ -561,6 +561,7 @@ msgid "Sticks"
 msgstr "Çubuklar"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "Düğmeler"
 
@@ -866,6 +867,7 @@ msgid "More space"
 msgstr "Daha fazla alan"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "Daha Büyük"
 
@@ -1827,6 +1829,7 @@ msgid "Desktop and Dock"
 msgstr "Masaüstü ve Dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "Menüler"
 
@@ -3631,6 +3634,16 @@ msgstr "dil çeviri eksik yedek"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "Dikey yerleşim (Beta)"
 
@@ -4453,6 +4466,7 @@ msgid "Where apps show their sections"
 msgstr "Uygulamaların bölümlerini gösterdiği yer"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "Kenar çubukları"
 
@@ -5480,6 +5494,35 @@ msgid "{language} (Beta)"
 msgstr "{language} (Beta)"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr ""
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "Otomatik ({language})"
 
@@ -5543,6 +5586,10 @@ msgstr "Sistemle aynı ({language})"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "Çeviri tamamlanmadı ve bu dili okuyan kişilerce denetlenmedi. Diğer her şey bu dilde gösterilir"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr ""
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"

@@ -16,7 +16,7 @@ pub const HEIGHT: u32 = 32;
 /// The bar with its places. It is made again if it gets into the taskbar, or out of it.
 pub const BAR: &str = "
 +view bar order=550000 events=\"pointerdown, pointerenter, pointerleave, resize\"
-  class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center px-2\" {
+  class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center px-2 skin-menu-bar-content\" {
   +view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
   +view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\" {
     +view menus events=resize class=\"flex flex-row items-center flex-none\"

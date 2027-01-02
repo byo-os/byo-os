@@ -1117,7 +1117,8 @@ fn text_style(
     let is_upright = query.style == FontStyleRequest::Normal;
     let of_bold = theme.bold_font().filter(|name| {
         let first = font_store.families(Some(name), usual).swap_remove(0);
-        is_bold && font_store.pixel_size(&first, size, theme.density).is_some()
+        // Only what is really bold, as those fonts are often much wider, and for titles
+        query.weight >= 700 && font_store.pixel_size(&first, size, theme.density).is_some()
     });
     if let Some(name) = theme
         .pixel_font()

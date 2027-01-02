@@ -559,6 +559,7 @@ msgid "Sticks"
 msgstr ""
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr ""
 
@@ -864,6 +865,7 @@ msgid "More space"
 msgstr ""
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr ""
 
@@ -1825,6 +1827,7 @@ msgid "Desktop and Dock"
 msgstr ""
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr ""
 
@@ -3629,6 +3632,16 @@ msgstr ""
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr ""
 
@@ -4451,6 +4464,7 @@ msgid "Where apps show their sections"
 msgstr ""
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr ""
 
@@ -5478,6 +5492,35 @@ msgid "{language} (Beta)"
 msgstr ""
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr ""
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr ""
 
@@ -5540,6 +5583,10 @@ msgstr ""
 
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
 msgstr ""
 
 #: apps/preferences/src/system.rs

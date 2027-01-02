@@ -563,6 +563,7 @@ msgid "Sticks"
 msgstr "סטיקים"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "כפתורים"
 
@@ -868,6 +869,7 @@ msgid "More space"
 msgstr "יותר מקום"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "גדול יותר"
 
@@ -1831,6 +1833,7 @@ msgid "Desktop and Dock"
 msgstr "שולחן העבודה וה-Dock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "תפריטים"
 
@@ -3638,6 +3641,16 @@ msgstr "שפה תרגום חלקי לא מלא חלופה"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "פריסה אנכית (בטא)"
 
@@ -4464,6 +4477,7 @@ msgid "Where apps show their sections"
 msgstr "המקום שבו יישומים מציגים את המדורים שלהם"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "סרגלי צד"
 
@@ -5493,6 +5507,35 @@ msgid "{language} (Beta)"
 msgstr "{language} (בטא)"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr ""
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr ""
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "אוטומטי ({language})"
 
@@ -5556,6 +5599,10 @@ msgstr "זהה למערכת ({language})"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "התרגום אינו מלא ולא נבדק על ידי אנשים שקוראים את השפה. כל השאר מוצג בשפה הזו"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr ""
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"

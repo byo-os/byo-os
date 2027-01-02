@@ -776,6 +776,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "Kiểu của các nhóm cài đặt: các hàng trên một thẻ hoặc một nhóm gọn hơn có đường viền. Nếu để trống, chủ đề quyết định."
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "Kiểu của tab trong cửa sổ và hộp thoại. Nếu để trống, chủ đề quyết định."
 

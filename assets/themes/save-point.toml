@@ -113,6 +113,7 @@ font-size = 16
 font = "BYO Pixel Mono"
 bold-font = "BYO Pixel Square, BYO Pixel Mono"
 monospace-font = "BYO Pixel Mono"
+pixel-font = "BYO Pixel Mono"
 
 [accents]
 gold = { name = "Gold" }

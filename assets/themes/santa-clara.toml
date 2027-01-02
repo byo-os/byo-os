@@ -37,6 +37,7 @@ pixel-fonts = "always"
 titlebar-shape = "bar"
 icon-theme = "NudgeFlat"
 symbol-theme = "NudgeMonochrome"
+panel-logo = "dark"
 
 [palette.dark]
 backdrop = "#0055aa"
@@ -491,3 +492,4 @@ window-menu-bar = "bg-white inside-fg-[#0055aa]"
 titlebar-title = "px-2 bg-white"
 menu-bar-label = "text-fg"
 list-detail-label-selected = "text-[#000020]"
+menu-bar-content = "inside-fg-[#0055aa]"
