@@ -1489,14 +1489,20 @@ impl Reminders {
                 self.change(id, &[val("flagged", is_flagged.to_string())]);
             }
             "tags" => {
-                let all = value.split([',', ' ']).map(|t| t.trim_start_matches('#'));
+                // Without them, it is only about what is still being typed.
+                let Some(values) = get(props, "values") else {
+                    return true;
+                };
+                let mut tokens = byo_kit::tokens::Tokens::default();
+                tokens.take(&[val("values", values)]);
+                let all = tokens.all().map(|(t, _)| t.trim_start_matches('#'));
                 let all: Vec<_> = all.filter(|t| !t.is_empty()).collect();
                 self.change(id, &[val("tags", all.join(","))]);
             }
             "list" => self.change(id, &[val("list", value)]),
             _ => return false,
         }
-        if matches!(name, "day" | "time" | "until" | "tags") && self.next > last {
+        if matches!(name, "day" | "time" | "until") && self.next > last {
             self.asked.insert(self.next, Asked::Field);
         }
         true

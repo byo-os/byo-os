@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
+use byo_kit::tokens::Tokens;
 use byo_kit::{share, split};
 use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
@@ -1016,13 +1017,17 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                 page.put("switch", &format!("{start}-flag"), &props);
             });
             row(page, "tags", tr!("Tags"), &|page| {
-                field(
-                    page,
-                    "tags",
-                    &todo.tags.join(", "),
-                    tr!("home, garden"),
-                    &short,
-                );
+                let lines = |tags: &[String]| Tokens::plain(tags.iter().cloned()).values();
+                let mut props = vec![
+                    val("values", lines(&todo.tags)),
+                    val("options", lines(&super::shown::tags(&reminders.todos))),
+                    val("placeholder", tr!("home, garden")),
+                    val("aria-label", tr!("Tags")),
+                    val("separators", ",; "),
+                ];
+                props.extend_from_slice(&short);
+                flag_if(&mut props, "disabled", is_locked);
+                page.put("token-field", &format!("{start}-tags"), &props);
             });
             row(page, "list", tr!("List"), &|page| {
                 let own = reminders.lists.iter();
