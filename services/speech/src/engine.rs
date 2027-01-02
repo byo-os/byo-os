@@ -25,6 +25,8 @@ pub enum Engine {
     Piper,
     Say,
     Espeak,
+    /// The platform of a phone, see `phone.rs`
+    Phone,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -46,6 +48,7 @@ impl Voice {
             Engine::Piper => "piper",
             Engine::Say => "say",
             Engine::Espeak => "espeak",
+            Engine::Phone => "phone",
         };
         Self {
             // It is a line of a list, and before a `=`.
@@ -55,6 +58,16 @@ impl Voice {
             engine,
             own: own.to_owned(),
         }
+    }
+
+    /// One that the platform has, which calls it `own`
+    pub fn of_phone(own: &str, name: &str, language: &str) -> Self {
+        Self::new(Engine::Phone, own, name, language)
+    }
+
+    /// What its engine calls it
+    pub fn own(&self) -> &str {
+        &self.own
     }
 
     /// The name with the language, if that isn't a part of it
@@ -309,7 +322,12 @@ fn new_file(folder: &Path) -> PathBuf {
     folder.join(format!("{number}.wav"))
 }
 
-/// A folder that only this user can look into. It is only for `say`, which can't write into a pipe.
+/// A place for the sound of an engine that can't write into a pipe
+pub fn temporary_file() -> std::io::Result<PathBuf> {
+    Ok(new_file(&own_temporary()?))
+}
+
+/// A folder that only this user can look into
 fn own_temporary() -> std::io::Result<PathBuf> {
     use std::os::unix::fs::{DirBuilderExt as _, PermissionsExt as _};
     let folder = std::env::temp_dir().join(format!("byo-speech-{}", std::process::id()));
@@ -323,7 +341,7 @@ fn own_temporary() -> std::io::Result<PathBuf> {
     Ok(folder)
 }
 
-/// Remove what `say` has written, when everything ends.
+/// Remove what was written there, when everything ends.
 pub fn clean() {
     let folder = std::env::temp_dir().join(format!("byo-speech-{}", std::process::id()));
     // Usually it was never there.
@@ -349,6 +367,8 @@ fn command(engine: &Path, voice: &Voice, rate: f64, file: &Path) -> Command {
             command.args(["--length_scale", &format!("{:.3}", 1.0 / rate)]);
             command.args(["--quiet", "--output_raw"]);
         }
+        // It has no program.
+        Engine::Phone => {}
         Engine::Espeak => {
             command.args(["-v", &voice.own]);
             command.args(["-s", &format!("{:.0}", ESPEAK_RATE * rate)]);
@@ -378,11 +398,12 @@ pub fn make(voice: &Voice, text: &str, rate: f64) -> Result<Sound, String> {
         Engine::Say => program("say"),
         Engine::Piper => piper(),
         Engine::Espeak => program("espeak-ng"),
+        Engine::Phone => None,
     };
     let engine = engine.ok_or(tr!("The speech engine isn’t installed anymore."))?;
     let is_say = voice.engine == Engine::Say;
     let file = match is_say {
-        true => new_file(&own_temporary().map_err(|e| e.to_string())?),
+        true => temporary_file().map_err(|e| e.to_string())?,
         false => PathBuf::new(),
     };
     let result = run(&mut command(&engine, voice, rate, &file), text);
@@ -397,7 +418,7 @@ pub fn make(voice: &Voice, text: &str, rate: f64) -> Result<Sound, String> {
     let data = result?;
     let sound = match voice.engine {
         Engine::Piper => Some(Sound::of_raw(&data, piper_rate(voice).unwrap_or(22050))),
-        Engine::Say | Engine::Espeak => wav::read(&data),
+        Engine::Say | Engine::Espeak | Engine::Phone => wav::read(&data),
     };
     sound.ok_or_else(|| tr!("The speech engine returned no audio.").to_owned())
 }

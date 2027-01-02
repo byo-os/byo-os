@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "ᠤᠩᠰᠢᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠨᠢᠭᠡᠨᠲᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "ᠤᠩᠰᠢᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "ᠤᠩᠰᠢᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

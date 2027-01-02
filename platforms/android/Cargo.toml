@@ -9,5 +9,6 @@ byo = { path = "../../libs/byo" }
 byo-engine = { path = "../engine-c" }
 byo-orchestrator = { path = "../../system/orchestrator" }
 jni = "0.21"
+ndk-context = "0.1"
 tracing.workspace = true
 tracing-subscriber.workspace = true

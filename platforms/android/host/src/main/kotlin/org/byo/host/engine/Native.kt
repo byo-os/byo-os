@@ -1,5 +1,6 @@
 package org.byo.host.engine
 
+import android.content.Context
 import java.nio.ByteBuffer
 
 /** What `libbyo_app.so` has in it, as in platforms/android/src/bridge.rs. All of it belongs to the main thread, and texts are in UTF-8. */
@@ -17,6 +18,9 @@ internal object Native {
 
     /** `native` or `byo` */
     external fun look(): String
+
+    /** Libraries that talk to the system by themselves, such as for sound, need this before [start]. */
+    external fun attach(context: Context)
 
     /** `types` are those of platforms/WIDGETS.md, with spaces between them, and `arguments` have a zero between them. */
     external fun start(types: ByteArray, font: ByteArray, arguments: ByteArray): Boolean

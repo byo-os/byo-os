@@ -7,7 +7,7 @@ devices = "ime,keyboard,pointer,seat,screen-edge"
 typing = "keydown,keyup,textinput,composition"
 pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,pinch,drag*,drop"
 # What ends up on the screen, or in a field
-shown = "view,text,layer,window,tty,buffer,text-field,combo-box,token-field,text-edit,native,native-window,native-menu,native-dialog,native-item,native-player,G"
+shown = "view,text,layer,window,tty,buffer,text-field,combo-box,token-field,text-edit,native,native-window,native-menu,native-dialog,native-item,native-player,native-task,G"
 # What the computer has. Networks say where someone is.
 hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlight,network-system,system-clock,system-language,print-system,printer,print-job,user-account,storage,host-settings"
 # What does something for the person who has the focus

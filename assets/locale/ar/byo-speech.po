@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "لم يعد محرك النطق مثبتًا."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "لم يُرجع محرك النطق أي صوت."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "توقف محرك النطق بشكل غير متوقع."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "الصوت {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

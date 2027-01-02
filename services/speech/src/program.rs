@@ -1,5 +1,7 @@
 //! Reads text aloud, for everyone who has some. See `SPEECH.md`.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Sender};
@@ -13,6 +15,7 @@ use byo_kit::component::list::Entry;
 use byo_kit::out::SharedOut;
 
 use crate::engine::Voice;
+use crate::phone::{Done, Phone};
 use crate::player::{self, Player};
 use crate::service::{Service, Work};
 
@@ -26,9 +29,13 @@ enum Input {
     End,
 }
 
-/// What is done in threads
+/// Phones have no programs that read, but voices of their own.
+const IS_PHONE: bool = cfg!(any(target_os = "android", target_os = "ios"));
+
+/// What is done in threads, or by the platform
 struct Worker {
     inputs: Sender<Input>,
+    phone: Option<Rc<RefCell<Phone>>>,
     player: Player,
     /// How often it was looked for voices. Only the last answer counts.
     looks: Arc<AtomicU64>,
@@ -36,6 +43,9 @@ struct Worker {
 
 impl Work for Worker {
     fn look(&mut self) {
+        if let Some(phone) = &self.phone {
+            return phone.borrow_mut().look();
+        }
         let (inputs, looks) = (self.inputs.clone(), self.looks.clone());
         let number = looks.fetch_add(1, Ordering::Relaxed) + 1;
         std::thread::spawn(move || {
@@ -48,6 +58,13 @@ impl Work for Worker {
     }
 
     fn make(&mut self, run: u64, index: usize, voice: &Voice, text: &str, rate: f64) {
+        if let Some(phone) = &self.phone {
+            let result = phone.borrow_mut().make(run, index, voice, text, rate);
+            if let Err(why) = result {
+                let _ = self.inputs.send(Input::Made(run, index, Err(why)));
+            }
+            return;
+        }
         let (inputs, voice, text) = (self.inputs.clone(), voice.clone(), text.to_owned());
         std::thread::spawn(move || {
             let result = engine::make(&voice, &text, rate);
@@ -73,6 +90,9 @@ impl Work for Worker {
 
     fn stop(&mut self) {
         self.player.stop();
+        if let Some(phone) = &self.phone {
+            phone.borrow_mut().stop();
+        }
     }
 
     fn others(&self) -> Vec<Item> {
@@ -97,12 +117,15 @@ pub fn run(io: Io, _: Vec<String>) -> i32 {
     let (sender, inputs) = mpsc::channel();
     let said = sender.clone();
     let player = Player::start(move |what| drop(said.send(Input::Player(what))));
+    let out = SharedOut::new(io.output);
+    let phone = IS_PHONE.then(|| Rc::new(RefCell::new(Phone::new(out.clone()))));
     let worker = Worker {
         inputs: sender.clone(),
+        phone: phone.clone(),
         player: player.expect("there can be a thread"),
         looks: Arc::default(),
     };
-    let mut service = Service::new(SharedOut::new(io.output), Box::new(worker));
+    let mut service = Service::new(out, Box::new(worker));
     service.start();
     std::thread::spawn(move || {
         byo_kit::input::read_from(io.input, |commands| {
@@ -112,7 +135,16 @@ pub fn run(io: Io, _: Vec<String>) -> i32 {
     });
     for input in inputs {
         match input {
-            Input::Commands(commands) => service.update(commands),
+            Input::Commands(mut commands) => {
+                let done = phone.as_ref().map(|p| p.borrow_mut().hear(&mut commands));
+                for done in done.into_iter().flatten() {
+                    match done {
+                        Done::Voices(voices) => service.looked(voices),
+                        Done::Made(run, index, result) => service.made(run, index, result),
+                    }
+                }
+                service.update(commands);
+            }
             Input::Voices(voices) => service.looked(voices),
             Input::Made(run, index, result) => service.made(run, index, result),
             Input::Player(said) => service.heard(said),

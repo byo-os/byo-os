@@ -21,6 +21,7 @@ import org.byo.host.system.Folders
 import org.byo.host.system.Given
 import org.byo.host.system.Picked
 import org.byo.host.system.Symbols
+import org.byo.host.system.Tasks
 import org.byo.host.system.isDark
 import org.byo.host.system.surroundings
 import org.byo.host.widgets.Measures
@@ -90,6 +91,7 @@ internal class Host(private val context: Context) {
     private fun startEngine(arguments: List<String>) {
         folders.setVariables(Native.look())
         val types = if (isNative) TYPES else "window player now-playing"
+        Native.attach(context.applicationContext)
         val isThere = Native.start(
             types.encodeToByteArray(), "system-ui".encodeToByteArray(),
             arguments.joinToString("\u0000").encodeToByteArray(),
@@ -98,6 +100,7 @@ internal class Host(private val context: Context) {
         val session = Session(RealEngine, Symbols(folders.symbols))
         session.players = Players(session, context)
         session.nowPlaying = NowPlaying(session, context)
+        session.tasks = Tasks(session, context)
         val screen = Screen(session, picked)
         this.session = session
         this.screen = screen

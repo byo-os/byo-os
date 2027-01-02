@@ -27,6 +27,7 @@ import UIKit
     host.session = session
     Players.shared.session = session
     NowPlaying.shared.session = session
+    Tasks.shared.session = session
     session.tell(host.surroundings)
     session.updateSoon()
     return true
@@ -137,6 +138,7 @@ import UIKit
     }
     Players.shared.take(frame.players, gone: frame.playersGone)
     NowPlaying.shared.take(frame.playing, gone: frame.playingGone)
+    Tasks.shared.take(frame.tasks, gone: frame.tasksGone)
     dialogs.take(frame.dialogs, gone: frame.dialogsGone)
     let hasDialogs: Bool = !frame.dialogs.isEmpty || !frame.dialogsGone.isEmpty
     if !frame.windows.isEmpty || !frame.closed.isEmpty || hasDialogs { arrange() }

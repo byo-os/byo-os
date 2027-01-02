@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "Công cụ giọng nói không còn được cài đặt."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "Công cụ giọng nói không trả về âm thanh."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "Công cụ giọng nói đã thoát đột ngột."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "Giọng nói {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

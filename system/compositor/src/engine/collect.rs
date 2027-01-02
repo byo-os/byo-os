@@ -50,6 +50,7 @@ pub struct Known {
     pub(super) dialogs: BTreeMap<NodeId, Dialog>,
     pub(super) players: BTreeMap<NodeId, Player>,
     pub(super) playing: BTreeMap<NodeId, Player>,
+    pub(super) tasks: BTreeMap<NodeId, Player>,
 }
 
 impl Known {

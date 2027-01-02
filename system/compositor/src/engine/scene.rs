@@ -56,6 +56,9 @@ pub struct Frame {
     /// What the app says about what it plays, in `media-player` objects, for the lock screen and so on
     pub playing: Vec<Player>,
     pub playing_gone: Vec<NodeId>,
+    /// What the platform has to do and then tell about, such as making speech, see “Tasks” there
+    pub tasks: Vec<Player>,
+    pub tasks_gone: Vec<NodeId>,
     /// Something moves, so the next frame has to come soon.
     pub is_moving: bool,
 }
@@ -80,10 +83,12 @@ impl Frame {
             && self.players_gone.is_empty()
             && self.playing.is_empty()
             && self.playing_gone.is_empty()
+            && self.tasks.is_empty()
+            && self.tasks_gone.is_empty()
     }
 }
 
-/// Something that the platform plays, or shows as what plays. What happens to it is an [`Input::Widget`](super::Input::Widget) with its ID.
+/// Something that the platform plays, shows as what plays, or does. What happens to it is an [`Input::Widget`](super::Input::Widget) with its ID.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Player {
     pub id: NodeId,

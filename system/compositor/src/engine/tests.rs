@@ -59,6 +59,7 @@ struct Host {
     dialogs: Vec<Dialog>,
     players: Vec<Player>,
     playing: Vec<Player>,
+    tasks: Vec<Player>,
     fonts: Vec<FontId>,
     pictures: std::collections::HashMap<ImageId, Picture>,
 }
@@ -86,6 +87,7 @@ impl Host {
             dialogs: Vec::new(),
             players: Vec::new(),
             playing: Vec::new(),
+            tasks: Vec::new(),
             fonts: Vec::new(),
             pictures: Default::default(),
         }
@@ -117,6 +119,8 @@ impl Host {
         }
         self.players.retain(|p| !frame.players_gone.contains(&p.id));
         self.playing.extend(frame.playing.iter().cloned());
+        self.tasks.extend(frame.tasks.iter().cloned());
+        self.tasks.retain(|t| !frame.tasks_gone.contains(&t.id));
         for new in &frame.dialogs {
             self.dialogs.retain(|d| d.id != new.id);
             self.dialogs.push(new.clone());
@@ -763,6 +767,22 @@ fn players_of_the_platform() {
     host.send("-view a:hidden +media-player a:now title=Song status=playing");
     assert!(host.players.is_empty());
     assert_eq!(host.playing[0].props["title"], "Song");
+}
+
+#[test]
+fn tasks_of_the_platform() {
+    let mut host = Host::new();
+    host.send("+native-task s:t task=voices");
+    let node = host.tasks[0].id;
+    assert_eq!(host.tasks[0].props["task"], "voices");
+    host.engine.input(Input::Widget {
+        node,
+        event: "done".into(),
+        props: vec![("voices".into(), "a\tAna\ten-US".into())],
+    });
+    assert!(host.said().contains("!done 0 s:t"));
+    host.send("-native-task s:t");
+    assert!(host.tasks.is_empty());
 }
 
 /// A picture of what a view shows from a buffer with this format

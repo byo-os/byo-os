@@ -302,6 +302,25 @@ There is one event, `playing`, several times each second while something plays, 
 With `now-playing` in the types, the platform shows what plays on its lock screen and so on, as the app says in its [`media-player`](../services/DESKTOP.md#media-players) object, and sends the same events to it as others do, such as
 `!pause`. These come in `Frame::playing` and `Frame::playing_gone`, with the same props. An app goes on without being seen only with `background-sound` in the `needs` of its `app.toml`.
 
+## Tasks
+
+What a service needs from the system, but nobody sees, is a `native-task`. So far only [`byo-speech`](../services/speech/SPEECH.md) makes them, on phones, where there are no programs that read.
+
+```
++native-task task-1 task=voices
+!done 0 task-1 voices="com.apple.voice.compact.en-US.Samantha\tSamantha\ten-US\n…"
+-native-task task-1
++native-task task-2 task=speech voice=com.apple.voice.compact.en-US.Samantha language=en-US path="/…/0.wav" text="It is raining."
+!done 1 task-2
+```
+
+They are in `Frame::tasks` and `Frame::tasks_gone`, in the same form as players, and never change. A backend answers each once with `done`, which has an `error` if it has failed, for the log. If one goes before that, nobody needs it any more.
+
+| `task` | |
+|---|---|
+| `voices` | A line for each in `voices`, with what the system calls it, its name for people and its language, and tabs between them, the best ones first. Names can be empty. Only those that read without a network |
+| `speech` | Write the sound of `text` to `path`, as a WAV file with 16 bits, as fast as it is normally read |
+
 ## Websites
 
 Nobody may bring an engine of their own to phones, so there the platform shows websites and documents: WebKit on iOS, and WebView on Android. [`byo-webview`](../services/webview/WEBVIEW.md) makes such a widget for each `web-view`. Documents of others, such as

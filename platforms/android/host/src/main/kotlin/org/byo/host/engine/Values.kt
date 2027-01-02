@@ -36,6 +36,9 @@ internal class Frame(
     /** What the app says about what it plays, for the lock screen */
     val playing: List<PlayerState>,
     val playingGone: List<NodeID>,
+    /** What we have to do, and then to tell about */
+    val tasks: List<PlayerState>,
+    val tasksGone: List<NodeID>,
     val isMoving: Boolean,
 ) {
     companion object {
@@ -346,6 +349,8 @@ internal class Reading(private val json: JsonReader) {
         var playersGone = emptyList<NodeID>()
         var playing = emptyList<PlayerState>()
         var playingGone = emptyList<NodeID>()
+        var tasks = emptyList<PlayerState>()
+        var tasksGone = emptyList<NodeID>()
         var isMoving = false
         all { name ->
             when (name) {
@@ -367,13 +372,16 @@ internal class Reading(private val json: JsonReader) {
                 "players_gone" -> take { playersGone = list { id() } }
                 "playing" -> take { playing = list { player() } }
                 "playing_gone" -> take { playingGone = list { id() } }
+                "tasks" -> take { tasks = list { player() } }
+                "tasks_gone" -> take { tasksGone = list { id() } }
                 "is_moving" -> take { isMoving = json.nextBoolean() }
                 else -> false
             }
         }
         return Frame(
             windows, closed, changed, removed, images, fonts, unused, isDark, keys, typing, menus,
-            menusGone, dialogs, dialogsGone, players, playersGone, playing, playingGone, isMoving,
+            menusGone, dialogs, dialogsGone, players, playersGone, playing, playingGone, tasks,
+            tasksGone, isMoving,
         )
     }
 

@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "Яриа үүсгэгч программ суулгаастай байхаа больсон."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "Яриа үүсгэгч программ ямар ч дуу гаргасангүй."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "Яриа үүсгэгч программ гэнэт зогслоо."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "Дуу хоолой {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

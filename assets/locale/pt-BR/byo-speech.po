@@ -15,12 +15,18 @@ msgid "The speech engine isn’t installed anymore."
 msgstr "O mecanismo de fala não está mais instalado."
 
 #: services/speech/src/engine.rs
+#: services/speech/src/phone.rs
 msgid "The speech engine returned no audio."
 msgstr "O mecanismo de fala não retornou áudio."
 
 #: services/speech/src/engine.rs
 msgid "The speech engine quit unexpectedly."
 msgstr "O mecanismo de fala foi encerrado inesperadamente."
+
+#. One of several voices of the phone that read text aloud. They have no names.
+#: services/speech/src/phone.rs
+msgid "Voice {number}"
+msgstr "Voz {number}"
 
 #: services/speech/src/player.rs
 msgid "No sound output device found."

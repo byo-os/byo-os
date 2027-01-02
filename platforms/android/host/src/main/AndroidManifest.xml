@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What is the same for all apps. byo-native makes the rest: the name, the icon, what an app opens, and what it has to ask for. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- To find what reads text aloud -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name="org.byo.host.HostApplication"
         android:enableOnBackInvokedCallback="true"

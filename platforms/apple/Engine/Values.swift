@@ -33,15 +33,19 @@ struct Frame: Decodable {
   /// What the app says about what it plays, for the lock screen
   let playing: [PlayerState]
   let playingGone: [NodeID]
+  /// What we have to do, and then to tell about
+  let tasks: [PlayerState]
+  let tasksGone: [NodeID]
   let isMoving: Bool
 
   enum CodingKeys: String, CodingKey {
     case windows, closed, asked, changed, removed, images, fonts, unused, cursor, keys, typing
-    case menus, dialogs, players, playing
+    case menus, dialogs, players, playing, tasks
     case menusGone = "menus_gone"
     case dialogsGone = "dialogs_gone"
     case playersGone = "players_gone"
     case playingGone = "playing_gone"
+    case tasksGone = "tasks_gone"
     case isDark = "is_dark"
     case isMoving = "is_moving"
   }
@@ -166,7 +170,7 @@ struct DialogState: Decodable, Equatable {
   }
 }
 
-/// Something that plays, or a `media-player` object that says so. See “Players” in platforms/WIDGETS.md.
+/// Something that plays, a `media-player` object that says so, or a task. See “Players” and “Tasks” in platforms/WIDGETS.md.
 struct PlayerState: Decodable, Equatable {
   let id: NodeID
   /// How a `video` refers to it
