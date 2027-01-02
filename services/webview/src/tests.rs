@@ -1174,6 +1174,8 @@ mod over_a_page {
         };
         let out = page.says(Sight::Marks(0, Some(caret)));
         assert!(out.contains("+view top-1-head"), "{out}");
+        // Otherwise, a finger on it would scroll the page.
+        assert!(out.contains("touch-action=none"), "{out}");
         // The page shows it itself.
         assert!(
             !out.contains("top-1-head-knob") && !out.contains("top-1-head-line"),
@@ -1285,8 +1287,7 @@ mod over_a_page {
         let mut page = with_caret();
         std::thread::sleep(std::time::Duration::from_millis(450));
         on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 0);
-        on_grip(&mut page, "pointerdown", "head", (102.0, 100.0), 2);
-        on_grip(&mut page, "pointerup", "head", (102.0, 100.0), 2);
+        page.test.send("!fire 0 top-1-hold");
         let told = page.told();
         assert!(
             told.iter().any(|m| m["kind"] == "unit" && m["size"] == 1),

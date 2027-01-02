@@ -213,11 +213,14 @@ pub fn grip(id: String, at: At, is_start: Option<bool>, writing: Writing) -> Pie
         Prop::val("aria-hidden", "true"),
     ];
     props.extend(at);
+    // The caret can also be held, to select a word. Inside something that fingers scroll, that is up to whoever it is for, or
+    // a finger on it would scroll.
+    if is_start.is_some() || line.is_some() {
+        props.push(Prop::val("touch-action", "none"));
+    }
     let Some(is_start) = is_start else {
         return Piece::new("view", id, props, Vec::new());
     };
-    // The caret can also be held, to select a word.
-    props.push(Prop::val("touch-action", "none"));
     // It covers the end of the line between the letters.
     let by = (KNOB / 2.0 - 1.0) * if is_start { -1.0 } else { 1.0 };
     let line = line.map(|(top, height)| {

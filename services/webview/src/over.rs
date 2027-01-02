@@ -35,6 +35,9 @@ const CLOSE: f64 = 24.0;
 /// How long the bar waits, as there may be another tap, or as what is selected still moves, in milliseconds
 const WAITS: u32 = 300;
 
+/// How long the caret has to be held for the word there, in milliseconds, as in the compositor for everything else
+const HOLDS: u32 = 500;
+
 /// How wide scroll bars are that take space, if the theme doesn't say so
 const USUAL_BAR: f64 = 16.0;
 
@@ -65,6 +68,8 @@ pub enum Part {
     Bar,
     Item(&'static str),
     Timer,
+    /// The timer for a finger on the caret
+    Hold,
     Across,
     Down,
 }
@@ -94,6 +99,7 @@ pub fn part(id: &str) -> Option<(u64, Part)> {
         "head" => Part::Head,
         "bar" => Part::Bar,
         "timer" => Part::Timer,
+        "hold" => Part::Hold,
         "across" => Part::Across,
         "down" => Part::Down,
         _ => {
@@ -193,6 +199,8 @@ pub struct Over {
     later: Option<Later>,
     /// What has to be said about the timer
     timer: Option<bool>,
+    /// The same for that of a finger on the caret
+    hold: Option<bool>,
     inside: Vec<Piece>,
     outside: Vec<Piece>,
 }
@@ -542,6 +550,9 @@ impl Over {
                 }
                 wants.extend(self.ask(json!({ "kind": "rest" })));
                 self.held = None;
+                if held.is_on_caret {
+                    self.hold = Some(false);
+                }
                 if held.is_on_caret && !held.has_moved {
                     if kind == "pointerup" {
                         let caret = self.marks.map(|m| m.ends[1]).filter(|_| !held.had_bar);
@@ -553,10 +564,6 @@ impl Over {
                 if held.does != Does::Nothing && (held.has_moved || !held.had_bar) {
                     self.has_bar = true;
                 }
-            }
-            // It is held on the caret, which is for the word there.
-            "pointerdown" if is_right && held.is_on_caret && !held.has_moved => {
-                wants.extend(self.select(held.start, 1));
             }
             // The right button comes at once after a finger was held, and is released at once.
             "pointerdown" | "pointerup" => {}
@@ -707,6 +714,12 @@ impl Over {
                     false => (Vec::new(), none()),
                 }
             }
+            (Part::Hold, "fire") => {
+                let held = self.held.filter(|h| h.is_on_caret && !h.has_moved);
+                self.tap = None;
+                let want = held.and_then(|held| self.select(held.start, 1));
+                (want.into_iter().collect(), answer(false))
+            }
             (Part::Timer, "fire") => {
                 self.fire();
                 (Vec::new(), answer(false))
@@ -771,6 +784,7 @@ impl Over {
             had_bar: std::mem::take(&mut self.has_bar),
             is_on_caret: !marks.has_some,
         });
+        self.hold = (!marks.has_some).then_some(true);
         let name = match (marks.has_some, part) {
             (false, _) => "caret",
             (_, Part::Anchor) => "anchor",
@@ -985,13 +999,17 @@ impl Over {
 
     /// Have all be as it should be now. `n` is the number of the page, which is called `page-<n>`.
     pub fn draw(&mut self, n: u64, picture: Option<&Picture>, page: &mut Page) {
-        match self.timer.take() {
-            Some(true) => {
-                let timer = [val("delay", WAITS.to_string())];
-                page.put("timer", &format!("top-{n}-timer"), &timer);
+        let timers = [
+            (self.timer.take(), "timer", WAITS),
+            (self.hold.take(), "hold", HOLDS),
+        ];
+        for (is_there, name, delay) in timers {
+            let id = format!("top-{n}-{name}");
+            match is_there {
+                Some(true) => page.put("timer", &id, &[val("delay", delay.to_string())]),
+                Some(false) => page.remove("timer", &id),
+                None => {}
             }
-            Some(false) => page.remove("timer", &format!("top-{n}-timer")),
-            None => {}
         }
         let inside: Vec<Piece> = self.bars(n).into_iter().chain(self.grips(n)).collect();
         if inside != self.inside {
