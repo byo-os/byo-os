@@ -37,7 +37,7 @@ struct SplitWidget: View {
     return widget.text("side") == "right" ? .inspector : .sidebar
   }
 
-  /// The engine has the first page at the left in all languages.
+  /// The first page is where lines begin.
   private func edge(_ shown: String) -> Edge { shown == item.firstPage ? .leading : .trailing }
 }
 

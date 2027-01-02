@@ -126,12 +126,10 @@ fn commands_of_cargo_become_programs() {
 fn an_app_bundle_says_what_it_is() {
     let all = all();
     let (ios, app) = (all.platform("ios").unwrap(), all.app("camera").unwrap());
-    let info = bundle::info(ios, app, "byo-camera", &root().join("assets/locale"));
+    let info = bundle::info(ios, app, "byo-camera");
     assert!(info.contains("<key>CFBundleIdentifier</key>\n<string>org.byo.Camera</string>"));
     assert!(info.contains("<key>NSCameraUsageDescription</key>\n<string>To take"));
     assert!(info.contains("<key>LSRequiresIPhoneOS</key>\n<true/>"));
-    assert!(info.contains("<key>CFBundleLocalizations</key>\n<array>\n<string>ar</string>"));
-    assert!(info.contains("<string>en</string>"));
 }
 
 #[test]
@@ -153,16 +151,11 @@ fn apps_have_names_in_other_languages() {
 fn a_mac_knows_what_an_app_opens() {
     let all = all();
     let app = all.app("notes").unwrap();
-    let info = bundle::info(all.platform("macos").unwrap(), app, "start", Path::new(""));
+    let info = bundle::info(all.platform("macos").unwrap(), app, "start");
     assert!(info.contains("<key>CFBundleTypeMIMETypes</key>\n<array>\n<string>text/markdown"));
     assert!(info.contains("<key>CFBundleURLSchemes</key>\n<array>\n<string>byo-notes</string>"));
     // Nobody would tell the app there.
-    let info = bundle::info(
-        all.platform("ios").unwrap(),
-        app,
-        "byo-notes",
-        Path::new(""),
-    );
+    let info = bundle::info(all.platform("ios").unwrap(), app, "byo-notes");
     assert!(!info.contains("CFBundleDocumentTypes"));
 }
 

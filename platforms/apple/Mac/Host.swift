@@ -4,17 +4,20 @@ import AppKit
 
 @MainActor private var running: MacHost?
 
-/// Toolbars, panes and the buttons of windows are where the language wants them, and AppKit only asks for that before it starts. By
-/// itself, it goes by the files with translations in an app, which ours are not.
+/// Toolbars, panes and the buttons of windows are where the language wants them. AppKit doesn't do that by itself for an app that only
+/// has its name in other languages, but there are settings for it, which it reads when it starts. They only count for it if they are
+/// stored, or come like arguments, and not as defaults that are registered.
 private func turnAround() {
   let variables = ProcessInfo.processInfo.environment
   let wanted: [String] = ["LC_ALL", "LC_MESSAGES"].compactMap { variables[$0] }.filter { !$0.isEmpty }
   guard let language = wanted.first ?? Locale.preferredLanguages.first else { return }
   let code = String(language.prefix { $0 != "." && $0 != "@" })
   guard Locale.Language(identifier: code).characterDirection == .rightToLeft else { return }
-  UserDefaults.standard.register(defaults: [
-    "AppleTextDirection": true, "NSForceRightToLeftWritingDirection": true,
-  ])
+  let settings = UserDefaults.standard
+  let arguments: String = UserDefaults.argumentDomain
+  var all: [String: Any] = settings.volatileDomain(forName: arguments)
+  for name in ["AppleTextDirection", "NSForceRightToLeftWritingDirection"] { all[name] = "YES" }
+  settings.setVolatileDomain(all, forName: arguments)
 }
 
 @MainActor func runHost(input: Int, output: Int) -> Int32 {
@@ -23,10 +26,6 @@ private func turnAround() {
   UserDefaults.standard.register(defaults: ["ApplePressAndHoldEnabled": false])
   turnAround()
   let app = NSApplication.shared
-  // For a while, to see what it goes by
-  let own: [String] = Bundle.main.preferredLocalizations
-  FileHandle.standardError.write(
-    Data("direction \(app.userInterfaceLayoutDirection.rawValue) \(own) \(Locale.preferredLanguages)\n".utf8))
   let host = MacHost()
   guard let engine = Engine(input: input, output: output, types: widgetTypes + ["sheet"], assets: nil) else {
     return 1

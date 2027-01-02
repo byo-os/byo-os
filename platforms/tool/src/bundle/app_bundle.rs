@@ -91,25 +91,8 @@ fn add_opened(app: &App, all: &mut Table) {
     }
 }
 
-/// What the app is translated to. Without it, menus, panels and so on of the system are in English.
-fn languages(translations: &Path) -> Vec<Value> {
-    let all = std::fs::read_dir(translations);
-    let all = all.into_iter().flatten().flatten();
-    let translated = all.filter(|f| f.path().join("common.po").is_file());
-    let mut names: Vec<_> = translated
-        .filter_map(|f| f.file_name().into_string().ok())
-        .chain(["en".to_owned()])
-        .collect();
-    names.sort();
-    names.into_iter().map(Value::from).collect()
-}
-
-pub fn info(platform: &Platform, app: &App, executable: &str, translations: &Path) -> String {
+pub fn info(platform: &Platform, app: &App, executable: &str) -> String {
     let mut all = Table::new();
-    all.insert(
-        "CFBundleLocalizations".into(),
-        languages(translations).into(),
-    );
     let own = [
         ("CFBundleDevelopmentRegion", "en"),
         ("CFBundleDisplayName", app.name.as_str()),
@@ -139,7 +122,8 @@ pub fn info(platform: &Platform, app: &App, executable: &str, translations: &Pat
     text
 }
 
-/// What the app is called in other languages, which is in a file for each. The system reads them before it starts.
+/// What the app is called in other languages, which is in a file for each. They also say which languages it has: without them, menus,
+/// panels and so on of the system would be in English.
 pub fn names(root: &Path, app: &App) -> Vec<(String, String)> {
     let quoted = |text: &str| text.replace('\\', "\\\\").replace('"', "\\\"");
     let file = |language: &str, name: &str| {
@@ -176,8 +160,7 @@ pub fn finish(made: &Made) -> Result<String> {
         let script = script("/..", "", "/../system.toml");
         write_program(&place.programs.join(&start), &script)?;
     }
-    let translations = place.share.join("byo-os/assets/locale");
-    let info = info(platform, app, &start, &translations);
+    let info = info(platform, app, &start);
     crate::write(&place.config.join("Info.plist"), info)?;
     // On iOS, there is no folder for resources.
     let resources = match platform.programs {

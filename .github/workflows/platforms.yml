@@ -151,13 +151,6 @@ jobs:
           name: ${{ matrix.system }}
           path: shots
 
-  direction:
-    if: ${{ inputs.only == 'direction' }}
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - run: bash .github/direction.sh
-
   ios:
     if: ${{ !inputs.only || inputs.only == 'ios' }}
     runs-on: macos-26
