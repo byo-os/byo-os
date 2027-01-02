@@ -6261,6 +6261,60 @@ fn go_with_controller(app: &mut App, key: &str) -> (String, f32) {
 }
 
 #[test]
+fn a_controller_goes_past_what_has_arrows_of_its_own() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +keyboard pads:cross seat=compositor:seat directional
+         +view a:root class=\"flex-col w-[200px] h-[200px]\" {
+             +view a:one width=50 height=40 focusable=controls events=\"click\"
+             +view a:slider width=50 height=40 focusable=controls focus-group focus-enter
+                 events=\"keydown,keyup\"
+             +view a:two width=50 height=40 focusable=controls events=\"click\"
+         }",
+    );
+    app.update();
+    app.update();
+    let mut go = |key: &str| {
+        for kind in ["keydown", "keyup"] {
+            send(
+                &mut app,
+                &format!(".{kind} pads:cross key={key} code={key}"),
+            );
+            for _ in 0..3 {
+                app.update();
+            }
+            let out = output.take_now();
+            for kind in ["keydown", "keyup"] {
+                if let Some((_, rest)) = out.split_once(&format!("!{kind} ")) {
+                    let seq = rest.split(' ').next().unwrap();
+                    send(&mut app, &format!("!ack {kind} {seq} handled=false"));
+                    app.update();
+                    app.update();
+                }
+            }
+            if kind == "keydown" && out.contains("!keydown") {
+                return "heard".to_owned();
+            }
+        }
+        let seats = app.world().resource::<crate::events::seat::Seats>();
+        seats
+            .focus_of("compositor:seat")
+            .unwrap_or_default()
+            .to_owned()
+    };
+    assert_eq!(go("ArrowDown"), "a:one");
+    assert_eq!(go("ArrowDown"), "a:slider");
+    assert_eq!(go("ArrowDown"), "a:two");
+    assert_eq!(go("ArrowUp"), "a:slider");
+    assert_eq!(go("Enter"), "a:slider");
+    assert_eq!(go("ArrowDown"), "heard");
+    // Nobody has used that one, and it still doesn't go away.
+    assert_eq!(go("Escape"), "a:slider");
+    assert_eq!(go("ArrowDown"), "a:two");
+}
+
+#[test]
 fn a_controller_goes_to_what_is_next_to_something() {
     let (mut app, output) = app_with_output();
     send(
@@ -6312,4 +6366,35 @@ fn a_controller_goes_to_what_is_next_to_something() {
     app.update();
     app.update();
     assert_eq!(count::<crate::directed::Ring>(&mut app), 0);
+}
+
+#[test]
+fn a_pointer_of_a_controller_gets_onto_what_is_close() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+seat compositor:seat
+         +view a:page class=\"w-[300px] h-[300px]\" {
+             +view a:button class=\"absolute left-[100px] top-[100px] w-[60px] h-[30px]\" focusable=controls {
+                 +view a:label class=\"w-[10px] h-[10px]\"
+             }
+         }",
+    );
+    app.update();
+    let mut go = |payload: &str| {
+        send(&mut app, payload);
+        for _ in 0..25 {
+            app.update();
+        }
+        app.world().resource::<screens::Screens>().mouse.unwrap()
+    };
+    let far = go(".point compositor:pointer x=200 y=200 .point compositor:pointer snap");
+    assert_eq!(far, Vec2::new(200.0, 200.0));
+    // It counts where it is after the last movement.
+    let middle = Vec2::new(130.0, 115.0);
+    let close = go(".point compositor:pointer x=170 y=120 .point compositor:pointer snap");
+    assert!((close - middle).length() < 0.1, "{close}");
+    // It is slower there.
+    let on_it = go(".point compositor:pointer dx=10 snap");
+    assert!((on_it.x - 135.5).abs() < 0.1, "{on_it}");
 }

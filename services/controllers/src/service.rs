@@ -22,10 +22,10 @@ use tracing::{info, warn};
 use crate::Input;
 use crate::foreign::{self, Made, Press};
 use crate::games::{self, Game, Heard, MOST_PLAYERS};
-use crate::navigate::{Do, Key, Navigation};
+use crate::navigate::{self, Do, Key, Navigation};
 use crate::real::{self, Handle, Info, News};
 use crate::screen::{OnScreen, Wish};
-use crate::setup::{Options, Others, SETTINGS, Show};
+use crate::setup::{Options, Others, SETTINGS, Show, StickUse};
 
 /// The keyboard that stands for the cross
 const KEYS: &str = "keys";
@@ -177,6 +177,7 @@ impl Service {
                 "window-info",
                 "game-controls",
                 "game-control",
+                "keyboard",
             ])?;
             em.handle_many(&[
                 "game-controls?rumble",
@@ -648,13 +649,8 @@ impl Service {
             Target::Desktop => {
                 if self.options.navigates {
                     let state = self.players[0].state;
-                    let lettering = self
-                        .options
-                        .labels
-                        .or(self.lettering)
-                        .unwrap_or(Lettering::Generic);
-                    let swapped = self.options.is_swapped;
-                    let all = self.navigation.update(&state, lettering, swapped, self.now);
+                    let around = self.around();
+                    let all = self.navigation.update(&state, around, self.now);
                     self.act(all);
                 }
                 is_home = false;
@@ -662,6 +658,21 @@ impl Service {
         }
         if is_home {
             self.act(vec![Do::Home]);
+        }
+    }
+
+    fn around(&self) -> navigate::Around {
+        let lettering = self.options.labels.or(self.lettering);
+        let keyboards = self.tree.objects_of_type("keyboard");
+        navigate::Around {
+            lettering: lettering.unwrap_or(Lettering::Generic),
+            is_swapped: self.options.is_swapped,
+            types: keyboards.into_iter().any(|k| is(k, "steered")),
+            has_pointer: match self.options.stick {
+                StickUse::Auto => !self.is_phone,
+                StickUse::Pointer => true,
+                StickUse::Focus => false,
+            },
         }
     }
 
@@ -694,7 +705,7 @@ impl Service {
         if all.is_empty() {
             return;
         }
-        let window = self.active_window();
+        let seat = [val("seat", "compositor:seat")];
         self.out.batch(|em| {
             for act in all {
                 let press = |Key {
@@ -717,30 +728,42 @@ impl Service {
                         let by = [val("dx", format!("{x:.1}")), val("dy", format!("{y:.1}"))];
                         em.message("scroll-by", KEYS, &by)?;
                     }
-                    Do::Menu => {
-                        if let Some(window) = &window {
-                            let seat = [val("seat", "compositor:seat")];
-                            em.message("show-menu", window, &seat)?;
-                        }
+                    Do::Move(x, y) => {
+                        let by = [
+                            val("dx", format!("{x:.2}")),
+                            val("dy", format!("{y:.2}")),
+                            flag("shown"),
+                            flag("snap"),
+                        ];
+                        em.message("point", POINTER, &by)?;
                     }
+                    Do::Snap => em.message("point", POINTER, &[flag("snap")])?,
+                    Do::Hide => em.message("point", POINTER, &[val("dx", "0")])?,
+                    Do::Click(button, is_down) => {
+                        let kind = if is_down { "press" } else { "release" };
+                        em.message(kind, POINTER, &[val("button", button)])?;
+                    }
+                    Do::Switch(is_next) => {
+                        let kind = match is_next {
+                            true => "switch-next",
+                            false => "switch-previous",
+                        };
+                        em.message(kind, MANAGER, &seat)?;
+                    }
+                    Do::Switched => em.message("switch-done", MANAGER, &seat)?,
+                    Do::Stay => em.message("switch-cancel", MANAGER, &seat)?,
                     Do::Home => {
                         let kind = if self.is_phone {
                             "go-home"
                         } else {
                             "show-windows"
                         };
-                        em.message(kind, MANAGER, &[val("seat", "compositor:seat")])?;
+                        em.message(kind, MANAGER, &seat)?;
                     }
                 }
             }
             Ok(())
         });
-    }
-
-    fn active_window(&self) -> Option<String> {
-        let infos = self.tree.objects_of_type("window-info");
-        let active = infos.into_iter().find(|i| is(i, "active"))?;
-        Some(text(active, "window").to_owned())
     }
 
     // -- Apps that don't know us ------------------------------------------------------

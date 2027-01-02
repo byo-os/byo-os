@@ -484,6 +484,24 @@ fn key(key: &Key, look: &Look) -> Part {
     })
 }
 
+/// What is around the key that someone is at with a controller, as around everything else then
+pub fn ring(at: Rect) -> Part {
+    const GAP: f64 = 3.0;
+    let at = Rect {
+        x: at.x - GAP,
+        y: at.y - GAP,
+        w: at.w + 2.0 * GAP,
+        h: at.h + 2.0 * GAP,
+    };
+    Part::new("view", "ring", move |id, page| {
+        let class = format!(
+            "{} pointer-events-none rounded-item skin-controller-focus",
+            within(at)
+        );
+        page.view(id, &class, |_| ());
+    })
+}
+
 /// It is one of those of a computer, which have names on them instead of signs.
 fn board_size(key: &Key) -> bool {
     !key.label.is_empty()

@@ -171,12 +171,24 @@ fn everything_else_is_gone_through() {
     has(&t.hold("a", &[], [0.0, 0.0]), ".keyup keys key=ArrowDown");
     has(
         &t.hold("a", &[Button::Start], [0.0, 0.0]),
-        ".show-menu notes:w",
+        ".keydown keys key=GamepadStart",
     );
     has(
         &t.hold("a", &[Button::Mode], [0.0, 0.0]),
         ".show-windows windows:manager",
     );
+    has(&t.hold("a", &[], [1.0, 0.0]), "");
+    has(&t.later(20), ".point compositor:pointer dx=");
+    has(
+        &t.hold("a", &[], [0.0, 0.0]),
+        ".point compositor:pointer snap",
+    );
+    // The keyboard on the screen gets the buttons, and arrows from the stick.
+    t.send("+keyboard keyboard:screen-keys steered");
+    let out = t.hold("a", &[Button::West], [1.0, 0.0]);
+    has(&out, ".keydown keys key=GamepadWest");
+    has(&out, ".keydown keys key=ArrowRight");
+    t.hold("a", &[], [0.0, 0.0]);
     t.send("!change 0 set-navigate value=false");
     has_no(&t.hold("a", &[Button::DPadDown], [0.0, 0.0]), ".keydown");
 }

@@ -14,6 +14,9 @@ use crate::scrolling::{FIRST_AGAIN, ScrollbarTarget, emit_scroll_to};
 use crate::state::{ControlKind, KindState};
 use crate::{StdinHandler, ack_only, emit_visual_patch, expand, get_f64, toolbar};
 
+/// How long a slider waits for its app to say the value that someone has chosen, in milliseconds
+pub const SETTLES: &str = "600";
+
 /// Whether a press or release is of the left mouse button, or a finger.
 pub fn is_primary_button(props: &[Prop]) -> bool {
     byo_read_props!(props, button: i64 = "button" | 0);
@@ -400,6 +403,8 @@ impl StdinHandler {
             | KindState::Slider { pressed, .. } => *pressed = false,
             _ => {}
         }
+        let settles = (was_slider_pressed && state.is_controlled_slider())
+            .then(|| format!("{}-settle", state.id_prefix));
         let change_seq = if was_slider_pressed && wants_change {
             Some(self.daemon.next_seq("change"))
         } else {
@@ -415,6 +420,9 @@ impl StdinHandler {
             if let Some(seq) = change_seq {
                 let v = value.unwrap_or(50.0);
                 byo_write!(em, !change {seq} {source_qid} value={v.to_string()})?;
+            }
+            if let Some(timer) = settles {
+                byo_write!(em, +timer {timer.as_str()} delay={SETTLES})?;
             }
             Ok(())
         })
@@ -682,30 +690,10 @@ impl StdinHandler {
             *drag_value = Some(snapped);
         }
 
-        if is_controlled {
-            if wants_input && value_changed {
-                let input_seq = self.daemon.next_seq("input");
-                let mut em = Emitter::new(&mut self.stdout);
-                em.frame(|em| {
-                    byo_write!(em,
-                        !ack {ack_kind} {ack_seq} handled=true
-                            if request_capture { capture=true }
-                    )?;
-                    byo_write!(em, !input {input_seq} {source_qid} value={snapped.to_string()})
-                })?;
-            } else {
-                let mut em = Emitter::new(&mut self.stdout);
-                em.frame(|em| {
-                    byo_write!(em,
-                        !ack {ack_kind} {ack_seq} handled=true
-                            if request_capture { capture=true }
-                    )
-                })?;
-            }
-        } else if value_changed {
-            // Uncontrolled: update internal state, patch visuals, emit input
+        if value_changed {
+            // It follows at once. What an app says about its value counts again once it is released.
             let state = self.daemon.get_mut(source_qid).unwrap();
-            if let KindState::Slider { value, .. } = &mut state.kind_state {
+            if !is_controlled && let KindState::Slider { value, .. } = &mut state.kind_state {
                 *value = Some(snapped);
             }
             let input_seq = if wants_input {

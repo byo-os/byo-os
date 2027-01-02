@@ -11,7 +11,8 @@ use bevy::prelude::*;
 use bevy::window::{CursorMoved, PrimaryWindow, RequestRedraw, WindowRef};
 use byo::Prop;
 
-use super::Screens;
+use super::{Screens, magnet};
+use crate::style::theme;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum RemoteStep {
@@ -28,6 +29,41 @@ pub enum RemoteStep {
 /// What comes with the next update
 #[derive(Resource, Default)]
 pub struct RemoteInput(pub Vec<RemoteStep>);
+
+/// The pointer glides to what is close, as the stick of a controller was let go, see `magnet`.
+#[derive(Resource, Default, PartialEq)]
+pub enum Glide {
+    #[default]
+    No,
+    /// As soon as it is known what is below it, which is after so many frames without movements
+    Soon(u8),
+    To(Vec2),
+}
+
+/// Before [`send`]
+pub fn glide(world: &mut World) {
+    /// The part of the way that is done in each frame
+    const PART: f32 = 0.35;
+    let next = match *world.resource::<Glide>() {
+        Glide::No => return,
+        Glide::Soon(_) if !world.resource::<RemoteInput>().0.is_empty() => Glide::Soon(1),
+        Glide::Soon(frames @ 1..) => Glide::Soon(frames - 1),
+        Glide::Soon(0) => magnet::closest(world).map_or(Glide::No, Glide::To),
+        Glide::To(to) => {
+            let Some(at) = world.resource::<Screens>().mouse else {
+                return;
+            };
+            let rest = to - at;
+            let is_last = rest.length() < 2.0 || theme::current().has_reduced_motion;
+            let by = if is_last { rest } else { rest * PART };
+            let mut input = world.resource_mut::<RemoteInput>();
+            input.0.push(RemoteStep::Move(by));
+            if is_last { Glide::No } else { Glide::To(to) }
+        }
+    };
+    *world.resource_mut::<Glide>() = next;
+    world.write_message(RequestRedraw);
+}
 
 /// Whether the mouse was pressed last by someone at another device (`remote`), who can't answer what only people here may
 #[derive(Resource, Default)]

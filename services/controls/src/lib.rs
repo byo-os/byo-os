@@ -1018,6 +1018,12 @@ impl StdinHandler {
             ack_only(&mut self.stdout, "fire", seq)?;
             return bar.map_or(Ok(()), |bar| self.scroll_while_held(&bar, AGAIN));
         }
+        if let Some(prefix) = id.strip_suffix("-settle") {
+            let slider = self.daemon.resolve(&format!("{prefix}-root"));
+            let slider = slider.map(str::to_owned);
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return slider.map_or(Ok(()), |slider| self.settle_slider(&slider));
+        }
         if let Some(prefix) = id.strip_suffix("-dropped") {
             ack_only(&mut self.stdout, "fire", seq)?;
             return self

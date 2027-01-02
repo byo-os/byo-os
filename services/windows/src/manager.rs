@@ -123,6 +123,14 @@ impl Daemon {
     /// Do something with all windows on the screen that someone uses. Doing it again goes back. Returns whether there is
     /// such a thing.
     pub fn act(&mut self, action: &str, seat: &str) -> io::Result<bool> {
+        // As with the keys for it, but whoever asks says when it is done.
+        if let "switch-next" | "switch-previous" | "switch-done" | "switch-cancel" = action {
+            let (kind, id) = match action {
+                "switch-done" => ("release", "switch-next"),
+                _ => ("activate", action),
+            };
+            return self.shortcut(kind, id, &[val("seat", seat)]);
+        }
         let current = self.stage_on(self.spaces.current);
         // Only phones have a home screen.
         let first = || (action == "go-home" && self.has_phone()).then_some(0);

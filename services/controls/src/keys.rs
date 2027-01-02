@@ -2,6 +2,7 @@
 //! `CONTROLS.md`. Which of them gets it is up to the compositor.
 
 use super::*;
+use crate::pointer::SETTLES;
 
 /// What such a control can be told
 pub const EVENTS: &str =
@@ -13,7 +14,9 @@ pub const KEY_EVENTS: &str = "keydown,keyup,focus,blur";
 /// `own_arrows` is a stop of its own in a toolbar.
 pub fn focusable(own_arrows: bool) -> Vec<Prop> {
     let mut props = vec![Prop::val("focusable", "controls")];
-    props.extend(own_arrows.then(|| Prop::flag("focus-group")));
+    // With a controller, arrows are only for it after Enter.
+    let own = ["focus-group", "focus-enter"].map(Prop::flag);
+    props.extend(own.into_iter().filter(|_| own_arrows));
     props
 }
 
@@ -131,6 +134,10 @@ impl StdinHandler {
         if !is_controlled && let KindState::Slider { value, .. } = &mut state.kind_state {
             *value = Some(new);
         }
+        if is_controlled && let KindState::Slider { drag_value, .. } = &mut state.kind_state {
+            *drag_value = Some(new);
+        }
+        let settles = is_controlled.then(|| format!("{}-settle", state.id_prefix));
         let kinds = [EventKind::Input, EventKind::Change];
         let wanted = kinds.map(|k| state.app_wants_event(&k).then_some(k));
         let value = [Prop::val("value", new.to_string())];
@@ -138,6 +145,19 @@ impl StdinHandler {
             let seq = self.daemon.next_seq(kind.as_str());
             Emitter::new(&mut self.stdout).frame(|em| em.event(kind.as_str(), seq, id, &value))?;
         }
+        if let Some(timer) = settles {
+            let delay = [Prop::val("delay", SETTLES)];
+            Emitter::new(&mut self.stdout).frame(|em| em.upsert("timer", &timer, &delay))?;
+        }
         self.redraw(id)
+    }
+
+    /// An app that hasn't said the value that someone has chosen by now doesn't want it.
+    pub fn settle_slider(&mut self, id: &str) -> io::Result<()> {
+        let state = self.daemon.get_mut(id);
+        match state.is_some_and(ControlState::settle_slider) {
+            true => self.redraw(id),
+            false => Ok(()),
+        }
     }
 }

@@ -479,7 +479,7 @@ impl Launcher {
                 return Some(true);
             }
             _ if !self.home.is_on => return None,
-            ("activate", "key") => {
+            ("activate", "key" | "pad-key") => {
                 self.open(false, seat);
                 self.ask_windows("go-home", seat);
             }

@@ -7,7 +7,9 @@ use std::time::Duration;
 use bevy::prelude::*;
 use bevy::ui::UiGlobalTransform;
 use bevy::window::RequestRedraw;
+use byo::EventKind;
 
+use crate::events::config::EventSubscriptions;
 use crate::events::seat::Seats;
 use crate::id_map::IdMap;
 use crate::locked::{BELOW, Locked};
@@ -48,6 +50,7 @@ pub struct Ring {
     seat: String,
     target: String,
     now: Place,
+    is_entered: bool,
     /// Where it was when it began to go to its target, and when that was
     from: Option<(Place, Duration)>,
 }
@@ -82,14 +85,17 @@ impl Ring {
         } else {
             radius
         };
+        let entered = if self.is_entered { ENTERED } else { "" };
         format!(
             "absolute left-[{x:.1}px] top-[{y:.1}px] w-[{w:.1}px] h-[{h:.1}px] rounded-[{radius:.1}px] \
-             pointer-events-none {SKIN}"
+             pointer-events-none {SKIN} {entered}"
         )
     }
 }
 
 const SKIN: &str = "skin-controller-focus";
+/// Together with it, while the arrows are for what has the focus
+const ENTERED: &str = "skin-controller-focus-entered";
 
 /// How wide its line is, which is around the gap
 fn line() -> f32 {
@@ -111,6 +117,7 @@ pub fn draw(
     nodes: Query<(&ComputedNode, &UiGlobalTransform, &InheritedVisibility), Without<Ring>>,
     children: Query<&Children>,
     names: Query<&ByoNode>,
+    events: Query<&EventSubscriptions>,
     mut views: Query<&mut ViewProps>,
     mut rings: Query<(Entity, &mut Ring)>,
     mut redraw: MessageWriter<RequestRedraw>,
@@ -125,7 +132,17 @@ pub fn draw(
             .find(|e| views.get(*e).is_ok_and(|v| v.focus_mark && !v.hidden));
         // Lists and text fields show by themselves where one is.
         let is_own = |v: &ViewProps| matches!(v.focusable, Focusable::Yes | Focusable::Tab);
-        if mark.is_none() && views.get(entity).is_ok_and(is_own) {
+        let has_steps = views.get(entity).is_ok_and(|v| v.focus_enter);
+        // While someone types, the caret says enough.
+        let is_typed_in = || {
+            events
+                .get(entity)
+                .is_ok_and(|e| e.get(&EventKind::TextInput).is_some())
+        };
+        if seats.iter().any(|s| s.is_entered(seat)) && is_typed_in() {
+            continue;
+        }
+        if mark.is_none() && !has_steps && views.get(entity).is_ok_and(is_own) {
             continue;
         }
         // It also glides from one row to the next.
@@ -167,6 +184,7 @@ pub fn draw(
         };
         let (_, id, place) = wanted.swap_remove(i);
         ring.follow(id, place, now);
+        ring.is_entered = seats.iter().any(|s| s.is_entered(&ring.seat));
         if ring.from.is_some() {
             redraw.write(RequestRedraw);
         }
@@ -182,6 +200,7 @@ pub fn draw(
             seat: seat.to_owned(),
             target: id.to_owned(),
             now: place,
+            is_entered: seats.iter().any(|s| s.is_entered(seat)),
             from: None,
         };
         let mut props = ViewProps::default();
@@ -207,6 +226,7 @@ mod tests {
             seat: "s".into(),
             target: "a".into(),
             now: at(0.0),
+            is_entered: false,
             from: None,
         };
         // If the same thing moves, it is there at once.

@@ -32,12 +32,14 @@ use crate::words::{self, Library};
 
 mod fitting;
 mod helping;
+mod steering;
 mod touching;
 mod typing;
 mod writing;
 
 use fitting::Fitting;
 use helping::Change;
+use steering::Steer;
 use touching::{Choices, Selecting};
 use writing::{Nine, Offer, Word};
 
@@ -215,6 +217,10 @@ pub struct Service {
     was_touched: bool,
     /// Someone has a real keyboard, and uses that.
     has_keys: bool,
+    /// Someone goes through the keys with a controller.
+    steer: Option<Steer>,
+    /// Others know that.
+    is_known_steered: bool,
     /// Someone doesn't want it for this field.
     is_dismissed: bool,
     is_shown: bool,
@@ -364,6 +370,8 @@ impl Service {
             fields: Vec::new(),
             was_touched: false,
             has_keys: false,
+            steer: None,
+            is_known_steered: false,
             is_dismissed: false,
             is_shown: false,
             hides_at: None,
@@ -479,6 +487,7 @@ impl Service {
             return;
         }
         self.desk.close(&self.out);
+        (self.steer, self.is_known_steered) = (None, false);
         self.fields.clear();
         self.fingers.clear();
         self.track.show(None, None, &self.out);
@@ -752,7 +761,9 @@ impl Service {
         let may = match self.options.show {
             Show::Never | Show::Pinned => false,
             Show::Always => true,
-            Show::Auto => self.was_touched || (self.is_phone() && !self.has_keys),
+            Show::Auto => {
+                self.steer.is_some() || self.was_touched || (self.is_phone() && !self.has_keys)
+            }
         };
         may && !self.is_dismissed && !self.fields.is_empty() && self.screen.0 > 0.0
     }
@@ -820,6 +831,7 @@ impl Service {
         self.was_touched = is_touched;
         self.has_keys &= !is_touched;
         self.is_dismissed = false;
+        self.hear_entered(props);
         if is_same {
             // Someone has touched it once more, as they want the keyboard back.
             return self.measure();
@@ -837,6 +849,7 @@ impl Service {
         let was_last = self.field().is_some_and(|f| f.target == target);
         self.fields.retain(|f| f.target != target);
         if was_last {
+            self.steer = None;
             (self.measured, self.measures_at) = (None, None);
         }
         if was_last && !self.fields.is_empty() {
@@ -1066,6 +1079,9 @@ impl Service {
         match (id, kind) {
             (IME, "focus") => self.focus(props),
             (IME, "blur") => self.blur(props),
+            (IME, "keydown" | "keyup") if has(props, "directional") => {
+                return self.steer(kind == "keydown", props);
+            }
             (IME, "keydown" | "keyup") => {
                 // Only for as long as it takes to show it
                 let is_down = kind == "keydown";
@@ -1450,6 +1466,7 @@ impl Service {
                 add(key, label);
             }
         }
+        parts.extend(self.steered_ring());
         if let Some((popup, _)) = &self.opened {
             parts.push(popup.part("popup", true));
         }
@@ -1580,6 +1597,15 @@ impl Service {
             self.desk.draw(&around, &self.out);
         } else {
             self.desk.close(&self.out);
+        }
+        let is_steered = self.is_shown && self.is_steered();
+        if is_steered != self.is_known_steered {
+            self.is_known_steered = is_steered;
+            let steered = match is_steered {
+                true => flag("steered"),
+                false => Prop::remove("steered"),
+            };
+            self.out.batch(|em| em.patch("keyboard", KEYS, &[steered]));
         }
         self.reserve();
         // One sees at once where it is: in the middle of what isn't covered.

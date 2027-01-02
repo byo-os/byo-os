@@ -352,7 +352,7 @@ const SLIDER_TRACK: &str = "flex flex-col py-1 -my-1";
 pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
-    let value = state.value().unwrap_or(50.0);
+    let value = state.slider_position().unwrap_or(50.0);
     let pct = state.slider_pct();
 
     let mut root_class = String::from("flex flex-col gap-1");
@@ -401,6 +401,7 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 events={keys::KEY_EVENTS}
                 focusable=controls
                 focus-group
+                focus-enter
             } else {
                 if state.has_focus { events={BLUR} }
             }
@@ -507,7 +508,7 @@ pub fn patch_slider_state<W: io::Write>(
     state: &ControlState,
 ) -> io::Result<()> {
     let id = &state.id_prefix;
-    let value = state.value().unwrap_or(50.0);
+    let value = state.slider_position().unwrap_or(50.0);
     let pct = state.slider_pct();
 
     let filled = state.slider_filled();

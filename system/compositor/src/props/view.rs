@@ -174,6 +174,8 @@ pub struct ViewFields {
     pub focus_group: bool,
     // It is what shows that something around it has the focus, such as the row of a list where one is
     pub focus_mark: bool,
+    // It has a use for arrows itself, but someone with a controller goes past it with them until they press Enter on it
+    pub focus_enter: bool,
     pub focus_over: bool,
     // Nothing in the view with that ID gets the focus as long as this is there
     pub focus_instead: Option<String>,

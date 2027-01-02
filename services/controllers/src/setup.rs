@@ -29,8 +29,19 @@ names! {
     }
 }
 
+names! {
+    /// What the left stick does outside of games
+    StickUse {
+        /// The pointer, but the focus on a phone, which has none
+        Auto = "auto",
+        Pointer = "pointer",
+        /// The same as the cross
+        Focus = "focus",
+    }
+}
+
 /// What the domain `controllers` has, and what it is without anyone saying so
-pub const SETTINGS: [(&str, &str); 12] = [
+pub const SETTINGS: [(&str, &str); 13] = [
     ("show", "auto"),
     ("place", "auto"),
     ("size", "1"),
@@ -39,6 +50,7 @@ pub const SETTINGS: [(&str, &str); 12] = [
     ("rest", "0.12"),
     ("swap-confirm", "false"),
     ("navigate", "true"),
+    ("left-stick", "auto"),
     ("rumble", "1"),
     ("speed", "1"),
     ("others", "auto"),
@@ -60,6 +72,7 @@ pub struct Options {
     pub is_swapped: bool,
     /// Controllers also work outside of games.
     pub navigates: bool,
+    pub stick: StickUse,
     /// How strong it rumbles
     pub rumble: f32,
     /// How fast sticks scroll
@@ -79,6 +92,7 @@ impl Default for Options {
             rest: 0.12,
             is_swapped: false,
             navigates: true,
+            stick: StickUse::Auto,
             rumble: 1.0,
             speed: 1.0,
             others: Others::Auto,
@@ -108,6 +122,7 @@ impl Options {
             "rest" => self.rest = number(0.0, 0.6, 0.12) as f32,
             "swap-confirm" => self.is_swapped = value == "true",
             "navigate" => self.navigates = value != "false",
+            "left-stick" => self.stick = StickUse::parse(value).unwrap_or(StickUse::Auto),
             "rumble" => self.rumble = number(0.0, 1.0, 1.0) as f32,
             "speed" => self.speed = number(0.2, 3.0, 1.0),
             "others" => self.others = Others::parse(value).unwrap_or(Others::Auto),

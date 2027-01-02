@@ -211,6 +211,8 @@ const WIDGETS: &[(&str, &str)] = &[
         "controller-focus",
         "border-2 border-accent bubble-200 dark:bubble-250 drop-shadow-[0px_0px_8px_accent]",
     ),
+    // Together with it once its arrows are for that, such as to move a slider
+    ("controller-focus-entered", "border-4 bg-accent/15"),
     // The keyboard on the screen, its keys, those that type nothing, the one that does what the field is for, and the letter
     // above a finger
     (
