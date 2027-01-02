@@ -202,6 +202,10 @@ msgstr "hdr brighter than white xdr edr wide gamut colors colours videos"
 msgid "Their size and color can’t be changed"
 msgstr "Their size and colour can’t be changed"
 
+#: apps/preferences/src/privacy.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "It can have text rewritten, translated and summarised by the provider you’ve chosen in Settings."
+
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Press the space bar twice to insert a full stop"
